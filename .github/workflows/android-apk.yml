@@ -1,0 +1,42 @@
+name: Android APK
+on:
+  push:
+    branches: [android-apk-build]
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name != 'issue_comment' || (github.event.comment.body == '/build-android-apk' && github.event.comment.user.login == 'abedkilany' && github.event.issue.pull_request == null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build APK
+        run: flutter build apk --release --dart-define=APP_VERSION="$(awk '/^version:/ {print $2; exit}' pubspec.yaml)"
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          tag="android-apk-${sha:0:12}-${GITHUB_RUN_ID}"
+          cp build/app/outputs/flutter-apk/app-release.apk Ventio.apk
+          gh release create "$tag" Ventio.apk --target "$sha" --prerelease --title "Ventio Android $tag" --notes "Preview APK signed with the configured debug key. Not production validated."
