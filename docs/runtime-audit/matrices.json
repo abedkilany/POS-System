@@ -4552,5 +4552,130 @@
         "AUD-ASSISTANT-RETRY"
       ]
     }
+  ],
+  "assistantSettingsAndExports": [
+    {
+      "functionId": "AUX-007",
+      "subject": "Assistant report export parent",
+      "variants": [
+        "Excel export",
+        "PDF export",
+        "localized schema and labels",
+        "cancel/error feedback"
+      ],
+      "oracle": "Child source contracts cover Excel and PDF routing, labels, RTL, and cancellation. Generated files and native save behavior are not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-EXCEL",
+        "AUD-ASSISTANT-EXPORT-PDF"
+      ]
+    },
+    {
+      "functionId": "AUX-019",
+      "subject": "Configure assistant provider",
+      "variants": [
+        "open settings route",
+        "required model and key",
+        "model/thinking-level persistence",
+        "optional key and preferred provider"
+      ],
+      "oracle": "The chat routes to provider settings and refreshes configuration on return. The settings source validates and persists provider configuration; no credentials are written.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-SETTINGS-NAV",
+        "AUD-ASSISTANT-PROVIDER-SAVE"
+      ]
+    },
+    {
+      "functionId": "AUX-020",
+      "subject": "Attach text file to assistant chat",
+      "variants": [
+        "busy/sending guard",
+        "picker result",
+        "attachment state",
+        "picker failure"
+      ],
+      "oracle": "Text-file attachment is selected through the attachment service and attached to the current draft. Source contract only; file content and picker are not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-ATTACH-TEXT"
+      ]
+    },
+    {
+      "functionId": "AUX-050",
+      "subject": "Export assistant report to Excel",
+      "variants": [
+        "localized file schema",
+        "report name mapping",
+        "cancel and error"
+      ],
+      "oracle": "Excel export receives localized labels and report names. No workbook output is validated.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-EXCEL"
+      ]
+    },
+    {
+      "functionId": "AUX-051",
+      "subject": "Export assistant report to PDF",
+      "variants": [
+        "localized headings",
+        "right-to-left direction",
+        "cancel and error"
+      ],
+      "oracle": "PDF export receives localized labels and Arabic direction. No PDF output is validated.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-PDF"
+      ]
+    },
+    {
+      "functionId": "AUX-052",
+      "subject": "Refresh available AI provider models",
+      "variants": [
+        "busy guard",
+        "typed/stored key",
+        "provider snapshot",
+        "model list update",
+        "transport close",
+        "empty model list"
+      ],
+      "oracle": "Existing service test validates supported model filtering. The UI source has a pending empty-list guard assertion because the baseline indexes models.first without checking an empty result. This function is not ready for review until that is repaired.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-MODEL-REFRESH",
+        "LEG-144"
+      ]
+    },
+    {
+      "functionId": "AUX-053",
+      "subject": "Remove AI provider API key",
+      "variants": [
+        "secure delete call",
+        "success-state clear",
+        "error state"
+      ],
+      "oracle": "UI source checks the secure delete path; existing service test covers storage deletion. No live secure storage is changed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-REMOVE-KEY",
+        "LEG-147"
+      ]
+    },
+    {
+      "functionId": "AUX-054",
+      "subject": "Change AI business-data sharing consent",
+      "variants": [
+        "provider-specific consent",
+        "optimistic update",
+        "revert on service failure"
+      ],
+      "oracle": "UI source checks provider-specific persistence and rollback; existing service test covers provider-specific revocable consent. No consent value is changed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-CONSENT",
+        "LEG-148"
+      ]
+    }
   ]
 }
