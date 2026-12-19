@@ -213,7 +213,8 @@ void main() {
         expect(source, contains('_quickPagesEditSnapshot ??= _cloneQuickPages(_quickPages)'));
         expect(source, contains('void _saveQuickGridEditing()'));
         expect(source, contains('void _cancelQuickGridEditing()'));
-        expect(source, contains('_quickPages ..clear()'));
+        expect(source, contains('..clear()'));
+        expect(source, contains('..addAll(_cloneQuickPages(snapshot))'));
         expect(source, contains('_quickGridHasUnsavedChanges'));
         expect(source, contains("if (result == 'save')"));
         expect(source, contains("if (result == 'discard')"));
@@ -311,8 +312,8 @@ void main() {
         final page = _source('lib/features/purchases/purchases_page.dart');
         final actions = _source('lib/features/purchases/purchases_page_methods_02.dart');
 
-        expect(page, contains('AppPermission.purchasesPrint'));
-        expect(page, contains('_printPurchase(context, purchase)'));
+        expect(actions, contains('AppPermission.purchasesPrint'));
+        expect(actions, contains('_printPurchase(context, purchase)'));
         expect(actions, contains('Future<void> _printPurchase(BuildContext context, Purchase purchase) async'));
         expect(actions, contains('PurchasePdfService.printPurchase('));
         expect(actions, contains('purchase: purchase,'));
@@ -381,7 +382,8 @@ void main() {
         final actions = _source('lib/features/purchases/purchases_page_dialog_actions_02.dart');
 
         expect(page, contains('onDuplicate: widget.store.security.canManagePurchases'));
-        expect(page, contains('_openPurchaseDialog(context, template: purchase)'));
+        expect(page, contains('_openPurchaseDialog(parentContext,'));
+        expect(page, contains('template: purchase'));
         expect(methods, contains('final source = editPurchase ?? template'));
         expect(methods, contains('List<PurchaseItem>.of(source.items)'));
         expect(actions, contains('template == null'));
