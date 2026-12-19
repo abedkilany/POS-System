@@ -1734,7 +1734,8 @@
         "LEG-382",
         "LEG-213",
         "LEG-348",
-        "AUD-SALE-RETURN-CASH"
+        "AUD-SALE-RETURN-CASH",
+        "AUD-SALE-RETURN-DISCOUNT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -21361,6 +21362,19 @@
       ],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "scope": "SQLite workflow creates one $10 partial-return cash-refund entitlement, launches two overlapping $30 refund requests under distinct idempotency keys, and requires exactly one positive $10 result, one cash-ledger row, and one balanced refund journal. The losing request may return zero or a StateError. Drawer, remaining entitlement, and customer balance are checked. Same-key concurrent retries and multi-device concurrency remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-RETURN-DISCOUNT",
+      "path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "partial return allocates invoice discount proportionally and keeps original cost",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite workflow sells two differently priced/costed lines with a document discount, then returns the second line. It verifies proportional discount allocation, credit-note amount, original batch cost and stock, sales-return/AR/COGS/inventory journal roles, and the remaining customer balance. Taxed invoices and repeated returns remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
