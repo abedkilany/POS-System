@@ -1648,7 +1648,8 @@
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
       "caseIds": [
-        "AUD-RPT-CHART"
+        "AUD-RPT-CHART",
+        "AUD-RPT-CHART-WIDGET"
       ]
     }
   ],
@@ -9096,7 +9097,8 @@
         "writeOrigins": "Account creation/edit/activation/deactivation and role remapping workflows update accounts and related mappings. Exact historic-role impacts remain separately mapped.",
         "expectedIndependentOracle": "AUD-RPT-CHART verifies the account hierarchy source relation, not localization or rendered text.",
         "testIds": [
-          "AUD-RPT-CHART"
+          "AUD-RPT-CHART",
+          "AUD-RPT-CHART-WIDGET"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9166,7 +9168,8 @@
         "writeOrigins": "Account creation/edit/activation/deactivation and role remapping workflows update accounts and related mappings. Exact historic-role impacts remain separately mapped.",
         "expectedIndependentOracle": "AUD-RPT-CHART verifies parent-child relation. Orphan and cycle rendering need dedicated tests.",
         "testIds": [
-          "AUD-RPT-CHART"
+          "AUD-RPT-CHART",
+          "AUD-RPT-CHART-WIDGET"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9306,7 +9309,8 @@
         "writeOrigins": "Account creation/edit/activation/deactivation and role remapping workflows update accounts and related mappings. Exact historic-role impacts remain separately mapped.",
         "expectedIndependentOracle": "AUD-RPT-CHART verifies parent is non-postable. UI action guard and posting-service guard are separate coverage obligations.",
         "testIds": [
-          "AUD-RPT-CHART"
+          "AUD-RPT-CHART",
+          "AUD-RPT-CHART-WIDGET"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9341,7 +9345,8 @@
         "writeOrigins": "Account creation/edit/activation/deactivation and role remapping workflows update accounts and related mappings. Exact historic-role impacts remain separately mapped.",
         "expectedIndependentOracle": "AUD-RPT-CHART verifies inactive child is present and active-only service read excludes it.",
         "testIds": [
-          "AUD-RPT-CHART"
+          "AUD-RPT-CHART",
+          "AUD-RPT-CHART-WIDGET"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9376,7 +9381,8 @@
         "writeOrigins": "Account creation/edit/activation/deactivation and role remapping workflows update accounts and related mappings. Exact historic-role impacts remain separately mapped.",
         "expectedIndependentOracle": "AUD-RPT-CHART tests service hierarchy only. Rendered indentation, search, sort, and cycle behavior remain uncovered.",
         "testIds": [
-          "AUD-RPT-CHART"
+          "AUD-RPT-CHART",
+          "AUD-RPT-CHART-WIDGET"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
