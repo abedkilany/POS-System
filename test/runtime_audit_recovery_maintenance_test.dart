@@ -9,7 +9,7 @@ String _method(String source, String declarationPrefix) =>
 
 void main() {
   test(
-    'backup merge resolves updated records while selected-section import stays explicit',
+    'backup merge preserves newer records and client identity',
     () {
       final merge = _method(
         _library('lib/data/app_store_backup_recovery_merge.dart'),
@@ -42,7 +42,7 @@ void main() {
   );
 
   test(
-    'recovery identity download requires acknowledgement and exports the signed recovery file',
+    'recovery-file export requires explicit acknowledgement',
     () {
       final download = _method(
         _library('lib/features/settings/settings_page_backup.dart'),
@@ -65,7 +65,7 @@ void main() {
   );
 
   test(
-    'Direct business recovery is permission-gated and remains distinct from identity recovery',
+    'Direct data recovery is permission-gated and distinct from identity recovery',
     () {
       final source =
           _library('lib/features/settings/settings_page_backup.dart');
@@ -90,7 +90,7 @@ void main() {
   );
 
   test(
-    'client rebuild waits for confirmation and routes by active sync mode',
+    'client rebuild waits for confirmation and routes by sync mode',
     () {
       final rebuild = _method(
         _library('lib/features/settings/settings_page_backup.dart'),
@@ -120,7 +120,7 @@ void main() {
   );
 
   test(
-    'host business reset requires backup protection credentials and a final typed confirmation',
+    'host business reset requires backup and repeated confirmations',
     () {
       final reset = _method(
         _library('lib/features/settings/settings_page_data_actions.dart'),
@@ -132,7 +132,7 @@ void main() {
       expect(reset, contains("value: 'not_ready'"));
       expect(reset, contains("value: 'no_connected_devices'"));
       expect(reset, contains('exportEncryptedBackupJson(backupPassword)'));
-      expect(reset, contains('RESET_PROTECTION_TOKEN:$token'));
+      expect(reset, contains(r'RESET_PROTECTION_TOKEN:$token'));
       expect(reset, contains('tokenController.text.trim() == token'));
       expect(reset, contains('confirmController.text.trim() == confirmationWord'));
       expect(reset, contains('verifyAdminPassword(passwordController.text)'));
@@ -148,7 +148,7 @@ void main() {
   );
 
   test(
-    'local device clear requires CONFIRM and sensitive-action authorization before reset',
+    'local device reset requires typed confirmation and sensitive authorization',
     () {
       final clear = _method(
         _library('lib/features/settings/settings_page_backup.dart'),
@@ -169,7 +169,7 @@ void main() {
   );
 
   test(
-    'recovery checkpoint creation enforces maintenance access and reports refreshed verification',
+    'checkpoint creation enforces access and reports verification',
     () {
       final create = _method(
         _library('lib/features/maintenance/maintenance_page_split_02.dart'),
@@ -189,7 +189,7 @@ void main() {
   );
 
   test(
-    'latest-backup verification displays the result and backup path under maintenance access',
+    'latest-backup verification displays outcome and path',
     () {
       final verify = _method(
         _library('lib/features/maintenance/maintenance_page_split_02.dart'),
@@ -209,7 +209,7 @@ void main() {
   );
 
   test(
-    'recovery readiness presents each service check and its ready state under maintenance access',
+    'recovery readiness displays each check and ready state',
     () {
       final readiness = _method(
         _library('lib/features/maintenance/maintenance_page_split_02.dart'),
