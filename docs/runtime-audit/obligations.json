@@ -1140,8 +1140,13 @@
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-491",
+            "LEG-492"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -7655,10 +7660,12 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_business_logic_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_business_logic_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
           ],
           "caseIds": [
-            "LEG-274"
+            "LEG-274",
+            "LEG-502"
           ]
         },
         "restart": {
@@ -10009,20 +10016,38 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-495",
+            "LEG-496",
+            "LEG-497",
+            "LEG-498",
+            "LEG-499",
+            "LEG-500"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-497"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-494",
+            "LEG-500"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -10033,8 +10058,12 @@
         "restart": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-498"
+          ]
         },
         "sync": {
           "applicability": "PENDING",
@@ -17148,12 +17177,14 @@
           "reason": "Every indexed operation, component, alias, or trigger needs a baseline successful or observable path. Components and aliases are exercised through their documented parent route where no standalone route exists.",
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
           ],
           "caseIds": [
             "LEG-377",
             "LEG-378",
-            "LEG-379"
+            "LEG-379",
+            "LEG-501"
           ]
         },
         "invalid_boundary": {
@@ -17426,8 +17457,12 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-490"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -17984,10 +18019,12 @@
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L348",
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
           ],
           "caseIds": [
-            "LEG-258"
+            "LEG-258",
+            "LEG-503"
           ]
         },
         "invalid_boundary": {
@@ -25678,8 +25715,12 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-505"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -26239,10 +26280,12 @@
           "reason": "Every indexed operation, component, alias, or trigger needs a baseline successful or observable path. Components and aliases are exercised through their documented parent route where no standalone route exists.",
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L95-L116",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
           ],
           "caseIds": [
-            "AUD-STARTUP-INITIALIZE"
+            "AUD-STARTUP-INITIALIZE",
+            "LEG-506"
           ]
         },
         "invalid_boundary": {
@@ -26266,8 +26309,13 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-504",
+            "LEG-506"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -26278,8 +26326,12 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/stock_transaction_phase0_test.dart"
+          ],
+          "caseIds": [
+            "LEG-504"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
