@@ -216,7 +216,20 @@ void main() {
         final source = readSettingsPageImplementationSource();
 
         expect(source, contains('profile.copyWith(branches: nextBranches)'));
+        expect(source, contains('if (name.isEmpty) return;'));
+        expect(source, contains('name: branch?.id ??'));
+        expect(source, contains('tradeName: tradeNameController.text.trim()'));
         expect(source, contains('legalName: legalNameController.text.trim()'));
+        expect(source, contains('country: countryController.text.trim()'));
+        expect(source, contains('logoDataBase64: logoDataBase64'));
+        expect(source, contains('const maxLogoBytes = 2 * 1024 * 1024'));
+        expect(source, contains('currency: baseCurrency'));
+        expect(source, contains('defaultSaleInvoiceCurrency: defaultSaleInvoiceCurrency'));
+        expect(source, contains('code.length != 3'));
+        expect(source, contains('rate: parsedRate'));
+        expect(source, contains('if (parsedRate <= 0 || fromCurrency == toCurrency) return;'));
+        expect(source, contains('DocumentNumberingSettings('));
+        expect(source, contains('invoicePrefix: invoiceController.text.trim().isEmpty'));
         expect(source, contains('store.runtime.updateStoreProfile(profile)'));
         expect(source, contains('store.runtime.updateStoreProfile(result)'));
         expect(source, contains('store.runtime.updateDeviceName(result)'));
