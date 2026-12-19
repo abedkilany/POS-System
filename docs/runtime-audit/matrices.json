@@ -1561,7 +1561,8 @@
       "caseIds": [
         "LEG-073",
         "LEG-489",
-        "AUD-REPORT-DISCOUNT-ONCE"
+        "AUD-REPORT-DISCOUNT-ONCE",
+        "AUD-SALE-METRIC"
       ]
     },
     {
@@ -7584,7 +7585,8 @@
         "expectedIndependentOracle": "Independent two-line invoice oracle is 90 from (60 + 40) - 10. The source formula appears to produce 80, pending execution and policy review.",
         "testIds": [
           "LEG-489",
-          "AUD-REPORT-DISCOUNT-ONCE"
+          "AUD-REPORT-DISCOUNT-ONCE",
+          "AUD-SALE-METRIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
