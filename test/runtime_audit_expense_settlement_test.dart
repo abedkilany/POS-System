@@ -45,7 +45,7 @@ Future<void> _seedDrawer(VentioDriftDatabase db) async {
 Expense _creditExpense() {
   final at = DateTime.utc(2026, 8, 20, 0, 5);
   return Expense(
-    id: 'expense-credit-settlement',
+    id: 'credit-exp-01',
     title: 'Approved credit expense',
     category: 'General',
     amount: 50,
@@ -96,7 +96,8 @@ void main() {
         authorization: TestBusinessSessionContext(),
       );
 
-      Future<void> settle(double amount, String key) => service.withdrawal(
+      Future<void> settle(double amount, String key) async {
+        await service.withdrawal(
             cashLocationId: 'drawer-exp-settle',
             cashDrawerSessionId: 'shift-exp-settle',
             counterpartAccountId: payableAccount,
@@ -109,8 +110,9 @@ void main() {
             storeId: 'store-1',
             idempotencyKey: key,
           );
+      }
 
-      const firstKey = 'expense-credit-settlement:expense-credit-settlement:dev-1:first';
+      const firstKey = 'expense-credit-settlement:credit-exp-01:first';
       await settle(20, firstKey);
       await settle(20, firstKey);
 
@@ -123,7 +125,7 @@ void main() {
 
       await settle(
         30,
-        'expense-credit-settlement:expense-credit-settlement:dev-1:second',
+        'expense-credit-settlement:credit-exp-01:second',
       );
       expect(await _drawerBalance(db), 50);
       expect(
