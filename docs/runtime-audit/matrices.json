@@ -228,7 +228,8 @@
         "AUD-POLICY-DENY",
         "AUD-POLICY-ALLOW",
         "AUD-PERM-DENY",
-        "AUD-PERM-ALLOW"
+        "AUD-PERM-ALLOW",
+        "AUD-POLICY-DENY-ATOMIC"
       ]
     },
     {
@@ -589,7 +590,8 @@
         "LEG-041",
         "LEG-382",
         "LEG-077",
-        "LEG-046"
+        "LEG-046",
+        "AUD-POLICY-DENY-ATOMIC"
       ]
     },
     {
