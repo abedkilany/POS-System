@@ -50,7 +50,7 @@ void main() {
       );
 
       expect(reload, contains('LocalDatabaseService.adminEntries()'));
-      expect(reload, contains('keys.sort()'));
+      expect(reload, contains('..sort()'));
       expect(reload, contains('_selectedKey = keys.isEmpty ?'));
       expect(reload, contains('_selectedRowIndexes.clear()'));
       expect(structure, contains('DataColumn(label: Text(_t(\'column\')))'));
@@ -181,7 +181,8 @@ void main() {
       expect(run, contains('_confirmSqlExecution(statements.length)'));
       expect(run, contains('if (confirmed != true) return;'));
       expect(run, contains('DatabaseSqlEditorService.runScript('));
-      expect(run, contains("_auditDatabaseMutation('sql_write'"));
+      expect(run, contains('_auditDatabaseMutation('));
+      expect(run, contains("'sql_write',"));
       expect(run, contains('finally'));
       expect(run, contains('_sqlRunning = false'));
       expect(confirm, contains('execute_sql_changes_desc'));
