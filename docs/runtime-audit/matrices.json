@@ -4444,5 +4444,113 @@
         "LEG-537"
       ]
     }
+  ],
+  "assistantConversations": [
+    {
+      "functionId": "AUX-005",
+      "subject": "Ask assistant business question",
+      "variants": [
+        "empty/busy input",
+        "key/model/consent",
+        "report permission",
+        "available read tools",
+        "pending exchange persistence",
+        "provider completion/failure"
+      ],
+      "oracle": "The chat requires configuration, sharing consent, report access, and available tools before beginning a durable exchange and dispatching provider work. Source contract only; no provider request.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-ASK"
+      ]
+    },
+    {
+      "functionId": "AUX-006",
+      "subject": "Start or reopen assistant conversation parent",
+      "variants": [
+        "new conversation reset",
+        "saved conversation selection and load",
+        "saved exchange status handling"
+      ],
+      "oracle": "Child scenarios cover new-chat reset and saved-chat reconstruction. Local history storage and widget interaction are not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-NEW",
+        "AUD-ASSISTANT-REOPEN"
+      ]
+    },
+    {
+      "functionId": "AUX-045",
+      "subject": "Start new assistant conversation",
+      "variants": [
+        "busy guard",
+        "clear conversation identity/title",
+        "clear turns/attachment/draft"
+      ],
+      "oracle": "New chat clears current in-memory draft state only when an exchange is not being sent. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-NEW"
+      ]
+    },
+    {
+      "functionId": "AUX-046",
+      "subject": "Reopen saved assistant conversation",
+      "variants": [
+        "load exchanges and title",
+        "complete exchange history",
+        "failed/interrupted/pending state",
+        "mounted guard"
+      ],
+      "oracle": "Saved exchanges are rebuilt into visible turns and model history according to completion state. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-REOPEN"
+      ]
+    },
+    {
+      "functionId": "AUX-047",
+      "subject": "Rename saved assistant conversation",
+      "variants": [
+        "100-character title limit",
+        "trim and reject blank/cancel",
+        "rename persistence call",
+        "reload/error"
+      ],
+      "oracle": "Renaming is dispatched only for a nonempty saved title and reloads on success. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-RENAME"
+      ]
+    },
+    {
+      "functionId": "AUX-048",
+      "subject": "Delete saved assistant conversation",
+      "variants": [
+        "confirmation cancelled",
+        "history-store deletion",
+        "reload/error"
+      ],
+      "oracle": "Conversation deletion requires explicit confirmation and refreshes history on success. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-DELETE"
+      ]
+    },
+    {
+      "functionId": "AUX-049",
+      "subject": "Retry failed assistant exchange",
+      "variants": [
+        "retry persisted exchange",
+        "reuse provider payload and user text",
+        "avoid duplicate user turn",
+        "remove failed turn",
+        "preserve diagnostic"
+      ],
+      "oracle": "Retry reuses the exchange ID and payload, does not add another user turn, and carries the provider failure diagnostic. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ASSISTANT-RETRY"
+      ]
+    }
   ]
 }
