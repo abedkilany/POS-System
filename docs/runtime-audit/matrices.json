@@ -2796,13 +2796,14 @@
   "cashAndInventory": [
     {
       "functionId": "CSH-011",
-      "subject": "cash shift report prints the selected session with its ledger movements and detail mode",
+      "subject": "Closed shift report printing",
       "variants": [
-        "Selected closed shift",
-        "summary and detailed modes",
-        "report service inputs"
+        "summary mode",
+        "detailed mode",
+        "selected shift",
+        "query failure"
       ],
-      "oracle": "Only checks source wiring to the report service. It does not exercise shift selection, query results, PDF content, or printer output.",
+      "oracle": "PDF service receives the selected closed shift, its shift movements, selected summary/detail mode, store profile, and locale.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-CASH-SHIFT-REPORT"
@@ -2810,14 +2811,13 @@
     },
     {
       "functionId": "CSH-012",
-      "subject": "cash transaction receipt sends the selected ledger row and store presentation to PDF",
+      "subject": "Cash transaction receipt",
       "variants": [
-        "Selected ledger transaction",
-        "profile",
-        "locale",
-        "print action"
+        "selected ledger transaction",
+        "profile and locale",
+        "PDF failure"
       ],
-      "oracle": "Only checks source wiring. It does not generate or inspect a receipt PDF or exercise printing.",
+      "oracle": "Receipt service receives the selected cash ledger transaction and the store profile and locale.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-CASH-RECEIPT"
@@ -2825,13 +2825,15 @@
     },
     {
       "functionId": "INV-005",
-      "subject": "manual stock adjustment edit passes its version, delta, category, notes, evidence and batch allocations",
+      "subject": "Edit manual stock adjustment",
       "variants": [
-        "Current version",
-        "edit inputs",
-        "batch allocation handoff"
+        "current version",
+        "stale version",
+        "quantity delta",
+        "category",
+        "batch allocations"
       ],
-      "oracle": "Only checks source wiring to the edit workflow. LEG-408 also checks source-level version and batch-safety contracts. No adjustment is executed.",
+      "oracle": "A valid edit appends a versioned replacement while preserving adjustment and batch/accounting history. Stale edits are rejected without partial effects.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-ADJUST-EDIT",
@@ -2840,13 +2842,13 @@
     },
     {
       "functionId": "INV-014",
-      "subject": "counted line reset requires confirmation and targets the active session and selected product",
+      "subject": "Reset counted inventory line",
       "variants": [
-        "Confirmed reset",
-        "canceled dialog",
+        "confirmed reset",
+        "dialog canceled",
         "missing active session"
       ],
-      "oracle": "Only checks source wiring and confirmation guard. It does not mutate or inspect a count session.",
+      "oracle": "Only the selected product's count line is reset in the active session after explicit confirmation.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-COUNT-RESET"
@@ -2854,13 +2856,13 @@
     },
     {
       "functionId": "INV-017",
-      "subject": "stock count cancellation calls the inventory workflow and refreshes after success",
+      "subject": "Cancel inventory count session",
       "variants": [
-        "Active count cancellation",
-        "success refresh",
-        "service error handling"
+        "active session",
+        "already closed session",
+        "permission denied"
       ],
-      "oracle": "Only checks UI-to-service wiring. It does not assert cancellation state or permission enforcement.",
+      "oracle": "Canceling an eligible session changes its state without applying count adjustments to stock or accounting.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-COUNT-CANCEL"
@@ -2868,14 +2870,14 @@
     },
     {
       "functionId": "INV-020",
-      "subject": "transfer order edit reloads saved lines and submits the expected version",
+      "subject": "Edit warehouse transfer order",
       "variants": [
-        "Existing order",
-        "saved lines",
-        "expected version",
-        "edit service call"
+        "valid line edit",
+        "stale version",
+        "source stock changed",
+        "batch allocations"
       ],
-      "oracle": "Only checks UI-to-service wiring. LEG-406 checks a source contract for reversal and rebuild. No edited transfer is executed.",
+      "oracle": "A valid edit atomically reverses prior transfer effects and rebuilds them from the revised order. Stale or invalid edits leave the original transfer intact.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-EDIT",
@@ -2884,13 +2886,13 @@
     },
     {
       "functionId": "INV-022",
-      "subject": "transfer history loads recent orders and opens the selected order details",
+      "subject": "Warehouse transfer history and details",
       "variants": [
-        "Recent orders",
-        "selected order details",
-        "from/to and line summary"
+        "empty history",
+        "one order",
+        "multiple order lines"
       ],
-      "oracle": "Only checks source wiring and displayed fields. It does not query or render a transfer history.",
+      "oracle": "History displays persisted orders, and opening a row presents its saved warehouses and lines.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-HISTORY"
@@ -2898,13 +2900,15 @@
     },
     {
       "functionId": "INV-023",
-      "subject": "batch trace uses the required store and batch identity with a bounded depth",
+      "subject": "Inventory batch trace",
       "variants": [
-        "Required batch/store identity",
-        "depth bounds",
-        "manufacturing edge relation"
+        "purchased batch",
+        "transferred batch",
+        "manufactured output",
+        "missing batch",
+        "depth limits"
       ],
-      "oracle": "This case checks service source contracts. LEG-440 exercises FEFO transfer/manufacturing trace through AppStore and LEG-441 checks service/schema source contracts. No UI caller is verified.",
+      "oracle": "Trace returns same-store batch balances, movements, and supported manufacturing lineage within the requested depth.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-BATCH-TRACE",
@@ -2914,13 +2918,14 @@
     },
     {
       "functionId": "INV-025",
-      "subject": "warehouse inventory print maps the selected warehouse and its product balances to PDF",
+      "subject": "Print warehouse inventory",
       "variants": [
-        "Selected warehouse",
-        "product and stock rows",
-        "profile and locale"
+        "empty warehouse",
+        "one product",
+        "multiple products",
+        "PDF failure"
       ],
-      "oracle": "Only checks data mapping to the PDF service. It does not render or inspect PDF output.",
+      "oracle": "Warehouse inventory PDF receives the selected warehouse and its product quantities with the store profile and locale.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-WAREHOUSE-PRINT"
@@ -2928,14 +2933,13 @@
     },
     {
       "functionId": "INV-026",
-      "subject": "transfer order print sends the selected order and store presentation to PDF",
+      "subject": "Print warehouse transfer order",
       "variants": [
-        "Selected transfer order",
-        "profile",
-        "locale",
-        "print error path"
+        "selected order",
+        "multiple lines",
+        "PDF failure"
       ],
-      "oracle": "Only checks source wiring. It does not render or inspect PDF output.",
+      "oracle": "Transfer PDF receives the selected saved order and the store profile and locale.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-PRINT"
@@ -2943,13 +2947,14 @@
     },
     {
       "functionId": "INV-027",
-      "subject": "expiry batch CSV export requires report permission and exports the filtered rows",
+      "subject": "Export expiry batch list",
       "variants": [
-        "No export permission",
-        "empty rows",
-        "filtered CSV rows"
+        "export permission",
+        "permission denied",
+        "empty list",
+        "filtered rows"
       ],
-      "oracle": "Only checks source guard and export call. It does not write or inspect a CSV file.",
+      "oracle": "CSV contains the currently filtered batch rows and export is unavailable without permission or rows.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-EXPIRY-EXPORT"
@@ -2957,17 +2962,14 @@
     },
     {
       "functionId": "INV-029",
-      "subject": "expiry batch list exposes product, batch, warehouse, quantity, status, source and dates",
+      "subject": "View batch and expiry information",
       "variants": [
-        "Product",
-        "supplier batch",
-        "warehouse",
-        "quantity",
-        "status",
-        "source",
-        "receipt and expiry dates"
+        "known expiry",
+        "missing expiry",
+        "blocked batch",
+        "depleted batch"
       ],
-      "oracle": "Only checks source fields used by the batch list. It does not exercise the screen or verify query values.",
+      "oracle": "Each list row presents product, batch, warehouse, quantity, status, source, receipt date, and expiry where available.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-BATCH-VIEW"
@@ -2975,13 +2977,14 @@
     },
     {
       "functionId": "INV-030",
-      "subject": "transfer draft product addition deduplicates products and respects available selected-unit quantity",
+      "subject": "Add product to transfer draft",
       "variants": [
-        "New product",
+        "new product",
         "duplicate product",
-        "selected-unit availability limit"
+        "limited available stock",
+        "multiple sale units"
       ],
-      "oracle": "Only checks source logic. It does not interact with the cart or verify stock reads.",
+      "oracle": "Each product appears once and draft quantity is bounded by available stock in its selected sale unit.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-ADD"
@@ -2989,12 +2992,13 @@
     },
     {
       "functionId": "INV-031",
-      "subject": "transfer draft removal disposes the line controller and removes only the selected row",
+      "subject": "Remove product from transfer draft",
       "variants": [
-        "Selected draft row",
-        "controller disposal"
+        "first row",
+        "middle row",
+        "last row"
       ],
-      "oracle": "Only checks source logic. It does not interact with or inspect a rendered cart.",
+      "oracle": "Only the selected draft line is removed and its quantity controller is disposed.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-REMOVE"
@@ -3002,14 +3006,14 @@
     },
     {
       "functionId": "INV-032",
-      "subject": "transfer draft line uses the selected sale unit and rejects nonpositive or overstock quantities",
+      "subject": "Edit transfer draft quantity and unit",
       "variants": [
-        "Unit selection",
-        "quantity input",
-        "conversion",
-        "zero and overstock guards"
+        "base unit",
+        "converted sale unit",
+        "zero quantity",
+        "over-available quantity"
       ],
-      "oracle": "Only checks source logic. It does not enter values through the UI or submit a transfer.",
+      "oracle": "Line values use the selected unit conversion, and nonpositive or over-available quantities cannot be submitted.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-TRANSFER-LINE-EDIT"
@@ -3017,13 +3021,14 @@
     },
     {
       "functionId": "INV-033",
-      "subject": "waste and loss report opens the selected movement details and guards deletion by movement type",
+      "subject": "Waste and loss history and details",
       "variants": [
-        "Selected movement",
-        "reversal state",
-        "loss-only delete capability"
+        "active waste movement",
+        "reversed movement",
+        "adjustment record",
+        "view-only permission"
       ],
-      "oracle": "Only checks source fields and guard wiring. It does not query, render, delete, or reverse a movement.",
+      "oracle": "Selected movement details match the persisted record. Delete is exposed only for eligible active waste records to authorized users.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-WASTE-DETAILS"
@@ -3031,13 +3036,14 @@
     },
     {
       "functionId": "INV-034",
-      "subject": "inventory costing settings show the fixed batch method, active method and latest five history rows",
+      "subject": "Inventory costing method settings",
       "variants": [
-        "Fixed batch label",
+        "fixed Unified Batch label",
         "current method",
-        "recent history limit"
+        "empty history",
+        "more than five history entries"
       ],
-      "oracle": "Only checks display source. It does not verify persisted method history or native settings rendering.",
+      "oracle": "Settings display the current method and the newest five history entries while identifying the fixed Unified Batch method.",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-INV-COSTING-SETTINGS"
