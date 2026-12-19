@@ -21162,6 +21162,48 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-FINANCIAL-LINEAGE",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "trial balance columns and financial statements match independent period fixtures",
+      "functionIds": [
+        "RPT-001",
+        "RPT-002",
+        "RPT-003",
+        "RPT-006"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite in-memory journal fixture verifies trial-balance period debit/credit and normal-side balance columns and totals, income-statement sales/returns/discounts/COGS/expense/profit amounts, cash-ledger opening and closing, and balance-sheet totals. UI rendering, search behavior, currency display, and mutation-triggered cache invalidation remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASHFLOW-RECONCILIATION",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
+      "functionIds": [
+        "RPT-004"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite in-memory journal fixture checks prior-period opening cash, operating/investing/financing classification, signed detail in/out/net values, inclusive period boundary, future-entry exclusion, and closing-cash reconciliation. UI rendering and the detail-row cap remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-TAX-REPORT-PERIOD",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "tax report reads mapped tax accounts and excludes entries outside the selected period",
+      "functionIds": [
+        "RPT-005"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite in-memory journal fixture maps separate sales-tax, purchase-tax, and payable accounts and verifies output/input/net/payable movement plus prior/future period exclusion. Rendered negative input sign, jurisdiction policy, currency display, and UI behavior remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
