@@ -328,7 +328,9 @@
         "AUD-PERM-DENY",
         "AUD-PERM-ALLOW",
         "AUD-POLICY-DENY-ATOMIC",
-        "LEG-294"
+        "LEG-294",
+        "LEG-491",
+        "LEG-492"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1786,7 +1788,8 @@
         "AUD-SALE-RETURN-VAT",
         "AUD-SALE-RETURN-DISCOUNT-VAT",
         "AUD-SALE-COST-LAYERS",
-        "LEG-274"
+        "LEG-274",
+        "LEG-502"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2313,7 +2316,14 @@
         "AUD-PUR-FAIL",
         "LEG-113",
         "LEG-122",
-        "LEG-129"
+        "LEG-129",
+        "LEG-494",
+        "LEG-495",
+        "LEG-496",
+        "LEG-497",
+        "LEG-498",
+        "LEG-499",
+        "LEG-500"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3935,7 +3945,8 @@
       "caseIds": [
         "LEG-377",
         "LEG-378",
-        "LEG-379"
+        "LEG-379",
+        "LEG-501"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3989,7 +4000,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-257",
-        "LEG-260"
+        "LEG-260",
+        "LEG-490"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4122,7 +4134,8 @@
         "LEG-258",
         "LEG-278",
         "LEG-279",
-        "LEG-293"
+        "LEG-293",
+        "LEG-503"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5840,7 +5853,8 @@
         "LEG-030",
         "LEG-051",
         "LEG-052",
-        "LEG-053"
+        "LEG-053",
+        "LEG-505"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5973,7 +5987,9 @@
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-STARTUP-INITIALIZE"
+        "AUD-STARTUP-INITIALIZE",
+        "LEG-504",
+        "LEG-506"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -19046,11 +19062,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "creates a warehouse balance and reads it back",
-      "functionIds": [],
+      "functionIds": [
+        "INV-021"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService and WarehouseInventoryRepository contract only. Creates a balance and reads it back directly. No inventory screen, filtering, or displayed balance workflow is exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-021",
+          "axis": "physical_reads_writes",
+          "metric": "Stock balance is written through applyDelta and retrieved by warehouse/store/product identity.",
+          "limit": "Direct service/repository evidence only; it does not establish inventory-screen coverage."
+        }
+      ]
     },
     {
       "id": "LEG-491",
@@ -19058,11 +19086,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "rejects negative balance when policy is disabled",
-      "functionIds": [],
+      "functionIds": [
+        "SET-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService negative-balance denial only, with the policy resolver injected in the test. Does not configure or reload StoreProfile policy and does not execute a sale workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SET-014",
+          "axis": "invalid_boundary",
+          "metric": "A negative stock result is rejected when the injected policy resolver returns disabled.",
+          "limit": "Policy-enforcement contract only; no settings persistence, sale flow, or cross-module rollback is established."
+        }
+      ]
     },
     {
       "id": "LEG-492",
@@ -19070,11 +19110,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "allows negative balance when policy is enabled",
-      "functionIds": [],
+      "functionIds": [
+        "SET-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService negative-balance allowance only, with the policy resolver injected in the test. Does not configure or reload StoreProfile policy and does not execute a sale workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SET-014",
+          "axis": "invalid_boundary",
+          "metric": "A negative stock result is accepted when the injected policy resolver returns enabled.",
+          "limit": "Policy-enforcement contract only; no settings persistence, sale flow, deficit settlement, or accounting effects are established."
+        }
+      ]
     },
     {
       "id": "LEG-493",
@@ -19086,7 +19138,10 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supporting SQLite identity/uniqueness contract only. It checks duplicate store/warehouse/product balance rows and does not exercise a unique registered user workflow.",
+      "mappingStatus": "SUPPORTING_ONLY",
+      "assertionMap": []
     },
     {
       "id": "LEG-494",
@@ -19094,11 +19149,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "rolls back the full transaction if sync queue insert fails",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService purchase-receipt transaction only. Injects sync_queue insertion failure and checks transactional rollback of stock-operation, movement, inventory, and sync-event rows. Does not execute purchase UI, invoice, payment, or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "failure_atomicity",
+          "metric": "Failure to insert the sync queue row rolls back the stock receipt transaction and its asserted rows.",
+          "limit": "Service transaction only; purchase document, settlement, and accounting workflow are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-495",
@@ -19106,11 +19173,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "does not apply the same idempotency key twice",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService idempotency contract for a purchase-receipt operation only. Does not execute purchase UI, invoice, payment, or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "Repeating a completed operation with the same idempotency key does not apply its stock effect twice.",
+          "limit": "Service idempotency only; distinct-payload conflicts and purchase/accounting workflow are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-496",
@@ -19118,11 +19197,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "duplicate movement idempotency key does not re-apply balance",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService duplicate movement-key contract in a purchase-receipt operation only. Does not execute purchase UI, invoice, payment, or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "A duplicate movement idempotency key does not add a second movement or re-apply its balance effect.",
+          "limit": "Movement-key behavior only; purchase/accounting workflow and conflicting payload policy are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-497",
@@ -19130,11 +19221,29 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "concurrent duplicate operations do not double-apply stock",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Concurrent duplicate StockTransactionService purchase-receipt calls only. Does not execute purchase UI, invoice, payment, or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "concurrency",
+          "metric": "Concurrent calls with the same operation identity produce at most one stock movement and one inventory row.",
+          "limit": "Service-level concurrency only; does not establish UI, invoice, or accounting concurrency behavior."
+        },
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "Concurrent duplicate calls do not double-apply the same stock operation.",
+          "limit": "Same-key replay only; altered payload and different-key conflicts are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-498",
@@ -19142,11 +19251,29 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "completed operation is replay-safe after reopening the database",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService purchase-receipt replay after closing and reopening one SQLite database. Does not exercise full application restart or purchase/accounting workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "restart",
+          "metric": "A completed receipt remains replay-safe after reopening the SQLite database.",
+          "limit": "Database reopen only; it does not cover native application startup, migration, or invoice/accounting restoration."
+        },
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "Replaying the same completed operation returns its existing movement identity without adding duplicate rows.",
+          "limit": "Same operation identity only; changed payload behavior is outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-499",
@@ -19154,11 +19281,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "pending stale operations can be recovered safely",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService recovery of a seeded stale pending purchase operation. The pending row is inserted directly for failure-state setup. Does not execute purchase UI or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "A stale pending operation can be resumed to completion without creating an extra operation identity.",
+          "limit": "Recovery contract only; process-crash timing and full purchase/accounting state are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-500",
@@ -19166,11 +19305,29 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "failed operations can be retried safely",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService failed purchase-receipt retry only. The test removes and restores sync_queue schema to inject the failure. Does not execute purchase UI, invoice, payment, or accounting posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-005",
+          "axis": "failure_atomicity",
+          "metric": "A failed receipt records failure state and does not report completion before the required queue schema is restored.",
+          "limit": "Service failure path only; broader purchase document and accounting rollback are outside this test."
+        },
+        {
+          "functionId": "PUR-005",
+          "axis": "retry_idempotency",
+          "metric": "Retrying the same failed operation after restoring the required queue schema completes that operation.",
+          "limit": "Same operation key only; altered payload and full purchase settlement behavior are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-501",
@@ -19178,11 +19335,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "records multiple movements under one movement group",
-      "functionIds": [],
+      "functionIds": [
+        "INV-018"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService transfer movement-group contract only. Records transfer-out and transfer-in movements under one group. Does not create, authorize, persist, or display a warehouse transfer order.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-018",
+          "axis": "normal",
+          "metric": "A transfer operation records one outbound and one inbound stock movement under the same movement-group identity.",
+          "limit": "Movement grouping only; transfer-order lifecycle, balance reconciliation across warehouses, and UI are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-502",
@@ -19190,11 +19359,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "creates reversals linked to the original movement",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-007"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService sale-return stock reversal contract only. Verifies reversal linkage and quantity against the original sale movement. Does not create a credit note, settle cash, or post return accounting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-007",
+          "axis": "reversal",
+          "metric": "The sale reversal points to the source movement and reverses its recorded stock quantity.",
+          "limit": "Stock-ledger reversal only; credit-note, batch-cost, customer-balance, cash, and journal effects are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-503",
@@ -19202,11 +19383,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "supports legacy and new stock movement JSON payloads",
-      "functionIds": [],
+      "functionIds": [
+        "INV-028"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockMovement model JSON compatibility only. Decodes a legacy payload and round-trips modern movement metadata. Does not query or render stock-movement history.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-028",
+          "axis": "normal",
+          "metric": "Legacy and modern stock-movement JSON payloads preserve the asserted identifiers and linkage fields.",
+          "limit": "Model serialization only; stock-history retrieval, sorting, filters, and UI are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-504",
@@ -19214,11 +19407,29 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "initialization is idempotent and keeps existing balances intact",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-010"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SQLite foundation initialization idempotency only. Repeats initializeFoundation and verifies an existing warehouse balance remains available. Does not execute full app startup orchestration.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "AUX-010",
+          "axis": "retry_idempotency",
+          "metric": "Repeated foundation initialization preserves an existing stock balance and does not duplicate its identity.",
+          "limit": "Database initializer only; application startup trigger inventory and other migrations remain outside this test."
+        },
+        {
+          "functionId": "AUX-010",
+          "axis": "physical_reads_writes",
+          "metric": "The existing balance remains readable after repeated foundation initialization.",
+          "limit": "Single-database persistence observation only; broader startup hydration and recovery are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-505",
@@ -19226,11 +19437,23 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "integrity checker reports mismatch without mutating data",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockTransactionService integrity-check contract only. Corrupts a disposable warehouse-inventory projection, verifies a mismatch is reported, and checks the checker leaves the projection unchanged. Does not invoke the maintenance health workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "AUX-003",
+          "axis": "physical_reads_writes",
+          "metric": "The stock integrity checker reports the mismatch without mutating the corrupted projection.",
+          "limit": "Stock projection checker only; maintenance UI, batch traceability, valuation-to-GL reconciliation, and repair are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-506",
@@ -19238,11 +19461,29 @@
       "path": "test/stock_transaction_phase0_test.dart",
       "definitionPath": "test/stock_transaction_phase0_test.dart",
       "selector": "migrates an old schema and keeps legacy stock movements readable",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-010"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SQLite foundation migration from the legacy stock_movements schema only. Verifies legacy movement readability and creation of current stock tables. Does not exercise full application startup or the separate products.stock retirement migration.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "AUX-010",
+          "axis": "normal",
+          "metric": "Foundation initialization upgrades the legacy stock-movement schema and leaves the legacy movement readable.",
+          "limit": "Schema migration only; startup orchestration, products.stock backfill, warehouse valuation, and sync are outside this test."
+        },
+        {
+          "functionId": "AUX-010",
+          "axis": "physical_reads_writes",
+          "metric": "Initialization creates current stock-operation and warehouse-inventory tables while preserving legacy movement readability.",
+          "limit": "SQLite schema observation only; business-document effects and broader migration reconciliation are outside this test."
+        }
+      ]
     },
     {
       "id": "LEG-507",
