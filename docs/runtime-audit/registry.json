@@ -21302,6 +21302,21 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-PRICE-LIST",
+      "path": "test/runtime_audit_sale_price_list_test.dart",
+      "selector": "sale price selector applies retail and wholesale tiers to the current cart",
+      "functionIds": [
+        "PRD-013",
+        "PRD-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Flutter widget test with an isolated SQLite-backed store, three independently seeded sale-price lists, UI selection of wholesale, bulk wholesale, and retail, and verification that the current sale-cart line reprices to each configured amount. Posting an invoice, cross-currency overrides, customer-specific policy, and Windows hardware interaction remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
