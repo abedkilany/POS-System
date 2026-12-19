@@ -21274,6 +21274,19 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-OPEN-DRAWER-ARITHMETIC",
+      "path": "test/runtime_audit_open_drawer_report_test.dart",
+      "selector": "open drawer report separates session movements and excludes deleted or closed rows",
+      "functionIds": [
+        "RPT-022"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report fixture creates three drawer sessions, seeds independent inflow/outflow rows across two sessions, marks one transaction deleted and one session closed, and checks drawer identity, opening amount, session-only net ledger total, persisted balance, and filtering. It does not verify rendered table layout, branch permissions, or live cash workflow reconciliation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
