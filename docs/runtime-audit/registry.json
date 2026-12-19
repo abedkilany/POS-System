@@ -5096,8 +5096,15 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-528",
+        "LEG-577",
+        "LEG-579",
+        "LEG-585",
+        "LEG-587",
+        "AUD-SYNC-CLIENT-CONNECT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-014",
@@ -5111,8 +5118,18 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-578",
+        "LEG-579",
+        "LEG-586",
+        "LEG-587",
+        "LEG-240",
+        "LEG-241",
+        "LEG-242",
+        "LEG-243",
+        "AUD-SYNC-CLIENT-CONNECT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-015",
@@ -5126,8 +5143,13 @@
       "originalMask": "gpppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-582",
+        "LEG-583",
+        "LEG-263",
+        "AUD-SYNC-NOW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-016",
@@ -5141,8 +5163,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-TEST-CONNECTION"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-017",
@@ -5171,8 +5195,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-357",
+        "AUD-SYNC-HOST-TRANSFER-REQUEST"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-019",
@@ -5186,8 +5213,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-357",
+        "AUD-SYNC-HOST-TRANSFER-APPROVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-020",
@@ -5201,8 +5231,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-357",
+        "AUD-SYNC-HOST-TRANSFER-ACTIVATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-021",
@@ -5218,8 +5251,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-LAN-PAIRING-CODE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-022",
@@ -5235,8 +5270,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-DIRECT-PAIRING-CODE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-023",
@@ -5252,8 +5289,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-CLEAR-PENDING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-024",
@@ -5521,8 +5560,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-SETTINGS-SAVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-041",
@@ -14680,7 +14721,9 @@
       "path": "test/direct_snapshot_historical_integrity_regression_test.dart",
       "definitionPath": "test/direct_snapshot_historical_integrity_regression_test.dart",
       "selector": "Direct bootstrap uses the same snapshot acceptance policy as LAN",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -14692,7 +14735,9 @@
       "path": "test/direct_transport_foundation_test.dart",
       "definitionPath": "test/direct_transport_foundation_test.dart",
       "selector": "recognizes direct as a supported unified transport kind",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -14704,7 +14749,9 @@
       "path": "test/direct_transport_foundation_test.dart",
       "definitionPath": "test/direct_transport_foundation_test.dart",
       "selector": "preserves direct as the selected device transport",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -14716,7 +14763,9 @@
       "path": "test/direct_transport_foundation_test.dart",
       "definitionPath": "test/direct_transport_foundation_test.dart",
       "selector": "keeps Direct bootstrap provisional until the initial snapshot completes",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -14978,7 +15027,8 @@
       "definitionPath": "test/lan_sync_transport_adapter_test.dart",
       "selector": "does not rebuild when the Host is offline",
       "functionIds": [
-        "SYS-006"
+        "SYS-006",
+        "SYS-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
@@ -16227,7 +16277,11 @@
       "path": "test/phase3_permission_enforcement_contract_test.dart",
       "definitionPath": "test/phase3_permission_enforcement_contract_test.dart",
       "selector": "high-risk sync actions have internal guards",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-020"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -18459,7 +18513,9 @@
       "path": "test/sync_and_permissions_test.dart",
       "definitionPath": "test/sync_and_permissions_test.dart",
       "selector": "connect to store can turn a native standalone device into a client",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19072,7 +19128,9 @@
       "path": "test/unified_pairing_lifecycle_test.dart",
       "definitionPath": "test/unified_pairing_lifecycle_test.dart",
       "selector": "validates same-store pairing claims consistently",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19084,7 +19142,9 @@
       "path": "test/unified_pairing_lifecycle_test.dart",
       "definitionPath": "test/unified_pairing_lifecycle_test.dart",
       "selector": "builds a normalized client identity for claimed pairing",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19096,7 +19156,10 @@
       "path": "test/unified_snapshot_transfer_test.dart",
       "definitionPath": "test/unified_snapshot_transfer_test.dart",
       "selector": "shared snapshot transfer validates and ACKs every chunk",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013",
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19132,7 +19195,9 @@
       "path": "test/unified_sync_engine_test.dart",
       "definitionPath": "test/unified_sync_engine_test.dart",
       "selector": "does not rebuild when pull fails because the Host is offline",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-015"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19145,7 +19210,8 @@
       "definitionPath": "test/unified_sync_engine_test.dart",
       "selector": "still rebuilds when the pull reports a missing snapshot",
       "functionIds": [
-        "SYS-006"
+        "SYS-006",
+        "SYS-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
@@ -19170,7 +19236,9 @@
       "path": "test/unified_sync_policy_test.dart",
       "definitionPath": "test/unified_sync_policy_test.dart",
       "selector": "allows LAN only for a configured Host or the active LAN client",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19182,7 +19250,9 @@
       "path": "test/unified_sync_policy_test.dart",
       "definitionPath": "test/unified_sync_policy_test.dart",
       "selector": "allows Direct for a Host or the active Direct client",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19194,7 +19264,10 @@
       "path": "test/unified_sync_policy_test.dart",
       "definitionPath": "test/unified_sync_policy_test.dart",
       "selector": "gates Direct and LAN roles through shared policy",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013",
+        "SYS-014"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19482,6 +19555,137 @@
       ],
       "riskIds": [],
       "scope": "Maintenance source contract verifies permission-gated readiness assessment and rendering of overall readiness plus each check label. Dialog interaction and the underlying host/storage checks are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-CLIENT-CONNECT",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+      "functionIds": [
+        "SYS-013",
+        "SYS-014"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks both LAN and Direct pairing branches, permissions, target/identity validation, initial snapshot claim, and preservation of a previously active alternate transport. Existing cases cover identity normalization, same-store rejection, role policy, and chunk transfer. No live host/client connection is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-NOW",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "manual sync requires sync permission and routes to the active transport",
+      "functionIds": [
+        "SYS-015"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks sync-manage permission, active Direct/LAN routing, result failure propagation, and the no-mode state. LEG-263/582/583 exercise transport or engine offline and missing-snapshot results. UI interaction and a live peer remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-TEST-CONNECTION",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "connection testing dispatches by device role and active transport",
+      "functionIds": [
+        "SYS-016"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks Host paired-client testing and Direct/LAN client connection probes, including failure propagation and success feedback. Network endpoints and real control-plane responses are not exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-HOST-TRANSFER-REQUEST",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "host-transfer request reaches local sync state and configured Direct control plane",
+      "functionIds": [
+        "SYS-018"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks the local request and optional configured Direct control-plane request. LEG-357 verifies the AppStore permission guard. No server transaction or role change is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-HOST-TRANSFER-APPROVE",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "host-transfer approval validates permission and device ID before confirmed local and Direct approval",
+      "functionIds": [
+        "SYS-019"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks permission, nonblank target, confirmation, Direct approval result, local approval, and role transition. LEG-357 checks the service authorization guard. Control-plane behavior is not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-HOST-TRANSFER-ACTIVATE",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "host-transfer activation requires permission and updates both available authorities",
+      "functionIds": [
+        "SYS-020"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks permission, optional Direct activation, local activation, and Host status update. LEG-357 checks the service authorization guard. No actual transfer is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-LAN-PAIRING-CODE",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "LAN pairing-code generation requires an enabled Host and saves expiry state",
+      "functionIds": [
+        "SYS-021"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks sync permission, LAN Host/setup gates, pairing-code lifetime, failure handling, displayed token state, and persisted expiry. Pairing with a real client and code expiration timing remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-DIRECT-PAIRING-CODE",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "Direct pairing-code generation requires an enabled Host and persists code and expiration",
+      "functionIds": [
+        "SYS-022"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks permission, Direct plan/Host/server gates, code creation, persisted code and expiry, and visible state. Live control-plane issuance and expiry timing remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-CLEAR-PENDING",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "clearing invalid pending sync changes requires permission and confirmation and skips an empty queue",
+      "functionIds": [
+        "SYS-023"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks permission, empty-queue no-op, explicit confirmation, local-only clear call, and result message. Pending queue contents and synchronization with an actual peer are not exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-SETTINGS-SAVE",
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "saving sync settings persists role and transport only after permission and configuration checks",
+      "functionIds": [
+        "SYS-040"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract checks permission, Direct plan gate, Host/Client identity transport selection, required LAN/Direct configuration, persistence, and active-transport update. Settings widget interaction and restart persistence remain untested.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
