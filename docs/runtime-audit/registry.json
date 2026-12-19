@@ -5319,8 +5319,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DEVICE-SUSPEND"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-025",
@@ -5334,8 +5336,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DEVICE-REVOKE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-026",
@@ -5349,8 +5353,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DEVICE-PERMANENT-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-027",
@@ -5661,8 +5667,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-TRACE-CLEAR"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-044",
@@ -5676,8 +5684,10 @@
       "originalMask": "pp???gp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-LAN-REVOCATION-WIPE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-001",
@@ -20045,6 +20055,71 @@
       ],
       "riskIds": [],
       "scope": "Pure SQL-service validator checks for blocked DDL, allowed write-mode DML, and append-only audit-table protection. It does not execute SQL.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DEVICE-SUSPEND",
+      "path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "suspending and resuming a sync device require permission and preserve transport state",
+      "functionIds": [
+        "SYS-024"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract checks cover sync-management permission, local suspend/resume routing, configured Direct update, and the absence of cursor reset. No device or control-plane operation is invoked.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DEVICE-REVOKE",
+      "path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "device deletion confirms first, marks wipe pending, and revokes configured Direct access",
+      "functionIds": [
+        "SYS-025"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract checks cover permission, cancellation, wipe-pending state, optional Direct revocation, and refresh. No remote device is revoked.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DEVICE-PERMANENT-DELETE",
+      "path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "permanent device deletion confirms and removes local peer state before optional remote record deletion",
+      "functionIds": [
+        "SYS-026"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract checks cover confirmation, local registry/pairing/peer cleanup, tombstone marking, and optional Direct record deletion. No local device data or remote record is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-TRACE-CLEAR",
+      "path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "clearing sync trace preserves other diagnostics and the UI disables empty actions",
+      "functionIds": [
+        "SYS-043"
+      ],
+      "riskIds": [],
+      "scope": "In-memory service behavior confirms only SYNC_TRACE lines are removed while other diagnostics remain. Source contract checks that the UI disables copy/clear actions for an empty trace. No persistent data is touched.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-LAN-REVOCATION-WIPE",
+      "path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "LAN Host revocation wipe trigger is documented without invoking a reset",
+      "functionIds": [
+        "SYS-044"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the Host wipe flags/action, acknowledgement attempt, and local factory-reset call. It never invokes the reset and requires a future isolated disposable-profile behavioral test before acceptance.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
