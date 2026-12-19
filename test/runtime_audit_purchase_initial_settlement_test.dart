@@ -1,0 +1,240 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/purchase.dart';
+import 'package:ventio/models/purchase_item.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<void> _seedPurchaseProduct(AppStore store) async {
+  await store.catalog.addOrUpdateProduct(
+    support.phase5Product(
+      id: 'audit-initial-payment-product',
+      code: 'AUD-INITIAL-PAYMENT',
+      stock: 0,
+      price: 10,
+      cost: 4,
+    ),
+  );
+}
+
+Future<Purchase> _createPurchaseWithFailedInitialPayment(AppStore store) async {
+  final db = SqliteMigrationManager.database!;
+  const idempotencyKey = 'initial-payment:v1';
+  await db.customStatement('''
+    CREATE TEMP TRIGGER audit_fail_initial_purchase_payment
+    BEFORE INSERT ON payment_vouchers
+    BEGIN
+      SELECT RAISE(ABORT, 'audit injected initial payment failure');
+    END
+  ''');
+  try {
+    await expectLater(
+      store.commerce.createPurchase(
+        supplierId: 'audit-initial-payment-supplier',
+        supplierName: 'Audit supplier',
+        receiveNow: true,
+        paymentStatus: 'partial',
+        paymentMethod: 'Bank transfer',
+        paidAmount: 12,
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'audit-initial-payment-product',
+            productName: 'Coffee',
+            quantity: 10,
+            unitCost: 4,
+          ),
+        ],
+      ),
+      throwsA(anything),
+    );
+  } finally {
+    await db.customStatement(
+      'DROP TRIGGER IF EXISTS audit_fail_initial_purchase_payment',
+    );
+  }
+
+  final purchases = await BusinessSqliteStore.readPurchases(db);
+  expect(purchases, hasLength(1));
+  return purchases.single;
+}
+
+Future<int> _countRows(
+  String table, {
+  String where = '1 = 1',
+  List<Variable<Object>> variables = const <Variable<Object>>[],
+}) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM $table WHERE $where',
+    variables: variables,
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'failed initial payment leaves the posted purchase snapshot unpaid',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _seedPurchaseProduct(store);
+      final db = SqliteMigrationManager.database!;
+      final pending = await _createPurchaseWithFailedInitialPayment(store);
+
+      expect(pending.isReceived, isTrue);
+      expect(pending.paymentStatus, 'credit');
+      expect(pending.paidAmount, 0);
+      expect(pending.balanceDue, pending.subtotal);
+      expect(pending.postedSnapshot, isNotNull);
+      expect(pending.postedSnapshot!.paymentStatus, 'credit');
+      expect(pending.postedSnapshot!.totals.paid, 0);
+      expect(
+        pending.postedSnapshot!.totals.remaining,
+        pending.balanceDue,
+      );
+
+      expect(
+        await store.inventory.totalStockFromSqlite(
+          'audit-initial-payment-product',
+        ),
+        10,
+      );
+      expect(
+        await _countRows(
+          'journal_entries',
+          where: "reference_type = 'purchase' AND reference_id = ? "
+              "AND status = 'posted' AND deleted_at = ''",
+          variables: <Variable<Object>>[
+            Variable<String>(pending.id),
+          ],
+        ),
+        1,
+      );
+      expect(
+        await _countRows(
+          'payment_vouchers',
+          where: 'idempotency_key = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('initial-payment:v1'),
+          ],
+        ),
+        0,
+      );
+      expect(
+        await _countRows(
+          'payment_allocations',
+          where: "reference_type = 'purchase' AND reference_id = ? "
+              "AND deleted_at = '' AND status = 'active'",
+          variables: <Variable<Object>>[
+            Variable<String>(pending.id),
+          ],
+        ),
+        0,
+      );
+      expect(db, isNotNull);
+    },
+  );
+
+  test(
+    'failed initial settlement can be retried once with the same identity',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _seedPurchaseProduct(store);
+      final db = SqliteMigrationManager.database!;
+      final pending = await _createPurchaseWithFailedInitialPayment(store);
+      final idempotencyKey = '${pending.id}:initial-payment:v1';
+
+      await store.commerce.settlePurchasePayment(
+        purchaseId: pending.id,
+        amount: 12,
+        paymentMethod: 'Bank transfer',
+        notes: 'Retry initial payment after injected failure',
+        idempotencyKey: idempotencyKey,
+        date: DateTime.utc(2026, 12, 20),
+      );
+
+      var persisted = await BusinessSqliteStore.readPurchases(db);
+      expect(persisted, hasLength(1));
+      expect(persisted.single.paymentStatus, 'partial');
+      expect(persisted.single.paidAmount, 12);
+      expect(persisted.single.balanceDue, 28);
+      expect(persisted.single.postedSnapshot!.totals.paid, 12);
+      expect(persisted.single.postedSnapshot!.paymentStatus, 'partial');
+
+      final voucherRows = await db.customSelect(
+        'SELECT id FROM payment_vouchers WHERE idempotency_key = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(idempotencyKey),
+        ],
+      ).get();
+      expect(voucherRows, hasLength(1));
+      final voucherId = voucherRows.single.read<String>('id');
+
+      await store.commerce.settlePurchasePayment(
+        purchaseId: pending.id,
+        amount: 12,
+        paymentMethod: 'Bank transfer',
+        notes: 'Retry initial payment after injected failure',
+        idempotencyKey: idempotencyKey,
+        date: DateTime.utc(2026, 12, 20),
+      );
+
+      persisted = await BusinessSqliteStore.readPurchases(db);
+      expect(persisted, hasLength(1));
+      expect(persisted.single.paymentStatus, 'partial');
+      expect(persisted.single.paidAmount, 12);
+      expect(await store.inventory.totalStockFromSqlite(
+        'audit-initial-payment-product',
+      ), 10);
+      expect(
+        await _countRows(
+          'payment_vouchers',
+          where: 'idempotency_key = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(idempotencyKey),
+          ],
+        ),
+        1,
+      );
+      expect(
+        await _countRows(
+          'payment_allocations',
+          where: "voucher_type = 'payment' AND voucher_id = ? "
+              "AND reference_type = 'purchase' AND reference_id = ? "
+              "AND allocation_kind = 'allocation' AND status = 'active' "
+              "AND deleted_at = ''",
+          variables: <Variable<Object>>[
+            Variable<String>(voucherId),
+            Variable<String>(pending.id),
+          ],
+        ),
+        1,
+      );
+      expect(
+        await _countRows(
+          'journal_entries',
+          where: "reference_type = 'payment_voucher' AND reference_id = ? "
+              "AND status = 'posted' AND deleted_at = ''",
+          variables: <Variable<Object>>[
+            Variable<String>(voucherId),
+          ],
+        ),
+        1,
+      );
+      expect(
+        await _countRows(
+          'journal_entries',
+          where: "reference_type = 'purchase' AND reference_id = ? "
+              "AND status = 'posted' AND deleted_at = ''",
+          variables: <Variable<Object>>[
+            Variable<String>(pending.id),
+          ],
+        ),
+        1,
+      );
+    },
+  );
+}
