@@ -3049,5 +3049,128 @@
         "AUD-INV-COSTING-SETTINGS"
       ]
     }
+  ],
+  "manufacturingAndReportPrinting": [
+    {
+      "functionId": "MFG-006",
+      "subject": "Edit open manufacturing order",
+      "variants": [
+        "in-progress order",
+        "completed or reversed order",
+        "missing permission",
+        "recipe/quantity/warehouse/note changes"
+      ],
+      "oracle": "Eligible open order edits update the selected recipe, quantity, warehouses, and notes; posted/completed orders are rejected by this path.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-OPEN-EDIT"
+      ]
+    },
+    {
+      "functionId": "MFG-011",
+      "subject": "Print bill of materials",
+      "variants": [
+        "selected recipe",
+        "fresh estimated snapshot",
+        "PDF error"
+      ],
+      "oracle": "Print service receives the selected BOM snapshot, store profile, and locale.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-BOM-PRINT"
+      ]
+    },
+    {
+      "functionId": "MFG-012",
+      "subject": "Print selected manufacturing orders",
+      "variants": [
+        "no selection",
+        "visible selected orders",
+        "recipe details included",
+        "dialog canceled"
+      ],
+      "oracle": "Only selected visible orders are sent to print with the chosen BOM-detail option.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-SELECTED-PRINT"
+      ]
+    },
+    {
+      "functionId": "MFG-013",
+      "subject": "View manufacturing order details",
+      "variants": [
+        "in-progress order",
+        "completed order",
+        "matching BOM",
+        "deleted or missing BOM"
+      ],
+      "oracle": "Details show saved order, warehouse and cost fields, plus recipe details when the BOM is available.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-ORDER-DETAILS"
+      ]
+    },
+    {
+      "functionId": "MFG-014",
+      "subject": "Add recipe component",
+      "variants": [
+        "new recipe",
+        "existing recipe",
+        "valid component",
+        "invalid or duplicate component"
+      ],
+      "oracle": "Added product and quantity rows stay aligned and the saved BOM reflects the component set.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-RECIPE-ADD",
+        "LEG-043"
+      ]
+    },
+    {
+      "functionId": "MFG-015",
+      "subject": "Remove recipe component",
+      "variants": [
+        "multiple components",
+        "last remaining component",
+        "save after removal"
+      ],
+      "oracle": "Removing a component removes its matching quantity control and the persisted BOM omits the removed component.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-RECIPE-REMOVE",
+        "LEG-043"
+      ]
+    },
+    {
+      "functionId": "RPT-018",
+      "subject": "Print operational summary",
+      "variants": [
+        "daily totals",
+        "monthly totals",
+        "profit and expenses",
+        "inventory and cash metrics"
+      ],
+      "oracle": "PDF service receives the operational summary values currently displayed, with report identity and locale.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-OPERATIONAL-PRINT"
+      ]
+    },
+    {
+      "functionId": "RPT-019",
+      "subject": "Print selected accounting report",
+      "variants": [
+        "trial balance",
+        "income statement",
+        "balance sheet",
+        "selected period",
+        "PDF layout failure"
+      ],
+      "oracle": "The active accounting report page is captured and routed through accounting print settings using its title.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-ACCOUNTING-PRINT"
+      ]
+    }
   ]
 }
