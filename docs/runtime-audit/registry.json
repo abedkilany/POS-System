@@ -6270,8 +6270,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-LOG-VIEW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-037",
@@ -6287,8 +6289,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-REPORT-COPY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-038",
@@ -6304,8 +6308,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-DISPLAY-EXPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-039",
@@ -6321,8 +6327,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-ALL-EXPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-040",
@@ -6338,8 +6346,10 @@
       "originalMask": "pppppp??",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-LOG-CLEANUP"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-041",
@@ -6355,8 +6365,10 @@
       "originalMask": "pppppp??",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-LOG-CLEAR"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-042",
@@ -6372,8 +6384,10 @@
       "originalMask": "pppp?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-AUDIT-VERIFY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-043",
@@ -6389,8 +6403,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-STARTUP-COPY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-044",
@@ -6406,8 +6422,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAG-STARTUP-SAVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-045",
@@ -20120,6 +20138,123 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of the Host wipe flags/action, acknowledgement attempt, and local factory-reset call. It never invokes the reset and requires a future isolated disposable-profile behavioral test before acceptance.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-LOG-VIEW",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "diagnostics refresh applies filters and clears loading after both log queries",
+      "functionIds": [
+        "AUX-036"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of refresh filters, query limits, loaded app/audit rows, loading lifecycle, and mounted guard. It does not query a logger or render the diagnostics UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-REPORT-COPY",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "copying diagnostics report builds content and reports clipboard completion",
+      "functionIds": [
+        "AUX-037"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of report builder routing, clipboard payload, mounted guard, and success feedback. Clipboard is not accessed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-DISPLAY-EXPORT",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "displayed diagnostics export uses active filters and only the loaded rows",
+      "functionIds": [
+        "AUX-038"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of selected filters/current loaded rows, JSON filename, save dialog parameters, and completion feedback. No file is generated.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-ALL-EXPORT",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "all diagnostics export fetches the full matching dataset and report metadata",
+      "functionIds": [
+        "AUX-039"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the larger fetch limit, matching filters, health summary, counts, local database keys, and save routing. No logger query or file output occurs.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-LOG-CLEANUP",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "old technical log cleanup refreshes and reports the cleanup result",
+      "functionIds": [
+        "AUX-040"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the cleanup service call, refresh, 14-day policy display, and deletion count feedback. No logs are deleted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-LOG-CLEAR",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "clearing technical logs passes the important-log policy and refreshes",
+      "functionIds": [
+        "AUX-041"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of includeImportant forwarding, refresh, and distinct feedback. No logger deletion is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-AUDIT-VERIFY",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "audit integrity verification reports valid and invalid chain results",
+      "functionIds": [
+        "AUX-042"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the verifier call and success/failure feedback fields. The audit chain is not read or changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-STARTUP-COPY",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "startup timing report copy routes generated text through clipboard",
+      "functionIds": [
+        "AUX-043"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of report generation, clipboard routing, mounted guard, and success feedback. Clipboard is not accessed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAG-STARTUP-SAVE",
+      "path": "test/runtime_audit_diagnostics_tools_test.dart",
+      "selector": "startup timing report save handles cancellation and confirms success",
+      "functionIds": [
+        "AUX-044"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of save service routing, null/empty cancellation handling, path feedback, and no-save message. No file is saved.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
