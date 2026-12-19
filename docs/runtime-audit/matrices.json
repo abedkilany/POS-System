@@ -3685,5 +3685,160 @@
         "AUD-BACKUP-DRIVE-LINK"
       ]
     }
+  ],
+  "databaseTools": [
+    {
+      "functionId": "SYS-009",
+      "subject": "Database tool access and view routing",
+      "variants": [
+        "permission denied",
+        "locked view",
+        "table/structure/data/SQL subviews",
+        "table selection resets search, page, and row selection"
+      ],
+      "oracle": "The page enforces access and routes the selected subview; table selection resets query and selection state. Native widget interaction and persistence remain untested.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-TOOLS-ROUTE"
+      ]
+    },
+    {
+      "functionId": "SYS-010",
+      "subject": "SQL result export",
+      "variants": [
+        "empty and nonempty query results",
+        "JSON, CSV, and XLSX formats",
+        "ordered union of result columns",
+        "export error"
+      ],
+      "oracle": "Only nonempty query rows are exportable in the three supported formats, with stable column ordering and surfaced failures. Generated file bytes and native save dialogs remain untested.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-SQL-EXPORT"
+      ]
+    },
+    {
+      "functionId": "SYS-011",
+      "subject": "Database cell edit",
+      "variants": [
+        "cancel edit",
+        "typed-value coercion",
+        "authorization and re-authentication",
+        "audit and refresh"
+      ],
+      "oracle": "A saved edit is coerced to the existing value type and reaches guarded storage only after save. This source contract does not perform a write.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-CELL-EDIT"
+      ]
+    },
+    {
+      "functionId": "SYS-012",
+      "subject": "Delete selected database rows",
+      "variants": [
+        "permission denial",
+        "confirmation cancelled",
+        "selected versus unselected rows",
+        "guarded storage"
+      ],
+      "oracle": "Only selected rows are removed after confirmation and the guarded storage path is used. This source contract does not perform a write.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-ROW-DELETE"
+      ]
+    },
+    {
+      "functionId": "SYS-034",
+      "subject": "Browse database table structure and data",
+      "variants": [
+        "key reload and sorting",
+        "typed structure columns",
+        "paginated data rows",
+        "selection reset"
+      ],
+      "oracle": "The browser reloads available keys and exposes structure and paginated rows with reset selection state. No live database is read.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-BROWSE"
+      ]
+    },
+    {
+      "functionId": "SYS-035",
+      "subject": "Run read-only SQL query",
+      "variants": [
+        "SELECT, WITH, and EXPLAIN classification",
+        "write rejection in read-only mode",
+        "quoted semicolons in statement splitting"
+      ],
+      "oracle": "Pure SQL helpers classify read-only statements and split quoted SQL text. No query is executed against a database.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-SQL-READ",
+        "AUD-DB-SQL-SPLIT"
+      ]
+    },
+    {
+      "functionId": "SYS-036",
+      "subject": "Execute SQL in isolated write mode",
+      "variants": [
+        "write-mode permission and re-authentication",
+        "explicit confirmation and cancellation",
+        "transaction and audit routing",
+        "block destructive commands",
+        "append-only audit-table protection"
+      ],
+      "oracle": "Page source guards and pure SQL validation are covered. The legacy declaration LEG-368 covers only generic mutation re-authentication and the audit-table rule. No write script is executed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-SQL-WRITE",
+        "AUD-DB-SQL-VALIDATE",
+        "LEG-368"
+      ]
+    },
+    {
+      "functionId": "SYS-037",
+      "subject": "Add database record",
+      "variants": [
+        "new-row defaults and generated ID",
+        "metadata-column filtering",
+        "typed values",
+        "save cancellation and guarded storage"
+      ],
+      "oracle": "The source contract checks add-row preparation and guarded persistence without performing a database mutation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-ROW-ADD"
+      ]
+    },
+    {
+      "functionId": "SYS-038",
+      "subject": "Edit raw JSON database value",
+      "variants": [
+        "valid JSON",
+        "malformed JSON",
+        "save cancellation",
+        "authorization and audit"
+      ],
+      "oracle": "The source contract checks JSON validation before guarded storage without performing a database mutation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-RAW-EDIT"
+      ]
+    },
+    {
+      "functionId": "SYS-039",
+      "subject": "Delete selected database key",
+      "variants": [
+        "permission denial",
+        "confirmation cancellation",
+        "reauthentication",
+        "audit, refresh, and reload"
+      ],
+      "oracle": "The source contract checks the protected delete path without performing a database mutation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-KEY-DELETE"
+      ]
+    }
   ]
 }
