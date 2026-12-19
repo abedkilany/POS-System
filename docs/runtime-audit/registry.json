@@ -3096,8 +3096,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-CASHLOC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-009",
@@ -3111,8 +3113,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-OPENBAL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-010",
@@ -3126,8 +3130,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-PAYMENT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-011",
@@ -3141,8 +3147,10 @@
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-CHEQUE-CREATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-012",
@@ -3156,8 +3164,10 @@
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-CHEQUE-SETTLE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-013",
@@ -3171,8 +3181,10 @@
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-CHEQUE-BOUNCE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-014",
@@ -3186,8 +3198,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-PERIOD-CLOSE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-015",
@@ -3201,8 +3215,10 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-MASTERDATA"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-016",
@@ -3296,8 +3312,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-PERIOD-CREATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-021",
@@ -3313,8 +3331,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-MASTERDATA"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-022",
@@ -3330,8 +3350,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACC-MASTERDATA"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-001",
@@ -17547,6 +17569,125 @@
       "selector": "VentioApp builds without crashing",
       "functionIds": [],
       "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CASHLOC",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cash location creation links a ledger account and replaces defaults only within its type",
+      "functionIds": [
+        "ACC-008"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies auto-created ledger account, normalized name, one default per location type, and blank-name rejection. Cash-location UI, device binding, permission denial, and cross-store behavior remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-OPENBAL",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "opening balance posts a balanced owner-capital entry once and updates the cash location",
+      "functionIds": [
+        "ACC-009"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies asset-side debit, owner-capital credit, location balance, duplicate guard, and non-positive amount guard. UI, permission denial, and concurrency remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PAYMENT",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "payment account default is exclusive per payment type",
+      "functionIds": [
+        "ACC-010"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies account linkage and default replacement scoped by payment type. UI, permission denial, deactivation, and historical use remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CHEQUE-CREATE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
+      "functionIds": [
+        "ACC-011"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies issued direction, party/bank/date/amount/scope fields, pending status, and non-positive amount rejection. UI and settlement accounting policy are separate.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CHEQUE-SETTLE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "settling a cheque changes only a pending cheque and is safe to retry",
+      "functionIds": [
+        "ACC-012"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies pending-to-cleared transition, retry no-op, and rejection of a later bounce by state. UI confirmation and bank reconciliation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CHEQUE-BOUNCE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "bouncing a cheque records the reason once and prevents a later settlement",
+      "functionIds": [
+        "ACC-013"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies pending-to-bounced transition, reason persistence, retry no-op, and rejection of later settlement by state. UI confirmation and bank reconciliation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-MASTERDATA",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "functionIds": [
+        "ACC-015",
+        "ACC-021",
+        "ACC-022"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies the allowlisted cost-center and branch tables, code/name normalization, active state, and unsupported-table rejection. Rendered dialog confirmation and permission denial remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-CREATE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
+      "functionIds": [
+        "ACC-020"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies normalized name, open status, UTC date bounds, and store/branch ownership. Dialog validation and overlapping-period policy are not implemented in the current service contract.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-CLOSE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "period close rejects an unbalanced trial balance and is retryable after correction",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path simulates corrupted unbalanced journal data, verifies close rejection without status change, correction, successful close, repeat-close no-op, and missing-period no-op. Date-bounded period closure and permission UI remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
