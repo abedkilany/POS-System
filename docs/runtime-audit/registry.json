@@ -5837,8 +5837,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ACCOUNT-OVERVIEW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-009",
@@ -6003,8 +6005,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DIAGNOSTIC-REPORT-EXPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-018",
@@ -6239,8 +6243,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUPPLIER-DIRECT-TRACE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-031",
@@ -20874,6 +20880,45 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of provider-specific consent persistence, optimistic state, and revert on failure. No consent value is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACCOUNT-OVERVIEW",
+      "path": "test/runtime_audit_account_diagnostics_test.dart",
+      "selector": "store account overview and settings show cached identity and plan fields",
+      "functionIds": [
+        "AUX-008"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of account overview and settings identity, plan, trial, device-limit and account fields plus route selection. No account is fetched, recovered, or changed. Widget rendering and responsive behavior remain unverified.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DIAGNOSTIC-REPORT-EXPORT",
+      "path": "test/runtime_audit_account_diagnostics_test.dart",
+      "selector": "diagnostic report export uses the current summary and reports save outcomes",
+      "functionIds": [
+        "AUX-017"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of summary guard, diagnostic report source, timestamped JSON filename, save/cancel feedback and error path. No report is generated or written.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUPPLIER-DIRECT-TRACE",
+      "path": "test/runtime_audit_account_diagnostics_test.dart",
+      "selector": "Direct supplier save displays and copies the current synchronization trace",
+      "functionIds": [
+        "AUX-030"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of supplier permission, Direct-mode trace reset and post-save dialog, selectable trace and copy action. No supplier is saved and no network, sync log, or clipboard is changed.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
