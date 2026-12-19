@@ -85,7 +85,7 @@ void main() {
       _expectSourceContracts(source, [
         'Future<void> _showOrderDetails(ManufacturingOrder order)',
         'candidate.id == order.bomId',
-        "_orderDetailRow('Order number',",
+        "_orderDetailRow('رقم الأمر', 'Order number',",
         'order.outputProductName',
         'order.rawMaterialsWarehouseName',
         'order.finishedGoodsWarehouseName',
