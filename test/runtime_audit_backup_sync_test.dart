@@ -54,7 +54,7 @@ void main() {
   );
 
   test(
-    'manual local backup saves changed settings before creating an encrypted backup',
+    'manual local backup saves changed settings before creating a backup',
     () {
       final source =
           _library('lib/features/settings/settings_page_backup_widgets.dart');
