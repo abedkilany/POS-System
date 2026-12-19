@@ -9918,20 +9918,33 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-STATE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-STATE",
+            "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
@@ -9942,8 +9955,12 @@
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-STATE"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -10372,8 +10389,12 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -10384,8 +10405,12 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
