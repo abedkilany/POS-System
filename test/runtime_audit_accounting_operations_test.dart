@@ -64,10 +64,7 @@ void main() {
     db = await _openDb();
   });
 
-  tearDown(() async {
-    await SqliteMigrationManager.resetForTesting();
-    await db.close();
-  });
+  tearDown(SqliteMigrationManager.resetForTesting);
 
   test(
     'cash location creation links a ledger account and replaces defaults only within its type',
@@ -151,7 +148,7 @@ void main() {
       );
 
       final location = await db.customSelect(
-        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        'SELECT current_balance, account_id FROM cash_locations WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(locationId)],
       ).getSingle();
       expect((location.data['current_balance'] as num).toDouble(), 125.5);
@@ -183,11 +180,12 @@ void main() {
       expect(totalDebit, 125.5);
       expect(totalCredit, 125.5);
       expect(
-        lines.any(
-          (row) =>
-              row.data['account_id'] == location.data['current_balance'],
-        ),
-        isFalse,
+        lines.any((row) => row.data['account_id'] == location.data['account_id']),
+        isTrue,
+      );
+      expect(
+        lines.any((row) => row.data['credit'] == 125.5),
+        isTrue,
       );
 
       await expectLater(
