@@ -135,6 +135,68 @@ Future<(double?, Object?)> _attemptConcurrentRefund(
   }
 }
 
+
+Future<(AppStore, String)> _seedDiscountedReturnSale() async {
+  final store = await support.readyPhase5SqliteStore();
+  await store.catalog.addOrUpdateProduct(support.phase5Product(
+    id: 'audit-return-discount-first',
+    code: 'AUD-RETURN-DISC-1',
+    stock: 0,
+    price: 10,
+    cost: 4,
+  ));
+  await store.catalog.addOrUpdateProduct(support.phase5Product(
+    id: 'audit-return-discount-second',
+    code: 'AUD-RETURN-DISC-2',
+    stock: 0,
+    price: 20,
+    cost: 6,
+  ));
+  await store.commerce.createPurchase(
+    supplierId: 'audit-return-discount-supplier',
+    supplierName: 'Audit return discount supplier',
+    receiveNow: true,
+    paymentMethod: 'Credit',
+    paymentStatus: 'credit',
+    items: const <PurchaseItem>[
+      PurchaseItem(
+        productId: 'audit-return-discount-first',
+        productName: 'First item',
+        quantity: 5,
+        unitCost: 4,
+      ),
+      PurchaseItem(
+        productId: 'audit-return-discount-second',
+        productName: 'Second item',
+        quantity: 5,
+        unitCost: 6,
+      ),
+    ],
+  );
+  final sale = await store.commerce.createSale(
+    customerId: 'audit-return-discount-customer',
+    customerName: 'Audit return discount customer',
+    paymentMethod: 'Credit',
+    paymentStatus: 'credit',
+    discount: 3,
+    items: const <SaleItem>[
+      SaleItem(
+        productId: 'audit-return-discount-first',
+        productName: 'First item',
+        quantity: 1,
+        unitPrice: 10,
+      ),
+      SaleItem(
+        productId: 'audit-return-discount-second',
+        productName: 'Second item',
+        quantity: 1,
+        unitPrice: 20,
+      ),
+    ],
+  );
+  return (store, sale.id);
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -345,6 +407,64 @@ void main() {
           'audit-return-cash-customer',
         ),
         closeTo(0, 0.0001),
+      );
+    },
+  );
+
+  test(
+    'partial return allocates invoice discount proportionally and keeps original cost',
+    () async {
+      final (store, saleId) = await _seedDiscountedReturnSale();
+      final returned = await store.commerce.returnSale(
+        saleId,
+        returnedQuantities: const <String, double>{
+          'audit-return-discount-second': 1,
+        },
+      );
+
+      expect(returned.items, hasLength(1));
+      expect(returned.items.single.productId, 'audit-return-discount-second');
+      expect(returned.items.single.batchAllocations.single.unitCost, 6);
+      expect(returned.amount, closeTo(18, 0.0001));
+      expect(
+        await store.inventory.totalStockFromSqlite(
+          'audit-return-discount-first',
+        ),
+        4,
+      );
+      expect(
+        await store.inventory.totalStockFromSqlite(
+          'audit-return-discount-second',
+        ),
+        5,
+      );
+
+      final returnLines = await _journalLines('sale_return', returned.id);
+      final receivables =
+          await AccountingService.resolveAccountRole('accounts_receivable');
+      final salesReturns =
+          await AccountingService.resolveAccountRole('sales_returns');
+      final salesTax =
+          await AccountingService.resolveAccountRole('sales_tax');
+      final cogs = await AccountingService.resolveAccountRole('cogs');
+      final inventory =
+          await AccountingService.resolveAccountRole('inventory_merchandise');
+      expect(
+        _amount(returnLines, salesReturns, 'debit') +
+            _amount(returnLines, salesTax, 'debit'),
+        closeTo(18, 0.0001),
+      );
+      expect(_amount(returnLines, receivables, 'credit'), closeTo(18, 0.0001));
+      expect(_amount(returnLines, inventory, 'debit'), closeTo(6, 0.0001));
+      expect(_amount(returnLines, cogs, 'credit'), closeTo(6, 0.0001));
+
+      await store.accounting.refreshFromSqlite();
+      expect(
+        store.accounting.accountBalance(
+          'customer',
+          'audit-return-discount-customer',
+        ),
+        closeTo(9, 0.0001),
       );
     },
   );
