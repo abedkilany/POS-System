@@ -471,44 +471,6 @@
       ]
     },
     {
-      "functionId": "PRD-020",
-      "subject": "Supplier price",
-      "variants": [
-        "new",
-        "update",
-        "unit/currency",
-        "receipt"
-      ],
-      "oracle": "quoted vs actual purchase cost",
-      "status": "PLANNED",
-      "caseIds": []
-    },
-    {
-      "functionId": "PRD-026",
-      "subject": "Extra sale unit",
-      "variants": [
-        "valid conversion",
-        "invalid",
-        "barcode/list price",
-        "fractional qty"
-      ],
-      "oracle": "base quantity and revenue/COGS",
-      "status": "PLANNED",
-      "caseIds": []
-    },
-    {
-      "functionId": "PRD-027",
-      "subject": "Remove sale unit",
-      "variants": [
-        "unused/used",
-        "held cart",
-        "posted invoice"
-      ],
-      "oracle": "history preserved and correct guard",
-      "status": "PLANNED",
-      "caseIds": []
-    },
-    {
       "functionId": "ACC-005",
       "subject": "Account roles",
       "variants": [
@@ -1968,6 +1930,230 @@
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
+    }
+  ],
+  "productCatalogPricing": [
+    {
+      "functionId": "PRD-005",
+      "subject": "Category edit",
+      "variants": [
+        "rename used",
+        "duplicate name",
+        "blank names"
+      ],
+      "oracle": "catalog record update and linked product reference",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-008",
+      "subject": "Brand edit",
+      "variants": [
+        "rename used",
+        "duplicate name",
+        "blank names"
+      ],
+      "oracle": "brand update and linked product reference",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-009",
+      "subject": "Brand replacement or deletion",
+      "variants": [
+        "used",
+        "unused",
+        "replacement"
+      ],
+      "oracle": "currently unsupported at UI and domain boundaries",
+      "status": "BLOCKED",
+      "caseIds": [
+        "AUD-PRD-BRAND-DELETE",
+        "AUD-PRD-CATALOG-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-011",
+      "subject": "Unit edit",
+      "variants": [
+        "rename used",
+        "duplicate name",
+        "blank names"
+      ],
+      "oracle": "unit update and linked product reference",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-012",
+      "subject": "Category and unit replacement/deletion",
+      "variants": [
+        "used with replacement",
+        "used without replacement",
+        "unused",
+        "last active item"
+      ],
+      "oracle": "product references are updated before catalog soft deletion",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-CATALOG-DELETE",
+        "AUD-PRD-CATALOG-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-019",
+      "subject": "Product cost snapshot",
+      "variants": [
+        "stocked warehouse",
+        "empty warehouse",
+        "multiple batches",
+        "latest purchase",
+        "deficit rows"
+      ],
+      "oracle": "inventory quantity, batch valuation, last purchase cost, and reference cost",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-COST-SNAPSHOT",
+        "AUD-PRD-COST-SNAPSHOT-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-020",
+      "subject": "Supplier product price",
+      "variants": [
+        "create",
+        "same-record update",
+        "currency",
+        "preferred supplier",
+        "history",
+        "purchase confirmation"
+      ],
+      "oracle": "normalized price, version, history, preference, and actual purchase comparison",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-SUPPLIER-PRICE",
+        "AUD-PRD-SUPPLIER-PRICE-VALIDATION",
+        "AUD-PRD-SUPPLIER-PRICE-UI",
+        "AUD-PRD-PURCHASE-PRICE-PROMPT"
+      ]
+    },
+    {
+      "functionId": "PRD-021",
+      "subject": "Supplier product price deletion",
+      "variants": [
+        "used price",
+        "missing price",
+        "draft removal",
+        "persisted soft deletion"
+      ],
+      "oracle": "removed price is hidden and deletion state is persisted",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-SUPPLIER-PRICE",
+        "AUD-PRD-SUPPLIER-PRICE-UI"
+      ]
+    },
+    {
+      "functionId": "PRD-022",
+      "subject": "Purchase price history and comparison",
+      "variants": [
+        "multiple suppliers",
+        "multiple receipts",
+        "canceled purchase",
+        "draft policy",
+        "currency"
+      ],
+      "oracle": "latest eligible receipt per supplier and ascending comparison",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-PURCHASE-INSIGHTS"
+      ]
+    },
+    {
+      "functionId": "PRD-023",
+      "subject": "Print price list",
+      "variants": [
+        "empty product set",
+        "one through eight fields",
+        "more than eight fields",
+        "Arabic output",
+        "printer failure"
+      ],
+      "oracle": "selected data fields and generated PDF content",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-PRICE-LIST"
+      ]
+    },
+    {
+      "functionId": "PRD-024",
+      "subject": "Add product to sales quick grid",
+      "variants": [
+        "new slot",
+        "duplicate",
+        "full page",
+        "malformed storage",
+        "localized label"
+      ],
+      "oracle": "one persistent product slot with bounded label",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-QUICK-GRID"
+      ]
+    },
+    {
+      "functionId": "PRD-025",
+      "subject": "Import supplier prices from CSV",
+      "variants": [
+        "valid rows",
+        "unknown supplier",
+        "negative cost",
+        "quoted comma",
+        "BOM and encoding"
+      ],
+      "oracle": "only valid supplier rows are saved with exact parsed metadata",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-CSV-IMPORT"
+      ]
+    },
+    {
+      "functionId": "PRD-026",
+      "subject": "Add extra sale unit",
+      "variants": [
+        "positive conversion",
+        "invalid conversion",
+        "duplicate barcode",
+        "currency price"
+      ],
+      "oracle": "sale unit conversion and price persist with the product",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-SALE-UNITS"
+      ]
+    },
+    {
+      "functionId": "PRD-027",
+      "subject": "Remove extra sale unit",
+      "variants": [
+        "unused unit",
+        "held cart",
+        "posted invoice"
+      ],
+      "oracle": "unit is removed from future sales while historical documents retain meaning",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRD-SALE-UNITS"
+      ]
     }
   ]
 }
