@@ -290,8 +290,15 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-183",
+        "LEG-181",
+        "LEG-182",
+        "LEG-187",
+        "LEG-188",
+        "LEG-189"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-016",
@@ -2485,7 +2492,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-103",
-        "LEG-388"
+        "LEG-388",
+        "LEG-386"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2503,8 +2511,10 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-EXP-SETTLE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "EXP-009",
@@ -4532,8 +4542,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-190"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-023",
@@ -9483,6 +9495,18 @@
       "execution": "NOT_RUN"
     },
     {
+      "id": "AUD-EXP-SETTLE",
+      "path": "test/runtime_audit_expense_settlement_test.dart",
+      "selector": "credit expense disbursement uses its payable account and updates the remaining amount once",
+      "functionIds": [
+        "EXP-008"
+      ],
+      "riskIds": [],
+      "scope": "SQLite runtime test posts an approved credit expense, resolves its liability account, settles in two cash withdrawals, verifies exact payable/cash journal sides, remaining balance, and idempotent retry. No Cash-page dialog, permission-denial, or refund flow.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
       "id": "LEG-001",
       "kind": "existing_test_source_declaration",
       "path": "integration_test/app_shell_flow_test.dart",
@@ -12037,11 +12061,14 @@
       "path": "test/cash_ledger_phase1_test.dart",
       "definitionPath": "test/cash_ledger_phase1_test.dart",
       "selector": "cash-ledger reversal blocks a negative drawer when policy denies it",
-      "functionIds": [],
+      "functionIds": [
+        "SET-015"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Runtime cash-ledger reversal test verifies the disabled negative-cash policy blocks an outflow reversal. It does not exercise Settings UI or restart persistence."
     },
     {
       "id": "LEG-182",
@@ -12049,11 +12076,14 @@
       "path": "test/cash_ledger_phase1_test.dart",
       "definitionPath": "test/cash_ledger_phase1_test.dart",
       "selector": "cash-ledger reversal allows a negative drawer when policy allows it",
-      "functionIds": [],
+      "functionIds": [
+        "SET-015"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Runtime cash-ledger reversal test verifies the enabled negative-cash policy permits the reversal. It does not exercise Settings UI or restart persistence."
     },
     {
       "id": "LEG-183",
@@ -12061,11 +12091,14 @@
       "path": "test/cash_operations_phase5_test.dart",
       "definitionPath": "test/cash_operations_phase5_test.dart",
       "selector": "store-wide negative cash policy is the only outflow authority",
-      "functionIds": [],
+      "functionIds": [
+        "SET-015"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Runtime setting-configuration test sets the store-wide negative-cash policy to deny and allow an outflow. It verifies the policy authority but not the Settings UI, persistence after restart, or every cash-operation route."
     },
     {
       "id": "LEG-184",
@@ -12119,13 +12152,14 @@
       "definitionPath": "test/cash_operations_phase5_test.dart",
       "selector": "cash out rejects insufficient balance when negative cash is disabled",
       "functionIds": [
-        "CSH-004"
+        "CSH-004",
+        "SET-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Cash-service outflow denial and no-funds guard. Does not test settings-page policy control."
+      "scope": "Cash-service outflow denial and no-funds guard. Does not test settings-page policy control. Additional scope for SET-015: Runtime cash-operation test rejects an outflow exceeding drawer balance while negative cash is disabled. It does not exercise Settings UI or restart persistence."
     },
     {
       "id": "LEG-188",
@@ -12134,13 +12168,14 @@
       "definitionPath": "test/cash_operations_phase5_test.dart",
       "selector": "cash out may make the drawer negative when policy is enabled",
       "functionIds": [
-        "CSH-004"
+        "CSH-004",
+        "SET-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Cash-service outflow under enabled policy. Does not test settings-page policy control."
+      "scope": "Cash-service outflow under enabled policy. Does not test settings-page policy control. Additional scope for SET-015: Runtime cash-operation test permits a negative drawer balance while policy is enabled. It does not exercise Settings UI or restart persistence."
     },
     {
       "id": "LEG-189",
@@ -12149,13 +12184,14 @@
       "definitionPath": "test/cash_operations_phase5_test.dart",
       "selector": "legacy journal reversal cannot bypass the negative-cash policy",
       "functionIds": [
-        "CSH-007"
+        "CSH-007",
+        "SET-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Cash reversal service guard behavior. No cash history UI action."
+      "scope": "Cash reversal service guard behavior. No cash history UI action. Additional scope for SET-015: Runtime reversal test confirms a legacy journal reversal cannot bypass the disabled negative-cash policy. It does not exercise Settings UI or restart persistence."
     },
     {
       "id": "LEG-190",
@@ -12165,13 +12201,14 @@
       "selector": "legacy posted expense uses journal + cash operation + ledger + balance exactly once",
       "functionIds": [
         "CSH-006",
-        "EXP-004"
+        "EXP-004",
+        "RPT-022"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AccountingService expense posting and cash persistence. Service-level path only."
+      "scope": "AccountingService expense posting and cash persistence. Service-level path only. Additional scope for RPT-022: SQLite runtime test calls the open-cash-drawers report after posting an expense and checks that the expected drawer balance is returned. One-drawer service check only, with no report UI or multiple-drawer filtering."
     },
     {
       "id": "LEG-191",
@@ -14817,11 +14854,14 @@
       "path": "test/phase9_expense_atomicity_test.dart",
       "definitionPath": "test/phase9_expense_atomicity_test.dart",
       "selector": "expense cancel reverses cash and ledger and marks expense cancelled atomically",
-      "functionIds": [],
+      "functionIds": [
+        "EXP-007"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SQLite runtime test reverses cash and compatibility-ledger rows and marks a posted expense cancelled atomically. Does not cover expense page confirmation or permission denial."
     },
     {
       "id": "LEG-387",
