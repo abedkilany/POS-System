@@ -563,8 +563,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-USER-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-006",
@@ -612,8 +614,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-ROLE-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-009",
@@ -644,8 +648,11 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-RESET-PASSWORD",
+        "AUD-SEC-RESET-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-011",
@@ -661,8 +668,11 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-OWNER-RECOVERY",
+        "AUD-SEC-RECOVERY-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-012",
@@ -676,8 +686,11 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-OWNER-PASSWORD",
+        "AUD-SEC-PASSWORD-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-013",
@@ -691,8 +704,11 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-098",
+        "AUD-SEC-REGISTER-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-014",
@@ -706,8 +722,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SEC-RESUME"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-001",
@@ -1206,8 +1224,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BAR-SCANNER"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "BAR-002",
@@ -1221,8 +1241,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BAR-LABELS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "BAR-003",
@@ -1236,8 +1258,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BAR-MISSING-GENERATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "BAR-004",
@@ -1251,8 +1275,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BAR-EDITOR-GENERATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "BAR-005",
@@ -1266,8 +1292,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BAR-CLIPBOARD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "CUS-001",
@@ -11133,11 +11161,14 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_01.dart",
       "selector": "registration provisions owner without activating a session",
-      "functionIds": [],
+      "functionIds": [
+        "SEC-013"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing AppStore test provisions the local store owner with activateUser:false and then verifies login is possible. It does not call the remote online registration service."
     },
     {
       "id": "LEG-099",
@@ -18336,6 +18367,201 @@
       ],
       "riskIds": [],
       "scope": "Static source contract checks the product editor FutureBuilder and current inventory cost, batch count, last-purchase cost, and reference-cost display bindings. It does not render the widget or validate formatted values.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-USER-EDIT",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "user edits normalize names and permission overrides and reject invalid accounts",
+      "functionIds": [
+        "SEC-005"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-ROLE-EDIT",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "role edits filter unknown permissions and protect system or assigned roles",
+      "functionIds": [
+        "SEC-008"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-RESET-PASSWORD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "support password reset rejects missing or inactive accounts and short passwords",
+      "functionIds": [
+        "SEC-010"
+      ],
+      "riskIds": [],
+      "scope": "Service-level local reset checks missing and inactive accounts and short passwords are rejected, then verifies an active owner password changes. Remote support-code validation and network confirmation are covered only by a separate static source contract.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-OWNER-RECOVERY",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "owner identity recovery validates identifiers and can provision without starting a session",
+      "functionIds": [
+        "SEC-011"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior checks an invalid store ID leaves current identity unchanged, then verifies valid local-only host identity and owner provisioning with no active session and subsequent login. No online control-plane call is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-OWNER-PASSWORD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "owner credential updates normalize the account and replace its local password",
+      "functionIds": [
+        "SEC-012"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior checks short-password rejection, normalized owner name/username, administrator role, cleared local overrides, and successful login with the new password. It does not call the online account service or test wrong sensitive-action credentials.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-RESET-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "support password reset validates the draft before remote confirmation and local update",
+      "functionIds": [
+        "SEC-010"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks account parsing, confirmation matching, remote failure handling, and the order before local password update. It does not render the widget or call the remote service.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-REGISTER-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "online registration provisions the owner after server success without activating a session",
+      "functionIds": [
+        "SEC-013"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks reserved store-name protection, online registration/cache path, local owner provisioning, and logout. Existing LEG-098 separately checks local owner provisioning without session activation. No live registration request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-RECOVERY-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "store identity recovery requires an online session and applies the server identity",
+      "functionIds": [
+        "SEC-011"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks online-session and local-admin guards, control-plane recovery invocation, and local identity application. It does not execute the network flow.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-PASSWORD-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "online owner password change re-authenticates and syncs only the matching local owner",
+      "functionIds": [
+        "SEC-012"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks sensitive re-authentication, online password change, matching store ID guard, and local owner update. It does not render the UI or invoke the remote service.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SEC-RESUME",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "suspended client resume action syncs and confirms the host suspension has cleared",
+      "functionIds": [
+        "SEC-014"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the client-only resume path, sync call, success predicate, and both outcome messages. It does not run a host/client pair or exercise the network.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-SCANNER",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "scanner returns one trimmed nonempty barcode and emits feedback",
+      "functionIds": [
+        "BAR-001"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks duplicate-detection suppression, trimming, empty-value skipping, feedback, and route result. It does not use camera hardware or widget navigation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-LABELS",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "barcode labels deduplicate targets, bound quantities, and pass selected data to PDF printing",
+      "functionIds": [
+        "BAR-002"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks target de-duplication, quantity bounds, empty-selection guard, persisted print options, currency mapping, and PDF service call. It does not generate/inspect a PDF or invoke a printer.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-MISSING-GENERATE",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "missing barcode generation requires permission and confirmation before saving",
+      "functionIds": [
+        "BAR-003"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission and confirmation gates, missing-code filtering, and AppStore save wiring. It does not invoke the UI or verify generated codes persisted in SQLite.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-EDITOR-GENERATE",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
+      "functionIds": [
+        "BAR-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks product, extra sale-unit, and quick-purchase generation routes, duplicate-set wiring, and check-digit expressions. It does not execute generation or verify generated values at runtime.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-CLIPBOARD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "copy barcode ignores blank input and writes the trimmed value to clipboard",
+      "functionIds": [
+        "BAR-005"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks blank-input guard, trimming, clipboard call, and feedback. It does not invoke the platform clipboard.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
