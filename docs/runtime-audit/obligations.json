@@ -32764,8 +32764,41 @@
         "caseIds": []
       }
     ],
-    "status": "VECTOR_DISCREPANCY_OPEN",
-    "note": "All 18 group counts and total match. Exact published residual lists enumerate W35/T53, previous aggregate says W36/T52. Preserve both; reconcile individual source masks before readiness. No field is resolved."
+    "status": "VECTOR_RECONCILED_FROM_EXACT_CELL_LEDGER",
+    "note": "Exact per-ID cell recount resolves the W/T aggregate discrepancy in favor of W35/T53. See reconciliation. All 331 field resolutions and 4,596 applicability decisions remain open.",
+    "reconciliation": {
+      "status": "RECONCILED_FROM_EXACT_CELL_LEDGER",
+      "method": "Independently recounted the 331 unique residual cells by E/G/I/W/T/O/D/R and compared every cell with its function's originalMask at the matching field position.",
+      "resultVector": [
+        0,
+        7,
+        9,
+        35,
+        53,
+        0,
+        6,
+        221
+      ],
+      "priorReportedVector": [
+        0,
+        7,
+        9,
+        36,
+        52,
+        0,
+        6,
+        221
+      ],
+      "checks": {
+        "cellCount": 331,
+        "uniqueCells": 331,
+        "duplicateCells": 0,
+        "invalidFields": 0,
+        "missingFunctionIds": 0,
+        "cellsNotUnknownInOriginalMask": 0
+      },
+      "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open."
+    }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."
 }
