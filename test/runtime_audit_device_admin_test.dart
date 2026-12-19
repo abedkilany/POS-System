@@ -63,7 +63,7 @@ void main() {
       );
       final removeLocal = _method(
         source,
-        'Future<void> _permanentlyDeleteDeviceRecord(String deviceId)',
+        'Future<void> _permanentlyDeleteDeviceRecord(String deviceId,',
       );
 
       expect(remove, contains('requirePermission(AppPermission.syncManage)'));
@@ -123,7 +123,7 @@ void main() {
       );
       final acknowledgement = _method(
         source,
-        'Future<void> _confirmLanWipe(String host',
+        'Future<void> _confirmLanWipe(',
       );
 
       expect(handler, contains('if (body.trim().isEmpty) return null'));
