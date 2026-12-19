@@ -405,7 +405,8 @@
       "status": "PLANNED",
       "caseIds": [
         "AUD-PRICE-TIERS",
-        "LEG-099"
+        "LEG-099",
+        "AUD-SALE-PRICE-LIST"
       ]
     },
     {
@@ -423,7 +424,8 @@
         "AUD-PRICE-TIERS",
         "AUD-PERM-DENY",
         "AUD-PERM-ALLOW",
-        "AUD-PERM-OVERRIDE"
+        "AUD-PERM-OVERRIDE",
+        "AUD-SALE-PRICE-LIST"
       ]
     },
     {
@@ -591,7 +593,8 @@
         "LEG-382",
         "LEG-077",
         "LEG-046",
-        "AUD-POLICY-DENY-ATOMIC"
+        "AUD-POLICY-DENY-ATOMIC",
+        "AUD-SALE-PRICE-LIST"
       ]
     },
     {
