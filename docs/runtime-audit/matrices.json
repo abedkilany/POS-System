@@ -3520,6 +3520,84 @@
       "caseIds": [
         "AUD-SYNC-SETTINGS-SAVE"
       ]
+    },
+    {
+      "functionId": "SYS-024",
+      "subject": "Suspend or resume sync device",
+      "variants": [
+        "permission denial",
+        "suspend",
+        "resume",
+        "configured/unconfigured Direct transport",
+        "preserved ACK/cursor"
+      ],
+      "oracle": "The admin action is permission-gated, updates local access state and optional Direct state, and does not reset the sync cursor. The source contract does not invoke either operation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DEVICE-SUSPEND"
+      ]
+    },
+    {
+      "functionId": "SYS-025",
+      "subject": "Delete device and request wipe",
+      "variants": [
+        "permission denial",
+        "confirmation cancelled",
+        "wipe pending",
+        "optional Direct revocation",
+        "refresh"
+      ],
+      "oracle": "Confirmed deletion marks the device wipe-pending and revokes configured Direct access while retaining an explicit state for the next device contact. No remote operation is invoked.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DEVICE-REVOKE"
+      ]
+    },
+    {
+      "functionId": "SYS-026",
+      "subject": "Permanently delete device record",
+      "variants": [
+        "permission denial",
+        "confirmation cancelled",
+        "local paired-device and Host registry removal",
+        "peer-state removal",
+        "tombstone and optional Direct deletion"
+      ],
+      "oracle": "Confirmed permanent deletion removes local pairing/registry/peer state, records deletion state, and optionally deletes the Direct record. Source checks only, with no operation executed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DEVICE-PERMANENT-DELETE"
+      ]
+    },
+    {
+      "functionId": "SYS-043",
+      "subject": "Clear synchronization trace",
+      "variants": [
+        "empty trace actions disabled",
+        "remove SYNC_TRACE lines",
+        "preserve other diagnostics"
+      ],
+      "oracle": "Pure in-memory service behavior and source-level UI routing. Non-sync diagnostics remain available; no storage or device state is changed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-TRACE-CLEAR"
+      ]
+    },
+    {
+      "functionId": "SYS-044",
+      "subject": "Automatic local reset after LAN Host revocation",
+      "variants": [
+        "wipeRequired response",
+        "wipe_local_data action",
+        "acknowledgement attempt",
+        "reset call ordering",
+        "non-wipe response"
+      ],
+      "oracle": "Source contract only for the automatic revocation trigger. The destructive reset is not invoked. Add an isolated disposable-profile behavioral test before this function can be reviewed or accepted.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-LAN-REVOCATION-WIPE"
+      ]
     }
   ],
   "backupAndSyncAdministration": [
