@@ -33,7 +33,10 @@ void main() {
       expect(normalize, contains('WHERE rn > 1'));
       expect(normalize, contains('CREATE UNIQUE INDEX IF NOT EXISTS'));
       expect(normalize, contains('idx_product_costs_product_active'));
-      expect(normalize, contains('WHERE deleted_at = \'\' AND trim(product_id) <> \'\''));
+      expect(
+        normalize,
+        contains('WHERE deleted_at = \'\' AND trim(product_id) <> \'\''),
+      );
     },
   );
 }
