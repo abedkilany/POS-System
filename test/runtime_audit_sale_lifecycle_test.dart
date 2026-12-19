@@ -1,6 +1,11 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/features/dashboard/dashboard_snapshot_service.dart';
+import 'package:ventio/models/sale.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -20,7 +25,7 @@ Future<AppStore> _seed() async {
   return store;
 }
 
-Future<dynamic> _sale(AppStore store) => store.commerce.createSale(
+Future<Sale> _sale(AppStore store) => store.commerce.createSale(
   customerId: 'audit-customer', customerName: 'Audit customer',
   paymentMethod: 'Credit', paymentStatus: 'credit', items: const [
     SaleItem(productId: 'audit-product', productName: 'Coffee',
@@ -124,5 +129,37 @@ void main() {
     final sale = await _sale(store);
     expect(sale.total, 60);
     expect(await store.inventory.totalStockFromSqlite('audit-product'), 4);
+  });
+
+  test('daily metrics apply an invoice discount once across multiple lines (R04)', () async {
+    final store = await _seed();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'audit-p2', code: 'AUD-P2', stock: 0, price: 10, cost: 4));
+    await store.commerce.createPurchase(supplierId: 'audit-s', supplierName: 'Audit supplier',
+      receiveNow: true, paymentMethod: 'Credit', paymentStatus: 'credit',
+      items: const [PurchaseItem(productId: 'audit-p2', productName: 'Second',
+        quantity: 2, unitCost: 4)]);
+    final sale = await store.commerce.createSale(customerId: 'audit-c',
+      customerName: 'Audit customer', paymentMethod: 'Credit', paymentStatus: 'credit',
+      discount: 2, items: const [
+        SaleItem(productId: 'audit-product', productName: 'Coffee', quantity: 1, unitPrice: 10),
+        SaleItem(productId: 'audit-p2', productName: 'Second', quantity: 1, unitPrice: 10)
+      ]);
+    final db = SqliteMigrationManager.database!;
+    await BusinessSqliteStore.refreshDailyMetrics(db);
+    final day = sale.date.toIso8601String().substring(0, 10);
+    final row = await db.customSelect(
+      'SELECT sales_total, sales_count FROM daily_metrics WHERE metric_date = ?',
+      variables: <Variable<Object>>[Variable<String>(day)]).getSingle();
+    final snapshot = DashboardSnapshotService.computeSnapshotForTesting(<String, Object?>{
+      'reference': sale.date.toIso8601String(), 'productsJson': '[]',
+      'salesJson': jsonEncode([sale.toJson()]), 'purchasesJson': '[]',
+      'expensesJson': '[]', 'stockMovementsJson': '[]',
+      'accountTransactionsJson': '[]', 'syncQueueJson': '[]'
+    });
+    // The independent oracle is the sum of the two lines minus one invoice discount.
+    expect((row.data['sales_total'] as num).toDouble(), closeTo(18, 0.0001));
+    expect((row.data['sales_count'] as num).toInt(), 1);
+    expect(snapshot['todaySalesTotal'], closeTo(18, 0.0001));
   });
 }
