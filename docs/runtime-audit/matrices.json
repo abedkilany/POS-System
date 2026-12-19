@@ -2635,5 +2635,162 @@
         "AUD-PUR-DUPLICATE"
       ]
     }
+  ],
+  "expenseOperations": [
+    {
+      "functionId": "EXP-002",
+      "subject": "Edit expense draft",
+      "variants": [
+        "valid title/category/amount edit",
+        "blank title",
+        "nonpositive amount"
+      ],
+      "oracle": "updated draft fields and unchanged prior state after rejected edits",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-DRAFT-EDIT"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "subject": "Refund expense cash",
+      "variants": [
+        "posted expense only",
+        "available overpayment",
+        "requested amount above availability",
+        "no refundable balance"
+      ],
+      "oracle": "cash refund bounded by paid amount less current posted expense and active prior refunds",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CASH-REFUND"
+      ]
+    },
+    {
+      "functionId": "EXP-010",
+      "subject": "Print expense statement",
+      "variants": [
+        "date range",
+        "active expense accounts",
+        "account role mapping",
+        "no expense accounts fallback"
+      ],
+      "oracle": "selected expense rows and period passed to statement PDF service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-STATEMENT-PRINT"
+      ]
+    },
+    {
+      "functionId": "EXP-011",
+      "subject": "Print individual expense",
+      "variants": [
+        "selected expense",
+        "profile and locale",
+        "PDF failure"
+      ],
+      "oracle": "expense and profile passed to ExpensePdfService",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-ITEM-PRINT"
+      ]
+    },
+    {
+      "functionId": "EXP-012",
+      "subject": "Maintain expense catalog/categories",
+      "variants": [
+        "category manager",
+        "type manager",
+        "local storage persistence"
+      ],
+      "oracle": "category/type state updated and saved to local catalog settings",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CATEGORY-MANAGER",
+        "AUD-EXP-TYPE-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-013",
+      "subject": "Create expense category",
+      "variants": [
+        "English name required",
+        "duplicate name rejected",
+        "save catalog"
+      ],
+      "oracle": "new category added and serialized",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CATEGORY-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-014",
+      "subject": "Edit expense category",
+      "variants": [
+        "rename",
+        "duplicate name rejection",
+        "selected category/type association update"
+      ],
+      "oracle": "category name and associated selection state",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CATEGORY-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-015",
+      "subject": "Delete/archive expense category",
+      "variants": [
+        "unused category removed",
+        "used category archived"
+      ],
+      "oracle": "active/archived catalog state and existing expense references retained",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CATEGORY-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-016",
+      "subject": "Create expense type",
+      "variants": [
+        "category-scoped list",
+        "English name required",
+        "duplicate type rejected"
+      ],
+      "oracle": "new type stored under selected category",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-TYPE-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-017",
+      "subject": "Edit expense type",
+      "variants": [
+        "rename",
+        "duplicate type rejection",
+        "selected type state update"
+      ],
+      "oracle": "type name and selected expense type",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-TYPE-MANAGER"
+      ]
+    },
+    {
+      "functionId": "EXP-018",
+      "subject": "Delete/archive expense type",
+      "variants": [
+        "unused type removed",
+        "used type archived"
+      ],
+      "oracle": "active/archived type state while existing expense titles remain unchanged",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-TYPE-MANAGER"
+      ]
+    }
   ]
 }
