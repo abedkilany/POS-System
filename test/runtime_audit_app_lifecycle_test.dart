@@ -176,7 +176,10 @@ void main() {
       expect(reconcile, contains('final isDirectHost ='));
       expect(reconcile, contains('if (!isRemoteClient && !isDirectHost) return'));
       expect(reconcile, contains("const target = 'host'"));
-      expect(reconcile, contains('if (isRemoteClient && change.deviceId != _deviceId) continue'));
+      expect(
+        reconcile,
+        contains('if (isRemoteClient && change.deviceId != _deviceId) continue'),
+      );
       expect(reconcile, contains('if (existing == null)'));
       expect(reconcile, contains("status: 'pending'"));
       expect(reconcile, contains('attempts: 0'));
