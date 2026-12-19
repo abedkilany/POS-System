@@ -4048,5 +4048,121 @@
         "AUD-DB-KEY-DELETE"
       ]
     }
+  ],
+  "applicationUpdate": [
+    {
+      "functionId": "AUX-002",
+      "subject": "Application update parent workflow",
+      "variants": [
+        "manual check",
+        "download",
+        "cancel",
+        "install",
+        "Windows release download"
+      ],
+      "oracle": "The parent workflow links to its child source contracts across manual app updates and the Windows release catalogue. Network, installer, and release behavior remain unexecuted.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CHECK",
+        "AUD-UPDATE-MANUAL-DOWNLOAD",
+        "AUD-UPDATE-MANUAL-CANCEL",
+        "AUD-UPDATE-MANUAL-INSTALL",
+        "AUD-UPDATE-WINDOWS-RELEASE"
+      ]
+    },
+    {
+      "functionId": "AUX-031",
+      "subject": "Manually check for application update",
+      "variants": [
+        "busy guard",
+        "release lookup",
+        "changed version",
+        "restore cached installer",
+        "no-update cleanup",
+        "error and completion"
+      ],
+      "oracle": "Manual update checking refreshes version/status, restores a matching installer, clears stale cached state, and reports errors. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CHECK"
+      ]
+    },
+    {
+      "functionId": "AUX-032",
+      "subject": "Download application update",
+      "variants": [
+        "version and busy guards",
+        "progress",
+        "cancellation registration",
+        "success state",
+        "failure cleanup"
+      ],
+      "oracle": "The download path registers progress and cancellation callbacks, stores a completed installer, and clears stale files after failure. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-DOWNLOAD"
+      ]
+    },
+    {
+      "functionId": "AUX-033",
+      "subject": "Cancel application update download",
+      "variants": [
+        "not downloading",
+        "invoke cancel callback",
+        "clear cached update",
+        "reset progress/status"
+      ],
+      "oracle": "Cancellation is available during an active download and resets cached path/progress/status. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CANCEL"
+      ]
+    },
+    {
+      "functionId": "AUX-034",
+      "subject": "Install downloaded application update",
+      "variants": [
+        "missing/blank installer path",
+        "duplicate install guard",
+        "launch success and exit",
+        "launch failure feedback"
+      ],
+      "oracle": "Only a saved nonempty installer path is launched, duplicate install is blocked, and launch errors restore a usable state. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-INSTALL"
+      ]
+    },
+    {
+      "functionId": "AUX-035",
+      "subject": "Download selected Windows installer release",
+      "variants": [
+        "loading state",
+        "catalogue error/empty state",
+        "release metadata",
+        "selected item download"
+      ],
+      "oracle": "The catalogue lists release metadata and routes the selected item to download, with empty/error feedback. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-WINDOWS-RELEASE"
+      ]
+    },
+    {
+      "functionId": "AUX-056",
+      "subject": "Automatically check for application updates",
+      "variants": [
+        "release build gate",
+        "supported platform gate",
+        "reentrancy gate",
+        "restore/clear cached installer",
+        "exception isolation"
+      ],
+      "oracle": "Automatic checking is restricted to supported release builds, restores or clears installer state, catches failures, and resets the busy flag. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-UPDATE-AUTO-CHECK"
+      ]
+    }
   ]
 }
