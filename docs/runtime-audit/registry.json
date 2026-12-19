@@ -1816,7 +1816,8 @@
         "LEG-201",
         "LEG-212",
         "LEG-213",
-        "AUD-SALE-RETURN-CASH"
+        "AUD-SALE-RETURN-CASH",
+        "AUD-CASH-REFUND-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7246,7 +7247,8 @@
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
-        "AUD-CASH-REFUND"
+        "AUD-CASH-REFUND",
+        "AUD-CASH-REFUND-CONCURRENT"
       ]
     },
     {
@@ -21344,6 +21346,21 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "scope": "SQLite workflow receives a $30 cash payment for a three-unit sale, returns one unit, and confirms the $10 credit-note entitlement caps the requested refund. It checks restored stock at the original $4 cost, sales-return and refund journal roles/amounts, cash ledger and drawer balances, neutral customer balance, and no additional writes when another refund key is attempted. Concurrent overlapping refund requests and native UI behavior remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-REFUND-CONCURRENT",
+      "path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale refunds cannot spend one return entitlement twice",
+      "functionIds": [
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite workflow creates one $10 partial-return cash-refund entitlement, launches two overlapping $30 refund requests under distinct idempotency keys, and requires exactly one positive $10 result, one cash-ledger row, and one balanced refund journal. The losing request may return zero or a StateError. Drawer, remaining entitlement, and customer balance are checked. Same-key concurrent retries and multi-device concurrency remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
