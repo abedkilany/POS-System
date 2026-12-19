@@ -1,0 +1,86 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('retail and wholesale prices remain independent and retain history', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'audit-price', code: 'AUD-PRICE', stock: 0, price: 12, cost: 7));
+    for (final row in <(String, double)>[
+      ('retail', 12), ('wholesale', 9), ('wholesale_bulk', 7)
+    ]) {
+      await store.catalog.setProductBasePriceForList(productId: 'audit-price',
+        priceListId: row.$1, amount: row.$2, currencyCode: ' usd ');
+    }
+    await store.catalog.setProductBasePriceForList(productId: 'audit-price',
+      priceListId: 'wholesale', amount: 8.5, currencyCode: 'USD');
+    expect(store.catalog.productPriceFor('audit-price', 'retail')!.baseAmount, 12);
+    expect(store.catalog.productPriceFor('audit-price', 'wholesale')!.baseAmount, 8.5);
+    expect(store.catalog.productPriceFor('audit-price', 'wholesale_bulk')!.baseAmount, 7);
+    final history = await store.catalog.productPriceHistoryForProduct('audit-price');
+    expect(history.any((h) => h.priceListId == 'wholesale' &&
+      h.oldAmount == 9 && h.newAmount == 8.5 && h.currencyCode == 'USD'), isTrue);
+    final before = history.length;
+    await store.catalog.setProductBasePriceForList(productId: 'audit-price',
+      priceListId: 'wholesale', amount: 8.5, currencyCode: 'USD');
+    expect((await store.catalog.productPriceHistoryForProduct('audit-price')).length, before);
+  });
+
+  test('bulk adjustment deduplicates IDs and preserves other price lists', () async {
+    final store = await support.readyPhase5SqliteStore();
+    for (final id in ['a', 'b', 'c']) {
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: id, code: 'AUD-$id', stock: 0, price: 10, cost: 2));
+    }
+    await store.catalog.setProductBasePriceForList(productId: 'a',
+      priceListId: 'wholesale', amount: 8, currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(productId: 'b',
+      priceListId: 'wholesale', amount: 20, currencyCode: 'USD');
+    final result = await store.catalog.bulkAdjustProductPrices(
+      productIds: ['a', 'a', 'b', 'missing'], priceListId: 'wholesale',
+      percentage: 10, increase: false);
+    expect(result.updatedCount, 2);
+    expect(result.skippedMissingPriceCount, 1);
+    expect(store.catalog.productPriceFor('a', 'wholesale')!.baseAmount, 7.2);
+    expect(store.catalog.productPriceFor('b', 'wholesale')!.baseAmount, 18);
+    expect(store.catalog.productPriceFor('a', 'retail')!.baseAmount, 10);
+    final history = await store.catalog.productPriceHistoryForProduct('a');
+    expect(history.any((h) => h.batchId == result.batchId &&
+      h.oldAmount == 8 && h.newAmount == 7.2), isTrue);
+  });
+
+  test('invalid bulk changes do not alter prices or history', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'a', code: 'AUD-A', stock: 0, price: 10, cost: 2));
+    final before = (await store.catalog.productPriceHistoryForProduct('a')).length;
+    for (final percentage in <double>[0, -1, double.nan, double.infinity, 101]) {
+      await expectLater(store.catalog.bulkAdjustProductPrices(productIds: ['a'],
+        priceListId: 'retail', percentage: percentage, increase: false),
+        throwsArgumentError);
+    }
+    await expectLater(store.catalog.bulkAdjustProductPrices(productIds: ['a'],
+      priceListId: 'unknown', percentage: 10, increase: true), throwsArgumentError);
+    expect(store.catalog.productPriceFor('a', 'retail')!.baseAmount, 10);
+    expect((await store.catalog.productPriceHistoryForProduct('a')).length, before);
+  });
+
+  test('currency overrides are isolated and removal deactivates the override', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'a', code: 'AUD-A', stock: 0, price: 10, cost: 2));
+    final price = store.catalog.productPriceFor('a', 'retail')!;
+    await store.catalog.setProductPriceOverride(productPriceId: price.id,
+      currencyCode: 'lbp', amount: 900000);
+    final override = store.catalog.productPriceOverrideFor(price, 'LBP')!;
+    expect(override.amount, 900000);
+    expect(override.isActive, isTrue);
+    expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
+    await store.catalog.removeProductPriceOverride(price.id, 'lbp');
+    expect(store.catalog.productPriceOverrideFor(price, 'LBP')?.isActive ?? false, isFalse);
+    expect(store.catalog.productPriceFor('a', 'retail')!.baseAmount, 10);
+  });
+}
