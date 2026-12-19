@@ -4347,8 +4347,10 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-CUSTOMER-AGING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-009",
@@ -4362,8 +4364,10 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-SUPPLIER-AGING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-010",
@@ -4377,8 +4381,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-CASH-BANK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-011",
@@ -4392,8 +4398,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-DRAWER-VARIANCE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-012",
@@ -4407,8 +4415,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-TRANSFER-AUDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-013",
@@ -4439,8 +4449,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-MANUFACTURING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-015",
@@ -4454,8 +4466,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-MANUFACTURING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-016",
@@ -4564,8 +4578,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-CASH-BALANCE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-022",
@@ -4600,8 +4616,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-CHART"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-001",
@@ -17688,6 +17706,111 @@
       ],
       "riskIds": [],
       "scope": "SQLite service path simulates corrupted unbalanced journal data, verifies close rejection without status change, correction, successful close, repeat-close no-op, and missing-period no-op. Date-bounded period closure and permission UI remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CUSTOMER-AGING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "customer aging applies later receipts to the oldest open invoice and reports the correct bucket",
+      "functionIds": [
+        "RPT-008"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test posts a customer invoice and later receipt, verifies FIFO allocation to the oldest open item, mapped receivables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-SUPPLIER-AGING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "supplier aging applies later payments to the oldest purchase and reports the correct bucket",
+      "functionIds": [
+        "RPT-009"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test posts a supplier purchase and later payment, verifies FIFO allocation, mapped payables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CASH-BANK",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "functionIds": [
+        "RPT-010"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CASH-BALANCE",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash balance monitoring report reads the linked location balance and account",
+      "functionIds": [
+        "RPT-021"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test creates a cash location and opening balance, then verifies the monitoring projection reads its linked account and persisted balance. UI layout, inactive locations and cross-branch filters remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-DRAWER-VARIANCE",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash drawer variance report classifies the closed shift and preserves counted amounts",
+      "functionIds": [
+        "RPT-011"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-TRANSFER-AUDIT",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "functionIds": [
+        "RPT-012"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow creates a posted vault transfer and verifies transfer amount, source/destination labels and journal reference in the report projection. Approval/reversal variants, filters and rendered table remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-MANUFACTURING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "functionIds": [
+        "RPT-014",
+        "RPT-015"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow completes a manufacturing order with material and waste quantities, then verifies the cost, eligible value, unit cost, waste value and reason in both report services. Date/product filters and rendered tables remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CHART",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "chart of accounts read includes inactive accounts and preserves hierarchy",
+      "functionIds": [
+        "RPT-023"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service read verifies group/child hierarchy and inactive account inclusion for the chart data source. Rendered nesting, search and chart UI actions remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
