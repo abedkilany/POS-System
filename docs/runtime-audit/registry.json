@@ -15977,13 +15977,13 @@
       "assertionMap": [
         {
           "functionId": "PRD-001",
-          "axis": "physical_reads_writes",
+          "axis": "normal",
           "metric": "Product JSON serialization omits derived stock while preserving product fields.",
           "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
         },
         {
           "functionId": "PRD-002",
-          "axis": "physical_reads_writes",
+          "axis": "normal",
           "metric": "Product JSON serialization omits derived stock while preserving product fields.",
           "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
         }
