@@ -5778,7 +5778,14 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-ASSISTANT-ASK"
+        "AUD-ASSISTANT-ASK",
+        "LEG-140",
+        "LEG-145",
+        "LEG-146",
+        "LEG-149",
+        "LEG-150",
+        "LEG-151",
+        "LEG-152"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5812,8 +5819,11 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-EXCEL",
+        "AUD-ASSISTANT-EXPORT-PDF"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-008",
@@ -6033,8 +6043,11 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-SETTINGS-NAV",
+        "AUD-ASSISTANT-PROVIDER-SAVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-020",
@@ -6048,8 +6061,10 @@
       "originalMask": "ppp??gp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-ATTACH-TEXT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-021",
@@ -6588,8 +6603,10 @@
       "originalMask": "ppp??gp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-EXCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-051",
@@ -6603,8 +6620,10 @@
       "originalMask": "ppp??gp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-EXPORT-PDF"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-052",
@@ -6620,8 +6639,11 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-MODEL-REFRESH",
+        "LEG-144"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-053",
@@ -6637,8 +6659,11 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-REMOVE-KEY",
+        "LEG-147"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-054",
@@ -6654,8 +6679,11 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-CONSENT",
+        "LEG-148"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-055",
@@ -13513,11 +13541,14 @@
       "path": "test/assistant_provider_transport_test.dart",
       "definitionPath": "test/assistant_provider_transport_test.dart",
       "selector": "rejects empty models and API keys before making a request",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider transport declaration rejects empty model/API-key input before request construction. It covers transport validation only, not the assistant settings UI."
     },
     {
       "id": "LEG-141",
@@ -13561,11 +13592,14 @@
       "path": "test/assistant_provider_transport_test.dart",
       "definitionPath": "test/assistant_provider_transport_test.dart",
       "selector": "lists only supported Gemini text models in stable order",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-052"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider transport declaration filters supported Gemini text models and preserves stable ordering. It does not cover UI loading, provider switching, or empty result handling."
     },
     {
       "id": "LEG-145",
@@ -13573,11 +13607,14 @@
       "path": "test/assistant_provider_transport_test.dart",
       "definitionPath": "test/assistant_provider_transport_test.dart",
       "selector": "redacts provider API keys from safe error diagnostics",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider transport declaration redacts API keys from safe error diagnostics. It does not exercise the assistant chat UI."
     },
     {
       "id": "LEG-146",
@@ -13585,11 +13622,14 @@
       "path": "test/assistant_provider_transport_test.dart",
       "definitionPath": "test/assistant_provider_transport_test.dart",
       "selector": "rejects provider responses that are incomplete or malformed",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider transport declaration rejects incomplete/malformed responses. It covers the provider boundary, not report rendering."
     },
     {
       "id": "LEG-147",
@@ -13597,11 +13637,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "stores provider credentials in secure storage and deletes them",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-053"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider settings service declaration verifies secure credential storage and deletion. It does not exercise the remove-key UI or device secure-storage integration."
     },
     {
       "id": "LEG-148",
@@ -13609,11 +13652,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "keeps business-data consent specific to provider and revocable",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-054"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing provider settings service declaration verifies provider-specific, revocable business-data consent. It does not exercise optimistic UI rollback."
     },
     {
       "id": "LEG-149",
@@ -13621,11 +13667,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "requires consent before reading a key or contacting a provider",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing assistant service declaration requires consent before reading the provider key or contacting a provider. It covers the service gate, not the chat-page routing."
     },
     {
       "id": "LEG-150",
@@ -13633,11 +13682,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "bounds outgoing history by turn count and character budget",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing assistant service declaration bounds outgoing history by turn count and character budget. It covers context construction only."
     },
     {
       "id": "LEG-151",
@@ -13645,11 +13697,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "rejects blank and oversized questions before provider access",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing assistant service declaration rejects blank/oversized questions before provider access. It covers service validation only."
     },
     {
       "id": "LEG-152",
@@ -13657,11 +13712,14 @@
       "path": "test/assistant_services_test.dart",
       "definitionPath": "test/assistant_services_test.dart",
       "selector": "adds only the relevant bounded guide for a how-to question",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing assistant service declaration adds a bounded guide only for relevant how-to questions. It does not cover the chat UI or report exports."
     },
     {
       "id": "LEG-153",
@@ -20710,6 +20768,112 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of the retry payload/exchange path, persisted retry call, failed-turn removal, no duplicate user turn, and error metadata. No AI request or persistence call is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-SETTINGS-NAV",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant chat routes provider configuration and reloads settings on return",
+      "functionIds": [
+        "AUX-019"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of settings navigation, shared store, return refresh, and mounted guard. No provider setting is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-PROVIDER-SAVE",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant provider save validates model and key before persisting configuration",
+      "functionIds": [
+        "AUX-019"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of required model/key, selected model and thinking level, optional secure-key save, preferred-provider persistence, and error handling. No credential is stored.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-ATTACH-TEXT",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant text attachment guards busy state and reports picker failures",
+      "functionIds": [
+        "AUX-020"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of busy/sending guards, text-file picker routing, attachment state, and error feedback. No file picker is opened or file read.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-EXPORT-EXCEL",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant Excel report export supplies localized schema and handles cancellation",
+      "functionIds": [
+        "AUX-007",
+        "AUX-050"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of localized Excel export schema, report names, cancellation, and failure feedback. No workbook is generated.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-EXPORT-PDF",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant PDF report export preserves localized headers and Arabic direction",
+      "functionIds": [
+        "AUX-007",
+        "AUX-051"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of localized PDF labels, right-to-left routing, cancellation, and failure feedback. No PDF is generated.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-MODEL-REFRESH",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant model refresh uses the selected provider key and closes its transport",
+      "functionIds": [
+        "AUX-052"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract check of key selection, provider identity, transport cleanup, and an intended empty-model guard. The baseline currently indexes models.first without an empty-list guard, so this case is intentionally pending a code repair and must not be counted as passing.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-REMOVE-KEY",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "removing an assistant API key clears the local key draft only after service success",
+      "functionIds": [
+        "AUX-053"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of secure delete routing, success-state clearing, failure handling, and busy reset. No secure-storage value is deleted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-CONSENT",
+      "path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant business-data consent is provider-specific and reverts after save failure",
+      "functionIds": [
+        "AUX-054"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of provider-specific consent persistence, optimistic state, and revert on failure. No consent value is changed.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
