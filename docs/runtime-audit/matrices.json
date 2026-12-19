@@ -594,7 +594,8 @@
         "LEG-077",
         "LEG-046",
         "AUD-POLICY-DENY-ATOMIC",
-        "AUD-SALE-PRICE-LIST"
+        "AUD-SALE-PRICE-LIST",
+        "AUD-SALE-RETURN-CASH"
       ]
     },
     {
@@ -980,7 +981,8 @@
         "LEG-107",
         "LEG-077",
         "LEG-046",
-        "LEG-382"
+        "LEG-382",
+        "AUD-SALE-RETURN-CASH"
       ]
     },
     {
@@ -1002,7 +1004,8 @@
         "LEG-105",
         "AUD-CASH-REFUND",
         "LEG-120",
-        "LEG-037"
+        "LEG-037",
+        "AUD-SALE-RETURN-CASH"
       ]
     },
     {
@@ -9999,6 +10002,22 @@
         "AUD-QUO-VALIDATE",
         "AUD-QUO-CREATE",
         "AUD-QUO-DELETE"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-014",
+      "functionIds": [
+        "SAL-007",
+        "SAL-011"
+      ],
+      "riskIds": [],
+      "fixture": "Receive 10 units at 4 on credit; sell 3 at 10; settle 30 cash; return 1; request a cash refund above the credit-note amount; retry with a different key.",
+      "oracle": "Return restores one unit at original cost 4 and records credit 10; cash refund is limited to 10 and posts matching accounts-receivable/cash journal legs; drawer falls by 10; customer balance returns to zero; an excess second refund creates no ledger, journal, account, or cash change.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-RETURN-CASH"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
