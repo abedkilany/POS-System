@@ -5036,8 +5036,10 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-TOOLS-ROUTE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-010",
@@ -5051,8 +5053,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-SQL-EXPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-011",
@@ -5066,8 +5070,10 @@
       "originalMask": "gp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-CELL-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-012",
@@ -5081,8 +5087,10 @@
       "originalMask": "gp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-ROW-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-013",
@@ -5494,8 +5502,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-BROWSE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-035",
@@ -5509,8 +5519,11 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-SQL-READ",
+        "AUD-DB-SQL-SPLIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-036",
@@ -5524,8 +5537,11 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-SQL-WRITE",
+        "AUD-DB-SQL-VALIDATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-037",
@@ -5539,8 +5555,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-ROW-ADD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-038",
@@ -5554,8 +5572,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-RAW-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-039",
@@ -5569,8 +5589,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-KEY-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-040",
@@ -16472,11 +16494,14 @@
       "path": "test/phase4_5_6_security_contract_test.dart",
       "definitionPath": "test/phase4_5_6_security_contract_test.dart",
       "selector": "database mutation UI requires domain re-auth and protects audit table",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-036"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing source declaration covers generic database-mutation re-authentication and protection of the append-only audit table only. It does not establish SQL editor write-mode behavior, statement validation, transaction atomicity, or database effects."
     },
     {
       "id": "LEG-369",
@@ -19864,6 +19889,162 @@
       ],
       "riskIds": [],
       "scope": "Settings source contract verifies empty folder IDs are ignored and the expected Drive folder URL is sent to the clipboard. Clipboard behavior and user interaction are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-TOOLS-ROUTE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "database tools enforce access and route table, structure, data, and SQL views",
+      "functionIds": [
+        "SYS-009"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of permission checks, locked view, subview routing, selected table, search reset, pagination reset, and row-selection reset. Does not exercise native Windows widget interaction or persistence.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-BROWSE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "database table browser reloads keys and exposes typed structure and paginated rows",
+      "functionIds": [
+        "SYS-034"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of key reload/sort, typed column metadata, and paginated table rows. Does not connect to or mutate a live database.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-SQL-EXPORT",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "read-only SQL results export only nonempty query rows as JSON CSV or XLSX",
+      "functionIds": [
+        "SYS-010"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of export availability for nonempty query results, supported formats, sorted union of columns, and surfaced errors. Does not inspect generated files or native save dialogs.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-CELL-EDIT",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "database cell edit applies type coercion and writes only after save through guarded storage",
+      "functionIds": [
+        "SYS-011"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of edit cancellation, value coercion, row update, permission and re-auth guarded storage, audit entry, and refresh routing. No database mutation is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-ROW-DELETE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "selected database row deletion requires confirmation and preserves unselected records",
+      "functionIds": [
+        "SYS-012"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of permission, confirmation, selected-row filtering, and guarded storage. No database mutation is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-SQL-READ",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "read-only SQL mode classifies SELECT WITH and EXPLAIN and rejects write statements",
+      "functionIds": [
+        "SYS-035"
+      ],
+      "riskIds": [],
+      "scope": "Source contracts for read-only mode and pure SQL classifier/validator checks for SELECT, WITH, EXPLAIN, and rejected writes. The case does not execute a query against a database.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-SQL-WRITE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "SQL write mode requires admin access re-authentication and an explicit final confirmation",
+      "functionIds": [
+        "SYS-036"
+      ],
+      "riskIds": [],
+      "scope": "Source contracts cover write-mode gates, cancellation, re-authentication, audit routing, and transaction boundary. Pure validator checks block destructive commands and audit-table writes. No SQL script or database write is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-ROW-ADD",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "database record addition derives editable columns and uses guarded row storage",
+      "functionIds": [
+        "SYS-037"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of new-row defaults, generated ID, metadata-column filtering, type coercion, save cancellation, permissions, and guarded persistence. No database mutation is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-RAW-EDIT",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "raw database JSON editing rejects malformed JSON and authorizes mutation before writing",
+      "functionIds": [
+        "SYS-038"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of JSON validation before save and permission/re-auth/audit guards. No database mutation is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-KEY-DELETE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "deleting a database key requires permission confirmation and mutation authorization",
+      "functionIds": [
+        "SYS-039"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract coverage of permission, confirmation, re-authentication, delete call, audit entry, refresh, and reload. No database mutation is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-SQL-SPLIT",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "SQL statement splitting keeps quoted semicolons inside one statement",
+      "functionIds": [
+        "SYS-035"
+      ],
+      "riskIds": [],
+      "scope": "Pure SQL-service check for semicolons inside quoted text and separation of adjacent statements. It does not open a database connection.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-SQL-VALIDATE",
+      "path": "test/runtime_audit_database_tools_test.dart",
+      "selector": "SQL validation blocks destructive commands and writes to append-only audit rows",
+      "functionIds": [
+        "SYS-036"
+      ],
+      "riskIds": [],
+      "scope": "Pure SQL-service validator checks for blocked DDL, allowed write-mode DML, and append-only audit-table protection. It does not execute SQL.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
