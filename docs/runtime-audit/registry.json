@@ -5777,8 +5777,10 @@
       "originalMask": "ppplpgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-ASK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-006",
@@ -5792,8 +5794,11 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-NEW",
+        "AUD-ASSISTANT-REOPEN"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-007",
@@ -6498,8 +6503,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-NEW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-046",
@@ -6513,8 +6520,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-REOPEN"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-047",
@@ -6528,8 +6537,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-RENAME"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-048",
@@ -6543,8 +6554,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-049",
@@ -6558,8 +6571,10 @@
       "originalMask": "ppplpgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-ASSISTANT-RETRY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-050",
@@ -20615,6 +20630,86 @@
       ],
       "riskIds": [],
       "scope": "Source-contract check verifies stale recovery precedes failed-item retry for each target and the client helper targets Host. Existing isolated service tests separately cover stale/retry filtering.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-ASK",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "assistant business question requires consent and report access before a durable provider exchange",
+      "functionIds": [
+        "AUX-005"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of empty/busy guards, key/model/consent and report-access gates, tool availability, durable pending exchange, provider dispatch, and completion/failure routing. No AI provider is contacted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-NEW",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "starting a new assistant conversation clears local draft state and is blocked while sending",
+      "functionIds": [
+        "AUX-006",
+        "AUX-045"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the busy guard and reset of conversation identity/title, visible/model history, attachment, and draft question. No conversation state is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-REOPEN",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "reopening a saved assistant conversation rebuilds visible and model history by exchange state",
+      "functionIds": [
+        "AUX-006",
+        "AUX-046"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of history selection, saved exchange loading, complete/failed/pending/interrupted presentation, error reporting, and scroll routing. No saved conversation is read.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-RENAME",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "renaming a saved assistant conversation trims the title and reloads only after success",
+      "functionIds": [
+        "AUX-047"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of bounded title input, empty/cancel handling, rename service routing, reload, and error state. No saved title is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-DELETE",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "deleting a saved assistant conversation requires confirmation before history removal",
+      "functionIds": [
+        "AUX-048"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of confirmation cancellation, history-store deletion, reload, and error handling. No conversation is deleted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ASSISTANT-RETRY",
+      "path": "test/runtime_audit_assistant_conversations_test.dart",
+      "selector": "retrying a failed assistant exchange reuses its persisted exchange without adding a duplicate user turn",
+      "functionIds": [
+        "AUX-049"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the retry payload/exchange path, persisted retry call, failed-turn removal, no duplicate user turn, and error metadata. No AI request or persistence call is executed.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
