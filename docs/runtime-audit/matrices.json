@@ -3728,6 +3728,133 @@
       "caseIds": [
         "AUD-LAN-REVOCATION-WIPE"
       ]
+    },
+    {
+      "functionId": "AUX-004",
+      "subject": "Clean soft-deleted rows on snapshot application",
+      "variants": [
+        "cleanup disabled",
+        "cleanup enabled",
+        "callback/import order",
+        "optional integrity verification"
+      ],
+      "oracle": "Soft-delete cleanup is a separately gated post-import action. Source-contract-only; no snapshot or row is changed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-SNAPSHOT-CLEANUP"
+      ]
+    },
+    {
+      "functionId": "AUX-066",
+      "subject": "Settle Host queue through peer ACK",
+      "variants": [
+        "empty device id",
+        "sequence/cursor parsing",
+        "peer ACK persistence",
+        "queue settlement",
+        "history compaction"
+      ],
+      "oracle": "A valid peer ACK is persisted before Host queue settlement and history compaction. No network ACK or queue mutation occurs.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-ACK-SETTLEMENT"
+      ]
+    },
+    {
+      "functionId": "AUX-067",
+      "subject": "Restart a failed Direct Host listener",
+      "variants": [
+        "start failure",
+        "already scheduled",
+        "Host still active",
+        "stop requested",
+        "restart delay"
+      ],
+      "oracle": "A stopped or failed Host listener is restarted only when role and shutdown state permit. No listener is started.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-HOST-RESTART"
+      ]
+    },
+    {
+      "functionId": "AUX-069",
+      "subject": "Roll back provisional Direct pairing after failed bootstrap",
+      "variants": [
+        "claim rejection",
+        "snapshot failure",
+        "exception",
+        "prior Client settings",
+        "prior non-Direct identity"
+      ],
+      "oracle": "A successful provisional claim is rolled back to prior settings/identity only when the initial snapshot fails. No pairing attempt executes.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-PAIRING-ROLLBACK"
+      ]
+    },
+    {
+      "functionId": "AUX-075",
+      "subject": "Repair legacy Direct device-to-Host links",
+      "variants": [
+        "non-Host guard",
+        "trusted registry/pairing allowlist",
+        "revoked and Host exclusions",
+        "already linked peer",
+        "server repair result"
+      ],
+      "oracle": "Only trusted, active client devices lacking a Host link are submitted for repair. No control-plane operation executes.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-REPAIR-LEGACY-LINKS"
+      ]
+    },
+    {
+      "functionId": "AUX-076",
+      "subject": "Adopt and refresh Direct device registry",
+      "variants": [
+        "existing name/last-seen refresh",
+        "revoked peer",
+        "new client explicitly linked to Host",
+        "foreign Host",
+        "save only on change"
+      ],
+      "oracle": "Existing peers refresh local display metadata and new peers are adopted only with an explicit Host association. No registry write occurs.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-ADOPT-DEVICE-REGISTRY"
+      ]
+    },
+    {
+      "functionId": "AUX-077",
+      "subject": "Monitor pairing code expiry and consumption",
+      "variants": [
+        "one-second expiry",
+        "LAN secret consumption",
+        "Direct status polling throttle",
+        "consumed",
+        "expired/invalid"
+      ],
+      "oracle": "Pairing status is polled only for a live Direct Host code and consumed/expired state is updated. No timer or remote request runs.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-PAIRING-EXPIRY"
+      ]
+    },
+    {
+      "functionId": "AUX-078",
+      "subject": "Refresh Direct subscription entitlement",
+      "variants": [
+        "account refresh token",
+        "device-auth fallback",
+        "bounded retry",
+        "positive/denied response",
+        "authority unavailable"
+      ],
+      "oracle": "Direct access is derived from positive authority responses with bounded fallback retries and a fail-closed error state. No account or control-plane request runs.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-ENTITLEMENT-REFRESH"
+      ]
     }
   ],
   "backupAndSyncAdministration": [
@@ -3892,6 +4019,22 @@
       "caseIds": [
         "AUD-BACKUP-DRIVE-LINK"
       ]
+    },
+    {
+      "functionId": "AUX-070",
+      "subject": "Publish Host state after backup import",
+      "variants": [
+        "Host and Direct enabled",
+        "control-plane configured",
+        "cursor reset",
+        "pending push",
+        "best-effort failure"
+      ],
+      "oracle": "Configured Direct Hosts push pending work after import and log failures without blocking restore. No restore or push executes.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-BACKUP-DIRECT-PUBLISH"
+      ]
     }
   ],
   "databaseTools": [
@@ -4046,6 +4189,22 @@
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-DB-KEY-DELETE"
+      ]
+    },
+    {
+      "functionId": "AUX-073",
+      "subject": "Normalize active product-cost snapshots in SQLite foundation",
+      "variants": [
+        "multiple active rows",
+        "newest updated_at",
+        "id tie-break",
+        "deleted/blank IDs",
+        "unique active index"
+      ],
+      "oracle": "Initialization transaction deletes older active duplicates and creates a partial unique index. Source-contract-only; duplicate-row behavior and database upgrade compatibility remain unverified.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DB-COST-SNAPSHOT-NORMALIZE"
       ]
     }
   ],
@@ -4458,6 +4617,54 @@
         "LEG-536",
         "LEG-537"
       ]
+    },
+    {
+      "functionId": "AUX-061",
+      "subject": "Invalidate remembered login after incomplete Direct bootstrap",
+      "variants": [
+        "Client role",
+        "Direct transport",
+        "configured bootstrap",
+        "incomplete setup",
+        "remembered active user"
+      ],
+      "oracle": "An incomplete first Direct snapshot clears the active session and remembered-login flag before readiness. Source-contract-only; startup state is not mutated.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-DIRECT-BOOTSTRAP-GATE"
+      ]
+    },
+    {
+      "functionId": "AUX-064",
+      "subject": "Migrate and reconcile inventory account classification at startup",
+      "variants": [
+        "authoritative native SQLite",
+        "AccountingService availability",
+        "Phase 4 migration block",
+        "valuation mismatch",
+        "migration exception"
+      ],
+      "oracle": "Inventory-account migration and reconciliation run only behind the startup integrity guards. No database migration or ledger reconciliation is executed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-INVENTORY-ACCOUNT-MIGRATION"
+      ]
+    },
+    {
+      "functionId": "AUX-082",
+      "subject": "Reconcile unsynced changes with the queue",
+      "variants": [
+        "remote Client ownership",
+        "Direct Host",
+        "missing queue item",
+        "stale synced queue row",
+        "no-op persistence"
+      ],
+      "oracle": "Remote peers repair only eligible Host-target queue rows for unsynced local changes and persist only when changed. Source-contract-only; no queue mutation is run.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-OUTBOX-RECONCILE"
+      ]
     }
   ],
   "assistantConversations": [
@@ -4722,6 +4929,55 @@
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-SUPPLIER-DIRECT-TRACE"
+      ]
+    }
+  ],
+  "applicationLifecycle": [
+    {
+      "functionId": "AUX-055",
+      "subject": "Refresh store data in place",
+      "variants": [
+        "refresh reentrancy",
+        "mounted page and state preservation",
+        "error feedback",
+        "busy reset"
+      ],
+      "oracle": "The shell invokes the in-place runtime reload and restores its busy state. Source-contract-only; no live data reload is exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-REFRESH-DATA"
+      ]
+    },
+    {
+      "functionId": "AUX-057",
+      "subject": "Refresh Host connection and synchronization indicator",
+      "variants": [
+        "initial refresh",
+        "periodic refresh",
+        "transport status",
+        "pending count",
+        "dispose"
+      ],
+      "oracle": "The indicator schedules a ten-second refresh, reads LAN/Direct/sync status, and avoids updates after disposal. No transport request is made.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-HOST-INDICATOR"
+      ]
+    },
+    {
+      "functionId": "AUX-058",
+      "subject": "Gracefully close the Windows application",
+      "variants": [
+        "close guard",
+        "single shutdown",
+        "timeout/error",
+        "producer drain order",
+        "SQLite close"
+      ],
+      "oracle": "Rejected close requests are cancelled and accepted close drains background writers before storage shutdown. No native window, sync controller, or database is closed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-APP-GRACEFUL-CLOSE"
       ]
     }
   ]
