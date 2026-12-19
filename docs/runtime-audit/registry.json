@@ -6313,8 +6313,11 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-402",
+        "LEG-403"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-063",
@@ -6328,8 +6331,15 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-570",
+        "LEG-571",
+        "LEG-572",
+        "LEG-573",
+        "LEG-574",
+        "LEG-576"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-064",
@@ -6591,8 +6601,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-234"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-080",
@@ -12948,13 +12960,14 @@
       "definitionPath": "test/dashboard_service_test.dart",
       "selector": "builds a dashboard snapshot without widget-side calculations",
       "functionIds": [
+        "AUX-079",
         "RPT-020"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Dashboard service test builds a snapshot without widget-side calculations. Service/model scope only, not the rendered dashboard."
+      "scope": "Dashboard service test builds a snapshot without widget-side calculations. It does not verify automatic mount/store-change refresh or persistent-cache invalidation."
     },
     {
       "id": "LEG-235",
@@ -15185,11 +15198,14 @@
       "path": "test/posted_document_snapshot_test.dart",
       "definitionPath": "test/posted_document_snapshot_test.dart",
       "selector": "posted snapshots reference logo assets without duplicating base64",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-062"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Snapshot serialization references historical logo assets rather than embedding duplicate base64. It does not exercise startup compaction."
     },
     {
       "id": "LEG-403",
@@ -15197,11 +15213,14 @@
       "path": "test/posted_document_snapshot_test.dart",
       "definitionPath": "test/posted_document_snapshot_test.dart",
       "selector": "logo history keeps one copy per unique historical logo",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-062"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies the logo-history service retains one asset per unique historical logo. It does not exercise startup invocation or rewriting existing snapshots."
     },
     {
       "id": "LEG-404",
@@ -17280,11 +17299,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 repairs duplicate post-cutover costing rows idempotently",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Unified Batch Phase 4 closure repairs duplicate post-cutover costing rows idempotently. It does not verify automatic startup invocation or failure gating."
     },
     {
       "id": "LEG-571",
@@ -17292,11 +17314,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 converts allowed negative warehouse stock into a tracked deficit",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Phase 4 closure converts allowed negative warehouse stock into a tracked deficit. It does not verify automatic startup invocation."
     },
     {
       "id": "LEG-572",
@@ -17304,11 +17329,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 still rejects negative warehouse stock when policy disables it",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Phase 4 closure rejects negative warehouse stock when policy denies it and leaves closure incomplete. It does not verify automatic startup invocation."
     },
     {
       "id": "LEG-573",
@@ -17316,11 +17344,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 can participate in an outer snapshot transaction rollback",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies Phase 4 closure participates in an outer snapshot transaction rollback. It does not verify startup gating."
     },
     {
       "id": "LEG-574",
@@ -17328,11 +17359,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 refuses anonymous expiry stock",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies Phase 4 closure refuses anonymous expiry stock. It does not verify startup gating."
     },
     {
       "id": "LEG-575",
@@ -17352,11 +17386,14 @@
       "path": "test/unified_batch_phase4_test.dart",
       "definitionPath": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 production source locks costing and values inventory by batch",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-063"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source contract verifies production locks costing and values inventory from batch data. It does not execute startup migration."
     },
     {
       "id": "LEG-577",
