@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/sale_item.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 void main() {
