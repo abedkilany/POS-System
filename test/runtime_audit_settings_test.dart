@@ -217,7 +217,7 @@ void main() {
 
         expect(source, contains('profile.copyWith(branches: nextBranches)'));
         expect(source, contains('if (name.isEmpty) return;'));
-        expect(source, contains('name: branch?.id ??'));
+        expect(source, contains('id: branch?.id ??'));
         expect(source, contains('tradeName: tradeNameController.text.trim()'));
         expect(source, contains('legalName: legalNameController.text.trim()'));
         expect(source, contains('country: countryController.text.trim()'));
