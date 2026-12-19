@@ -5834,8 +5834,13 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUBSCRIBER-REGISTER",
+        "AUD-SUBSCRIBER-EDIT",
+        "AUD-SUBSCRIBER-DELETE",
+        "AUD-SUBSCRIBER-PASSWORD-RESET"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-010",
@@ -6035,8 +6040,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUBSCRIBER-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-022",
@@ -6052,8 +6059,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUBSCRIBER-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-023",
@@ -6069,8 +6078,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUBSCRIBER-PASSWORD-RESET"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-024",
@@ -6146,8 +6157,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUBSCRIBER-REGISTER"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-029",
@@ -20356,6 +20369,62 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of release/support/reentrancy gates, state refresh, restored installer lookup, cache clearing, exception isolation, and busy reset. No startup update check runs.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUBSCRIBER-REGISTER",
+      "path": "test/runtime_audit_subscriber_admin_test.dart",
+      "selector": "subscriber register loads role-scoped data and filters visible rows by status and text",
+      "functionIds": [
+        "AUX-009",
+        "AUX-028"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of platform-token selection, subscriber/summary loading, status and text filters, and register fields. No account-control-plane request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUBSCRIBER-EDIT",
+      "path": "test/runtime_audit_subscriber_admin_test.dart",
+      "selector": "subscriber edits normalize identifiers and reject invalid limits or trial dates before update",
+      "functionIds": [
+        "AUX-009",
+        "AUX-021"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of edit defaults, normalized username/slug, validation boundaries, update payload fields, and error/reload routing. No subscriber is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUBSCRIBER-DELETE",
+      "path": "test/runtime_audit_subscriber_admin_test.dart",
+      "selector": "subscriber deletion waits for confirmation and reports service outcome",
+      "functionIds": [
+        "AUX-009",
+        "AUX-022"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of cancel-before-delete, platform-token forwarding, failure feedback, success feedback, and refresh. No subscriber is deleted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUBSCRIBER-PASSWORD-RESET",
+      "path": "test/runtime_audit_subscriber_admin_test.dart",
+      "selector": "subscriber password reset requires confirmation and exposes copyable code only on success",
+      "functionIds": [
+        "AUX-009",
+        "AUX-023"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of confirmation, trimmed reason, reset service call, failure handling, and success-code/copy flow. No reset code is issued or copied.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
