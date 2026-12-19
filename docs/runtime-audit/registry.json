@@ -2369,7 +2369,9 @@
       "caseIds": [
         "LEG-110",
         "LEG-125",
-        "LEG-393"
+        "LEG-393",
+        "AUD-PUR-RETURN-REFUND-REPLAY",
+        "AUD-PUR-RETURN-REFUND-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2472,7 +2474,9 @@
       "originalUnknownCount": 0,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-207"
+        "LEG-207",
+        "AUD-PUR-RETURN-REFUND-REPLAY",
+        "AUD-PUR-RETURN-REFUND-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7406,8 +7410,11 @@
       "observation": "Supplier refund preflight races; normal refund coverage guard differs from return refund; return retry entitlement before key may return zero.",
       "verification": "Overlap normal/return refunds and retry exhausted entitlement; verify transaction/unique keys, allocations, party/cash/GL.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-RETURN-REFUND-REPLAY",
+        "AUD-PUR-RETURN-REFUND-CONCURRENT"
+      ]
     },
     {
       "id": "R07",
@@ -22552,6 +22559,82 @@
           "axis": "retry_idempotency",
           "metric": "Concurrent replay of the same operation identity does not apply the adjustment twice.",
           "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        }
+      ]
+    },
+    {
+      "id": "AUD-PUR-RETURN-REFUND-REPLAY",
+      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
+      "functionIds": [
+        "PUR-007",
+        "PUR-012"
+      ],
+      "riskIds": [
+        "R06"
+      ],
+      "scope": "Creates and receives a purchase through AppStore, creates a linked purchase return, posts a supplier cash refund, then retries the same refund key after entitlement is exhausted. Verifies one refund ledger row and one refund journal. Does not cover ordinary purchase refunds or native cash UI.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-007",
+          "axis": "normal",
+          "metric": "A linked purchase return is created through the purchase-return workflow and establishes the refund entitlement.",
+          "limit": "The case covers one full-return fixture only; partial quantities, tax, and return-accounting variants are outside scope."
+        },
+        {
+          "functionId": "PUR-012",
+          "axis": "retry_idempotency",
+          "metric": "Retrying a completed purchase-return refund with the same key returns the original amount and does not add a second ledger or journal row.",
+          "limit": "Same-key purchase-return cash refund only; ordinary purchase refund and changed-key contention are outside this case."
+        },
+        {
+          "functionId": "PUR-012",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms one supplier-refund cash-ledger row and one posted purchase-return-refund journal after replay.",
+          "limit": "Disposable SQLite evidence only; no cash history screen or report rendering is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-PUR-RETURN-REFUND-CONCURRENT",
+      "selector": "concurrent purchase-return refunds cannot spend the same entitlement twice",
+      "functionIds": [
+        "PUR-007",
+        "PUR-012"
+      ],
+      "riskIds": [
+        "R06"
+      ],
+      "scope": "Creates one linked purchase return, then submits two simultaneous full-amount supplier cash refunds under different keys. Verifies the single return entitlement is not spent twice across cash-ledger and journal rows. Does not compare the separate ordinary purchase-refund path or exercise the cash UI.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-007",
+          "axis": "cross_module",
+          "metric": "The source purchase, return quantity, and resulting supplier-refund entitlement are used by the cash-refund workflow.",
+          "limit": "One product and one full-return fixture only; partial-return and tax interactions remain outside scope."
+        },
+        {
+          "functionId": "PUR-012",
+          "axis": "concurrency",
+          "metric": "Two overlapping distinct-key refund commands cannot both consume the same purchase-return refund entitlement.",
+          "limit": "Single return and single disposable cash drawer only; separate normal purchase refund concurrency remains uncovered."
+        },
+        {
+          "functionId": "PUR-012",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback caps total supplier-refund ledger amount and posted refund journal count to the single return entitlement.",
+          "limit": "It checks only the return, cash-ledger, and refund-journal records in this fixture."
+        },
+        {
+          "functionId": "PUR-012",
+          "axis": "failure_atomicity",
+          "metric": "Concurrent refund contention leaves no extra refund ledger or accounting posting beyond the one authorized entitlement.",
+          "limit": "It does not inject a failure within the winning refund transaction."
         }
       ]
     }
