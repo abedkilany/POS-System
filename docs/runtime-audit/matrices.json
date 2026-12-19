@@ -1214,7 +1214,10 @@
       "exactAccountIds": "PENDING_PER_FIXTURE",
       "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-ACC-PERIOD-CREATE",
+        "AUD-ACC-PERIOD-CLOSE"
+      ]
     },
     {
       "id": "AP-13",
@@ -1244,7 +1247,11 @@
       "exactAccountIds": "PENDING_PER_FIXTURE",
       "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-ACC-CHEQUE-CREATE",
+        "AUD-ACC-CHEQUE-SETTLE",
+        "AUD-ACC-CHEQUE-BOUNCE"
+      ]
     },
     {
       "id": "AP-15",
@@ -1268,6 +1275,29 @@
         "LEG-021",
         "LEG-022",
         "LEG-023"
+      ]
+    },
+    {
+      "id": "AP-16",
+      "functionIds": [
+        "ACC-008",
+        "ACC-009",
+        "ACC-010",
+        "ACC-015",
+        "ACC-021",
+        "ACC-022"
+      ],
+      "subject": "Cash-location setup and accounting master data",
+      "expectedRoles": "Cash location asset account and owner capital for opening balances; payment-account ledger link; cost-center and branch master records",
+      "oracle": "Default cash location per type; opening cash balance debited to its linked asset account and credited to owner capital exactly once; payment-account type defaults remain isolated; allowed master-data tables persist normalized code/name",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-ACC-CASHLOC",
+        "AUD-ACC-OPENBAL",
+        "AUD-ACC-PAYMENT",
+        "AUD-ACC-MASTERDATA"
       ]
     }
   ],
