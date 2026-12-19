@@ -4262,8 +4262,10 @@
       "originalMask": "gppl?p??",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MFG-OPEN-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-007",
@@ -4353,8 +4355,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MFG-BOM-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-012",
@@ -4368,8 +4372,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MFG-SELECTED-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-013",
@@ -4385,8 +4391,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MFG-ORDER-DETAILS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-014",
@@ -4400,8 +4408,11 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-043",
+        "AUD-MFG-RECIPE-ADD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-015",
@@ -4415,8 +4426,11 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-043",
+        "AUD-MFG-RECIPE-REMOVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-001",
@@ -4746,8 +4760,10 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-OPERATIONAL-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-019",
@@ -4761,8 +4777,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-RPT-ACCOUNTING-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-020",
@@ -10004,6 +10022,78 @@
       "execution": "NOT_RUN"
     },
     {
+      "id": "AUD-MFG-BOM-PRINT",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "bill of materials print estimates the selected recipe and sends it with profile and locale",
+      "functionIds": [
+        "MFG-011"
+      ],
+      "riskIds": [],
+      "scope": "Static contract only. It does not verify generated BOM PDF content or printer output.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-OPEN-EDIT",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "open manufacturing order edit is restricted to eligible orders and saves selected recipe inputs",
+      "functionIds": [
+        "MFG-006"
+      ],
+      "riskIds": [],
+      "scope": "Static contracts check the page guard and update call. They do not edit an order or assert its persisted state.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-ORDER-DETAILS",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "manufacturing order details show the saved order, warehouses, costs and matching recipe",
+      "functionIds": [
+        "MFG-013"
+      ],
+      "riskIds": [],
+      "scope": "Static contract only. It does not render the order detail dialog.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-RECIPE-ADD",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "recipe component addition keeps product and quantity rows aligned and persists the recipe",
+      "functionIds": [
+        "MFG-014"
+      ],
+      "riskIds": [],
+      "scope": "Static UI contract only. LEG-043 changes the BOM component set through AppStore/SQLite and checks inventory-account reclassification. Neither case exercises the component picker widget.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-RECIPE-REMOVE",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "recipe component removal preserves the final row and removes the matching quantity controller",
+      "functionIds": [
+        "MFG-015"
+      ],
+      "riskIds": [],
+      "scope": "Static UI contract only. LEG-043 checks service-level BOM component replacement, without exercising row-removal UI behavior.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-SELECTED-PRINT",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "selected manufacturing orders print only visible selections with the chosen recipe detail option",
+      "functionIds": [
+        "MFG-012"
+      ],
+      "riskIds": [],
+      "scope": "Static contract only. It does not exercise selection widgets or generated PDF content.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
       "id": "AUD-PERM-ALLOW",
       "path": "test/runtime_audit_permissions_test.dart",
       "selector": "explicit permission permits pricing while unrelated actions stay denied",
@@ -10572,6 +10662,18 @@
       "execution": "NOT_RUN"
     },
     {
+      "id": "AUD-RPT-ACCOUNTING-PRINT",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "selected accounting report print captures the active page and routes it through configured PDF output",
+      "functionIds": [
+        "RPT-019"
+      ],
+      "riskIds": [],
+      "scope": "Static contract only. It does not render the active report, inspect PDF bytes, or print on a device.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
       "id": "AUD-RPT-CASH-BALANCE",
       "path": "test/runtime_audit_accounting_reports_test.dart",
       "selector": "cash balance monitoring report reads the linked location balance and account",
@@ -10647,6 +10749,18 @@
       "riskIds": [],
       "scope": "SQLite workflow completes a manufacturing order with material and waste quantities, then verifies the cost, eligible value, unit cost, waste value and reason in both report services. Date/product filters and rendered tables remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-OPERATIONAL-PRINT",
+      "path": "test/runtime_audit_manufacturing_reports_test.dart",
+      "selector": "operational report print maps each displayed summary metric to the report PDF",
+      "functionIds": [
+        "RPT-018"
+      ],
+      "riskIds": [],
+      "scope": "Static contract checks summary values passed to the PDF service. It does not verify underlying report calculations or PDF output.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
@@ -11707,13 +11821,15 @@
       "functionIds": [
         "MFG-001",
         "MFG-002",
-        "MFG-003"
+        "MFG-003",
+        "MFG-014",
+        "MFG-015"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AppStore/SQLite BOM create, edit and delete with inventory-account reclassification assertions."
+      "scope": "AppStore/SQLite BOM create, edit and delete with the component set changed from component A to B and inventory-account reclassification. Supports service-level component add/remove state, but not recipe-dialog row controls or validation."
     },
     {
       "id": "LEG-044",
