@@ -3172,5 +3172,156 @@
         "AUD-RPT-ACCOUNTING-PRINT"
       ]
     }
+  ],
+  "recoveryAndMaintenance": [
+    {
+      "functionId": "SYS-003",
+      "subject": "Merge backup",
+      "variants": [
+        "older or newer duplicate entity",
+        "duplicate usernames",
+        "sync-change reconciliation",
+        "preserve local client identity"
+      ],
+      "oracle": "AppStore/SQLite merge result must prefer the newer entity by updatedAt, resolve user duplicates, retain valid sync state, and preserve this device identity. UI does not establish a separate merge action.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-BACKUP-MERGE",
+        "LEG-133"
+      ]
+    },
+    {
+      "functionId": "SYS-004",
+      "subject": "Export recovery identity file",
+      "variants": [
+        "acknowledgement absent",
+        "acknowledgement confirmed",
+        "download supported or rejected"
+      ],
+      "oracle": "Export is blocked until acknowledgement and serializes the current store, branch, recovery key, and configured control-plane URL into the signed recovery file.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-RECOVERY-FILE",
+        "LEG-453",
+        "LEG-457"
+      ]
+    },
+    {
+      "functionId": "SYS-005",
+      "subject": "Recover existing business data through Direct",
+      "variants": [
+        "missing account token",
+        "invalid store ID",
+        "missing host identity",
+        "permission denied",
+        "cancelled or confirmed"
+      ],
+      "oracle": "Only a valid existing store with account session and sync-manage permission can invoke Direct business-data recovery after explicit confirmation. Identity recovery remains a separate method.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-DIRECT-RECOVERY"
+      ]
+    },
+    {
+      "functionId": "SYS-006",
+      "subject": "Rebuild client from host",
+      "variants": [
+        "cancelled confirmation",
+        "Direct mode",
+        "LAN mode",
+        "offline host",
+        "missing snapshot",
+        "service failure"
+      ],
+      "oracle": "No rebuild starts before confirmation. The active transport selects the matching engine, and snapshot outcomes are surfaced while progress resources are cleaned up.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-CLIENT-REBUILD",
+        "LEG-263",
+        "LEG-583"
+      ]
+    },
+    {
+      "functionId": "SYS-007",
+      "subject": "Reset host business data",
+      "variants": [
+        "host safety choices",
+        "backup cancelled or failed",
+        "invalid reset token",
+        "wrong password",
+        "missing first CONFIRM",
+        "missing final CONFIRM",
+        "authorized final reset"
+      ],
+      "oracle": "Reset proceeds only after host-safety acknowledgement, protection-backup/token flow, valid admin password and sensitive authorization, and the final typed confirmation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-BUSINESS-RESET"
+      ]
+    },
+    {
+      "functionId": "SYS-008",
+      "subject": "Factory-reset local device",
+      "variants": [
+        "incorrect or blank confirmation",
+        "cancelled authorization",
+        "authorized local clear",
+        "authorized host reset"
+      ],
+      "oracle": "Local clear and host reset route through factory reset only after their separate safeguards. Local clear requires typed CONFIRM plus sensitive authorization, while host reset has independent backup and credential checks.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYS-BUSINESS-RESET",
+        "AUD-SYS-LOCAL-CLEAR"
+      ]
+    },
+    {
+      "functionId": "AUX-013",
+      "subject": "Create recovery checkpoint",
+      "variants": [
+        "permission denied",
+        "already running",
+        "checkpoint valid",
+        "checkpoint invalid",
+        "storage/service failure"
+      ],
+      "oracle": "Maintenance-authorized checkpoint creation uses the verified-checkpoint service, refreshes health, reports result, and restores the busy state after success or failure.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-AUX-CHECKPOINT-CREATE",
+        "LEG-423"
+      ]
+    },
+    {
+      "functionId": "AUX-014",
+      "subject": "Verify latest recovery backup",
+      "variants": [
+        "permission denied",
+        "already running",
+        "valid or invalid backup",
+        "missing backup",
+        "verification failure"
+      ],
+      "oracle": "Maintenance-authorized verification displays the service outcome and backup path, refreshes health, reports errors, and restores the busy state.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-AUX-BACKUP-VERIFY"
+      ]
+    },
+    {
+      "functionId": "AUX-016",
+      "subject": "View recovery readiness",
+      "variants": [
+        "permission denied",
+        "ready",
+        "not ready",
+        "individual check failed"
+      ],
+      "oracle": "Readiness display reports the aggregate ready state and all per-check results using the corresponding labels.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-AUX-READINESS"
+      ]
+    }
   ]
 }
