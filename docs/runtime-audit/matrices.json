@@ -4300,6 +4300,21 @@
         "LEG-217",
         "LEG-218"
       ]
+    },
+    {
+      "functionId": "AUX-017",
+      "subject": "Export technical diagnostics report",
+      "variants": [
+        "summary unavailable",
+        "report payload",
+        "timestamped filename",
+        "save/cancel/error feedback"
+      ],
+      "oracle": "The export uses the current diagnostic summary and reports the save result. Source-contract-only; the JSON payload and native file write are not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAGNOSTIC-REPORT-EXPORT"
+      ]
     }
   ],
   "startupAndBackground": [
@@ -4675,6 +4690,38 @@
       "caseIds": [
         "AUD-ASSISTANT-CONSENT",
         "LEG-148"
+      ]
+    }
+  ],
+  "accountAndSupplierSync": [
+    {
+      "functionId": "AUX-008",
+      "subject": "View store account information",
+      "variants": [
+        "overview identity and plan",
+        "empty-field fallbacks",
+        "trial date and device limit",
+        "account settings"
+      ],
+      "oracle": "Displayed account values are sourced from the account cache and the selected page routes correctly. Source-contract-only; responsive rendering and live account data are not verified.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACCOUNT-OVERVIEW"
+      ]
+    },
+    {
+      "functionId": "AUX-030",
+      "subject": "View/copy Direct supplier synchronization trace",
+      "variants": [
+        "supplier permission",
+        "Direct-mode trace reset",
+        "post-save trace dialog",
+        "copy action"
+      ],
+      "oracle": "A permitted Direct supplier save clears the prior trace and presents the current trace with a copy action. Source-contract-only; supplier persistence, synchronization, and clipboard output are not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUPPLIER-DIRECT-TRACE"
       ]
     }
   ]
