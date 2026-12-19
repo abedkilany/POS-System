@@ -21204,6 +21204,19 @@
       "scope": "SQLite in-memory journal fixture maps separate sales-tax, purchase-tax, and payable accounts and verifies output/input/net/payable movement plus prior/future period exclusion. Rendered negative input sign, jurisdiction policy, currency display, and UI behavior remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-JOURNAL-REPORT-LINEAGE",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "journal entry summary and detail amounts match persisted posting lines",
+      "functionIds": [
+        "RPT-007"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite in-memory journal fixture checks the filtered journal-summary debit, credit and line count, then drills into the exact persisted entry and verifies account-specific line sides and detail totals. Rendered cards, revision-triggered UI refresh, exports and permission-denial variants remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
