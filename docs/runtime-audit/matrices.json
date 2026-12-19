@@ -3322,6 +3322,136 @@
       "caseIds": [
         "AUD-AUX-READINESS"
       ]
+    },
+    {
+      "functionId": "AUX-036",
+      "subject": "View technical and audit diagnostics",
+      "variants": [
+        "loading and mounted lifecycle",
+        "app-log filters",
+        "audit-log filters",
+        "search and query limit"
+      ],
+      "oracle": "The diagnostics refresh forwards active level/area/entity/search filters, loads both log sets, and clears loading state only while mounted. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-LOG-VIEW"
+      ]
+    },
+    {
+      "functionId": "AUX-037",
+      "subject": "Copy diagnostics report",
+      "variants": [
+        "report content assembly",
+        "store and maintenance summary",
+        "startup timing and log counts",
+        "clipboard routing"
+      ],
+      "oracle": "The report combines store identity, health summary, startup timing, counts, current technical/audit rows, and local database keys before clipboard routing. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-REPORT-COPY"
+      ]
+    },
+    {
+      "functionId": "AUX-038",
+      "subject": "Download displayed diagnostics JSON",
+      "variants": [
+        "active filters",
+        "currently displayed rows",
+        "timestamped filename",
+        "cancel and completion feedback"
+      ],
+      "oracle": "The displayed export contains the current filters and loaded rows, with a timestamped JSON name and save-dialog feedback. Source contract only; file output is not exercised.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-DISPLAY-EXPORT"
+      ]
+    },
+    {
+      "functionId": "AUX-039",
+      "subject": "Download all diagnostics JSON",
+      "variants": [
+        "active filters and large fetch limit",
+        "health summary and counts",
+        "all matching log rows",
+        "timestamped file routing"
+      ],
+      "oracle": "The full export queries up to the declared large limit and includes health, counts, matching log rows, and local database keys. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-ALL-EXPORT"
+      ]
+    },
+    {
+      "functionId": "AUX-040",
+      "subject": "Clean up old technical logs",
+      "variants": [
+        "cleanup result count",
+        "14-day feedback",
+        "refresh after cleanup"
+      ],
+      "oracle": "The UI routes to AppLogger.cleanup, refreshes the display, and reports the returned count and 14-day threshold. Deletion is not executed by this case.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-LOG-CLEANUP"
+      ]
+    },
+    {
+      "functionId": "AUX-041",
+      "subject": "Clear technical logs",
+      "variants": [
+        "includeImportant default and forwarding",
+        "refresh after clear",
+        "important versus non-important feedback"
+      ],
+      "oracle": "The UI forwards the includeImportant policy to AppLogger.deleteAll and refreshes with distinct feedback. No logs are deleted.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-LOG-CLEAR"
+      ]
+    },
+    {
+      "functionId": "AUX-042",
+      "subject": "Verify audit chain integrity",
+      "variants": [
+        "valid chain feedback",
+        "invalid chain feedback",
+        "checked row count and first invalid ID"
+      ],
+      "oracle": "The verifier result is mapped to success/failure feedback with checked count and first invalid ID. The verifier is not called.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-AUDIT-VERIFY"
+      ]
+    },
+    {
+      "functionId": "AUX-043",
+      "subject": "Copy startup timing report",
+      "variants": [
+        "report text builder",
+        "clipboard routing",
+        "success feedback"
+      ],
+      "oracle": "The action routes generated startup timing text to clipboard and reports completion. No clipboard operation is performed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-STARTUP-COPY"
+      ]
+    },
+    {
+      "functionId": "AUX-044",
+      "subject": "Save startup timing report",
+      "variants": [
+        "save success path",
+        "cancel or empty result",
+        "success path feedback"
+      ],
+      "oracle": "The action handles null/empty save results and confirms a returned path. No file operation is performed.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DIAG-STARTUP-SAVE"
+      ]
     }
   ],
   "syncAndDeviceAdministration": [
