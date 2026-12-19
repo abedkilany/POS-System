@@ -76,13 +76,13 @@ void main() {
       addTearDown(SqliteMigrationManager.resetForTesting);
 
       final receivable = await _createAccount(
-        code: '1281',
+        code: '9981',
         name: 'Aging customer receivable',
         type: 'asset',
         normalBalance: 'debit',
       );
       final revenue = await _createAccount(
-        code: '4181',
+        code: '9982',
         name: 'Aging sales revenue',
         type: 'revenue',
         normalBalance: 'credit',
@@ -155,13 +155,13 @@ void main() {
       addTearDown(SqliteMigrationManager.resetForTesting);
 
       final payable = await _createAccount(
-        code: '2181',
+        code: '9983',
         name: 'Aging supplier payable',
         type: 'liability',
         normalBalance: 'credit',
       );
       final inventory = await _createAccount(
-        code: '1481',
+        code: '9984',
         name: 'Aging purchase offset',
         type: 'asset',
         normalBalance: 'debit',
@@ -234,13 +234,13 @@ void main() {
 
       final cashId = await AccountingService.resolveAccountRole('cash');
       final revenue = await _createAccount(
-        code: '4182',
+        code: '9985',
         name: 'Cash movement revenue',
         type: 'revenue',
         normalBalance: 'credit',
       );
       final expense = await _createAccount(
-        code: '6182',
+        code: '9986',
         name: 'Cash movement expense',
         type: 'expense',
         normalBalance: 'debit',
@@ -476,14 +476,14 @@ void main() {
       addTearDown(SqliteMigrationManager.resetForTesting);
 
       final parent = await AccountingService.createAccount(
-        code: '990081',
+        code: '9987',
         name: 'Chart test group',
         type: 'expense',
         normalBalance: 'debit',
         isPostable: false,
       );
       final child = await AccountingService.createAccount(
-        code: '990082',
+        code: '9988',
         name: 'Chart test child',
         type: 'expense',
         normalBalance: 'debit',
