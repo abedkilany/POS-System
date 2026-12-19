@@ -142,7 +142,7 @@ void main() {
         WHERE je.reference_type = 'cash_withdrawal'
           AND je.reference_id IN (
             SELECT id FROM cash_operations
-            WHERE idempotency_key LIKE 'expense-credit-settlement:expense-credit-settlement:%'
+            WHERE idempotency_key LIKE 'expense-credit-settlement:credit-exp-01:%'
           )
           AND je.status = 'posted' AND je.deleted_at = ''
         GROUP BY jl.account_id
