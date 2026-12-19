@@ -1605,7 +1605,8 @@
         "LEG-344",
         "LEG-345",
         "LEG-346",
-        "LEG-313"
+        "LEG-313",
+        "AUD-SALE-COST-LAYERS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1737,7 +1738,8 @@
         "AUD-SALE-RETURN-CASH",
         "AUD-SALE-RETURN-DISCOUNT",
         "AUD-SALE-RETURN-VAT",
-        "AUD-SALE-RETURN-DISCOUNT-VAT"
+        "AUD-SALE-RETURN-DISCOUNT-VAT",
+        "AUD-SALE-COST-LAYERS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3602,7 +3604,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-POLICY-COST",
-        "LEG-231"
+        "LEG-231",
+        "AUD-SALE-COST-LAYERS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -21403,6 +21406,21 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "scope": "SQLite AppStore workflow posts two units at tax-inclusive 55 with an invoice discount of 11 under 10% VAT, changes the active VAT profile to 20%, then returns one unit. It checks proportional discount 5.5, frozen original VAT 4.5, credit 49.5, original batch cost 20, stock, mapped return/VAT/AR/COGS/inventory journal lines, and remaining customer balance. Mixed tax-profile lines and cash settlement remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-COST-LAYERS",
+      "path": "test/runtime_audit_sale_cost_layers_test.dart",
+      "selector": "sale and return use frozen Unified Batch costs in stock and journals",
+      "functionIds": [
+        "INV-003",
+        "SAL-001",
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite AppStore workflow receives two batches for one product at costs 3 and 7, sells three units under the fixed Unified Batch method, and returns one unit. It verifies oldest-layer allocations, frozen $13 COGS, exact sale journal roles, restoration to the original $3 batch, return COGS/inventory roles, batch and total stock, and remaining customer balance. Currency conversion, tax, and multiple warehouses remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
