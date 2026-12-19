@@ -6,7 +6,7 @@ Baseline `02b8cef554d2caf26b485b6813e366963d97ee49` (v1.0.64). Branch `audit/tes
 
 T00 file census complete. T01 registry contains 383 F-IDs, 67 R-IDs, and 142 legacy Dart test-source rows. A source scan enumerated 600 explicit `test`/`testWidgets` declarations. The earlier estimate of 615 registrations remains recorded separately. Neither number is runner discovery.
 
-Of the 600 legacy declarations, 141 now have explicit provisional links to function IDs, with the limits of each linked case recorded. These links remain pending review and execution. Overall, 111 of 383 F-IDs have at least one linked test declaration, while 272 have no linked case. A link does not establish adequate coverage. Eleven `runtime_audit` test files now have 41 scenario records indexed. All execution remains `NOT_RUN`. No case is accepted as a pass.
+Of the 600 legacy declarations, 212 now have explicit provisional links to function IDs, with the limits of each linked case recorded. These links remain pending review and execution. Overall, 129 of 383 F-IDs have at least one linked test declaration, while 254 have no linked case. A link does not establish adequate coverage. Twelve `runtime_audit` test files now have 42 scenario records indexed. All execution remains `NOT_RUN`. No case is accepted as a pass.
 
 ## Files and work order
 
@@ -27,7 +27,7 @@ No real supermarket data, credentials, production PostgreSQL/Drive, or destructi
 
 ## Authored behavioral suites
 
-The `test/runtime_audit_*` files cover expense routing and posting, batch allocation and rollback, price tiers and history, financial reports, sale and purchase lifecycle, stock policy, permissions, sale cash settlement/refund, quotation conversion/deletion, delivery-note lifecycle, and posted-sale editing including invoice-line removal. The 41 registry scenario records are selectors and scopes, not runner-discovered counts. Existing declarations remain indexed separately.
+The `test/runtime_audit_*` files cover expense routing and posting, batch allocation and rollback, price tiers and history, financial reports, sale and purchase lifecycle, stock policy, permissions, sale cash settlement/refund, quotation conversion/deletion, delivery-note lifecycle, and posted-sale editing including invoice-line removal, plus ledger-account editing, duplicate-code protection, and account-tree cycle prevention. The 42 registry scenario records are selectors and scopes, not runner-discovered counts. Existing declarations remain indexed separately.
 
 All authored scenarios are `NOT_RUN` and pending review. R04 and full receipt retry remain intended defect probes. The original 331 residual cells, 4,596 applicability slots, unmapped functions and risks, UI/Windows paths, synchronization, concurrency, printing, and report-field/source lineage remain open. No closure or runtime pass is claimed.
 
