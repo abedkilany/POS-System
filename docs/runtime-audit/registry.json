@@ -18316,7 +18316,9 @@
       "path": "test/sqlite_snapshot_summary_test.dart",
       "definitionPath": "test/sqlite_snapshot_summary_test.dart",
       "selector": "builds dashboard summary from SQLite aggregates",
-      "functionIds": [],
+      "functionIds": [
+        "RPT-020"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -18329,7 +18331,8 @@
       "definitionPath": "test/sqlite_snapshot_summary_test.dart",
       "selector": "builds reports summary from SQLite aggregates",
       "functionIds": [
-        "AUX-083"
+        "AUX-083",
+        "RPT-017"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
@@ -21255,6 +21258,20 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "scope": "SQLite AppStore workflow creates and completes a manufacturing order, then independently checks output identity/quantity, material cost, waste cost, eligible and unit costs, completion status, journal reference, and waste product/quantity/cost/value/reason/status. Rendered tables, subtotal widgets, reversal, and exact posted account-side reconciliation remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-DISCOUNT-ONCE",
+      "path": "test/runtime_audit_operational_summary_test.dart",
+      "selector": "reports and dashboard snapshots apply an invoice discount once across multiple sale lines",
+      "functionIds": [
+        "RPT-017",
+        "RPT-020"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow creates one paid sale with two independently priced/costed lines and one invoice-level discount. The independent oracle is sales 90 and gross profit 40. It compares the reports snapshot and dashboard totals over today/month/30-day scopes. Source inspection indicates the daily_metrics refresh may subtract the invoice discount once per joined item line, while the dashboard aggregates by sale then subtracts once. The case remains NOT_RUN and is a regression probe, not evidence that either result currently passes.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
