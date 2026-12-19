@@ -595,7 +595,8 @@
         "LEG-046",
         "AUD-POLICY-DENY-ATOMIC",
         "AUD-SALE-PRICE-LIST",
-        "AUD-SALE-RETURN-CASH"
+        "AUD-SALE-RETURN-CASH",
+        "AUD-CASH-REFUND-CONCURRENT"
       ]
     },
     {
@@ -1005,7 +1006,8 @@
         "AUD-CASH-REFUND",
         "LEG-120",
         "LEG-037",
-        "AUD-SALE-RETURN-CASH"
+        "AUD-SALE-RETURN-CASH",
+        "AUD-CASH-REFUND-CONCURRENT"
       ]
     },
     {
@@ -10018,6 +10020,23 @@
       "status": "SPEC_DRAFT",
       "testIds": [
         "AUD-SALE-RETURN-CASH"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-015",
+      "functionIds": [
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "fixture": "Open one $10 return-credit cash-refund entitlement; concurrently submit two $30 refunds using distinct idempotency keys.",
+      "oracle": "Only one $10 refund may succeed. At most one matching cash-ledger movement and one balanced refund journal are committed; the other attempt returns zero or is rejected atomically. Drawer and customer balance reconcile and refundable entitlement is zero.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-CASH-REFUND-CONCURRENT"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
