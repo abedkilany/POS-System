@@ -53,8 +53,8 @@ void main() {
       expect(reload, contains('..sort()'));
       expect(reload, contains('_selectedKey = keys.isEmpty ?'));
       expect(reload, contains('_selectedRowIndexes.clear()'));
-      expect(structure, contains('DataColumn(label: Text(_t(\'column\')))'));
-      expect(structure, contains('DataColumn(label: Text(_t(\'type\')))'));
+      expect(structure, contains("DataColumn(label: Text(_t('column')))"));
+      expect(structure, contains("DataColumn(label: Text(_t('type')))"));
       expect(structure, contains('raw_characters_count'));
       expect(data, contains('DataTable('));
       expect(data, contains('onSelectAll:'));
