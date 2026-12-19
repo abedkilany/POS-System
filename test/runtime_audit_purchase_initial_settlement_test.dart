@@ -22,7 +22,6 @@ Future<void> _seedPurchaseProduct(AppStore store) async {
 
 Future<Purchase> _createPurchaseWithFailedInitialPayment(AppStore store) async {
   final db = SqliteMigrationManager.database!;
-  const idempotencyKey = 'initial-payment:v1';
   await db.customStatement('''
     CREATE TEMP TRIGGER audit_fail_initial_purchase_payment
     BEFORE INSERT ON payment_vouchers
@@ -81,7 +80,6 @@ void main() {
     () async {
       final store = await support.readyPhase5SqliteStore();
       await _seedPurchaseProduct(store);
-      final db = SqliteMigrationManager.database!;
       final pending = await _createPurchaseWithFailedInitialPayment(store);
 
       expect(pending.isReceived, isTrue);
@@ -118,7 +116,7 @@ void main() {
           'payment_vouchers',
           where: 'idempotency_key = ?',
           variables: const <Variable<Object>>[
-            Variable<String>('initial-payment:v1'),
+            Variable<String>('${pending.id}:initial-payment:v1'),
           ],
         ),
         0,
@@ -134,7 +132,6 @@ void main() {
         ),
         0,
       );
-      expect(db, isNotNull);
     },
   );
 
