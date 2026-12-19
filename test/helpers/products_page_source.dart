@@ -21,3 +21,11 @@ String readProductsPageImplementationSource() {
 
   return buffer.toString();
 }
+
+/// Reads the purchase-dialog action that asks before learning supplier prices.
+String readPurchaseSupplierPriceUpdateSource() {
+  final source = File(
+    'lib/features/purchases/purchases_page_dialog_actions_02.dart',
+  ).readAsStringSync();
+  return source.replaceAll('\r\n', '\n');
+}
