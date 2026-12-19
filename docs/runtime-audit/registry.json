@@ -21288,6 +21288,20 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-DENY-ATOMIC",
+      "path": "test/runtime_audit_stock_policy_atomicity_test.dart",
+      "selector": "denied negative-stock sale leaves documents, stock, accounting, and sync unchanged",
+      "functionIds": [
+        "SET-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "SQLite AppStore workflow snapshots sales, customers, products, stock movements, physical and batch inventory, deficits, costing rows, journal entries/lines, customer transactions, cash ledger, and sync queue before an insufficient-stock sale while negative stock is disabled. It verifies rejection and exact row preservation. Windows confirmation UI and concurrent sales remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
