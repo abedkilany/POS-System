@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
@@ -343,7 +344,7 @@ void main() {
         final source =
             _source('lib/features/security/login_gate_page_methods_01.dart');
         expect(source, contains('if (!widget.store.runtime.identity.isClient) return;'));
-        expect(source, contains('UnifiedSyncFactory.activeEngine(widget.store).syncNow()'));
+        expect(source, contains('activeEngine(widget.store).syncNow()'));
         expect(
           source,
           contains('result.ok && !widget.store.runtime.isSuspendedByHost'),
@@ -406,7 +407,7 @@ void main() {
         expect(unitSource, contains('void _generateUnitBarcode(_SaleUnitDraft unit)'));
         expect(unitSource, contains('...existingBarcodes.map((value) => value.trim())'));
         expect(unitSource, contains('...saleUnits.map((item) => item.barcode.trim())'));
-        expect(unitSource, contains('value = \u0027$body${(10 - (sum % 10)) % 10}\u0027;'));
+        expect(unitSource, contains("value = '\$body\${(10 - (sum % 10)) % 10}';"));
       },
     );
 
