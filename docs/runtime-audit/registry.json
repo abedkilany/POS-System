@@ -21317,6 +21317,19 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CHART-WIDGET",
+      "path": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "selector": "chart of accounts displays inactive children indented and searchable",
+      "functionIds": [
+        "RPT-023"
+      ],
+      "riskIds": [],
+      "scope": "Flutter widget test seeds a non-postable parent and inactive child in SQLite, opens the accounting operations chart tab, verifies the child is rendered with group/inactive labels and hierarchy indentation, then searches by account code. Account create/edit/delete dialogs, cyclic/orphan hierarchies, and print output remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
