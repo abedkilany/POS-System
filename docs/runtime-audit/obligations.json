@@ -10188,12 +10188,14 @@
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page.dart#L223-L237",
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_02.dart#L456-L480",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
           ],
           "caseIds": [
             "LEG-110",
             "LEG-125",
-            "LEG-393"
+            "LEG-393",
+            "AUD-PUR-RETURN-REFUND-REPLAY"
           ]
         },
         "invalid_boundary": {
@@ -10223,8 +10225,12 @@
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -10652,8 +10658,13 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-REFUND-REPLAY",
+            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -10664,20 +10675,32 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-REFUND-REPLAY"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
