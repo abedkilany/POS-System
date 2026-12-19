@@ -1733,7 +1733,8 @@
         "LEG-046",
         "LEG-382",
         "LEG-213",
-        "LEG-348"
+        "LEG-348",
+        "AUD-SALE-RETURN-CASH"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1814,7 +1815,8 @@
         "LEG-105",
         "LEG-201",
         "LEG-212",
-        "LEG-213"
+        "LEG-213",
+        "AUD-SALE-RETURN-CASH"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -21328,6 +21330,20 @@
       "riskIds": [],
       "scope": "Flutter widget test seeds a non-postable parent and inactive child in SQLite, opens the accounting operations chart tab, verifies the child is rendered with group/inactive labels and hierarchy indentation, then searches by account code. Account create/edit/delete dialogs, cyclic/orphan hierarchies, and print output remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-RETURN-CASH",
+      "path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "partial return cash refund is capped by the credit note and posts matching journals",
+      "functionIds": [
+        "SAL-007",
+        "SAL-011"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite workflow receives a $30 cash payment for a three-unit sale, returns one unit, and confirms the $10 credit-note entitlement caps the requested refund. It checks restored stock at the original $4 cost, sales-return and refund journal roles/amounts, cash ledger and drawer balances, neutral customer balance, and no additional writes when another refund key is attempted. Concurrent overlapping refund requests and native UI behavior remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
