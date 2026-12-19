@@ -5,7 +5,9 @@ import 'package:ventio/core/services/accounting_aging_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/models/accounting_account.dart';
 import 'package:ventio/models/journal_entry.dart';
+import 'package:ventio/models/manufacturing.dart';
 import 'support/test_business_session_context.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -30,7 +32,7 @@ Future<AccountingAccount> _createAccount({
   );
 }
 
-Future<void> _postEntry({
+Future<String> _postEntry({
   required String referenceType,
   required String referenceId,
   required DateTime date,
@@ -474,14 +476,14 @@ void main() {
       addTearDown(SqliteMigrationManager.resetForTesting);
 
       final parent = await AccountingService.createAccount(
-        code: '6981',
+        code: '990081',
         name: 'Chart test group',
         type: 'expense',
         normalBalance: 'debit',
         isPostable: false,
       );
       final child = await AccountingService.createAccount(
-        code: '6982',
+        code: '990082',
         name: 'Chart test child',
         type: 'expense',
         normalBalance: 'debit',
