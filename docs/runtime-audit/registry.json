@@ -1735,7 +1735,8 @@
         "LEG-213",
         "LEG-348",
         "AUD-SALE-RETURN-CASH",
-        "AUD-SALE-RETURN-DISCOUNT"
+        "AUD-SALE-RETURN-DISCOUNT",
+        "AUD-SALE-RETURN-VAT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -21375,6 +21376,19 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "scope": "SQLite workflow sells two differently priced/costed lines with a document discount, then returns the second line. It verifies proportional discount allocation, credit-note amount, original batch cost and stock, sales-return/AR/COGS/inventory journal roles, and the remaining customer balance. Taxed invoices and repeated returns remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-RETURN-VAT",
+      "path": "test/runtime_audit_sale_return_vat_test.dart",
+      "selector": "sale return reverses original VAT after the current tax rate changes",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite AppStore workflow purchases a standard-tax product at a zero-rate profile, posts a two-unit sale with tax-inclusive unit prices under the original 10% VAT profile, changes the current profile to 20%, and returns one unit. It checks the frozen 10% return snapshot, 50 net plus 5 tax equals the 55 credit note, original batch cost of 20, stock, AR/returns/VAT/COGS/inventory journal lines, and remaining customer balance. Taxed invoice discounts and multi-profile returns remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
