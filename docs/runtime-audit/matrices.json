@@ -2341,5 +2341,299 @@
         "AUD-BAR-CLIPBOARD"
       ]
     }
+  ],
+  "partySalesPurchase": [
+    {
+      "functionId": "CUS-002",
+      "subject": "Edit customer",
+      "variants": [
+        "trimmed name",
+        "contact field update",
+        "blank name",
+        "duplicate name"
+      ],
+      "oracle": "current customer record fields and expected validation outcomes",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-CUS-EDIT"
+      ]
+    },
+    {
+      "functionId": "CUS-007",
+      "subject": "Print customer account statement",
+      "variants": [
+        "customer ledger mapping",
+        "date range boundaries",
+        "cancelled date picker"
+      ],
+      "oracle": "customer account transactions and selected date interval passed to statement PDF",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PTY-STATEMENT-PRINT"
+      ]
+    },
+    {
+      "functionId": "CUS-008",
+      "subject": "Print unpaid customer accounts",
+      "variants": [
+        "walk-in excluded",
+        "zero balance excluded",
+        "positive balance ordered descending",
+        "SQLite pagination"
+      ],
+      "oracle": "receivable rows and balances passed to customer receivables PDF",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-CUS-UNPAID-PRINT"
+      ]
+    },
+    {
+      "functionId": "SUP-002",
+      "subject": "Edit supplier",
+      "variants": [
+        "trimmed name",
+        "contact field update",
+        "blank name",
+        "duplicate name"
+      ],
+      "oracle": "current supplier record fields and expected validation outcomes",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUP-EDIT"
+      ]
+    },
+    {
+      "functionId": "SUP-006",
+      "subject": "Print supplier account statement",
+      "variants": [
+        "supplier ledger mapping",
+        "date range boundaries",
+        "cancelled date picker"
+      ],
+      "oracle": "supplier account transactions and selected date interval passed to statement PDF",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PTY-STATEMENT-PRINT"
+      ]
+    },
+    {
+      "functionId": "SAL-002",
+      "subject": "Hold sale cart",
+      "variants": [
+        "unauthorized role",
+        "empty cart",
+        "blank/custom name",
+        "persisted cart and cleared active draft"
+      ],
+      "oracle": "held-cart storage payload and resulting sale cart state",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-HOLD-CART"
+      ]
+    },
+    {
+      "functionId": "SAL-013",
+      "subject": "Print sales invoice after save",
+      "variants": [
+        "ask preference",
+        "automatic print preference",
+        "dialog yes/no/Enter/Escape",
+        "PDF error path"
+      ],
+      "oracle": "print preference branch and invoice PDF arguments",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-INVOICE-PRINT"
+      ]
+    },
+    {
+      "functionId": "SAL-014",
+      "subject": "Configure quick-product grid",
+      "variants": [
+        "begin edit snapshot",
+        "save",
+        "discard",
+        "unsaved close",
+        "default slot creation and storage"
+      ],
+      "oracle": "serialized page configuration and restored snapshot",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-QUICK-GRID"
+      ]
+    },
+    {
+      "functionId": "SAL-018",
+      "subject": "Delete held sale cart",
+      "variants": [
+        "selected cart removed",
+        "unselected carts retained",
+        "storage updated"
+      ],
+      "oracle": "persisted held-cart list after selected deletion",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-HELD-CART-DELETE"
+      ]
+    },
+    {
+      "functionId": "SAL-019",
+      "subject": "Share/export sale invoice PDF",
+      "variants": [
+        "export permission granted",
+        "permission denied",
+        "share arguments"
+      ],
+      "oracle": "selected sale, profile, and locale passed to share service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-INVOICE-SHARE"
+      ]
+    },
+    {
+      "functionId": "SAL-020",
+      "subject": "Print sales return or credit note",
+      "variants": [
+        "print permission granted",
+        "permission denied",
+        "selected credit note"
+      ],
+      "oracle": "credit note and profile passed to return PDF service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SAL-RETURN-PRINT"
+      ]
+    },
+    {
+      "functionId": "QUO-004",
+      "subject": "Print quotation",
+      "variants": [
+        "customer",
+        "status",
+        "item lines",
+        "total and invoice currency"
+      ],
+      "oracle": "quotation fields passed to report PDF service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-QUO-PRINT"
+      ]
+    },
+    {
+      "functionId": "QUO-006",
+      "subject": "Remove product from quotation draft",
+      "variants": [
+        "selected line removal",
+        "derived total recalculation"
+      ],
+      "oracle": "draft item list and recomputed quotation total",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-QUO-REMOVE-LINE"
+      ]
+    },
+    {
+      "functionId": "DLV-004",
+      "subject": "Print delivery note",
+      "variants": [
+        "customer",
+        "invoice",
+        "status",
+        "item lines"
+      ],
+      "oracle": "delivery note fields passed to report PDF service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-DLV-PRINT"
+      ]
+    },
+    {
+      "functionId": "PUR-014",
+      "subject": "Print purchase",
+      "variants": [
+        "print permission granted",
+        "permission denied",
+        "selected purchase and locale"
+      ],
+      "oracle": "purchase record and profile passed to purchase PDF service",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-PRINT"
+      ]
+    },
+    {
+      "functionId": "PUR-015",
+      "subject": "Add purchase draft line",
+      "variants": [
+        "quantity and cost boundaries",
+        "unit conversion",
+        "whole-only quantity",
+        "expiry tracking",
+        "currency conversion"
+      ],
+      "oracle": "draft PurchaseItem fields and validation results",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-ADD-LINE"
+      ]
+    },
+    {
+      "functionId": "PUR-016",
+      "subject": "Edit purchase draft line",
+      "variants": [
+        "unit change",
+        "quantity/cost validation",
+        "expiry date",
+        "currency conversion",
+        "cancel versus save"
+      ],
+      "oracle": "replacement draft PurchaseItem and retained source line ID",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-EDIT-LINE"
+      ]
+    },
+    {
+      "functionId": "PUR-017",
+      "subject": "Remove purchase draft line",
+      "variants": [
+        "selected item removed",
+        "other items retained"
+      ],
+      "oracle": "purchase dialog draft items",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-REMOVE-LINE"
+      ]
+    },
+    {
+      "functionId": "PUR-018",
+      "subject": "Clear purchase workstation cart",
+      "variants": [
+        "empty cart",
+        "cancel confirmation",
+        "accept confirmation"
+      ],
+      "oracle": "workstation cart state after selected dialog choice",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-CLEAR-WORKSTATION"
+      ]
+    },
+    {
+      "functionId": "PUR-019",
+      "subject": "Duplicate purchase as editable draft",
+      "variants": [
+        "manage permission",
+        "copy items and supplier details",
+        "save new draft",
+        "inventory/accounting unchanged"
+      ],
+      "oracle": "new draft purchase from template without posting or receiving",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-DUPLICATE"
+      ]
+    }
   ]
 }
