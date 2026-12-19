@@ -683,7 +683,8 @@
       "caseIds": [
         "LEG-099",
         "LEG-350",
-        "LEG-351"
+        "LEG-351",
+        "LEG-101"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1499,8 +1500,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-460"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-004",
@@ -1514,8 +1517,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-459"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-005",
@@ -1647,8 +1652,10 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-RETURN-CANCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-011",
@@ -1899,8 +1906,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-QUO-CREATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "QUO-006",
@@ -2129,8 +2138,12 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-110",
+        "LEG-125",
+        "LEG-393"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-008",
@@ -2146,8 +2159,10 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-411"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-009",
@@ -4507,7 +4522,9 @@
         "LEG-055",
         "LEG-072",
         "LEG-076",
-        "LEG-472"
+        "LEG-472",
+        "LEG-234",
+        "LEG-235"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -9393,10 +9410,11 @@
       "selector": "quotation draft has no stock or accounting effect until conversion",
       "functionIds": [
         "QUO-001",
-        "QUO-002"
+        "QUO-002",
+        "QUO-005"
       ],
       "riskIds": [],
-      "scope": "Draft fields, total, no sale/stock mutation before conversion, conversion customer/total/stock effects and duplicate-conversion guard. No account-role reconciliation.",
+      "scope": "Draft fields, total, no sale/stock mutation before conversion, conversion customer/total/stock effects and duplicate-conversion guard. No account-role reconciliation. Additional mapped scope for QUO-005: Quotation service test creates a draft with product lines and checks draft totals. It does not exercise add/repeat/remove controls in the quotation UI.",
       "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
       "review": "PENDING",
       "execution": "NOT_RUN"
@@ -9503,6 +9521,18 @@
       ],
       "riskIds": [],
       "scope": "SQLite runtime test posts an approved credit expense, resolves its liability account, settles in two cash withdrawals, verifies exact payable/cash journal sides, remaining balance, and idempotent retry. No Cash-page dialog, permission-denial, or refund flow.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-RETURN-CANCEL",
+      "path": "test/runtime_audit_sale_return_cancel_test.dart",
+      "selector": "sale returns can be cancelled newest-first exactly once with stock and journal reversal",
+      "functionIds": [
+        "SAL-010"
+      ],
+      "riskIds": [],
+      "scope": "AppStore/SQLite runtime test creates two partial returns, blocks cancellation of an older active return, cancels the latest return and then the older one, verifies repeat-cancel rejection, exact stock restoration, and one journal reversal per return. No rendered return-list confirmation flow.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
@@ -10957,11 +10987,14 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_01.dart",
       "selector": "reuses cached stock-tracked products and refreshes after edits",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppStore runtime test confirms edits to a stock-tracked product refresh the derived stock-tracked list. It does not verify all product editor fields or the UI."
     },
     {
       "id": "LEG-102",
@@ -11101,13 +11134,14 @@
       "definitionPath": "test/app_store_workflow_test_split_02.dart",
       "selector": "purchase return reverses every received batch atomically",
       "functionIds": [
-        "PUR-010"
+        "PUR-010",
+        "PUR-007"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AppStore/SQLite purchase return across received batches with atomic reversal."
+      "scope": "AppStore/SQLite purchase return across received batches with atomic reversal. Additional mapped scope for PUR-007: AppStore runtime test returns a received purchase and reverses stock batches atomically. No Purchases-page return dialog interaction."
     },
     {
       "id": "LEG-111",
@@ -11333,13 +11367,14 @@
       "definitionPath": "test/app_store_workflow_test_split_04.dart",
       "selector": "returns received purchase and reverses stock with return movement",
       "functionIds": [
-        "PUR-010"
+        "PUR-010",
+        "PUR-007"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AppStore/SQLite return of received purchase, stock reversal and accounting transaction."
+      "scope": "AppStore/SQLite return of received purchase, stock reversal and accounting transaction. Additional mapped scope for PUR-007: AppStore runtime test creates a return for a received purchase and records its stock return movement. No return-page interaction."
     },
     {
       "id": "LEG-126",
@@ -12842,11 +12877,14 @@
       "path": "test/dashboard_service_test.dart",
       "definitionPath": "test/dashboard_service_test.dart",
       "selector": "builds a dashboard snapshot without widget-side calculations",
-      "functionIds": [],
+      "functionIds": [
+        "RPT-020"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Dashboard service test builds a snapshot without widget-side calculations. Service/model scope only, not the rendered dashboard."
     },
     {
       "id": "LEG-235",
@@ -12854,11 +12892,14 @@
       "path": "test/dashboard_snapshot_service_test.dart",
       "definitionPath": "test/dashboard_snapshot_service_test.dart",
       "selector": "computes sales totals from line items when computed fields are absent",
-      "functionIds": [],
+      "functionIds": [
+        "RPT-020"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Dashboard snapshot test derives sales totals from line items when computed fields are absent. Covers the sales total source only, not every KPI or chart."
     },
     {
       "id": "LEG-236",
@@ -14944,11 +14985,14 @@
       "path": "test/phase9_invoice_atomicity_contract_test.dart",
       "definitionPath": "test/phase9_invoice_atomicity_contract_test.dart",
       "selector": "purchase return/cancel commit accounting reversal and supplier ledger with document",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-007"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract test checks purchase-return/cancellation reversal, accounting, supplier-ledger and document transaction ownership. It does not execute a return."
     },
     {
       "id": "LEG-394",
@@ -15175,11 +15219,14 @@
       "path": "test/posted_edit_batch_phase2_contract_test.dart",
       "definitionPath": "test/posted_edit_batch_phase2_contract_test.dart",
       "selector": "purchase return edit rebuilds and re-reverses stock accounting atomically",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-008"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract test checks edited purchase returns rebuild stock and accounting reversals atomically. It does not execute the edit."
     },
     {
       "id": "LEG-412",
@@ -15771,13 +15818,14 @@
       "definitionPath": "test/sale_cart_test.dart",
       "selector": "normalizes countable and measurable quantities and signals stock excess",
       "functionIds": [
-        "SAL-016"
+        "SAL-016",
+        "SAL-004"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Sale cart quantity behavior only. No page/widget coverage."
+      "scope": "Sale cart quantity behavior only. No page/widget coverage. Additional mapped scope for SAL-004: SaleCart unit test clears existing lines and verifies the next add operation starts from an empty cart. No sale-page confirmation interaction."
     },
     {
       "id": "LEG-460",
@@ -15787,13 +15835,14 @@
       "selector": "repricing and restore preserve quantities without exposing mutable lines",
       "functionIds": [
         "SAL-016",
-        "SAL-017"
+        "SAL-017",
+        "SAL-003"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Sale cart reprice, restore and remove behavior only. No page/widget coverage."
+      "scope": "Sale cart reprice, restore and remove behavior only. No page/widget coverage. Additional mapped scope for SAL-003: SaleCart unit test restores a supplied item list and preserves quantities. It does not save, select, or restore a persisted held cart."
     },
     {
       "id": "LEG-461",
