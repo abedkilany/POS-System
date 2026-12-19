@@ -3323,5 +3323,203 @@
         "AUD-AUX-READINESS"
       ]
     }
+  ],
+  "syncAndDeviceAdministration": [
+    {
+      "functionId": "SYS-013",
+      "subject": "Connect or pair LAN client",
+      "variants": [
+        "invalid Host address",
+        "wrong pairing token",
+        "cross-store or wrong-Host claim",
+        "valid initial snapshot",
+        "Direct already active"
+      ],
+      "oracle": "The LAN client claim is rejected for invalid or mismatched identity, or adopts the validated Host snapshot while retaining the previously selected Direct transport when configured.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-CLIENT-CONNECT",
+        "LEG-528",
+        "LEG-577",
+        "LEG-579",
+        "LEG-585",
+        "LEG-587"
+      ]
+    },
+    {
+      "functionId": "SYS-014",
+      "subject": "Connect or pair Direct client",
+      "variants": [
+        "Direct unavailable",
+        "invalid or expired code",
+        "cross-store claim",
+        "valid claim",
+        "LAN already active",
+        "initial snapshot validation"
+      ],
+      "oracle": "The Direct claim is rejected for an invalid identity or code, or builds a normalized Client identity and completes the Direct snapshot flow without silently changing unrelated transport state.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-CLIENT-CONNECT",
+        "LEG-240",
+        "LEG-241",
+        "LEG-242",
+        "LEG-243",
+        "LEG-578",
+        "LEG-579",
+        "LEG-586",
+        "LEG-587"
+      ]
+    },
+    {
+      "functionId": "SYS-015",
+      "subject": "Sync now",
+      "variants": [
+        "permission denied",
+        "active LAN client",
+        "active Direct client",
+        "offline Host",
+        "missing snapshot",
+        "no transport"
+      ],
+      "oracle": "Sync requires sync-manage permission, routes through the active transport, reports errors, and only rebuilds after the defined missing-snapshot condition.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-NOW",
+        "LEG-263",
+        "LEG-582",
+        "LEG-583"
+      ]
+    },
+    {
+      "functionId": "SYS-016",
+      "subject": "Test connection",
+      "variants": [
+        "Host paired-client scan",
+        "Direct client",
+        "LAN client",
+        "offline service",
+        "no paired clients"
+      ],
+      "oracle": "The test route follows Host or client role and active transport, and displays success/failure status without changing identity or business data.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-TEST-CONNECTION"
+      ]
+    },
+    {
+      "functionId": "SYS-018",
+      "subject": "Request Host transfer",
+      "variants": [
+        "local-only request",
+        "configured Direct control plane",
+        "permission denied",
+        "server rejection"
+      ],
+      "oracle": "A permitted request records the local transfer intent and forwards to the configured Direct control plane, while failures remain visible.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-HOST-TRANSFER-REQUEST",
+        "LEG-357"
+      ]
+    },
+    {
+      "functionId": "SYS-019",
+      "subject": "Approve Host transfer",
+      "variants": [
+        "blank device ID",
+        "cancelled confirmation",
+        "Direct approval rejected",
+        "valid approval",
+        "permission denied"
+      ],
+      "oracle": "Approval requires a target device and explicit confirmation, then updates the configured Direct authority and local transfer state under sync permission.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-HOST-TRANSFER-APPROVE",
+        "LEG-357"
+      ]
+    },
+    {
+      "functionId": "SYS-020",
+      "subject": "Activate Host transfer",
+      "variants": [
+        "permission denied",
+        "Direct endpoint configured",
+        "local-only activation",
+        "activation failure"
+      ],
+      "oracle": "Activation is permission-gated and updates the configured Direct authority when present plus the local Host identity.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-HOST-TRANSFER-ACTIVATE",
+        "LEG-357"
+      ]
+    },
+    {
+      "functionId": "SYS-021",
+      "subject": "Generate LAN pairing token",
+      "variants": [
+        "not Host",
+        "LAN not enabled",
+        "permission denied",
+        "code success",
+        "code service failure"
+      ],
+      "oracle": "Only an enabled LAN Host can issue a time-limited pairing token, with the result and expiry persisted for the pairing UI.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-LAN-PAIRING-CODE"
+      ]
+    },
+    {
+      "functionId": "SYS-022",
+      "subject": "Generate Direct pairing code",
+      "variants": [
+        "not Host",
+        "Direct plan denied",
+        "Direct not enabled",
+        "empty server URL",
+        "code success or failure"
+      ],
+      "oracle": "Only an authorized Direct Host with an eligible plan and configured server can create and persist a pairing code and expiry.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-DIRECT-PAIRING-CODE"
+      ]
+    },
+    {
+      "functionId": "SYS-023",
+      "subject": "Clear invalid pending sync changes",
+      "variants": [
+        "permission denied",
+        "empty queue",
+        "confirmation cancelled",
+        "pending rows removed"
+      ],
+      "oracle": "The operation is a no-op for an empty queue and otherwise clears local pending sync-settings changes only after permission and confirmation.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-CLEAR-PENDING"
+      ]
+    },
+    {
+      "functionId": "SYS-040",
+      "subject": "Save synchronization configuration",
+      "variants": [
+        "Host LAN",
+        "Host Direct",
+        "Client LAN",
+        "Client Direct",
+        "unconfigured transport",
+        "Direct plan denied",
+        "permission denied"
+      ],
+      "oracle": "Only authorized configuration is saved. Role, sync mode, active transport, transport settings, and queue routing remain consistent across Host and Client variants.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-SETTINGS-SAVE"
+      ]
+    }
   ]
 }
