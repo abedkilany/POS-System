@@ -375,7 +375,8 @@
       "status": "PLANNED",
       "caseIds": [
         "AUD-POLICY-COST",
-        "LEG-231"
+        "LEG-231",
+        "AUD-SALE-COST-LAYERS"
       ]
     },
     {
@@ -599,7 +600,8 @@
         "AUD-CASH-REFUND-CONCURRENT",
         "AUD-SALE-RETURN-DISCOUNT",
         "AUD-SALE-RETURN-VAT",
-        "AUD-SALE-RETURN-DISCOUNT-VAT"
+        "AUD-SALE-RETURN-DISCOUNT-VAT",
+        "AUD-SALE-COST-LAYERS"
       ]
     },
     {
@@ -945,7 +947,8 @@
         "LEG-470",
         "LEG-471",
         "LEG-041",
-        "LEG-382"
+        "LEG-382",
+        "AUD-SALE-COST-LAYERS"
       ]
     },
     {
@@ -989,7 +992,8 @@
         "AUD-SALE-RETURN-CASH",
         "AUD-SALE-RETURN-DISCOUNT",
         "AUD-SALE-RETURN-VAT",
-        "AUD-SALE-RETURN-DISCOUNT-VAT"
+        "AUD-SALE-RETURN-DISCOUNT-VAT",
+        "AUD-SALE-COST-LAYERS"
       ]
     },
     {
@@ -10088,6 +10092,23 @@
       "status": "SPEC_DRAFT",
       "testIds": [
         "AUD-SALE-RETURN-DISCOUNT-VAT"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-019",
+      "functionIds": [
+        "INV-003",
+        "SAL-001",
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "fixture": "Receive two units at cost 3, then four at cost 7; sell three units; return one.",
+      "oracle": "Under Unified Batch costing, sale consumes 2 at 3 and 1 at 7 with COGS 13; return restores 1 at its original cost 3. Sale and return journals, batch balances, total quantity, and customer balance reconcile.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-COST-LAYERS"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
