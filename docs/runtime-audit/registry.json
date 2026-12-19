@@ -3122,8 +3122,10 @@
       "originalMask": "gp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CASH-SHIFT-REPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "CSH-012",
@@ -3139,8 +3141,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CASH-RECEIPT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "ACC-001",
@@ -3628,8 +3632,11 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-408",
+        "AUD-INV-ADJUST-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-006",
@@ -3788,8 +3795,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-COUNT-RESET"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-015",
@@ -3840,8 +3849,10 @@
       "originalMask": "gpp??p?p",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-COUNT-CANCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-018",
@@ -3892,8 +3903,11 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-406",
+        "AUD-INV-TRANSFER-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-021",
@@ -3925,8 +3939,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-TRANSFER-HISTORY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-023",
@@ -3940,8 +3956,12 @@
       "originalMask": "qpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-440",
+        "LEG-441",
+        "AUD-INV-BATCH-TRACE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-024",
@@ -3977,8 +3997,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-WAREHOUSE-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-026",
@@ -3994,8 +4016,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-TRANSFER-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-027",
@@ -4009,8 +4033,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-EXPIRY-EXPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-028",
@@ -4045,8 +4071,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-BATCH-VIEW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-030",
@@ -4060,8 +4088,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-TRANSFER-ADD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-031",
@@ -4075,8 +4105,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-TRANSFER-REMOVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-032",
@@ -4090,8 +4122,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-TRANSFER-LINE-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-033",
@@ -4107,8 +4141,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-WASTE-DETAILS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-034",
@@ -4122,8 +4158,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-INV-COSTING-SETTINGS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "MFG-001",
@@ -9238,40 +9276,239 @@
   ],
   "testCases": [
     {
-      "id": "AUD-EXP-ROLE",
-      "path": "test/runtime_audit_expense_posting_test.dart",
-      "selector": "expense role: <alias>; expense category fallback: <category>; explicit subtype takes priority over category fallback",
+      "id": "AUD-ACC-CASHLOC",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cash location creation links a ledger account and replaces defaults only within its type",
       "functionIds": [
-        "EXP-004"
+        "ACC-008"
       ],
       "riskIds": [],
-      "scope": "Role lookup only, aliases and fallback; posting checked separately.",
+      "scope": "SQLite service path verifies auto-created ledger account, normalized name, one default per location type, and blank-name rejection. Cash-location UI, device binding, permission denial, and cross-store behavior remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-EXP-POST",
-      "path": "test/runtime_audit_expense_posting_test.dart",
-      "selector": "expense posting <role> / <payment>",
+      "id": "AUD-ACC-CHEQUE-BOUNCE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "bouncing a cheque records the reason once and prevents a later settlement",
       "functionIds": [
-        "EXP-004"
+        "ACC-013"
       ],
       "riskIds": [],
-      "scope": "Cash, credit and partial posting to default accounts; no custom mapping, UI or concurrency.",
+      "scope": "SQLite service path verifies pending-to-bounced transition, reason persistence, retry no-op, and rejection of later settlement by state. UI confirmation and bank reconciliation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-EXP-GUARD",
-      "path": "test/runtime_audit_expense_posting_test.dart",
-      "selector": "cash expense without open drawer leaves no financial records; non-posted expense <status> has no financial effects; non-positive expense <amount> has no financial effects",
+      "id": "AUD-ACC-CHEQUE-CREATE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
       "functionIds": [
-        "EXP-004"
+        "ACC-011"
       ],
       "riskIds": [],
-      "scope": "Service guard and persisted effects.",
+      "scope": "SQLite service path verifies issued direction, party/bank/date/amount/scope fields, pending status, and non-positive amount rejection. UI and settlement accounting policy are separate.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CHEQUE-SETTLE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "settling a cheque changes only a pending cheque and is safe to retry",
+      "functionIds": [
+        "ACC-012"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies pending-to-cleared transition, retry no-op, and rejection of a later bounce by state. UI confirmation and bank reconciliation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-EDIT",
+      "path": "test/runtime_audit_accounting_chart_test.dart",
+      "selector": "ledger account edit persists fields, rejects duplicate codes, and prevents hierarchy cycles",
+      "functionIds": [
+        "ACC-002"
+      ],
+      "riskIds": [],
+      "scope": "SQLite runtime coverage for account code/name/parent/currency/description/postability updates, duplicate-code rejection, and hierarchy-cycle rejection. No widget, permission, linked-account deactivation, or historical-journal UI coverage.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-MASTERDATA",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "functionIds": [
+        "ACC-015",
+        "ACC-021",
+        "ACC-022"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies the allowlisted cost-center and branch tables, code/name normalization, active state, and unsupported-table rejection. Rendered dialog confirmation and permission denial remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-OPENBAL",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "opening balance posts a balanced owner-capital entry once and updates the cash location",
+      "functionIds": [
+        "ACC-009"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies asset-side debit, owner-capital credit, location balance, duplicate guard, and non-positive amount guard. UI, permission denial, and concurrency remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PAYMENT",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "payment account default is exclusive per payment type",
+      "functionIds": [
+        "ACC-010"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies account linkage and default replacement scoped by payment type. UI, permission denial, deactivation, and historical use remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-CLOSE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "period close rejects an unbalanced trial balance and is retryable after correction",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path simulates corrupted unbalanced journal data, verifies close rejection without status change, correction, successful close, repeat-close no-op, and missing-period no-op. Date-bounded period closure and permission UI remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-CREATE",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
+      "functionIds": [
+        "ACC-020"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service path verifies normalized name, open status, UTC date bounds, and store/branch ownership. Dialog validation and overlapping-period policy are not implemented in the current service contract.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-CLIPBOARD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "copy barcode ignores blank input and writes the trimmed value to clipboard",
+      "functionIds": [
+        "BAR-005"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks blank-input guard, trimming, clipboard call, and feedback. It does not invoke the platform clipboard.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-EDITOR-GENERATE",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
+      "functionIds": [
+        "BAR-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks product, extra sale-unit, and quick-purchase generation routes, duplicate-set wiring, and check-digit expressions. It does not execute generation or verify generated values at runtime.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-LABELS",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "barcode labels deduplicate targets, bound quantities, and pass selected data to PDF printing",
+      "functionIds": [
+        "BAR-002"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks target de-duplication, quantity bounds, empty-selection guard, persisted print options, currency mapping, and PDF service call. It does not generate/inspect a PDF or invoke a printer.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-MISSING-GENERATE",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "missing barcode generation requires permission and confirmation before saving",
+      "functionIds": [
+        "BAR-003"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission and confirmation gates, missing-code filtering, and AppStore save wiring. It does not invoke the UI or verify generated codes persisted in SQLite.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAR-SCANNER",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "scanner returns one trimmed nonempty barcode and emits feedback",
+      "functionIds": [
+        "BAR-001"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks duplicate-detection suppression, trimming, empty-value skipping, feedback, and route result. It does not use camera hardware or widget navigation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAT-ALLOW",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "allowed shortage tracks deficit and incoming stock settles it first",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Explicit service argument; actual setting persistence remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "SET-014"
+      ]
+    },
+    {
+      "id": "AUD-BAT-DENY",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "denied shortage rolls back all earlier batch consumption",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Explicit service argument; actual setting persistence remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "SET-014"
+      ]
+    },
+    {
+      "id": "AUD-BAT-EXPIRY",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "expiry allocation follows expiry date and excludes expired stock",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Expiry allocation service only; function association needs review.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "INV-029"
+      ]
     },
     {
       "id": "AUD-BAT-PREVIEW",
@@ -9300,29 +9537,16 @@
       ]
     },
     {
-      "id": "AUD-BAT-DENY",
+      "id": "AUD-BAT-RETRY",
       "path": "test/runtime_audit_unified_batch_test.dart",
-      "selector": "denied shortage rolls back all earlier batch consumption",
+      "selector": "duplicate purchase line does not duplicate stock; failed outer transaction rolls back allocation",
       "functionIds": [],
       "riskIds": [],
-      "scope": "Explicit service argument; actual setting persistence remains untested.",
+      "scope": "Batch primitive idempotency and rollback, not receipt orchestration.",
       "review": "PENDING",
       "execution": "NOT_RUN",
       "candidateFunctionIds": [
-        "SET-014"
-      ]
-    },
-    {
-      "id": "AUD-BAT-ALLOW",
-      "path": "test/runtime_audit_unified_batch_test.dart",
-      "selector": "allowed shortage tracks deficit and incoming stock settles it first",
-      "functionIds": [],
-      "riskIds": [],
-      "scope": "Explicit service argument; actual setting persistence remains untested.",
-      "review": "PENDING",
-      "execution": "NOT_RUN",
-      "candidateFunctionIds": [
-        "SET-014"
+        "PUR-005"
       ]
     },
     {
@@ -9337,42 +9561,727 @@
       "candidateFunctionIds": []
     },
     {
-      "id": "AUD-BAT-EXPIRY",
-      "path": "test/runtime_audit_unified_batch_test.dart",
-      "selector": "expiry allocation follows expiry date and excludes expired stock",
-      "functionIds": [],
-      "riskIds": [],
-      "scope": "Expiry allocation service only; function association needs review.",
-      "review": "PENDING",
-      "execution": "NOT_RUN",
-      "candidateFunctionIds": [
-        "INV-029"
-      ]
-    },
-    {
-      "id": "AUD-BAT-RETRY",
-      "path": "test/runtime_audit_unified_batch_test.dart",
-      "selector": "duplicate purchase line does not duplicate stock; failed outer transaction rolls back allocation",
-      "functionIds": [],
-      "riskIds": [],
-      "scope": "Batch primitive idempotency and rollback, not receipt orchestration.",
-      "review": "PENDING",
-      "execution": "NOT_RUN",
-      "candidateFunctionIds": [
-        "PUR-005"
-      ]
-    },
-    {
-      "id": "AUD-PRICE-TIERS",
-      "path": "test/runtime_audit_pricing_test.dart",
-      "selector": "retail and wholesale prices remain independent and retain history",
+      "id": "AUD-CASH-FULL",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "retry of final receipt remains idempotent after balance reaches zero",
       "functionIds": [
-        "PRD-013",
-        "PRD-014",
-        "PRD-018"
+        "SAL-009"
       ],
       "riskIds": [],
-      "scope": "Three list values and history; no price-list UI.",
+      "scope": "Full receipt retry may expose a preflight balance guard defect.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-PARTIAL",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "partial receipt retry does not duplicate cash or customer credit",
+      "functionIds": [
+        "SAL-009"
+      ],
+      "riskIds": [],
+      "scope": "Partial receipt retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-RECEIPT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "cash transaction receipt sends the selected ledger row and store presentation to PDF",
+      "functionIds": [
+        "CSH-012"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring. It does not generate or inspect a receipt PDF or exercise printing.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-REFUND",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "cancel does not refund cash until an explicit refund is requested",
+      "functionIds": [
+        "SAL-006",
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "scope": "Explicit refund and retry; concurrent entitlement remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-SHIFT-REPORT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "cash shift report prints the selected session with its ledger movements and detail mode",
+      "functionIds": [
+        "CSH-011"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring to the report service. It does not exercise shift selection, query results, PDF content, or printer output.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CUS-EDIT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "customer edits trim names, update contact fields, and reject blank or duplicate names",
+      "functionIds": [
+        "CUS-002"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior verifies trimmed customer names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise customer forms, or test denied authorization.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CUS-UNPAID-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output",
+      "functionIds": [
+        "CUS-008"
+      ],
+      "riskIds": [],
+      "scope": "Static source contracts check SQLite pagination, walk-in filtering, customer balances, positive-balance filtering, descending sort, and the receivables PDF call. They do not calculate an independent expected report or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DLV-CANCEL-GUARD",
+      "path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "cancelled sale cannot create a delivery note",
+      "functionIds": [
+        "SAL-006",
+        "DLV-001"
+      ],
+      "riskIds": [],
+      "scope": "Sale cancellation restoration and refusal to deliver a cancelled sale. Not a complete cancellation/accounting reversal check.",
+      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DLV-LIFECYCLE",
+      "path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "delivery note creation is idempotent and never posts stock a second time",
+      "functionIds": [
+        "DLV-001",
+        "DLV-002",
+        "DLV-003"
+      ],
+      "riskIds": [],
+      "scope": "Create, retry identity, sale linkage, delivered transition, deletion and unchanged stock. Service/SQLite path only. Printing/UI remain uncovered.",
+      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DLV-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "delivery-note print includes customer, invoice, status, and item details",
+      "functionIds": [
+        "DLV-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks delivery note fields passed to the report PDF service. It does not execute the print action or inspect output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-CASH-REFUND",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "expense cash refund is limited to an available posted-expense overpayment",
+      "functionIds": [
+        "EXP-009"
+      ],
+      "riskIds": [],
+      "scope": "Static source contracts check posted-expense eligibility, overpayment calculation, available-amount cap, UI permission, and cash refund call. They do not execute a cash refund or verify voucher/ledger balances.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-CATEGORY-MANAGER",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "category catalog supports creation, rename propagation, duplicate checks, and used-item archiving",
+      "functionIds": [
+        "EXP-012",
+        "EXP-013",
+        "EXP-014",
+        "EXP-015"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks category manager routing, create/edit duplicate guards, rename propagation into associated types, used-item archiving, unused-item removal, and local preference persistence. It does not interact with the dialog or verify restart state.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-DRAFT-EDIT",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "expense draft edits update fields while invalid values are rejected",
+      "functionIds": [
+        "EXP-002"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior creates and edits a draft expense, checks changed fields and status, and rejects blank title or nonpositive amount. It does not post the expense or inspect accounting journals.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-GUARD",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "cash expense without open drawer leaves no financial records; non-posted expense <status> has no financial effects; non-positive expense <amount> has no financial effects",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Service guard and persisted effects.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-ITEM-PRINT",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "individual expense print passes the selected expense and store profile to PDF output",
+      "functionIds": [
+        "EXP-011"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the selected expense, store profile, PDF service, and failure message. It does not generate or inspect a PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-POST",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "expense posting <role> / <payment>",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Cash, credit and partial posting to default accounts; no custom mapping, UI or concurrency.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-ROLE",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "expense role: <alias>; expense category fallback: <category>; explicit subtype takes priority over category fallback",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Role lookup only, aliases and fallback; posting checked separately.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-SETTLE",
+      "path": "test/runtime_audit_expense_settlement_test.dart",
+      "selector": "credit expense disbursement uses its payable account and updates the remaining amount once",
+      "functionIds": [
+        "EXP-008"
+      ],
+      "riskIds": [],
+      "scope": "SQLite runtime test posts an approved credit expense, resolves its liability account, settles in two cash withdrawals, verifies exact payable/cash journal sides, remaining balance, and idempotent retry. No Cash-page dialog, permission-denial, or refund flow.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-STATEMENT-PRINT",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "expense statement print maps the selected account and date range to the report service",
+      "functionIds": [
+        "EXP-010"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks active expense-account selection, role resolution, date range, and statement PDF mapping. It does not run the date/account pickers or inspect report output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-TYPE-MANAGER",
+      "path": "test/runtime_audit_expense_settings_test.dart",
+      "selector": "type catalog is scoped to the selected category and tracks edits and archive/delete rules",
+      "functionIds": [
+        "EXP-012",
+        "EXP-016",
+        "EXP-017",
+        "EXP-018"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks category-scoped type creation/editing, duplicate guards, selection rename updates, used-item archive, unused-item removal, and local preference persistence. It does not interact with the dialog or verify restart state.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-ADJUST-EDIT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "manual stock adjustment edit passes its version, delta, category, notes, evidence and batch allocations",
+      "functionIds": [
+        "INV-005"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring to the edit workflow. LEG-408 also checks source-level version and batch-safety contracts. No adjustment is executed.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-BATCH-TRACE",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "batch trace uses the required store and batch identity with a bounded depth",
+      "functionIds": [
+        "INV-023"
+      ],
+      "riskIds": [],
+      "scope": "This case checks service source contracts. LEG-440 exercises FEFO transfer/manufacturing trace through AppStore and LEG-441 checks service/schema source contracts. No UI caller is verified.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-BATCH-VIEW",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "expiry batch list exposes product, batch, warehouse, quantity, status, source and dates",
+      "functionIds": [
+        "INV-029"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source fields used by the batch list. It does not exercise the screen or verify query values.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-COSTING-SETTINGS",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "inventory costing settings show the fixed batch method, active method and latest five history rows",
+      "functionIds": [
+        "INV-034"
+      ],
+      "riskIds": [],
+      "scope": "Only checks display source. It does not verify persisted method history or native settings rendering.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-COUNT-CANCEL",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "stock count cancellation calls the inventory workflow and refreshes after success",
+      "functionIds": [
+        "INV-017"
+      ],
+      "riskIds": [],
+      "scope": "Only checks UI-to-service wiring. It does not assert cancellation state or permission enforcement.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-COUNT-RESET",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "counted line reset requires confirmation and targets the active session and selected product",
+      "functionIds": [
+        "INV-014"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring and confirmation guard. It does not mutate or inspect a count session.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-EXPIRY-EXPORT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "expiry batch CSV export requires report permission and exports the filtered rows",
+      "functionIds": [
+        "INV-027"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source guard and export call. It does not write or inspect a CSV file.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-ADD",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer draft product addition deduplicates products and respects available selected-unit quantity",
+      "functionIds": [
+        "INV-030"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source logic. It does not interact with the cart or verify stock reads.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-EDIT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer order edit reloads saved lines and submits the expected version",
+      "functionIds": [
+        "INV-020"
+      ],
+      "riskIds": [],
+      "scope": "Only checks UI-to-service wiring. LEG-406 checks a source contract for reversal and rebuild. No edited transfer is executed.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-HISTORY",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer history loads recent orders and opens the selected order details",
+      "functionIds": [
+        "INV-022"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring and displayed fields. It does not query or render a transfer history.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-LINE-EDIT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer draft line uses the selected sale unit and rejects nonpositive or overstock quantities",
+      "functionIds": [
+        "INV-032"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source logic. It does not enter values through the UI or submit a transfer.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-PRINT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer order print sends the selected order and store presentation to PDF",
+      "functionIds": [
+        "INV-026"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source wiring. It does not render or inspect PDF output.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-TRANSFER-REMOVE",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "transfer draft removal disposes the line controller and removes only the selected row",
+      "functionIds": [
+        "INV-031"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source logic. It does not interact with or inspect a rendered cart.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-WAREHOUSE-PRINT",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "warehouse inventory print maps the selected warehouse and its product balances to PDF",
+      "functionIds": [
+        "INV-025"
+      ],
+      "riskIds": [],
+      "scope": "Only checks data mapping to the PDF service. It does not render or inspect PDF output.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-WASTE-DETAILS",
+      "path": "test/runtime_audit_cash_inventory_test.dart",
+      "selector": "waste and loss report opens the selected movement details and guards deletion by movement type",
+      "functionIds": [
+        "INV-033"
+      ],
+      "riskIds": [],
+      "scope": "Only checks source fields and guard wiring. It does not query, render, delete, or reverse a movement.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-ALLOW",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "explicit permission permits pricing while unrelated actions stay denied",
+      "functionIds": [
+        "PRD-014",
+        "SET-014"
+      ],
+      "riskIds": [],
+      "scope": "Extra permission isolation.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-DENY",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "restricted session cannot change prices, settings or post sales",
+      "functionIds": [
+        "PRD-014",
+        "SET-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Restricted user at service boundaries.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-OVERRIDE",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "explicit denial overrides an extra permission",
+      "functionIds": [
+        "PRD-014"
+      ],
+      "riskIds": [],
+      "scope": "Denied permission precedence.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-ALLOW",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "negative stock enabled records deficit and later receipt settles it",
+      "functionIds": [
+        "SET-014",
+        "SAL-001",
+        "PUR-004"
+      ],
+      "riskIds": [],
+      "scope": "Persisted policy, shortage and later receipt.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-COST",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "default costing uses Unified Batch and repeated selection is stable",
+      "functionIds": [
+        "INV-003"
+      ],
+      "riskIds": [],
+      "scope": "Test-store default and repeated selection; production lock requires Windows runtime verification.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-DENY",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "negative stock disabled rejects sale and preserves available stock",
+      "functionIds": [
+        "SET-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Persisted policy and rejected sale.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-BRAND-DELETE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "brand replace and delete is rejected because the manager exposes no delete action",
+      "functionIds": [
+        "PRD-009"
+      ],
+      "riskIds": [],
+      "scope": "Documents the current boundary only. The catalog manager omits brand delete controls and the domain rejects brand replacement/deletion. This does not satisfy positive coverage for brand replacement/deletion and records an implementation gap.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-DELETE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "used categories and units require a valid replacement before deletion",
+      "functionIds": [
+        "PRD-012"
+      ],
+      "riskIds": [],
+      "scope": "AppStore service path verifies a used category cannot be deleted without a replacement, then replaces product references and soft-deletes category and unit entries. UI confirmation, restart recovery, and sync payload assertions remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-EDIT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "editing category, brand, and unit renames matching product references",
+      "functionIds": [
+        "PRD-005",
+        "PRD-008",
+        "PRD-011"
+      ],
+      "riskIds": [],
+      "scope": "AppStore SQLite-authoritative service path creates and edits category, brand, and unit records, verifies linked product display values follow renames, and checks duplicate category and blank brand names are rejected. It does not independently reopen the database, exercise manager dialogs, or verify sync outbox payloads.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "catalog manager edits each lookup type and limits delete to supported types",
+      "functionIds": [
+        "PRD-005",
+        "PRD-008",
+        "PRD-009",
+        "PRD-011",
+        "PRD-012"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks create and edit routing for categories, brands, and units, plus the delete guard and replacement call. It does not execute dialogs or form interactions. Brand deletion remains unsupported.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-COST-SNAPSHOT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "functionIds": [
+        "PRD-019"
+      ],
+      "riskIds": [],
+      "scope": "Creates a costed inventory batch and verifies the snapshot product, selected warehouse, quantity, average batch cost, batch count, reference cost, and empty-warehouse result. Multi-batch costing, purchase reversals, deficit exclusion, and latest purchase cost remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-COST-SNAPSHOT-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product editor presents current inventory, last-purchase, and reference costs",
+      "functionIds": [
+        "PRD-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the product editor FutureBuilder and current inventory cost, batch count, last-purchase cost, and reference-cost display bindings. It does not render the widget or validate formatted values.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CSV-IMPORT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "CSV supplier-price import validates rows and returns normalized supplier entries",
+      "functionIds": [
+        "PRD-025"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks file-picker filtering, empty-input guard, header skipping, supplier and cost rejection, currency selection, and callback. It does not invoke a picker or parse quoted fields, BOM, escaped commas, malformed UTF-8, or saved AppStore data.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PRICE-LIST",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "price-list print path limits selected fields and sends product data to PDF service",
+      "functionIds": [
+        "PRD-023"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the eight-field cap, nonempty selection gate, and PDF call arguments. It does not invoke the printer or inspect generated PDF content, layout, or locale output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PURCHASE-INSIGHTS",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "functionIds": [
+        "PRD-022"
+      ],
+      "riskIds": [],
+      "scope": "Creates two received purchase rows for one product and verifies history exposes both suppliers while comparison orders their unit costs. Multiple receipts per supplier, canceled purchases, draft policy, currency conversions, and rendered UI remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PURCHASE-PRICE-PROMPT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase supplier-price learning waits for confirmation and skips unchanged costs",
+      "functionIds": [
+        "PRD-020"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks latest-line selection by product, unchanged-cost filtering, explicit confirmation, and AppStore upsert. It does not execute the dialog or verify resulting supplier-price persistence.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-QUICK-GRID",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "quick-grid addition persists twelve slots, skips duplicates, and truncates labels",
+      "functionIds": [
+        "PRD-024"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the local key, twelve initial slots, duplicate guard, fourteen-character label limit, and persistence call. It does not exercise malformed storage, full-grid expansion, localization, or restart behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SALE-UNITS",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "extra sale-unit add and remove actions emit the updated draft list",
+      "functionIds": [
+        "PRD-026",
+        "PRD-027"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks that add and remove controls mutate the extra-unit draft and emit the new list. Conversion validation, duplicate barcode handling, product-save persistence, held carts, and posted invoice history remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
+      "functionIds": [
+        "PRD-020",
+        "PRD-021"
+      ],
+      "riskIds": [],
+      "scope": "AppStore path verifies currency and SKU normalization, same-record updates, price history and version increments, preferred-supplier exclusivity, and soft-delete filtering. It does not independently reopen SQLite or exercise the product editor.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier price cards edit and remove drafts before AppStore persistence",
+      "functionIds": [
+        "PRD-020",
+        "PRD-021"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks supplier-price edit routing, draft removal, save-time AppStore upsert, and deletion of records removed from the saved draft. It does not execute the editor or verify persisted rows.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE-VALIDATION",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price rejects missing references and negative costs",
+      "functionIds": [
+        "PRD-020"
+      ],
+      "riskIds": [],
+      "scope": "AppStore path verifies blank product or supplier references and negative costs raise ArgumentError. Permissions, history limits, malformed persisted data, and UI validation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
@@ -9414,14 +10323,485 @@
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-SALE-RETURN",
-      "path": "test/runtime_audit_sale_lifecycle_test.dart",
-      "selector": "partial returns restore original cost and reject excess quantity",
+      "id": "AUD-PRICE-TIERS",
+      "path": "test/runtime_audit_pricing_test.dart",
+      "selector": "retail and wholesale prices remain independent and retain history",
       "functionIds": [
-        "SAL-007"
+        "PRD-013",
+        "PRD-014",
+        "PRD-018"
       ],
       "riskIds": [],
-      "scope": "Partial and full remaining quantities, persisted stock and ledger balance.",
+      "scope": "Three list values and history; no price-list UI.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PTY-STATEMENT-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "customer and supplier account statement buttons route the matching ledger into the date-bounded PDF",
+      "functionIds": [
+        "CUS-007",
+        "SUP-006"
+      ],
+      "riskIds": [],
+      "scope": "Static source contracts check both page routes, account type/ID transaction lookup, date-range bounds, and PDF service call. They do not open a date picker, query real report data, generate a PDF, or verify output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-ADD-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "adding a purchase line rejects invalid quantities and costs and converts eligible values",
+      "functionIds": [
+        "PUR-015"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks quantity, cost, unit conversion, whole-quantity, expiry, currency conversion, and batch quantity wiring. It does not execute the dialog or verify a draft/ledger/database result.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-CANCEL",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "cancelled received purchase reverses physical quantity once",
+      "functionIds": [
+        "PUR-006"
+      ],
+      "riskIds": [],
+      "scope": "Credit purchase cancellation and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-CLEAR-WORKSTATION",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "purchase workstation cart clears only after confirmation",
+      "functionIds": [
+        "PUR-018"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the empty-cart guard, cancel/confirm actions, and confirmed cart clearing. It does not drive the workstation UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-DUPLICATE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "duplicating a purchase opens an editable template and saves it as a new draft",
+      "functionIds": [
+        "PUR-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission-gated duplicate routing, template item loading, and the new-draft success path. It does not execute duplicate/save or verify inventory and accounting invariance.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-EDIT-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "editing a purchase line validates the replacement and commits only after the edit sheet returns",
+      "functionIds": [
+        "PUR-016"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks purchase unit, quantity/cost validation, conversion, and the returned replacement being committed to the draft list. It does not exercise the edit sheet or save a purchase.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-FAIL",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "receipt journal failure leaves draft and stock unchanged",
+      "functionIds": [
+        "PUR-005"
+      ],
+      "riskIds": [],
+      "scope": "Receipt posting failure only; initial payment failure remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-GUARD",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "purchase return cannot remove units already sold",
+      "functionIds": [
+        "PUR-010"
+      ],
+      "riskIds": [],
+      "scope": "Reject full return of partially consumed stock.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "purchase printing is permission-gated and passes the selected purchase to PDF output",
+      "functionIds": [
+        "PUR-014"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the print permission, selected purchase, profile/locale mapping, and failure message. It does not invoke a printer or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RECEIVE",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "draft does not affect stock or ledger until received",
+      "functionIds": [
+        "PUR-001",
+        "PUR-005"
+      ],
+      "riskIds": [],
+      "scope": "Draft to receipt and repeat receipt.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-REMOVE-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "removing a purchase line removes only that draft item",
+      "functionIds": [
+        "PUR-017"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the line action removes the selected item from the draft list. It does not interact with the dialog or verify save behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-CREATE",
+      "path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "functionIds": [
+        "QUO-001",
+        "QUO-002",
+        "QUO-005"
+      ],
+      "riskIds": [],
+      "scope": "Draft fields, total, no sale/stock mutation before conversion, conversion customer/total/stock effects and duplicate-conversion guard. No account-role reconciliation. Additional mapped scope for QUO-005: Quotation service test creates a draft with product lines and checks draft totals. It does not exercise add/repeat/remove controls in the quotation UI.",
+      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-DELETE",
+      "path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "deleting a quotation has no effect on sales or stock",
+      "functionIds": [
+        "QUO-003"
+      ],
+      "riskIds": [],
+      "scope": "Soft-delete state and service side-effect isolation. No UI or printed-output coverage.",
+      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quotation print includes customer, status, item lines, and currency-aware total",
+      "functionIds": [
+        "QUO-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks quotation data mapping and print service arguments. It does not execute the action or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-REMOVE-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quotation draft line removal updates the editable item list and recalculated total",
+      "functionIds": [
+        "QUO-006"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks removal from the draft item list and the derived total calculation. It does not interact with the quotation form or verify a saved quotation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-VALIDATE",
+      "path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation validation rejects empty, missing-product and excessive discount inputs",
+      "functionIds": [
+        "QUO-001"
+      ],
+      "riskIds": [],
+      "scope": "Creation validation and no persisted quotation on rejection. Service/SQLite path only. Not Windows form validation.",
+      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-PERIOD",
+      "path": "test/runtime_audit_financial_reports_test.dart",
+      "selector": "financial statements reconcile by account and period",
+      "functionIds": [
+        "RPT-001",
+        "RPT-002",
+        "RPT-003",
+        "RPT-006"
+      ],
+      "riskIds": [],
+      "scope": "Period filters, opening balance, account totals, income and balance sheet.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-REVERSE",
+      "path": "test/runtime_audit_financial_reports_test.dart",
+      "selector": "reversal preserves source and offsets the original account amounts",
+      "functionIds": [
+        "RPT-006"
+      ],
+      "riskIds": [],
+      "scope": "Journal reversal primitive and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CASH-BALANCE",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash balance monitoring report reads the linked location balance and account",
+      "functionIds": [
+        "RPT-021"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test creates a cash location and opening balance, then verifies the monitoring projection reads its linked account and persisted balance. UI layout, inactive locations and cross-branch filters remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CASH-BANK",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "functionIds": [
+        "RPT-010"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CHART",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "chart of accounts read includes inactive accounts and preserves hierarchy",
+      "functionIds": [
+        "RPT-023"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service read verifies group/child hierarchy and inactive account inclusion for the chart data source. Rendered nesting, search and chart UI actions remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CUSTOMER-AGING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "customer aging applies later receipts to the oldest open invoice and reports the correct bucket",
+      "functionIds": [
+        "RPT-008"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test posts a customer invoice and later receipt, verifies FIFO allocation to the oldest open item, mapped receivables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-DRAWER-VARIANCE",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash drawer variance report classifies the closed shift and preserves counted amounts",
+      "functionIds": [
+        "RPT-011"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-MANUFACTURING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "functionIds": [
+        "RPT-014",
+        "RPT-015"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow completes a manufacturing order with material and waste quantities, then verifies the cost, eligible value, unit cost, waste value and reason in both report services. Date/product filters and rendered tables remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-SUPPLIER-AGING",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "supplier aging applies later payments to the oldest purchase and reports the correct bucket",
+      "functionIds": [
+        "RPT-009"
+      ],
+      "riskIds": [],
+      "scope": "SQLite report test posts a supplier purchase and later payment, verifies FIFO allocation, mapped payables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-TRANSFER-AUDIT",
+      "path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "functionIds": [
+        "RPT-012"
+      ],
+      "riskIds": [],
+      "scope": "SQLite workflow creates a posted vault transfer and verifies transfer amount, source/destination labels and journal reference in the report projection. Approval/reversal variants, filters and rendered table remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-EDIT-GUARDS",
+      "path": "test/runtime_audit_sale_edit_test.dart",
+      "selector": "posted sale edit rejects stale versions and linked delivery notes atomically",
+      "functionIds": [
+        "SAL-005"
+      ],
+      "riskIds": [],
+      "scope": "Stale-version and linked-delivery guards with unchanged persisted state. No payment/return guard coverage in this scenario.",
+      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-EDIT-REMOVE",
+      "path": "test/runtime_audit_sale_edit_test.dart",
+      "selector": "posted sale edit removes a line and rebuilds stock, snapshot and journal",
+      "functionIds": [
+        "SAL-005"
+      ],
+      "riskIds": [],
+      "scope": "SQLite service workflow removing one of two invoice lines. Checks version, invoice identity, stock, posted snapshot, customer balance and journal account amounts. No Windows dialog coverage.",
+      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-EDIT-VALIDATION",
+      "path": "test/runtime_audit_sale_edit_test.dart",
+      "selector": "posted sale edit rejects empty or missing-product lines without mutation",
+      "functionIds": [
+        "SAL-005"
+      ],
+      "riskIds": [],
+      "scope": "Empty-line and missing-product validation with unchanged persisted snapshot. No UI validation coverage.",
+      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-HELD-CART-DELETE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "deleting a held sale cart removes only the selected cart and saves the new list",
+      "functionIds": [
+        "SAL-018"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks selected-ID removal, storage write, and dialog refresh. It does not invoke the UI or verify persistence after restart.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-HOLD-CART",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "holding a sale cart checks selling access and persists the named cart before clearing the draft",
+      "functionIds": [
+        "SAL-002"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission and empty-cart guards, name handling, cart serialization, local persistence, and draft clearing. It does not drive the dialog or verify saved data after restart.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-INVOICE-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "invoice save obeys print preferences and routes a confirmed print through the invoice action handler",
+      "functionIds": [
+        "SAL-013"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks ask-versus-print preferences, keyboard/dialog choices, and the invoice PDF action call. It does not save a real sale through the page or inspect print output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-INVOICE-SHARE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "sharing a sale invoice requires export permission and invokes the PDF share service",
+      "functionIds": [
+        "SAL-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the export permission guard and share-service arguments. It does not render the invoice or invoke the platform share sheet.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-QUICK-GRID",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quick product grid edit saves, discards, and restores a snapshot with persisted page data",
+      "functionIds": [
+        "SAL-014"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks edit snapshot handling, save/discard flow, default slot creation, and storage serialization. It does not interact with the grid or test storage restart/migration behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-RETURN-CANCEL",
+      "path": "test/runtime_audit_sale_return_cancel_test.dart",
+      "selector": "sale returns can be cancelled newest-first exactly once with stock and journal reversal",
+      "functionIds": [
+        "SAL-010"
+      ],
+      "riskIds": [],
+      "scope": "AppStore/SQLite runtime test creates two partial returns, blocks cancellation of an older active return, cancels the latest return and then the older one, verifies repeat-cancel rejection, exact stock restoration, and one journal reversal per return. No rendered return-list confirmation flow.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-RETURN-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "printing a sales return requires print permission and passes the selected credit note",
+      "functionIds": [
+        "SAL-020"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the print permission guard, selected credit note, and return PDF service call. It does not generate or inspect the document.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
@@ -9465,340 +10845,257 @@
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PUR-RECEIVE",
-      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
-      "selector": "draft does not affect stock or ledger until received",
+      "id": "AUD-SALE-RETURN",
+      "path": "test/runtime_audit_sale_lifecycle_test.dart",
+      "selector": "partial returns restore original cost and reject excess quantity",
       "functionIds": [
-        "PUR-001",
-        "PUR-005"
+        "SAL-007"
       ],
       "riskIds": [],
-      "scope": "Draft to receipt and repeat receipt.",
+      "scope": "Partial and full remaining quantities, persisted stock and ledger balance.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PUR-CANCEL",
-      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
-      "selector": "cancelled received purchase reverses physical quantity once",
+      "id": "AUD-SEC-OWNER-PASSWORD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "owner credential updates normalize the account and replace its local password",
       "functionIds": [
-        "PUR-006"
+        "SEC-012"
       ],
       "riskIds": [],
-      "scope": "Credit purchase cancellation and retry.",
+      "scope": "Disposable SQLite AppStore behavior checks short-password rejection, normalized owner name/username, administrator role, cleared local overrides, and successful login with the new password. It does not call the online account service or test wrong sensitive-action credentials.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PUR-GUARD",
-      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
-      "selector": "purchase return cannot remove units already sold",
+      "id": "AUD-SEC-OWNER-RECOVERY",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "owner identity recovery validates identifiers and can provision without starting a session",
       "functionIds": [
-        "PUR-010"
+        "SEC-011"
       ],
       "riskIds": [],
-      "scope": "Reject full return of partially consumed stock.",
+      "scope": "Disposable SQLite AppStore behavior checks an invalid store ID leaves current identity unchanged, then verifies valid local-only host identity and owner provisioning with no active session and subsequent login. No online control-plane call is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PUR-FAIL",
-      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
-      "selector": "receipt journal failure leaves draft and stock unchanged",
+      "id": "AUD-SEC-PASSWORD-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "online owner password change re-authenticates and syncs only the matching local owner",
       "functionIds": [
-        "PUR-005"
+        "SEC-012"
       ],
       "riskIds": [],
-      "scope": "Receipt posting failure only; initial payment failure remains untested.",
+      "scope": "Static source contract checks sensitive re-authentication, online password change, matching store ID guard, and local owner update. It does not render the UI or invoke the remote service.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-REPORT-PERIOD",
-      "path": "test/runtime_audit_financial_reports_test.dart",
-      "selector": "financial statements reconcile by account and period",
+      "id": "AUD-SEC-RECOVERY-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "store identity recovery requires an online session and applies the server identity",
       "functionIds": [
-        "RPT-001",
-        "RPT-002",
-        "RPT-003",
-        "RPT-006"
+        "SEC-011"
       ],
       "riskIds": [],
-      "scope": "Period filters, opening balance, account totals, income and balance sheet.",
+      "scope": "Static source contract checks online-session and local-admin guards, control-plane recovery invocation, and local identity application. It does not execute the network flow.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-REPORT-REVERSE",
-      "path": "test/runtime_audit_financial_reports_test.dart",
-      "selector": "reversal preserves source and offsets the original account amounts",
+      "id": "AUD-SEC-REGISTER-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "online registration provisions the owner after server success without activating a session",
       "functionIds": [
-        "RPT-006"
+        "SEC-013"
       ],
       "riskIds": [],
-      "scope": "Journal reversal primitive and retry.",
+      "scope": "Static source contract checks reserved store-name protection, online registration/cache path, local owner provisioning, and logout. Existing LEG-098 separately checks local owner provisioning without session activation. No live registration request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-POLICY-DENY",
-      "path": "test/runtime_audit_stock_settings_test.dart",
-      "selector": "negative stock disabled rejects sale and preserves available stock",
+      "id": "AUD-SEC-RESET-PASSWORD",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "support password reset rejects missing or inactive accounts and short passwords",
       "functionIds": [
-        "SET-014",
-        "SAL-001"
+        "SEC-010"
       ],
       "riskIds": [],
-      "scope": "Persisted policy and rejected sale.",
+      "scope": "Service-level local reset checks missing and inactive accounts and short passwords are rejected, then verifies an active owner password changes. Remote support-code validation and network confirmation are covered only by a separate static source contract.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-POLICY-ALLOW",
-      "path": "test/runtime_audit_stock_settings_test.dart",
-      "selector": "negative stock enabled records deficit and later receipt settles it",
+      "id": "AUD-SEC-RESET-UI",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "support password reset validates the draft before remote confirmation and local update",
       "functionIds": [
-        "SET-014",
-        "SAL-001",
-        "PUR-004"
+        "SEC-010"
       ],
       "riskIds": [],
-      "scope": "Persisted policy, shortage and later receipt.",
+      "scope": "Static source contract checks account parsing, confirmation matching, remote failure handling, and the order before local password update. It does not render the widget or call the remote service.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-POLICY-COST",
-      "path": "test/runtime_audit_stock_settings_test.dart",
-      "selector": "default costing uses Unified Batch and repeated selection is stable",
+      "id": "AUD-SEC-RESUME",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "suspended client resume action syncs and confirms the host suspension has cleared",
       "functionIds": [
-        "INV-003"
+        "SEC-014"
       ],
       "riskIds": [],
-      "scope": "Test-store default and repeated selection; production lock requires Windows runtime verification.",
+      "scope": "Static source contract checks the client-only resume path, sync call, success predicate, and both outcome messages. It does not run a host/client pair or exercise the network.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PERM-DENY",
-      "path": "test/runtime_audit_permissions_test.dart",
-      "selector": "restricted session cannot change prices, settings or post sales",
+      "id": "AUD-SEC-ROLE-EDIT",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "role edits filter unknown permissions and protect system or assigned roles",
       "functionIds": [
-        "PRD-014",
-        "SET-014",
-        "SAL-001"
+        "SEC-008"
       ],
       "riskIds": [],
-      "scope": "Restricted user at service boundaries.",
+      "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PERM-ALLOW",
-      "path": "test/runtime_audit_permissions_test.dart",
-      "selector": "explicit permission permits pricing while unrelated actions stay denied",
+      "id": "AUD-SEC-USER-EDIT",
+      "path": "test/runtime_audit_security_barcode_test.dart",
+      "selector": "user edits normalize names and permission overrides and reject invalid accounts",
       "functionIds": [
-        "PRD-014",
-        "SET-014"
+        "SEC-005"
       ],
       "riskIds": [],
-      "scope": "Extra permission isolation.",
+      "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-PERM-OVERRIDE",
-      "path": "test/runtime_audit_permissions_test.dart",
-      "selector": "explicit denial overrides an extra permission",
+      "id": "AUD-SET-BARCODE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "barcode feedback preferences persist with bounded volume",
       "functionIds": [
-        "PRD-014"
+        "SET-018"
       ],
+      "scope": "Barcode feedback settings persistence and volume clamping only. Audio and vibration playback are not invoked.",
       "riskIds": [],
-      "scope": "Denied permission precedence.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-CASH-PARTIAL",
-      "path": "test/runtime_audit_sale_cash_test.dart",
-      "selector": "partial receipt retry does not duplicate cash or customer credit",
+      "id": "AUD-SET-CASHDRAWER",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cash drawer link is exclusive per device and unlink clears the assignment",
       "functionIds": [
-        "SAL-009"
+        "SET-016",
+        "SET-017"
       ],
+      "scope": "AccountingService tests device assignment normalization, branch update, one-drawer-per-device replacement, invalid location type rejection, and unlink. The settings widget permission guard is checked separately as source only.",
       "riskIds": [],
-      "scope": "Partial receipt retry.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-CASH-FULL",
-      "path": "test/runtime_audit_sale_cash_test.dart",
-      "selector": "retry of final receipt remains idempotent after balance reaches zero",
+      "id": "AUD-SET-DEVICE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "device-name update normalizes, persists, and records the change",
       "functionIds": [
-        "SAL-009"
+        "SET-009"
       ],
+      "scope": "Runtime updateDeviceName normalizes whitespace, records the identity sync change, reloads persisted identity, and rejects blank input. The rendered settings dialog is not exercised.",
       "riskIds": [],
-      "scope": "Full receipt retry may expose a preflight balance guard defect.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-CASH-REFUND",
-      "path": "test/runtime_audit_sale_cash_test.dart",
-      "selector": "cancel does not refund cash until an explicit refund is requested",
+      "id": "AUD-SET-PROFILE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "organization and financial profile edits persist across SQLite reload",
       "functionIds": [
-        "SAL-006",
-        "SAL-011"
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "SET-005",
+        "SET-006",
+        "SET-007",
+        "SET-008",
+        "SET-020",
+        "SET-022"
       ],
-      "riskIds": [
-        "R03"
-      ],
-      "scope": "Explicit refund and retry; concurrent entitlement remains untested.",
+      "scope": "AppStore runtime updateStoreProfile changes and reloads branch, organization/legal/branding, currency/FX, numbering, and financial-default fields. It verifies persistence and model fields, not dialog interaction, field-specific validation, or each document generator's use of numbering.",
+      "riskIds": [],
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-QUO-VALIDATE",
-      "path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "quotation validation rejects empty, missing-product and excessive discount inputs",
+      "id": "AUD-SET-SHORTCUTS",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "keyboard shortcut changes persist and reset to defaults",
       "functionIds": [
-        "QUO-001"
+        "SET-013",
+        "SET-019"
       ],
+      "scope": "Shortcut settings detect a conflicting key, persist a changed sale binding, reload it, and restore defaults. The settings dropdown UI and every shortcut action are not exercised.",
       "riskIds": [],
-      "scope": "Creation validation and no persisted quotation on rejection. Service/SQLite path only. Not Windows form validation.",
-      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-QUO-CREATE",
-      "path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "id": "AUD-SET-WIRING",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "settings UI routes profile, identity, cash, shortcut, and scanner controls",
       "functionIds": [
-        "QUO-001",
-        "QUO-002",
-        "QUO-005"
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "SET-005",
+        "SET-006",
+        "SET-007",
+        "SET-008",
+        "SET-009",
+        "SET-010",
+        "SET-011",
+        "SET-012",
+        "SET-013",
+        "SET-016",
+        "SET-017",
+        "SET-018",
+        "SET-019",
+        "SET-020",
+        "SET-021",
+        "SET-022"
       ],
+      "scope": "Static source contract checks that SettingsPage actions connect organization, financial, identity, print, cash-drawer, shortcut, and scanner controls to the expected services and permission guards. It does not execute rendered widgets.",
       "riskIds": [],
-      "scope": "Draft fields, total, no sale/stock mutation before conversion, conversion customer/total/stock effects and duplicate-conversion guard. No account-role reconciliation. Additional mapped scope for QUO-005: Quotation service test creates a draft with product lines and checks draft totals. It does not exercise add/repeat/remove controls in the quotation UI.",
-      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
     {
-      "id": "AUD-QUO-DELETE",
-      "path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "deleting a quotation has no effect on sales or stock",
+      "id": "AUD-SUP-EDIT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "supplier edits trim names, update contact fields, and reject blank or duplicate names",
       "functionIds": [
-        "QUO-003"
+        "SUP-002"
       ],
       "riskIds": [],
-      "scope": "Soft-delete state and service side-effect isolation. No UI or printed-output coverage.",
-      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-DLV-LIFECYCLE",
-      "path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "delivery note creation is idempotent and never posts stock a second time",
-      "functionIds": [
-        "DLV-001",
-        "DLV-002",
-        "DLV-003"
-      ],
-      "riskIds": [],
-      "scope": "Create, retry identity, sale linkage, delivered transition, deletion and unchanged stock. Service/SQLite path only. Printing/UI remain uncovered.",
-      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-DLV-CANCEL-GUARD",
-      "path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "cancelled sale cannot create a delivery note",
-      "functionIds": [
-        "SAL-006",
-        "DLV-001"
-      ],
-      "riskIds": [],
-      "scope": "Sale cancellation restoration and refusal to deliver a cancelled sale. Not a complete cancellation/accounting reversal check.",
-      "sourceCommit": "1a61bb8ec24fcbdac248e34d133995dec2235a89",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-EDIT-REMOVE",
-      "path": "test/runtime_audit_sale_edit_test.dart",
-      "selector": "posted sale edit removes a line and rebuilds stock, snapshot and journal",
-      "functionIds": [
-        "SAL-005"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service workflow removing one of two invoice lines. Checks version, invoice identity, stock, posted snapshot, customer balance and journal account amounts. No Windows dialog coverage.",
-      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-EDIT-VALIDATION",
-      "path": "test/runtime_audit_sale_edit_test.dart",
-      "selector": "posted sale edit rejects empty or missing-product lines without mutation",
-      "functionIds": [
-        "SAL-005"
-      ],
-      "riskIds": [],
-      "scope": "Empty-line and missing-product validation with unchanged persisted snapshot. No UI validation coverage.",
-      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-EDIT-GUARDS",
-      "path": "test/runtime_audit_sale_edit_test.dart",
-      "selector": "posted sale edit rejects stale versions and linked delivery notes atomically",
-      "functionIds": [
-        "SAL-005"
-      ],
-      "riskIds": [],
-      "scope": "Stale-version and linked-delivery guards with unchanged persisted state. No payment/return guard coverage in this scenario.",
-      "sourceCommit": "665e95dd847f559b6dbf24cee91df164dc8594a5",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-EDIT",
-      "path": "test/runtime_audit_accounting_chart_test.dart",
-      "selector": "ledger account edit persists fields, rejects duplicate codes, and prevents hierarchy cycles",
-      "functionIds": [
-        "ACC-002"
-      ],
-      "riskIds": [],
-      "scope": "SQLite runtime coverage for account code/name/parent/currency/description/postability updates, duplicate-code rejection, and hierarchy-cycle rejection. No widget, permission, linked-account deactivation, or historical-journal UI coverage.",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-SETTLE",
-      "path": "test/runtime_audit_expense_settlement_test.dart",
-      "selector": "credit expense disbursement uses its payable account and updates the remaining amount once",
-      "functionIds": [
-        "EXP-008"
-      ],
-      "riskIds": [],
-      "scope": "SQLite runtime test posts an approved credit expense, resolves its liability account, settles in two cash withdrawals, verifies exact payable/cash journal sides, remaining balance, and idempotent retry. No Cash-page dialog, permission-denial, or refund flow.",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-RETURN-CANCEL",
-      "path": "test/runtime_audit_sale_return_cancel_test.dart",
-      "selector": "sale returns can be cancelled newest-first exactly once with stock and journal reversal",
-      "functionIds": [
-        "SAL-010"
-      ],
-      "riskIds": [],
-      "scope": "AppStore/SQLite runtime test creates two partial returns, blocks cancellation of an older active return, cancels the latest return and then the older one, verifies repeat-cancel rejection, exact stock restoration, and one journal reversal per return. No rendered return-list confirmation flow.",
+      "scope": "Disposable SQLite AppStore behavior verifies trimmed supplier names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise supplier forms, or test denied authorization.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },
@@ -15463,11 +16760,14 @@
       "path": "test/posted_edit_batch_phase2_contract_test.dart",
       "definitionPath": "test/posted_edit_batch_phase2_contract_test.dart",
       "selector": "completed warehouse transfer edit reverses and rebuilds batch movements",
-      "functionIds": [],
+      "functionIds": [
+        "INV-020"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract test checks that completed warehouse transfer edits are versioned and reverse/rebuild batch movements. It does not execute an edit or assert persisted stock/accounting results."
     },
     {
       "id": "LEG-407",
@@ -15490,11 +16790,14 @@
       "path": "test/posted_edit_batch_phase2_contract_test.dart",
       "definitionPath": "test/posted_edit_batch_phase2_contract_test.dart",
       "selector": "manual stock adjustment edit is versioned and batch-safe",
-      "functionIds": [],
+      "functionIds": [
+        "INV-005"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract test checks manual stock adjustment edit versioning and batch-safety wiring. It does not execute an edit or assert persisted stock/accounting results."
     },
     {
       "id": "LEG-409",
@@ -15890,11 +17193,14 @@
       "path": "test/production_phase9_multi_warehouse_manufacturing_traceability_test.dart",
       "definitionPath": "test/production_phase9_multi_warehouse_manufacturing_traceability_test.dart",
       "selector": "production Phase 9 preserves FEFO batch identity across transfer, manufacturing and trace graph",
-      "functionIds": [],
+      "functionIds": [
+        "INV-023"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppStore/SQLite behavior scenario preserves FEFO batch identity across warehouse transfer, manufacturing, and the batch trace graph. It does not exercise a direct inventory UI caller."
     },
     {
       "id": "LEG-441",
@@ -15902,11 +17208,14 @@
       "path": "test/production_phase9_traceability_contract_test.dart",
       "definitionPath": "test/production_phase9_traceability_contract_test.dart",
       "selector": "Phase 9 traceability service covers production invariants",
-      "functionIds": [],
+      "functionIds": [
+        "INV-023"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract test checks traceability service invariants and schema indexes. It does not execute a trace query or exercise a UI caller."
     },
     {
       "id": "LEG-442",
@@ -17902,1061 +19211,6 @@
       "selector": "VentioApp builds without crashing",
       "functionIds": [],
       "riskIds": [],
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-CASHLOC",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "cash location creation links a ledger account and replaces defaults only within its type",
-      "functionIds": [
-        "ACC-008"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies auto-created ledger account, normalized name, one default per location type, and blank-name rejection. Cash-location UI, device binding, permission denial, and cross-store behavior remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-OPENBAL",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "opening balance posts a balanced owner-capital entry once and updates the cash location",
-      "functionIds": [
-        "ACC-009"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies asset-side debit, owner-capital credit, location balance, duplicate guard, and non-positive amount guard. UI, permission denial, and concurrency remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-PAYMENT",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "payment account default is exclusive per payment type",
-      "functionIds": [
-        "ACC-010"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies account linkage and default replacement scoped by payment type. UI, permission denial, deactivation, and historical use remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-CHEQUE-CREATE",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
-      "functionIds": [
-        "ACC-011"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies issued direction, party/bank/date/amount/scope fields, pending status, and non-positive amount rejection. UI and settlement accounting policy are separate.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-CHEQUE-SETTLE",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "settling a cheque changes only a pending cheque and is safe to retry",
-      "functionIds": [
-        "ACC-012"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies pending-to-cleared transition, retry no-op, and rejection of a later bounce by state. UI confirmation and bank reconciliation remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-CHEQUE-BOUNCE",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "bouncing a cheque records the reason once and prevents a later settlement",
-      "functionIds": [
-        "ACC-013"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies pending-to-bounced transition, reason persistence, retry no-op, and rejection of later settlement by state. UI confirmation and bank reconciliation remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-MASTERDATA",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
-      "functionIds": [
-        "ACC-015",
-        "ACC-021",
-        "ACC-022"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies the allowlisted cost-center and branch tables, code/name normalization, active state, and unsupported-table rejection. Rendered dialog confirmation and permission denial remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-PERIOD-CREATE",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
-      "functionIds": [
-        "ACC-020"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path verifies normalized name, open status, UTC date bounds, and store/branch ownership. Dialog validation and overlapping-period policy are not implemented in the current service contract.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-ACC-PERIOD-CLOSE",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "period close rejects an unbalanced trial balance and is retryable after correction",
-      "functionIds": [
-        "ACC-014"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service path simulates corrupted unbalanced journal data, verifies close rejection without status change, correction, successful close, repeat-close no-op, and missing-period no-op. Date-bounded period closure and permission UI remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-CUSTOMER-AGING",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "customer aging applies later receipts to the oldest open invoice and reports the correct bucket",
-      "functionIds": [
-        "RPT-008"
-      ],
-      "riskIds": [],
-      "scope": "SQLite report test posts a customer invoice and later receipt, verifies FIFO allocation to the oldest open item, mapped receivables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-SUPPLIER-AGING",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "supplier aging applies later payments to the oldest purchase and reports the correct bucket",
-      "functionIds": [
-        "RPT-009"
-      ],
-      "riskIds": [],
-      "scope": "SQLite report test posts a supplier purchase and later payment, verifies FIFO allocation, mapped payables account, party identity, age bucket and open-document total. Rendered grid, currency/branch filters and credit-only parties remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-CASH-BANK",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
-      "functionIds": [
-        "RPT-010"
-      ],
-      "riskIds": [],
-      "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-CASH-BALANCE",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash balance monitoring report reads the linked location balance and account",
-      "functionIds": [
-        "RPT-021"
-      ],
-      "riskIds": [],
-      "scope": "SQLite report test creates a cash location and opening balance, then verifies the monitoring projection reads its linked account and persisted balance. UI layout, inactive locations and cross-branch filters remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-DRAWER-VARIANCE",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash drawer variance report classifies the closed shift and preserves counted amounts",
-      "functionIds": [
-        "RPT-011"
-      ],
-      "riskIds": [],
-      "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-TRANSFER-AUDIT",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
-      "functionIds": [
-        "RPT-012"
-      ],
-      "riskIds": [],
-      "scope": "SQLite workflow creates a posted vault transfer and verifies transfer amount, source/destination labels and journal reference in the report projection. Approval/reversal variants, filters and rendered table remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-MANUFACTURING",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
-      "functionIds": [
-        "RPT-014",
-        "RPT-015"
-      ],
-      "riskIds": [],
-      "scope": "SQLite workflow completes a manufacturing order with material and waste quantities, then verifies the cost, eligible value, unit cost, waste value and reason in both report services. Date/product filters and rendered tables remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-RPT-CHART",
-      "path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "chart of accounts read includes inactive accounts and preserves hierarchy",
-      "functionIds": [
-        "RPT-023"
-      ],
-      "riskIds": [],
-      "scope": "SQLite service read verifies group/child hierarchy and inactive account inclusion for the chart data source. Rendered nesting, search and chart UI actions remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-PROFILE",
-      "path": "test/runtime_audit_settings_test.dart",
-      "selector": "organization and financial profile edits persist across SQLite reload",
-      "functionIds": [
-        "SET-002",
-        "SET-003",
-        "SET-004",
-        "SET-005",
-        "SET-006",
-        "SET-007",
-        "SET-008",
-        "SET-020",
-        "SET-022"
-      ],
-      "scope": "AppStore runtime updateStoreProfile changes and reloads branch, organization/legal/branding, currency/FX, numbering, and financial-default fields. It verifies persistence and model fields, not dialog interaction, field-specific validation, or each document generator's use of numbering.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-DEVICE",
-      "path": "test/runtime_audit_settings_test.dart",
-      "selector": "device-name update normalizes, persists, and records the change",
-      "functionIds": [
-        "SET-009"
-      ],
-      "scope": "Runtime updateDeviceName normalizes whitespace, records the identity sync change, reloads persisted identity, and rejects blank input. The rendered settings dialog is not exercised.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-SHORTCUTS",
-      "path": "test/runtime_audit_settings_test.dart",
-      "selector": "keyboard shortcut changes persist and reset to defaults",
-      "functionIds": [
-        "SET-013",
-        "SET-019"
-      ],
-      "scope": "Shortcut settings detect a conflicting key, persist a changed sale binding, reload it, and restore defaults. The settings dropdown UI and every shortcut action are not exercised.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-BARCODE",
-      "path": "test/runtime_audit_settings_test.dart",
-      "selector": "barcode feedback preferences persist with bounded volume",
-      "functionIds": [
-        "SET-018"
-      ],
-      "scope": "Barcode feedback settings persistence and volume clamping only. Audio and vibration playback are not invoked.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-WIRING",
-      "path": "test/runtime_audit_settings_test.dart",
-      "selector": "settings UI routes profile, identity, cash, shortcut, and scanner controls",
-      "functionIds": [
-        "SET-002",
-        "SET-003",
-        "SET-004",
-        "SET-005",
-        "SET-006",
-        "SET-007",
-        "SET-008",
-        "SET-009",
-        "SET-010",
-        "SET-011",
-        "SET-012",
-        "SET-013",
-        "SET-016",
-        "SET-017",
-        "SET-018",
-        "SET-019",
-        "SET-020",
-        "SET-021",
-        "SET-022"
-      ],
-      "scope": "Static source contract checks that SettingsPage actions connect organization, financial, identity, print, cash-drawer, shortcut, and scanner controls to the expected services and permission guards. It does not execute rendered widgets.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SET-CASHDRAWER",
-      "path": "test/runtime_audit_accounting_operations_test.dart",
-      "selector": "cash drawer link is exclusive per device and unlink clears the assignment",
-      "functionIds": [
-        "SET-016",
-        "SET-017"
-      ],
-      "scope": "AccountingService tests device assignment normalization, branch update, one-drawer-per-device replacement, invalid location type rejection, and unlink. The settings widget permission guard is checked separately as source only.",
-      "riskIds": [],
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-CATALOG-EDIT",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "editing category, brand, and unit renames matching product references",
-      "functionIds": [
-        "PRD-005",
-        "PRD-008",
-        "PRD-011"
-      ],
-      "riskIds": [],
-      "scope": "AppStore SQLite-authoritative service path creates and edits category, brand, and unit records, verifies linked product display values follow renames, and checks duplicate category and blank brand names are rejected. It does not independently reopen the database, exercise manager dialogs, or verify sync outbox payloads.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-CATALOG-DELETE",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "used categories and units require a valid replacement before deletion",
-      "functionIds": [
-        "PRD-012"
-      ],
-      "riskIds": [],
-      "scope": "AppStore service path verifies a used category cannot be deleted without a replacement, then replaces product references and soft-deletes category and unit entries. UI confirmation, restart recovery, and sync payload assertions remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-BRAND-DELETE",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "brand replace and delete is rejected because the manager exposes no delete action",
-      "functionIds": [
-        "PRD-009"
-      ],
-      "riskIds": [],
-      "scope": "Documents the current boundary only. The catalog manager omits brand delete controls and the domain rejects brand replacement/deletion. This does not satisfy positive coverage for brand replacement/deletion and records an implementation gap.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-COST-SNAPSHOT",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
-      "functionIds": [
-        "PRD-019"
-      ],
-      "riskIds": [],
-      "scope": "Creates a costed inventory batch and verifies the snapshot product, selected warehouse, quantity, average batch cost, batch count, reference cost, and empty-warehouse result. Multi-batch costing, purchase reversals, deficit exclusion, and latest purchase cost remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-SUPPLIER-PRICE",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
-      "functionIds": [
-        "PRD-020",
-        "PRD-021"
-      ],
-      "riskIds": [],
-      "scope": "AppStore path verifies currency and SKU normalization, same-record updates, price history and version increments, preferred-supplier exclusivity, and soft-delete filtering. It does not independently reopen SQLite or exercise the product editor.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-SUPPLIER-PRICE-VALIDATION",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "supplier product price rejects missing references and negative costs",
-      "functionIds": [
-        "PRD-020"
-      ],
-      "riskIds": [],
-      "scope": "AppStore path verifies blank product or supplier references and negative costs raise ArgumentError. Permissions, history limits, malformed persisted data, and UI validation remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-PURCHASE-INSIGHTS",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
-      "functionIds": [
-        "PRD-022"
-      ],
-      "riskIds": [],
-      "scope": "Creates two received purchase rows for one product and verifies history exposes both suppliers while comparison orders their unit costs. Multiple receipts per supplier, canceled purchases, draft policy, currency conversions, and rendered UI remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-CATALOG-UI",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "catalog manager edits each lookup type and limits delete to supported types",
-      "functionIds": [
-        "PRD-005",
-        "PRD-008",
-        "PRD-009",
-        "PRD-011",
-        "PRD-012"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks create and edit routing for categories, brands, and units, plus the delete guard and replacement call. It does not execute dialogs or form interactions. Brand deletion remains unsupported.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-PRICE-LIST",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "price-list print path limits selected fields and sends product data to PDF service",
-      "functionIds": [
-        "PRD-023"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the eight-field cap, nonempty selection gate, and PDF call arguments. It does not invoke the printer or inspect generated PDF content, layout, or locale output.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-QUICK-GRID",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "quick-grid addition persists twelve slots, skips duplicates, and truncates labels",
-      "functionIds": [
-        "PRD-024"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the local key, twelve initial slots, duplicate guard, fourteen-character label limit, and persistence call. It does not exercise malformed storage, full-grid expansion, localization, or restart behavior.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-CSV-IMPORT",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "CSV supplier-price import validates rows and returns normalized supplier entries",
-      "functionIds": [
-        "PRD-025"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks file-picker filtering, empty-input guard, header skipping, supplier and cost rejection, currency selection, and callback. It does not invoke a picker or parse quoted fields, BOM, escaped commas, malformed UTF-8, or saved AppStore data.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-SALE-UNITS",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "extra sale-unit add and remove actions emit the updated draft list",
-      "functionIds": [
-        "PRD-026",
-        "PRD-027"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks that add and remove controls mutate the extra-unit draft and emit the new list. Conversion validation, duplicate barcode handling, product-save persistence, held carts, and posted invoice history remain uncovered.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-SUPPLIER-PRICE-UI",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "supplier price cards edit and remove drafts before AppStore persistence",
-      "functionIds": [
-        "PRD-020",
-        "PRD-021"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks supplier-price edit routing, draft removal, save-time AppStore upsert, and deletion of records removed from the saved draft. It does not execute the editor or verify persisted rows.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-PURCHASE-PRICE-PROMPT",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "purchase supplier-price learning waits for confirmation and skips unchanged costs",
-      "functionIds": [
-        "PRD-020"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks latest-line selection by product, unchanged-cost filtering, explicit confirmation, and AppStore upsert. It does not execute the dialog or verify resulting supplier-price persistence.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PRD-COST-SNAPSHOT-UI",
-      "path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "product editor presents current inventory, last-purchase, and reference costs",
-      "functionIds": [
-        "PRD-019"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the product editor FutureBuilder and current inventory cost, batch count, last-purchase cost, and reference-cost display bindings. It does not render the widget or validate formatted values.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-USER-EDIT",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "user edits normalize names and permission overrides and reject invalid accounts",
-      "functionIds": [
-        "SEC-005"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-ROLE-EDIT",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "role edits filter unknown permissions and protect system or assigned roles",
-      "functionIds": [
-        "SEC-008"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-RESET-PASSWORD",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "support password reset rejects missing or inactive accounts and short passwords",
-      "functionIds": [
-        "SEC-010"
-      ],
-      "riskIds": [],
-      "scope": "Service-level local reset checks missing and inactive accounts and short passwords are rejected, then verifies an active owner password changes. Remote support-code validation and network confirmation are covered only by a separate static source contract.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-OWNER-RECOVERY",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "owner identity recovery validates identifiers and can provision without starting a session",
-      "functionIds": [
-        "SEC-011"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior checks an invalid store ID leaves current identity unchanged, then verifies valid local-only host identity and owner provisioning with no active session and subsequent login. No online control-plane call is made.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-OWNER-PASSWORD",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "owner credential updates normalize the account and replace its local password",
-      "functionIds": [
-        "SEC-012"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior checks short-password rejection, normalized owner name/username, administrator role, cleared local overrides, and successful login with the new password. It does not call the online account service or test wrong sensitive-action credentials.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-RESET-UI",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "support password reset validates the draft before remote confirmation and local update",
-      "functionIds": [
-        "SEC-010"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks account parsing, confirmation matching, remote failure handling, and the order before local password update. It does not render the widget or call the remote service.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-REGISTER-UI",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "online registration provisions the owner after server success without activating a session",
-      "functionIds": [
-        "SEC-013"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks reserved store-name protection, online registration/cache path, local owner provisioning, and logout. Existing LEG-098 separately checks local owner provisioning without session activation. No live registration request is made.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-RECOVERY-UI",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "store identity recovery requires an online session and applies the server identity",
-      "functionIds": [
-        "SEC-011"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks online-session and local-admin guards, control-plane recovery invocation, and local identity application. It does not execute the network flow.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-PASSWORD-UI",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "online owner password change re-authenticates and syncs only the matching local owner",
-      "functionIds": [
-        "SEC-012"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks sensitive re-authentication, online password change, matching store ID guard, and local owner update. It does not render the UI or invoke the remote service.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SEC-RESUME",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "suspended client resume action syncs and confirms the host suspension has cleared",
-      "functionIds": [
-        "SEC-014"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the client-only resume path, sync call, success predicate, and both outcome messages. It does not run a host/client pair or exercise the network.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-BAR-SCANNER",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "scanner returns one trimmed nonempty barcode and emits feedback",
-      "functionIds": [
-        "BAR-001"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks duplicate-detection suppression, trimming, empty-value skipping, feedback, and route result. It does not use camera hardware or widget navigation.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-BAR-LABELS",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "barcode labels deduplicate targets, bound quantities, and pass selected data to PDF printing",
-      "functionIds": [
-        "BAR-002"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks target de-duplication, quantity bounds, empty-selection guard, persisted print options, currency mapping, and PDF service call. It does not generate/inspect a PDF or invoke a printer.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-BAR-MISSING-GENERATE",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "missing barcode generation requires permission and confirmation before saving",
-      "functionIds": [
-        "BAR-003"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks permission and confirmation gates, missing-code filtering, and AppStore save wiring. It does not invoke the UI or verify generated codes persisted in SQLite.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-BAR-EDITOR-GENERATE",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
-      "functionIds": [
-        "BAR-004"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks product, extra sale-unit, and quick-purchase generation routes, duplicate-set wiring, and check-digit expressions. It does not execute generation or verify generated values at runtime.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-BAR-CLIPBOARD",
-      "path": "test/runtime_audit_security_barcode_test.dart",
-      "selector": "copy barcode ignores blank input and writes the trimmed value to clipboard",
-      "functionIds": [
-        "BAR-005"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks blank-input guard, trimming, clipboard call, and feedback. It does not invoke the platform clipboard.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-CUS-EDIT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "customer edits trim names, update contact fields, and reject blank or duplicate names",
-      "functionIds": [
-        "CUS-002"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior verifies trimmed customer names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise customer forms, or test denied authorization.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SUP-EDIT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "supplier edits trim names, update contact fields, and reject blank or duplicate names",
-      "functionIds": [
-        "SUP-002"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior verifies trimmed supplier names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise supplier forms, or test denied authorization.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PTY-STATEMENT-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "customer and supplier account statement buttons route the matching ledger into the date-bounded PDF",
-      "functionIds": [
-        "CUS-007",
-        "SUP-006"
-      ],
-      "riskIds": [],
-      "scope": "Static source contracts check both page routes, account type/ID transaction lookup, date-range bounds, and PDF service call. They do not open a date picker, query real report data, generate a PDF, or verify output.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-CUS-UNPAID-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output",
-      "functionIds": [
-        "CUS-008"
-      ],
-      "riskIds": [],
-      "scope": "Static source contracts check SQLite pagination, walk-in filtering, customer balances, positive-balance filtering, descending sort, and the receivables PDF call. They do not calculate an independent expected report or inspect the PDF.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-HOLD-CART",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "holding a sale cart checks selling access and persists the named cart before clearing the draft",
-      "functionIds": [
-        "SAL-002"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks permission and empty-cart guards, name handling, cart serialization, local persistence, and draft clearing. It does not drive the dialog or verify saved data after restart.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-INVOICE-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "invoice save obeys print preferences and routes a confirmed print through the invoice action handler",
-      "functionIds": [
-        "SAL-013"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks ask-versus-print preferences, keyboard/dialog choices, and the invoice PDF action call. It does not save a real sale through the page or inspect print output.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-QUICK-GRID",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "quick product grid edit saves, discards, and restores a snapshot with persisted page data",
-      "functionIds": [
-        "SAL-014"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks edit snapshot handling, save/discard flow, default slot creation, and storage serialization. It does not interact with the grid or test storage restart/migration behavior.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-HELD-CART-DELETE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "deleting a held sale cart removes only the selected cart and saves the new list",
-      "functionIds": [
-        "SAL-018"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks selected-ID removal, storage write, and dialog refresh. It does not invoke the UI or verify persistence after restart.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-INVOICE-SHARE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "sharing a sale invoice requires export permission and invokes the PDF share service",
-      "functionIds": [
-        "SAL-019"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the export permission guard and share-service arguments. It does not render the invoice or invoke the platform share sheet.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-SAL-RETURN-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "printing a sales return requires print permission and passes the selected credit note",
-      "functionIds": [
-        "SAL-020"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the print permission guard, selected credit note, and return PDF service call. It does not generate or inspect the document.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-QUO-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "quotation print includes customer, status, item lines, and currency-aware total",
-      "functionIds": [
-        "QUO-004"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks quotation data mapping and print service arguments. It does not execute the action or inspect the PDF.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-QUO-REMOVE-LINE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "quotation draft line removal updates the editable item list and recalculated total",
-      "functionIds": [
-        "QUO-006"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks removal from the draft item list and the derived total calculation. It does not interact with the quotation form or verify a saved quotation.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-DLV-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "delivery-note print includes customer, invoice, status, and item details",
-      "functionIds": [
-        "DLV-004"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks delivery note fields passed to the report PDF service. It does not execute the print action or inspect output.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-PRINT",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "purchase printing is permission-gated and passes the selected purchase to PDF output",
-      "functionIds": [
-        "PUR-014"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the print permission, selected purchase, profile/locale mapping, and failure message. It does not invoke a printer or inspect the PDF.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-ADD-LINE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "adding a purchase line rejects invalid quantities and costs and converts eligible values",
-      "functionIds": [
-        "PUR-015"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks quantity, cost, unit conversion, whole-quantity, expiry, currency conversion, and batch quantity wiring. It does not execute the dialog or verify a draft/ledger/database result.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-EDIT-LINE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "editing a purchase line validates the replacement and commits only after the edit sheet returns",
-      "functionIds": [
-        "PUR-016"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks purchase unit, quantity/cost validation, conversion, and the returned replacement being committed to the draft list. It does not exercise the edit sheet or save a purchase.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-REMOVE-LINE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "removing a purchase line removes only that draft item",
-      "functionIds": [
-        "PUR-017"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the line action removes the selected item from the draft list. It does not interact with the dialog or verify save behavior.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-CLEAR-WORKSTATION",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "purchase workstation cart clears only after confirmation",
-      "functionIds": [
-        "PUR-018"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the empty-cart guard, cancel/confirm actions, and confirmed cart clearing. It does not drive the workstation UI.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-PUR-DUPLICATE",
-      "path": "test/runtime_audit_sales_documents_test.dart",
-      "selector": "duplicating a purchase opens an editable template and saves it as a new draft",
-      "functionIds": [
-        "PUR-019"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks permission-gated duplicate routing, template item loading, and the new-draft success path. It does not execute duplicate/save or verify inventory and accounting invariance.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-DRAFT-EDIT",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "expense draft edits update fields while invalid values are rejected",
-      "functionIds": [
-        "EXP-002"
-      ],
-      "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior creates and edits a draft expense, checks changed fields and status, and rejects blank title or nonpositive amount. It does not post the expense or inspect accounting journals.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-CASH-REFUND",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "expense cash refund is limited to an available posted-expense overpayment",
-      "functionIds": [
-        "EXP-009"
-      ],
-      "riskIds": [],
-      "scope": "Static source contracts check posted-expense eligibility, overpayment calculation, available-amount cap, UI permission, and cash refund call. They do not execute a cash refund or verify voucher/ledger balances.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-STATEMENT-PRINT",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "expense statement print maps the selected account and date range to the report service",
-      "functionIds": [
-        "EXP-010"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks active expense-account selection, role resolution, date range, and statement PDF mapping. It does not run the date/account pickers or inspect report output.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-ITEM-PRINT",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "individual expense print passes the selected expense and store profile to PDF output",
-      "functionIds": [
-        "EXP-011"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks the selected expense, store profile, PDF service, and failure message. It does not generate or inspect a PDF.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-CATEGORY-MANAGER",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "category catalog supports creation, rename propagation, duplicate checks, and used-item archiving",
-      "functionIds": [
-        "EXP-012",
-        "EXP-013",
-        "EXP-014",
-        "EXP-015"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks category manager routing, create/edit duplicate guards, rename propagation into associated types, used-item archiving, unused-item removal, and local preference persistence. It does not interact with the dialog or verify restart state.",
-      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "review": "PENDING",
-      "execution": "NOT_RUN"
-    },
-    {
-      "id": "AUD-EXP-TYPE-MANAGER",
-      "path": "test/runtime_audit_expense_settings_test.dart",
-      "selector": "type catalog is scoped to the selected category and tracks edits and archive/delete rules",
-      "functionIds": [
-        "EXP-012",
-        "EXP-016",
-        "EXP-017",
-        "EXP-018"
-      ],
-      "riskIds": [],
-      "scope": "Static source contract checks category-scoped type creation/editing, duplicate guards, selection rename updates, used-item archive, unused-item removal, and local preference persistence. It does not interact with the dialog or verify restart state.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
