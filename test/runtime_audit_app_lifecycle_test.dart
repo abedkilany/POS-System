@@ -14,7 +14,7 @@ void main() {
       final source = _library('lib/app_split_02.dart');
       final refresh = _method(source, 'Future<void> _refreshData()');
 
-      expect(source, contains('onPressed: _refreshData'));
+      expect(source, contains('onPressed: _refreshingData ? null : _refreshData'));
       expect(refresh, contains('if (_refreshingData) return'));
       expect(refresh, contains('setState(() => _refreshingData = true)'));
       expect(refresh, contains('reloadAllAfterDatabaseChange()'));
