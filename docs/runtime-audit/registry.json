@@ -6281,8 +6281,10 @@
       "originalMask": "pppppgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-221"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-061",
@@ -6401,8 +6403,10 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-416"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-069",
@@ -6461,8 +6465,14 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-478",
+        "LEG-591",
+        "LEG-592",
+        "LEG-593",
+        "LEG-594"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-073",
@@ -6491,8 +6501,11 @@
       "originalMask": "ppplpgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-009",
+        "LEG-019"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-075",
@@ -6602,8 +6615,10 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-375"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-082",
@@ -6632,8 +6647,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-489"
+      ],
+      "status": "PARTIAL_WRITTEN"
     }
   ],
   "risks": [
@@ -9686,11 +9703,14 @@
       "path": "test/accounting_chart_phase1_test.dart",
       "definitionPath": "test/accounting_chart_phase1_test.dart",
       "selector": "Phase 1 seeds the complete chart idempotently",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-074"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies chart seed contents and idempotency during SQLite foundation initialization. It does not cover Arabic-label migration or all advanced defaults."
     },
     {
       "id": "LEG-010",
@@ -9820,13 +9840,14 @@
       "definitionPath": "test/accounting_phase2_account_roles_test.dart",
       "selector": "Phase 2 seeds every semantic account role idempotently",
       "functionIds": [
-        "ACC-005"
+        "ACC-005",
+        "AUX-074"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AccountingService behavior. Tests idempotent default role seed and validation, not settings UI."
+      "scope": "Verifies AccountingService semantic-role seeding, idempotency, and validation. It does not cover settings UI or migration of legacy Arabic labels."
     },
     {
       "id": "LEG-020",
@@ -12734,6 +12755,7 @@
       "definitionPath": "test/cash_phase8_integration_contract_test.dart",
       "selector": "cash operation emits Phase 8 mutation only after successful commit",
       "functionIds": [
+        "AUX-060",
         "CSH-003",
         "CSH-004",
         "CSH-005"
@@ -12742,7 +12764,7 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "Source-code transaction contract only. Verifies post-commit mutation notification."
+      "scope": "Cash operation contract verifies the mutation callback follows successful commit. It exercises notification dispatch, but does not assert sync-record contents or durability."
     },
     {
       "id": "LEG-222",
@@ -14762,13 +14784,14 @@
       "definitionPath": "test/phase5_manufacturing_transfer_test.dart",
       "selector": "manufacturing repairs an untouched zero-cost inventory-count batch before consumption",
       "functionIds": [
+        "AUX-081",
         "MFG-008"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "AppStore/SQLite completion workflow and batch-cost repair behavior."
+      "scope": "AppStore/SQLite manufacturing completion verifies repair of an untouched zero-cost inventory-count batch before consumption. It does not cover every repair conflict or rollback path."
     },
     {
       "id": "LEG-376",
@@ -15322,11 +15345,14 @@
       "path": "test/posted_snapshot_backfill_sql_contract_test.dart",
       "definitionPath": "test/posted_snapshot_backfill_sql_contract_test.dart",
       "selector": "posted snapshot backfill writes only typed snapshot columns",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-068"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Static source contract verifies writes target typed snapshot columns only. It does not exercise the page-load trigger, row selection, skip conditions, or persisted backfill results."
     },
     {
       "id": "LEG-417",
@@ -16117,11 +16143,14 @@
       "path": "test/sqlite_migration_regression_test.dart",
       "definitionPath": "test/sqlite_migration_regression_test.dart",
       "selector": "schema 25 removes the retired products.stock column",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-072"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies the schema-drop method removes products.stock and its dependent index after a legacy column is manually restored. It does not verify automatic startup sequencing or marker gating."
     },
     {
       "id": "LEG-479",
@@ -16249,11 +16278,14 @@
       "path": "test/sqlite_snapshot_summary_test.dart",
       "definitionPath": "test/sqlite_snapshot_summary_test.dart",
       "selector": "builds reports summary from SQLite aggregates",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-083"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Checks reports-summary aggregates. The fixture leaves daily_metrics empty, so the first call also exercises the embedded refresh path. It does not separately verify refresh idempotency or every rebuild branch."
     },
     {
       "id": "LEG-490",
@@ -17477,11 +17509,14 @@
       "path": "test/warehouse_inventory_phase1_test.dart",
       "definitionPath": "test/warehouse_inventory_phase1_test.dart",
       "selector": "backfill migrates legacy balances into warehouse_inventory",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-072"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Direct in-memory backfill verifies legacy quantities across identified warehouse movement stock and unassigned stock. It does not verify startup marker ordering."
     },
     {
       "id": "LEG-592",
@@ -17489,11 +17524,14 @@
       "path": "test/warehouse_inventory_phase1_test.dart",
       "definitionPath": "test/warehouse_inventory_phase1_test.dart",
       "selector": "backfill skips an already-applied migration adjustment on rerun",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-072"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Direct backfill verifies an existing migration adjustment is not applied twice. It does not verify automatic startup gating."
     },
     {
       "id": "LEG-593",
@@ -17501,11 +17539,14 @@
       "path": "test/warehouse_inventory_phase1_test.dart",
       "definitionPath": "test/warehouse_inventory_phase1_test.dart",
       "selector": "backfill handles a deleted product with movements in multiple warehouses",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-072"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Covers deleted-product movements in multiple warehouses and reconciliation records. It does not cover normal product backfill."
     },
     {
       "id": "LEG-594",
@@ -17513,11 +17554,14 @@
       "path": "test/warehouse_inventory_phase1_test.dart",
       "definitionPath": "test/warehouse_inventory_phase1_test.dart",
       "selector": "read model stops falling back to legacy stock after backfill completes",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-072"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies read-model and integrity behavior after backfill when the legacy stock column remains present. It does not verify automatic startup sequencing."
     },
     {
       "id": "LEG-595",
