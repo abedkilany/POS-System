@@ -266,8 +266,13 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-POLICY-DENY",
+        "AUD-POLICY-ALLOW",
+        "AUD-PERM-DENY",
+        "AUD-PERM-ALLOW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-015",
@@ -831,7 +836,10 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-PRICE-TIERS"
+        "AUD-PRICE-TIERS",
+        "AUD-PERM-DENY",
+        "AUD-PERM-ALLOW",
+        "AUD-PERM-OVERRIDE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1352,7 +1360,10 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-SALE-FAIL",
-        "AUD-SALE-METRIC"
+        "AUD-SALE-METRIC",
+        "AUD-POLICY-DENY",
+        "AUD-POLICY-ALLOW",
+        "AUD-PERM-DENY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1864,8 +1875,10 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-POLICY-ALLOW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-005",
@@ -2989,8 +3002,10 @@
       "originalMask": "qppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-POLICY-COST"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "INV-004",
@@ -8603,6 +8618,84 @@
       ],
       "riskIds": [],
       "scope": "Journal reversal primitive and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-DENY",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "negative stock disabled rejects sale and preserves available stock",
+      "functionIds": [
+        "SET-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Persisted policy and rejected sale.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-ALLOW",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "negative stock enabled records deficit and later receipt settles it",
+      "functionIds": [
+        "SET-014",
+        "SAL-001",
+        "PUR-004"
+      ],
+      "riskIds": [],
+      "scope": "Persisted policy, shortage and later receipt.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-COST",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "default costing uses Unified Batch and repeated selection is stable",
+      "functionIds": [
+        "INV-003"
+      ],
+      "riskIds": [],
+      "scope": "Test-store default and repeated selection; production lock requires Windows runtime verification.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-DENY",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "restricted session cannot change prices, settings or post sales",
+      "functionIds": [
+        "PRD-014",
+        "SET-014",
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Restricted user at service boundaries.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-ALLOW",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "explicit permission permits pricing while unrelated actions stay denied",
+      "functionIds": [
+        "PRD-014",
+        "SET-014"
+      ],
+      "riskIds": [],
+      "scope": "Extra permission isolation.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PERM-OVERRIDE",
+      "path": "test/runtime_audit_permissions_test.dart",
+      "selector": "explicit denial overrides an extra permission",
+      "functionIds": [
+        "PRD-014"
+      ],
+      "riskIds": [],
+      "scope": "Denied permission precedence.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
