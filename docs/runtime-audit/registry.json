@@ -21217,6 +21217,46 @@
       "scope": "SQLite in-memory journal fixture checks the filtered journal-summary debit, credit and line count, then drills into the exact persisted entry and verifies account-specific line sides and detail totals. Rendered cards, revision-triggered UI refresh, exports and permission-denial variants remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-INVENTORY-CLASSIFICATION",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "inventory valuation report maps BOM class rows to semantic account roles",
+      "functionIds": [
+        "RPT-013"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite AppStore workflow seeds raw material, finished output, and merchandise, creates an active BOM, and verifies warehouse quantity, reported class, semantic inventory account ID, and merchandise fallback account. Batch carrying value and UI subtotal are covered separately or remain open. Widget rendering, open-deficit arithmetic, and legacy FIFO fallback remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-COUNT-REPORT",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "inventory count variance report matches approved signed quantities and carrying values",
+      "functionIds": [
+        "RPT-016"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite AppStore workflow seeds shortage, surplus, and unchanged products, approves a count, then verifies report session/status/journal links, system and counted quantities, signed differences, unit costs, positive stored values, stock-movement IDs, and exclusion of the zero-difference line. Screen subtitle sign semantics, reversed counts, and non-approved status behavior remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-MANUFACTURING-DETAILS",
+      "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "manufacturing reports preserve output, status, journal and waste detail fields",
+      "functionIds": [
+        "RPT-014",
+        "RPT-015"
+      ],
+      "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "scope": "SQLite AppStore workflow creates and completes a manufacturing order, then independently checks output identity/quantity, material cost, waste cost, eligible and unit costs, completion status, journal reference, and waste product/quantity/cost/value/reason/status. Rendered tables, subtotal widgets, reversal, and exact posted account-side reconciliation remain uncovered.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
