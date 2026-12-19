@@ -1417,7 +1417,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-CUSTOMER-AGING"
+      ]
     },
     {
       "functionId": "RPT-009",
@@ -1427,7 +1429,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-SUPPLIER-AGING"
+      ]
     },
     {
       "functionId": "RPT-010",
@@ -1437,7 +1441,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-CASH-BANK"
+      ]
     },
     {
       "functionId": "RPT-011",
@@ -1447,7 +1453,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-DRAWER-VARIANCE"
+      ]
     },
     {
       "functionId": "RPT-012",
@@ -1457,7 +1465,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-TRANSFER-AUDIT"
+      ]
     },
     {
       "functionId": "RPT-013",
@@ -1479,7 +1489,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-MANUFACTURING"
+      ]
     },
     {
       "functionId": "RPT-015",
@@ -1489,7 +1501,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-MANUFACTURING"
+      ]
     },
     {
       "functionId": "RPT-016",
@@ -1561,7 +1575,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-CASH-BALANCE"
+      ]
     },
     {
       "functionId": "RPT-022",
@@ -1583,7 +1599,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-RPT-CHART"
+      ]
     }
   ],
   "lineage": {
