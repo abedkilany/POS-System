@@ -7,6 +7,7 @@ import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/models/journal_entry.dart';
 
 import 'support/test_business_session_context.dart';
+import 'phase5_manufacturing_transfer_test.dart' as support;
 
 Future<VentioDriftDatabase> _openReportDatabase() async {
   final db = VentioDriftDatabase(NativeDatabase.memory());
@@ -412,6 +413,317 @@ void main() {
       expect(cashLine.credit, 0);
       expect(salesLine.debit, 0);
       expect(salesLine.credit, 25);
+    },
+  );
+
+  test(
+    'inventory valuation report maps BOM class rows to semantic account roles',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-valuation-raw',
+        code: 'AV-RAW',
+        name: 'Audit valuation raw material',
+        stock: 0,
+        cost: 3,
+      ));
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-valuation-finished',
+        code: 'AV-FG',
+        name: 'Audit valuation finished goods',
+        stock: 0,
+        cost: 0,
+      ));
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-valuation-merchandise',
+        code: 'AV-MERCH',
+        name: 'Audit valuation merchandise',
+        stock: 0,
+        cost: 5,
+      ));
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'Audit valuation warehouse',
+        code: 'AVW',
+      );
+      for (final seed in const <({String productId, double quantity})>[
+        (productId: 'audit-valuation-raw', quantity: 3),
+        (productId: 'audit-valuation-finished', quantity: 2),
+        (productId: 'audit-valuation-merchandise', quantity: 4),
+      ]) {
+        await store.inventory.adjustStock(
+          productId: seed.productId,
+          warehouseId: warehouse.id,
+          quantityDelta: seed.quantity,
+          reason: 'Independent valuation category fixture',
+        );
+      }
+      await store.inventory.createBillOfMaterials(
+        name: 'Audit valuation classification BOM',
+        outputProductId: 'audit-valuation-finished',
+        outputQuantity: 1,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'audit-valuation-raw',
+            productName: 'Audit valuation raw material',
+            quantity: 2,
+            unitCost: 3,
+          ),
+        ],
+      );
+
+      final rawAccount =
+          await AccountingService.resolveAccountRole('inventory_raw');
+      final finishedAccount =
+          await AccountingService.resolveAccountRole('inventory_finished');
+      final merchandiseAccount =
+          await AccountingService.resolveAccountRole('inventory_merchandise');
+      final rows = await AccountingService.inventoryValuationReport();
+      final raw = rows.singleWhere(
+        (row) => row.productId == 'audit-valuation-raw',
+      );
+      final finished = rows.singleWhere(
+        (row) => row.productId == 'audit-valuation-finished',
+      );
+      final merchandise = rows.singleWhere(
+        (row) => row.productId == 'audit-valuation-merchandise',
+      );
+
+      expect(raw.warehouseId, warehouse.id);
+      expect(raw.quantity, 3);
+      expect(raw.inventoryCategory, 'raw_materials');
+      expect(raw.inventoryAccountId, rawAccount);
+      expect(raw.fallbackInventoryAccountId, merchandiseAccount);
+
+      expect(finished.warehouseId, warehouse.id);
+      expect(finished.quantity, 2);
+      expect(finished.inventoryCategory, 'finished_goods');
+      expect(finished.inventoryAccountId, finishedAccount);
+      expect(finished.fallbackInventoryAccountId, merchandiseAccount);
+
+      expect(merchandise.warehouseId, warehouse.id);
+      expect(merchandise.quantity, 4);
+      expect(merchandise.inventoryCategory, 'merchandise');
+      expect(merchandise.inventoryAccountId, merchandiseAccount);
+      expect(merchandise.fallbackInventoryAccountId, merchandiseAccount);
+    },
+  );
+
+  test(
+    'inventory count variance report matches approved signed quantities and carrying values',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+      for (final seed in const <({
+        String id,
+        String code,
+        String name,
+        double cost,
+        double quantity,
+      })>[
+        (
+          id: 'audit-count-loss',
+          code: 'AC-LOSS',
+          name: 'Audit count shortage',
+          cost: 10,
+          quantity: 10,
+        ),
+        (
+          id: 'audit-count-gain',
+          code: 'AC-GAIN',
+          name: 'Audit count surplus',
+          cost: 4,
+          quantity: 5,
+        ),
+        (
+          id: 'audit-count-same',
+          code: 'AC-SAME',
+          name: 'Audit count unchanged',
+          cost: 7,
+          quantity: 5,
+        ),
+      ]) {
+        await store.catalog.addOrUpdateProduct(support.phase5Product(
+          id: seed.id,
+          code: seed.code,
+          name: seed.name,
+          stock: 0,
+          cost: seed.cost,
+        ));
+      }
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'Audit count warehouse',
+        code: 'ACW',
+      );
+      for (final seed in const <({String productId, double quantity})>[
+        (productId: 'audit-count-loss', quantity: 10),
+        (productId: 'audit-count-gain', quantity: 5),
+        (productId: 'audit-count-same', quantity: 5),
+      ]) {
+        await store.inventory.adjustStock(
+          productId: seed.productId,
+          warehouseId: warehouse.id,
+          quantityDelta: seed.quantity,
+          reason: 'Independent count variance fixture',
+        );
+      }
+
+      final session = await store.inventory.createInventoryCountSession(
+        notes: 'Independent inventory count oracle',
+        warehouseId: warehouse.id,
+        warehouseName: warehouse.name,
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: 'audit-count-loss',
+        countedQty: 8,
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: 'audit-count-gain',
+        countedQty: 6,
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: 'audit-count-same',
+        countedQty: 5,
+      );
+      await store.inventory.approveInventoryCount(session.id);
+
+      final approved = store.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id);
+      expect(approved.isApproved, isTrue);
+      expect(approved.journalEntryId, isNotEmpty);
+
+      final report = await AccountingService.inventoryCountVarianceReport();
+      expect(report, hasLength(2));
+      final loss = report.singleWhere(
+        (row) => row.productId == 'audit-count-loss',
+      );
+      final gain = report.singleWhere(
+        (row) => row.productId == 'audit-count-gain',
+      );
+
+      expect(loss.sessionId, session.id);
+      expect(loss.countNo, session.countNo);
+      expect(loss.status, 'approved');
+      expect(loss.journalEntryId, approved.journalEntryId);
+      expect(loss.reversalJournalEntryId, isEmpty);
+      expect(loss.productName, 'Audit count shortage');
+      expect(loss.systemQuantity, 10);
+      expect(loss.countedQuantity, 8);
+      expect(loss.differenceQuantity, -2);
+      expect(loss.unitCost, 10);
+      expect(loss.differenceValue, 20);
+      expect(loss.stockMovementId, isNotEmpty);
+
+      expect(gain.sessionId, session.id);
+      expect(gain.countNo, session.countNo);
+      expect(gain.status, 'approved');
+      expect(gain.journalEntryId, approved.journalEntryId);
+      expect(gain.reversalJournalEntryId, isEmpty);
+      expect(gain.productName, 'Audit count surplus');
+      expect(gain.systemQuantity, 5);
+      expect(gain.countedQuantity, 6);
+      expect(gain.differenceQuantity, 1);
+      expect(gain.unitCost, 4);
+      expect(gain.differenceValue, 4);
+      expect(gain.stockMovementId, isNotEmpty);
+    },
+  );
+
+
+  test(
+    'manufacturing reports preserve output, status, journal and waste detail fields',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-report-manufacturing-raw',
+        code: 'ARM-RAW',
+        name: 'Audit manufacturing material',
+        stock: 0,
+        cost: 2,
+      ));
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-report-manufacturing-output',
+        code: 'ARM-FG',
+        name: 'Audit manufactured item',
+        stock: 0,
+        cost: 0,
+      ));
+      final rawWarehouse = await store.inventory.createWarehouse(
+        name: 'Audit manufacturing raw warehouse',
+        code: 'AMR',
+      );
+      final finishedWarehouse = await store.inventory.createWarehouse(
+        name: 'Audit manufacturing finished warehouse',
+        code: 'AMF',
+      );
+      await store.inventory.adjustStock(
+        productId: 'audit-report-manufacturing-raw',
+        warehouseId: rawWarehouse.id,
+        quantityDelta: 10,
+        reason: 'Independent manufacturing report fixture',
+      );
+      final bom = await store.inventory.createBillOfMaterials(
+        name: 'Audit manufacturing report BOM',
+        outputProductId: 'audit-report-manufacturing-output',
+        outputQuantity: 1,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'audit-report-manufacturing-raw',
+            productName: 'Audit manufacturing material',
+            quantity: 4,
+            unitCost: 999,
+          ),
+        ],
+      );
+      final started = await store.inventory.startManufacturingOrder(
+        bomId: bom.id,
+        quantity: 1,
+        rawMaterialsWarehouseId: rawWarehouse.id,
+        finishedGoodsWarehouseId: finishedWarehouse.id,
+      );
+      await store.inventory.finishManufacturingOrder(
+        orderId: started.id,
+        actualQuantity: 1,
+        actualConsumedQuantities: const <String, double>{
+          'audit-report-manufacturing-raw': 4,
+        },
+        wasteQuantities: const <String, double>{
+          'audit-report-manufacturing-raw': 1,
+        },
+        wasteReasons: const <String, String>{
+          'audit-report-manufacturing-raw': 'Independent trim loss',
+        },
+      );
+
+      final costRows = await AccountingService.manufacturingOrderCostReport();
+      final cost = costRows.singleWhere((row) => row.orderId == started.id);
+      expect(cost.orderNo, isNotEmpty);
+      expect(cost.outputProductName, 'Audit manufactured item');
+      expect(cost.outputQuantity, 1);
+      expect(cost.totalMaterialCost, closeTo(8, 0.0001));
+      expect(cost.wasteValue, closeTo(2, 0.0001));
+      expect(cost.eligibleCost, closeTo(6, 0.0001));
+      expect(cost.actualUnitCost, closeTo(6, 0.0001));
+      expect(cost.status, 'completed');
+      expect(cost.journalEntryId, isNotEmpty);
+
+      final wasteRows = await AccountingService.manufacturingWasteReport();
+      final waste = wasteRows.singleWhere((row) => row.orderId == started.id);
+      expect(waste.orderNo, cost.orderNo);
+      expect(waste.productId, 'audit-report-manufacturing-raw');
+      expect(waste.productName, 'Audit manufacturing material');
+      expect(waste.quantity, 1);
+      expect(waste.unitCost, closeTo(2, 0.0001));
+      expect(waste.value, closeTo(2, 0.0001));
+      expect(waste.reason, 'Independent trim loss');
+      expect(waste.status, 'completed');
     },
   );
 }
