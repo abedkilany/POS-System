@@ -29,7 +29,9 @@ void main() {
       expect(build, contains('_buildSqlEditorView()'));
       expect(build, contains('_buildDataView('));
       expect(sidebar, contains('_selectedKey = key'));
-      expect(sidebar, contains('_selectedMode'));
+      expect(sidebar, contains('_tableQuery = value'));
+      expect(sidebar, contains('_selectedRowIndexes.clear()'));
+      expect(sidebar, contains('_page = 0'));
     },
   );
 
