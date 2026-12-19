@@ -4247,5 +4247,59 @@
         "AUD-SUBSCRIBER-REGISTER"
       ]
     }
+  ],
+  "maintenanceOperations": [
+    {
+      "functionId": "AUX-001",
+      "subject": "Run maintenance health check",
+      "variants": [
+        "shallow/deep mode",
+        "loading/result state",
+        "mounted lifecycle",
+        "phase-10 health service composition"
+      ],
+      "oracle": "The Maintenance page forwards deep mode, presents the returned summary, and tracks the last mode. The existing Phase 10 source contract verifies health-service composition. No health check is run by the new UI case.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MAINT-HEALTH",
+        "LEG-422"
+      ]
+    },
+    {
+      "functionId": "AUX-015",
+      "subject": "Repair product costs from maintenance",
+      "variants": [
+        "permission and reentrancy guard",
+        "confirmation cancellation",
+        "repair result counts",
+        "inventory/GL/valuation reconciliation",
+        "error and busy reset"
+      ],
+      "oracle": "The UI requires permission and confirmation, routes to ProductCostRepairService, reports repaired/unresolved totals and reconciliation values, and refreshes deeply. Source contract only; service arithmetic and resulting ledger/stock rows remain untested here.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MAINT-COST-REPAIR"
+      ]
+    },
+    {
+      "functionId": "AUX-018",
+      "subject": "Run Cash Phase 7 maintenance migration",
+      "variants": [
+        "permission and reentrancy guard",
+        "confirmation cancellation",
+        "migration report counts",
+        "blocking/warning counts",
+        "refresh and failure state"
+      ],
+      "oracle": "The UI reports service migration totals and issue severity. Linked isolated SQLite declarations verify receipt/payment conversion and blocking conditions. Confirmation/UI behavior and a full end-to-end maintenance run remain untested.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MAINT-CASH-PHASE7",
+        "LEG-215",
+        "LEG-216",
+        "LEG-217",
+        "LEG-218"
+      ]
+    }
   ]
 }
