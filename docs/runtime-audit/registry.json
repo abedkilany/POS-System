@@ -794,8 +794,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-006",
@@ -843,8 +846,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-009",
@@ -858,8 +864,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-BRAND-DELETE",
+        "AUD-PRD-CATALOG-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-010",
@@ -890,8 +899,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-CATALOG-EDIT",
+        "AUD-PRD-CATALOG-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-012",
@@ -905,8 +917,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-CATALOG-DELETE",
+        "AUD-PRD-CATALOG-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-013",
@@ -1029,8 +1044,11 @@
       "originalMask": "p????p??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-COST-SNAPSHOT",
+        "AUD-PRD-COST-SNAPSHOT-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-020",
@@ -1046,8 +1064,13 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-SUPPLIER-PRICE",
+        "AUD-PRD-SUPPLIER-PRICE-VALIDATION",
+        "AUD-PRD-SUPPLIER-PRICE-UI",
+        "AUD-PRD-PURCHASE-PRICE-PROMPT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-021",
@@ -1061,8 +1084,11 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-SUPPLIER-PRICE",
+        "AUD-PRD-SUPPLIER-PRICE-UI"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-022",
@@ -1076,8 +1102,10 @@
       "originalMask": "qppn?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-PURCHASE-INSIGHTS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-023",
@@ -1093,8 +1121,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-PRICE-LIST"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-024",
@@ -1108,8 +1138,10 @@
       "originalMask": "pp???gp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-QUICK-GRID"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-025",
@@ -1123,8 +1155,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-CSV-IMPORT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-026",
@@ -1138,8 +1172,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-SALE-UNITS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-027",
@@ -1153,8 +1189,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRD-SALE-UNITS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "BAR-001",
@@ -18095,6 +18133,210 @@
       ],
       "scope": "AccountingService tests device assignment normalization, branch update, one-drawer-per-device replacement, invalid location type rejection, and unlink. The settings widget permission guard is checked separately as source only.",
       "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-EDIT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "editing category, brand, and unit renames matching product references",
+      "functionIds": [
+        "PRD-005",
+        "PRD-008",
+        "PRD-011"
+      ],
+      "riskIds": [],
+      "scope": "AppStore SQLite-authoritative service path creates and edits category, brand, and unit records, verifies linked product display values follow renames, and checks duplicate category and blank brand names are rejected. It does not independently reopen the database, exercise manager dialogs, or verify sync outbox payloads.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-DELETE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "used categories and units require a valid replacement before deletion",
+      "functionIds": [
+        "PRD-012"
+      ],
+      "riskIds": [],
+      "scope": "AppStore service path verifies a used category cannot be deleted without a replacement, then replaces product references and soft-deletes category and unit entries. UI confirmation, restart recovery, and sync payload assertions remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-BRAND-DELETE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "brand replace and delete is rejected because the manager exposes no delete action",
+      "functionIds": [
+        "PRD-009"
+      ],
+      "riskIds": [],
+      "scope": "Documents the current boundary only. The catalog manager omits brand delete controls and the domain rejects brand replacement/deletion. This does not satisfy positive coverage for brand replacement/deletion and records an implementation gap.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-COST-SNAPSHOT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "functionIds": [
+        "PRD-019"
+      ],
+      "riskIds": [],
+      "scope": "Creates a costed inventory batch and verifies the snapshot product, selected warehouse, quantity, average batch cost, batch count, reference cost, and empty-warehouse result. Multi-batch costing, purchase reversals, deficit exclusion, and latest purchase cost remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
+      "functionIds": [
+        "PRD-020",
+        "PRD-021"
+      ],
+      "riskIds": [],
+      "scope": "AppStore path verifies currency and SKU normalization, same-record updates, price history and version increments, preferred-supplier exclusivity, and soft-delete filtering. It does not independently reopen SQLite or exercise the product editor.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE-VALIDATION",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price rejects missing references and negative costs",
+      "functionIds": [
+        "PRD-020"
+      ],
+      "riskIds": [],
+      "scope": "AppStore path verifies blank product or supplier references and negative costs raise ArgumentError. Permissions, history limits, malformed persisted data, and UI validation remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PURCHASE-INSIGHTS",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "functionIds": [
+        "PRD-022"
+      ],
+      "riskIds": [],
+      "scope": "Creates two received purchase rows for one product and verifies history exposes both suppliers while comparison orders their unit costs. Multiple receipts per supplier, canceled purchases, draft policy, currency conversions, and rendered UI remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CATALOG-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "catalog manager edits each lookup type and limits delete to supported types",
+      "functionIds": [
+        "PRD-005",
+        "PRD-008",
+        "PRD-009",
+        "PRD-011",
+        "PRD-012"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks create and edit routing for categories, brands, and units, plus the delete guard and replacement call. It does not execute dialogs or form interactions. Brand deletion remains unsupported.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PRICE-LIST",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "price-list print path limits selected fields and sends product data to PDF service",
+      "functionIds": [
+        "PRD-023"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the eight-field cap, nonempty selection gate, and PDF call arguments. It does not invoke the printer or inspect generated PDF content, layout, or locale output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-QUICK-GRID",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "quick-grid addition persists twelve slots, skips duplicates, and truncates labels",
+      "functionIds": [
+        "PRD-024"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the local key, twelve initial slots, duplicate guard, fourteen-character label limit, and persistence call. It does not exercise malformed storage, full-grid expansion, localization, or restart behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-CSV-IMPORT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "CSV supplier-price import validates rows and returns normalized supplier entries",
+      "functionIds": [
+        "PRD-025"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks file-picker filtering, empty-input guard, header skipping, supplier and cost rejection, currency selection, and callback. It does not invoke a picker or parse quoted fields, BOM, escaped commas, malformed UTF-8, or saved AppStore data.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SALE-UNITS",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "extra sale-unit add and remove actions emit the updated draft list",
+      "functionIds": [
+        "PRD-026",
+        "PRD-027"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks that add and remove controls mutate the extra-unit draft and emit the new list. Conversion validation, duplicate barcode handling, product-save persistence, held carts, and posted invoice history remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-SUPPLIER-PRICE-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier price cards edit and remove drafts before AppStore persistence",
+      "functionIds": [
+        "PRD-020",
+        "PRD-021"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks supplier-price edit routing, draft removal, save-time AppStore upsert, and deletion of records removed from the saved draft. It does not execute the editor or verify persisted rows.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-PURCHASE-PRICE-PROMPT",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase supplier-price learning waits for confirmation and skips unchanged costs",
+      "functionIds": [
+        "PRD-020"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks latest-line selection by product, unchanged-cost filtering, explicit confirmation, and AppStore upsert. It does not execute the dialog or verify resulting supplier-price persistence.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRD-COST-SNAPSHOT-UI",
+      "path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product editor presents current inventory, last-purchase, and reference costs",
+      "functionIds": [
+        "PRD-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the product editor FutureBuilder and current inventory cost, batch count, last-purchase cost, and reference-cost display bindings. It does not render the widget or validate formatted values.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
