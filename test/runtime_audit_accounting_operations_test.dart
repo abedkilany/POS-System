@@ -505,4 +505,71 @@ void main() {
       await AccountingService.closeAccountingPeriod(periodId: 'missing-period');
     },
   );
+  test(
+    'cash drawer link is exclusive per device and unlink clears the assignment',
+    () async {
+      final firstId = await _createCashLocation(
+        db,
+        name: 'Front Drawer',
+        type: 'cash_drawer',
+        code: 'front-drawer',
+      );
+      final secondId = await _createCashLocation(
+        db,
+        name: 'Backup Drawer',
+        type: 'cash_drawer',
+        code: 'backup-drawer',
+      );
+      final vaultId = await _createCashLocation(
+        db,
+        name: 'Main Vault',
+        type: 'main_vault',
+        code: 'main-vault-link-check',
+      );
+
+      await AccountingService.linkCashDrawerToDevice(
+        cashLocationId: firstId,
+        deviceId: ' device-1 ',
+        branchId: ' branch-a ',
+      );
+      var first = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(firstId)],
+      ).getSingle();
+      expect(first.data['device_id'], 'device-1');
+      expect(first.data['branch_id'], 'branch-a');
+
+      await AccountingService.linkCashDrawerToDevice(
+        cashLocationId: secondId,
+        deviceId: 'device-1',
+        branchId: 'branch-b',
+      );
+      first = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(firstId)],
+      ).getSingle();
+      final second = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(secondId)],
+      ).getSingle();
+      expect(first.data['device_id'], '');
+      expect(second.data['device_id'], 'device-1');
+      expect(second.data['branch_id'], 'branch-b');
+
+      await expectLater(
+        AccountingService.linkCashDrawerToDevice(
+          cashLocationId: vaultId,
+          deviceId: 'device-2',
+        ),
+        throwsA(isA<StateError>()),
+      );
+      await AccountingService.unlinkCashDrawerFromDevice(deviceId: 'device-1');
+      final unlinked = await db.customSelect(
+        'SELECT device_id FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(secondId)],
+      ).getSingle();
+      expect(unlinked.data['device_id'], '');
+    },
+  );
+
 }
