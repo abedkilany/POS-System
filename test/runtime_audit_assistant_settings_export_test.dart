@@ -127,9 +127,8 @@ void main() {
       expect(refresh, contains('_availableModels = models'));
       expect(refresh, contains('_loadingModels = false'));
       expect(refresh, contains('transport?.close()'));
-      // Current source uses models.first when the provider returns an empty list.
-      // Empty-list handling remains a review issue for the later behavior-test stage.
-      expect(refresh, contains('models.first'));
+      // Required empty-response guard. The current baseline has no such guard.
+      expect(refresh, contains('models.isEmpty'));
     },
   );
 
