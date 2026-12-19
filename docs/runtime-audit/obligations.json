@@ -16038,13 +16038,15 @@
           "reason": "Every indexed operation, component, alias, or trigger needs a baseline successful or observable path. Components and aliases are exercised through their documented parent route where no standalone route exists.",
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_stock_adjustment_replay_test.dart"
           ],
           "caseIds": [
             "LEG-099",
             "LEG-122",
             "LEG-126",
-            "LEG-353"
+            "LEG-353",
+            "AUD-INV-ADJUSTMENT-REPLAY"
           ]
         },
         "invalid_boundary": {
@@ -16068,8 +16070,14 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_stock_adjustment_replay_test.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-ADJUSTMENT-REPLAY",
+            "AUD-INV-ADJUSTMENT-CONFLICT",
+            "AUD-INV-ADJUSTMENT-CONCURRENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -16080,20 +16088,35 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_stock_adjustment_replay_test.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-ADJUSTMENT-REPLAY",
+            "AUD-INV-ADJUSTMENT-CONFLICT",
+            "AUD-INV-ADJUSTMENT-CONCURRENT"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_stock_adjustment_replay_test.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-ADJUSTMENT-CONCURRENT"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_stock_adjustment_replay_test.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-ADJUSTMENT-CONFLICT",
+            "AUD-INV-ADJUSTMENT-CONCURRENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
