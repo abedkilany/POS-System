@@ -4301,5 +4301,148 @@
         "LEG-218"
       ]
     }
+  ],
+  "startupAndBackground": [
+    {
+      "functionId": "AUX-010",
+      "subject": "Initialize app and store on startup",
+      "variants": [
+        "store initialize without heavy hydration",
+        "restore theme/locale",
+        "active-user sync trigger",
+        "startup error state"
+      ],
+      "oracle": "The startup path initializes the store and restores appearance preferences before starting background sync for an active user. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-INITIALIZE"
+      ]
+    },
+    {
+      "functionId": "AUX-011",
+      "subject": "Automatic sync parent orchestration",
+      "variants": [
+        "login guard",
+        "accounting recovery ordering",
+        "LAN loop start",
+        "Direct loop start"
+      ],
+      "oracle": "Startup recovers accounting sync state and starts both automatic transport controllers. Child LAN/Direct cases separately assert transport-specific gates and routing. No sync is run.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-SYNC-RECOVER",
+        "AUD-AUTO-LAN-SYNC",
+        "AUD-AUTO-DIRECT-SYNC"
+      ]
+    },
+    {
+      "functionId": "AUX-012",
+      "subject": "Automatic local and Drive backup parent orchestration",
+      "variants": [
+        "post-login delay",
+        "active-user gate",
+        "local due backup",
+        "Drive due backup",
+        "independent failure handling"
+      ],
+      "oracle": "Due checks are sequenced after login, and a local-backup failure does not suppress the later Drive check. Source contract only; neither backup is created.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-LOCAL-BACKUP",
+        "AUD-STARTUP-DRIVE-BACKUP"
+      ]
+    },
+    {
+      "functionId": "AUX-024",
+      "subject": "Automatic LAN synchronization",
+      "variants": [
+        "active configured client",
+        "auto sync enabled",
+        "host set",
+        "host queue retry",
+        "LAN engine dispatch"
+      ],
+      "oracle": "Only eligible LAN clients dispatch automatic synchronization after retrying host-target failures. Source contract only; no network request.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-AUTO-LAN-SYNC"
+      ]
+    },
+    {
+      "functionId": "AUX-025",
+      "subject": "Automatic Direct synchronization",
+      "variants": [
+        "selected Direct transport",
+        "already-running guard",
+        "Direct engine dispatch",
+        "failure without LAN fallback"
+      ],
+      "oracle": "Direct loop dispatches only for Direct selection and records failure without switching transports. Source contract only; no connection is started.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-AUTO-DIRECT-SYNC"
+      ]
+    },
+    {
+      "functionId": "AUX-026",
+      "subject": "Automatic local backup due check after login",
+      "variants": [
+        "15-second delay",
+        "active user",
+        "local due-backup service",
+        "failure isolation"
+      ],
+      "oracle": "Local due-backup invocation occurs after a delay for an active user. This check does not create a backup.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-LOCAL-BACKUP"
+      ]
+    },
+    {
+      "functionId": "AUX-027",
+      "subject": "Automatic Google Drive backup due check after login",
+      "variants": [
+        "active-user recheck",
+        "after-local ordering",
+        "Drive due-backup service",
+        "failure isolation"
+      ],
+      "oracle": "Drive due-backup check is gated after local backup and rechecks the active user. No Drive call is made.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-DRIVE-BACKUP"
+      ]
+    },
+    {
+      "functionId": "AUX-029",
+      "subject": "Recover accounting sync state after startup",
+      "variants": [
+        "active-user/reentrancy gate",
+        "Phase 8 accounting sync recovery",
+        "recovery before controller start"
+      ],
+      "oracle": "Accounting sync recovery is awaited before the LAN/Direct controllers are started. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STARTUP-SYNC-RECOVER"
+      ]
+    },
+    {
+      "functionId": "AUX-059",
+      "subject": "Recover stale sync queue items before retry",
+      "variants": [
+        "per-target iteration",
+        "stale rows first",
+        "failed rows second",
+        "client Host target"
+      ],
+      "oracle": "The shared helper recovers stale in-progress rows before retrying failed rows for each requested target. Linked service tests cover target filtering, not startup order.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-STALE-QUEUE-ORDER",
+        "LEG-536",
+        "LEG-537"
+      ]
+    }
   ]
 }
