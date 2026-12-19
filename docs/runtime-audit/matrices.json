@@ -1629,7 +1629,8 @@
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
       "caseIds": [
-        "LEG-190"
+        "LEG-190",
+        "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
       ]
     },
     {
@@ -8857,7 +8858,8 @@
         "writeOrigins": "Cash location setup, cash-drawer opening and cash ledger operations write the contributing rows. Source-level writer mapping is not complete.",
         "expectedIndependentOracle": "LEG-190 uses opening 100. It does not assert multiple-session sorting or branch scope.",
         "testIds": [
-          "LEG-190"
+          "LEG-190",
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -8896,7 +8898,8 @@
         "writeOrigins": "Cash location setup, cash-drawer opening and cash ledger operations write the contributing rows. Source-level writer mapping is not complete.",
         "expectedIndependentOracle": "LEG-190 posts expense 15 from opening 100 and expects 85. Refund, transfer, rounding, deleted rows and multiple sessions are not covered.",
         "testIds": [
-          "LEG-190"
+          "LEG-190",
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -8935,7 +8938,8 @@
         "writeOrigins": "Cash location setup, cash-drawer opening and cash ledger operations write the contributing rows. Source-level writer mapping is not complete.",
         "expectedIndependentOracle": "LEG-190 checks one drawer after expense posting. Fallback to expected_cash is not asserted.",
         "testIds": [
-          "LEG-190"
+          "LEG-190",
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -8974,7 +8978,8 @@
         "writeOrigins": "Cash location setup, cash-drawer opening and cash ledger operations write the contributing rows. Source-level writer mapping is not complete.",
         "expectedIndependentOracle": "LEG-190 does not assert rendered owner text or branch/device visibility.",
         "testIds": [
-          "LEG-190"
+          "LEG-190",
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9013,7 +9018,8 @@
         "writeOrigins": "Cash location setup, cash-drawer opening and cash ledger operations write the contributing rows. Source-level writer mapping is not complete.",
         "expectedIndependentOracle": "LEG-190 checks one open session. Closed-session exclusion and location deletion behavior remain uncovered.",
         "testIds": [
-          "LEG-190"
+          "LEG-190",
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       },
@@ -9669,6 +9675,35 @@
         "expectedIndependentOracle": "LEG-488 aggregate fixture does not independently assert each category series. Duplicate labels and all-history semantics require additional tests.",
         "testIds": [
           "LEG-488"
+        ],
+        "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
+      },
+      {
+        "metricId": "RPT-022.open-session-filter",
+        "functionId": "RPT-022",
+        "screen": "lib/core/services/accounting_service_cash_operations.dart::listOpenCashDrawersReport",
+        "label": "Open session and transaction filter",
+        "unit": "session and transaction rows",
+        "currencyBasis": "Not monetary.",
+        "timeScope": "Current open-session snapshot. The report query has no period or branch bounds.",
+        "storeScope": "Current local SQLite accounting store. Query does not add explicit store, branch, device, or operator filters.",
+        "filters": "Returns only cash_drawer_sessions with status='open'. Per-session ledger totals include only cash_ledger_transactions where deleted_at=''.",
+        "sourceTableColumns": [
+          "cash_drawer_sessions.id",
+          "cash_drawer_sessions.status",
+          "cash_ledger_transactions.cash_drawer_session_id",
+          "cash_ledger_transactions.direction",
+          "cash_ledger_transactions.amount",
+          "cash_ledger_transactions.deleted_at"
+        ],
+        "queryOrService": "AccountingService.listOpenCashDrawersReport selects open sessions and runs a correlated sum of non-deleted ledger rows for each session.",
+        "formula": "Sessions with status other than open are excluded. Deleted ledger rows are excluded from session movement total.",
+        "signStatusRules": "The query filters session status but has no explicit deletion, branch, or date condition for sessions. Ledger rows are scoped by session ID and non-deleted status.",
+        "cacheRefresh": "Advanced accounting report is loaded through the page data loader. Cache and reload behavior are not tested here.",
+        "writeOrigins": "Opening and closing a cash drawer update session state. Cash transactions append signed ledger movements and can be reversed or soft-deleted.",
+        "expectedIndependentOracle": "The new SQLite fixture expects two open sessions, excludes one closed session, and excludes a deleted 500 inflow from the first session total.",
+        "testIds": [
+          "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
         ],
         "status": "SOURCE_TRACED_PENDING_REVIEW_AND_EXECUTION"
       }
