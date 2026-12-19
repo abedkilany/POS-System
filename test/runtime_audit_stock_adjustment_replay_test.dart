@@ -81,7 +81,6 @@ Future<double> _warehouseQuantity(
     SELECT COALESCE(SUM(quantity), 0) AS quantity
     FROM warehouse_inventory
     WHERE store_id = ? AND warehouse_id = ? AND product_id = ?
-      AND deleted_at = ''
     ''',
     variables: <Variable<Object>>[
       Variable<String>(store.runtime.identity.storeId),
