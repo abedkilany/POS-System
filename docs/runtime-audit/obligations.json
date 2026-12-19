@@ -29756,8 +29756,8 @@
       0,
       7,
       9,
-      36,
-      52,
+      35,
+      53,
       0,
       6,
       221
@@ -32764,8 +32764,8 @@
         "caseIds": []
       }
     ],
-    "status": "VECTOR_RECONCILED_FROM_EXACT_CELL_LEDGER",
-    "note": "Exact per-ID cell recount resolves the W/T aggregate discrepancy in favor of W35/T53. See reconciliation. All 331 field resolutions and 4,596 applicability decisions remain open.",
+    "status": "RECONCILED",
+    "note": "The previous W36/T52 aggregate is preserved as priorReportedVector. The exact 331-cell ledger independently recounts to W35/T53. Only the aggregate vector discrepancy is reconciled. All residual field resolutions and applicability decisions remain open.",
     "reconciliation": {
       "status": "RECONCILED_FROM_EXACT_CELL_LEDGER",
       "method": "Independently recounted the 331 unique residual cells by E/G/I/W/T/O/D/R and compared every cell with its function's originalMask at the matching field position.",
