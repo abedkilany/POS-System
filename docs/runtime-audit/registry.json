@@ -1442,7 +1442,8 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SALE-CANCEL"
+        "AUD-SALE-CANCEL",
+        "AUD-CASH-REFUND"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1494,8 +1495,11 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CASH-PARTIAL",
+        "AUD-CASH-FULL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-010",
@@ -1526,8 +1530,10 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CASH-REFUND"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-012",
@@ -6121,8 +6127,10 @@
       "observation": "Sale refund reads entitlement/idempotency before transaction; downstream coverage guard throws on unmatched remainder.",
       "verification": "Same/different keys with overlapping refund; prove one entitlement, one ledger/journal, rollback and consistent replay.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-CASH-REFUND"
+      ]
     },
     {
       "id": "R04",
@@ -8696,6 +8704,45 @@
       ],
       "riskIds": [],
       "scope": "Denied permission precedence.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-PARTIAL",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "partial receipt retry does not duplicate cash or customer credit",
+      "functionIds": [
+        "SAL-009"
+      ],
+      "riskIds": [],
+      "scope": "Partial receipt retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-FULL",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "retry of final receipt remains idempotent after balance reaches zero",
+      "functionIds": [
+        "SAL-009"
+      ],
+      "riskIds": [],
+      "scope": "Full receipt retry may expose a preflight balance guard defect.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-REFUND",
+      "path": "test/runtime_audit_sale_cash_test.dart",
+      "selector": "cancel does not refund cash until an explicit refund is requested",
+      "functionIds": [
+        "SAL-006",
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "scope": "Explicit refund and retry; concurrent entitlement remains untested.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
