@@ -5760,8 +5760,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-SNAPSHOT-CLEANUP"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-005",
@@ -6703,8 +6705,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-REFRESH-DATA"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-056",
@@ -6735,8 +6739,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-HOST-INDICATOR"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-058",
@@ -6750,8 +6756,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-GRACEFUL-CLOSE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-059",
@@ -6801,8 +6809,10 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-DIRECT-BOOTSTRAP-GATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-062",
@@ -6856,8 +6866,10 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-INVENTORY-ACCOUNT-MIGRATION"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-065",
@@ -6888,8 +6900,10 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-ACK-SETTLEMENT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-067",
@@ -6903,8 +6917,10 @@
       "originalMask": "ppp??gp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-HOST-RESTART"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-068",
@@ -6935,8 +6951,10 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-PAIRING-ROLLBACK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-070",
@@ -6950,8 +6968,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-BACKUP-DIRECT-PUBLISH"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-071",
@@ -7005,8 +7025,10 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DB-COST-SNAPSHOT-NORMALIZE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-074",
@@ -7040,8 +7062,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-REPAIR-LEGACY-LINKS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-076",
@@ -7057,8 +7081,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-ADOPT-DEVICE-REGISTRY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-077",
@@ -7072,8 +7098,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-PAIRING-EXPIRY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-078",
@@ -7087,8 +7115,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYNC-ENTITLEMENT-REFRESH"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-079",
@@ -7155,8 +7185,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-APP-OUTBOX-RECONCILE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-083",
@@ -20919,6 +20951,214 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of supplier permission, Direct-mode trace reset and post-save dialog, selectable trace and copy action. No supplier is saved and no network, sync log, or clipboard is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-REFRESH-DATA",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "manual store refresh reloads data in place and resets the busy state",
+      "functionIds": [
+        "AUX-055"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the toolbar route, in-place reload, reentrancy guard, error feedback, and busy reset. No store data is reloaded.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-HOST-INDICATOR",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "host connection indicator refreshes immediately and every ten seconds",
+      "functionIds": [
+        "AUX-057"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of initial and periodic refresh scheduling, lifecycle cancellation, transport reads, and mounted-state update. No connection or sync request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-GRACEFUL-CLOSE",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "graceful window close cancels rejected requests and drains writers first",
+      "functionIds": [
+        "AUX-058"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of close rejection, timeout handling, producer shutdown ordering, and SQLite shutdown routing. No window close, socket stop, or database operation is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-DIRECT-BOOTSTRAP-GATE",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "incomplete Direct bootstrap invalidates a remembered local login",
+      "functionIds": [
+        "AUX-061"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the Direct bootstrap gate and remembered-session clearing. No login data is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-INVENTORY-ACCOUNT-MIGRATION",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "inventory account reconciliation waits for authoritative healthy SQLite startup",
+      "functionIds": [
+        "AUX-064"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of native SQLite/accounting/Phase 4 guards and startup migration/reconciliation routing. No accounting migration or reconciliation runs.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-BACKUP-DIRECT-PUBLISH",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "backup import publishes pending work only for a configured Direct host",
+      "functionIds": [
+        "AUX-070"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of the Direct Host/configuration gate, cursor reset, pending push, and best-effort error logging. No backup is imported or pushed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-APP-OUTBOX-RECONCILE",
+      "path": "test/runtime_audit_app_lifecycle_test.dart",
+      "selector": "outbox recovery repairs missing and stale queue rows for remote peers",
+      "functionIds": [
+        "AUX-082"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of role/transport guards, client ownership, missing queue creation, stale-state reset, and persistence. No sync state is loaded or mutated.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-SNAPSHOT-CLEANUP",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "snapshot cleanup runs only when requested and after snapshot import",
+      "functionIds": [
+        "AUX-004"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of snapshot import, optional sync-state marking, conditional soft-delete cleanup, verification, and callback order. No snapshot is applied.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-ACK-SETTLEMENT",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "Direct Host peer acknowledgement settles local work only for a known device",
+      "functionIds": [
+        "AUX-066"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of ACK parsing, peer-state persistence, eligible queue settlement, and later history compaction. No ACK or sync queue is processed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-HOST-RESTART",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "Direct Host listener restart backs off and stops after role or close changes",
+      "functionIds": [
+        "AUX-067"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of host-listener error handling, restart delay, idempotency guards, and stop/role checks. No listener or timer is started.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-PAIRING-ROLLBACK",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "failed first Direct snapshot restores the provisional pairing state",
+      "functionIds": [
+        "AUX-069"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of claim/snapshot ordering and rollback to prior identity/settings after failed bootstrap. No pairing code is claimed and no settings are changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-REPAIR-LEGACY-LINKS",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "legacy Direct link repair is limited to trusted active client devices",
+      "functionIds": [
+        "AUX-075"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of host identity, trusted local peer allowlist, revoked/host exclusions, and conditional server repair. No control-plane request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-ADOPT-DEVICE-REGISTRY",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+      "functionIds": [
+        "AUX-076"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of existing-peer metadata refresh, explicit Host-link requirement for new adoption, revoked-device filtering, and save guard. No registry is changed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-PAIRING-EXPIRY",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "pairing countdown expires codes and throttles Direct status checks",
+      "functionIds": [
+        "AUX-077"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of one-second expiration, LAN-consumption checks, five-second Direct status throttle, and status handling. No timer or status request is run.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-ENTITLEMENT-REFRESH",
+      "path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "Direct entitlement refresh trusts positive server results and fails closed",
+      "functionIds": [
+        "AUX-078"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of account refresh, device-auth fallback, bounded retries, entitlement state, and unavailable-authority handling. No account or control-plane request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DB-COST-SNAPSHOT-NORMALIZE",
+      "path": "test/runtime_audit_database_foundation_test.dart",
+      "selector": "SQLite foundation retains the newest active cost row per product",
+      "functionIds": [
+        "AUX-073"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of transactional duplicate cleanup by updated_at/id ordering and unique active-row index. SQLite schema or rows are not created or modified.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
