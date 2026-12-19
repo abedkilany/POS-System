@@ -597,7 +597,8 @@
         "AUD-SALE-PRICE-LIST",
         "AUD-SALE-RETURN-CASH",
         "AUD-CASH-REFUND-CONCURRENT",
-        "AUD-SALE-RETURN-DISCOUNT"
+        "AUD-SALE-RETURN-DISCOUNT",
+        "AUD-SALE-RETURN-VAT"
       ]
     },
     {
@@ -985,7 +986,8 @@
         "LEG-046",
         "LEG-382",
         "AUD-SALE-RETURN-CASH",
-        "AUD-SALE-RETURN-DISCOUNT"
+        "AUD-SALE-RETURN-DISCOUNT",
+        "AUD-SALE-RETURN-VAT"
       ]
     },
     {
@@ -10054,6 +10056,21 @@
       "status": "SPEC_DRAFT",
       "testIds": [
         "AUD-SALE-RETURN-DISCOUNT"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-017",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "fixture": "Purchase five units at cost 20 under zero-rate tax; post a sale of two units at tax-inclusive 55 with 10% standard VAT; change the profile to 20%; return one unit.",
+      "oracle": "The immutable return snapshot retains 10% VAT: taxable base 50, VAT 5, customer credit 55. Original batch cost 20 is restored with balanced sales-return, VAT, AR, inventory and COGS roles; customer balance is 55 after the partial return.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-RETURN-VAT"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
