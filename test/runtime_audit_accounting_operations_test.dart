@@ -183,8 +183,12 @@ void main() {
         lines.any((row) => row.data['account_id'] == location.data['account_id']),
         isTrue,
       );
+      final ownerCapitalAccount =
+          await AccountingService.resolveAccountRole('owner_capital');
       expect(
-        lines.any((row) => row.data['credit'] == 125.5),
+        lines.any((row) =>
+            row.data['account_id'] == ownerCapitalAccount &&
+            row.data['credit'] == 125.5),
         isTrue,
       );
 
