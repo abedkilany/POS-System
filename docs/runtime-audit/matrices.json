@@ -29,7 +29,11 @@
       ],
       "oracle": "settings persistence; historical documents unchanged",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-095",
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-003",
@@ -42,7 +46,10 @@
       ],
       "oracle": "identity/reference and history consistency",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-004",
@@ -53,7 +60,10 @@
       ],
       "oracle": "frozen document fields",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-005",
@@ -65,7 +75,10 @@
       ],
       "oracle": "historical logo and output",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-006",
@@ -78,7 +91,12 @@
       ],
       "oracle": "currency basis and rounded amounts",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-294",
+        "LEG-262",
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-007",
@@ -91,7 +109,10 @@
       ],
       "oracle": "frozen transaction rate and base currency",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-008",
@@ -104,7 +125,10 @@
       ],
       "oracle": "unique references and durable counter",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-009",
@@ -117,7 +141,10 @@
       ],
       "oracle": "identity stable; local/remote projection",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-DEVICE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-010",
@@ -129,7 +156,11 @@
       ],
       "oracle": "labels, navigation, persisted locale",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-085",
+        "LEG-002",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-011",
@@ -142,7 +173,10 @@
       ],
       "oracle": "appearance and persisted preference",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-085",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-012",
@@ -156,7 +190,10 @@
       ],
       "oracle": "content totals, spool status, no unintended write",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-418",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-013",
@@ -170,7 +207,10 @@
       ],
       "oracle": "dispatch and persisted binding",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-SHORTCUTS",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-014",
@@ -223,7 +263,10 @@
       ],
       "oracle": "device/drawer relation and cash routing",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-CASHDRAWER",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-017",
@@ -236,7 +279,10 @@
       ],
       "oracle": "relation and no orphan cash movement",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-CASHDRAWER",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-018",
@@ -249,7 +295,10 @@
       ],
       "oracle": "feedback and no unrelated effect",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-BARCODE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-019",
@@ -262,7 +311,10 @@
       ],
       "oracle": "default map and no unrelated setting loss",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-SHORTCUTS",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-020",
@@ -275,7 +327,10 @@
       ],
       "oracle": "unique branch and scope",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-021",
@@ -287,7 +342,9 @@
       ],
       "oracle": "actual Windows output, no unintended mutation",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "SET-022",
@@ -299,7 +356,10 @@
       ],
       "oracle": "future routing and immutable historic values",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ]
     },
     {
       "functionId": "INV-003",
