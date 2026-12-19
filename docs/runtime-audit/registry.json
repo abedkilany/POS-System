@@ -84,8 +84,12 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING",
+        "LEG-095"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-003",
@@ -99,8 +103,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-004",
@@ -114,8 +121,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-005",
@@ -129,8 +139,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-006",
@@ -144,8 +157,13 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING",
+        "LEG-262",
+        "LEG-294"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-007",
@@ -159,8 +177,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-008",
@@ -174,8 +195,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-009",
@@ -191,8 +215,11 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-DEVICE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-010",
@@ -206,8 +233,12 @@
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-WIRING",
+        "LEG-002",
+        "LEG-085"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-011",
@@ -221,8 +252,11 @@
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-WIRING",
+        "LEG-085"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-012",
@@ -236,8 +270,11 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-WIRING",
+        "LEG-418"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-013",
@@ -251,8 +288,11 @@
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-SHORTCUTS",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-014",
@@ -314,8 +354,11 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-CASHDRAWER",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-017",
@@ -331,8 +374,11 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-CASHDRAWER",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-018",
@@ -348,8 +394,11 @@
       "originalMask": "pp?l?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-BARCODE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-019",
@@ -365,8 +414,11 @@
       "originalMask": "pp?l?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-SHORTCUTS",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-020",
@@ -382,8 +434,11 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-021",
@@ -399,8 +454,10 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SET-022",
@@ -416,8 +473,11 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SET-PROFILE",
+        "AUD-SET-WIRING"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SEC-001",
@@ -9631,11 +9691,14 @@
       "path": "integration_test/app_shell_flow_test.dart",
       "definitionPath": "integration_test/app_shell_flow_test.dart",
       "selector": "Arabic locale uses RTL directionality for the shell",
-      "functionIds": [],
+      "functionIds": [
+        "SET-010"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Integration shell verifies Arabic locale uses RTL directionality. It does not exercise changing locale from SettingsPage."
     },
     {
       "id": "LEG-003",
@@ -10860,11 +10923,15 @@
       "path": "test/app_runtime_domain_test.dart",
       "definitionPath": "test/app_runtime_domain_test.dart",
       "selector": "runtime port preserves locale and theme preference behavior",
-      "functionIds": [],
+      "functionIds": [
+        "SET-010",
+        "SET-011"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Runtime port saves and reloads locale and theme preferences. It does not interact with the SettingsPage controls."
     },
     {
       "id": "LEG-086",
@@ -10989,11 +11056,14 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_01.dart",
       "selector": "re-hydrates products, customers, sales counters, roles, and profile from local db",
-      "functionIds": [],
+      "functionIds": [
+        "SET-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppStore profile name update is persisted through backup import and reload. It covers one general field, not individual organization, legal, or branding form fields."
     },
     {
       "id": "LEG-096",
@@ -13320,11 +13390,14 @@
       "path": "test/invoice_generation_test.dart",
       "definitionPath": "test/invoice_generation_test.dart",
       "selector": "supports custom currency prefixes without throwing",
-      "functionIds": [],
+      "functionIds": [
+        "SET-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Invoice PDF accepts an LBP StoreProfile and builds output. It tests currency display compatibility, not the currency settings save flow."
     },
     {
       "id": "LEG-263",
@@ -13707,11 +13780,14 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "StoreProfile round trip preserves receipt settings",
-      "functionIds": [],
+      "functionIds": [
+        "SET-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StoreProfile JSON round-trip preserves currency and receipt settings fields. It does not exercise SettingsPage save or SQLite persistence."
     },
     {
       "id": "LEG-295",
@@ -15411,11 +15487,14 @@
       "path": "test/print_settings_test.dart",
       "definitionPath": "test/print_settings_test.dart",
       "selector": "print settings round-trip preserves printers and document defaults",
-      "functionIds": [],
+      "functionIds": [
+        "SET-012"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "PrintSettings JSON round-trip preserves printers and document defaults. It does not exercise the printer settings dialog."
     },
     {
       "id": "LEG-419",
@@ -17916,6 +17995,106 @@
       "riskIds": [],
       "scope": "SQLite service read verifies group/child hierarchy and inactive account inclusion for the chart data source. Rendered nesting, search and chart UI actions remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-PROFILE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "organization and financial profile edits persist across SQLite reload",
+      "functionIds": [
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "SET-005",
+        "SET-006",
+        "SET-007",
+        "SET-008",
+        "SET-020",
+        "SET-022"
+      ],
+      "scope": "AppStore runtime updateStoreProfile changes and reloads branch, organization/legal/branding, currency/FX, numbering, and financial-default fields. It verifies persistence and model fields, not dialog interaction, field-specific validation, or each document generator's use of numbering.",
+      "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-DEVICE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "device-name update normalizes, persists, and records the change",
+      "functionIds": [
+        "SET-009"
+      ],
+      "scope": "Runtime updateDeviceName normalizes whitespace, records the identity sync change, reloads persisted identity, and rejects blank input. The rendered settings dialog is not exercised.",
+      "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-SHORTCUTS",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "keyboard shortcut changes persist and reset to defaults",
+      "functionIds": [
+        "SET-013",
+        "SET-019"
+      ],
+      "scope": "Shortcut settings detect a conflicting key, persist a changed sale binding, reload it, and restore defaults. The settings dropdown UI and every shortcut action are not exercised.",
+      "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-BARCODE",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "barcode feedback preferences persist with bounded volume",
+      "functionIds": [
+        "SET-018"
+      ],
+      "scope": "Barcode feedback settings persistence and volume clamping only. Audio and vibration playback are not invoked.",
+      "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-WIRING",
+      "path": "test/runtime_audit_settings_test.dart",
+      "selector": "settings UI routes profile, identity, cash, shortcut, and scanner controls",
+      "functionIds": [
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "SET-005",
+        "SET-006",
+        "SET-007",
+        "SET-008",
+        "SET-009",
+        "SET-010",
+        "SET-011",
+        "SET-012",
+        "SET-013",
+        "SET-016",
+        "SET-017",
+        "SET-018",
+        "SET-019",
+        "SET-020",
+        "SET-021",
+        "SET-022"
+      ],
+      "scope": "Static source contract checks that SettingsPage actions connect organization, financial, identity, print, cash-drawer, shortcut, and scanner controls to the expected services and permission guards. It does not execute rendered widgets.",
+      "riskIds": [],
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SET-CASHDRAWER",
+      "path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cash drawer link is exclusive per device and unlink clears the assignment",
+      "functionIds": [
+        "SET-016",
+        "SET-017"
+      ],
+      "scope": "AccountingService tests device assignment normalization, branch update, one-drawer-per-device replacement, invalid location type rejection, and unlink. The settings widget permission guard is checked separately as source only.",
+      "riskIds": [],
       "review": "PENDING",
       "execution": "NOT_RUN"
     }
