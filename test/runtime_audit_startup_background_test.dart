@@ -129,10 +129,6 @@ void main() {
         source,
         'Future<void> _recoverSyncQueues(',
       );
-      final client = _method(
-        source,
-        'Future<void> _recoverClientSyncQueue(SyncSession store)',
-      );
 
       expect(recover, contains('for (final target in targets)'));
       expect(recover, contains('await store.sync.recoverStale(target: target)'));
@@ -141,7 +137,8 @@ void main() {
         recover.indexOf('recoverStale'),
         lessThan(recover.indexOf('retryFailed')),
       );
-      expect(client, contains("_recoverSyncQueues(store, const ['host'])"));
+      expect(source, contains('Future<void> _recoverClientSyncQueue(SyncSession store)'));
+      expect(source, contains("_recoverSyncQueues(store, const ['host'])"));
     },
   );
 }
