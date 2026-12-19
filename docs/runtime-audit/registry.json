@@ -21,8 +21,8 @@
       0,
       7,
       9,
-      36,
-      52,
+      35,
+      53,
       0,
       6,
       221
@@ -38,7 +38,17 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PENDING_RECONSTRUCTION; original masks below are historical and must not be treated as latest"
+    "perCellOverlay": "PENDING_RECONSTRUCTION; aggregate W/T count reconciled from exact 331-cell ledger, but residual cells remain unresolved",
+    "previousReportedVector": [
+      0,
+      7,
+      9,
+      36,
+      52,
+      0,
+      6,
+      221
+    ]
   },
   "axes": [
     "normal",
