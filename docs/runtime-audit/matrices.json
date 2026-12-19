@@ -1244,8 +1244,7 @@
       ],
       "riskIds": [
         "R01",
-        "R02",
-        "R38"
+        "R02"
       ],
       "fixture": "Buy 100 at 5 credit; sell 30 at 8 cash, no tax/discount; return 10 with refund",
       "oracle": "After sale: qty70 value350 revenue240 COGS150 profit90 cash+240 AP500. After return/refund (10 at original cost): qty80 value400 revenue160 COGS100 profit60 cash+160 AP500; verify exact journals and references.",
@@ -1420,6 +1419,28 @@
       "riskIds": [],
       "fixture": "Windows printer/file/clipboard and cancel",
       "oracle": "Independent expected content, correct format/path, spool result and cancellation; no unintended state change.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-013",
+      "functionIds": [
+        "QUO-001",
+        "QUO-002",
+        "QUO-003",
+        "QUO-004",
+        "QUO-005",
+        "QUO-006",
+        "SAL-001"
+      ],
+      "riskIds": [
+        "R28",
+        "R38"
+      ],
+      "fixture": "Convert approved quotation once; inject failure between sale commit and quotation state update; retry; deny missing salesCreate.",
+      "oracle": "Exactly one sale and matching quotation state/reference; denied path has no business mutation; policy for recovery approved before executable test.",
       "status": "SPEC_DRAFT",
       "testIds": [],
       "environment": "ISOLATED_ONLY",

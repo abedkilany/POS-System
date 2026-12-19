@@ -23,7 +23,8 @@ def main():
     args = parser.parse_args()
     registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
     matrix = json.loads((ROOT / "matrices.json").read_text(encoding="utf-8"))
-    require(registry["baseline"] == matrix["baseline"], "baseline mismatch")
+    obligations = json.loads((ROOT / "obligations.json").read_text(encoding="utf-8"))
+    require(registry["baseline"] == matrix["baseline"] == obligations["baseline"], "baseline mismatch")
     functions = registry["functions"]
     risks = registry["risks"]
     fids = unique(functions, "id", 383)
@@ -55,9 +56,49 @@ def main():
                 "invalid execution state")
     for row in functions + risks:
         require(set(row["caseIds"]) <= tids, f"unknown case link: {row['id']}")
+    axis_rows = obligations["axisObligations"]
+    require(unique(axis_rows, "functionId", 383) == fids, "axis function coverage")
+    axes = set(registry["axes"])
+    require(len(axes) == 12, "axis definition count")
+    for row in axis_rows:
+        require(set(row["axes"]) == axes, "axis gap: " + row["functionId"])
+        for axis in row["axes"].values():
+            require(axis["applicability"] in {"PENDING", "REQUIRED", "N/A"}, "axis state")
+            require(set(axis["caseIds"]) <= tids, "axis case link")
+            if axis["applicability"] == "N/A":
+                require(axis["reason"] and axis["evidence"], "unjustified N/A")
+    ledger = obligations["literalUnknownLedger"]
+    unknowns = ledger["cells"]
+    unique(unknowns, "id", 331)
+    require([sum(x["field"] == f for x in unknowns) for f in "EGIWTODR"] ==
+            ledger["enumeratedVector"], "residual enumerated vector drift")
+    require(ledger["reportedVector"] == registry["unknownEvidence"]["vector"],
+            "reported vector mismatch")
+    for cell in unknowns:
+        require(cell["functionId"] in fids and cell["id"] ==
+                cell["functionId"] + "." + cell["field"], "invalid cell")
+        require(set(cell["caseIds"]) <= tids, "cell case link")
+    for case in cases:
+        for fid in case["functionIds"]:
+            require(case["id"] in next(x["caseIds"] for x in functions if x["id"] == fid),
+                    "missing reverse function case link")
+        for rid in case["riskIds"]:
+            require(case["id"] in next(x["caseIds"] for x in risks if x["id"] == rid),
+                    "missing reverse risk case link")
     unmapped = [x["id"] for x in functions + risks if not x["caseIds"]]
     if args.require_ready:
         require(not unmapped, "unmapped functions or risks remain")
+        require(ledger["status"] == "RECONCILED" and
+                ledger["enumeratedVector"] == ledger["reportedVector"],
+                "residual W/T discrepancy unresolved")
+        for row in axis_rows:
+            for axis in row["axes"].values():
+                require(axis["applicability"] != "PENDING", "axis not adjudicated")
+                if axis["applicability"] == "REQUIRED":
+                    require(axis["caseIds"], "required axis lacks case")
+        for cell in unknowns:
+            require(cell["status"] == "RESOLVED" and cell["resolution"],
+                    "residual field not resolved: " + cell["id"])
         require(registry["acceptance"] == "READY_FOR_REVIEW",
                 "registry must pass independent semantic review")
         require(registry["unknownEvidence"]["perCellOverlay"] == "RECONSTRUCTED",
