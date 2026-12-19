@@ -2155,5 +2155,191 @@
         "AUD-PRD-SALE-UNITS"
       ]
     }
+  ],
+  "securityAndBarcode": [
+    {
+      "functionId": "SEC-005",
+      "subject": "User edit",
+      "variants": [
+        "create and edit normalization",
+        "duplicate username",
+        "invalid role",
+        "password hashing",
+        "permission override filtering"
+      ],
+      "oracle": "persisted AppStore user fields, hashed password, and rejection results",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-USER-EDIT"
+      ]
+    },
+    {
+      "functionId": "SEC-008",
+      "subject": "Role edit and deletion",
+      "variants": [
+        "permission filtering",
+        "system role protected",
+        "assigned role protected"
+      ],
+      "oracle": "persisted role permission set and expected StateError/ArgumentError outcomes",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-ROLE-EDIT"
+      ]
+    },
+    {
+      "functionId": "SEC-010",
+      "subject": "Support password reset",
+      "variants": [
+        "missing account",
+        "inactive account",
+        "short password",
+        "active local account",
+        "remote confirmation failure path"
+      ],
+      "oracle": "local authentication after reset plus source-level confirmation-before-write contract",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-RESET-PASSWORD",
+        "AUD-SEC-RESET-UI"
+      ]
+    },
+    {
+      "functionId": "SEC-011",
+      "subject": "Store owner identity recovery",
+      "variants": [
+        "malformed store identifier",
+        "valid local host identity",
+        "owner provisioned without session",
+        "online recovery guards"
+      ],
+      "oracle": "identity, profile, active session, and owner login state; remote recovery source contract",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-OWNER-RECOVERY",
+        "AUD-SEC-RECOVERY-UI"
+      ]
+    },
+    {
+      "functionId": "SEC-012",
+      "subject": "Store owner password change",
+      "variants": [
+        "short password",
+        "normalized owner name and username",
+        "local password replacement",
+        "online re-authentication and matching-store sync guard"
+      ],
+      "oracle": "owner record and authentication results; source-level online account flow",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-OWNER-PASSWORD",
+        "AUD-SEC-PASSWORD-UI"
+      ]
+    },
+    {
+      "functionId": "SEC-013",
+      "subject": "Online store registration and local owner provisioning",
+      "variants": [
+        "reserved store slug",
+        "registration call/cache path",
+        "owner provisioned without active session",
+        "existing local provisioning declaration"
+      ],
+      "oracle": "source-order contract and LEG-098 local AppStore owner/session state; live registration remains uncovered",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "LEG-098",
+        "AUD-SEC-REGISTER-UI"
+      ]
+    },
+    {
+      "functionId": "SEC-014",
+      "subject": "Suspended client resume",
+      "variants": [
+        "host ignored",
+        "client sync requested",
+        "resumed versus still suspended result"
+      ],
+      "oracle": "source-level resume condition and outcome branches; live peer behavior remains uncovered",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SEC-RESUME"
+      ]
+    },
+    {
+      "functionId": "BAR-001",
+      "subject": "Barcode scanner",
+      "variants": [
+        "empty values ignored",
+        "trimmed nonempty value returned",
+        "multiple detections handled once"
+      ],
+      "oracle": "source-level detect callback contract; camera hardware remains uncovered",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-BAR-SCANNER"
+      ]
+    },
+    {
+      "functionId": "BAR-002",
+      "subject": "Product barcode labels",
+      "variants": [
+        "duplicate targets",
+        "quantity lower/upper bounds",
+        "empty selection",
+        "remembered print options",
+        "currency mapping"
+      ],
+      "oracle": "source-level PDF call arguments; generated PDF and printer output remain uncovered",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-BAR-LABELS"
+      ]
+    },
+    {
+      "functionId": "BAR-003",
+      "subject": "Generate missing product barcodes",
+      "variants": [
+        "permission guard",
+        "confirmation gate",
+        "missing-code filter",
+        "AppStore save call"
+      ],
+      "oracle": "source-level guard and persistence wiring; runtime-generated values remain unverified",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-BAR-MISSING-GENERATE"
+      ]
+    },
+    {
+      "functionId": "BAR-004",
+      "subject": "Individual product/unit barcode generation",
+      "variants": [
+        "base product",
+        "extra sale unit",
+        "quick-purchase product",
+        "used-code avoidance",
+        "check digit"
+      ],
+      "oracle": "source-level generator and call-site contract; generated values remain unexecuted",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-BAR-EDITOR-GENERATE"
+      ]
+    },
+    {
+      "functionId": "BAR-005",
+      "subject": "Copy product barcode",
+      "variants": [
+        "blank barcode ignored",
+        "trimmed value copied",
+        "success feedback"
+      ],
+      "oracle": "source-level clipboard call; platform clipboard remains unexercised",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-BAR-CLIPBOARD"
+      ]
+    }
   ]
 }
