@@ -2295,7 +2295,9 @@
         "LEG-276",
         "LEG-277",
         "LEG-288",
-        "LEG-302"
+        "LEG-302",
+        "AUD-PUR-INITIAL-PAYMENT-STATE",
+        "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2409,7 +2411,8 @@
         "LEG-319",
         "LEG-310",
         "LEG-311",
-        "LEG-314"
+        "LEG-314",
+        "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7385,8 +7388,11 @@
       "observation": "Purchase create/receive commits stock/invoice/GL separately from initial settlement; receipt retry can early-return.",
       "verification": "Failure between commits, retry and refresh; eventually one valid invoice, payment/allocation and correct status, or explicit pending settlement.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-INITIAL-PAYMENT-STATE",
+        "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+      ]
     },
     {
       "id": "R06",
@@ -22353,6 +22359,83 @@
       "scope": "SQLite AppStore workflow receives two batches for one product at costs 3 and 7, sells three units under the fixed Unified Batch method, and returns one unit. It verifies oldest-layer allocations, frozen $13 COGS, exact sale journal roles, restoration to the original $3 batch, return COGS/inventory roles, batch and total stock, and remaining customer balance. Currency conversion, tax, and multiple warehouses remain uncovered.",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-INITIAL-PAYMENT-STATE",
+      "path": "test/runtime_audit_purchase_initial_settlement_test.dart",
+      "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
+      "functionIds": [
+        "PUR-004"
+      ],
+      "riskIds": [
+        "R05"
+      ],
+      "scope": "Injects failure at the separate initial payment-voucher insert after the purchase receipt transaction. Checks the persisted purchase/snapshot payment state, stock, invoice journal, and absence of a voucher/allocation. It is an authored regression probe and has not been executed.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-004",
+          "axis": "failure_atomicity",
+          "metric": "The failed payment-voucher transaction leaves no voucher or allocation while the already committed purchase remains a single received invoice with stock and invoice journal.",
+          "limit": "Failure occurs after purchase receipt commit. This checks explicit pending settlement state and does not claim one atomic transaction spanning purchase and payment."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "cross_module",
+          "metric": "Persisted purchase payment fields/snapshot agree with the committed voucher and allocation state while stock and invoice posting remain present.",
+          "limit": "Only the tested purchase, stock, invoice journal, payment voucher, and payment allocation rows are compared. No UI or other reports are exercised."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback of purchase, stock balance, invoice journal, voucher, and allocation rows after injected settlement failure.",
+          "limit": "Disposable SQLite evidence only. It does not establish app refresh or Windows UI behavior."
+        }
+      ]
+    },
+    {
+      "id": "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
+      "path": "test/runtime_audit_purchase_initial_settlement_test.dart",
+      "selector": "failed initial settlement can be retried once with the same identity",
+      "functionIds": [
+        "PUR-004",
+        "PUR-009"
+      ],
+      "riskIds": [
+        "R05"
+      ],
+      "scope": "After an injected initial payment-voucher failure, explicitly settles the one persisted purchase with its purchase-scoped idempotency key and repeats the settlement. Checks paid amount/status and unique voucher, allocation, payment journal, purchase journal, and stock state. It does not exercise the purchase screen or automatic receivePurchase retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-004",
+          "axis": "retry_idempotency",
+          "metric": "Repeating recovery with the same purchase-scoped payment identity does not create a second initial settlement.",
+          "limit": "Explicit settlement recovery after receipt commit only. It does not exercise automatic purchase creation retry or native refresh."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "cross_module",
+          "metric": "Recovered settlement reconciles the received purchase balance with one payment voucher/allocation and one payment journal while purchase invoice, invoice journal, and stock remain singular.",
+          "limit": "The test covers this purchase fixture only and does not establish accounting reports, cash payment, or UI workflow."
+        },
+        {
+          "functionId": "PUR-009",
+          "axis": "retry_idempotency",
+          "metric": "Replaying the same settlement key returns the existing purchase payment without duplicate voucher, allocation, journal, or paid amount.",
+          "limit": "Service-level same-key replay only; concurrent different-key allocation and UI controls remain uncovered."
+        },
+        {
+          "functionId": "PUR-009",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms one active purchase allocation and one posted payment journal for the recovered voucher.",
+          "limit": "Disposable SQLite persistence check only; no report rendering or export is exercised."
+        }
+      ]
     }
   ],
   "phase": "T01c_IN_PROGRESS",
