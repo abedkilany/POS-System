@@ -5701,8 +5701,11 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MAINT-HEALTH",
+        "LEG-422"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-002",
@@ -5940,8 +5943,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MAINT-COST-REPAIR"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-016",
@@ -5991,8 +5996,14 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-MAINT-CASH-PHASE7",
+        "LEG-215",
+        "LEG-216",
+        "LEG-217",
+        "LEG-218"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-019",
@@ -14496,11 +14507,14 @@
       "path": "test/cash_phase7_migration_test.dart",
       "definitionPath": "test/cash_phase7_migration_test.dart",
       "selector": "legacy receipt becomes voucher + journal + ledger without moving cash twice",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-018"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated SQLite service scenario verifies legacy receipt conversion into voucher, journal, and ledger rows without moving cash twice. It does not exercise the Maintenance UI trigger."
     },
     {
       "id": "LEG-216",
@@ -14508,11 +14522,14 @@
       "path": "test/cash_phase7_migration_test.dart",
       "definitionPath": "test/cash_phase7_migration_test.dart",
       "selector": "legacy supplier cash payment becomes payment voucher without moving cash twice",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-018"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated SQLite service scenario verifies legacy supplier cash-payment conversion and no duplicate cash movement. It does not exercise the Maintenance UI trigger."
     },
     {
       "id": "LEG-217",
@@ -14520,11 +14537,14 @@
       "path": "test/cash_phase7_migration_test.dart",
       "definitionPath": "test/cash_phase7_migration_test.dart",
       "selector": "cash voucher without resolvable Cash Location blocks Phase 7",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-018"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated SQLite service scenario verifies a missing Cash Location blocks the migration. It does not exercise the Maintenance UI trigger."
     },
     {
       "id": "LEG-218",
@@ -14532,11 +14552,14 @@
       "path": "test/cash_phase7_migration_test.dart",
       "definitionPath": "test/cash_phase7_migration_test.dart",
       "selector": "allocation/voucher mismatch is reported as blocking",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-018"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated SQLite service scenario verifies allocation/voucher mismatch blocks the migration. It does not exercise the Maintenance UI trigger."
     },
     {
       "id": "LEG-219",
@@ -17298,11 +17321,14 @@
       "path": "test/production_phase10_health_disaster_recovery_contract_test.dart",
       "definitionPath": "test/production_phase10_health_disaster_recovery_contract_test.dart",
       "selector": "Phase 10 composes all production integrity gates",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing Phase 10 declaration verifies composition of production health integrity gates and maintenance-service routing. It does not exercise the Maintenance UI, permissions, or health-check result rendering."
     },
     {
       "id": "LEG-423",
@@ -20425,6 +20451,45 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of confirmation, trimmed reason, reset service call, failure handling, and success-code/copy flow. No reset code is issued or copied.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MAINT-HEALTH",
+      "path": "test/runtime_audit_maintenance_test.dart",
+      "selector": "maintenance health check forwards depth and records the displayed run state",
+      "functionIds": [
+        "AUX-001"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of health-check depth forwarding and displayed loading/result state. The health service is not invoked by this new scenario.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MAINT-COST-REPAIR",
+      "path": "test/runtime_audit_maintenance_test.dart",
+      "selector": "product cost repair requires permission and confirmation and reports reconciliation separately",
+      "functionIds": [
+        "AUX-015"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of maintenance permission, confirmation, repair-service routing, deep refresh, repaired/unresolved counts, inventory-to-GL reconciliation display, error handling, and busy reset. No cost rows are repaired.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MAINT-CASH-PHASE7",
+      "path": "test/runtime_audit_maintenance_test.dart",
+      "selector": "Cash Phase 7 maintenance migration requires authorization and confirmation before reporting service results",
+      "functionIds": [
+        "AUX-018"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of maintenance permission, cancellation, migration call, report counts/issues, refresh, failure feedback, and busy reset. Existing linked cases separately cover isolated SQLite migration outcomes.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
