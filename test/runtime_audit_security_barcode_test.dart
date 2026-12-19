@@ -172,7 +172,7 @@ void main() {
     );
 
     test(
-      'support password reset only changes an active local account with valid credentials',
+      'support password reset rejects missing or inactive accounts and short passwords',
       () async {
         expect(
           await store.security.applySupportPasswordResetToLocalUser(
@@ -185,6 +185,26 @@ void main() {
           await store.security.applySupportPasswordResetToLocalUser(
             username: 'owner',
             newPassword: '12345',
+          ),
+          isFalse,
+        );
+
+        expect(await _authorize(store, SensitiveAction.usersManage), isTrue);
+        await store.security.addOrUpdateUser(
+          const AppUser(
+            id: 'inactive-support-reset-user',
+            fullName: 'Inactive Support User',
+            username: 'inactive_support_user',
+            passwordHash: '',
+            roleId: 'admin',
+            isActive: false,
+          ),
+          password: 'InactivePass123',
+        );
+        expect(
+          await store.security.applySupportPasswordResetToLocalUser(
+            username: 'inactive_support_user',
+            newPassword: 'NewSupportPass123',
           ),
           isFalse,
         );
