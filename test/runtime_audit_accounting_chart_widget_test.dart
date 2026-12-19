@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
-import 'package:ventio/models/accounting_account.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
