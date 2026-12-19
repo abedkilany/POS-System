@@ -11239,7 +11239,8 @@
       "selector": "daily metrics apply an invoice discount once across multiple lines (R04)",
       "functionIds": [
         "SAL-001",
-        "RPT-020"
+        "RPT-020",
+        "RPT-017"
       ],
       "riskIds": [
         "R04"
