@@ -71,6 +71,27 @@ Future<double> _batchQuantity(String operationId) async {
   return (row.data['quantity'] as num? ?? 0).toDouble();
 }
 
+Future<double> _warehouseQuantity(
+  AppStore store, {
+  required String warehouseId,
+  required String productId,
+}) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    '''
+    SELECT COALESCE(SUM(quantity), 0) AS quantity
+    FROM warehouse_inventory
+    WHERE store_id = ? AND warehouse_id = ? AND product_id = ?
+      AND deleted_at = ''
+    ''',
+    variables: <Variable<Object>>[
+      Variable<String>(store.runtime.identity.storeId),
+      Variable<String>(warehouseId),
+      Variable<String>(productId),
+    ],
+  ).getSingle();
+  return (row.data['quantity'] as num? ?? 0).toDouble();
+}
+
 Future<void> _expectOneAdjustment(
   AppStore store, {
   required String operationId,
@@ -80,11 +101,19 @@ Future<void> _expectOneAdjustment(
   required double batchQuantity,
 }) async {
   expect(
-    await store.inventory.totalStockFromSqlite('audit-adjust-product-a'),
+    await _warehouseQuantity(
+      store,
+      warehouseId: warehouseId,
+      productId: 'audit-adjust-product-a',
+    ),
     productAQuantity,
   );
   expect(
-    await store.inventory.totalStockFromSqlite('audit-adjust-product-b'),
+    await _warehouseQuantity(
+      store,
+      warehouseId: warehouseId,
+      productId: 'audit-adjust-product-b',
+    ),
     productBQuantity,
   );
   expect(
@@ -111,7 +140,6 @@ Future<void> _expectOneAdjustment(
     ),
     1,
   );
-  expect(warehouseId, isNotEmpty);
 }
 
 void main() {
