@@ -598,7 +598,8 @@
         "AUD-SALE-RETURN-CASH",
         "AUD-CASH-REFUND-CONCURRENT",
         "AUD-SALE-RETURN-DISCOUNT",
-        "AUD-SALE-RETURN-VAT"
+        "AUD-SALE-RETURN-VAT",
+        "AUD-SALE-RETURN-DISCOUNT-VAT"
       ]
     },
     {
@@ -987,7 +988,8 @@
         "LEG-382",
         "AUD-SALE-RETURN-CASH",
         "AUD-SALE-RETURN-DISCOUNT",
-        "AUD-SALE-RETURN-VAT"
+        "AUD-SALE-RETURN-VAT",
+        "AUD-SALE-RETURN-DISCOUNT-VAT"
       ]
     },
     {
@@ -10071,6 +10073,21 @@
       "status": "SPEC_DRAFT",
       "testIds": [
         "AUD-SALE-RETURN-VAT"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-018",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "fixture": "Purchase five units at cost 20; post two units at tax-inclusive 55 with discount 11 under 10% VAT; change current VAT to 20%; return one unit.",
+      "oracle": "Return snapshot allocates 5.5 discount and retains original 10% VAT of 4.5; credit note is 49.5. Original cost 20 is restored and posted to inventory/COGS roles; sales returns 45 plus VAT 4.5 equals AR credit 49.5; outstanding customer balance is 49.5.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-RETURN-DISCOUNT-VAT"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
