@@ -115,6 +115,26 @@ Future<Map<String, List<Map<String, Object?>>>> _refundSnapshot() async {
   return result;
 }
 
+
+Future<(double?, Object?)> _attemptConcurrentRefund(
+  AppStore store,
+  String saleId,
+  String key,
+) async {
+  try {
+    return (
+      await store.commerce.refundSaleCash(
+        saleId: saleId,
+        amount: 30,
+        idempotencyKey: key,
+      ),
+      null,
+    );
+  } catch (error) {
+    return (null, error);
+  }
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -233,6 +253,99 @@ void main() {
       expect(excessRefund, 0);
       expect(await _drawerBalance(drawerId), 1020);
       expect(await _refundSnapshot(), beforeExcessRefund);
+    },
+  );
+
+  test(
+    'concurrent sale refunds cannot spend one return entitlement twice',
+    () async {
+      final (store, saleId, drawerId) = await _seedReturnRefundSale();
+      await store.commerce.settleSalePayment(
+        saleId: saleId,
+        amount: 30,
+        paymentMethod: 'Cash',
+        idempotencyKey: 'audit-concurrent-return-receipt',
+      );
+      await store.commerce.returnSale(
+        saleId,
+        returnedQuantities: const <String, double>{
+          'audit-return-cash-product': 1,
+        },
+      );
+
+      final outcomes = await Future.wait<(double?, Object?)>([
+        _attemptConcurrentRefund(
+          store,
+          saleId,
+          'audit-concurrent-refund-a',
+        ),
+        _attemptConcurrentRefund(
+          store,
+          saleId,
+          'audit-concurrent-refund-b',
+        ),
+      ]);
+      final positiveAmounts = outcomes
+          .where((outcome) =>
+              outcome.$1 != null && outcome.$1! > 0.000001)
+          .map((outcome) => outcome.$1!)
+          .toList(growable: false);
+      final errors =
+          outcomes.where((outcome) => outcome.$2 != null).toList();
+      expect(errors.every((outcome) => outcome.$2 is StateError), isTrue);
+      expect(positiveAmounts, hasLength(1));
+      expect(positiveAmounts.single, closeTo(10, 0.0001));
+
+      final db = SqliteMigrationManager.database!;
+      final refundIds = <String>[
+        '$saleId:audit-concurrent-refund-a',
+        '$saleId:audit-concurrent-refund-b',
+      ];
+      final cashRows = await db.customSelect(
+        '''
+        SELECT id, amount, reference_id FROM cash_ledger_transactions
+        WHERE type = 'refund' AND direction = 'out'
+          AND reference_type = 'sale_refund' AND deleted_at = ''
+          AND reference_id IN (?, ?)
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(refundIds[0]),
+          Variable<String>(refundIds[1]),
+        ],
+      ).get();
+      expect(cashRows, hasLength(1));
+      expect((cashRows.single.data['amount'] as num).toDouble(), 10);
+
+      final journalRows = await db.customSelect(
+        '''
+        SELECT id, reference_id FROM journal_entries
+        WHERE reference_type = 'sale_refund'
+          AND status = 'posted' AND deleted_at = ''
+          AND reference_id IN (?, ?)
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(refundIds[0]),
+          Variable<String>(refundIds[1]),
+        ],
+      ).get();
+      expect(journalRows, hasLength(1));
+      final journalId = journalRows.single.data['id'].toString();
+      final journalLineCount = await db.customSelect(
+        'SELECT COUNT(*) AS count FROM journal_lines WHERE entry_id = ?',
+        variables: <Variable<Object>>[Variable<String>(journalId)],
+      ).getSingle();
+      expect((journalLineCount.data['count'] as num).toInt(), 2);
+      expect(await _drawerBalance(drawerId), 1020);
+      expect(await store.commerce.refundableSaleCashAmount(saleId), 0);
+
+      await store.accounting.refreshFromSqlite();
+      expect(
+        store.accounting.accountBalance(
+          'customer',
+          'audit-return-cash-customer',
+        ),
+        closeTo(0, 0.0001),
+      );
     },
   );
 }
