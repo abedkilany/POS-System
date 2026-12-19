@@ -97,7 +97,9 @@
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING",
-        "LEG-095"
+        "LEG-095",
+        "LEG-281",
+        "LEG-294"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -171,7 +173,9 @@
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING",
         "LEG-262",
-        "LEG-294"
+        "LEG-294",
+        "LEG-281",
+        "LEG-282"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -323,7 +327,8 @@
         "AUD-POLICY-ALLOW",
         "AUD-PERM-DENY",
         "AUD-PERM-ALLOW",
-        "AUD-POLICY-DENY-ATOMIC"
+        "AUD-POLICY-DENY-ATOMIC",
+        "LEG-294"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -575,7 +580,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SEC-USER-EDIT"
+        "AUD-SEC-USER-EDIT",
+        "LEG-295"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -609,7 +615,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-136"
+        "LEG-136",
+        "LEG-296"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -626,7 +633,9 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SEC-ROLE-EDIT"
+        "AUD-SEC-ROLE-EDIT",
+        "LEG-295",
+        "LEG-296"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -753,7 +762,9 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-099"
+        "LEG-099",
+        "LEG-286",
+        "LEG-300"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -773,7 +784,8 @@
         "LEG-099",
         "LEG-350",
         "LEG-351",
-        "LEG-101"
+        "LEG-101",
+        "LEG-286"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -790,7 +802,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-099"
+        "LEG-099",
+        "LEG-270"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -807,7 +820,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-280"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -859,7 +873,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-280"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -912,7 +927,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-280"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1077,7 +1093,9 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-PRD-COST-SNAPSHOT",
-        "AUD-PRD-COST-SNAPSHOT-UI"
+        "AUD-PRD-COST-SNAPSHOT-UI",
+        "LEG-267",
+        "LEG-268"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1325,7 +1343,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-289"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1342,7 +1361,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-CUS-EDIT"
+        "AUD-CUS-EDIT",
+        "LEG-289"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1359,7 +1379,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-283"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1485,7 +1506,9 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-290",
+        "LEG-301"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1502,7 +1525,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SUP-EDIT"
+        "AUD-SUP-EDIT",
+        "LEG-290"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1519,7 +1543,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-284"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1621,7 +1646,12 @@
         "LEG-313",
         "AUD-SALE-COST-LAYERS",
         "AUD-POLICY-DENY-ATOMIC",
-        "AUD-SALE-PRICE-LIST"
+        "AUD-SALE-PRICE-LIST",
+        "LEG-271",
+        "LEG-272",
+        "LEG-273",
+        "LEG-275",
+        "LEG-287"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1722,7 +1752,8 @@
         "LEG-111",
         "LEG-115",
         "LEG-466",
-        "LEG-077"
+        "LEG-077",
+        "LEG-274"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1754,7 +1785,8 @@
         "AUD-SALE-RETURN-DISCOUNT",
         "AUD-SALE-RETURN-VAT",
         "AUD-SALE-RETURN-DISCOUNT-VAT",
-        "AUD-SALE-COST-LAYERS"
+        "AUD-SALE-COST-LAYERS",
+        "LEG-274"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2188,7 +2220,10 @@
         "LEG-122",
         "LEG-129",
         "LEG-442",
-        "LEG-354"
+        "LEG-354",
+        "LEG-277",
+        "LEG-288",
+        "LEG-302"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2253,7 +2288,11 @@
         "LEG-382",
         "LEG-128",
         "LEG-347",
-        "LEG-354"
+        "LEG-354",
+        "LEG-276",
+        "LEG-277",
+        "LEG-288",
+        "LEG-302"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2585,7 +2624,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-103"
+        "LEG-103",
+        "LEG-291"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2602,7 +2642,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-EXP-DRAFT-EDIT"
+        "AUD-EXP-DRAFT-EDIT",
+        "LEG-291"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2619,7 +2660,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-047"
+        "LEG-047",
+        "LEG-285"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4077,7 +4119,10 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-258"
+        "LEG-258",
+        "LEG-278",
+        "LEG-279",
+        "LEG-293"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5152,7 +5197,9 @@
         "LEG-579",
         "LEG-585",
         "LEG-587",
-        "AUD-SYNC-CLIENT-CONNECT"
+        "AUD-SYNC-CLIENT-CONNECT",
+        "LEG-297",
+        "LEG-303"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5177,7 +5224,9 @@
         "LEG-241",
         "LEG-242",
         "LEG-243",
-        "AUD-SYNC-CLIENT-CONNECT"
+        "AUD-SYNC-CLIENT-CONNECT",
+        "LEG-297",
+        "LEG-303"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5197,7 +5246,8 @@
         "LEG-582",
         "LEG-583",
         "LEG-263",
-        "AUD-SYNC-NOW"
+        "AUD-SYNC-NOW",
+        "LEG-298"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5234,7 +5284,8 @@
         "LEG-134",
         "LEG-509",
         "LEG-510",
-        "AUD-SYNC-RETRY-AUTO"
+        "AUD-SYNC-RETRY-AUTO",
+        "LEG-299"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5656,7 +5707,9 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SYNC-SETTINGS-SAVE"
+        "AUD-SYNC-SETTINGS-SAVE",
+        "LEG-297",
+        "LEG-303"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -6819,7 +6872,8 @@
       "caseIds": [
         "AUD-STALE-QUEUE-ORDER",
         "LEG-536",
-        "LEG-537"
+        "LEG-537",
+        "LEG-299"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -6836,7 +6890,8 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-221"
+        "LEG-221",
+        "LEG-298"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -15397,11 +15452,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "calculates profit, margin, and inventory values",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-019"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Product model calculation assertions only. No product-screen, stock-table, or accounting-report read is exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-019",
+          "axis": "calculation",
+          "metric": "Product profit, margin percentage, stock cost value, and stock retail value. Product-model calculations only.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-268",
@@ -15409,11 +15476,29 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "uses zero margin when price is zero",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-019"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Product model boundary/calculation only. No UI validation or persisted product pricing path is exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-019",
+          "axis": "calculation",
+          "metric": "Zero-price margin result.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PRD-019",
+          "axis": "invalid_boundary",
+          "metric": "Zero selling-price denominator.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-269",
@@ -15425,7 +15510,10 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supporting model predicate only. Checks the Product low-stock flag against trackStock and threshold. No unique registered function path or UI/report output is established by this test.",
+      "mappingStatus": "SUPPORTING_ONLY",
+      "assertionMap": []
     },
     {
       "id": "LEG-270",
@@ -15433,11 +15521,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "keeps deleted state until explicitly cleared",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Product model soft-delete state only. Does not invoke product deletion, persistence, sync, or restore workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-003",
+          "axis": "reversal",
+          "metric": "Product soft-delete marker persists through copyWith and can be explicitly cleared.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-271",
@@ -15445,11 +15545,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "calculates sale item totals, costs, and profit",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SaleItem model arithmetic only. No sale posting, stock, cash, customer, journal, or sync effects are exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-001",
+          "axis": "calculation",
+          "metric": "SaleItem line total, line cost, and line profit.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-272",
@@ -15457,11 +15569,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "calculates subtotal, total, and gross profit after discount",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Sale model totals only. Does not exercise invoice posting, allocation, tax, currency, or accounting effects.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-001",
+          "axis": "calculation",
+          "metric": "Sale subtotal, discounted total, and gross profit.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-273",
@@ -15469,11 +15593,29 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "clamps sale total to zero when discount exceeds subtotal",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Sale model boundary/calculation only. Does not establish the sale-screen or posting policy for excessive discounts.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-001",
+          "axis": "calculation",
+          "metric": "Sale total clamps at zero when discount exceeds subtotal.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SAL-001",
+          "axis": "invalid_boundary",
+          "metric": "Discount greater than subtotal.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-274",
@@ -15481,11 +15623,42 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "cancelled and returned sales contribute zero totals",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-006",
+        "SAL-007"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Sale model status predicates and totals only. Does not execute cancel or return workflows or reconcile stock, cash, customer balances, journals, or reports.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-006",
+          "axis": "calculation",
+          "metric": "Cancelled sale contributes zero model total and profit.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SAL-006",
+          "axis": "reversal",
+          "metric": "Cancelled status is treated as terminal in the Sale model.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SAL-007",
+          "axis": "calculation",
+          "metric": "Returned sale contributes zero model total and profit.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SAL-007",
+          "axis": "reversal",
+          "metric": "Returned status is treated as terminal in the Sale model.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-275",
@@ -15493,11 +15666,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "deserializes legacy sale item cost aliases",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SaleItem legacy JSON compatibility only. Does not exercise migration, sale load, posting, or cost-layer accounting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-001",
+          "axis": "invalid_boundary",
+          "metric": "SaleItem legacy cost field aliases decode into unit cost.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-276",
@@ -15505,11 +15690,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "calculates purchase line total",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "PurchaseItem model arithmetic only. Does not exercise purchase entry, receipt, supplier balance, stock, or journal effects.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-004",
+          "axis": "calculation",
+          "metric": "PurchaseItem line total from quantity and unit cost.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-277",
@@ -15517,11 +15714,36 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "calculates purchase subtotal and unit count",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-001",
+        "PUR-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Purchase model totals and status predicates only. No purchase UI, receipt, return, stock, supplier settlement, or accounting workflow is exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-001",
+          "axis": "calculation",
+          "metric": "Purchase subtotal and total unit count.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "calculation",
+          "metric": "Purchase subtotal and total unit count.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "invalid_boundary",
+          "metric": "Returned purchase model total becomes zero.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-278",
@@ -15529,11 +15751,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "uses absolute quantity for stock value",
-      "functionIds": [],
+      "functionIds": [
+        "INV-028"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockMovement model value only. Does not inspect warehouse tables or movement-history display.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-028",
+          "axis": "calculation",
+          "metric": "Stock movement value uses absolute quantity multiplied by unit cost.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-279",
@@ -15541,11 +15775,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "falls back to generated stock movement id for old payloads",
-      "functionIds": [],
+      "functionIds": [
+        "INV-028"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockMovement legacy JSON fallback only. Does not prove database migration or persisted movement identity.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-028",
+          "axis": "invalid_boundary",
+          "metric": "Legacy movement payload without an ID receives a generated model ID.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-280",
@@ -15553,11 +15799,37 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "chooses Arabic display name with English fallback",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-004",
+        "PRD-007",
+        "PRD-010"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Shared CatalogItem display-name helper only. Does not create or persist a category, brand, or unit.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-004",
+          "axis": "normal",
+          "metric": "CatalogItem localized display-name selection.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PRD-007",
+          "axis": "normal",
+          "metric": "CatalogItem localized display-name selection.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PRD-010",
+          "axis": "normal",
+          "metric": "CatalogItem localized display-name selection.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-281",
@@ -15565,11 +15837,30 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "loads default store profile values from partial json",
-      "functionIds": [],
+      "functionIds": [
+        "SET-002",
+        "SET-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StoreProfile default values from empty JSON only. No settings UI, save, reload, or historical-document behavior is exercised.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SET-002",
+          "axis": "invalid_boundary",
+          "metric": "StoreProfile applies defaults when deserializing an empty object.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SET-006",
+          "axis": "invalid_boundary",
+          "metric": "StoreProfile applies default currency when deserializing an empty object.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-282",
@@ -15577,11 +15868,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "formats supported and custom currencies consistently",
-      "functionIds": [],
+      "functionIds": [
+        "SET-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Currency utility formatting only. Does not exercise currency selection, exchange rates, transaction conversion, or report formatting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SET-006",
+          "axis": "calculation",
+          "metric": "Currency formatting for USD, LBP, and a custom currency code.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-283",
@@ -15589,11 +15892,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "customer copyWith can clear soft delete marker",
-      "functionIds": [],
+      "functionIds": [
+        "CUS-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Customer model copyWith behavior only. Does not invoke customer deletion, restore persistence, or account-ledger effects.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "CUS-003",
+          "axis": "reversal",
+          "metric": "Customer model clears its soft-delete marker when explicitly requested.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-284",
@@ -15601,11 +15916,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "supplier copyWith can clear soft delete marker",
-      "functionIds": [],
+      "functionIds": [
+        "SUP-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supplier model copyWith behavior only. Does not invoke supplier deletion, restore persistence, or account-ledger effects.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SUP-003",
+          "axis": "reversal",
+          "metric": "Supplier model clears its soft-delete marker when explicitly requested.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-285",
@@ -15613,11 +15940,23 @@
       "path": "test/model_business_logic_test.dart",
       "definitionPath": "test/model_business_logic_test.dart",
       "selector": "expense copyWith can clear soft delete marker",
-      "functionIds": [],
+      "functionIds": [
+        "EXP-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Expense model copyWith behavior only. Does not invoke expense deletion, restore persistence, cash, or accounting effects.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "EXP-003",
+          "axis": "reversal",
+          "metric": "Expense model clears its soft-delete marker when explicitly requested.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-286",
@@ -15625,11 +15964,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Product round trip excludes derived inventory stock from product payloads",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-001",
+        "PRD-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Product model JSON round-trip only. It is not a SQLite/product-screen workflow. Derived inventory stock is intentionally excluded from the product payload.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-001",
+          "axis": "physical_reads_writes",
+          "metric": "Product JSON serialization omits derived stock while preserving product fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PRD-002",
+          "axis": "physical_reads_writes",
+          "metric": "Product JSON serialization omits derived stock while preserving product fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-287",
@@ -15637,11 +15995,23 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Sale round trip preserves nested items and totals",
-      "functionIds": [],
+      "functionIds": [
+        "SAL-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Sale model JSON serialization and derived totals only. Does not exercise SQLite persistence or posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SAL-001",
+          "axis": "calculation",
+          "metric": "Sale JSON round-trip preserves nested items, discounted total, and gross profit.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-288",
@@ -15649,11 +16019,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Purchase round trip preserves nested items and totals",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-001",
+        "PUR-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Purchase model JSON serialization and derived totals only. Does not exercise SQLite persistence, receipt, or journal posting.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-001",
+          "axis": "calculation",
+          "metric": "Purchase JSON round-trip preserves nested lines, subtotal, unit count, and received status.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "calculation",
+          "metric": "Purchase JSON round-trip preserves nested lines, subtotal, unit count, and received status.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-289",
@@ -15661,11 +16050,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Customer round trip preserves contact fields",
-      "functionIds": [],
+      "functionIds": [
+        "CUS-001",
+        "CUS-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Customer model JSON round-trip only. Does not exercise customer create/edit UI, persistence, or account balance.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "CUS-001",
+          "axis": "normal",
+          "metric": "Customer JSON round-trip preserves contact fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "CUS-002",
+          "axis": "normal",
+          "metric": "Customer JSON round-trip preserves contact fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-290",
@@ -15673,11 +16081,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Supplier round trip preserves bilingual names",
-      "functionIds": [],
+      "functionIds": [
+        "SUP-001",
+        "SUP-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supplier model JSON round-trip only. Does not exercise supplier create/edit UI, persistence, or ledger.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SUP-001",
+          "axis": "normal",
+          "metric": "Supplier JSON round-trip preserves bilingual names.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SUP-002",
+          "axis": "normal",
+          "metric": "Supplier JSON round-trip preserves bilingual names.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-291",
@@ -15685,11 +16112,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Expense round trip preserves amount and date",
-      "functionIds": [],
+      "functionIds": [
+        "EXP-001",
+        "EXP-002"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Expense model JSON round-trip only. Does not exercise draft creation/editing, persistence, posting, or account routing.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "EXP-001",
+          "axis": "normal",
+          "metric": "Expense JSON round-trip preserves amount and date.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "EXP-002",
+          "axis": "normal",
+          "metric": "Expense JSON round-trip preserves amount and date.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-292",
@@ -15701,7 +16147,10 @@
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supporting model serialization only. CatalogItem preserves localized names and code, but this generic test does not identify a category, brand, or unit operation.",
+      "mappingStatus": "SUPPORTING_ONLY",
+      "assertionMap": []
     },
     {
       "id": "LEG-293",
@@ -15709,11 +16158,23 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "StockMovement round trip preserves reference and value",
-      "functionIds": [],
+      "functionIds": [
+        "INV-028"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "StockMovement model JSON round-trip only. Does not exercise SQLite rows, warehouse movement history, or source-document reconciliation.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-028",
+          "axis": "calculation",
+          "metric": "StockMovement JSON round-trip preserves reference fields and derived value.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-294",
@@ -15722,13 +16183,36 @@
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "StoreProfile round trip preserves receipt settings",
       "functionIds": [
-        "SET-006"
+        "SET-006",
+        "SET-002",
+        "SET-014"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "StoreProfile JSON round-trip preserves currency and receipt settings fields. It does not exercise SettingsPage save or SQLite persistence."
+      "scope": "StoreProfile JSON round-trip only. Does not exercise settings UI, persistence, or policy enforcement.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SET-002",
+          "axis": "normal",
+          "metric": "StoreProfile round-trip preserves receipt settings.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SET-006",
+          "axis": "normal",
+          "metric": "StoreProfile round-trip preserves currency.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SET-014",
+          "axis": "normal",
+          "metric": "StoreProfile round-trip preserves negative-stock policy.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-295",
@@ -15736,11 +16220,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "AppUser round trip preserves permission overrides",
-      "functionIds": [],
+      "functionIds": [
+        "SEC-005",
+        "SEC-008"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppUser model serialization only. Does not test access enforcement, user editing UI, or deny/allow behavior.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SEC-005",
+          "axis": "permissions",
+          "metric": "AppUser JSON round-trip preserves extra and denied permission overrides.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SEC-008",
+          "axis": "permissions",
+          "metric": "AppUser JSON round-trip preserves extra and denied permission overrides.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-296",
@@ -15748,11 +16251,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "UserRole round trip preserves permission set and admin flag",
-      "functionIds": [],
+      "functionIds": [
+        "SEC-007",
+        "SEC-008"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "UserRole model serialization only. Does not test role creation/editing or permission enforcement.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SEC-007",
+          "axis": "permissions",
+          "metric": "UserRole JSON round-trip preserves role permission set and admin flag.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SEC-008",
+          "axis": "permissions",
+          "metric": "UserRole JSON round-trip preserves role permission set and admin flag.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-297",
@@ -15760,11 +16282,37 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "AppIdentity round trip preserves platform and sync mode enums",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013",
+        "SYS-014",
+        "SYS-040"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppIdentity model JSON round-trip only. Does not connect peers, save settings through the UI, or synchronize data.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SYS-013",
+          "axis": "sync",
+          "metric": "AppIdentity JSON round-trip preserves platform, role, and sync-mode fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SYS-014",
+          "axis": "sync",
+          "metric": "AppIdentity JSON round-trip preserves platform, role, and sync-mode fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SYS-040",
+          "axis": "sync",
+          "metric": "AppIdentity JSON round-trip preserves platform, role, and sync-mode fields.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-298",
@@ -15772,11 +16320,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "SyncChange round trip preserves payload and queue metadata",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-015",
+        "AUX-060"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SyncChange model JSON round-trip only. Does not enqueue or transmit a change, or verify peer acknowledgment.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SYS-015",
+          "axis": "sync",
+          "metric": "SyncChange JSON round-trip preserves payload, sequence, and queue metadata.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "AUX-060",
+          "axis": "sync",
+          "metric": "SyncChange JSON round-trip preserves payload, sequence, and queue metadata.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-299",
@@ -15784,11 +16351,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "SyncQueueItem round trip preserves retry status",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-017",
+        "AUX-059"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SyncQueueItem model JSON round-trip only. Does not execute a retry, queue recovery, or duplicate-suppression workflow.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SYS-017",
+          "axis": "retry_idempotency",
+          "metric": "SyncQueueItem JSON round-trip preserves failed status, attempts, error, and retry time.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "AUX-059",
+          "axis": "retry_idempotency",
+          "metric": "SyncQueueItem JSON round-trip preserves failed status, attempts, error, and retry time.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-300",
@@ -15796,11 +16382,23 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Product prefers nameEn when name is missing",
-      "functionIds": [],
+      "functionIds": [
+        "PRD-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Product model defensive JSON default only. Does not validate product creation or edit UI.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PRD-001",
+          "axis": "invalid_boundary",
+          "metric": "Product deserialization falls back to nameEn when name is missing.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-301",
@@ -15808,11 +16406,23 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Supplier prefers nameEn/nameAr when name is missing",
-      "functionIds": [],
+      "functionIds": [
+        "SUP-001"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Supplier model defensive JSON default only. Does not validate supplier creation UI.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SUP-001",
+          "axis": "invalid_boundary",
+          "metric": "Supplier deserialization falls back to nameEn/nameAr when name is missing.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-302",
@@ -15820,11 +16430,30 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "Purchase handles missing items as an empty list",
-      "functionIds": [],
+      "functionIds": [
+        "PUR-001",
+        "PUR-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Purchase model defensive JSON default only. Does not validate draft form inputs, receipt, or persistence.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "PUR-001",
+          "axis": "invalid_boundary",
+          "metric": "Purchase deserialization treats missing items as an empty list.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "PUR-004",
+          "axis": "invalid_boundary",
+          "metric": "Purchase deserialization treats missing items as an empty list.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-303",
@@ -15832,11 +16461,37 @@
       "path": "test/model_serialization_test.dart",
       "definitionPath": "test/model_serialization_test.dart",
       "selector": "AppIdentity falls back for unknown enums",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-013",
+        "SYS-014",
+        "SYS-040"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppIdentity defensive JSON default only. Does not validate connection or synchronization behavior.",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "SYS-013",
+          "axis": "invalid_boundary",
+          "metric": "AppIdentity deserialization maps unknown enum values to safe defaults.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SYS-014",
+          "axis": "invalid_boundary",
+          "metric": "AppIdentity deserialization maps unknown enum values to safe defaults.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        },
+        {
+          "functionId": "SYS-040",
+          "axis": "invalid_boundary",
+          "metric": "AppIdentity deserialization maps unknown enum values to safe defaults.",
+          "limit": "This assertion is model/helper-level evidence only; it does not establish end-to-end function coverage."
+        }
+      ]
     },
     {
       "id": "LEG-304",
