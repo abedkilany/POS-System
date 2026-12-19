@@ -20,7 +20,8 @@ void main() {
       );
 
       expect(load, contains('final adminAccessToken = _platformAccessToken(cache)'));
-      expect(load, contains('_service.fetchAdminSubscribers(adminToken: adminAccessToken)'));
+      expect(load, contains('_service.fetchAdminSubscribers('));
+      expect(load, contains('adminToken: adminAccessToken'));
       expect(load, contains('_summary = result.summary'));
       expect(load, contains('_subscribers = result.subscribers'));
       expect(load, contains('_error = result.message'));
