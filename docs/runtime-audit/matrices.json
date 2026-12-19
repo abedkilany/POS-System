@@ -202,7 +202,14 @@
       ],
       "oracle": "cash ledger, GL and balances; atomic denial",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-183",
+        "LEG-181",
+        "LEG-182",
+        "LEG-187",
+        "LEG-188",
+        "LEG-189"
+      ]
     },
     {
       "functionId": "SET-016",
@@ -1532,7 +1539,9 @@
       "physicalSources": "PENDING_SOURCE_TRACE",
       "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
       "status": "PLANNED",
-      "caseIds": []
+      "caseIds": [
+        "LEG-190"
+      ]
     },
     {
       "functionId": "RPT-023",
