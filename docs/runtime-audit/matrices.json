@@ -4164,5 +4164,88 @@
         "AUD-UPDATE-AUTO-CHECK"
       ]
     }
+  ],
+  "platformSubscriberAdministration": [
+    {
+      "functionId": "AUX-009",
+      "subject": "Platform subscriber management parent",
+      "variants": [
+        "load/register view",
+        "edit",
+        "delete",
+        "password reset"
+      ],
+      "oracle": "Child source contracts cover the platform subscriber register and administrative actions. External account-control-plane behavior and real mutations remain untested.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUBSCRIBER-REGISTER",
+        "AUD-SUBSCRIBER-EDIT",
+        "AUD-SUBSCRIBER-DELETE",
+        "AUD-SUBSCRIBER-PASSWORD-RESET"
+      ]
+    },
+    {
+      "functionId": "AUX-021",
+      "subject": "Edit subscriber",
+      "variants": [
+        "field defaults",
+        "identifier normalization",
+        "blank/space validation",
+        "nonnegative device limit",
+        "trial date parsing",
+        "update result"
+      ],
+      "oracle": "The edit flow normalizes identifiers, validates required fields and trial dates, submits the complete update payload, and retains errors. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUBSCRIBER-EDIT"
+      ]
+    },
+    {
+      "functionId": "AUX-022",
+      "subject": "Delete subscriber",
+      "variants": [
+        "confirmation cancellation",
+        "platform token",
+        "service error",
+        "success and reload"
+      ],
+      "oracle": "Deletion is dispatched only after confirmation and uses the platform token, with failure/success feedback. No API request is made.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUBSCRIBER-DELETE"
+      ]
+    },
+    {
+      "functionId": "AUX-023",
+      "subject": "Issue subscriber password reset",
+      "variants": [
+        "confirmation cancellation",
+        "trimmed reason",
+        "service error",
+        "reset-code display and copy"
+      ],
+      "oracle": "A reset request uses a confirmed reason and only reveals/copies a returned code on success. Source contract only.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUBSCRIBER-PASSWORD-RESET"
+      ]
+    },
+    {
+      "functionId": "AUX-028",
+      "subject": "View subscriber register and subscription status",
+      "variants": [
+        "role-scoped load",
+        "summary counts",
+        "status filter",
+        "text search",
+        "status and device columns"
+      ],
+      "oracle": "The register shows summary and subscription data and filters by status/text. Source contract only, without live service data.",
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SUBSCRIBER-REGISTER"
+      ]
+    }
   ]
 }
