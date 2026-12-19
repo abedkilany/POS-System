@@ -365,4 +365,53 @@ void main() {
       expect(report.to, to);
     },
   );
+
+  test(
+    'journal entry summary and detail amounts match persisted posting lines',
+    () async {
+      final db = await _openReportDatabase();
+      addTearDown(db.close);
+
+      final cash = await AccountingService.resolveAccountRole('cash');
+      final sales = await AccountingService.resolveAccountRole('sales_revenue');
+      final date = DateTime.utc(2036, 6, 3, 10);
+      await _postReportEntry(
+        date: date,
+        referenceType: 'audit_journal_report',
+        referenceId: 'journal-report-25',
+        lines: [_debit(cash, 25), _credit(sales, 25)],
+      );
+
+      final summaries = await AccountingService.listJournalEntrySummaries(
+        from: date,
+        to: date.add(const Duration(hours: 1)),
+        status: 'posted',
+        search: 'journal-report-25',
+      );
+      expect(summaries, hasLength(1));
+      final summary = summaries.single;
+      expect(summary.referenceId, 'journal-report-25');
+      expect(summary.totalDebit, 25);
+      expect(summary.totalCredit, 25);
+      expect(summary.lineCount, 2);
+
+      final details =
+          await AccountingService.journalEntryDetails(entryId: summary.id);
+      expect(details, hasLength(1));
+      final detail = details.single;
+      expect(detail.referenceId, 'journal-report-25');
+      expect(detail.totalDebit, 25);
+      expect(detail.totalCredit, 25);
+      expect(detail.lines, hasLength(2));
+
+      final cashLine =
+          detail.lines.singleWhere((line) => line.accountId == cash);
+      final salesLine =
+          detail.lines.singleWhere((line) => line.accountId == sales);
+      expect(cashLine.debit, 25);
+      expect(cashLine.credit, 0);
+      expect(salesLine.debit, 0);
+      expect(salesLine.credit, 25);
+    },
+  );
 }
