@@ -813,8 +813,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-TIERS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-014",
@@ -828,8 +830,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-TIERS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-015",
@@ -843,8 +847,11 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-BULK",
+        "AUD-PRICE-GUARD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-016",
@@ -858,8 +865,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-OVERRIDE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-017",
@@ -873,8 +882,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-OVERRIDE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-018",
@@ -888,8 +899,10 @@
       "originalMask": "g????p??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PRICE-TIERS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PRD-019",
@@ -1337,8 +1350,11 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SALE-FAIL",
+        "AUD-SALE-METRIC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-002",
@@ -1414,8 +1430,10 @@
       "originalMask": "qpp?pppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SALE-CANCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-007",
@@ -1431,8 +1449,10 @@
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SALE-RETURN"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-008",
@@ -1797,8 +1817,10 @@
       "originalMask": "gpp?pppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-RECEIVE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-002",
@@ -1857,8 +1879,11 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-RECEIVE",
+        "AUD-PUR-FAIL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-006",
@@ -1874,8 +1899,10 @@
       "originalMask": "qpp?pppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-CANCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-007",
@@ -1938,8 +1965,10 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-GUARD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-011",
@@ -2158,8 +2187,12 @@
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-EXP-ROLE",
+        "AUD-EXP-POST",
+        "AUD-EXP-GUARD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "EXP-005",
@@ -3675,8 +3708,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-REPORT-PERIOD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-002",
@@ -3690,8 +3725,10 @@
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-REPORT-PERIOD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-003",
@@ -3705,8 +3742,10 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-REPORT-PERIOD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-004",
@@ -3750,8 +3789,11 @@
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-REPORT-PERIOD",
+        "AUD-REPORT-REVERSE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-007",
@@ -3968,8 +4010,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SALE-METRIC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "RPT-021",
@@ -6074,8 +6118,10 @@
       "observation": "Daily metrics applies invoice discount per joined item, Dashboard once; 20 minus 2 becomes 16 vs 18 for two lines.",
       "verification": "Two-line discounted sale, same currency/date; compare daily_metrics rebuild/incremental and invoice/Dashboard/profit.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SALE-METRIC"
+      ]
     },
     {
       "id": "R05",
@@ -8256,8 +8302,312 @@
       "caseMapping": "PENDING"
     }
   ],
-  "testCases": [],
-  "phase": "T01_REGISTRY_SEEDED",
+  "testCases": [
+    {
+      "id": "AUD-EXP-ROLE",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "expense role: <alias>; expense category fallback: <category>; explicit subtype takes priority over category fallback",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Role lookup only, aliases and fallback; posting checked separately.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-POST",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "expense posting <role> / <payment>",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Cash, credit and partial posting to default accounts; no custom mapping, UI or concurrency.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-GUARD",
+      "path": "test/runtime_audit_expense_posting_test.dart",
+      "selector": "cash expense without open drawer leaves no financial records; non-posted expense <status> has no financial effects; non-positive expense <amount> has no financial effects",
+      "functionIds": [
+        "EXP-004"
+      ],
+      "riskIds": [],
+      "scope": "Service guard and persisted effects.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BAT-PREVIEW",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "batch preview qty=<quantity> allow=<allow>",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Batch valuation service only; does not establish settings or UI coverage.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "INV-003"
+      ]
+    },
+    {
+      "id": "AUD-BAT-RESTORE",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "exact stock allocation and restoration allow=<allow>",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Batch restoration primitive only; sale return workflow covered separately.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "SAL-007"
+      ]
+    },
+    {
+      "id": "AUD-BAT-DENY",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "denied shortage rolls back all earlier batch consumption",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Explicit service argument; actual setting persistence remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "SET-014"
+      ]
+    },
+    {
+      "id": "AUD-BAT-ALLOW",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "allowed shortage tracks deficit and incoming stock settles it first",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Explicit service argument; actual setting persistence remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "SET-014"
+      ]
+    },
+    {
+      "id": "AUD-BAT-TRANSFER",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "transfer requires physical stock even when negative sales are allowed",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Physical shortage rejection at transfer service boundary; function association needs review.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": []
+    },
+    {
+      "id": "AUD-BAT-EXPIRY",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "expiry allocation follows expiry date and excludes expired stock",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Expiry allocation service only; function association needs review.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "INV-029"
+      ]
+    },
+    {
+      "id": "AUD-BAT-RETRY",
+      "path": "test/runtime_audit_unified_batch_test.dart",
+      "selector": "duplicate purchase line does not duplicate stock; failed outer transaction rolls back allocation",
+      "functionIds": [],
+      "riskIds": [],
+      "scope": "Batch primitive idempotency and rollback, not receipt orchestration.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "candidateFunctionIds": [
+        "PUR-005"
+      ]
+    },
+    {
+      "id": "AUD-PRICE-TIERS",
+      "path": "test/runtime_audit_pricing_test.dart",
+      "selector": "retail and wholesale prices remain independent and retain history",
+      "functionIds": [
+        "PRD-013",
+        "PRD-014",
+        "PRD-018"
+      ],
+      "riskIds": [],
+      "scope": "Three list values and history; no price-list UI.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRICE-BULK",
+      "path": "test/runtime_audit_pricing_test.dart",
+      "selector": "bulk adjustment deduplicates IDs and preserves other price lists",
+      "functionIds": [
+        "PRD-015"
+      ],
+      "riskIds": [],
+      "scope": "Decrease and deduplication; increase and rounding boundaries remain.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRICE-GUARD",
+      "path": "test/runtime_audit_pricing_test.dart",
+      "selector": "invalid bulk changes do not alter prices or history",
+      "functionIds": [
+        "PRD-015"
+      ],
+      "riskIds": [],
+      "scope": "Invalid percentage and list guards.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PRICE-OVERRIDE",
+      "path": "test/runtime_audit_pricing_test.dart",
+      "selector": "currency overrides are isolated and removal deactivates the override",
+      "functionIds": [
+        "PRD-016",
+        "PRD-017"
+      ],
+      "riskIds": [],
+      "scope": "Fixed currency override; conversion and UI remain.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-RETURN",
+      "path": "test/runtime_audit_sale_lifecycle_test.dart",
+      "selector": "partial returns restore original cost and reject excess quantity",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "scope": "Partial and full remaining quantities, persisted stock and ledger balance.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-CANCEL",
+      "path": "test/runtime_audit_sale_lifecycle_test.dart",
+      "selector": "cancel sale restores stock once and retains journal reversal history",
+      "functionIds": [
+        "SAL-006"
+      ],
+      "riskIds": [],
+      "scope": "Credit sale cancellation and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-FAIL",
+      "path": "test/runtime_audit_sale_lifecycle_test.dart",
+      "selector": "failed sale journal rolls back stock and document writes",
+      "functionIds": [
+        "SAL-001"
+      ],
+      "riskIds": [],
+      "scope": "Injected journal failure and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-METRIC",
+      "path": "test/runtime_audit_sale_lifecycle_test.dart",
+      "selector": "daily metrics apply an invoice discount once across multiple lines (R04)",
+      "functionIds": [
+        "SAL-001",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R04"
+      ],
+      "scope": "SQLite daily metrics and dashboard snapshot; suspected R04 defect remains unverified.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RECEIVE",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "draft does not affect stock or ledger until received",
+      "functionIds": [
+        "PUR-001",
+        "PUR-005"
+      ],
+      "riskIds": [],
+      "scope": "Draft to receipt and repeat receipt.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-CANCEL",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "cancelled received purchase reverses physical quantity once",
+      "functionIds": [
+        "PUR-006"
+      ],
+      "riskIds": [],
+      "scope": "Credit purchase cancellation and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-GUARD",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "purchase return cannot remove units already sold",
+      "functionIds": [
+        "PUR-010"
+      ],
+      "riskIds": [],
+      "scope": "Reject full return of partially consumed stock.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-FAIL",
+      "path": "test/runtime_audit_purchase_lifecycle_test.dart",
+      "selector": "receipt journal failure leaves draft and stock unchanged",
+      "functionIds": [
+        "PUR-005"
+      ],
+      "riskIds": [],
+      "scope": "Receipt posting failure only; initial payment failure remains untested.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-PERIOD",
+      "path": "test/runtime_audit_financial_reports_test.dart",
+      "selector": "financial statements reconcile by account and period",
+      "functionIds": [
+        "RPT-001",
+        "RPT-002",
+        "RPT-003",
+        "RPT-006"
+      ],
+      "riskIds": [],
+      "scope": "Period filters, opening balance, account totals, income and balance sheet.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-REPORT-REVERSE",
+      "path": "test/runtime_audit_financial_reports_test.dart",
+      "selector": "reversal preserves source and offsets the original account amounts",
+      "functionIds": [
+        "RPT-006"
+      ],
+      "riskIds": [],
+      "scope": "Journal reversal primitive and retry.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "phase": "T01c_IN_PROGRESS",
   "acceptance": "OPEN",
   "execution": "NOT_RUN"
 }
