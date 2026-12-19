@@ -5180,8 +5180,13 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-134",
+        "LEG-509",
+        "LEG-510",
+        "AUD-SYNC-RETRY-AUTO"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-018",
@@ -5353,8 +5358,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-LOCAL-SETTINGS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-028",
@@ -5370,8 +5377,13 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-130",
+        "LEG-362",
+        "LEG-364",
+        "AUD-BACKUP-LOCAL-NOW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-029",
@@ -5387,8 +5399,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-DRIVE-SETTINGS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-030",
@@ -5404,8 +5418,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-DRIVE-CONNECT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-031",
@@ -5421,8 +5437,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-DRIVE-DISCONNECT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-032",
@@ -5438,8 +5456,12 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-362",
+        "LEG-364",
+        "AUD-BACKUP-DRIVE-NOW"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-033",
@@ -5455,8 +5477,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-DRIVE-DOWNLOAD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-034",
@@ -5579,8 +5603,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-GOOGLE-CREDENTIALS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-042",
@@ -5596,8 +5622,10 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-BACKUP-DRIVE-LINK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-043",
@@ -13211,11 +13239,14 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_05.dart",
       "selector": "exports, validates, encrypts, decrypts, imports, and summarizes backups",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-028"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppStore backup test covers export, validation, encryption, decryption, import, and summary behavior. It does not exercise the local automatic-backup scheduler, archive creation, or filesystem."
     },
     {
       "id": "LEG-131",
@@ -13261,11 +13292,14 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_05.dart",
       "selector": "marks queue rows in progress, failed, retrying, item failed, and synced",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-017"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "AppStore queue-transition test covers in-progress, failed, retry, item-failed, and acknowledged states. It does not test the auto-sync timer or retry backoff."
     },
     {
       "id": "LEG-135",
@@ -16355,11 +16389,15 @@
       "path": "test/phase4_5_6_security_contract_test.dart",
       "definitionPath": "test/phase4_5_6_security_contract_test.dart",
       "selector": "manual and automatic backups use encrypted export paths",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-028",
+        "SYS-032"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract declaration verifies local and Google Drive backup services use encrypted export paths. It does not execute local archive creation or a remote Drive upload."
     },
     {
       "id": "LEG-363",
@@ -16382,11 +16420,15 @@
       "path": "test/phase4_5_6_security_contract_test.dart",
       "definitionPath": "test/phase4_5_6_security_contract_test.dart",
       "selector": "backup payload excludes device secrets from scalar snapshot",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-028",
+        "SYS-032"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Source-contract declaration verifies device secrets are excluded from backup payload entries. It does not create or inspect a downloaded archive."
     },
     {
       "id": "LEG-365",
@@ -18285,11 +18327,14 @@
       "path": "test/sync_and_permissions_test.dart",
       "definitionPath": "test/sync_and_permissions_test.dart",
       "selector": "failed item is pending but waits until retry date",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-017"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SyncQueueItem test checks that a failed queue entry remains pending but is not ready before nextRetryAt. It does not invoke the auto-sync controller."
     },
     {
       "id": "LEG-510",
@@ -18297,11 +18342,14 @@
       "path": "test/sync_and_permissions_test.dart",
       "definitionPath": "test/sync_and_permissions_test.dart",
       "selector": "failed item becomes ready after retry date",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-017"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "SyncQueueItem test checks readiness after nextRetryAt has passed. It does not invoke a timer or transport retry."
     },
     {
       "id": "LEG-511",
@@ -19686,6 +19734,136 @@
       ],
       "riskIds": [],
       "scope": "Settings source contract checks permission, Direct plan gate, Host/Client identity transport selection, required LAN/Direct configuration, persistence, and active-transport update. Settings widget interaction and restart persistence remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-RETRY-AUTO",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "automatic sync retries eligible failed work and recovers stale queue entries",
+      "functionIds": [
+        "SYS-017"
+      ],
+      "riskIds": [],
+      "scope": "Controller source contract verifies stale queue recovery, retry eligibility, and automatic LAN/Direct sync dispatch. LEG-134/509/510 cover AppStore queue transitions and retry-date readiness. Timer behavior, backoff timing, and a live transport are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-LOCAL-SETTINGS",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "automatic local-backup settings preserve schedule values and remain unavailable on clients",
+      "functionIds": [
+        "SYS-027"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies trimmed path, positive daily/weekly/monthly counts with defaults, persisted settings, save feedback, and Client disablement. Widget interaction and backup scheduling are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-LOCAL-NOW",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "manual local backup saves changed settings before creating a backup",
+      "functionIds": [
+        "SYS-028"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies pending changes are saved before local backup creation, settings are reloaded, and success/failure is surfaced. LEG-130/362/364 cover backup serialization, encryption, and secret exclusion. No archive or filesystem is created.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-SETTINGS",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "Google Drive backup settings save credentials, folder, schedule, and enabled state",
+      "functionIds": [
+        "SYS-029"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies credentials, folder ID, backup retention counts, enabled state, persistence, and Client/disconnected gating. Settings interaction and remote Drive access remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-CONNECT",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "Google Drive connection saves pending settings and reports connection failure",
+      "functionIds": [
+        "SYS-030"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies pending settings are saved before the configured server connection call and success/failure feedback. OAuth exchange and remote account state are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-DISCONNECT",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "Google Drive disconnect clears authorization and reloads settings",
+      "functionIds": [
+        "SYS-031"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies disconnect service call, settings reload, and user feedback. Secure-token deletion and remote revocation are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-NOW",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "manual Google Drive backup saves pending settings and uploads with a manual reason",
+      "functionIds": [
+        "SYS-032"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies pending settings are saved, Drive settings are loaded, manual backup service is called, result is surfaced, and settings refresh. LEG-362/364 cover encryption and secret exclusion. No remote upload is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-DOWNLOAD",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "Drive backup download handles empty lists, selection cancellation, and binary output",
+      "functionIds": [
+        "SYS-033"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies list-empty handling, selected-file cancellation, Drive download call, binary-file output, and success/failure feedback. File bytes, remote API, and operating-system save dialog are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-GOOGLE-CREDENTIALS",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "Google credentials import accepts installed or web clients and rejects missing credentials",
+      "functionIds": [
+        "SYS-041"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies JSON selection, installed/web credential sections, required client ID, optional secret, settings save, and invalid/empty-file messages. File-picker interaction and credential connection are not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-DRIVE-LINK",
+      "path": "test/runtime_audit_backup_sync_test.dart",
+      "selector": "copying the Drive backup folder requires a folder ID and copies its URL",
+      "functionIds": [
+        "SYS-042"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies empty folder IDs are ignored and the expected Drive folder URL is sent to the clipboard. Clipboard behavior and user interaction are not executed.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
