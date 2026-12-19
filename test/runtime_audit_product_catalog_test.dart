@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/catalog_item.dart';
+import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/supplier_product_price.dart';
 
@@ -368,6 +369,8 @@ void main() {
         await store.commerce.createPurchase(
           supplierId: 'supplier-cost-a',
           supplierName: 'Supplier Cost A',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
           items: const [
             PurchaseItem(
               productId: 'purchase-insight-product',
@@ -380,6 +383,8 @@ void main() {
         await store.commerce.createPurchase(
           supplierId: 'supplier-cost-b',
           supplierName: 'Supplier Cost B',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
           items: const [
             PurchaseItem(
               productId: 'purchase-insight-product',
