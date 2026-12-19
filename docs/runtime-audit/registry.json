@@ -312,7 +312,8 @@
         "AUD-POLICY-DENY",
         "AUD-POLICY-ALLOW",
         "AUD-PERM-DENY",
-        "AUD-PERM-ALLOW"
+        "AUD-PERM-ALLOW",
+        "AUD-POLICY-DENY-ATOMIC"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -955,7 +956,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-PRICE-TIERS",
-        "LEG-099"
+        "LEG-099",
+        "AUD-SALE-PRICE-LIST"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -975,7 +977,8 @@
         "AUD-PRICE-TIERS",
         "AUD-PERM-DENY",
         "AUD-PERM-ALLOW",
-        "AUD-PERM-OVERRIDE"
+        "AUD-PERM-OVERRIDE",
+        "AUD-SALE-PRICE-LIST"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1606,7 +1609,9 @@
         "LEG-345",
         "LEG-346",
         "LEG-313",
-        "AUD-SALE-COST-LAYERS"
+        "AUD-SALE-COST-LAYERS",
+        "AUD-POLICY-DENY-ATOMIC",
+        "AUD-SALE-PRICE-LIST"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4458,7 +4463,8 @@
         "LEG-040",
         "LEG-057",
         "LEG-060",
-        "LEG-070"
+        "LEG-070",
+        "AUD-REPORT-FINANCIAL-LINEAGE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4479,7 +4485,8 @@
         "LEG-040",
         "LEG-057",
         "LEG-061",
-        "LEG-070"
+        "LEG-070",
+        "AUD-REPORT-FINANCIAL-LINEAGE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4500,7 +4507,8 @@
         "LEG-040",
         "LEG-057",
         "LEG-062",
-        "LEG-070"
+        "LEG-070",
+        "AUD-REPORT-FINANCIAL-LINEAGE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4519,7 +4527,8 @@
       "caseIds": [
         "LEG-057",
         "LEG-063",
-        "LEG-070"
+        "LEG-070",
+        "AUD-CASHFLOW-RECONCILIATION"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4536,7 +4545,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-057"
+        "LEG-057",
+        "AUD-TAX-REPORT-PERIOD"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4559,7 +4569,8 @@
         "LEG-059",
         "LEG-070",
         "LEG-080",
-        "LEG-039"
+        "LEG-039",
+        "AUD-REPORT-FINANCIAL-LINEAGE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4581,7 +4592,8 @@
         "LEG-065",
         "LEG-067",
         "LEG-068",
-        "LEG-071"
+        "LEG-071",
+        "AUD-JOURNAL-REPORT-LINEAGE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4683,7 +4695,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-042"
+        "LEG-042",
+        "AUD-RPT-INVENTORY-CLASSIFICATION"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4700,7 +4713,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-RPT-MANUFACTURING"
+        "AUD-RPT-MANUFACTURING",
+        "AUD-RPT-MANUFACTURING-DETAILS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4717,7 +4731,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-RPT-MANUFACTURING"
+        "AUD-RPT-MANUFACTURING",
+        "AUD-RPT-MANUFACTURING-DETAILS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4734,7 +4749,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-018"
+        "LEG-018",
+        "AUD-INV-COUNT-REPORT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4753,7 +4769,10 @@
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-073"
+        "LEG-073",
+        "AUD-SALE-METRIC",
+        "LEG-489",
+        "AUD-REPORT-DISCOUNT-ONCE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4814,7 +4833,9 @@
         "LEG-076",
         "LEG-472",
         "LEG-234",
-        "LEG-235"
+        "LEG-235",
+        "LEG-488",
+        "AUD-REPORT-DISCOUNT-ONCE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4852,7 +4873,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-190"
+        "LEG-190",
+        "AUD-RPT-OPEN-DRAWER-ARITHMETIC"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4871,7 +4893,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-RPT-CHART"
+        "AUD-RPT-CHART",
+        "AUD-RPT-CHART-WIDGET"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5554,7 +5577,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-DB-SQL-WRITE",
-        "AUD-DB-SQL-VALIDATE"
+        "AUD-DB-SQL-VALIDATE",
+        "LEG-368"
       ],
       "status": "PARTIAL_WRITTEN"
     },
