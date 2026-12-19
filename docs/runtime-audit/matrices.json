@@ -1,1 +1,1854 @@
-{"schemaVersion":1,"baseline":"02b8cef554d2caf26b485b6813e366963d97ee49","settings":[{"functionId":"SET-001","subject":"Identity provisioning","variants":["new store","recover existing","missing identity","failed bootstrap","restart"],"oracle":"identity and owner binding; store isolation","status":"PLANNED","caseIds":["LEG-139"]},{"functionId":"SET-002","subject":"Store profile","variants":["valid","invalid","edit after posted documents","restart"],"oracle":"settings persistence; historical documents unchanged","status":"PLANNED","caseIds":[]},{"functionId":"SET-003","subject":"Organization branch edit","variants":["rename","duplicate","historical documents","store scope"],"oracle":"identity/reference and history consistency","status":"PLANNED","caseIds":[]},{"functionId":"SET-004","subject":"Legal details","variants":["empty/valid/invalid","old invoice after edit"],"oracle":"frozen document fields","status":"PLANNED","caseIds":[]},{"functionId":"SET-005","subject":"Branding","variants":["add/replace/remove logo","old invoice","restart"],"oracle":"historical logo and output","status":"PLANNED","caseIds":[]},{"functionId":"SET-006","subject":"Currency","variants":["base","enabled/disabled","historical","mixed currency"],"oracle":"currency basis and rounded amounts","status":"PLANNED","caseIds":[]},{"functionId":"SET-007","subject":"Exchange rate","variants":["positive","invalid/zero","change after posting","return"],"oracle":"frozen transaction rate and base currency","status":"PLANNED","caseIds":[]},{"functionId":"SET-008","subject":"Numbering","variants":["sequence","concurrent devices","duplicate","reset/period boundary"],"oracle":"unique references and durable counter","status":"PLANNED","caseIds":[]},{"functionId":"SET-009","subject":"Device name","variants":["valid","empty","rename connected device","restart"],"oracle":"identity stable; local/remote projection","status":"PLANNED","caseIds":[]},{"functionId":"SET-010","subject":"Language","variants":["English","Arabic RTL","restart"],"oracle":"labels, navigation, persisted locale","status":"PLANNED","caseIds":[]},{"functionId":"SET-011","subject":"Theme","variants":["light","dark","system","restart"],"oracle":"appearance and persisted preference","status":"PLANNED","caseIds":[]},{"functionId":"SET-012","subject":"Printer/document output","variants":["available/unavailable printer","PDF","cancel","failure","historical invoice"],"oracle":"content totals, spool status, no unintended write","status":"PLANNED","caseIds":[]},{"functionId":"SET-013","subject":"Keyboard shortcuts","variants":["valid","duplicate","conflict","unavailable action","restart"],"oracle":"dispatch and persisted binding","status":"PLANNED","caseIds":[]},{"functionId":"SET-014","subject":"Negative stock","variants":["DENY","ALLOW","exact/insufficient/no stock","later receipt","policy switch"],"oracle":"warehouse/batch/deficit/COGS/GL/returns","status":"PLANNED","caseIds":["AUD-POLICY-DENY","AUD-POLICY-ALLOW","AUD-PERM-DENY","AUD-PERM-ALLOW"]},{"functionId":"SET-015","subject":"Negative cash","variants":["DENY","ALLOW","exact/insufficient cash","policy switch"],"oracle":"cash ledger, GL and balances; atomic denial","status":"PLANNED","caseIds":[]},{"functionId":"SET-016","subject":"Link drawer","variants":["valid","unauthorized","wrong store","open/closed session","restart"],"oracle":"device/drawer relation and cash routing","status":"PLANNED","caseIds":[]},{"functionId":"SET-017","subject":"Unlink drawer","variants":["valid","active shift","denied","restart"],"oracle":"relation and no orphan cash movement","status":"PLANNED","caseIds":[]},{"functionId":"SET-018","subject":"Barcode feedback","variants":["enabled","disabled","unavailable audio","restart"],"oracle":"feedback and no unrelated effect","status":"PLANNED","caseIds":[]},{"functionId":"SET-019","subject":"Reset shortcuts","variants":["custom before reset","cancel","default","restart"],"oracle":"default map and no unrelated setting loss","status":"PLANNED","caseIds":[]},{"functionId":"SET-020","subject":"Create organization branch","variants":["valid","duplicate","denied","cross-branch visibility"],"oracle":"unique branch and scope","status":"PLANNED","caseIds":[]},{"functionId":"SET-021","subject":"Test barcode feedback","variants":["enabled","disabled","playback failure"],"oracle":"actual Windows output, no unintended mutation","status":"PLANNED","caseIds":[]},{"functionId":"SET-022","subject":"Financial defaults","variants":["supported currency/account/payment/rounding values","invalid","change after posting"],"oracle":"future routing and immutable historic values","status":"PLANNED","caseIds":[]},{"functionId":"INV-003","subject":"Costing method (component, not independent)","variants":["Unified Batch fixed","legacy costing labels","attempts to change","upgrade"],"oracle":"no unsupported active method; actual batch cost","status":"PLANNED","caseIds":["AUD-POLICY-COST","LEG-231"]},{"functionId":"INV-034","subject":"Costing status/history","variants":["fresh store","historical rows","restart","after receipt"],"oracle":"fixed active method and accurate history","status":"PLANNED","caseIds":[]},{"functionId":"PRD-013","subject":"Retail/default price","variants":["new","change","zero","invalid","historical document"],"oracle":"price resolution and frozen sale price","status":"PLANNED","caseIds":["AUD-PRICE-TIERS","LEG-099"]},{"functionId":"PRD-014","subject":"Price list/wholesale","variants":["assigned","missing price","fallback","change after posting"],"oracle":"resolved list precedence; policy to confirm","status":"PLANNED","caseIds":["AUD-PRICE-TIERS","AUD-PERM-DENY","AUD-PERM-ALLOW","AUD-PERM-OVERRIDE"]},{"functionId":"PRD-015","subject":"Bulk pricing","variants":["increase/decrease","rounding","mixed currency","failure"],"oracle":"all intended rows, no unrelated changes","status":"PLANNED","caseIds":["AUD-PRICE-BULK","AUD-PRICE-GUARD"]},{"functionId":"PRD-016","subject":"Currency price override","variants":["present","absent","change","exchange-rate interaction"],"oracle":"override precedence and base conversion","status":"PLANNED","caseIds":["AUD-PRICE-OVERRIDE"]},{"functionId":"PRD-017","subject":"Remove currency override","variants":["exists/missing","fallback","restart"],"oracle":"correct fallback; history preserved","status":"PLANNED","caseIds":["AUD-PRICE-OVERRIDE"]},{"functionId":"PRD-020","subject":"Supplier price","variants":["new","update","unit/currency","receipt"],"oracle":"quoted vs actual purchase cost","status":"PLANNED","caseIds":[]},{"functionId":"PRD-026","subject":"Extra sale unit","variants":["valid conversion","invalid","barcode/list price","fractional qty"],"oracle":"base quantity and revenue/COGS","status":"PLANNED","caseIds":[]},{"functionId":"PRD-027","subject":"Remove sale unit","variants":["unused/used","held cart","posted invoice"],"oracle":"history preserved and correct guard","status":"PLANNED","caseIds":[]},{"functionId":"ACC-005","subject":"Account roles","variants":["valid","wrong account type","used role remap","disabled account"],"oracle":"actual account IDs and historical mappings","status":"PLANNED","caseIds":["LEG-036","LEG-058","LEG-069","LEG-019","LEG-020","LEG-021","LEG-022","LEG-023"]},{"functionId":"ACC-016","subject":"Tax configuration","variants":["zero/exempt/standard","inclusive","mixed","edit after posting"],"oracle":"frozen tax, tax ledger and reports","status":"PLANNED","caseIds":["LEG-034"]},{"functionId":"SYS-040","subject":"Synchronization configuration","variants":["standalone","LAN","Direct","host/client","invalid","switching"],"oracle":"scope, transport, durability and isolation","status":"PLANNED","caseIds":[]}],"lifecycle":[{"family":"sales","functionIds":["SAL-001","SAL-002","SAL-003","SAL-004","SAL-005","SAL-006","SAL-007","SAL-008","SAL-009","SAL-010","SAL-011","SAL-015","SAL-016","SAL-017","SAL-018"],"states":"cart, hold/restore, line quantity/removal, post cash/credit/partial, edit posted, partial/full/repeated return, cancel return/invoice, refund, denied destructive removal","oracle":"document versions, stock/deficit, cost, AR, cash, tax, journal, report, outbox","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["AUD-SALE-FAIL","AUD-SALE-METRIC","AUD-POLICY-DENY","AUD-POLICY-ALLOW","AUD-PERM-DENY","LEG-104","LEG-116","LEG-469","LEG-470","LEG-471","AUD-SAL-EDIT-REMOVE","AUD-SAL-EDIT-VALIDATION","AUD-SAL-EDIT-GUARDS","LEG-464","LEG-465","LEG-466","AUD-SALE-CANCEL","AUD-CASH-REFUND","AUD-DLV-CANCEL-GUARD","LEG-105","LEG-111","LEG-115","AUD-SALE-RETURN","LEG-106","LEG-108","LEG-109","LEG-112","LEG-107","AUD-CASH-PARTIAL","AUD-CASH-FULL","LEG-458","LEG-459","LEG-460","LEG-041","LEG-382","LEG-077","LEG-046"]},{"family":"purchases","functionIds":["PUR-001","PUR-002","PUR-003","PUR-004","PUR-005","PUR-006","PUR-007","PUR-008","PUR-009","PUR-010","PUR-011","PUR-012","PUR-015","PUR-016","PUR-017","PUR-018","PUR-019","PUR-020"],"states":"draft add/edit/remove/duplicate, receive, edit received, partial/full return, cancel, settle/refund, consumed-batch guard","oracle":"AP, inventory, VAT, journals, cash, versions, sync","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["AUD-PUR-RECEIVE","LEG-122","LEG-129","LEG-442","LEG-443","LEG-444","LEG-445","AUD-POLICY-ALLOW","LEG-123","LEG-126","AUD-PUR-FAIL","LEG-113","AUD-PUR-CANCEL","LEG-124","AUD-PUR-GUARD","LEG-110","LEG-114","LEG-125","LEG-117","LEG-118","LEG-119","LEG-121","LEG-171","LEG-041","LEG-048","LEG-382","LEG-128","LEG-078","LEG-047"]},{"family":"expenses","functionIds":["EXP-001","EXP-002","EXP-003","EXP-004","EXP-005","EXP-006","EXP-007","EXP-008","EXP-009","EXP-012","EXP-013","EXP-014","EXP-015","EXP-016","EXP-017","EXP-018"],"states":"draft, post/unpaid/cash/partial, bulk, edit, cancel, settle/refund, type/category CRUD, used/unused","oracle":"mapped expense account, payable, cash, ledger, reversals, reports","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-103","AUD-EXP-ROLE","AUD-EXP-POST","AUD-EXP-GUARD","LEG-092","LEG-383","LEG-384","LEG-385","LEG-036","LEG-093","LEG-047","LEG-190","LEG-196"]},{"family":"cash","functionIds":["CSH-001","CSH-002","CSH-003","CSH-004","CSH-005","CSH-006","CSH-007"],"states":"open/fund, deposit/withdraw, transfers, close shortage/overage, reverse, repeat/deny","oracle":"drawer/session, immutable cash ledger, GL, balances","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-105","LEG-124","LEG-074","LEG-185","LEG-186","LEG-187","LEG-188","LEG-191","LEG-192","LEG-193","LEG-194","LEG-195","LEG-190","LEG-196","LEG-189"]},{"family":"inventory","functionIds":["INV-004","INV-005","INV-006","INV-007","INV-008","INV-009","INV-010","INV-012","INV-013","INV-014","INV-015","INV-016","INV-017","INV-018","INV-019","INV-020","INV-030","INV-031","INV-032"],"states":"adjust, expiry, waste, count/approve/reverse/cancel, transfers and line lifecycle","oracle":"warehouse, exact batch/deficit, movement, valuation, GL","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-099","LEG-122","LEG-126","LEG-029","LEG-028","LEG-172","LEG-027","LEG-568","LEG-382","LEG-128","LEG-091","LEG-377","LEG-378","LEG-379","LEG-376"]},{"family":"manufacturing","functionIds":["MFG-001","MFG-002","MFG-003","MFG-004","MFG-005","MFG-006","MFG-007","MFG-008","MFG-009","MFG-010","MFG-014","MFG-015"],"states":"BOM, open order, component changes, actual output/waste, completion/edit/reversal","oracle":"raw/WIP/finished/waste, cost and batch trace, GL","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-043","LEG-044","LEG-045","LEG-265","LEG-038","LEG-381","LEG-373","LEG-374","LEG-375","LEG-380","LEG-041","LEG-049","LEG-382","LEG-410","LEG-039","LEG-046"]},{"family":"quotation_delivery","functionIds":["QUO-001","QUO-002","QUO-003","QUO-004","QUO-005","QUO-006","DLV-001","DLV-002","DLV-003","DLV-004"],"states":"create/edit, conversion, status, repeat/deny, route-specific cancellation","oracle":"references, source document state, resulting sale effects once","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["AUD-QUO-VALIDATE","AUD-QUO-CREATE","AUD-QUO-DELETE","AUD-DLV-LIFECYCLE","AUD-DLV-CANCEL-GUARD"]},{"family":"parties","functionIds":["CUS-001","CUS-002","CUS-003","CUS-004","CUS-005","CUS-006","CUS-007","CUS-008","SUP-001","SUP-002","SUP-003","SUP-004","SUP-005","SUP-006"],"states":"master, balances, settlements, reversal, duplicate, deletion guards","oracle":"subledger, GL control, allocation, currency, cash","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-103","LEG-120","LEG-037","LEG-056","LEG-064","LEG-080","LEG-082","LEG-005","LEG-006","LEG-083"]},{"family":"accounting","functionIds":["ACC-001","ACC-002","ACC-003","ACC-004","ACC-005","ACC-006","ACC-007","ACC-008","ACC-009","ACC-010","ACC-011","ACC-012","ACC-013","ACC-014","ACC-015","ACC-016","ACC-017","ACC-018","ACC-019","ACC-020","ACC-021","ACC-022"],"states":"chart/roles, manual journals, open/close periods, cheques, fixed assets/depreciation","oracle":"account mapping, balance, period, exact history, GL","status":"PLANNED","policy":"Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.","caseIds":["LEG-036","LEG-034","LEG-058","LEG-069","LEG-019","LEG-020","LEG-021","LEG-022","LEG-023"]}],"accounting":[{"id":"AP-01","functionIds":["SAL-001"],"subject":"Cash/credit sale","expectedRoles":"Cash/AR or settlement clearing per approved flow; revenue; output VAT if applicable; COGS and inventory for tracked stock","oracle":"Quantity and frozen batch cost; exact line discount/tax; separate receipt when applicable","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-SALE-FAIL","AUD-SALE-METRIC","AUD-POLICY-DENY","AUD-POLICY-ALLOW","AUD-PERM-DENY","LEG-104","LEG-116","LEG-469","LEG-470","LEG-471","LEG-041","LEG-382"]},{"id":"AP-02","functionIds":["SAL-005","SAL-006","SAL-007","SAL-008","SAL-010"],"subject":"Sale edit/cancel/return","expectedRoles":"Reverse or adjust original revenue/tax/AR/COGS/inventory according to permitted transition","oracle":"Historical source cost and tax; no duplicate reversal; no unsupported stock restoration","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-SAL-EDIT-REMOVE","AUD-SAL-EDIT-VALIDATION","AUD-SAL-EDIT-GUARDS","LEG-464","LEG-465","LEG-466","AUD-SALE-CANCEL","AUD-CASH-REFUND","AUD-DLV-CANCEL-GUARD","LEG-104","LEG-105","LEG-111","LEG-115","AUD-SALE-RETURN","LEG-106","LEG-108","LEG-109","LEG-112","LEG-107","LEG-077","LEG-046","LEG-382"]},{"id":"AP-03","functionIds":["SAL-009","SAL-011","CUS-004"],"subject":"Customer receipt/refund","expectedRoles":"Cash/other payment account, AR or customer credit, discount roles as applicable","oracle":"Allocation entitlement; split/overpayment/refund","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-CASH-PARTIAL","AUD-CASH-FULL","LEG-105","AUD-CASH-REFUND","LEG-120","LEG-037"]},{"id":"AP-04","functionIds":["PUR-004","PUR-005","PUR-020"],"subject":"Purchase receipt/edit","expectedRoles":"Inventory or applicable expense, input VAT, AP or payment clearing","oracle":"Batch cost; received state; paid vs unpaid","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-POLICY-ALLOW","LEG-122","LEG-123","LEG-126","LEG-129","AUD-PUR-RECEIVE","AUD-PUR-FAIL","LEG-113","LEG-117","LEG-118","LEG-119","LEG-121","LEG-171","LEG-041","LEG-048","LEG-382","LEG-128","LEG-047"]},{"id":"AP-05","functionIds":["PUR-006","PUR-007","PUR-008","PUR-010"],"subject":"Purchase reversal/return","expectedRoles":"Reverse original inventory/expense, input VAT, AP per applicable scope","oracle":"Consumed batch guard; gross/net tax; historical amounts","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-PUR-CANCEL","LEG-122","LEG-124","AUD-PUR-GUARD","LEG-110","LEG-114","LEG-125","LEG-078"]},{"id":"AP-06","functionIds":["PUR-009","PUR-011","PUR-012","SUP-004"],"subject":"Supplier payment/refund","expectedRoles":"AP, cash or other payment account, discounts/credit as applicable","oracle":"Allocations and cash direction; no duplicate","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-124","LEG-037"]},{"id":"AP-07","functionIds":["EXP-004","EXP-005","EXP-006","EXP-007","EXP-008","EXP-009"],"subject":"Expense lifecycle","expectedRoles":"Configured expense type account; cash/AP/other payment account; applicable tax; reversal","oracle":"Each category/type and method; exact account ID; split and refund","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["AUD-EXP-ROLE","AUD-EXP-POST","AUD-EXP-GUARD","LEG-103","LEG-092","LEG-383","LEG-384","LEG-385","LEG-036","LEG-093","LEG-190","LEG-196"]},{"id":"AP-08","functionIds":["CSH-001","CSH-002","CSH-003","CSH-004","CSH-005","CSH-006","CSH-007"],"subject":"Cash operations","expectedRoles":"Configured drawer/vault/bank/offset, shortage/overage/expense roles","oracle":"Paired legs, shift status, ledger vs GL","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-105","LEG-124","LEG-074","LEG-185","LEG-186","LEG-187","LEG-188","LEG-191","LEG-192","LEG-193","LEG-194","LEG-195","LEG-190","LEG-196","LEG-189"]},{"id":"AP-09","functionIds":["INV-004","INV-005","INV-006","INV-007","INV-009","INV-010","INV-015","INV-016"],"subject":"Stock adjustments and count","expectedRoles":"Inventory and approved variance/waste roles","oracle":"Batch carrying value and sign; exact reversals","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-099","LEG-122","LEG-126","LEG-029","LEG-028","LEG-027","LEG-172","LEG-568","LEG-382","LEG-091"]},{"id":"AP-10","functionIds":["INV-018","INV-019","INV-020"],"subject":"Warehouse transfer","expectedRoles":"Inventory classification movement only if policy requires GL","oracle":"Quantity and carrying value conserved; no invented income/expense","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-377","LEG-378","LEG-379","LEG-376","LEG-382"]},{"id":"AP-11","functionIds":["MFG-008","MFG-009","MFG-010"],"subject":"Manufacturing lifecycle","expectedRoles":"Raw materials/WIP/finished goods/waste/variance as configured","oracle":"Input/output cost conservation; overhead and waste policy; reverse history","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-373","LEG-374","LEG-375","LEG-380","LEG-038","LEG-041","LEG-049","LEG-382","LEG-410","LEG-039","LEG-046"]},{"id":"AP-12","functionIds":["ACC-006","ACC-007","ACC-014"],"subject":"Manual journal/period","expectedRoles":"User-selected valid posting accounts; debit equals credit; closed period guard","oracle":"No unauthorized operational-cash inconsistency; reversal history","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":[]},{"id":"AP-13","functionIds":["ACC-017","ACC-018","ACC-019"],"subject":"Fixed assets/depreciation","expectedRoles":"Fixed asset/cash/AP; depreciation expense/accumulated depreciation","oracle":"Acquisition, dates, partial period, idempotency","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":[]},{"id":"AP-14","functionIds":["ACC-011","ACC-012","ACC-013"],"subject":"Cheque lifecycle","expectedRoles":"Instrument/clearing accounts according to approved policy","oracle":"Do not invent posting on status-only action; resolve policy first","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":[]},{"id":"AP-15","functionIds":["ACC-005","ACC-003","ACC-002"],"subject":"Role/account history","expectedRoles":"Expected role mapping and historical account identities","oracle":"Change after posting; historical statements retain correct classifications","exactAccountIds":"PENDING_PER_FIXTURE","policy":"PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW","status":"PLANNED","caseIds":["LEG-036","LEG-058","LEG-069","LEG-019","LEG-020","LEG-021","LEG-022","LEG-023"]}],"reports":[{"functionId":"RPT-001","name":"View trial balance","independentOracle":"All account debit/credit opening, movement and closing; trial balance equality","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["AUD-REPORT-PERIOD","LEG-040","LEG-057","LEG-060","LEG-070"]},{"functionId":"RPT-002","name":"View income statement","independentOracle":"Net revenue less COGS/expenses plus other income by account and date","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["AUD-REPORT-PERIOD","LEG-040","LEG-057","LEG-061","LEG-070"]},{"functionId":"RPT-003","name":"View balance sheet","independentOracle":"Assets = liabilities + equity with signed account balances","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["AUD-REPORT-PERIOD","LEG-040","LEG-057","LEG-062","LEG-070"]},{"functionId":"RPT-004","name":"View cash flow statement","independentOracle":"Opening cash + classified movements = closing cash; reconcile GL and ledger","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-057","LEG-063","LEG-070"]},{"functionId":"RPT-005","name":"View tax report","independentOracle":"Frozen output/input tax and returns/discounts; jurisdiction/policy scope","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-057"]},{"functionId":"RPT-006","name":"View general ledger","independentOracle":"Account journal lines, opening/running/closing; filters and reversal dates","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["AUD-REPORT-PERIOD","AUD-REPORT-REVERSE","LEG-040","LEG-059","LEG-070","LEG-080","LEG-039"]},{"functionId":"RPT-007","name":"View journal entries and drill-down","independentOracle":"Journal lines, reference, account, status, debit/credit and drill-down","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-065","LEG-067","LEG-068","LEG-071"]},{"functionId":"RPT-008","name":"View customer aging","independentOracle":"AR open allocations as of date; historic reversal and aging buckets","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-009","name":"View supplier aging","independentOracle":"AP open allocations as of date; historic reversal and aging buckets","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-010","name":"View cash/bank movement report","independentOracle":"Cash ledger direction, location, period, payment type and GL","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-011","name":"View drawer variance report","independentOracle":"Session opening + movements vs count; shortage/overage posting","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-012","name":"View cash transfer audit report","independentOracle":"Paired transfer legs and journal; no duplicate/orphan leg","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-013","name":"View inventory valuation","independentOracle":"Physical batch carrying value less applicable open deficit; compare GL","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-042"]},{"functionId":"RPT-014","name":"View manufacturing order cost","independentOracle":"Actual material, output and waste costs from batch and order","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-015","name":"View manufacturing waste","independentOracle":"Waste quantity/cost and configured journal roles","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-016","name":"View inventory count variance","independentOracle":"Counted vs expected qty; valuation, approval/reversal and GL","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-018"]},{"functionId":"RPT-017","name":"View operational summary (sales/purchases/expenses/cash/stock)","independentOracle":"Sales/purchases/expense/cash/stock measures independently reconciled","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["LEG-073"]},{"functionId":"RPT-018","name":"Print operational summary","independentOracle":"Printed summary equals approved on-screen data, locale, filters","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-019","name":"Print selected accounting report","independentOracle":"Printed report agrees with independently verified report values","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-020","name":"View dashboard metrics/charts","independentOracle":"All KPI definitions, units, date/currency/scope, refresh and cache revision","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":["AUD-SALE-METRIC","LEG-055","LEG-072","LEG-076","LEG-472"]},{"functionId":"RPT-021","name":"View cash-location balance monitoring","independentOracle":"Per-location opening and signed ledger movements, reconcile GL","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-022","name":"View open cash drawers report","independentOracle":"Open sessions with correct drawer/device/owner/amount","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]},{"functionId":"RPT-023","name":"View chart of accounts","independentOracle":"Chart hierarchy, active/history, role mapping, account properties","metricsInventory":"PENDING_FIELD_LEVEL","physicalSources":"PENDING_SOURCE_TRACE","filters":"Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable","status":"PLANNED","caseIds":[]}],"lineage":{"rule":"One row per actual visible metric/column/total/export value, not one per report; inventory all screens including operational grids and detail dialogs; source trace and independent expected value required.","requiredFields":["metricId","functionId","screen","label","unit","currencyBasis","timeScope","storeScope","filters","sourceTableColumns","queryOrService","formula","signStatusRules","cacheRefresh","writeOrigins","expectedIndependentOracle","testIds","status"],"rows":[],"status":"PENDING_FIELD_LEVEL"},"plannedScenarios":[{"id":"PLAN-001","functionIds":["SET-014","SAL-001","PUR-004","RPT-013","RPT-020"],"riskIds":["R14","R50"],"fixture":"DENY shortage: receive 2 at 5; attempt sale 3 at 8","oracle":"No posted invoice, journal, movement, cash or outbox effect from denial; remaining qty 2, value 10; audit denial according to policy.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-002","functionIds":["SET-014","SAL-001","PUR-004","RPT-013"],"riskIds":["R14","R50"],"fixture":"ALLOW shortage: receive 2 at 5; sell 5; receive 10 at 6","oracle":"Before receipt physical 0, deficit 3, net qty -3; afterwards deficit 0, physical 7; cost adjustment and GL must match approved deficit valuation rule.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-003","functionIds":["PRD-013","PRD-014","PRD-016","PRD-017","SAL-001","SAL-012"],"riskIds":[],"fixture":"Default/wholesale/customer/currency price precedence","oracle":"Explicit fixture price list, applicable precedence and rounding approved before coding; frozen historical invoice not changed.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-004","functionIds":["SAL-001","SAL-005","SAL-007","SAL-010","RPT-001","RPT-002","RPT-003","RPT-013"],"riskIds":["R01","R02"],"fixture":"Buy 100 at 5 credit; sell 30 at 8 cash, no tax/discount; return 10 with refund","oracle":"After sale: qty70 value350 revenue240 COGS150 profit90 cash+240 AP500. After return/refund (10 at original cost): qty80 value400 revenue160 COGS100 profit60 cash+160 AP500; verify exact journals and references.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-005","functionIds":["SAL-001","RPT-017","RPT-020"],"riskIds":["R04","R57","R58"],"fixture":"Two lines of 10 each, one document discount 2; refresh existing daily metrics","oracle":"Net sales 18, not 16; same metric/scope in dashboard and reports; cache freshness after subsequent mutation.","status":"SPEC_DRAFT","testIds":["AUD-SALE-METRIC"],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-006","functionIds":["PUR-004","PUR-007","ACC-016","RPT-005","RPT-013"],"riskIds":["R55","R56"],"fixture":"Taxed purchase with net cost 100 + VAT10, return half","oracle":"Expected remaining net inventory50, input VAT5, AP55 when unpaid; compare purchase-return journal and integrity report.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-007","functionIds":["EXP-004","EXP-006","EXP-007","EXP-008","RPT-002","RPT-006"],"riskIds":["R22","R23","R24"],"fixture":"Electricity expense 100 cash and 100 payable as separate cases","oracle":"Expense role exactly 100 debit; cash or AP exactly 100 credit; each reversal and report independently checked; no generic wrong expense account.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-008","functionIds":["SET-007","SAL-001","PUR-004","RPT-017","RPT-020"],"riskIds":["R51","R52","R53"],"fixture":"Two currencies; change rate after posting; report date boundaries","oracle":"Base currency sums use frozen transaction rates, explicit rounding/timezone, no raw mixed-currency addition.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-009","functionIds":["SYS-015","SYS-017","AUX-024","AUX-025"],"riskIds":["R35","R36","R41","R45","R46","R49"],"fixture":"Two isolated Windows peers; partial ACK with rejection, retry and restart","oracle":"Only accepted IDs confirmed; rejected not silently lost; durable queue and authoritative stock/ledger converge.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-010","functionIds":["SYS-001","SYS-002","SYS-006","AUX-013","AUX-014"],"riskIds":["R43","R48","R59"],"fixture":"Selective restore with inventory and customer fixtures; interruption/restart","oracle":"Only approved sections/dependencies change; retained local work and recovery proof; isolated copy only.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-011","functionIds":["SEC-003","SEC-005","SEC-010","AUX-021","AUX-022","AUX-023","AUX-028"],"riskIds":["R61","R62","R63","R64","R65","R66","R67"],"fixture":"Isolated control-plane failure and authorization matrix","oracle":"Remote/local convergence, denied mutation invariant, atomic update/delete/grant issuance or documented compensation.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-012","functionIds":["SET-012","SAL-013","SAL-019","RPT-018","RPT-019","AUX-037"],"riskIds":[],"fixture":"Windows printer/file/clipboard and cancel","oracle":"Independent expected content, correct format/path, spool result and cancellation; no unintended state change.","status":"SPEC_DRAFT","testIds":[],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"},{"id":"PLAN-013","functionIds":["QUO-001","QUO-002","QUO-003","QUO-004","QUO-005","QUO-006","SAL-001"],"riskIds":["R28","R38"],"fixture":"Convert approved quotation once; inject failure between sale commit and quotation state update; retry; deny missing salesCreate.","oracle":"Exactly one sale and matching quotation state/reference; denied path has no business mutation; policy for recovery approved before executable test.","status":"SPEC_DRAFT","testIds":["AUD-QUO-VALIDATE","AUD-QUO-CREATE","AUD-QUO-DELETE"],"environment":"ISOLATED_ONLY","execution":"NOT_RUN"}]}
+{
+  "schemaVersion": 1,
+  "baseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
+  "settings": [
+    {
+      "functionId": "SET-001",
+      "subject": "Identity provisioning",
+      "variants": [
+        "new store",
+        "recover existing",
+        "missing identity",
+        "failed bootstrap",
+        "restart"
+      ],
+      "oracle": "identity and owner binding; store isolation",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-139"
+      ]
+    },
+    {
+      "functionId": "SET-002",
+      "subject": "Store profile",
+      "variants": [
+        "valid",
+        "invalid",
+        "edit after posted documents",
+        "restart"
+      ],
+      "oracle": "settings persistence; historical documents unchanged",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "subject": "Organization branch edit",
+      "variants": [
+        "rename",
+        "duplicate",
+        "historical documents",
+        "store scope"
+      ],
+      "oracle": "identity/reference and history consistency",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "subject": "Legal details",
+      "variants": [
+        "empty/valid/invalid",
+        "old invoice after edit"
+      ],
+      "oracle": "frozen document fields",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "subject": "Branding",
+      "variants": [
+        "add/replace/remove logo",
+        "old invoice",
+        "restart"
+      ],
+      "oracle": "historical logo and output",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "subject": "Currency",
+      "variants": [
+        "base",
+        "enabled/disabled",
+        "historical",
+        "mixed currency"
+      ],
+      "oracle": "currency basis and rounded amounts",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "subject": "Exchange rate",
+      "variants": [
+        "positive",
+        "invalid/zero",
+        "change after posting",
+        "return"
+      ],
+      "oracle": "frozen transaction rate and base currency",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "subject": "Numbering",
+      "variants": [
+        "sequence",
+        "concurrent devices",
+        "duplicate",
+        "reset/period boundary"
+      ],
+      "oracle": "unique references and durable counter",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "subject": "Device name",
+      "variants": [
+        "valid",
+        "empty",
+        "rename connected device",
+        "restart"
+      ],
+      "oracle": "identity stable; local/remote projection",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "subject": "Language",
+      "variants": [
+        "English",
+        "Arabic RTL",
+        "restart"
+      ],
+      "oracle": "labels, navigation, persisted locale",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "subject": "Theme",
+      "variants": [
+        "light",
+        "dark",
+        "system",
+        "restart"
+      ],
+      "oracle": "appearance and persisted preference",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "subject": "Printer/document output",
+      "variants": [
+        "available/unavailable printer",
+        "PDF",
+        "cancel",
+        "failure",
+        "historical invoice"
+      ],
+      "oracle": "content totals, spool status, no unintended write",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "subject": "Keyboard shortcuts",
+      "variants": [
+        "valid",
+        "duplicate",
+        "conflict",
+        "unavailable action",
+        "restart"
+      ],
+      "oracle": "dispatch and persisted binding",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-014",
+      "subject": "Negative stock",
+      "variants": [
+        "DENY",
+        "ALLOW",
+        "exact/insufficient/no stock",
+        "later receipt",
+        "policy switch"
+      ],
+      "oracle": "warehouse/batch/deficit/COGS/GL/returns",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-POLICY-DENY",
+        "AUD-POLICY-ALLOW",
+        "AUD-PERM-DENY",
+        "AUD-PERM-ALLOW"
+      ]
+    },
+    {
+      "functionId": "SET-015",
+      "subject": "Negative cash",
+      "variants": [
+        "DENY",
+        "ALLOW",
+        "exact/insufficient cash",
+        "policy switch"
+      ],
+      "oracle": "cash ledger, GL and balances; atomic denial",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "subject": "Link drawer",
+      "variants": [
+        "valid",
+        "unauthorized",
+        "wrong store",
+        "open/closed session",
+        "restart"
+      ],
+      "oracle": "device/drawer relation and cash routing",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "subject": "Unlink drawer",
+      "variants": [
+        "valid",
+        "active shift",
+        "denied",
+        "restart"
+      ],
+      "oracle": "relation and no orphan cash movement",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "subject": "Barcode feedback",
+      "variants": [
+        "enabled",
+        "disabled",
+        "unavailable audio",
+        "restart"
+      ],
+      "oracle": "feedback and no unrelated effect",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "subject": "Reset shortcuts",
+      "variants": [
+        "custom before reset",
+        "cancel",
+        "default",
+        "restart"
+      ],
+      "oracle": "default map and no unrelated setting loss",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "subject": "Create organization branch",
+      "variants": [
+        "valid",
+        "duplicate",
+        "denied",
+        "cross-branch visibility"
+      ],
+      "oracle": "unique branch and scope",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-021",
+      "subject": "Test barcode feedback",
+      "variants": [
+        "enabled",
+        "disabled",
+        "playback failure"
+      ],
+      "oracle": "actual Windows output, no unintended mutation",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "subject": "Financial defaults",
+      "variants": [
+        "supported currency/account/payment/rounding values",
+        "invalid",
+        "change after posting"
+      ],
+      "oracle": "future routing and immutable historic values",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "INV-003",
+      "subject": "Costing method (component, not independent)",
+      "variants": [
+        "Unified Batch fixed",
+        "legacy costing labels",
+        "attempts to change",
+        "upgrade"
+      ],
+      "oracle": "no unsupported active method; actual batch cost",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-POLICY-COST",
+        "LEG-231"
+      ]
+    },
+    {
+      "functionId": "INV-034",
+      "subject": "Costing status/history",
+      "variants": [
+        "fresh store",
+        "historical rows",
+        "restart",
+        "after receipt"
+      ],
+      "oracle": "fixed active method and accurate history",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "subject": "Retail/default price",
+      "variants": [
+        "new",
+        "change",
+        "zero",
+        "invalid",
+        "historical document"
+      ],
+      "oracle": "price resolution and frozen sale price",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRICE-TIERS",
+        "LEG-099"
+      ]
+    },
+    {
+      "functionId": "PRD-014",
+      "subject": "Price list/wholesale",
+      "variants": [
+        "assigned",
+        "missing price",
+        "fallback",
+        "change after posting"
+      ],
+      "oracle": "resolved list precedence; policy to confirm",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRICE-TIERS",
+        "AUD-PERM-DENY",
+        "AUD-PERM-ALLOW",
+        "AUD-PERM-OVERRIDE"
+      ]
+    },
+    {
+      "functionId": "PRD-015",
+      "subject": "Bulk pricing",
+      "variants": [
+        "increase/decrease",
+        "rounding",
+        "mixed currency",
+        "failure"
+      ],
+      "oracle": "all intended rows, no unrelated changes",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRICE-BULK",
+        "AUD-PRICE-GUARD"
+      ]
+    },
+    {
+      "functionId": "PRD-016",
+      "subject": "Currency price override",
+      "variants": [
+        "present",
+        "absent",
+        "change",
+        "exchange-rate interaction"
+      ],
+      "oracle": "override precedence and base conversion",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRICE-OVERRIDE"
+      ]
+    },
+    {
+      "functionId": "PRD-017",
+      "subject": "Remove currency override",
+      "variants": [
+        "exists/missing",
+        "fallback",
+        "restart"
+      ],
+      "oracle": "correct fallback; history preserved",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PRICE-OVERRIDE"
+      ]
+    },
+    {
+      "functionId": "PRD-020",
+      "subject": "Supplier price",
+      "variants": [
+        "new",
+        "update",
+        "unit/currency",
+        "receipt"
+      ],
+      "oracle": "quoted vs actual purchase cost",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "subject": "Extra sale unit",
+      "variants": [
+        "valid conversion",
+        "invalid",
+        "barcode/list price",
+        "fractional qty"
+      ],
+      "oracle": "base quantity and revenue/COGS",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "subject": "Remove sale unit",
+      "variants": [
+        "unused/used",
+        "held cart",
+        "posted invoice"
+      ],
+      "oracle": "history preserved and correct guard",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "ACC-005",
+      "subject": "Account roles",
+      "variants": [
+        "valid",
+        "wrong account type",
+        "used role remap",
+        "disabled account"
+      ],
+      "oracle": "actual account IDs and historical mappings",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-036",
+        "LEG-058",
+        "LEG-069",
+        "LEG-019",
+        "LEG-020",
+        "LEG-021",
+        "LEG-022",
+        "LEG-023"
+      ]
+    },
+    {
+      "functionId": "ACC-016",
+      "subject": "Tax configuration",
+      "variants": [
+        "zero/exempt/standard",
+        "inclusive",
+        "mixed",
+        "edit after posting"
+      ],
+      "oracle": "frozen tax, tax ledger and reports",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-034",
+        "LEG-344",
+        "LEG-346",
+        "LEG-347",
+        "LEG-348",
+        "LEG-350"
+      ]
+    },
+    {
+      "functionId": "SYS-040",
+      "subject": "Synchronization configuration",
+      "variants": [
+        "standalone",
+        "LAN",
+        "Direct",
+        "host/client",
+        "invalid",
+        "switching"
+      ],
+      "oracle": "scope, transport, durability and isolation",
+      "status": "PLANNED",
+      "caseIds": []
+    }
+  ],
+  "lifecycle": [
+    {
+      "family": "sales",
+      "functionIds": [
+        "SAL-001",
+        "SAL-002",
+        "SAL-003",
+        "SAL-004",
+        "SAL-005",
+        "SAL-006",
+        "SAL-007",
+        "SAL-008",
+        "SAL-009",
+        "SAL-010",
+        "SAL-011",
+        "SAL-015",
+        "SAL-016",
+        "SAL-017",
+        "SAL-018"
+      ],
+      "states": "cart, hold/restore, line quantity/removal, post cash/credit/partial, edit posted, partial/full/repeated return, cancel return/invoice, refund, denied destructive removal",
+      "oracle": "document versions, stock/deficit, cost, AR, cash, tax, journal, report, outbox",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "AUD-SALE-FAIL",
+        "AUD-SALE-METRIC",
+        "AUD-POLICY-DENY",
+        "AUD-POLICY-ALLOW",
+        "AUD-PERM-DENY",
+        "LEG-104",
+        "LEG-116",
+        "LEG-469",
+        "LEG-470",
+        "LEG-471",
+        "AUD-SAL-EDIT-REMOVE",
+        "AUD-SAL-EDIT-VALIDATION",
+        "AUD-SAL-EDIT-GUARDS",
+        "LEG-464",
+        "LEG-465",
+        "LEG-466",
+        "AUD-SALE-CANCEL",
+        "AUD-CASH-REFUND",
+        "AUD-DLV-CANCEL-GUARD",
+        "LEG-105",
+        "LEG-111",
+        "LEG-115",
+        "AUD-SALE-RETURN",
+        "LEG-106",
+        "LEG-108",
+        "LEG-109",
+        "LEG-112",
+        "LEG-107",
+        "AUD-CASH-PARTIAL",
+        "AUD-CASH-FULL",
+        "LEG-458",
+        "LEG-459",
+        "LEG-460",
+        "LEG-041",
+        "LEG-382",
+        "LEG-077",
+        "LEG-046"
+      ]
+    },
+    {
+      "family": "purchases",
+      "functionIds": [
+        "PUR-001",
+        "PUR-002",
+        "PUR-003",
+        "PUR-004",
+        "PUR-005",
+        "PUR-006",
+        "PUR-007",
+        "PUR-008",
+        "PUR-009",
+        "PUR-010",
+        "PUR-011",
+        "PUR-012",
+        "PUR-015",
+        "PUR-016",
+        "PUR-017",
+        "PUR-018",
+        "PUR-019",
+        "PUR-020"
+      ],
+      "states": "draft add/edit/remove/duplicate, receive, edit received, partial/full return, cancel, settle/refund, consumed-batch guard",
+      "oracle": "AP, inventory, VAT, journals, cash, versions, sync",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "AUD-PUR-RECEIVE",
+        "LEG-122",
+        "LEG-129",
+        "LEG-442",
+        "LEG-443",
+        "LEG-444",
+        "LEG-445",
+        "AUD-POLICY-ALLOW",
+        "LEG-123",
+        "LEG-126",
+        "AUD-PUR-FAIL",
+        "LEG-113",
+        "AUD-PUR-CANCEL",
+        "LEG-124",
+        "AUD-PUR-GUARD",
+        "LEG-110",
+        "LEG-114",
+        "LEG-125",
+        "LEG-117",
+        "LEG-118",
+        "LEG-119",
+        "LEG-121",
+        "LEG-171",
+        "LEG-041",
+        "LEG-048",
+        "LEG-382",
+        "LEG-128",
+        "LEG-078",
+        "LEG-047"
+      ]
+    },
+    {
+      "family": "expenses",
+      "functionIds": [
+        "EXP-001",
+        "EXP-002",
+        "EXP-003",
+        "EXP-004",
+        "EXP-005",
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "EXP-009",
+        "EXP-012",
+        "EXP-013",
+        "EXP-014",
+        "EXP-015",
+        "EXP-016",
+        "EXP-017",
+        "EXP-018"
+      ],
+      "states": "draft, post/unpaid/cash/partial, bulk, edit, cancel, settle/refund, type/category CRUD, used/unused",
+      "oracle": "mapped expense account, payable, cash, ledger, reversals, reports",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-103",
+        "AUD-EXP-ROLE",
+        "AUD-EXP-POST",
+        "AUD-EXP-GUARD",
+        "LEG-092",
+        "LEG-383",
+        "LEG-384",
+        "LEG-385",
+        "LEG-036",
+        "LEG-093",
+        "LEG-047",
+        "LEG-190",
+        "LEG-196"
+      ]
+    },
+    {
+      "family": "cash",
+      "functionIds": [
+        "CSH-001",
+        "CSH-002",
+        "CSH-003",
+        "CSH-004",
+        "CSH-005",
+        "CSH-006",
+        "CSH-007"
+      ],
+      "states": "open/fund, deposit/withdraw, transfers, close shortage/overage, reverse, repeat/deny",
+      "oracle": "drawer/session, immutable cash ledger, GL, balances",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-105",
+        "LEG-124",
+        "LEG-074",
+        "LEG-185",
+        "LEG-186",
+        "LEG-187",
+        "LEG-188",
+        "LEG-191",
+        "LEG-192",
+        "LEG-193",
+        "LEG-194",
+        "LEG-195",
+        "LEG-190",
+        "LEG-196",
+        "LEG-189"
+      ]
+    },
+    {
+      "family": "inventory",
+      "functionIds": [
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008",
+        "INV-009",
+        "INV-010",
+        "INV-012",
+        "INV-013",
+        "INV-014",
+        "INV-015",
+        "INV-016",
+        "INV-017",
+        "INV-018",
+        "INV-019",
+        "INV-020",
+        "INV-030",
+        "INV-031",
+        "INV-032"
+      ],
+      "states": "adjust, expiry, waste, count/approve/reverse/cancel, transfers and line lifecycle",
+      "oracle": "warehouse, exact batch/deficit, movement, valuation, GL",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-099",
+        "LEG-122",
+        "LEG-126",
+        "LEG-029",
+        "LEG-028",
+        "LEG-172",
+        "LEG-027",
+        "LEG-568",
+        "LEG-382",
+        "LEG-128",
+        "LEG-091",
+        "LEG-377",
+        "LEG-378",
+        "LEG-379",
+        "LEG-376"
+      ]
+    },
+    {
+      "family": "manufacturing",
+      "functionIds": [
+        "MFG-001",
+        "MFG-002",
+        "MFG-003",
+        "MFG-004",
+        "MFG-005",
+        "MFG-006",
+        "MFG-007",
+        "MFG-008",
+        "MFG-009",
+        "MFG-010",
+        "MFG-014",
+        "MFG-015"
+      ],
+      "states": "BOM, open order, component changes, actual output/waste, completion/edit/reversal",
+      "oracle": "raw/WIP/finished/waste, cost and batch trace, GL",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-043",
+        "LEG-044",
+        "LEG-045",
+        "LEG-265",
+        "LEG-038",
+        "LEG-381",
+        "LEG-373",
+        "LEG-374",
+        "LEG-375",
+        "LEG-380",
+        "LEG-041",
+        "LEG-049",
+        "LEG-382",
+        "LEG-410",
+        "LEG-039",
+        "LEG-046"
+      ]
+    },
+    {
+      "family": "quotation_delivery",
+      "functionIds": [
+        "QUO-001",
+        "QUO-002",
+        "QUO-003",
+        "QUO-004",
+        "QUO-005",
+        "QUO-006",
+        "DLV-001",
+        "DLV-002",
+        "DLV-003",
+        "DLV-004"
+      ],
+      "states": "create/edit, conversion, status, repeat/deny, route-specific cancellation",
+      "oracle": "references, source document state, resulting sale effects once",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "AUD-QUO-VALIDATE",
+        "AUD-QUO-CREATE",
+        "AUD-QUO-DELETE",
+        "AUD-DLV-LIFECYCLE",
+        "AUD-DLV-CANCEL-GUARD"
+      ]
+    },
+    {
+      "family": "parties",
+      "functionIds": [
+        "CUS-001",
+        "CUS-002",
+        "CUS-003",
+        "CUS-004",
+        "CUS-005",
+        "CUS-006",
+        "CUS-007",
+        "CUS-008",
+        "SUP-001",
+        "SUP-002",
+        "SUP-003",
+        "SUP-004",
+        "SUP-005",
+        "SUP-006"
+      ],
+      "states": "master, balances, settlements, reversal, duplicate, deletion guards",
+      "oracle": "subledger, GL control, allocation, currency, cash",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-103",
+        "LEG-120",
+        "LEG-037",
+        "LEG-056",
+        "LEG-064",
+        "LEG-080",
+        "LEG-082",
+        "LEG-005",
+        "LEG-006",
+        "LEG-083"
+      ]
+    },
+    {
+      "family": "accounting",
+      "functionIds": [
+        "ACC-001",
+        "ACC-002",
+        "ACC-003",
+        "ACC-004",
+        "ACC-005",
+        "ACC-006",
+        "ACC-007",
+        "ACC-008",
+        "ACC-009",
+        "ACC-010",
+        "ACC-011",
+        "ACC-012",
+        "ACC-013",
+        "ACC-014",
+        "ACC-015",
+        "ACC-016",
+        "ACC-017",
+        "ACC-018",
+        "ACC-019",
+        "ACC-020",
+        "ACC-021",
+        "ACC-022"
+      ],
+      "states": "chart/roles, manual journals, open/close periods, cheques, fixed assets/depreciation",
+      "oracle": "account mapping, balance, period, exact history, GL",
+      "status": "PLANNED",
+      "policy": "Verify supported transitions; prohibited transitions require denial/no side effects; unresolved policies must be approved.",
+      "caseIds": [
+        "LEG-036",
+        "LEG-034",
+        "LEG-058",
+        "LEG-069",
+        "LEG-019",
+        "LEG-020",
+        "LEG-021",
+        "LEG-022",
+        "LEG-023"
+      ]
+    }
+  ],
+  "accounting": [
+    {
+      "id": "AP-01",
+      "functionIds": [
+        "SAL-001"
+      ],
+      "subject": "Cash/credit sale",
+      "expectedRoles": "Cash/AR or settlement clearing per approved flow; revenue; output VAT if applicable; COGS and inventory for tracked stock",
+      "oracle": "Quantity and frozen batch cost; exact line discount/tax; separate receipt when applicable",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-SALE-FAIL",
+        "AUD-SALE-METRIC",
+        "AUD-POLICY-DENY",
+        "AUD-POLICY-ALLOW",
+        "AUD-PERM-DENY",
+        "LEG-104",
+        "LEG-116",
+        "LEG-469",
+        "LEG-470",
+        "LEG-471",
+        "LEG-041",
+        "LEG-382"
+      ]
+    },
+    {
+      "id": "AP-02",
+      "functionIds": [
+        "SAL-005",
+        "SAL-006",
+        "SAL-007",
+        "SAL-008",
+        "SAL-010"
+      ],
+      "subject": "Sale edit/cancel/return",
+      "expectedRoles": "Reverse or adjust original revenue/tax/AR/COGS/inventory according to permitted transition",
+      "oracle": "Historical source cost and tax; no duplicate reversal; no unsupported stock restoration",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-SAL-EDIT-REMOVE",
+        "AUD-SAL-EDIT-VALIDATION",
+        "AUD-SAL-EDIT-GUARDS",
+        "LEG-464",
+        "LEG-465",
+        "LEG-466",
+        "AUD-SALE-CANCEL",
+        "AUD-CASH-REFUND",
+        "AUD-DLV-CANCEL-GUARD",
+        "LEG-104",
+        "LEG-105",
+        "LEG-111",
+        "LEG-115",
+        "AUD-SALE-RETURN",
+        "LEG-106",
+        "LEG-108",
+        "LEG-109",
+        "LEG-112",
+        "LEG-107",
+        "LEG-077",
+        "LEG-046",
+        "LEG-382"
+      ]
+    },
+    {
+      "id": "AP-03",
+      "functionIds": [
+        "SAL-009",
+        "SAL-011",
+        "CUS-004"
+      ],
+      "subject": "Customer receipt/refund",
+      "expectedRoles": "Cash/other payment account, AR or customer credit, discount roles as applicable",
+      "oracle": "Allocation entitlement; split/overpayment/refund",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-CASH-PARTIAL",
+        "AUD-CASH-FULL",
+        "LEG-105",
+        "AUD-CASH-REFUND",
+        "LEG-120",
+        "LEG-037"
+      ]
+    },
+    {
+      "id": "AP-04",
+      "functionIds": [
+        "PUR-004",
+        "PUR-005",
+        "PUR-020"
+      ],
+      "subject": "Purchase receipt/edit",
+      "expectedRoles": "Inventory or applicable expense, input VAT, AP or payment clearing",
+      "oracle": "Batch cost; received state; paid vs unpaid",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-POLICY-ALLOW",
+        "LEG-122",
+        "LEG-123",
+        "LEG-126",
+        "LEG-129",
+        "AUD-PUR-RECEIVE",
+        "AUD-PUR-FAIL",
+        "LEG-113",
+        "LEG-117",
+        "LEG-118",
+        "LEG-119",
+        "LEG-121",
+        "LEG-171",
+        "LEG-041",
+        "LEG-048",
+        "LEG-382",
+        "LEG-128",
+        "LEG-047"
+      ]
+    },
+    {
+      "id": "AP-05",
+      "functionIds": [
+        "PUR-006",
+        "PUR-007",
+        "PUR-008",
+        "PUR-010"
+      ],
+      "subject": "Purchase reversal/return",
+      "expectedRoles": "Reverse original inventory/expense, input VAT, AP per applicable scope",
+      "oracle": "Consumed batch guard; gross/net tax; historical amounts",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-PUR-CANCEL",
+        "LEG-122",
+        "LEG-124",
+        "AUD-PUR-GUARD",
+        "LEG-110",
+        "LEG-114",
+        "LEG-125",
+        "LEG-078"
+      ]
+    },
+    {
+      "id": "AP-06",
+      "functionIds": [
+        "PUR-009",
+        "PUR-011",
+        "PUR-012",
+        "SUP-004"
+      ],
+      "subject": "Supplier payment/refund",
+      "expectedRoles": "AP, cash or other payment account, discounts/credit as applicable",
+      "oracle": "Allocations and cash direction; no duplicate",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-124",
+        "LEG-037"
+      ]
+    },
+    {
+      "id": "AP-07",
+      "functionIds": [
+        "EXP-004",
+        "EXP-005",
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "EXP-009"
+      ],
+      "subject": "Expense lifecycle",
+      "expectedRoles": "Configured expense type account; cash/AP/other payment account; applicable tax; reversal",
+      "oracle": "Each category/type and method; exact account ID; split and refund",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-EXP-ROLE",
+        "AUD-EXP-POST",
+        "AUD-EXP-GUARD",
+        "LEG-103",
+        "LEG-092",
+        "LEG-383",
+        "LEG-384",
+        "LEG-385",
+        "LEG-036",
+        "LEG-093",
+        "LEG-190",
+        "LEG-196"
+      ]
+    },
+    {
+      "id": "AP-08",
+      "functionIds": [
+        "CSH-001",
+        "CSH-002",
+        "CSH-003",
+        "CSH-004",
+        "CSH-005",
+        "CSH-006",
+        "CSH-007"
+      ],
+      "subject": "Cash operations",
+      "expectedRoles": "Configured drawer/vault/bank/offset, shortage/overage/expense roles",
+      "oracle": "Paired legs, shift status, ledger vs GL",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-105",
+        "LEG-124",
+        "LEG-074",
+        "LEG-185",
+        "LEG-186",
+        "LEG-187",
+        "LEG-188",
+        "LEG-191",
+        "LEG-192",
+        "LEG-193",
+        "LEG-194",
+        "LEG-195",
+        "LEG-190",
+        "LEG-196",
+        "LEG-189"
+      ]
+    },
+    {
+      "id": "AP-09",
+      "functionIds": [
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-009",
+        "INV-010",
+        "INV-015",
+        "INV-016"
+      ],
+      "subject": "Stock adjustments and count",
+      "expectedRoles": "Inventory and approved variance/waste roles",
+      "oracle": "Batch carrying value and sign; exact reversals",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-099",
+        "LEG-122",
+        "LEG-126",
+        "LEG-029",
+        "LEG-028",
+        "LEG-027",
+        "LEG-172",
+        "LEG-568",
+        "LEG-382",
+        "LEG-091"
+      ]
+    },
+    {
+      "id": "AP-10",
+      "functionIds": [
+        "INV-018",
+        "INV-019",
+        "INV-020"
+      ],
+      "subject": "Warehouse transfer",
+      "expectedRoles": "Inventory classification movement only if policy requires GL",
+      "oracle": "Quantity and carrying value conserved; no invented income/expense",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-377",
+        "LEG-378",
+        "LEG-379",
+        "LEG-376",
+        "LEG-382"
+      ]
+    },
+    {
+      "id": "AP-11",
+      "functionIds": [
+        "MFG-008",
+        "MFG-009",
+        "MFG-010"
+      ],
+      "subject": "Manufacturing lifecycle",
+      "expectedRoles": "Raw materials/WIP/finished goods/waste/variance as configured",
+      "oracle": "Input/output cost conservation; overhead and waste policy; reverse history",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-373",
+        "LEG-374",
+        "LEG-375",
+        "LEG-380",
+        "LEG-038",
+        "LEG-041",
+        "LEG-049",
+        "LEG-382",
+        "LEG-410",
+        "LEG-039",
+        "LEG-046"
+      ]
+    },
+    {
+      "id": "AP-12",
+      "functionIds": [
+        "ACC-006",
+        "ACC-007",
+        "ACC-014"
+      ],
+      "subject": "Manual journal/period",
+      "expectedRoles": "User-selected valid posting accounts; debit equals credit; closed period guard",
+      "oracle": "No unauthorized operational-cash inconsistency; reversal history",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "id": "AP-13",
+      "functionIds": [
+        "ACC-017",
+        "ACC-018",
+        "ACC-019"
+      ],
+      "subject": "Fixed assets/depreciation",
+      "expectedRoles": "Fixed asset/cash/AP; depreciation expense/accumulated depreciation",
+      "oracle": "Acquisition, dates, partial period, idempotency",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "id": "AP-14",
+      "functionIds": [
+        "ACC-011",
+        "ACC-012",
+        "ACC-013"
+      ],
+      "subject": "Cheque lifecycle",
+      "expectedRoles": "Instrument/clearing accounts according to approved policy",
+      "oracle": "Do not invent posting on status-only action; resolve policy first",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "id": "AP-15",
+      "functionIds": [
+        "ACC-005",
+        "ACC-003",
+        "ACC-002"
+      ],
+      "subject": "Role/account history",
+      "expectedRoles": "Expected role mapping and historical account identities",
+      "oracle": "Change after posting; historical statements retain correct classifications",
+      "exactAccountIds": "PENDING_PER_FIXTURE",
+      "policy": "PROVISIONAL_REQUIRES_SOURCE_AND_BUSINESS_RULE_REVIEW",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-036",
+        "LEG-058",
+        "LEG-069",
+        "LEG-019",
+        "LEG-020",
+        "LEG-021",
+        "LEG-022",
+        "LEG-023"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "functionId": "RPT-001",
+      "name": "View trial balance",
+      "independentOracle": "All account debit/credit opening, movement and closing; trial balance equality",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-REPORT-PERIOD",
+        "LEG-040",
+        "LEG-057",
+        "LEG-060",
+        "LEG-070"
+      ]
+    },
+    {
+      "functionId": "RPT-002",
+      "name": "View income statement",
+      "independentOracle": "Net revenue less COGS/expenses plus other income by account and date",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-REPORT-PERIOD",
+        "LEG-040",
+        "LEG-057",
+        "LEG-061",
+        "LEG-070"
+      ]
+    },
+    {
+      "functionId": "RPT-003",
+      "name": "View balance sheet",
+      "independentOracle": "Assets = liabilities + equity with signed account balances",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-REPORT-PERIOD",
+        "LEG-040",
+        "LEG-057",
+        "LEG-062",
+        "LEG-070"
+      ]
+    },
+    {
+      "functionId": "RPT-004",
+      "name": "View cash flow statement",
+      "independentOracle": "Opening cash + classified movements = closing cash; reconcile GL and ledger",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-057",
+        "LEG-063",
+        "LEG-070"
+      ]
+    },
+    {
+      "functionId": "RPT-005",
+      "name": "View tax report",
+      "independentOracle": "Frozen output/input tax and returns/discounts; jurisdiction/policy scope",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-057"
+      ]
+    },
+    {
+      "functionId": "RPT-006",
+      "name": "View general ledger",
+      "independentOracle": "Account journal lines, opening/running/closing; filters and reversal dates",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-REPORT-PERIOD",
+        "AUD-REPORT-REVERSE",
+        "LEG-040",
+        "LEG-059",
+        "LEG-070",
+        "LEG-080",
+        "LEG-039"
+      ]
+    },
+    {
+      "functionId": "RPT-007",
+      "name": "View journal entries and drill-down",
+      "independentOracle": "Journal lines, reference, account, status, debit/credit and drill-down",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-065",
+        "LEG-067",
+        "LEG-068",
+        "LEG-071"
+      ]
+    },
+    {
+      "functionId": "RPT-008",
+      "name": "View customer aging",
+      "independentOracle": "AR open allocations as of date; historic reversal and aging buckets",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-009",
+      "name": "View supplier aging",
+      "independentOracle": "AP open allocations as of date; historic reversal and aging buckets",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-010",
+      "name": "View cash/bank movement report",
+      "independentOracle": "Cash ledger direction, location, period, payment type and GL",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-011",
+      "name": "View drawer variance report",
+      "independentOracle": "Session opening + movements vs count; shortage/overage posting",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-012",
+      "name": "View cash transfer audit report",
+      "independentOracle": "Paired transfer legs and journal; no duplicate/orphan leg",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-013",
+      "name": "View inventory valuation",
+      "independentOracle": "Physical batch carrying value less applicable open deficit; compare GL",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-042"
+      ]
+    },
+    {
+      "functionId": "RPT-014",
+      "name": "View manufacturing order cost",
+      "independentOracle": "Actual material, output and waste costs from batch and order",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-015",
+      "name": "View manufacturing waste",
+      "independentOracle": "Waste quantity/cost and configured journal roles",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-016",
+      "name": "View inventory count variance",
+      "independentOracle": "Counted vs expected qty; valuation, approval/reversal and GL",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-018"
+      ]
+    },
+    {
+      "functionId": "RPT-017",
+      "name": "View operational summary (sales/purchases/expenses/cash/stock)",
+      "independentOracle": "Sales/purchases/expense/cash/stock measures independently reconciled",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "LEG-073"
+      ]
+    },
+    {
+      "functionId": "RPT-018",
+      "name": "Print operational summary",
+      "independentOracle": "Printed summary equals approved on-screen data, locale, filters",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-019",
+      "name": "Print selected accounting report",
+      "independentOracle": "Printed report agrees with independently verified report values",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-020",
+      "name": "View dashboard metrics/charts",
+      "independentOracle": "All KPI definitions, units, date/currency/scope, refresh and cache revision",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": [
+        "AUD-SALE-METRIC",
+        "LEG-055",
+        "LEG-072",
+        "LEG-076",
+        "LEG-472"
+      ]
+    },
+    {
+      "functionId": "RPT-021",
+      "name": "View cash-location balance monitoring",
+      "independentOracle": "Per-location opening and signed ledger movements, reconcile GL",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-022",
+      "name": "View open cash drawers report",
+      "independentOracle": "Open sessions with correct drawer/device/owner/amount",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    },
+    {
+      "functionId": "RPT-023",
+      "name": "View chart of accounts",
+      "independentOracle": "Chart hierarchy, active/history, role mapping, account properties",
+      "metricsInventory": "PENDING_FIELD_LEVEL",
+      "physicalSources": "PENDING_SOURCE_TRACE",
+      "filters": "Enumerate actual supported date/store/branch/currency/account/warehouse/status filters; boundaries, empty, totals, sort, pagination and export where applicable",
+      "status": "PLANNED",
+      "caseIds": []
+    }
+  ],
+  "lineage": {
+    "rule": "One row per actual visible metric/column/total/export value, not one per report; inventory all screens including operational grids and detail dialogs; source trace and independent expected value required.",
+    "requiredFields": [
+      "metricId",
+      "functionId",
+      "screen",
+      "label",
+      "unit",
+      "currencyBasis",
+      "timeScope",
+      "storeScope",
+      "filters",
+      "sourceTableColumns",
+      "queryOrService",
+      "formula",
+      "signStatusRules",
+      "cacheRefresh",
+      "writeOrigins",
+      "expectedIndependentOracle",
+      "testIds",
+      "status"
+    ],
+    "rows": [],
+    "status": "PENDING_FIELD_LEVEL"
+  },
+  "plannedScenarios": [
+    {
+      "id": "PLAN-001",
+      "functionIds": [
+        "SET-014",
+        "SAL-001",
+        "PUR-004",
+        "RPT-013",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R14",
+        "R50"
+      ],
+      "fixture": "DENY shortage: receive 2 at 5; attempt sale 3 at 8",
+      "oracle": "No posted invoice, journal, movement, cash or outbox effect from denial; remaining qty 2, value 10; audit denial according to policy.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-002",
+      "functionIds": [
+        "SET-014",
+        "SAL-001",
+        "PUR-004",
+        "RPT-013"
+      ],
+      "riskIds": [
+        "R14",
+        "R50"
+      ],
+      "fixture": "ALLOW shortage: receive 2 at 5; sell 5; receive 10 at 6",
+      "oracle": "Before receipt physical 0, deficit 3, net qty -3; afterwards deficit 0, physical 7; cost adjustment and GL must match approved deficit valuation rule.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-003",
+      "functionIds": [
+        "PRD-013",
+        "PRD-014",
+        "PRD-016",
+        "PRD-017",
+        "SAL-001",
+        "SAL-012"
+      ],
+      "riskIds": [],
+      "fixture": "Default/wholesale/customer/currency price precedence",
+      "oracle": "Explicit fixture price list, applicable precedence and rounding approved before coding; frozen historical invoice not changed.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-004",
+      "functionIds": [
+        "SAL-001",
+        "SAL-005",
+        "SAL-007",
+        "SAL-010",
+        "RPT-001",
+        "RPT-002",
+        "RPT-003",
+        "RPT-013"
+      ],
+      "riskIds": [
+        "R01",
+        "R02"
+      ],
+      "fixture": "Buy 100 at 5 credit; sell 30 at 8 cash, no tax/discount; return 10 with refund",
+      "oracle": "After sale: qty70 value350 revenue240 COGS150 profit90 cash+240 AP500. After return/refund (10 at original cost): qty80 value400 revenue160 COGS100 profit60 cash+160 AP500; verify exact journals and references.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-005",
+      "functionIds": [
+        "SAL-001",
+        "RPT-017",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R04",
+        "R57",
+        "R58"
+      ],
+      "fixture": "Two lines of 10 each, one document discount 2; refresh existing daily metrics",
+      "oracle": "Net sales 18, not 16; same metric/scope in dashboard and reports; cache freshness after subsequent mutation.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-METRIC"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-006",
+      "functionIds": [
+        "PUR-004",
+        "PUR-007",
+        "ACC-016",
+        "RPT-005",
+        "RPT-013"
+      ],
+      "riskIds": [
+        "R55",
+        "R56"
+      ],
+      "fixture": "Taxed purchase with net cost 100 + VAT10, return half",
+      "oracle": "Expected remaining net inventory50, input VAT5, AP55 when unpaid; compare purchase-return journal and integrity report.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-007",
+      "functionIds": [
+        "EXP-004",
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "RPT-002",
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ],
+      "fixture": "Electricity expense 100 cash and 100 payable as separate cases",
+      "oracle": "Expense role exactly 100 debit; cash or AP exactly 100 credit; each reversal and report independently checked; no generic wrong expense account.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-008",
+      "functionIds": [
+        "SET-007",
+        "SAL-001",
+        "PUR-004",
+        "RPT-017",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R51",
+        "R52",
+        "R53"
+      ],
+      "fixture": "Two currencies; change rate after posting; report date boundaries",
+      "oracle": "Base currency sums use frozen transaction rates, explicit rounding/timezone, no raw mixed-currency addition.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-009",
+      "functionIds": [
+        "SYS-015",
+        "SYS-017",
+        "AUX-024",
+        "AUX-025"
+      ],
+      "riskIds": [
+        "R35",
+        "R36",
+        "R41",
+        "R45",
+        "R46",
+        "R49"
+      ],
+      "fixture": "Two isolated Windows peers; partial ACK with rejection, retry and restart",
+      "oracle": "Only accepted IDs confirmed; rejected not silently lost; durable queue and authoritative stock/ledger converge.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-010",
+      "functionIds": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-006",
+        "AUX-013",
+        "AUX-014"
+      ],
+      "riskIds": [
+        "R43",
+        "R48",
+        "R59"
+      ],
+      "fixture": "Selective restore with inventory and customer fixtures; interruption/restart",
+      "oracle": "Only approved sections/dependencies change; retained local work and recovery proof; isolated copy only.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-011",
+      "functionIds": [
+        "SEC-003",
+        "SEC-005",
+        "SEC-010",
+        "AUX-021",
+        "AUX-022",
+        "AUX-023",
+        "AUX-028"
+      ],
+      "riskIds": [
+        "R61",
+        "R62",
+        "R63",
+        "R64",
+        "R65",
+        "R66",
+        "R67"
+      ],
+      "fixture": "Isolated control-plane failure and authorization matrix",
+      "oracle": "Remote/local convergence, denied mutation invariant, atomic update/delete/grant issuance or documented compensation.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-012",
+      "functionIds": [
+        "SET-012",
+        "SAL-013",
+        "SAL-019",
+        "RPT-018",
+        "RPT-019",
+        "AUX-037"
+      ],
+      "riskIds": [],
+      "fixture": "Windows printer/file/clipboard and cancel",
+      "oracle": "Independent expected content, correct format/path, spool result and cancellation; no unintended state change.",
+      "status": "SPEC_DRAFT",
+      "testIds": [],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-013",
+      "functionIds": [
+        "QUO-001",
+        "QUO-002",
+        "QUO-003",
+        "QUO-004",
+        "QUO-005",
+        "QUO-006",
+        "SAL-001"
+      ],
+      "riskIds": [
+        "R28",
+        "R38"
+      ],
+      "fixture": "Convert approved quotation once; inject failure between sale commit and quotation state update; retry; deny missing salesCreate.",
+      "oracle": "Exactly one sale and matching quotation state/reference; denied path has no business mutation; policy for recovery approved before executable test.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-QUO-VALIDATE",
+        "AUD-QUO-CREATE",
+        "AUD-QUO-DELETE"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
