@@ -596,7 +596,8 @@
         "AUD-POLICY-DENY-ATOMIC",
         "AUD-SALE-PRICE-LIST",
         "AUD-SALE-RETURN-CASH",
-        "AUD-CASH-REFUND-CONCURRENT"
+        "AUD-CASH-REFUND-CONCURRENT",
+        "AUD-SALE-RETURN-DISCOUNT"
       ]
     },
     {
@@ -983,7 +984,8 @@
         "LEG-077",
         "LEG-046",
         "LEG-382",
-        "AUD-SALE-RETURN-CASH"
+        "AUD-SALE-RETURN-CASH",
+        "AUD-SALE-RETURN-DISCOUNT"
       ]
     },
     {
@@ -10037,6 +10039,21 @@
       "status": "SPEC_DRAFT",
       "testIds": [
         "AUD-CASH-REFUND-CONCURRENT"
+      ],
+      "environment": "ISOLATED_ONLY",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "PLAN-016",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [],
+      "fixture": "Buy first item 5 at 4 and second 5 at 6; sell one first at 10 and one second at 20 with document discount 3; return the second line.",
+      "oracle": "Credit note and return journal use 18 after proportional discount; return restores the second product at batch cost 6; the customer balance remains 9 from the original 27 invoice; unrelated first-line stock and cost remain unchanged.",
+      "status": "SPEC_DRAFT",
+      "testIds": [
+        "AUD-SALE-RETURN-DISCOUNT"
       ],
       "environment": "ISOLATED_ONLY",
       "execution": "NOT_RUN"
