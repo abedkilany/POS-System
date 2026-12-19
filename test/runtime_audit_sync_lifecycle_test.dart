@@ -85,7 +85,10 @@ void main() {
       expect(restart, contains('await manager.close()'));
       expect(restart, contains('Duration(seconds: 1)'));
       expect(restart, contains('identical(_hostManager, manager)'));
-      expect(restart, contains('if (!_hostStopRequested && store.runtime.identity.isHost)'));
+      expect(
+        restart,
+        contains('if (!_hostStopRequested && store.runtime.identity.isHost)'),
+      );
     },
   );
 
@@ -97,8 +100,14 @@ void main() {
       );
       final connect = _method(source, 'Future<void> _connectDirect()');
 
-      expect(connect, contains('final previousIdentity = widget.store.runtime.identity'));
-      expect(connect, contains('final previousDirectSettings = DirectSyncSettings.load()'));
+      expect(
+        connect,
+        contains('final previousIdentity = widget.store.runtime.identity'),
+      );
+      expect(
+        connect,
+        contains('final previousDirectSettings = DirectSyncSettings.load()'),
+      );
       expect(connect, contains('var provisionalPairingCreated = false'));
       expect(connect, contains('if (!provisionalPairingCreated) return'));
       expect(connect, contains('peerDeviceId:'));
@@ -189,12 +198,18 @@ void main() {
       expect(timer, contains('_refreshLanPairingConsumedState()'));
       expect(timer, contains('now.difference(lastCheck).inSeconds >= 5'));
       expect(timer, contains('_refreshDirectPairingStatus()'));
-      expect(refresh, contains('if (code.isEmpty || !widget.store.runtime.identity.isHost) return'));
+      expect(
+        refresh,
+        contains('if (code.isEmpty || !widget.store.runtime.identity.isHost) return'),
+      );
       expect(refresh, contains('if (!settings.isConfigured) return'));
       expect(refresh, contains('pairingCodeStatus(settings, code)'));
       expect(refresh, contains("result.status == 'consumed'"));
       expect(refresh, contains("_adoptConsumedDirectPairingDevice(result)"));
-      expect(refresh, contains("result.status == 'expired' || result.status == 'invalid'"));
+      expect(
+        refresh,
+        contains("result.status == 'expired' || result.status == 'invalid'"),
+      );
     },
   );
 
@@ -219,7 +234,14 @@ void main() {
       expect(refresh, contains('if (fallbackAllowed != null)'));
       expect(refresh, contains('_directSyncPlanAllowed = planAllowed'));
       expect(refresh, contains('catch (error)'));
-      expect(refresh, contains('Fail closed if the subscription authority cannot be reached.'));
+      expect(
+        refresh,
+        contains('if (mounted && _directSyncPlanAllowed != true)'),
+      );
+      expect(
+        refresh,
+        contains("_status = 'Could not verify Direct Sync access.'"),
+      );
     },
   );
 }
