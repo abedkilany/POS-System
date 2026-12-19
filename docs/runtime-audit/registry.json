@@ -4916,8 +4916,11 @@
       "originalMask": "qppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-133",
+        "AUD-SYS-BACKUP-MERGE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-004",
@@ -4933,8 +4936,12 @@
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-453",
+        "LEG-457",
+        "AUD-SYS-RECOVERY-FILE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-005",
@@ -4950,8 +4957,10 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYS-DIRECT-RECOVERY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-006",
@@ -4967,8 +4976,12 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-583",
+        "LEG-263",
+        "AUD-SYS-CLIENT-REBUILD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-007",
@@ -4984,8 +4997,10 @@
       "originalMask": "pp???gp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYS-BUSINESS-RESET"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-008",
@@ -5001,8 +5016,11 @@
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SYS-BUSINESS-RESET",
+        "AUD-SYS-LOCAL-CLEAR"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SYS-009",
@@ -5771,8 +5789,11 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-423",
+        "AUD-AUX-CHECKPOINT-CREATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-014",
@@ -5788,8 +5809,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-AUX-BACKUP-VERIFY"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-015",
@@ -5822,8 +5845,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-AUX-READINESS"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-017",
@@ -13181,7 +13206,9 @@
       "path": "test/app_store_workflow_test.dart",
       "definitionPath": "test/app_store_workflow_test_split_05.dart",
       "selector": "merge backup prefers latest data and reports duplicate data conflicts",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-003"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -14950,7 +14977,9 @@
       "path": "test/lan_sync_transport_adapter_test.dart",
       "definitionPath": "test/lan_sync_transport_adapter_test.dart",
       "selector": "does not rebuild when the Host is offline",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -17101,7 +17130,9 @@
       "path": "test/production_phase10_health_disaster_recovery_contract_test.dart",
       "definitionPath": "test/production_phase10_health_disaster_recovery_contract_test.dart",
       "selector": "Phase 10 recovery checkpoint performs a non-destructive restore drill",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-013"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -17483,7 +17514,9 @@
       "path": "test/recovery_file_service_test.dart",
       "definitionPath": "test/recovery_file_service_test.dart",
       "selector": "exports a signed v2 file and parses its normalized identity",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -17531,7 +17564,9 @@
       "path": "test/recovery_file_service_test.dart",
       "definitionPath": "test/recovery_file_service_test.dart",
       "selector": "typed and compatibility exports retain the backup permission gate",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-004"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19109,7 +19144,9 @@
       "path": "test/unified_sync_engine_test.dart",
       "definitionPath": "test/unified_sync_engine_test.dart",
       "selector": "still rebuilds when the pull reports a missing snapshot",
-      "functionIds": [],
+      "functionIds": [
+        "SYS-006"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
@@ -19327,6 +19364,124 @@
       "selector": "VentioApp builds without crashing",
       "functionIds": [],
       "riskIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-BACKUP-MERGE",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "backup merge preserves newer records and client identity",
+      "functionIds": [
+        "SYS-003"
+      ],
+      "riskIds": [],
+      "scope": "Source contract checks update-based merge, user/sync reconciliation, and preservation of the local device identity. LEG-133 covers AppStore/SQLite merge ordering and conflict reporting. The Settings import flow exposes selected-section restore, while a separate merge-specific control is not established. UI and restart behavior remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-RECOVERY-FILE",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "recovery-file export requires explicit acknowledgement",
+      "functionIds": [
+        "SYS-004"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies non-dismissible confirmation, store/branch/recovery-key disclosure, acknowledgement gating, signed recovery-file export, and download routing. LEG-453/457 cover service serialization and its permission gate. Dialog interaction, downloaded bytes, and filesystem behavior remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-DIRECT-RECOVERY",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "Direct data recovery is permission-gated and distinct from identity recovery",
+      "functionIds": [
+        "SYS-005"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies account/store identity guards, sync-manage permission, explicit confirmation, Direct business-data recovery call, and client cleanup, while identity recovery uses a separate Direct method. Live control-plane behavior and restored database contents remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-CLIENT-REBUILD",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "client rebuild waits for confirmation and routes by sync mode",
+      "functionIds": [
+        "SYS-006"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies confirmation-before-action, Direct versus LAN engine selection, progress display, and cleanup. LEG-263/583 cover offline and missing-snapshot engine outcomes. UI interaction and a real host/client pair remain untested.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-BUSINESS-RESET",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "host business reset requires backup and repeated confirmations",
+      "functionIds": [
+        "SYS-007",
+        "SYS-008"
+      ],
+      "riskIds": [],
+      "scope": "Source contract verifies host-safety selection, encrypted protection-backup flow, token/password/authorization checks, a second typed CONFIRM, and factory-reset routing. No UI workflow or destructive database operation is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYS-LOCAL-CLEAR",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "local device reset requires typed confirmation and sensitive authorization",
+      "functionIds": [
+        "SYS-008"
+      ],
+      "riskIds": [],
+      "scope": "Settings source contract verifies exact CONFIRM gating, cancellation before sensitive-action authorization, and local factory-reset call ordering. Widget behavior and reset effects are not exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-AUX-CHECKPOINT-CREATE",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "checkpoint creation enforces access and reports verification",
+      "functionIds": [
+        "AUX-013"
+      ],
+      "riskIds": [],
+      "scope": "Maintenance source contract verifies maintenance permission, single-operation guard, verified-checkpoint service call, health refresh, outcome messaging, error handling, and busy-state cleanup. LEG-423 covers checkpoint archive validation at service-contract level. Native backup storage is not exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-AUX-BACKUP-VERIFY",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "latest-backup verification displays outcome and path",
+      "functionIds": [
+        "AUX-014"
+      ],
+      "riskIds": [],
+      "scope": "Maintenance source contract verifies permission and concurrency guards, latest-backup verification call, health refresh, result/path dialog, error feedback, and busy-state cleanup. No real backup file or restore drill is executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-AUX-READINESS",
+      "path": "test/runtime_audit_recovery_maintenance_test.dart",
+      "selector": "recovery readiness displays each check and ready state",
+      "functionIds": [
+        "AUX-016"
+      ],
+      "riskIds": [],
+      "scope": "Maintenance source contract verifies permission-gated readiness assessment and rendering of overall readiness plus each check label. Dialog interaction and the underlying host/storage checks are not executed.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
