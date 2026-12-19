@@ -3695,7 +3695,10 @@
         "LEG-099",
         "LEG-122",
         "LEG-126",
-        "LEG-353"
+        "LEG-353",
+        "AUD-INV-ADJUSTMENT-REPLAY",
+        "AUD-INV-ADJUSTMENT-CONFLICT",
+        "AUD-INV-ADJUSTMENT-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7463,8 +7466,12 @@
       "observation": "Stock-adjustment group dedup before transaction, no product/store/payload equality in lookup; concurrency/constraints unresolved.",
       "verification": "Replay group same and altered payload, race, two products/stores; assert exact batch/movement/warehouse/projection invariants.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-INV-ADJUSTMENT-REPLAY",
+        "AUD-INV-ADJUSTMENT-CONFLICT",
+        "AUD-INV-ADJUSTMENT-CONCURRENT"
+      ]
     },
     {
       "id": "R12",
@@ -22434,6 +22441,117 @@
           "axis": "physical_reads_writes",
           "metric": "SQLite readback confirms one active purchase allocation and one posted payment journal for the recovered voucher.",
           "limit": "Disposable SQLite persistence check only; no report rendering or export is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-ADJUSTMENT-REPLAY",
+      "path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment replay with the same payload changes stock only once",
+      "functionIds": [
+        "INV-004"
+      ],
+      "riskIds": [
+        "R11"
+      ],
+      "scope": "AppStore/SQLite manual stock adjustment with the same operation identity and identical product, warehouse, quantity, reason, category, notes, and evidence reference. Checks warehouse quantity, batch balance, movement group, and journal count. No widget/UI is exercised.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-004",
+          "axis": "normal",
+          "metric": "A valid manual adjustment applies the requested warehouse and batch quantity and posts its movement and journal.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms one movement group, the matching warehouse balance and batch quantity, and one journal entry.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "retry_idempotency",
+          "metric": "Repeating the same adjustment payload with the same operation identity changes stock and accounting only once.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-ADJUSTMENT-CONFLICT",
+      "path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment rejects a reused group identity with changed payload",
+      "functionIds": [
+        "INV-004"
+      ],
+      "riskIds": [
+        "R11"
+      ],
+      "scope": "After a manual adjustment for one product, reuses the operation identity with a different product and quantity. Requires conflict rejection and verifies the original warehouse, batch, movement, and journal state remains unchanged. The altered-payload rejection contract is a risk-driven probe awaiting review.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-004",
+          "axis": "retry_idempotency",
+          "metric": "Reusing an operation identity with a different product and quantity is rejected rather than silently treated as a matching replay.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "failure_atomicity",
+          "metric": "The rejected conflicting replay creates no second product, batch, movement, or accounting effect.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback preserves the original adjustment and shows no added batch, stock movement, or journal for the conflicting payload.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-ADJUSTMENT-CONCURRENT",
+      "path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "concurrent manual adjustment replay commits one stock and accounting effect",
+      "functionIds": [
+        "INV-004"
+      ],
+      "riskIds": [
+        "R11"
+      ],
+      "scope": "Two simultaneous identical AppStore/SQLite manual adjustment calls share one operation identity. Checks one resulting warehouse balance, batch quantity, movement group, and journal. No distinct-key or Windows UI behavior is exercised.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-004",
+          "axis": "concurrency",
+          "metric": "Two simultaneous identical adjustment commands produce one committed stock and accounting effect.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "failure_atomicity",
+          "metric": "Concurrency leaves no partial second batch, movement, warehouse projection, or journal.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms the single surviving movement, batch balance, warehouse quantity, and journal entry.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
+        },
+        {
+          "functionId": "INV-004",
+          "axis": "retry_idempotency",
+          "metric": "Concurrent replay of the same operation identity does not apply the adjustment twice.",
+          "limit": "Isolated AppStore/SQLite contract only. It does not establish inventory widget behavior, restore/sync effects, or a completed final review."
         }
       ]
     }
