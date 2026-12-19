@@ -5857,8 +5857,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-INITIALIZE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-011",
@@ -5872,8 +5874,12 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-SYNC-RECOVER",
+        "AUD-AUTO-LAN-SYNC",
+        "AUD-AUTO-DIRECT-SYNC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-012",
@@ -5887,8 +5893,11 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-LOCAL-BACKUP",
+        "AUD-STARTUP-DRIVE-BACKUP"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-013",
@@ -6106,8 +6115,10 @@
       "originalMask": "pppppgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-AUTO-LAN-SYNC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-025",
@@ -6121,8 +6132,10 @@
       "originalMask": "pppppgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-AUTO-DIRECT-SYNC"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-026",
@@ -6136,8 +6149,10 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-LOCAL-BACKUP"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-027",
@@ -6151,8 +6166,10 @@
       "originalMask": "pppl?gp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-DRIVE-BACKUP"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-028",
@@ -6185,8 +6202,10 @@
       "originalMask": "pppppgp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STARTUP-SYNC-RECOVER"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-030",
@@ -6697,8 +6716,12 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-STALE-QUEUE-ORDER",
+        "LEG-536",
+        "LEG-537"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-060",
@@ -18772,11 +18795,14 @@
       "path": "test/sync_queue_recovery_service_test.dart",
       "definitionPath": "test/sync_queue_recovery_service_test.dart",
       "selector": "retries failed items only for the requested target",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-059"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated sync-queue service test verifies failed items are retried only for the requested target. It does not cover the startup invocation order."
     },
     {
       "id": "LEG-537",
@@ -18784,11 +18810,14 @@
       "path": "test/sync_queue_recovery_service_test.dart",
       "definitionPath": "test/sync_queue_recovery_service_test.dart",
       "selector": "recovers only stale in-progress items for the target",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-059"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Existing isolated sync-queue service test verifies only stale in-progress items for the requested target are recovered. It does not cover the startup invocation order."
     },
     {
       "id": "LEG-538",
@@ -20490,6 +20519,102 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of maintenance permission, cancellation, migration call, report counts/issues, refresh, failure feedback, and busy reset. Existing linked cases separately cover isolated SQLite migration outcomes.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-STARTUP-INITIALIZE",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "startup initializes the store and restores theme and locale before starting sync",
+      "functionIds": [
+        "AUX-010"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of store initialization without heavy hydration, theme/locale loading, active-session trigger, and startup error state. Initialization is not executed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-STARTUP-SYNC-RECOVER",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "login startup recovers accounting sync state before starting both automatic transports",
+      "functionIds": [
+        "AUX-011",
+        "AUX-029"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of active-user/reentrancy guards, accounting sync recovery before both transport loops, and startup timing. No sync controller or recovery operation is started.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-STARTUP-LOCAL-BACKUP",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "local automatic backup waits for an active login and keeps its failure independent",
+      "functionIds": [
+        "AUX-012",
+        "AUX-026"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of post-login delay, active-session gate, due-backup dispatch, and exception isolation from Drive backup. No local backup is created.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-STARTUP-DRIVE-BACKUP",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "Drive automatic backup rechecks login after local backup and handles its own failure",
+      "functionIds": [
+        "AUX-012",
+        "AUX-027"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of ordering after local backup, active-session recheck, independent Drive due-backup dispatch, and error handling. No Drive request or backup is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-AUTO-LAN-SYNC",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "automatic LAN sync requires an active configured client and retries host-target work before syncing",
+      "functionIds": [
+        "AUX-011",
+        "AUX-024"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of run/reentrancy, role, enabled, and host gates, host-queue retry, LAN dispatch, snapshot-progress routing, and final state reset. No network sync is performed.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-AUTO-DIRECT-SYNC",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+      "functionIds": [
+        "AUX-011",
+        "AUX-025"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of selected transport, reentrancy, Direct dispatch, failure logging, and cleanup. No Direct or LAN connection is started.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-STALE-QUEUE-ORDER",
+      "path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "stale sync work is recovered before failed work is retried for each queue target",
+      "functionIds": [
+        "AUX-059"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract check verifies stale recovery precedes failed-item retry for each target and the client helper targets Host. Existing isolated service tests separately cover stale/retry filtering.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
