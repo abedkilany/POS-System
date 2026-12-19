@@ -395,12 +395,14 @@ void main() {
     );
 
     test(
-      'individual product and sale-unit barcode generation avoids used values and computes a check digit',
+      'product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit',
       () {
         final productSource =
             _source('lib/features/products/products_page_methods_03.dart');
         final unitSource =
             _source('lib/features/products/products_page_components_04.dart');
+        final quickPurchaseSource =
+            _source('lib/features/purchases/purchases_page_dialog_actions_01.dart');
         expect(productSource, contains('void _generateBarcode()'));
         expect(productSource, contains('final checkDigit = (10 - (sum % 10)) % 10;'));
         expect(productSource, contains('} while (used.contains(value));'));
@@ -408,6 +410,10 @@ void main() {
         expect(unitSource, contains('...existingBarcodes.map((value) => value.trim())'));
         expect(unitSource, contains('...saleUnits.map((item) => item.barcode.trim())'));
         expect(unitSource, contains("value = '\$body\${(10 - (sum % 10)) % 10}';"));
+        expect(quickPurchaseSource, contains('String generateBarcode() {'));
+        expect(quickPurchaseSource, contains('final used = widget.store.catalog.products'));
+        expect(quickPurchaseSource, contains('barcodeQuickController.text = generateBarcode()'));
+        expect(quickPurchaseSource, contains('barcode: barcodeQuickController.text.trim()'));
       },
     );
 
