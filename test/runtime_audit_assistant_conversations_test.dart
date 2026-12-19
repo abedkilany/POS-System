@@ -70,8 +70,10 @@ void main() {
       expect(load, contains("case 'failed':"));
       expect(load, contains("case 'interrupted':"));
       expect(load, contains("case 'pending':"));
-      expect(load, contains('_history..clear()'));
-      expect(load, contains('_visibleTurns..clear()'));
+      expect(load, contains('_history'));
+      expect(load, contains('..addAll(history)'));
+      expect(load, contains('_visibleTurns'));
+      expect(load, contains('..addAll(visibleTurns)'));
       expect(load, contains('_scrollToEnd()'));
     },
   );
