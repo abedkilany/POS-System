@@ -5716,8 +5716,14 @@
       "originalMask": "------p-",
       "originalUnknownCount": 0,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CHECK",
+        "AUD-UPDATE-MANUAL-DOWNLOAD",
+        "AUD-UPDATE-MANUAL-CANCEL",
+        "AUD-UPDATE-MANUAL-INSTALL",
+        "AUD-UPDATE-WINDOWS-RELEASE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-003",
@@ -6187,8 +6193,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CHECK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-032",
@@ -6204,8 +6212,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-DOWNLOAD"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-033",
@@ -6221,8 +6231,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-CANCEL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-034",
@@ -6238,8 +6250,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-MANUAL-INSTALL"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-035",
@@ -6253,8 +6267,10 @@
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-WINDOWS-RELEASE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-036",
@@ -6610,8 +6626,10 @@
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-UPDATE-AUTO-CHECK"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-057",
@@ -20255,6 +20273,89 @@
       ],
       "riskIds": [],
       "scope": "Source-contract-only check of save service routing, null/empty cancellation handling, path feedback, and no-save message. No file is saved.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-MANUAL-CHECK",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "manual update check restores a matching download and clears stale installer state",
+      "functionIds": [
+        "AUX-002",
+        "AUX-031"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of manual release lookup, version-change handling, restored installer state, stale cache clearing, error feedback, and busy reset. No update request is made.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-MANUAL-DOWNLOAD",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "manual update download guards state, reports progress, and clears failed downloads",
+      "functionIds": [
+        "AUX-002",
+        "AUX-032"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of newer-version and busy guards, progress/cancel callbacks, success state, cancellation handling, and failed-download cleanup. No package is downloaded.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-MANUAL-CANCEL",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "cancelling update download invokes the registered cancellation and resets progress state",
+      "functionIds": [
+        "AUX-002",
+        "AUX-033"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of active-download guard, cancellation callback, cached-download cleanup, and UI status reset. No request is cancelled.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-MANUAL-INSTALL",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "installing an update requires a saved installer path and handles launch failure",
+      "functionIds": [
+        "AUX-002",
+        "AUX-034"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of installer-path and busy guards, launch/error handling, and application exit routing. No installer is launched.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-WINDOWS-RELEASE",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "Windows release download handles catalogue errors and downloads only the selected release",
+      "functionIds": [
+        "AUX-002",
+        "AUX-035"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of release-catalog loading, empty/error states, item metadata, and selected-release download routing. No network request or download occurs.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-UPDATE-AUTO-CHECK",
+      "path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "startup update check runs only in supported release builds and restores or clears cached installer state",
+      "functionIds": [
+        "AUX-056"
+      ],
+      "riskIds": [],
+      "scope": "Source-contract-only check of release/support/reentrancy gates, state refresh, restored installer lookup, cache clearing, exception isolation, and busy reset. No startup update check runs.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
