@@ -1328,8 +1328,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CUS-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "CUS-003",
@@ -1433,8 +1435,10 @@
       "originalMask": "g????p??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PTY-STATEMENT-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "CUS-008",
@@ -1448,8 +1452,10 @@
       "originalMask": "g????p??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-CUS-UNPAID-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SUP-001",
@@ -1482,8 +1488,10 @@
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SUP-EDIT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SUP-003",
@@ -1562,8 +1570,10 @@
       "originalMask": "g????p??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PTY-STATEMENT-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-001",
@@ -1611,8 +1621,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-HOLD-CART"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-003",
@@ -1835,8 +1847,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-INVOICE-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-014",
@@ -1850,8 +1864,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-QUICK-GRID"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-015",
@@ -1917,8 +1933,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-HELD-CART-DELETE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-019",
@@ -1932,8 +1950,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-INVOICE-SHARE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "SAL-020",
@@ -1947,8 +1967,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-SAL-RETURN-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "QUO-001",
@@ -2017,8 +2039,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-QUO-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "QUO-005",
@@ -2049,8 +2073,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-QUO-REMOVE-LINE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "DLV-001",
@@ -2117,8 +2143,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-DLV-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-001",
@@ -2404,8 +2432,10 @@
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-PRINT"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-015",
@@ -2421,8 +2451,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-ADD-LINE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-016",
@@ -2436,8 +2468,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-EDIT-LINE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-017",
@@ -2453,8 +2487,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-REMOVE-LINE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-018",
@@ -2468,8 +2504,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-CLEAR-WORKSTATION"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-019",
@@ -2483,8 +2521,10 @@
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "AUD-PUR-DUPLICATE"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "PUR-020",
@@ -18562,6 +18602,254 @@
       ],
       "riskIds": [],
       "scope": "Static source contract checks blank-input guard, trimming, clipboard call, and feedback. It does not invoke the platform clipboard.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CUS-EDIT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "customer edits trim names, update contact fields, and reject blank or duplicate names",
+      "functionIds": [
+        "CUS-002"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior verifies trimmed customer names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise customer forms, or test denied authorization.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SUP-EDIT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "supplier edits trim names, update contact fields, and reject blank or duplicate names",
+      "functionIds": [
+        "SUP-002"
+      ],
+      "riskIds": [],
+      "scope": "Disposable SQLite AppStore behavior verifies trimmed supplier names, contact-field updates, and blank/duplicate-name rejection. It does not independently reopen the database, exercise supplier forms, or test denied authorization.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PTY-STATEMENT-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "customer and supplier account statement buttons route the matching ledger into the date-bounded PDF",
+      "functionIds": [
+        "CUS-007",
+        "SUP-006"
+      ],
+      "riskIds": [],
+      "scope": "Static source contracts check both page routes, account type/ID transaction lookup, date-range bounds, and PDF service call. They do not open a date picker, query real report data, generate a PDF, or verify output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CUS-UNPAID-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output",
+      "functionIds": [
+        "CUS-008"
+      ],
+      "riskIds": [],
+      "scope": "Static source contracts check SQLite pagination, walk-in filtering, customer balances, positive-balance filtering, descending sort, and the receivables PDF call. They do not calculate an independent expected report or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-HOLD-CART",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "holding a sale cart checks selling access and persists the named cart before clearing the draft",
+      "functionIds": [
+        "SAL-002"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission and empty-cart guards, name handling, cart serialization, local persistence, and draft clearing. It does not drive the dialog or verify saved data after restart.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-INVOICE-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "invoice save obeys print preferences and routes a confirmed print through the invoice action handler",
+      "functionIds": [
+        "SAL-013"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks ask-versus-print preferences, keyboard/dialog choices, and the invoice PDF action call. It does not save a real sale through the page or inspect print output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-QUICK-GRID",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quick product grid edit saves, discards, and restores a snapshot with persisted page data",
+      "functionIds": [
+        "SAL-014"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks edit snapshot handling, save/discard flow, default slot creation, and storage serialization. It does not interact with the grid or test storage restart/migration behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-HELD-CART-DELETE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "deleting a held sale cart removes only the selected cart and saves the new list",
+      "functionIds": [
+        "SAL-018"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks selected-ID removal, storage write, and dialog refresh. It does not invoke the UI or verify persistence after restart.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-INVOICE-SHARE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "sharing a sale invoice requires export permission and invokes the PDF share service",
+      "functionIds": [
+        "SAL-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the export permission guard and share-service arguments. It does not render the invoice or invoke the platform share sheet.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SAL-RETURN-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "printing a sales return requires print permission and passes the selected credit note",
+      "functionIds": [
+        "SAL-020"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the print permission guard, selected credit note, and return PDF service call. It does not generate or inspect the document.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quotation print includes customer, status, item lines, and currency-aware total",
+      "functionIds": [
+        "QUO-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks quotation data mapping and print service arguments. It does not execute the action or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-REMOVE-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "quotation draft line removal updates the editable item list and recalculated total",
+      "functionIds": [
+        "QUO-006"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks removal from the draft item list and the derived total calculation. It does not interact with the quotation form or verify a saved quotation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DLV-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "delivery-note print includes customer, invoice, status, and item details",
+      "functionIds": [
+        "DLV-004"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks delivery note fields passed to the report PDF service. It does not execute the print action or inspect output.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-PRINT",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "purchase printing is permission-gated and passes the selected purchase to PDF output",
+      "functionIds": [
+        "PUR-014"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the print permission, selected purchase, profile/locale mapping, and failure message. It does not invoke a printer or inspect the PDF.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-ADD-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "adding a purchase line rejects invalid quantities and costs and converts eligible values",
+      "functionIds": [
+        "PUR-015"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks quantity, cost, unit conversion, whole-quantity, expiry, currency conversion, and batch quantity wiring. It does not execute the dialog or verify a draft/ledger/database result.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-EDIT-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "editing a purchase line validates the replacement and commits only after the edit sheet returns",
+      "functionIds": [
+        "PUR-016"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks purchase unit, quantity/cost validation, conversion, and the returned replacement being committed to the draft list. It does not exercise the edit sheet or save a purchase.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-REMOVE-LINE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "removing a purchase line removes only that draft item",
+      "functionIds": [
+        "PUR-017"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the line action removes the selected item from the draft list. It does not interact with the dialog or verify save behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-CLEAR-WORKSTATION",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "purchase workstation cart clears only after confirmation",
+      "functionIds": [
+        "PUR-018"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks the empty-cart guard, cancel/confirm actions, and confirmed cart clearing. It does not drive the workstation UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-DUPLICATE",
+      "path": "test/runtime_audit_sales_documents_test.dart",
+      "selector": "duplicating a purchase opens an editable template and saves it as a new draft",
+      "functionIds": [
+        "PUR-019"
+      ],
+      "riskIds": [],
+      "scope": "Static source contract checks permission-gated duplicate routing, template item loading, and the new-draft success path. It does not execute duplicate/save or verify inventory and accounting invariance.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
