@@ -5463,13 +5463,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-CUS-EDIT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-CUS-EDIT"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -5848,7 +5852,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PTY-STATEMENT-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -5925,7 +5931,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-CUS-UNPAID-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -5943,7 +5951,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-CUS-UNPAID-PRINT"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -6079,13 +6089,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SUP-EDIT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SUP-EDIT"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -6387,7 +6401,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PTY-STATEMENT-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -6541,7 +6557,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-HOLD-CART"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -6553,7 +6571,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-HOLD-CART"
+          ]
         },
         "calculation": {
           "applicability": "PENDING",
@@ -7388,7 +7408,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-INVOICE-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -7465,7 +7487,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-QUICK-GRID"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -7773,7 +7797,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-HELD-CART-DELETE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -7850,7 +7876,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-INVOICE-SHARE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -7862,7 +7890,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-INVOICE-SHARE"
+          ]
         },
         "calculation": {
           "applicability": "PENDING",
@@ -7927,7 +7957,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-RETURN-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -7939,7 +7971,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SAL-RETURN-PRINT"
+          ]
         },
         "calculation": {
           "applicability": "PENDING",
@@ -8235,7 +8269,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-QUO-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -8389,7 +8425,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-QUO-REMOVE-LINE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -8407,7 +8445,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-QUO-REMOVE-LINE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -8697,7 +8737,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-DLV-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -9775,7 +9817,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-PRINT"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -9787,7 +9831,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-PRINT"
+          ]
         },
         "calculation": {
           "applicability": "PENDING",
@@ -9852,13 +9898,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ADD-LINE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ADD-LINE"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -9870,7 +9920,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ADD-LINE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -9929,13 +9981,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-EDIT-LINE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-EDIT-LINE"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -9947,7 +10003,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-EDIT-LINE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -10006,7 +10064,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-REMOVE-LINE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
@@ -10083,13 +10143,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-CLEAR-WORKSTATION"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-CLEAR-WORKSTATION"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -10160,7 +10224,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-DUPLICATE"
+          ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
