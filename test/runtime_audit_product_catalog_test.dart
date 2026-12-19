@@ -488,5 +488,53 @@ void main() {
         expect(source, contains('..removeAt(index);'));
       },
     );
+
+    test(
+      'supplier price cards edit and remove drafts before AppStore persistence',
+      () {
+        expect(source, contains('_buildSupplierPriceCard'));
+        expect(
+          source,
+          contains('onChanged(prices.where((row) => row.id != item.id).toList());'),
+        );
+        expect(
+          source,
+          contains('addOrUpdateSupplierProductPrice(item.copyWith(productId: productId))'),
+        );
+        expect(
+          source,
+          contains('if (!activeDraftIds.contains(item.id))'),
+        );
+        expect(source, contains('deleteSupplierProductPrice(item.id)'));
+      },
+    );
+
+    test(
+      'purchase supplier-price learning waits for confirmation and skips unchanged costs',
+      () {
+        final purchaseSource = readPurchaseSupplierPriceUpdateSource();
+        expect(
+          purchaseSource,
+          contains('final latestByProduct = <String, PurchaseItem>{};'),
+        );
+        expect(purchaseSource, contains('if (!hasChanged) continue;'));
+        expect(purchaseSource, contains('if (shouldUpdate != true) return;'));
+        expect(
+          purchaseSource,
+          contains('addOrUpdateSupplierProductPrice(price)'),
+        );
+      },
+    );
+
+    test(
+      'product editor presents current inventory, last-purchase, and reference costs',
+      () {
+        expect(source, contains('FutureBuilder<ProductCostSnapshot>'));
+        expect(source, contains('value.currentInventoryUnitCost'));
+        expect(source, contains('value.batchCount'));
+        expect(source, contains('value.lastPurchaseUnitCost'));
+        expect(source, contains('value.referenceUnitCost'));
+      },
+    );
   });
 }
