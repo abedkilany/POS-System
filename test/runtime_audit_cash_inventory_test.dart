@@ -244,7 +244,7 @@ void main() {
         'item.enteredQuantity',
         'item.baseQuantity > item.availableBase + 0.0000001',
         'unit.conversionToBase',
-        'quantityController: item.quantityController',
+        'controller: item.quantityController',
       ]);
     },
   );
