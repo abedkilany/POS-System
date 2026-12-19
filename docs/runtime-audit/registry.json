@@ -6358,8 +6358,10 @@
       "originalMask": "ppplppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-532"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-066",
@@ -6450,8 +6452,12 @@
       "originalMask": "ppppppp?",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-324",
+        "LEG-325",
+        "LEG-326"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-072",
@@ -6600,8 +6606,10 @@
       "originalMask": "pppl?pp?",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
-      "caseIds": [],
-      "status": "UNMAPPED"
+      "caseIds": [
+        "LEG-363"
+      ],
+      "status": "PARTIAL_WRITTEN"
     },
     {
       "id": "AUX-081",
@@ -14095,11 +14103,14 @@
       "path": "test/payment_voucher_phase2_test.dart",
       "definitionPath": "test/payment_voucher_phase2_test_split_02.dart",
       "selector": "legacy cash vouchers are backfilled into Cash Ledger without changing balance",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-071"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Legacy receipt migration creates the Cash Ledger row without moving cash twice. It does not cover Cash History loading or printable-receipt fallback."
     },
     {
       "id": "LEG-325",
@@ -14107,11 +14118,14 @@
       "path": "test/payment_voucher_phase2_test.dart",
       "definitionPath": "test/payment_voucher_phase2_test_split_02.dart",
       "selector": "modern account-level receipt is not legacy-backfilled and stale duplicate is healed",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-071"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies modern account-level receipts are excluded from legacy backfill and stale duplicates are repaired. It does not cover all cash-history read paths."
     },
     {
       "id": "LEG-326",
@@ -14119,11 +14133,14 @@
       "path": "test/payment_voucher_phase2_test.dart",
       "definitionPath": "test/payment_voucher_phase2_test_split_02.dart",
       "selector": "pre-voucher legacy account payments are backfilled into Cash Ledger",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-071"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Verifies pre-voucher legacy account payments are materialized in Cash Ledger. It does not cover cash-history loading or receipt lookup fallback."
     },
     {
       "id": "LEG-327",
@@ -14633,11 +14650,14 @@
       "path": "test/phase4_5_6_security_contract_test.dart",
       "definitionPath": "test/phase4_5_6_security_contract_test.dart",
       "selector": "device-bound auth and cloud secrets use secure storage",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-080"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "Static source contract verifies secure-storage APIs, migration entry-point wiring, and secret exclusion from legacy JSON. It does not execute key-by-key transfer or deletion."
     },
     {
       "id": "LEG-364",
@@ -16797,11 +16817,14 @@
       "path": "test/sync_domain_isolation_test.dart",
       "definitionPath": "test/sync_domain_isolation_test.dart",
       "selector": "selects maintenance using the current device role",
-      "functionIds": [],
+      "functionIds": [
+        "AUX-065"
+      ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "scope": "UnifiedSyncCoreService maintenance dispatcher routes by current device role. The fake port verifies host/client selection, not retention cutoff or persisted deletion."
     },
     {
       "id": "LEG-533",
