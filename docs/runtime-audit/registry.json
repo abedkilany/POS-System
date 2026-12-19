@@ -15494,7 +15494,7 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN",
-      "scope": "PrintSettings JSON round-trip preserves printers and document defaults. It does not exercise the printer settings dialog."
+      "scope": "PrintSettings model round-trip preserves printers and document defaults. It does not exercise the printer settings dialog."
     },
     {
       "id": "LEG-419",
