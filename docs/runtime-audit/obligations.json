@@ -3085,10 +3085,12 @@
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L327",
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
           ],
           "caseIds": [
-            "LEG-099"
+            "LEG-099",
+            "LEG-286"
           ]
         },
         "invalid_boundary": {
@@ -3116,12 +3118,8 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
-          ],
-          "caseIds": [
-            "LEG-286"
-          ]
+          "evidence": [],
+          "caseIds": []
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -3175,13 +3173,15 @@
           "reason": "Every indexed operation, component, alias, or trigger needs a baseline successful or observable path. Components and aliases are exercised through their documented parent route where no standalone route exists.",
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
           ],
           "caseIds": [
             "LEG-099",
             "LEG-350",
             "LEG-351",
-            "LEG-101"
+            "LEG-101",
+            "LEG-286"
           ]
         },
         "invalid_boundary": {
@@ -3205,12 +3205,8 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
-          ],
-          "caseIds": [
-            "LEG-286"
-          ]
+          "evidence": [],
+          "caseIds": []
         },
         "cross_module": {
           "applicability": "PENDING",
