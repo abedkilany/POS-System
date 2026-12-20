@@ -10210,13 +10210,15 @@
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_02.dart#L456-L480",
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
-            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart"
           ],
           "caseIds": [
             "LEG-110",
             "LEG-125",
             "LEG-393",
-            "AUD-PUR-RETURN-REFUND-REPLAY"
+            "AUD-PUR-RETURN-REFUND-REPLAY",
+            "AUD-PUR-RETURN-INPUT-VAT"
           ]
         },
         "invalid_boundary": {
@@ -10234,23 +10236,37 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INPUT-VAT"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INPUT-VAT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
           ],
           "caseIds": [
-            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+            "AUD-PUR-RETURN-REFUND-CONCURRENT",
+            "AUD-PUR-RETURN-INPUT-VAT",
+            "AUD-PUR-RETURN-INTEGRITY-VALID"
           ]
         },
         "retry_idempotency": {
@@ -10274,8 +10290,12 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INPUT-VAT"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
@@ -20483,8 +20503,12 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INPUT-VAT"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -20497,9 +20521,13 @@
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart"
+          ],
           "caseIds": [
-            "AUD-ACC-TAX-ROLE-HISTORY"
+            "AUD-ACC-TAX-ROLE-HISTORY",
+            "AUD-PUR-RETURN-INPUT-VAT"
           ]
         },
         "retry_idempotency": {
@@ -25805,8 +25833,12 @@
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INTEGRITY-MISSING"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -25823,14 +25855,25 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INTEGRITY-VALID",
+            "AUD-PUR-RETURN-INTEGRITY-MISSING"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+          ],
+          "caseIds": [
+            "AUD-PUR-RETURN-INTEGRITY-VALID"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",

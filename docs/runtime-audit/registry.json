@@ -2373,7 +2373,9 @@
         "LEG-125",
         "LEG-393",
         "AUD-PUR-RETURN-REFUND-REPLAY",
-        "AUD-PUR-RETURN-REFUND-CONCURRENT"
+        "AUD-PUR-RETURN-REFUND-CONCURRENT",
+        "AUD-PUR-RETURN-INPUT-VAT",
+        "AUD-PUR-RETURN-INTEGRITY-VALID"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4668,7 +4670,8 @@
       "caseIds": [
         "LEG-057",
         "AUD-TAX-REPORT-PERIOD",
-        "AUD-ACC-TAX-ROLE-HISTORY"
+        "AUD-ACC-TAX-ROLE-HISTORY",
+        "AUD-PUR-RETURN-INPUT-VAT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5870,7 +5873,9 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-MAINT-HEALTH",
-        "LEG-422"
+        "LEG-422",
+        "AUD-PUR-RETURN-INTEGRITY-VALID",
+        "AUD-PUR-RETURN-INTEGRITY-MISSING"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -8095,8 +8100,10 @@
       "observation": "Taxed partial purchase return credits gross inventory and omits input VAT reversal while batch removes net cost.",
       "verification": "Two units gross 110 incl 10 recoverable tax each, return one; AP 110, inventory 100 and VAT 10 reversal on same basis; compare batch/GL/tax.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-RETURN-INPUT-VAT"
+      ]
     },
     {
       "id": "R56",
@@ -8107,8 +8114,11 @@
       "observation": "Integrity query expects purchase journal for received purchase_return document, reports missing active journal despite valid purchase_return ref.",
       "verification": "Valid taxed/untaxed partial returns and genuinely missing/wrong journals, cancellations; ensure audit distinguishes true failure from false alarm.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-PUR-RETURN-INTEGRITY-VALID",
+        "AUD-PUR-RETURN-INTEGRITY-MISSING"
+      ]
     },
     {
       "id": "R57",
@@ -23376,6 +23386,53 @@
         "R01"
       ],
       "scope": "Direct AppStore service caller invokes returnSale(restoreStock: false), requiring a $20 customer credit note, one matching $20 customer subledger credit, and one balanced sale-return journal while asserting unchanged product quantity and no sale_return movement in the return operation group. It does not establish whether a production UI caller can select this mode or whether individual COGS/inventory journal account amounts follow policy.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RETURN-INPUT-VAT",
+      "path": "test/runtime_audit_purchase_return_integrity_test.dart",
+      "selector": "a taxed partial purchase return reverses original net cost and input VAT",
+      "functionIds": [
+        "PUR-007",
+        "RPT-005"
+      ],
+      "riskIds": [
+        "R55"
+      ],
+      "scope": "AppStore/SQLite receives two units at $110 inclusive of 10% VAT, changes the live rate to 20%, and returns one unit on credit. Independent expectations require a $110 payable reduction, a $100 inventory credit, a $10 input-tax credit, matching supplier rows, unchanged cash, one unit at $100 in the original batch and warehouse, and $10 remaining input VAT in the tax report. Native UI, cancellation, and cash refunds are outside this scenario.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RETURN-INTEGRITY-VALID",
+      "path": "test/runtime_audit_purchase_return_integrity_test.dart",
+      "selector": "the integrity audit accepts active journals for taxed and exempt purchase returns",
+      "functionIds": [
+        "PUR-007",
+        "AUX-001"
+      ],
+      "riskIds": [
+        "R56"
+      ],
+      "scope": "AppStore posts taxed and exempt receipts and partial returns. The test verifies each return has an active journal under its own reference and requires no document-level integrity issue for either receipt or return. It exercises the read-only accounting check called by maintenance, without invoking the maintenance screen.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RETURN-INTEGRITY-MISSING",
+      "path": "test/runtime_audit_purchase_return_integrity_test.dart",
+      "selector": "the integrity audit detects a missing receipt journal and a mislinked return journal",
+      "functionIds": [
+        "AUX-001"
+      ],
+      "riskIds": [
+        "R56"
+      ],
+      "scope": "AppStore seeds an exempt partial return and an independent receipt. The fixture mislinks the return's balanced journal and hides the independent receipt journal. The accounting integrity check must identify both affected documents and preserve the correctly journaled source receipt as a control. Native UI and cancellation are outside this scenario.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
