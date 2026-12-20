@@ -14148,7 +14148,8 @@
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
           ],
           "caseIds": [
-            "LEG-012"
+            "LEG-012",
+            "AUD-ACC-INACTIVE-HISTORY"
           ]
         },
         "invalid_boundary": {
@@ -14173,7 +14174,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-INACTIVE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -19997,7 +20000,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-INACTIVE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20084,7 +20089,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-INACTIVE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20428,7 +20435,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-INACTIVE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
