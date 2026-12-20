@@ -53,6 +53,195 @@ Future<void> _openRefundDrawer(AppStore store) async {
     branchId: branchId,
     deviceId: deviceId,
   );
+
+  test(
+    'supplier refund accounting failure rolls back cash and permits same-key retry',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'audit-r06-refund-atomic-product',
+          code: 'AUD-R06-ATOMIC',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: 'audit-r06-atomic-supplier',
+        supplierName: 'Audit atomic-refund supplier',
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'audit-r06-refund-atomic-product',
+            productName: 'Coffee',
+            quantity: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final database = SqliteMigrationManager.database!;
+      final cashContext = await database.customSelect(
+        '''
+        SELECT l.id AS location_id, s.id AS session_id
+        FROM cash_locations l
+        INNER JOIN cash_drawer_sessions s ON s.cash_location_id = l.id
+        WHERE l.code = ? AND l.deleted_at = '' AND l.is_active = 1
+          AND s.status = 'open'
+        LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>(_drawerCode),
+        ],
+      ).getSingle();
+      await PaymentVoucherService(database).createPayment(
+        id: 'audit-r06-atomic-payment',
+        voucherNo: 'PV-AUD-R06-ATOMIC',
+        supplierId: purchase.supplierId,
+        supplierName: purchase.supplierName,
+        amount: 60,
+        paymentMethod: 'Cash',
+        cashLocationId: cashContext.read<String>('location_id'),
+        cashDrawerSessionId: cashContext.read<String>('session_id'),
+        allocations: <PaymentAllocationDraft>[
+          PaymentAllocationDraft(
+            referenceId: purchase.id,
+            referenceNumber: purchase.purchaseNo,
+            amount: 40,
+            referenceAmount: 40,
+            referenceCurrency: 'USD',
+            exchangeRate: 1,
+          ),
+        ],
+        notes: 'R06 supplier-refund atomicity fixture',
+        createdBy: 'Audit owner',
+        createdByUserId: store.security.activeUser!.id,
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'audit-r06-atomic-payment',
+        date: DateTime.now().toUtc(),
+      );
+      final sessionId = cashContext.read<String>('session_id');
+      expect(
+        await PaymentVoucherService(database).refundableCashForPurchase(
+          purchase.id,
+          maxRefundAmount: 20,
+        ),
+        20,
+      );
+      expect(
+        await AccountingService.calculateCashDrawerExpectedCash(sessionId),
+        40,
+      );
+
+      Future<int> count(String sql, List<Variable<Object>> variables) async {
+        final row = await database.customSelect(
+          sql,
+          variables: variables,
+        ).getSingle();
+        return (row.data['count'] as num).toInt();
+      }
+
+      final refundLedgerSql = '''
+        SELECT COUNT(*) AS count
+        FROM cash_ledger_transactions
+        WHERE type = 'supplier_refund' AND direction = 'in'
+          AND reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND reversal_of_id = ''
+          AND deleted_at = ''
+      ''';
+      final refundJournalSql = '''
+        SELECT COUNT(*) AS count
+        FROM journal_entries
+        WHERE reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND status = 'posted'
+          AND deleted_at = ''
+      ''';
+      final supplierMovementSql = '''
+        SELECT COUNT(*) AS count
+        FROM account_transactions
+        WHERE transaction_type = 'paymentReversal'
+          AND reference_id = ? AND deleted_at = ''
+      ''';
+      final purchasePattern = <Variable<Object>>[
+        Variable<String>('${purchase.id}:%'),
+      ];
+      final supplierReference = <Variable<Object>>[
+        Variable<String>(purchase.id),
+      ];
+
+      await database.customStatement('''
+        CREATE TEMP TRIGGER audit_fail_supplier_refund_account_ledger
+        BEFORE INSERT ON account_transactions
+        WHEN NEW.transaction_type = 'paymentReversal'
+        BEGIN SELECT RAISE(ABORT, 'audit injected supplier refund failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.refundPurchaseCash(
+            purchaseId: purchase.id,
+            amount: 20,
+            idempotencyKey: 'r06-supplier-refund-atomic',
+            date: DateTime.utc(2026, 12, 20),
+          ),
+          throwsA(anything),
+        );
+        expect(await count(refundLedgerSql, purchasePattern), 0);
+        expect(await count(refundJournalSql, purchasePattern), 0);
+        expect(await count(supplierMovementSql, supplierReference), 0);
+        expect(
+          await AccountingService.calculateCashDrawerExpectedCash(sessionId),
+          40,
+        );
+        expect(
+          await PaymentVoucherService(database).refundableCashForPurchase(
+            purchase.id,
+            maxRefundAmount: 20,
+          ),
+          20,
+        );
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER audit_fail_supplier_refund_account_ledger',
+        );
+      }
+
+      expect(
+        await store.commerce.refundPurchaseCash(
+          purchaseId: purchase.id,
+          amount: 20,
+          idempotencyKey: 'r06-supplier-refund-atomic',
+          date: DateTime.utc(2026, 12, 20),
+        ),
+        20,
+      );
+      expect(await count(refundLedgerSql, purchasePattern), 1);
+      expect(await count(refundJournalSql, purchasePattern), 1);
+      expect(await count(supplierMovementSql, supplierReference), 1);
+      expect(
+        await AccountingService.calculateCashDrawerExpectedCash(sessionId),
+        60,
+      );
+      final postedJournal = await database.customSelect(
+        '''
+        SELECT COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'purchase_refund'
+          AND je.reference_id LIKE ? AND je.status = 'posted'
+          AND je.deleted_at = ''
+        ''',
+        variables: purchasePattern,
+      ).getSingle();
+      expect((postedJournal.data['debit'] as num).toDouble(), 20);
+      expect((postedJournal.data['credit'] as num).toDouble(), 20);
+    },
+  );
 }
 
 Future<Purchase> _createPurchaseReturn(AppStore store) async {
