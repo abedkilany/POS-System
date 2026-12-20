@@ -14386,7 +14386,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-TAX-ROLE-HISTORY"
+            "AUD-ACC-TAX-ROLE-HISTORY",
+            "AUD-ACC-CASH-ROLE-HISTORY"
           ]
         },
         "cross_module": {
@@ -14394,7 +14395,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-TAX-ROLE-HISTORY"
+            "AUD-ACC-TAX-ROLE-HISTORY",
+            "AUD-ACC-CASH-ROLE-HISTORY"
           ]
         },
         "retry_idempotency": {
@@ -20340,13 +20342,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-CASH-ROLE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-CASH-ROLE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
