@@ -3702,7 +3702,8 @@
       "caseIds": [
         "AUD-POLICY-COST",
         "LEG-231",
-        "AUD-SALE-COST-LAYERS"
+        "AUD-SALE-COST-LAYERS",
+        "AUD-POLICY-COST-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4284,7 +4285,8 @@
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-INV-COSTING-SETTINGS"
+        "AUD-INV-COSTING-SETTINGS",
+        "AUD-POLICY-COST-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -23295,6 +23297,20 @@
         "R25"
       ],
       "scope": "SQLite scenario creates two fixed assets with different purchase values and useful lives, then races single-asset depreciation against all-asset depreciation through February 2026. It requires one installment per asset and period, exact accumulated/book values, balanced journal totals, and a subsequent all-assets no-op. It intentionally does not settle the month-end posting-date policy or cover multiple stores/branches and UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-POLICY-COST-HISTORY",
+      "path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "costing-method transitions persist one active history row and close the prior row",
+      "functionIds": [
+        "INV-003",
+        "INV-034"
+      ],
+      "riskIds": [],
+      "scope": "SQLite test-store scenario records the initial Unified Batch method, changes to FIFO, then returns to Unified Batch. It requires one active history row, closes the prior row, and checks both transitions are visible through the reloaded store history. Production's permanent Unified Batch lock, inventory value/COGS behavior after switching, and native settings UI are not covered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
