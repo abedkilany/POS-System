@@ -3847,7 +3847,9 @@
       "caseIds": [
         "LEG-126",
         "LEG-382",
-        "LEG-128"
+        "LEG-128",
+        "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+        "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3865,7 +3867,10 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-126",
-        "LEG-382"
+        "LEG-382",
+        "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+        "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+        "AUD-INV-COUNT-BACKDATED-MOVEMENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3902,7 +3907,11 @@
         "LEG-126",
         "LEG-029",
         "LEG-382",
-        "LEG-353"
+        "LEG-353",
+        "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+        "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+        "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
+        "AUD-INV-COUNT-BACKDATED-MOVEMENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3936,7 +3945,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-INV-COUNT-CANCEL"
+        "AUD-INV-COUNT-CANCEL",
+        "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7489,8 +7499,13 @@
       "observation": "Count approval uses memory session, prior-effect guard may not protect zero variance; backdated movements possible.",
       "verification": "Concurrent approve/cancel/edit, zero variance and late backdated movement; authoritative session version and one adjustment.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+        "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+        "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
+        "AUD-INV-COUNT-BACKDATED-MOVEMENT"
+      ]
     },
     {
       "id": "R13",
@@ -22635,6 +22650,152 @@
           "axis": "failure_atomicity",
           "metric": "Concurrent refund contention leaves no extra refund ledger or accounting posting beyond the one authorized entitlement.",
           "limit": "It does not inject a failure within the winning refund transaction."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+      "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "concurrent zero-variance approvals produce one terminal approval audit",
+      "functionIds": [
+        "INV-012",
+        "INV-013",
+        "INV-015"
+      ],
+      "riskIds": [
+        "R12"
+      ],
+      "scope": "Two overlapping approvals of one counted session with zero quantity difference. Requires one committed approval audit, approved session status, and no movement or posted journal. Isolated AppStore/SQLite only; it does not establish another client, restart, sync, or Windows UI behavior.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-015",
+          "axis": "concurrency",
+          "metric": "Two concurrent approvals of the same zero-variance count result in one terminal approval audit.",
+          "limit": "Single AppStore and disposable SQLite profile only; cross-device contention and restart remain uncovered."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "retry_idempotency",
+          "metric": "The repeated approval does not persist a second approval audit when zero variance creates no movement or journal guard row.",
+          "limit": "Same-process concurrent duplicate only; sequential replay and another client remain uncovered."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms approved status in memory, one approval audit, and zero count movements and posted journals.",
+          "limit": "No database reopen or remote persistence is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+      "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "an accepted edit racing with approval is present in the approved quantity",
+      "functionIds": [
+        "INV-013",
+        "INV-015"
+      ],
+      "riskIds": [
+        "R12"
+      ],
+      "scope": "Overlaps a counted-quantity edit with approval in one AppStore/SQLite profile. If the edit succeeds, the approved session line and final warehouse quantity must reflect it. If the session is already closed, the edit may fail and the earlier quantity must be approved. Native UI and multi-client version conflicts are outside scope.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-013",
+          "axis": "concurrency",
+          "metric": "A count edit accepted while approval is in flight remains represented in the approved line and stock result.",
+          "limit": "One session and one AppStore instance only; cross-client version conflict remains uncovered."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "concurrency",
+          "metric": "Approval and edit resolve to a consistent counted quantity, difference, warehouse balance, movement, journal, and audit.",
+          "limit": "No native UI, network client, or restart scenario is exercised."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "failure_atomicity",
+          "metric": "One committed approval preserves a matching session snapshot and inventory effect.",
+          "limit": "The case does not inject a failure inside the posting transaction."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
+      "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "approval and cancellation leave a status consistent with their effects",
+      "functionIds": [
+        "INV-012",
+        "INV-015",
+        "INV-017"
+      ],
+      "riskIds": [
+        "R12"
+      ],
+      "scope": "Overlaps approval and cancellation of one non-zero count. The final status must agree with count movement, posted journal, and approval-audit presence. This verifies one in-process AppStore/SQLite race and does not exercise permission denial or multi-client locking.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-015",
+          "axis": "concurrency",
+          "metric": "Concurrent approval and cancellation end in a single terminal state consistent with committed stock and accounting effects.",
+          "limit": "Single AppStore and SQLite profile only; cross-device contention remains uncovered."
+        },
+        {
+          "functionId": "INV-017",
+          "axis": "concurrency",
+          "metric": "Cancellation racing with approval cannot leave a cancelled session carrying approval effects or an approved session lacking them.",
+          "limit": "No screen confirmation interaction or second client is exercised."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "physical_reads_writes",
+          "metric": "Readback confirms movement, journal, and audit counts match the terminal session state.",
+          "limit": "No database reopen or remote sync is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-INV-COUNT-BACKDATED-MOVEMENT",
+      "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "a late-arriving movement with an earlier business date blocks approval",
+      "functionIds": [
+        "INV-013",
+        "INV-015"
+      ],
+      "riskIds": [
+        "R12"
+      ],
+      "scope": "Seeds one count through AppStore, then directly inserts a clearly labelled late-arriving stock-movement fixture whose created time is after the line count while its business movement date is earlier. Approval is required to reject the stale session and leave it open without count movement or journal. The inserted fixture does not alter batch or warehouse balances.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "INV-015",
+          "axis": "invalid_boundary",
+          "metric": "Approval rejects a counted line when a stock movement arrives after the count even if that movement carries an earlier business date.",
+          "limit": "Direct SQL is limited to the isolated stale-movement fixture; no remote ingestion pipeline is exercised."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "failure_atomicity",
+          "metric": "Rejected stale approval leaves the count open and posts no count movement or journal.",
+          "limit": "The fixture movement itself remains present as setup and is not undone by the assertion."
+        },
+        {
+          "functionId": "INV-015",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms no count movement or posted journal was created for the rejected session.",
+          "limit": "No restart or database-reopen behavior is exercised."
         }
       ]
     }
