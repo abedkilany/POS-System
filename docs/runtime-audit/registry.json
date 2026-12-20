@@ -3475,7 +3475,12 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-ACC-PERIOD-CLOSE"
+        "AUD-ACC-PERIOD-CLOSE",
+        "AUD-ACC-PERIOD-SCOPE-PASS",
+        "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
+        "AUD-ACC-PERIOD-POST-CLOSE-RACE",
+        "AUD-ACC-PERIOD-INACTIVE-HISTORY",
+        "AUD-ACC-PERIOD-AUDIT-ATOMICITY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7576,7 +7581,8 @@
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
-        "AUD-ACC-INACTIVE-HISTORY"
+        "AUD-ACC-INACTIVE-HISTORY",
+        "AUD-ACC-PERIOD-INACTIVE-HISTORY"
       ]
     },
     {
@@ -7600,8 +7606,14 @@
       "observation": "Close-period selected dates vs global trial balance, status update outside shared transaction.",
       "verification": "Scoped date/branch close, unequal scoped fixture and posting race; require scoped atomic close criterion; include R17.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-PERIOD-SCOPE-PASS",
+        "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
+        "AUD-ACC-PERIOD-POST-CLOSE-RACE",
+        "AUD-ACC-PERIOD-INACTIVE-HISTORY",
+        "AUD-ACC-PERIOD-AUDIT-ATOMICITY"
+      ]
     },
     {
       "id": "R20",
@@ -22943,6 +22955,83 @@
           "limit": "No database reopen, restart, or remote sync is exercised."
         }
       ]
+    },
+    {
+      "id": "AUD-ACC-PERIOD-SCOPE-PASS",
+      "path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "period close ignores unbalanced journals outside its date and branch scope",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [
+        "R19"
+      ],
+      "scope": "SQLite service scenario keeps an in-period north-branch journal balanced while adding independently unbalanced out-of-period and other-branch fixtures. It requires close to use the selected date and branch scope. Direct SQL mutations only create the isolated imbalance fixtures; the test does not exercise Windows permissions or multi-store behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
+      "path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "period close rejects a scoped imbalance hidden by an opposite branch imbalance",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [
+        "R19"
+      ],
+      "scope": "SQLite service scenario creates an unbalanced north-branch journal within the selected period and an opposite imbalance in another branch so global totals cancel. It requires rejection with the period still open. Direct SQL mutations are isolated defect fixtures, not valid business postings.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-POST-CLOSE-RACE",
+      "path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "concurrent close and in-period posting have a serializable outcome",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [
+        "R19"
+      ],
+      "scope": "Eight concurrent close/post pairs run against one disposable in-memory SQLite database. Either the posting is rejected after close or a successful posting timestamp precedes closure. This does not model a second device, server transaction, or network timing.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-INACTIVE-HISTORY",
+      "path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "closing a period retains balance from a deactivated account history",
+      "functionIds": [
+        "ACC-014",
+        "RPT-001"
+      ],
+      "riskIds": [
+        "R19",
+        "R17"
+      ],
+      "scope": "A custom expense account receives a balanced in-period posting, is deactivated, and remains part of the period-close trial-balance criterion. It checks the close and the two historical account totals through SQLite report services. This is one account, one period, and one balanced journal.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-PERIOD-AUDIT-ATOMICITY",
+      "path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "period status remains open when writing its close audit record fails",
+      "functionIds": [
+        "ACC-014"
+      ],
+      "riskIds": [
+        "R19"
+      ],
+      "scope": "A SQLite trigger injects a failure into the close-period audit insert. It requires the period state and audit record to remain unchanged together. The trigger is a disposable failure-injection fixture and does not cover process termination or remote storage.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01c_IN_PROGRESS",
