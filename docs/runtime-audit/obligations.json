@@ -21729,7 +21729,8 @@
           "caseIds": [
             "AUD-RPT-PURCHASE-RETURN-NET",
             "AUD-RPT-SALES-USD-LBP-AGGREGATES",
-            "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+            "AUD-RPT-DAILY-METRICS-SALE-CANCEL",
+            "AUD-RPT-INFLIGHT-REVISION-CACHE"
           ]
         },
         "cross_module": {
@@ -21752,8 +21753,13 @@
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-INFLIGHT-REVISION-CACHE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
@@ -22006,10 +22012,13 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart"
           ],
           "caseIds": [
-            "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+            "AUD-DASH-INFLIGHT-REVISION-CACHE"
           ]
         },
         "cross_module": {
@@ -22027,8 +22036,13 @@
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+          ],
+          "caseIds": [
+            "AUD-DASH-INFLIGHT-REVISION-CACHE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",

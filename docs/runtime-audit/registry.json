@@ -4920,7 +4920,8 @@
         "AUD-REPORT-DISCOUNT-ONCE",
         "AUD-RPT-PURCHASE-RETURN-NET",
         "AUD-RPT-SALES-USD-LBP-AGGREGATES",
-        "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+        "AUD-RPT-DAILY-METRICS-SALE-CANCEL",
+        "AUD-RPT-INFLIGHT-REVISION-CACHE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4985,7 +4986,8 @@
         "LEG-488",
         "AUD-REPORT-DISCOUNT-ONCE",
         "AUD-RPT-PURCHASE-RETURN-NET",
-        "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+        "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+        "AUD-DASH-INFLIGHT-REVISION-CACHE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -8186,8 +8188,11 @@
       "observation": "In-flight report/dashboard result may be saved under newer revision/store key.",
       "verification": "Control in-flight read, mutate or switch store, and prove no stale result labelled fresh.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843461856",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-INFLIGHT-REVISION-CACHE",
+        "AUD-DASH-INFLIGHT-REVISION-CACHE"
+      ]
     },
     {
       "id": "R59",
@@ -23695,6 +23700,36 @@
         "R21"
       ],
       "scope": "SQLite posts a $25 cash deposit against an open $100 drawer, closes the current branch period, then requests a deposit reversal. It requires a domain rejection and a preserved $125 drawer and cash location, original journal, Cash Ledger row and posted cash-operation state. This covers the service called by Cash History, while native UI and other cash reference types remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-INFLIGHT-REVISION-CACHE",
+      "path": "test/runtime_audit_snapshot_inflight_revision_test.dart",
+      "selector": "an older in-flight report cannot be published under a newer revision",
+      "functionIds": [
+        "RPT-017"
+      ],
+      "riskIds": [
+        "R58"
+      ],
+      "scope": "A Drift read barrier captures $10 in an already-read report aggregate. A second typed invoice changes the verified current report source to $40 before publishing the older result. The newer revision must resolve to the independently expected daily and monthly sales, and its memory cache must not expose the old result. The daily metrics source is explicitly rebuilt to isolate revision-key publication.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-DASH-INFLIGHT-REVISION-CACHE",
+      "path": "test/runtime_audit_snapshot_inflight_revision_test.dart",
+      "selector": "an older in-flight dashboard cannot poison the persisted revision cache",
+      "functionIds": [
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R58"
+      ],
+      "scope": "A Drift read barrier captures the dashboard's older $10 sale aggregate while a second invoice moves the live revision to $40 and two invoices. It checks that neither the loaded cache nor its SQLite settings row labels the old result as current, then requires a newly built dashboard to persist the $40 total with the current revision. Store switching and native widgets are outside the fixture.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
