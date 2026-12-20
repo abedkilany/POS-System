@@ -257,8 +257,8 @@ void main() {
       final accumulatedAccount =
           defaultAccounts['default_accumulated_depreciation_account_id']!;
       final journalIds = <String>[
-        for (final row in <dynamic>[...firstRows, ...secondRows])
-          row.data['journal_entry_id'].toString(),
+        for (final row in firstRows) row.data['journal_entry_id'].toString(),
+        for (final row in secondRows) row.data['journal_entry_id'].toString(),
       ];
       final journalRows = await database.customSelect(
         '''
