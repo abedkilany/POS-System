@@ -7390,8 +7390,10 @@
       "observation": "No-stock return can still debit inventory/credit COGS for positive cost; both traced UI paths force restoreStock=true.",
       "verification": "Find alternate caller; if reachable compare stock, batch, COGS and credit note after return.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SALE-NONSTOCK-RETURN"
+      ]
     },
     {
       "id": "R02",
@@ -23359,6 +23361,21 @@
         "R06"
       ],
       "scope": "SQLite/AppStore scenario creates a $40 received purchase and a $60 bank-transfer supplier payment with $20 unallocated. It requires the cash-refund entitlement to remain zero and the attempted $20 cash refund to produce no cash-ledger row or refund journal. It does not cover a bank-transfer refund workflow or native UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-NONSTOCK-RETURN",
+      "path": "test/runtime_audit_sale_nonstock_return_test.dart",
+      "selector": "service-level no-stock return credits the customer without restoring inventory (R01)",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [
+        "R01"
+      ],
+      "scope": "Direct AppStore service caller invokes returnSale(restoreStock: false), requiring a customer credit note while asserting unchanged product quantity and no stock movement. It does not establish whether a production UI caller can select this mode or reconcile COGS/inventory journal lines.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

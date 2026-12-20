@@ -7605,10 +7605,14 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "applicability": "REQUIRED",
+          "reason": "R01 alternate service caller must verify no-stock return inventory and cost effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_return.dart"
+          ],
+          "caseIds": [
+            "AUD-SALE-NONSTOCK-RETURN"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
