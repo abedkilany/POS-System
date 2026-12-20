@@ -3328,7 +3328,8 @@
         "LEG-021",
         "LEG-022",
         "LEG-023",
-        "AUD-ACC-TAX-ROLE-HISTORY"
+        "AUD-ACC-TAX-ROLE-HISTORY",
+        "AUD-ACC-CASH-ROLE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4640,7 +4641,8 @@
         "LEG-057",
         "LEG-063",
         "LEG-070",
-        "AUD-CASHFLOW-RECONCILIATION"
+        "AUD-CASHFLOW-RECONCILIATION",
+        "AUD-ACC-CASH-ROLE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7726,7 +7728,8 @@
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
-        "AUD-ACC-TAX-ROLE-HISTORY"
+        "AUD-ACC-TAX-ROLE-HISTORY",
+        "AUD-ACC-CASH-ROLE-HISTORY"
       ]
     },
     {
@@ -23204,6 +23207,22 @@
         "R26"
       ],
       "scope": "SQLite service scenario posts a $25 tax credit through the existing sales-tax role, changes that role to a different postable liability account, and requires the original period's tax report to retain the posted output tax. It accepts a role-update rejection that preserves the old mapping. Cash-flow remapping, effective-date history, and UI are not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-CASH-ROLE-HISTORY",
+      "path": "test/runtime_audit_tax_role_history_test.dart",
+      "selector": "changing the cash role does not hide historical cash movement from its period report",
+      "functionIds": [
+        "ACC-005",
+        "RPT-004"
+      ],
+      "riskIds": [
+        "R26"
+      ],
+      "scope": "SQLite service scenario maps a custom cash account as the active cash role, posts a $25 operating inflow to it, remaps the role to another postable cash account, and requires the selected historical period cash-flow report to retain the inflow, opening and closing cash, and journal evidence. It accepts a role-update rejection that preserves the old mapping. Cash-location reassignment, other cash roles, bank roles, effective-date policy, and UI are not covered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
