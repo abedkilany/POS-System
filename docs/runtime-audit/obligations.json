@@ -10575,13 +10575,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -10593,7 +10597,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
