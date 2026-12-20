@@ -388,6 +388,106 @@ Future<void> _openRefundDrawer(AppStore store) async {
       );
     },
   );
+
+  test(
+    'non-cash supplier payment cannot create a cash refund entitlement',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'audit-r06-noncash-refund-product',
+          code: 'AUD-R06-NONCASH',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: 'audit-r06-noncash-supplier',
+        supplierName: 'Audit non-cash refund supplier',
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'audit-r06-noncash-refund-product',
+            productName: 'Coffee',
+            quantity: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final database = SqliteMigrationManager.database!;
+      final payment = await PaymentVoucherService(database).createPayment(
+        id: 'audit-r06-bank-payment',
+        voucherNo: 'PV-AUD-R06-NONCASH',
+        supplierId: purchase.supplierId,
+        supplierName: purchase.supplierName,
+        amount: 60,
+        paymentMethod: 'Bank Transfer',
+        allocations: <PaymentAllocationDraft>[
+          PaymentAllocationDraft(
+            referenceId: purchase.id,
+            referenceNumber: purchase.purchaseNo,
+            amount: 40,
+            referenceAmount: 40,
+            referenceCurrency: 'USD',
+            exchangeRate: 1,
+          ),
+        ],
+        notes: 'R06 non-cash supplier-refund fixture',
+        createdBy: 'Audit owner',
+        createdByUserId: store.security.activeUser!.id,
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'audit-r06-bank-payment',
+        date: DateTime.now().toUtc(),
+      );
+      expect(payment.unallocatedAmount, 20);
+      expect(
+        await PaymentVoucherService(database).refundableCashForPurchase(
+          purchase.id,
+        ),
+        0,
+      );
+
+      expect(
+        await store.commerce.refundPurchaseCash(
+          purchaseId: purchase.id,
+          amount: 20,
+          idempotencyKey: 'r06-noncash-must-not-refund-cash',
+          date: DateTime.now().toUtc(),
+        ),
+        0,
+      );
+      final cashRefunds = await database.customSelect(
+        '''
+        SELECT id FROM cash_ledger_transactions
+        WHERE type = 'supplier_refund' AND direction = 'in'
+          AND reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND reversal_of_id = ''
+          AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${purchase.id}:%'),
+        ],
+      ).get();
+      expect(cashRefunds, isEmpty);
+      final refundJournals = await database.customSelect(
+        '''
+        SELECT id FROM journal_entries
+        WHERE reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND status = 'posted'
+          AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${purchase.id}:%'),
+        ],
+      ).get();
+      expect(refundJournals, isEmpty);
+    },
+  );
 }
 
 Future<Purchase> _createPurchaseReturn(AppStore store) async {
