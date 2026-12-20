@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/payment_allocation.dart';
+import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sensitive_action.dart';
@@ -223,4 +225,173 @@ void main() {
       expect(await _refundJournalCount(returned.id), 1);
     },
   );
+
+  test(
+    'concurrent ordinary supplier refunds cannot consume the same overpayment twice',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'audit-r06-ordinary-refund-product',
+          code: 'AUD-R06-ORDINARY',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: 'audit-r06-ordinary-supplier',
+        supplierName: 'Audit ordinary-refund supplier',
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'audit-r06-ordinary-refund-product',
+            productName: 'Coffee',
+            quantity: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final database = SqliteMigrationManager.database!;
+      final cashContext = await database.customSelect(
+        '''
+        SELECT l.id AS location_id, s.id AS session_id
+        FROM cash_locations l
+        INNER JOIN cash_drawer_sessions s ON s.cash_location_id = l.id
+        WHERE l.code = ? AND l.deleted_at = '' AND l.is_active = 1
+          AND s.status = 'open'
+        LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>(_drawerCode),
+        ],
+      ).getSingle();
+
+      final payment = await PaymentVoucherService(database).createPayment(
+        id: 'audit-r06-ordinary-payment',
+        voucherNo: 'PV-AUD-R06-ORDINARY',
+        supplierId: purchase.supplierId,
+        supplierName: purchase.supplierName,
+        amount: 60,
+        paymentMethod: 'Cash',
+        cashLocationId: cashContext.read<String>('location_id'),
+        cashDrawerSessionId: cashContext.read<String>('session_id'),
+        allocations: <PaymentAllocationDraft>[
+          PaymentAllocationDraft(
+            referenceId: purchase.id,
+            referenceNumber: purchase.purchaseNo,
+            amount: 40,
+            referenceAmount: 40,
+            referenceCurrency: 'USD',
+            exchangeRate: 1,
+          ),
+        ],
+        notes: 'R06 ordinary supplier-refund overpayment fixture',
+        createdBy: 'Audit owner',
+        createdByUserId: store.security.activeUser!.id,
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'audit-r06-ordinary-payment',
+        date: DateTime.now().toUtc(),
+      );
+      expect(payment.unallocatedAmount, 20);
+      expect(
+        await PaymentVoucherService(database).refundableCashForPurchase(
+          purchase.id,
+          maxRefundAmount: 20,
+        ),
+        20,
+      );
+
+      Future<Object> refund(String key) async {
+        try {
+          return await store.commerce.refundPurchaseCash(
+            purchaseId: purchase.id,
+            amount: 20,
+            idempotencyKey: key,
+            date: DateTime.now().toUtc(),
+          );
+        } catch (error) {
+          return error;
+        }
+      }
+
+      final results = await Future.wait<Object>(<Future<Object>>[
+        refund('r06-ordinary-refund-a'),
+        refund('r06-ordinary-refund-b'),
+      ]);
+      final positiveResults = results.whereType<double>().where((x) => x > 0);
+      expect(positiveResults, hasLength(1));
+      expect(positiveResults.single, 20);
+
+      final refunds = await database.customSelect(
+        '''
+        SELECT id, amount
+        FROM cash_ledger_transactions
+        WHERE type = 'supplier_refund' AND direction = 'in'
+          AND reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND reversal_of_id = ''
+          AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('\${purchase.id}:%'),
+        ],
+      ).get();
+      expect(refunds, hasLength(1));
+      expect((refunds.single.data['amount'] as num).toDouble(), 20);
+
+      final journal = await database.customSelect(
+        '''
+        SELECT COUNT(DISTINCT je.id) AS count,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'purchase_refund'
+          AND je.reference_id LIKE ?
+          AND je.status = 'posted' AND je.deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('\${purchase.id}:%'),
+        ],
+      ).getSingle();
+      expect((journal.data['count'] as num).toInt(), 1);
+      expect((journal.data['debit'] as num).toDouble(), 20);
+      expect((journal.data['credit'] as num).toDouble(), 20);
+
+      final allocationReversals = await database.customSelect(
+        '''
+        SELECT COUNT(*) AS count
+        FROM payment_allocations
+        WHERE voucher_type = 'payment' AND reference_type = 'purchase'
+          AND reference_id = ? AND allocation_kind = 'reversal'
+          AND status = 'active' AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(purchase.id),
+        ],
+      ).getSingle();
+      expect((allocationReversals.data['count'] as num).toInt(), 0);
+
+      final persistedPurchase = await database.customSelect(
+        'SELECT paid_amount, payment_status FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(purchase.id),
+        ],
+      ).getSingle();
+      expect((persistedPurchase.data['paid_amount'] as num).toDouble(), 40);
+      expect(persistedPurchase.data['payment_status'], 'paid');
+      expect(
+        await AccountingService.calculateCashDrawerExpectedCash(
+          cashContext.read<String>('session_id'),
+        ),
+        60,
+      );
+    },
+  );
+
 }
