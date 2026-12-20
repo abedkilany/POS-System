@@ -20421,7 +20421,8 @@
             "LEG-070",
             "LEG-080",
             "LEG-039",
-            "AUD-REPORT-FINANCIAL-LINEAGE"
+            "AUD-REPORT-FINANCIAL-LINEAGE",
+            "AUD-ACC-REVERSAL-OPEN-DATE"
           ]
         },
         "invalid_boundary": {
@@ -20446,14 +20447,21 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+            "AUD-ACC-REVERSAL-CLOSED-BRANCH",
+            "AUD-ACC-REVERSAL-OPEN-DATE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-INACTIVE-HISTORY"
+            "AUD-ACC-INACTIVE-HISTORY",
+            "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+            "AUD-ACC-REVERSAL-CLOSED-BRANCH",
+            "AUD-ACC-REVERSAL-OPEN-DATE"
           ]
         },
         "retry_idempotency": {
@@ -20472,7 +20480,10 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+            "AUD-ACC-REVERSAL-CLOSED-BRANCH"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
