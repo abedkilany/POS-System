@@ -55,14 +55,53 @@ void main() {
         restoreStock: false,
       );
       final after = await store.inventory.totalStockFromSqlite(productId);
-      final moves = await SqliteMigrationManager.database!.customSelect(
-        '''SELECT COUNT(*) AS count FROM stock_movements
-           WHERE reference_id = ?''',
+      final database = SqliteMigrationManager.database!;
+      final returnMoves = await database.customSelect(
+        '''
+        SELECT COUNT(*) AS count
+        FROM stock_movements
+        WHERE movement_group_id = ? AND movement_type = 'sale_return'
+          AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(note.operationReferenceId),
+        ],
+      ).getSingle();
+      final customerCredits = await database.customSelect(
+        '''
+        SELECT debit, credit
+        FROM account_transactions
+        WHERE transaction_type = 'saleReturn'
+          AND reference_id = ? AND account_type = 'customer'
+          AND account_id = ? AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(sale.id),
+          Variable<String>(sale.customerId),
+        ],
+      ).get();
+      final journal = await database.customSelect(
+        '''
+        SELECT COUNT(DISTINCT je.id) AS count,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'sale_return'
+          AND je.reference_id = ? AND je.status = 'posted'
+          AND je.deleted_at = ''
+        ''',
         variables: <Variable<Object>>[Variable<String>(note.id)],
       ).getSingle();
       expect(note.amount, 20);
       expect(after, before);
-      expect(moves.read<int>('count'), 0);
+      expect(returnMoves.read<int>('count'), 0);
+      expect(customerCredits, hasLength(1));
+      expect((customerCredits.single.data['debit'] as num).toDouble(), 0);
+      expect((customerCredits.single.data['credit'] as num).toDouble(), 20);
+      expect((journal.data['count'] as num).toInt(), 1);
+      expect((journal.data['debit'] as num).toDouble(), 28);
+      expect((journal.data['credit'] as num).toDouble(), 28);
     },
   );
 }
