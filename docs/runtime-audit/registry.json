@@ -692,7 +692,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "AUD-SEC-OWNER-RECOVERY",
-        "AUD-SEC-RECOVERY-UI"
+        "AUD-SEC-RECOVERY-UI",
+        "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -766,7 +767,9 @@
       "caseIds": [
         "LEG-099",
         "LEG-286",
-        "LEG-300"
+        "LEG-300",
+        "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+        "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2301,7 +2304,9 @@
         "LEG-288",
         "LEG-302",
         "AUD-PUR-INITIAL-PAYMENT-STATE",
-        "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+        "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
+        "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+        "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7885,8 +7890,10 @@
       "observation": "Dirty keys/events/queue arrays removed before awaited persistence; no visible reinsertion on failure.",
       "verification": "Fail each dirty save, retry without restart and with restart; verify every event/entity/queue survives, account for surviving RAM lists.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+      ]
     },
     {
       "id": "R37",
@@ -7924,8 +7931,10 @@
       "observation": "Stock sequence cache advances once per batch although local loop increments for each movement; nonunique index, separate generic allocator.",
       "verification": "Multi-row then next batch, interleave generic; require monotone unique authority sequence or documented normalization and no dropped replay.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-STOCK-CATALOG-SEQUENCE"
+      ]
     },
     {
       "id": "R40",
@@ -8044,8 +8053,10 @@
       "observation": "Direct stock physical event/queue inserts not hydrated into RAM; full state save deletes rows absent in RAM list.",
       "verification": "Insert stock outbox then full save before refresh/delivery; compare physical rows and pending state, restart; distinguish R35/R36.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+      ]
     },
     {
       "id": "R50",
@@ -23565,6 +23576,53 @@
         "R57"
       ],
       "scope": "AppStore/SQLite warms daily_metrics before a $20 credit sale, checks live and rebuilt sales, explicitly primes the persisted read model before cancellation, then requires zero sales after cancellation with or without rebuild. It independently reconciles warehouse quantity 5→3→5, profit $12→$0, the $20 customer debit and matching cancellation credit, and zero cash. In-flight snapshot races and native report rendering remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+      "path": "test/runtime_audit_sync_outbox_durability_test.dart",
+      "selector": "stock receipt batches and catalog events share strictly increasing host sequences",
+      "functionIds": [
+        "PUR-004",
+        "PRD-001"
+      ],
+      "riskIds": [
+        "R39"
+      ],
+      "scope": "A local host receives two product lines, creates a separate catalog product, and receives another stock line. It requires unique increasing physical sync-event sequences and verifies both later events are visible above the previous receipt cursor. Warehouse totals and purchase journal credit amounts reconcile to $23 and $8 receipts. This is a SQLite cursor and ordering probe without live delivery.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE",
+      "path": "test/runtime_audit_sync_outbox_durability_test.dart",
+      "selector": "same-store recovery keeps committed stock events during its full save",
+      "functionIds": [
+        "PUR-004",
+        "SEC-011"
+      ],
+      "riskIds": [
+        "R49"
+      ],
+      "scope": "A local-host AppStore receipt creates one two-unit stock movement and an $8 purchase journal. The same disposable owner identity is reapplied to exercise the full save. SQLite must retain the same stock event, sequence, and any linked pending and queue rows with the physical receipt, warehouse quantity, and journal intact. No online identity exchange, restart, or peer delivery is exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE",
+      "path": "test/runtime_audit_sync_outbox_durability_test.dart",
+      "selector": "a failed product event write is rolled back or recovered by the next dirty save",
+      "functionIds": [
+        "PRD-001"
+      ],
+      "riskIds": [
+        "R36"
+      ],
+      "scope": "A temporary SQLite trigger fails the event insert for the first new product. A separate successful product save then requires the first product and its event to have both rolled back or both be durable. A retained product must have its original create payload exactly once and ordered before the control event; neither product has physical stock. Queue-item faults, restart, and transport delivery are outside this case.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

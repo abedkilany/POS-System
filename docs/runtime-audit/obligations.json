@@ -2778,14 +2778,24 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_access_auth.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/sync_sqlite_store.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -2822,8 +2832,12 @@
         "sync": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/sync_sqlite_store.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+          ]
         }
       }
     },
@@ -3123,8 +3137,13 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/sync_sqlite_store.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -3135,8 +3154,12 @@
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_dirty_writes.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
@@ -3147,8 +3170,13 @@
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_dirty_writes.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/sync_sqlite_store.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -3165,8 +3193,15 @@
         "sync": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_catalog_sync.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_outbox.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+            "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+          ]
         }
       }
     },
@@ -9977,11 +10012,13 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart"
           ],
           "caseIds": [
             "AUD-PUR-INITIAL-PAYMENT-STATE",
-            "AUD-PUR-INITIAL-PAYMENT-RECOVERY"
+            "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
+            "AUD-SYNC-STOCK-CATALOG-SEQUENCE"
           ]
         },
         "retry_idempotency": {
@@ -10025,8 +10062,15 @@
         "sync": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/stock_transaction_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/stock_transaction_service_methods_02.dart"
+          ],
+          "caseIds": [
+            "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+            "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+          ]
         }
       }
     },
