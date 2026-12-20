@@ -3565,7 +3565,8 @@
       "originalUnknownCount": 0,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-435"
+        "LEG-435",
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3582,7 +3583,8 @@
       "originalUnknownCount": 0,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-435"
+        "LEG-435",
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7703,8 +7705,10 @@
       "observation": "Default depreciation can post current month end (future date); stale accumulator in duplicate/concurrent period processing.",
       "verification": "Before month-end, repeat/parallel runs, verify date policy, one period charge and cumulative book value.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+      ]
     },
     {
       "id": "R26",
@@ -23142,6 +23146,22 @@
         "R23"
       ],
       "scope": "A posted $50 credit expense is partially settled through a $20 cash withdrawal, then cancelled through CashReversalService. The acceptable outcomes are atomic rejection with the payable, cash and expense unchanged, or full unwind of the settled cash operation and all linked journal effects. The test does not cover cash-refund UI or concurrent cancellation.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+      "path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+      "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+      "functionIds": [
+        "ACC-018",
+        "ACC-019"
+      ],
+      "riskIds": [
+        "R25"
+      ],
+      "scope": "SQLite service scenario creates one three-month fixed asset and races two single-asset depreciation runs with an all-assets run through the same three periods. It checks one installment per month, exact cumulative depreciation/book value, balanced journal totals, and a repeated-run no-op. Month-end posting-date policy and multiple assets remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
