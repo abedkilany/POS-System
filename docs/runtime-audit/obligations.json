@@ -18711,7 +18711,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-NONFINITE-COMPONENT"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -18729,7 +18731,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-NONFINITE-COMPONENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -18753,7 +18757,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-NONFINITE-COMPONENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -19032,7 +19038,8 @@
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
           ],
           "caseIds": [
-            "LEG-038"
+            "LEG-038",
+            "AUD-MFG-COMPLETION-CONCURRENT"
           ]
         },
         "invalid_boundary": {
@@ -19310,13 +19317,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-COMPLETION-CONCURRENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-COMPLETION-CONCURRENT"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -19328,13 +19339,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-COMPLETION-CONCURRENT"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-MFG-COMPLETION-CONCURRENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
