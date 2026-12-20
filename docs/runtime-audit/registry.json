@@ -2488,7 +2488,8 @@
       "caseIds": [
         "LEG-207",
         "AUD-PUR-RETURN-REFUND-REPLAY",
-        "AUD-PUR-RETURN-REFUND-CONCURRENT"
+        "AUD-PUR-RETURN-REFUND-CONCURRENT",
+        "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3133,7 +3134,9 @@
         "LEG-208",
         "LEG-209",
         "LEG-210",
-        "LEG-212"
+        "LEG-212",
+        "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+        "AUD-CASH-REVERSAL-CLOSED-PERIOD"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7542,8 +7545,10 @@
       "observation": "Generic cash reversal compatibility/coverage branch handles sale_refund/purchase_refund but not purchase_return_refund.",
       "verification": "Trace generic return-refund reversal; if reachable match supplier compatibility, cash, allocation and GL reversal.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
+      ]
     },
     {
       "id": "R11",
@@ -7700,7 +7705,8 @@
       "caseIds": [
         "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
         "AUD-ACC-REVERSAL-CLOSED-BRANCH",
-        "AUD-ACC-REVERSAL-OPEN-DATE"
+        "AUD-ACC-REVERSAL-OPEN-DATE",
+        "AUD-CASH-REVERSAL-CLOSED-PERIOD"
       ]
     },
     {
@@ -23658,6 +23664,37 @@
         "R13"
       ],
       "scope": "A temporary SQLite trigger fails the manufacturing journal insert after production rows, stock movements, batches and stock events have been written inside the transaction. The started order and twelve raw units must survive without output or completion effects. A same-order retry and replay must retain one production journal and one six-unit consumption/four-unit output. Non-stock materials, waste policy, and native UI remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+      "path": "test/runtime_audit_cash_reversal_reconciliation_test.dart",
+      "selector": "generic supplier return refund reversal refuses or restores every balance",
+      "functionIds": [
+        "CSH-007",
+        "PUR-012"
+      ],
+      "riskIds": [
+        "R10"
+      ],
+      "scope": "AppStore/SQLite pays a $60 purchase, returns one $20 unit, collects the cash, and invokes the generic reversal service. It permits an atomic refusal or a linked $20 cash outflow and GL reversal, restoring the $20 supplier debit and refund entitlement. It checks the original purchase allocation and remaining two stock units are preserved and that successful reversal replay adds no effects. The Cash History UI excludes this reference type.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CASH-REVERSAL-CLOSED-PERIOD",
+      "path": "test/runtime_audit_cash_reversal_reconciliation_test.dart",
+      "selector": "a closed accounting period blocks a cash deposit reversal atomically",
+      "functionIds": [
+        "CSH-007"
+      ],
+      "riskIds": [
+        "R21"
+      ],
+      "scope": "SQLite posts a $25 cash deposit against an open $100 drawer, closes the current branch period, then requests a deposit reversal. It requires a domain rejection and a preserved $125 drawer and cash location, original journal, Cash Ledger row and posted cash-operation state. This covers the service called by Cash History, while native UI and other cash reference types remain open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

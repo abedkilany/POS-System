@@ -10793,11 +10793,13 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_return_refund_race_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart"
           ],
           "caseIds": [
             "AUD-PUR-RETURN-REFUND-REPLAY",
-            "AUD-PUR-RETURN-REFUND-CONCURRENT"
+            "AUD-PUR-RETURN-REFUND-CONCURRENT",
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
           ]
         },
         "cross_module": {
@@ -10839,8 +10841,13 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_reversal_service.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
@@ -13639,8 +13646,13 @@
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_reversal_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journal_reversals.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-REVERSAL-CLOSED-PERIOD"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -13663,14 +13675,25 @@
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_reversal_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journal_reversals.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+            "AUD-CASH-REVERSAL-CLOSED-PERIOD"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
@@ -13681,14 +13704,25 @@
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_reversal_service.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+            "AUD-CASH-REVERSAL-CLOSED-PERIOD"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_reversal_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart"
+          ],
+          "caseIds": [
+            "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+            "AUD-CASH-REVERSAL-CLOSED-PERIOD"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
