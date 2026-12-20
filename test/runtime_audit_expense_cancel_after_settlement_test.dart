@@ -102,7 +102,7 @@ Future<({double debit, double credit})> _payableTotals(
            COALESCE(SUM(jl.credit), 0) AS credit
     FROM journal_entries je
     INNER JOIN journal_lines jl ON jl.entry_id = je.id
-    WHERE je.status = 'posted' AND je.deleted_at = ''
+    WHERE je.status IN ('posted', 'reversed') AND je.deleted_at = ''
       AND jl.account_id = ?
       AND (
         (je.reference_type IN ('expense', 'expense_reversal')
