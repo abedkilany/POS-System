@@ -12036,13 +12036,19 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -12054,13 +12060,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -13221,13 +13231,19 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -13239,13 +13255,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CONCURRENT-CAP"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-SETTLEMENT-CANCELLED"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
