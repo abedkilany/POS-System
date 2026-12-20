@@ -195,7 +195,7 @@ void main() {
       ]);
       expect(postedCounts.fold<int>(0, (sum, count) => sum + count), 4);
 
-      Future<List<dynamic>> rowsFor(String assetId) async =>
+      Future<List<QueryRow>> rowsFor(String assetId) async =>
           database.customSelect(
             '''
             SELECT period_key, amount, accumulated_after, book_value_after,
@@ -256,6 +256,10 @@ void main() {
           defaultAccounts['default_depreciation_expense_account_id']!;
       final accumulatedAccount =
           defaultAccounts['default_accumulated_depreciation_account_id']!;
+      final journalIds = <String>[
+        for (final row in <dynamic>[...firstRows, ...secondRows])
+          row.data['journal_entry_id'].toString(),
+      ];
       final journalRows = await database.customSelect(
         '''
         SELECT jl.account_id, SUM(jl.debit) AS debit, SUM(jl.credit) AS credit
@@ -263,9 +267,12 @@ void main() {
         INNER JOIN journal_lines jl ON jl.entry_id = je.id
         WHERE je.reference_type = 'fixed_asset_depreciation'
           AND je.status = 'posted' AND je.deleted_at = ''
-          AND je.reference_id LIKE 'fixed_asset:%'
+          AND je.id IN (?, ?, ?, ?)
         GROUP BY jl.account_id
         ''',
+        variables: <Variable<Object>>[
+          for (final id in journalIds) Variable<String>(id),
+        ],
       ).get();
       expect(journalRows, hasLength(2));
       final expenseRow =
