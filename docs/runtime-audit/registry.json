@@ -22669,7 +22669,8 @@
           "metric": "SQLite readback confirms one supplier-refund cash-ledger row and one posted purchase-return-refund journal after replay.",
           "limit": "Disposable SQLite evidence only; no cash history screen or report rendering is exercised."
         }
-      ]
+      ],
+      "path": "test/runtime_audit_purchase_return_refund_race_test.dart"
     },
     {
       "id": "AUD-PUR-RETURN-REFUND-CONCURRENT",
@@ -22710,7 +22711,8 @@
           "metric": "Concurrent refund contention leaves no extra refund ledger or accounting posting beyond the one authorized entitlement.",
           "limit": "It does not inject a failure within the winning refund transaction."
         }
-      ]
+      ],
+      "path": "test/runtime_audit_purchase_return_refund_race_test.dart"
     },
     {
       "id": "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
