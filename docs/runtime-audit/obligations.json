@@ -15065,7 +15065,9 @@
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
           ],
           "caseIds": [
-            "AUD-ACC-PERIOD-CLOSE"
+            "AUD-ACC-PERIOD-CLOSE",
+            "AUD-ACC-PERIOD-SCOPE-PASS",
+            "AUD-ACC-PERIOD-POST-CLOSE-RACE"
           ]
         },
         "invalid_boundary": {
@@ -15084,19 +15086,28 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-PERIOD-SCOPE-PASS",
+            "AUD-ACC-PERIOD-SCOPE-IMBALANCE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-PERIOD-SCOPE-PASS",
+            "AUD-ACC-PERIOD-INACTIVE-HISTORY",
+            "AUD-ACC-PERIOD-AUDIT-ATOMICITY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-PERIOD-INACTIVE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -15108,13 +15119,18 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-PERIOD-POST-CLOSE-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
+            "AUD-ACC-PERIOD-AUDIT-ATOMICITY"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -20001,7 +20017,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-INACTIVE-HISTORY"
+            "AUD-ACC-INACTIVE-HISTORY",
+            "AUD-ACC-PERIOD-INACTIVE-HISTORY"
           ]
         },
         "retry_idempotency": {
