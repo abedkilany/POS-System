@@ -203,7 +203,7 @@ void main() {
     );
 
     test(
-      'approval and cancellation leave a status consistent with their effects',
+      'cancellation racing ahead of approval prevents stale approval effects',
       () async {
         final store = await support.readyPhase5SqliteStore();
         final database = SqliteMigrationManager.database!;
@@ -214,31 +214,24 @@ void main() {
           countedQuantity: 4,
         );
 
-        await Future.wait<bool>(<Future<bool>>[
-          _succeeds(store.inventory.approveInventoryCount(fixture.session.id)),
-          _succeeds(store.inventory.cancelInventoryCount(fixture.session.id)),
-        ]);
+        final cancellation = _succeeds(
+          store.inventory.cancelInventoryCount(fixture.session.id),
+        );
+        final approval = _succeeds(
+          store.inventory.approveInventoryCount(fixture.session.id),
+        );
+        final results =
+            await Future.wait<bool>(<Future<bool>>[cancellation, approval]);
 
+        expect(results.first, isTrue);
+        expect(results.last, isFalse);
         final saved = store.inventory.inventoryCountSessions.singleWhere(
           (item) => item.id == fixture.session.id,
         );
-        final movementCount =
-            await _countAdjustments(database, fixture.session.id);
-        final journalCount =
-            await _countPostedJournals(database, fixture.session.id);
-        final auditCount =
-            await _countApprovalAudits(database, fixture.session.id);
-
-        if (saved.isApproved) {
-          expect(movementCount, 1);
-          expect(journalCount, 1);
-          expect(auditCount, 1);
-        } else {
-          expect(saved.status, 'cancelled');
-          expect(movementCount, 0);
-          expect(journalCount, 0);
-          expect(auditCount, 0);
-        }
+        expect(saved.status, 'cancelled');
+        expect(await _countAdjustments(database, fixture.session.id), 0);
+        expect(await _countPostedJournals(database, fixture.session.id), 0);
+        expect(await _countApprovalAudits(database, fixture.session.id), 0);
       },
     );
 
