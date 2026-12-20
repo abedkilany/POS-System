@@ -3327,7 +3327,8 @@
         "LEG-020",
         "LEG-021",
         "LEG-022",
-        "LEG-023"
+        "LEG-023",
+        "AUD-ACC-TAX-ROLE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4657,7 +4658,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-057",
-        "AUD-TAX-REPORT-PERIOD"
+        "AUD-TAX-REPORT-PERIOD",
+        "AUD-ACC-TAX-ROLE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7722,8 +7724,10 @@
       "observation": "Role reassignment uses current mappings; tax/cash flow queries can omit historical accounts, no effective-date mapping shown.",
       "verification": "Post on old tax/cash account, remap and compare past reports; determine historical role semantics and location account scope.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-TAX-ROLE-HISTORY"
+      ]
     },
     {
       "id": "R27",
@@ -23184,6 +23188,22 @@
         "R27"
       ],
       "scope": "SQLite service scenario posts a $25 expense on a custom expense account and then attempts to change its type and normal balance. It accepts either a domain rejection that preserves the original account or a successful edit that keeps the historical trial-balance and income-statement classification as expense. Account editor UI, all report families, and multiple currencies remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-TAX-ROLE-HISTORY",
+      "path": "test/runtime_audit_tax_role_history_test.dart",
+      "selector": "changing the sales-tax role does not hide tax already posted to its former account",
+      "functionIds": [
+        "ACC-005",
+        "RPT-005"
+      ],
+      "riskIds": [
+        "R26"
+      ],
+      "scope": "SQLite service scenario posts a $25 tax credit through the existing sales-tax role, changes that role to a different postable liability account, and requires the original period's tax report to retain the posted output tax. It accepts a role-update rejection that preserves the old mapping. Cash-flow remapping, effective-date history, and UI are not covered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
