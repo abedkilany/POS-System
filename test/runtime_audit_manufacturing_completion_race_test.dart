@@ -263,6 +263,17 @@ void main() {
           ''',
           variables: <Variable<Object>>[Variable<String>(started.id)],
         ).get();
+        expect(journalLines, hasLength(4));
+        final totalDebits = journalLines.fold<double>(
+          0,
+          (sum, row) => sum + (row.data['debit'] as num? ?? 0).toDouble(),
+        );
+        final totalCredits = journalLines.fold<double>(
+          0,
+          (sum, row) => sum + (row.data['credit'] as num? ?? 0).toDouble(),
+        );
+        expect(totalDebits, closeTo(8, 0.000001));
+        expect(totalCredits, closeTo(8, 0.000001));
         double debitFor(String accountId) => journalLines
             .where((row) => row.data['account_id'] == accountId)
             .fold<double>(
