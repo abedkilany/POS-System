@@ -71,4 +71,54 @@ void main() {
     expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.batch);
     expect(store.catalog.costingMethodHistory.length, history);
   });
+
+  test(
+    'costing-method transitions persist one active history row and close the prior row',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final initialCount = store.catalog.costingMethodHistory.length;
+      await store.inventory.setInventoryCostingMethod(
+        InventoryCostingMethod.fifo,
+        reason: 'audit transition to FIFO',
+      );
+      expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.fifo);
+      expect(store.catalog.costingMethodHistory, hasLength(initialCount + 1));
+      final fifoRow = store.catalog.costingMethodHistory.singleWhere(
+        (entry) =>
+            entry.method == InventoryCostingMethod.fifo &&
+            entry.effectiveTo == null,
+      );
+      expect(fifoRow.reason, 'audit transition to FIFO');
+      expect(
+        store.catalog.costingMethodHistory
+            .where((entry) => entry.effectiveTo == null),
+        hasLength(1),
+      );
+
+      await store.inventory.setInventoryCostingMethod(
+        InventoryCostingMethod.batch,
+        reason: 'audit transition to Unified Batch',
+      );
+      expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.batch);
+      expect(store.catalog.costingMethodHistory, hasLength(initialCount + 2));
+      final history = store.catalog.costingMethodHistory;
+      expect(
+        history.where((entry) => entry.method == InventoryCostingMethod.fifo),
+        hasLength(1),
+      );
+      expect(
+        history.singleWhere((entry) => entry.id == fifoRow.id).effectiveTo,
+        isNotNull,
+      );
+      expect(
+        history.where(
+          (entry) =>
+              entry.method == InventoryCostingMethod.batch &&
+              entry.effectiveTo == null,
+        ),
+        hasLength(1),
+      );
+    },
+  );
+
 }
