@@ -7634,13 +7634,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-NONSTOCK-RETURN"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-NONSTOCK-RETURN"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
