@@ -15500,7 +15500,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "physical_reads_writes": {
@@ -15508,7 +15509,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "cross_module": {
@@ -15524,7 +15526,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "concurrency": {
@@ -15532,7 +15535,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "failure_atomicity": {
@@ -15592,7 +15596,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "physical_reads_writes": {
@@ -15600,7 +15605,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "cross_module": {
@@ -15616,7 +15622,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "concurrency": {
@@ -15624,7 +15631,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+            "AUD-ACC-DEPRECIATION-MULTI-RACE"
           ]
         },
         "failure_atomicity": {
