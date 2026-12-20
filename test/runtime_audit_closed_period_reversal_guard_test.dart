@@ -238,10 +238,16 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(originalId)],
       ).getSingle();
       expect(reversal.data['branch_id'], 'north');
+      final reversalDate = DateTime.parse(
+        reversal.data['entry_date'].toString(),
+      );
       expect(
-        DateTime.parse(reversal.data['entry_date'].toString())
-            .isAfter(now.add(const Duration(days: 1))),
-        isFalse,
+        reversalDate.isAfter(now.subtract(const Duration(minutes: 1))),
+        isTrue,
+      );
+      expect(
+        reversalDate.isBefore(now.add(const Duration(minutes: 1))),
+        isTrue,
       );
     },
   );
