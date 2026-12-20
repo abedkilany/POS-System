@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
@@ -146,6 +147,9 @@ void main() {
           (item) => item.id == fixture.session.id,
         );
         expect(saved.isApproved, isTrue);
+        final persisted = (await BusinessSqliteStore.readInventoryCounts(database))
+            .singleWhere((item) => item.id == fixture.session.id);
+        expect(persisted.isApproved, isTrue);
         expect(await _countAdjustments(database, fixture.session.id), 0);
         expect(await _countPostedJournals(database, fixture.session.id), 0);
         expect(await _countApprovalAudits(database, fixture.session.id), 1);
@@ -188,6 +192,14 @@ void main() {
         final expectedCountedQuantity = results[1] ? 3.0 : 4.0;
         expect(approvedLine.countedQty, expectedCountedQuantity);
         expect(approvedLine.differenceQty, expectedCountedQuantity - 5);
+        final persisted = (await BusinessSqliteStore.readInventoryCounts(database))
+            .singleWhere((item) => item.id == fixture.session.id);
+        final persistedLine = persisted.lines.singleWhere(
+          (line) => line.productId == fixture.productId,
+        );
+        expect(persisted.isApproved, isTrue);
+        expect(persistedLine.countedQty, expectedCountedQuantity);
+        expect(persistedLine.differenceQty, expectedCountedQuantity - 5);
         expect(
           await support.sqliteWarehouseQuantity(
             productId: fixture.productId,
@@ -229,6 +241,9 @@ void main() {
           (item) => item.id == fixture.session.id,
         );
         expect(saved.status, 'cancelled');
+        final persisted = (await BusinessSqliteStore.readInventoryCounts(database))
+            .singleWhere((item) => item.id == fixture.session.id);
+        expect(persisted.status, 'cancelled');
         expect(await _countAdjustments(database, fixture.session.id), 0);
         expect(await _countPostedJournals(database, fixture.session.id), 0);
         expect(await _countApprovalAudits(database, fixture.session.id), 0);
@@ -296,6 +311,9 @@ void main() {
           (item) => item.id == fixture.session.id,
         );
         expect(saved.isOpen, isTrue);
+        final persisted = (await BusinessSqliteStore.readInventoryCounts(database))
+            .singleWhere((item) => item.id == fixture.session.id);
+        expect(persisted.isOpen, isTrue);
         expect(await _countAdjustments(database, fixture.session.id), 0);
         expect(await _countPostedJournals(database, fixture.session.id), 0);
       },
