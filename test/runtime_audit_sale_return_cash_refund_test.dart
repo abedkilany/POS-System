@@ -101,10 +101,15 @@ Future<Map<String, List<Map<String, Object?>>>> _refundSnapshot() async {
   final result = <String, List<Map<String, Object?>>>{};
   for (final table in <String>[
     'cash_locations',
+    'cash_drawer_sessions',
     'cash_ledger_transactions',
     'journal_entries',
     'journal_lines',
     'account_transactions',
+    'sales',
+    'receipt_vouchers',
+    'payment_allocations',
+    'cash_refund_allocations',
   ]) {
     final rows = (await db.customSelect('SELECT * FROM $table').get())
         .map((row) => Map<String, Object?>.from(row.data))
@@ -468,4 +473,144 @@ void main() {
       );
     },
   );
+
+  test(
+    'concurrent sale-refund retries with the same key keep one financial effect',
+    () async {
+      final (store, saleId, drawerId) = await _seedReturnRefundSale();
+      await store.commerce.settleSalePayment(
+        saleId: saleId,
+        amount: 30,
+        paymentMethod: 'Cash',
+        idempotencyKey: 'audit-same-key-return-receipt',
+      );
+      await store.commerce.returnSale(
+        saleId,
+        returnedQuantities: const <String, double>{
+          'audit-return-cash-product': 1,
+        },
+      );
+      const key = 'audit-concurrent-same-key-refund';
+      final outcomes = await Future.wait<(double?, Object?)>([
+        _attemptConcurrentRefund(store, saleId, key),
+        _attemptConcurrentRefund(store, saleId, key),
+      ]);
+      expect(outcomes.every((outcome) => outcome.$2 == null), isTrue);
+      final positiveAmounts = outcomes
+          .where((outcome) =>
+              outcome.$1 != null && outcome.$1! > 0.000001)
+          .map((outcome) => outcome.$1!)
+          .toList(growable: false);
+      expect(positiveAmounts.length, anyOf(1, 2));
+      expect(
+        positiveAmounts.every((amount) => (amount - 10).abs() < 0.0001),
+        isTrue,
+      );
+
+      final db = SqliteMigrationManager.database!;
+      final cashRows = await db.customSelect(
+        '''
+        SELECT id, amount, idempotency_key
+        FROM cash_ledger_transactions
+        WHERE type = 'refund' AND direction = 'out'
+          AND reference_type = 'sale_refund'
+          AND reference_id = ? AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('$saleId:$key'),
+        ],
+      ).get();
+      expect(cashRows, hasLength(1));
+      expect((cashRows.single.data['amount'] as num).toDouble(), 10);
+      final journalLines = await _journalLines('sale_refund', '$saleId:$key');
+      expect(journalLines, hasLength(2));
+      expect(await _drawerBalance(drawerId), 1020);
+      expect(await store.commerce.refundableSaleCashAmount(saleId), 0);
+      await store.accounting.refreshFromSqlite();
+      expect(
+        store.accounting.accountBalance(
+          'customer',
+          'audit-return-cash-customer',
+        ),
+        closeTo(0, 0.0001),
+      );
+    },
+  );
+
+  test(
+    'sale refund cash-ledger failure rolls back journal and drawer then permits retry',
+    () async {
+      final (store, saleId, drawerId) = await _seedReturnRefundSale();
+      await store.commerce.settleSalePayment(
+        saleId: saleId,
+        amount: 30,
+        paymentMethod: 'Cash',
+        idempotencyKey: 'audit-atomic-return-receipt',
+      );
+      await store.commerce.returnSale(
+        saleId,
+        returnedQuantities: const <String, double>{
+          'audit-return-cash-product': 1,
+        },
+      );
+      final db = SqliteMigrationManager.database!;
+      const key = 'audit-atomic-sale-refund';
+      await db.customStatement(
+        '''
+        CREATE TRIGGER fail_audit_sale_refund_cash_ledger
+        BEFORE INSERT ON cash_ledger_transactions
+        WHEN NEW.reference_type = 'sale_refund'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected sale refund cash-ledger failure');
+        END
+        ''',
+      );
+      final before = await _refundSnapshot();
+      Object? failure;
+      try {
+        await store.commerce.refundSaleCash(
+          saleId: saleId,
+          amount: 10,
+          idempotencyKey: key,
+        );
+      } catch (error) {
+        failure = error;
+      }
+      expect(failure, isNotNull);
+      await db.customStatement(
+        'DROP TRIGGER IF EXISTS fail_audit_sale_refund_cash_ledger',
+      );
+      expect(await _refundSnapshot(), before);
+      expect(await _drawerBalance(drawerId), 1030);
+      expect(
+        await store.commerce.refundableSaleCashAmount(saleId),
+        closeTo(10, 0.0001),
+      );
+
+      final retry = await store.commerce.refundSaleCash(
+        saleId: saleId,
+        amount: 10,
+        idempotencyKey: key,
+      );
+      expect(retry, closeTo(10, 0.0001));
+      expect(await _drawerBalance(drawerId), 1020);
+      final cashRows = await db.customSelect(
+        '''
+        SELECT id, amount
+        FROM cash_ledger_transactions
+        WHERE type = 'refund' AND direction = 'out'
+          AND reference_type = 'sale_refund'
+          AND reference_id = ? AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('$saleId:$key'),
+        ],
+      ).get();
+      expect(cashRows, hasLength(1));
+      expect((cashRows.single.data['amount'] as num).toDouble(), 10);
+      expect(await _journalLines('sale_refund', '$saleId:$key'), hasLength(2));
+      expect(await store.commerce.refundableSaleCashAmount(saleId), 0);
+    },
+  );
+
 }
