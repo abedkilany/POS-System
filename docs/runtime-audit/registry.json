@@ -23250,7 +23250,7 @@
       "riskIds": [
         "R06"
       ],
-      "scope": "SQLite/AppStore scenario creates a $40 received purchase, posts a $60 cash supplier payment with a $20 unallocated overpayment, and races two distinct-key $20 ordinary purchase-refund requests. It requires one $20 refund, one balanced refund journal, no reversal of the purchase's $40 allocation, an unchanged paid invoice, and reconciled drawer cash. It does not cover same-key ordinary-refund replay, cancelled purchase refund, non-cash voucher refunds, or native UI.",
+      "scope": "SQLite/AppStore scenario creates a $40 received purchase, posts a $60 cash supplier payment with a $20 unallocated overpayment, and races two distinct-key $20 ordinary purchase-refund requests. It then retries both keys after entitlement is exhausted. It requires one $20 refund, zero additional replay effects, one balanced refund journal, no reversal of the purchase's $40 allocation, an unchanged paid invoice, and reconciled drawer cash. It does not cover cancelled purchase refund, non-cash voucher refunds, or native UI.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
