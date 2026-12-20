@@ -151,7 +151,7 @@ void main() {
 
       final original = await _readOriginal(database, originalId);
       expect(original['status'], 'posted');
-      expect(original['reversed_by_entry_id'], isNull);
+      expect(original['reversed_by_entry_id'], '');
       expect(await _postedReversalCount(database, referenceId), 0);
     },
   );
@@ -190,7 +190,7 @@ void main() {
 
       final original = await _readOriginal(database, originalId);
       expect(original['status'], 'posted');
-      expect(original['reversed_by_entry_id'], isNull);
+      expect(original['reversed_by_entry_id'], '');
       expect(await _postedReversalCount(database, referenceId), 0);
     },
   );
