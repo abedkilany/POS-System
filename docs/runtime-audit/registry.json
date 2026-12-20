@@ -2777,7 +2777,9 @@
       "originalUnknownCount": 0,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-EXP-SETTLE"
+        "AUD-EXP-SETTLE",
+        "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+        "AUD-EXP-SETTLEMENT-CANCELLED"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3038,7 +3040,9 @@
         "LEG-221",
         "LEG-222",
         "LEG-359",
-        "LEG-360"
+        "LEG-360",
+        "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+        "AUD-EXP-SETTLEMENT-CANCELLED"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7655,8 +7659,11 @@
       "observation": "Expense settlement selection uses stale outstanding; generic cash withdrawal lacks visible expense-specific transactional recheck.",
       "verification": "Concurrent stale selections and cancelled expense; assert no overpayment and coherent payable/cash/GL coverage.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+        "AUD-EXP-SETTLEMENT-CANCELLED"
+      ]
     },
     {
       "id": "R23",
@@ -23081,6 +23088,38 @@
         "R21"
       ],
       "scope": "SQLite service control closes an unrelated past period, then reverses a balanced current-date source entry. It checks one reversal row, source reversal linkage, branch preservation, and a current-date reversal. It does not cover closed-period recovery UI or all reverse callers.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
+      "path": "test/runtime_audit_expense_settlement_atomicity_test.dart",
+      "selector": "concurrent withdrawals from stale expense selections never exceed payable",
+      "functionIds": [
+        "EXP-008",
+        "CSH-004"
+      ],
+      "riskIds": [
+        "R22"
+      ],
+      "scope": "SQLite service race starts two $40 cash withdrawals from one $50 credit-expense payable using distinct expense-settlement keys and the same prior outstanding snapshot. It reconciles total disbursement, remaining payable, drawer balance, and cash/payable journal sides. The test does not include a second device or UI selection timing.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-SETTLEMENT-CANCELLED",
+      "path": "test/runtime_audit_expense_settlement_atomicity_test.dart",
+      "selector": "a cancelled credit expense cannot be settled through generic withdrawal",
+      "functionIds": [
+        "EXP-008",
+        "CSH-004"
+      ],
+      "riskIds": [
+        "R22"
+      ],
+      "scope": "A disposable SQLite fixture reverses the credit-expense journal and marks its expense row cancelled, then attempts generic cash withdrawal with an expense-settlement key. It requires no cash operation, drawer movement, or net payable journal effect. Direct SQL sets only the cancelled fixture status, so AppStore cancellation UI/runtime is not covered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
