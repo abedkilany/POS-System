@@ -6,7 +6,7 @@ Baseline `02b8cef554d2caf26b485b6813e366963d97ee49` (v1.0.64). Branch `audit/tes
 
 T00 file census complete. T01 registry contains 383 F-IDs, 67 R-IDs, and 142 legacy Dart test-source rows. A source scan enumerated 600 explicit `test`/`testWidgets` declarations. The earlier estimate of 615 registrations remains recorded separately. Neither number is runner discovery.
 
-Of the 600 legacy declarations, 347 now have function links and 253 remain unlinked. Every F-ID has at least one bidirectional provisional case link, with no dangling case/function references. A bounded review of 54 model/data-contract and stock-transaction declarations linked 51 to functions with explicit scope limits and marked 3 as supporting-only. These mappings remain pending full review and execution. The 61 `runtime_audit` files contain 310 indexed scenarios. Together, `testCases` contains 911 records (600 legacy declarations and 311 audit scenarios). All 910 remain review `PENDING` and execution `NOT_RUN`. No case is accepted as a pass.
+Of the 600 legacy declarations, 347 now have function links and 253 remain unlinked. Every F-ID has at least one bidirectional provisional case link, with no dangling case/function references. A bounded review of 54 model/data-contract and stock-transaction declarations linked 51 to functions with explicit scope limits and marked 3 as supporting-only. These mappings remain pending full review and execution. The 61 `runtime_audit` files contain 311 indexed scenarios. Together, `testCases` contains 911 records (600 legacy declarations and 311 audit scenarios). All 911 remain review `PENDING` and execution `NOT_RUN`. No case is accepted as a pass.
 
 ## Files and work order
 
