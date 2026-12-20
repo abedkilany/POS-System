@@ -21583,13 +21583,15 @@
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L183-L336",
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart"
           ],
           "caseIds": [
             "LEG-073",
             "AUD-SALE-METRIC",
             "LEG-489",
-            "AUD-REPORT-DISCOUNT-ONCE"
+            "AUD-REPORT-DISCOUNT-ONCE",
+            "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
           ]
         },
         "invalid_boundary": {
@@ -21607,20 +21609,38 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_summary_and_migrations.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-PURCHASE-RETURN-NET",
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_summary_and_migrations.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-PURCHASE-RETURN-NET",
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+            "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -21643,8 +21663,14 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_impl.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-PURCHASE-RETURN-NET",
+            "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
@@ -21865,14 +21891,25 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_impl.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_page_split_01.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-PURCHASE-RETURN-NET",
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -21901,8 +21938,12 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_impl.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-PURCHASE-RETURN-NET"
+          ]
         },
         "restart": {
           "applicability": "PENDING",

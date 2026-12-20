@@ -4907,7 +4907,10 @@
         "LEG-073",
         "AUD-SALE-METRIC",
         "LEG-489",
-        "AUD-REPORT-DISCOUNT-ONCE"
+        "AUD-REPORT-DISCOUNT-ONCE",
+        "AUD-RPT-PURCHASE-RETURN-NET",
+        "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+        "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4970,7 +4973,9 @@
         "LEG-234",
         "LEG-235",
         "LEG-488",
-        "AUD-REPORT-DISCOUNT-ONCE"
+        "AUD-REPORT-DISCOUNT-ONCE",
+        "AUD-RPT-PURCHASE-RETURN-NET",
+        "AUD-RPT-SALES-USD-LBP-AGGREGATES"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7516,8 +7521,10 @@
       "observation": "Daily purchase sums positive returns, Dashboard negates; draft scope and fallback monthly range differ.",
       "verification": "Same day purchase 1000 and return 200; draft/cancelled/previous-month fixtures, compare net report and fallback.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-PURCHASE-RETURN-NET"
+      ]
     },
     {
       "id": "R10",
@@ -8061,8 +8068,10 @@
       "observation": "Dashboard and fallback sum raw invoice-currency amounts, otherwise base line amount; mixed currencies not normalized.",
       "verification": "USD/LBP invoices with independently known rates, compare normalized or currency-separated totals, profit/report labels.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+      ]
     },
     {
       "id": "R52",
@@ -8141,8 +8150,10 @@
       "observation": "Persisted daily_metrics may remain stale after source mutations.",
       "verification": "Reconcile before/after writes, nonempty metrics and rebuild with independent document oracle.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843461856",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-DAILY-METRICS-SALE-CANCEL"
+      ]
     },
     {
       "id": "R58",
@@ -23507,6 +23518,53 @@
         "R54"
       ],
       "scope": "Two dated SQLite journal entries create $200 and $55 supplier debts on one control account. After reversing the newer entry, the historical aging and general ledger must retain $255 and both original open documents in the correct buckets. The later cutoff must retain only the older $55 payable. This isolates the report contract and leaves purchase-cancellation UI and Assistant behavior open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-PURCHASE-RETURN-NET",
+      "path": "test/runtime_audit_operational_summary_freshness_test.dart",
+      "selector": "operational purchase summaries net returns within each report month",
+      "functionIds": [
+        "RPT-017",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R09"
+      ],
+      "scope": "Dated SQLite report fixtures require June purchases of $800 after a $200 partial return and May purchases of $250 after a $50 partial return. Cancelled and deleted controls must be excluded. The case reconciles daily_metrics, both monthly report reads, and the $1,050 all-time dashboard SQLite and in-memory summaries. Draft inclusion and the Reports screen fallback policy remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+      "path": "test/runtime_audit_operational_summary_freshness_test.dart",
+      "selector": "USD-reference sales and profit agree across USD and LBP invoices",
+      "functionIds": [
+        "RPT-017",
+        "RPT-020"
+      ],
+      "riskIds": [
+        "R51"
+      ],
+      "scope": "A fixed-date report fixture places a $20 invoice and an LBP 2,700,000 invoice at LBP 90,000/USD on the same day. It independently requires USD-reference sales of $50 and gross profit of $30 from $20 frozen cost. It reconciles daily metrics, operational daily/monthly sales, and both dashboard aggregation paths. Invoice creation, settlement, conversion settings, and currency formatting are outside this report fixture.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-DAILY-METRICS-SALE-CANCEL",
+      "path": "test/runtime_audit_operational_summary_freshness_test.dart",
+      "selector": "a populated daily metrics cache reflects a posted sale and its cancellation",
+      "functionIds": [
+        "RPT-017"
+      ],
+      "riskIds": [
+        "R57"
+      ],
+      "scope": "AppStore/SQLite warms daily_metrics before a $20 credit sale, checks live and rebuilt sales, explicitly primes the persisted read model before cancellation, then requires zero sales after cancellation with or without rebuild. It independently reconciles warehouse quantity 5→3→5, profit $12→$0, the $20 customer debit and matching cancellation credit, and zero cash. In-flight snapshot races and native report rendering remain open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
