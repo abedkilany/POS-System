@@ -3275,7 +3275,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-012"
+        "LEG-012",
+        "AUD-ACC-INACTIVE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4555,7 +4556,8 @@
         "LEG-057",
         "LEG-060",
         "LEG-070",
-        "AUD-REPORT-FINANCIAL-LINEAGE"
+        "AUD-REPORT-FINANCIAL-LINEAGE",
+        "AUD-ACC-INACTIVE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4577,7 +4579,8 @@
         "LEG-057",
         "LEG-061",
         "LEG-070",
-        "AUD-REPORT-FINANCIAL-LINEAGE"
+        "AUD-REPORT-FINANCIAL-LINEAGE",
+        "AUD-ACC-INACTIVE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4661,7 +4664,8 @@
         "LEG-070",
         "LEG-080",
         "LEG-039",
-        "AUD-REPORT-FINANCIAL-LINEAGE"
+        "AUD-REPORT-FINANCIAL-LINEAGE",
+        "AUD-ACC-INACTIVE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7570,8 +7574,10 @@
       "observation": "Disabling custom account with journal history allowed subject to settings guard; GL/TB filters inactive accounts.",
       "verification": "Via authorized toggle, post balanced history then disable expense account; historical TB/GL/statements must retain entries.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-INACTIVE-HISTORY"
+      ]
     },
     {
       "id": "R18",
@@ -22885,6 +22891,56 @@
           "axis": "failure_atomicity",
           "metric": "Regardless of which concurrent call reports a conflict, committed inventory and accounting effects remain complete and singular.",
           "limit": "No injected failure within the winning transaction."
+        }
+      ]
+    },
+    {
+      "id": "AUD-ACC-INACTIVE-HISTORY",
+      "path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "functionIds": [
+        "ACC-003",
+        "RPT-001",
+        "RPT-002",
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R17"
+      ],
+      "scope": "Creates a custom expense account, posts one balanced journal entry, then deactivates the account and compares the general ledger, trial balance, and income statement. It also reads back the posted journal and lines to distinguish hidden report history from deleted accounting data. One disposable SQLite fixture only; UI, role permissions, and other report types remain outside scope.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "ACC-003",
+          "axis": "normal",
+          "metric": "The authorized domain operation deactivates an unused custom account while its posted history remains persisted.",
+          "limit": "The scenario does not exercise the account-toggle widget or roles lacking accountingManage."
+        },
+        {
+          "functionId": "RPT-006",
+          "axis": "cross_module",
+          "metric": "Historical general-ledger detail remains visible for the deactivated account and retains its exact 25 debit.",
+          "limit": "One custom account, one journal, and one reporting period only."
+        },
+        {
+          "functionId": "RPT-001",
+          "axis": "cross_module",
+          "metric": "Trial balance continues to expose the historical custom expense debit after account deactivation.",
+          "limit": "It does not reconcile the complete chart balance or all report filters."
+        },
+        {
+          "functionId": "RPT-002",
+          "axis": "cross_module",
+          "metric": "Income-statement expense detail retains the posted custom expense after account deactivation.",
+          "limit": "It does not cover revenue, COGS, balance sheet, or rendered report UI."
+        },
+        {
+          "functionId": "ACC-003",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms the posted journal and its account line remain after deactivation.",
+          "limit": "No database reopen, restart, or remote sync is exercised."
         }
       ]
     }
