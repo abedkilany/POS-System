@@ -4280,7 +4280,8 @@
       "caseIds": [
         "LEG-043",
         "LEG-044",
-        "LEG-045"
+        "LEG-045",
+        "AUD-MFG-NONFINITE-COMPONENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4348,7 +4349,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-038"
+        "LEG-038",
+        "AUD-MFG-COMPLETION-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4406,7 +4408,8 @@
         "LEG-038",
         "LEG-041",
         "LEG-049",
-        "LEG-382"
+        "LEG-382",
+        "AUD-MFG-COMPLETION-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7516,8 +7519,11 @@
       "observation": "Manufacturing skips missing/non-stock/nonpositive component use; completion cache does not prove concurrency guard.",
       "verification": "Define non-stock policy; invalid/nonfinite/zero consumption and concurrent completion; materials, finished inventory, GL and atomicity.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-NONFINITE-COMPONENT",
+        "AUD-MFG-COMPLETION-CONCURRENT"
+      ]
     },
     {
       "id": "R14",
@@ -22796,6 +22802,83 @@
           "axis": "physical_reads_writes",
           "metric": "SQLite readback confirms no count movement or posted journal was created for the rejected session.",
           "limit": "No restart or database-reopen behavior is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-MFG-NONFINITE-COMPONENT",
+      "path": "test/runtime_audit_manufacturing_completion_race_test.dart",
+      "selector": "BOM creation rejects zero, negative and non-finite component quantities",
+      "functionIds": [
+        "MFG-001"
+      ],
+      "riskIds": [
+        "R13"
+      ],
+      "scope": "AppStore/SQLite BOM creation probe for zero, negative, NaN, and infinite component quantities. It requires domain ArgumentError validation and no saved BOM. It does not decide whether non-stock products or zero actual consumption are permitted.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "MFG-001",
+          "axis": "invalid_boundary",
+          "metric": "Creating a BOM rejects zero, negative, NaN, and infinite component quantities with domain validation.",
+          "limit": "It does not cover output quantity boundaries, missing products after BOM creation, or non-stock component policy."
+        },
+        {
+          "functionId": "MFG-001",
+          "axis": "failure_atomicity",
+          "metric": "Rejected component quantities leave both AppStore BOM state and persisted bill_of_materials rows unchanged.",
+          "limit": "No failure is injected after the SQLite write begins."
+        },
+        {
+          "functionId": "MFG-001",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite row count matches the pre-test BOM count after invalid attempts.",
+          "limit": "No restart or remote sync is exercised."
+        }
+      ]
+    },
+    {
+      "id": "AUD-MFG-COMPLETION-CONCURRENT",
+      "path": "test/runtime_audit_manufacturing_completion_race_test.dart",
+      "selector": "concurrent finish requests for one order create one material output and journal set",
+      "functionIds": [
+        "MFG-005",
+        "MFG-008"
+      ],
+      "riskIds": [
+        "R13"
+      ],
+      "scope": "Starts one in-progress AppStore/SQLite order and overlaps two finish requests for the same order ID. Reads back order status, raw and finished warehouse quantities, material/output movements, and exact raw/WIP/finished journal account effects. It does not exercise native UI, multi-client completion, missing/non-stock component policy, or zero actual consumption.",
+      "review": "PENDING",
+      "execution": "NOT_RUN",
+      "mappingStatus": "STATIC_LIMITED",
+      "assertionMap": [
+        {
+          "functionId": "MFG-008",
+          "axis": "concurrency",
+          "metric": "Two overlapping finish requests for one in-progress order consume and produce the material/output quantity once.",
+          "limit": "One AppStore instance and one SQLite profile only; cross-device completion contention remains uncovered."
+        },
+        {
+          "functionId": "MFG-008",
+          "axis": "cross_module",
+          "metric": "The persisted manufacturing order, stock movements, warehouse balances, and raw/WIP/finished journal lines reconcile to the same $4 material and output value.",
+          "limit": "One component and one output batch only; waste and multi-line manufacturing are outside scope."
+        },
+        {
+          "functionId": "MFG-008",
+          "axis": "physical_reads_writes",
+          "metric": "SQLite readback confirms one completed order, two movements, one posted journal, and exact warehouse balances.",
+          "limit": "No reopen, restart, or remote sync is exercised."
+        },
+        {
+          "functionId": "MFG-008",
+          "axis": "failure_atomicity",
+          "metric": "Regardless of which concurrent call reports a conflict, committed inventory and accounting effects remain complete and singular.",
+          "limit": "No injected failure within the winning transaction."
         }
       ]
     }
