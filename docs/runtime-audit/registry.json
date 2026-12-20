@@ -22857,6 +22857,12 @@
       "mappingStatus": "STATIC_LIMITED",
       "assertionMap": [
         {
+          "functionId": "MFG-005",
+          "axis": "normal",
+          "metric": "The scenario starts and persists one in-progress manufacturing order before exercising concurrent completion.",
+          "limit": "Order-start UI and edit behavior are outside this case."
+        },
+        {
           "functionId": "MFG-008",
           "axis": "concurrency",
           "metric": "Two overlapping finish requests for one in-progress order consume and produce the material/output quantity once.",
