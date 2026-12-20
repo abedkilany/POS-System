@@ -4701,7 +4701,9 @@
         "AUD-ACC-INACTIVE-HISTORY",
         "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
         "AUD-ACC-REVERSAL-CLOSED-BRANCH",
-        "AUD-ACC-REVERSAL-OPEN-DATE"
+        "AUD-ACC-REVERSAL-OPEN-DATE",
+        "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF",
+        "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4741,7 +4743,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-RPT-CUSTOMER-AGING"
+        "AUD-RPT-CUSTOMER-AGING",
+        "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4758,7 +4761,8 @@
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-RPT-SUPPLIER-AGING"
+        "AUD-RPT-SUPPLIER-AGING",
+        "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -8093,8 +8097,11 @@
       "observation": "Historical aging filters current reversed originals before as-of date; future reversal erases previous debt.",
       "verification": "Jan 5 debt 100 reversed Jan 20, as-of Jan 10 must reflect qualifying debt; customer/supplier, UI/Assistant historical route.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF",
+        "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+      ]
     },
     {
       "id": "R55",
@@ -23468,6 +23475,38 @@
         "R38"
       ],
       "scope": "AppStore/SQLite injects a write failure on the quotation's converted-sale link, reloads the quotation from SQLite, and retries. It requires exactly one $18 invoice, customer posting, sale journal and stock issue, with no cash receipt. If the first invoice survived the fault, the final link must reference that invoice. This reloads one entity collection in process; it does not simulate a cold restart or cover cash sales.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF",
+      "path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+      "selector": "customer aging preserves a receivable until its reversal date",
+      "functionIds": [
+        "RPT-008",
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R54"
+      ],
+      "scope": "Two dated SQLite journal entries create $100 and $35 customer debts on one control account. After reversing the newer entry, the historical aging and general ledger must retain $135, with the two original documents in their independently selected buckets. The later cutoff must retain only the older $35 debt and its document identity. This uses accounting-service journals as the fixture and leaves sale-cancellation UI and Assistant behavior open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF",
+      "path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+      "selector": "supplier aging preserves a payable until its reversal date",
+      "functionIds": [
+        "RPT-009",
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R54"
+      ],
+      "scope": "Two dated SQLite journal entries create $200 and $55 supplier debts on one control account. After reversing the newer entry, the historical aging and general ledger must retain $255 and both original open documents in the correct buckets. The later cutoff must retain only the older $55 payable. This isolates the report contract and leaves purchase-cancellation UI and Assistant behavior open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

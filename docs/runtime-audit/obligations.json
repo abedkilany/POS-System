@@ -20632,8 +20632,13 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF",
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
@@ -20680,8 +20685,13 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF",
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
@@ -20814,20 +20824,33 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20850,8 +20873,13 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journal_reversals.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
@@ -20896,20 +20924,33 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20932,8 +20973,13 @@
         "reversal": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journal_reversals.dart"
+          ],
+          "caseIds": [
+            "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
+          ]
         },
         "restart": {
           "applicability": "PENDING",
