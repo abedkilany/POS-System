@@ -196,7 +196,7 @@ void main() {
       ]);
       expect(postedCounts.fold<int>(0, (sum, count) => sum + count), 4);
 
-      Future<List<QueryRow>> rowsFor(String assetId) async =>
+      Future<List<QueryRow>> rowsFor(String assetId) =>
           database.customSelect(
             '''
             SELECT period_key, amount, accumulated_after, book_value_after,
