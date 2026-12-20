@@ -7979,31 +7979,44 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+            "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+            "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+            "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-REFUND-SAME-KEY-CONCURRENT"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
