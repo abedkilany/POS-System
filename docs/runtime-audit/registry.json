@@ -4443,7 +4443,9 @@
         "LEG-041",
         "LEG-049",
         "LEG-382",
-        "AUD-MFG-COMPLETION-CONCURRENT"
+        "AUD-MFG-COMPLETION-CONCURRENT",
+        "AUD-MFG-COMPLETION-DURABLE-EVENTS",
+        "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7588,7 +7590,8 @@
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-MFG-NONFINITE-COMPONENT",
-        "AUD-MFG-COMPLETION-CONCURRENT"
+        "AUD-MFG-COMPLETION-CONCURRENT",
+        "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
       ]
     },
     {
@@ -7878,8 +7881,10 @@
       "observation": "Business commit and generic outbox persistence split; manufacturing stages events after commit, no explicit dirty-save on reviewed branch.",
       "verification": "Inject stop after business commit and before durable outbox; reconcile durable events and state, stock/accounting special capture included.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-MFG-COMPLETION-DURABLE-EVENTS"
+      ]
     },
     {
       "id": "R36",
@@ -23623,6 +23628,36 @@
         "R36"
       ],
       "scope": "A temporary SQLite trigger fails the event insert for the first new product. A separate successful product save then requires the first product and its event to have both rolled back or both be durable. A retained product must have its original create payload exactly once and ordered before the control event; neither product has physical stock. Queue-item faults, restart, and transport delivery are outside this case.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-COMPLETION-DURABLE-EVENTS",
+      "path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "functionIds": [
+        "MFG-008"
+      ],
+      "riskIds": [
+        "R35"
+      ],
+      "scope": "AppStore/SQLite completes a four-unit order from six $3 raw units and directly reads durable stock movements, output batch, $18 production journal and the manufacturing order and inventory batch sync events before another save. Event payloads must match the committed order, journal reference, quantity and $4.50 unit cost. This local probe leaves process restart and live delivery open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK",
+      "path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "a manufacturing journal write failure restores the open order and permits retry",
+      "functionIds": [
+        "MFG-008"
+      ],
+      "riskIds": [
+        "R13"
+      ],
+      "scope": "A temporary SQLite trigger fails the manufacturing journal insert after production rows, stock movements, batches and stock events have been written inside the transaction. The started order and twelve raw units must survive without output or completion effects. A same-order retry and replay must retain one production journal and one six-unit consumption/four-unit output. Non-stock materials, waste policy, and native UI remain open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

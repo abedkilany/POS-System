@@ -19549,24 +19549,38 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/stock_transaction_service_methods_02.dart"
+          ],
           "caseIds": [
-            "AUD-MFG-COMPLETION-CONCURRENT"
+            "AUD-MFG-COMPLETION-CONCURRENT",
+            "AUD-MFG-COMPLETION-DURABLE-EVENTS",
+            "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
           ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_mutations.dart"
+          ],
           "caseIds": [
-            "AUD-MFG-COMPLETION-CONCURRENT"
+            "AUD-MFG-COMPLETION-CONCURRENT",
+            "AUD-MFG-COMPLETION-DURABLE-EVENTS",
+            "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
           ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart"
+          ],
+          "caseIds": [
+            "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
@@ -19579,9 +19593,13 @@
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_mutations.dart"
+          ],
           "caseIds": [
-            "AUD-MFG-COMPLETION-CONCURRENT"
+            "AUD-MFG-COMPLETION-CONCURRENT",
+            "AUD-MFG-COMPLETION-JOURNAL-ROLLBACK"
           ]
         },
         "reversal": {
@@ -19599,8 +19617,13 @@
         "sync": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart"
+          ],
+          "caseIds": [
+            "AUD-MFG-COMPLETION-DURABLE-EVENTS"
+          ]
         }
       }
     },
