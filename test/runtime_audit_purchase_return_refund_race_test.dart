@@ -338,7 +338,7 @@ void main() {
           AND deleted_at = ''
         ''',
         variables: <Variable<Object>>[
-          Variable<String>('\${purchase.id}:%'),
+          Variable<String>('${purchase.id}:%'),
         ],
       ).get();
       expect(refunds, hasLength(1));
@@ -356,7 +356,7 @@ void main() {
           AND je.status = 'posted' AND je.deleted_at = ''
         ''',
         variables: <Variable<Object>>[
-          Variable<String>('\${purchase.id}:%'),
+          Variable<String>('${purchase.id}:%'),
         ],
       ).getSingle();
       expect((journal.data['count'] as num).toInt(), 1);
