@@ -7465,7 +7465,8 @@
         "AUD-PUR-RETURN-REFUND-REPLAY",
         "AUD-PUR-RETURN-REFUND-CONCURRENT",
         "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
-        "AUD-PUR-ORDINARY-REFUND-ATOMICITY"
+        "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
+        "AUD-PUR-CANCELLED-REFUND"
       ]
     },
     {
@@ -23327,6 +23328,21 @@
         "R06"
       ],
       "scope": "SQLite/AppStore scenario creates a $40 received purchase and a $60 cash supplier payment with $20 unallocated, then injects failure while inserting the compatibility supplier-ledger row after refund journal and Cash Ledger writes. It requires the refund transaction to leave no journal, Cash Ledger, supplier-ledger, or drawer-balance effect, preserves the $20 entitlement, and permits a same-key retry that posts exactly one balanced $20 refund. It does not cover cancelled purchases, non-cash vouchers, or native UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-CANCELLED-REFUND",
+      "path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "cancelled purchase refund returns supplier cash through one balanced journal",
+      "functionIds": [
+        "PUR-011"
+      ],
+      "riskIds": [
+        "R06"
+      ],
+      "scope": "SQLite/AppStore scenario creates and pays a $40 received purchase, cancels the purchase with an authorized owner action, and then refunds the supplier cash through the ordinary refund path. It requires the cancelled purchase to retain $40 refundable payment entitlement, one $40 Cash Ledger refund and one balanced refund journal, with the drawer returning to its opening balance. It does not cover native cash UI or non-cash payment methods.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
