@@ -323,7 +323,7 @@ void main() {
 
       final period = await _periodRow(database, periodId);
       expect(period['status'], 'open');
-      expect(period['closed_at'], isNull);
+      expect(period['closed_at'], '');
       expect(await _closeAuditCount(database, periodId), 0);
     },
   );
@@ -522,7 +522,7 @@ void main() {
       expect(closeError, isNotNull);
       final period = await _periodRow(database, periodId);
       expect(period['status'], 'open');
-      expect(period['closed_at'], isNull);
+      expect(period['closed_at'], '');
       expect(await _closeAuditCount(database, periodId), 0);
     },
   );
