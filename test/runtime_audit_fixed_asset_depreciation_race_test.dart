@@ -14,14 +14,12 @@ void main() {
     SqliteMigrationManager.useDatabaseForTesting(database);
   });
 
-  tearDown(() async {
-    await SqliteMigrationManager.resetForTesting();
-    await database.close();
-  });
+  tearDown(SqliteMigrationManager.resetForTesting);
 
   test(
     'parallel single and all-asset depreciation runs never exceed purchase value',
     () async {
+      addTearDown(database.close);
       final assetAccount = await AccountingService.createAccount(
         code: '9974',
         name: 'R25 depreciation fixture equipment',
