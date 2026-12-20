@@ -9972,11 +9972,13 @@
           "reason": null,
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_business_logic_test.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/batch_inventory_service_methods_03.dart"
           ],
           "caseIds": [
             "LEG-277",
-            "LEG-302"
+            "LEG-302",
+            "AUD-INV-DEFICIT-MISSING-SOURCE"
           ]
         },
         "permissions": {
@@ -9990,12 +9992,14 @@
           "reason": null,
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_business_logic_test.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/test/model_serialization_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/batch_inventory_service_methods_03.dart"
           ],
           "caseIds": [
             "LEG-276",
             "LEG-277",
-            "LEG-288"
+            "LEG-288",
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
           ]
         },
         "physical_reads_writes": {
@@ -10013,12 +10017,16 @@
           "reason": null,
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/batch_inventory_service_methods_03.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_mutations.dart"
           ],
           "caseIds": [
             "AUD-PUR-INITIAL-PAYMENT-STATE",
             "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
-            "AUD-SYNC-STOCK-CATALOG-SEQUENCE"
+            "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
+            "AUD-INV-DEFICIT-MISSING-SOURCE"
           ]
         },
         "retry_idempotency": {
@@ -10041,10 +10049,13 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart"
+            "https://github.com/abedkilany/POS-System/blob/audit/test-registry-v1/test/runtime_audit_purchase_initial_settlement_test.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/batch_inventory_service_methods_03.dart"
           ],
           "caseIds": [
-            "AUD-PUR-INITIAL-PAYMENT-STATE"
+            "AUD-PUR-INITIAL-PAYMENT-STATE",
+            "AUD-INV-DEFICIT-MISSING-SOURCE"
           ]
         },
         "reversal": {
@@ -21360,8 +21371,12 @@
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-VALUATION-MISSING-PROJECTION"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -21372,20 +21387,33 @@
         "calculation": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_mutations.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-VALUATION-MISSING-PROJECTION"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_02.dart"
+          ],
+          "caseIds": [
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -22001,11 +22029,13 @@
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_impl.dart",
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_page_split_01.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_page_split_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart"
           ],
           "caseIds": [
             "AUD-RPT-PURCHASE-RETURN-NET",
-            "AUD-RPT-SALES-USD-LBP-AGGREGATES"
+            "AUD-RPT-SALES-USD-LBP-AGGREGATES",
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
           ]
         },
         "physical_reads_writes": {
@@ -26063,10 +26093,12 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_02.dart"
           ],
           "caseIds": [
-            "AUD-PUR-RETURN-INTEGRITY-MISSING"
+            "AUD-PUR-RETURN-INTEGRITY-MISSING",
+            "AUD-INV-VALUATION-MISSING-PROJECTION"
           ]
         },
         "permissions": {
@@ -26086,11 +26118,13 @@
           "reason": null,
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_02.dart"
           ],
           "caseIds": [
             "AUD-PUR-RETURN-INTEGRITY-VALID",
-            "AUD-PUR-RETURN-INTEGRITY-MISSING"
+            "AUD-PUR-RETURN-INTEGRITY-MISSING",
+            "AUD-INV-VALUATION-MISSING-PROJECTION"
           ]
         },
         "cross_module": {
@@ -26098,10 +26132,12 @@
           "reason": null,
           "evidence": [
             "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart",
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_01.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_production_integrity_service_methods_02.dart"
           ],
           "caseIds": [
-            "AUD-PUR-RETURN-INTEGRITY-VALID"
+            "AUD-PUR-RETURN-INTEGRITY-VALID",
+            "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
           ]
         },
         "retry_idempotency": {

@@ -2306,7 +2306,9 @@
         "AUD-PUR-INITIAL-PAYMENT-STATE",
         "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
         "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
-        "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
+        "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE",
+        "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
+        "AUD-INV-DEFICIT-MISSING-SOURCE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4841,7 +4843,9 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-042",
-        "AUD-RPT-INVENTORY-CLASSIFICATION"
+        "AUD-RPT-INVENTORY-CLASSIFICATION",
+        "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
+        "AUD-INV-VALUATION-MISSING-PROJECTION"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4987,7 +4991,8 @@
         "AUD-REPORT-DISCOUNT-ONCE",
         "AUD-RPT-PURCHASE-RETURN-NET",
         "AUD-RPT-SALES-USD-LBP-AGGREGATES",
-        "AUD-DASH-INFLIGHT-REVISION-CACHE"
+        "AUD-DASH-INFLIGHT-REVISION-CACHE",
+        "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5898,7 +5903,9 @@
         "AUD-MAINT-HEALTH",
         "LEG-422",
         "AUD-PUR-RETURN-INTEGRITY-VALID",
-        "AUD-PUR-RETURN-INTEGRITY-MISSING"
+        "AUD-PUR-RETURN-INTEGRITY-MISSING",
+        "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
+        "AUD-INV-VALUATION-MISSING-PROJECTION"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7610,8 +7617,10 @@
       "observation": "Deficit settlement may skip cost-adjustment journal if source movement missing; journal ID not checked by caller.",
       "verification": "Missing source/order of arrival; require rollback/deferred posting or verified cost adjustment, reconcile deficit valuation.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-INV-DEFICIT-MISSING-SOURCE"
+      ]
     },
     {
       "id": "R15",
@@ -7622,8 +7631,10 @@
       "observation": "Inventory valuation driven by nonzero warehouse rows can hide orphan or offsetting batch rows; constraints unverified.",
       "verification": "Verify constraints then fixtures for orphan/zero aggregate, batch/warehouse equality and round-off tolerance vs GL.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-INV-VALUATION-MISSING-PROJECTION"
+      ]
     },
     {
       "id": "R16",
@@ -8080,8 +8091,10 @@
       "observation": "Inventory valuation nets open deficit cost; Dashboard/integrity positive batch valuation omits deficit subtraction.",
       "verification": "Open 2-unit deficit at cost 5, settle later; define gross vs net measure, compare valuation vs GL and label dashboard.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-INV-DEFICIT-VALUATION-RECEIPTS"
+      ]
     },
     {
       "id": "R51",
@@ -23730,6 +23743,55 @@
         "R58"
       ],
       "scope": "A Drift read barrier captures the dashboard's older $10 sale aggregate while a second invoice moves the live revision to $40 and two invoices. It checks that neither the loaded cache nor its SQLite settings row labels the old result as current, then requires a newly built dashboard to persist the $40 total with the current revision. Store switching and native widgets are outside the fixture.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
+      "path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+      "selector": "negative-stock valuation reconciles through partial and final receipt",
+      "functionIds": [
+        "RPT-013",
+        "RPT-020",
+        "PUR-004",
+        "AUX-001"
+      ],
+      "riskIds": [
+        "R50"
+      ],
+      "scope": "AppStore/SQLite sells four units against two units received at $5. Later receipts settle one provisional unit at $7 and one at $6. Independent inventory values are -$10, -$5 and $18, with COGS $20, $22 and $23, a separate pair of linked cost corrections, and an immutable original sale. It reconciles receivable, payable, physical stock, and the production integrity valuation. The Dashboard is compared only after full settlement.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-DEFICIT-MISSING-SOURCE",
+      "path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+      "selector": "a missing deficit source cannot silently drop receipt cost reconciliation",
+      "functionIds": [
+        "PUR-004"
+      ],
+      "riskIds": [
+        "R14"
+      ],
+      "scope": "SQLite fault injection hides the deficit-generating sale movement before a four-unit receipt at $7. The receipt must either roll back or settle the $5 provisional costs with an auditable $4 COGS adjustment, two $7 physical units and a matching $14 inventory GL. Native recovery from a missing source, synchronization order, and deferral policy remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-VALUATION-MISSING-PROJECTION",
+      "path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+      "selector": "a missing warehouse projection does not silently hide batch value",
+      "functionIds": [
+        "RPT-013",
+        "AUX-001"
+      ],
+      "riskIds": [
+        "R15"
+      ],
+      "scope": "A three-unit receipt at $5 is physically and financially posted, then its warehouse projection is removed in the disposable fixture. The read-only integrity check must flag the mismatch while retaining the independently known $15 GL and batch values. The report may show the batch value or explicitly block the inconsistent read. Automatic repair and offsetting category/rounding cases remain open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
