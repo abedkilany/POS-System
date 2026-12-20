@@ -11952,13 +11952,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -11976,7 +11980,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -12038,7 +12044,8 @@
           "evidence": [],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "cross_module": {
@@ -12047,7 +12054,8 @@
           "evidence": [],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "retry_idempotency": {
@@ -12069,7 +12077,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "reversal": {
@@ -13233,7 +13242,8 @@
           "evidence": [],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "cross_module": {
@@ -13242,7 +13252,8 @@
           "evidence": [],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "retry_idempotency": {
@@ -13264,7 +13275,8 @@
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-EXP-SETTLEMENT-CANCELLED"
+            "AUD-EXP-SETTLEMENT-CANCELLED",
+            "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
           ]
         },
         "reversal": {
