@@ -10564,14 +10564,17 @@
             "LEG-203",
             "LEG-204",
             "LEG-206",
-            "AUD-PUR-CANCELLED-REFUND"
+            "AUD-PUR-CANCELLED-REFUND",
+            "AUD-PUR-NONCASH-REFUND-GUARD"
           ]
         },
         "invalid_boundary": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-PUR-NONCASH-REFUND-GUARD"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -10592,7 +10595,8 @@
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
-            "AUD-PUR-CANCELLED-REFUND"
+            "AUD-PUR-CANCELLED-REFUND",
+            "AUD-PUR-NONCASH-REFUND-GUARD"
           ]
         },
         "cross_module": {
@@ -10602,7 +10606,8 @@
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
-            "AUD-PUR-CANCELLED-REFUND"
+            "AUD-PUR-CANCELLED-REFUND",
+            "AUD-PUR-NONCASH-REFUND-GUARD"
           ]
         },
         "retry_idempotency": {
