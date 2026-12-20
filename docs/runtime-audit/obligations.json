@@ -16881,7 +16881,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-EDIT-APPROVAL-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
@@ -17012,7 +17014,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-BACKDATED-MOVEMENT"
+          ]
         },
         "permissions": {
           "applicability": "PENDING",
@@ -17030,7 +17034,11 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+            "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
+            "AUD-INV-COUNT-BACKDATED-MOVEMENT"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -17042,19 +17050,28 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-ZERO-APPROVAL-RACE"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
+            "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+            "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
+            "AUD-INV-COUNT-BACKDATED-MOVEMENT"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",
@@ -17212,7 +17229,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
