@@ -3265,7 +3265,8 @@
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-ACC-EDIT"
+        "AUD-ACC-EDIT",
+        "AUD-ACC-ACCOUNT-TYPE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4571,7 +4572,8 @@
         "LEG-060",
         "LEG-070",
         "AUD-REPORT-FINANCIAL-LINEAGE",
-        "AUD-ACC-INACTIVE-HISTORY"
+        "AUD-ACC-INACTIVE-HISTORY",
+        "AUD-ACC-ACCOUNT-TYPE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4594,7 +4596,8 @@
         "LEG-061",
         "LEG-070",
         "AUD-REPORT-FINANCIAL-LINEAGE",
-        "AUD-ACC-INACTIVE-HISTORY"
+        "AUD-ACC-INACTIVE-HISTORY",
+        "AUD-ACC-ACCOUNT-TYPE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7731,8 +7734,10 @@
       "observation": "Authorized edit permits custom account type/normal balance changes; historical statement classification uses current fields.",
       "verification": "Post on expense then attempt type change to asset, verify history remains correctly classified or change blocked.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+      ]
     },
     {
       "id": "R28",
@@ -23162,6 +23167,23 @@
         "R25"
       ],
       "scope": "SQLite service scenario creates one three-month fixed asset and races two single-asset depreciation runs with an all-assets run through the same three periods. It checks one installment per month, exact cumulative depreciation/book value, balanced journal totals, and a repeated-run no-op. Month-end posting-date policy and multiple assets remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-ACCOUNT-TYPE-HISTORY",
+      "path": "test/runtime_audit_account_type_history_guard_test.dart",
+      "selector": "editing a posted expense account cannot reclassify its historical statements",
+      "functionIds": [
+        "ACC-002",
+        "RPT-001",
+        "RPT-002"
+      ],
+      "riskIds": [
+        "R27"
+      ],
+      "scope": "SQLite service scenario posts a $25 expense on a custom expense account and then attempts to change its type and normal balance. It accepts either a domain rejection that preserves the original account or a successful edit that keeps the historical trial-balance and income-statement classification as expense. Account editor UI, all report families, and multiple currencies remain uncovered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
