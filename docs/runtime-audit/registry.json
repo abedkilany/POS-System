@@ -4670,7 +4670,10 @@
         "LEG-080",
         "LEG-039",
         "AUD-REPORT-FINANCIAL-LINEAGE",
-        "AUD-ACC-INACTIVE-HISTORY"
+        "AUD-ACC-INACTIVE-HISTORY",
+        "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+        "AUD-ACC-REVERSAL-CLOSED-BRANCH",
+        "AUD-ACC-REVERSAL-OPEN-DATE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7636,8 +7639,12 @@
       "observation": "Posted entry checks closed period; reverseEntryForReference directly creates current-date reversal without equivalent visible guard.",
       "verification": "All reverse callers, closed global/branch date and current/open date; verify rejection or allowed audited policy across boundary.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+        "AUD-ACC-REVERSAL-CLOSED-BRANCH",
+        "AUD-ACC-REVERSAL-OPEN-DATE"
+      ]
     },
     {
       "id": "R22",
@@ -23029,6 +23036,51 @@
         "R19"
       ],
       "scope": "A SQLite trigger injects a failure into the close-period audit insert. It requires the period state and audit record to remain unchanged together. The trigger is a disposable failure-injection fixture and does not cover process termination or remote storage.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
+      "path": "test/runtime_audit_closed_period_reversal_guard_test.dart",
+      "selector": "generic journal reversal cannot bypass a closed global period",
+      "functionIds": [
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R21"
+      ],
+      "scope": "SQLite service scenario posts a balanced source journal before a global accounting period spanning the current reversal date is closed. It requires reversal rejection, the source journal to remain posted, and no reversal row. Other generic reversal callers and UI paths remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-REVERSAL-CLOSED-BRANCH",
+      "path": "test/runtime_audit_closed_period_reversal_guard_test.dart",
+      "selector": "generic journal reversal cannot bypass a closed branch period",
+      "functionIds": [
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R21"
+      ],
+      "scope": "SQLite service scenario closes a current-date period for one branch and attempts to reverse a balanced journal from that branch. It requires rejection without changing the original or adding a reversal. Other branch and caller combinations remain uncovered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-REVERSAL-OPEN-DATE",
+      "path": "test/runtime_audit_closed_period_reversal_guard_test.dart",
+      "selector": "generic journal reversal succeeds when its posting date is open",
+      "functionIds": [
+        "RPT-006"
+      ],
+      "riskIds": [
+        "R21"
+      ],
+      "scope": "SQLite service control closes an unrelated past period, then reverses a balanced current-date source entry. It checks one reversal row, source reversal linkage, branch preservation, and a current-date reversal. It does not cover closed-period recovery UI or all reverse callers.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
