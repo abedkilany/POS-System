@@ -44,10 +44,13 @@ Future<({String productId, String warehouseId, InventoryCountSession session})>
     productId: productId,
     countedQty: countedQuantity,
   );
+  final countedSession = store.inventory.inventoryCountSessions.singleWhere(
+    (item) => item.id == session.id,
+  );
   return (
     productId: productId,
     warehouseId: warehouse.id,
-    session: session,
+    session: countedSession,
   );
 }
 
@@ -273,7 +276,7 @@ void main() {
                   ?, ?, ?, ?, ?, 6, '')
           ''',
           <Object?>[
-            'r12-backdated-$fixture.productId',
+            'r12-backdated-' + fixture.productId,
             lateCreatedAt.toUtc().toIso8601String(),
             lateCreatedAt.toUtc().toIso8601String(),
             store.runtime.identity.storeId,
@@ -281,13 +284,13 @@ void main() {
             fixture.productId,
             'R12 late backdated fixture',
             earlierMovementDate.toUtc().toIso8601String(),
-            'r12-backdated-reference-$fixture.productId',
+            'r12-backdated-reference-' + fixture.productId,
             'R12-BACKDATED',
             fixture.warehouseId,
             'R12 backdated warehouse',
-            'r12-backdated-group-$fixture.productId',
-            'r12-backdated-line-$fixture.productId',
-            'r12-backdated-key-$fixture.productId',
+            'r12-backdated-group-' + fixture.productId,
+            'r12-backdated-line-' + fixture.productId,
+            'r12-backdated-key-' + fixture.productId,
           ],
         );
 
