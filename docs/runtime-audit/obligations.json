@@ -8910,32 +8910,59 @@
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/sale_posting_service.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart"
+          ],
+          "caseIds": [
+            "AUD-QUO-CONVERSION-RACE",
+            "AUD-QUO-CONVERSION-LINK-FAILURE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/sale_posting_service.dart"
+          ],
+          "caseIds": [
+            "AUD-QUO-CONVERSION-RACE",
+            "AUD-QUO-CONVERSION-LINK-FAILURE"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart"
+          ],
+          "caseIds": [
+            "AUD-QUO-CONVERSION-LINK-FAILURE"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart"
+          ],
+          "caseIds": [
+            "AUD-QUO-CONVERSION-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
           "reason": null,
-          "evidence": [],
-          "caseIds": []
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/sale_posting_service.dart"
+          ],
+          "caseIds": [
+            "AUD-QUO-CONVERSION-LINK-FAILURE"
+          ]
         },
         "reversal": {
           "applicability": "PENDING",

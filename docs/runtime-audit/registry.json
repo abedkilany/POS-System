@@ -2066,7 +2066,9 @@
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-QUO-CREATE"
+        "AUD-QUO-CREATE",
+        "AUD-QUO-CONVERSION-RACE",
+        "AUD-QUO-CONVERSION-LINK-FAILURE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7896,8 +7898,11 @@
       "observation": "Quotation conversion creates sale then saves converted state separately, no shared transaction/deterministic quotation key shown.",
       "verification": "Crash/replay/concurrent conversion; one quotation->one sale, recover linked state without duplicate inventory/GL.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-QUO-CONVERSION-RACE",
+        "AUD-QUO-CONVERSION-LINK-FAILURE"
+      ]
     },
     {
       "id": "R39",
@@ -23433,6 +23438,36 @@
         "R56"
       ],
       "scope": "AppStore seeds an exempt partial return and an independent receipt. The fixture mislinks the return's balanced journal and hides the independent receipt journal. The accounting integrity check must identify both affected documents and preserve the correctly journaled source receipt as a control. Native UI and cancellation are outside this scenario.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-CONVERSION-RACE",
+      "path": "test/runtime_audit_quotation_conversion_recovery_test.dart",
+      "selector": "parallel conversions of one quotation post one invoice and stock issue",
+      "functionIds": [
+        "QUO-002"
+      ],
+      "riskIds": [
+        "R38"
+      ],
+      "scope": "AppStore/SQLite races two credit conversions of the same two-unit discounted quotation with five units available. It requires one persisted quotation-to-invoice link, one $18 customer receivable and sale journal, one $8 COGS and inventory credit, one two-unit stock issue, three units left in the batch and warehouse, and no cash receipt. Native UI and multiple devices are outside this scenario.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-QUO-CONVERSION-LINK-FAILURE",
+      "path": "test/runtime_audit_quotation_conversion_recovery_test.dart",
+      "selector": "quotation link write failure can recover from SQLite without a second sale",
+      "functionIds": [
+        "QUO-002"
+      ],
+      "riskIds": [
+        "R38"
+      ],
+      "scope": "AppStore/SQLite injects a write failure on the quotation's converted-sale link, reloads the quotation from SQLite, and retries. It requires exactly one $18 invoice, customer posting, sale journal and stock issue, with no cash receipt. If the first invoice survived the fault, the final link must reference that invoice. This reloads one entity collection in process; it does not simulate a cold restart or cover cash sales.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
