@@ -14385,13 +14385,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-TAX-ROLE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-TAX-ROLE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20419,13 +20423,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-TAX-ROLE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-TAX-ROLE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
