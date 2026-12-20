@@ -242,6 +242,152 @@ Future<void> _openRefundDrawer(AppStore store) async {
       expect((postedJournal.data['credit'] as num).toDouble(), 20);
     },
   );
+
+  test(
+    'cancelled purchase refund returns supplier cash through one balanced journal',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await _openRefundDrawer(store);
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'audit-r06-cancelled-refund-product',
+          code: 'AUD-R06-CANCELLED-REFUND',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: 'audit-r06-cancelled-supplier',
+        supplierName: 'Audit cancelled-refund supplier',
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'audit-r06-cancelled-refund-product',
+            productName: 'Coffee',
+            quantity: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final database = SqliteMigrationManager.database!;
+      final cashContext = await database.customSelect(
+        '''
+        SELECT l.id AS location_id, s.id AS session_id
+        FROM cash_locations l
+        INNER JOIN cash_drawer_sessions s ON s.cash_location_id = l.id
+        WHERE l.code = ? AND l.deleted_at = '' AND l.is_active = 1
+          AND s.status = 'open'
+        LIMIT 1
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>(_drawerCode),
+        ],
+      ).getSingle();
+      await PaymentVoucherService(database).createPayment(
+        id: 'audit-r06-cancelled-payment',
+        voucherNo: 'PV-AUD-R06-CANCELLED',
+        supplierId: purchase.supplierId,
+        supplierName: purchase.supplierName,
+        amount: 40,
+        paymentMethod: 'Cash',
+        cashLocationId: cashContext.read<String>('location_id'),
+        cashDrawerSessionId: cashContext.read<String>('session_id'),
+        allocations: <PaymentAllocationDraft>[
+          PaymentAllocationDraft(
+            referenceId: purchase.id,
+            referenceNumber: purchase.purchaseNo,
+            amount: 40,
+            referenceAmount: 40,
+            referenceCurrency: 'USD',
+            exchangeRate: 1,
+          ),
+        ],
+        notes: 'R06 cancelled-purchase refund fixture',
+        createdBy: 'Audit owner',
+        createdByUserId: store.security.activeUser!.id,
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'audit-r06-cancelled-payment',
+        date: DateTime.now().toUtc(),
+      );
+      final authorized = await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      );
+      expect(authorized, isTrue);
+      await store.commerce.cancelPurchase(
+        purchase.id,
+        reason: 'Disposable R06 cancelled-purchase refund fixture',
+      );
+
+      final cancelledPurchase = await database.customSelect(
+        'SELECT status FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(cancelledPurchase.data['status'], 'Cancelled');
+      expect(
+        await PaymentVoucherService(database).refundableCashForPurchase(
+          purchase.id,
+        ),
+        40,
+      );
+
+      final refunded = await store.commerce.refundPurchaseCash(
+        purchaseId: purchase.id,
+        amount: 40,
+        idempotencyKey: 'r06-cancelled-purchase-refund',
+        date: DateTime.now().toUtc(),
+      );
+      expect(refunded, 40);
+      final refundRows = await database.customSelect(
+        '''
+        SELECT amount, idempotency_key
+        FROM cash_ledger_transactions
+        WHERE type = 'supplier_refund' AND direction = 'in'
+          AND reference_type = 'purchase_refund'
+          AND reference_id LIKE ? AND reversal_of_id = ''
+          AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${purchase.id}:%'),
+        ],
+      ).get();
+      expect(refundRows, hasLength(1));
+      expect((refundRows.single.data['amount'] as num).toDouble(), 40);
+      expect(
+        refundRows.single.data['idempotency_key'],
+        'purchase_refund:${purchase.id}:r06-cancelled-purchase-refund',
+      );
+      final journal = await database.customSelect(
+        '''
+        SELECT COUNT(DISTINCT je.id) AS count,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'purchase_refund'
+          AND je.reference_id LIKE ? AND je.status = 'posted'
+          AND je.deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${purchase.id}:%'),
+        ],
+      ).getSingle();
+      expect((journal.data['count'] as num).toInt(), 1);
+      expect((journal.data['debit'] as num).toDouble(), 40);
+      expect((journal.data['credit'] as num).toDouble(), 40);
+      expect(
+        await AccountingService.calculateCashDrawerExpectedCash(
+          cashContext.read<String>('session_id'),
+        ),
+        100,
+      );
+    },
+  );
 }
 
 Future<Purchase> _createPurchaseReturn(AppStore store) async {
