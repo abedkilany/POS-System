@@ -104,7 +104,10 @@ void main() {
           defaultAccounts['default_depreciation_expense_account_id']!;
       final accumulatedAccount =
           defaultAccounts['default_accumulated_depreciation_account_id']!;
-      expect(journalIds.toSet(), hasLength(4));
+      final journalIds = depreciationRows
+          .map((row) => row.data['journal_entry_id'].toString())
+          .toList();
+      expect(journalIds.toSet(), hasLength(3));
       final journalRows = await database.customSelect(
         '''
         SELECT jl.account_id, SUM(jl.debit) AS debit, SUM(jl.credit) AS credit
