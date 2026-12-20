@@ -22729,7 +22729,7 @@
     {
       "id": "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
       "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
-      "selector": "approval and cancellation leave a status consistent with their effects",
+      "selector": "cancellation racing ahead of approval prevents stale approval effects",
       "functionIds": [
         "INV-012",
         "INV-015",
@@ -22738,7 +22738,7 @@
       "riskIds": [
         "R12"
       ],
-      "scope": "Overlaps approval and cancellation of one non-zero count. The final status must agree with count movement, posted journal, and approval-audit presence. This verifies one in-process AppStore/SQLite race and does not exercise permission denial or multi-client locking.",
+      "scope": "Starts cancellation first, then overlaps approval while cancellation persistence is pending. Requires the cancelled session to reject approval and preserve zero count movements, posted journals, and approval audits. This is one in-process AppStore/SQLite ordering and does not exercise permission denial or multi-client locking.",
       "review": "PENDING",
       "execution": "NOT_RUN",
       "mappingStatus": "STATIC_LIMITED",
@@ -22746,20 +22746,20 @@
         {
           "functionId": "INV-015",
           "axis": "concurrency",
-          "metric": "Concurrent approval and cancellation end in a single terminal state consistent with committed stock and accounting effects.",
-          "limit": "Single AppStore and SQLite profile only; cross-device contention remains uncovered."
+          "metric": "Approval started while a prior cancellation is persisting cannot post the captured open count session.",
+          "limit": "One AppStore instance and one ordering only; reverse ordering and cross-client contention remain uncovered."
         },
         {
           "functionId": "INV-017",
           "axis": "concurrency",
-          "metric": "Cancellation racing with approval cannot leave a cancelled session carrying approval effects or an approved session lacking them.",
+          "metric": "A cancellation already applied to the in-memory session remains cancelled while an overlapping approval is rejected.",
           "limit": "No screen confirmation interaction or second client is exercised."
         },
         {
           "functionId": "INV-015",
-          "axis": "physical_reads_writes",
-          "metric": "Readback confirms movement, journal, and audit counts match the terminal session state.",
-          "limit": "No database reopen or remote sync is exercised."
+          "axis": "failure_atomicity",
+          "metric": "Rejected stale approval creates no count movement, posted journal, or approval audit.",
+          "limit": "The case does not inject a failure inside the posting transaction."
         }
       ]
     },
