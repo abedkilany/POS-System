@@ -76,7 +76,12 @@ void main() {
     'costing-method transitions persist one active history row and close the prior row',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      await store.inventory.setInventoryCostingMethod(
+        InventoryCostingMethod.batch,
+        reason: 'audit establish initial method',
+      );
       final initialCount = store.catalog.costingMethodHistory.length;
+      expect(initialCount, greaterThan(0));
       await store.inventory.setInventoryCostingMethod(
         InventoryCostingMethod.fifo,
         reason: 'audit transition to FIFO',
