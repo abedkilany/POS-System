@@ -16090,7 +16090,8 @@
           "caseIds": [
             "AUD-POLICY-COST",
             "LEG-231",
-            "AUD-SALE-COST-LAYERS"
+            "AUD-SALE-COST-LAYERS",
+            "AUD-POLICY-COST-HISTORY"
           ]
         },
         "invalid_boundary": {
@@ -16115,13 +16116,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-POLICY-COST-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-POLICY-COST-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -18728,7 +18733,8 @@
             "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
           ],
           "caseIds": [
-            "AUD-INV-COSTING-SETTINGS"
+            "AUD-INV-COSTING-SETTINGS",
+            "AUD-POLICY-COST-HISTORY"
           ]
         },
         "invalid_boundary": {
@@ -18753,13 +18759,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-POLICY-COST-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-POLICY-COST-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
