@@ -1872,7 +1872,9 @@
         "LEG-212",
         "LEG-213",
         "AUD-SALE-RETURN-CASH",
-        "AUD-CASH-REFUND-CONCURRENT"
+        "AUD-CASH-REFUND-CONCURRENT",
+        "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+        "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7411,7 +7413,9 @@
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
         "AUD-CASH-REFUND",
-        "AUD-CASH-REFUND-CONCURRENT"
+        "AUD-CASH-REFUND-CONCURRENT",
+        "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+        "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
       ]
     },
     {
@@ -23242,6 +23246,36 @@
         "R06"
       ],
       "scope": "SQLite/AppStore scenario creates a $40 received purchase, posts a $60 cash supplier payment with a $20 unallocated overpayment, and races two distinct-key $20 ordinary purchase-refund requests. It requires one $20 refund, one balanced refund journal, no reversal of the purchase's $40 allocation, an unchanged paid invoice, and reconciled drawer cash. It does not cover same-key ordinary-refund replay, cancelled purchase refund, non-cash voucher refunds, or native UI.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
+      "path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale-refund retries with the same key keep one financial effect",
+      "functionIds": [
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "scope": "SQLite/AppStore scenario creates one $10 cash-refund entitlement and concurrently submits the same refund amount twice with one idempotency key. It accepts a replay response of either zero or the original $10 result, while requiring both calls to complete without error and exactly one $10 cash-ledger row, one two-line journal, one drawer movement, and no remaining entitlement. Multi-device and native UI behavior are not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-REFUND-ATOMIC-ROLLBACK",
+      "path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "sale refund cash-ledger failure rolls back journal and drawer then permits retry",
+      "functionIds": [
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "scope": "SQLite/AppStore scenario creates a $10 sale-return cash-refund entitlement, injects a SQLite trigger failure on the refund Cash Ledger insert after journal creation, and requires the database/drawer snapshot and entitlement to remain unchanged. After removing the trigger, retrying the same key must produce exactly one $10 ledger row and a two-line journal. Native UI and multi-device failure timing are not covered.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
