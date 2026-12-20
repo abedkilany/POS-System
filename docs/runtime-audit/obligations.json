@@ -15470,31 +15470,41 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
@@ -15552,31 +15562,41 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "physical_reads_writes": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "concurrency": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+          ]
         },
         "failure_atomicity": {
           "applicability": "PENDING",
