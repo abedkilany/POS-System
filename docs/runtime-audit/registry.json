@@ -3572,7 +3572,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-435",
-        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+        "AUD-ACC-DEPRECIATION-MULTI-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3590,7 +3591,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-435",
-        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+        "AUD-ACC-DEPRECIATION-MULTI-RACE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7720,7 +7722,8 @@
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
       "status": "PARTIAL_WRITTEN",
       "caseIds": [
-        "AUD-ACC-DEPRECIATION-PERIOD-RACE"
+        "AUD-ACC-DEPRECIATION-PERIOD-RACE",
+        "AUD-ACC-DEPRECIATION-MULTI-RACE"
       ]
     },
     {
@@ -23276,6 +23279,22 @@
         "R03"
       ],
       "scope": "SQLite/AppStore scenario creates a $10 sale-return cash-refund entitlement, injects a SQLite trigger failure on the refund Cash Ledger insert after journal creation, and requires the database/drawer snapshot and entitlement to remain unchanged. After removing the trigger, retrying the same key must produce exactly one $10 ledger row and a two-line journal. Native UI and multi-device failure timing are not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-ACC-DEPRECIATION-MULTI-RACE",
+      "path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+      "selector": "parallel single and all-asset runs preserve each asset schedule independently",
+      "functionIds": [
+        "ACC-018",
+        "ACC-019"
+      ],
+      "riskIds": [
+        "R25"
+      ],
+      "scope": "SQLite scenario creates two fixed assets with different purchase values and useful lives, then races single-asset depreciation against all-asset depreciation through February 2026. It requires one installment per asset and period, exact accumulated/book values, balanced journal totals, and a subsequent all-assets no-op. It intentionally does not settle the month-end posting-date policy or cover multiple stores/branches and UI.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
