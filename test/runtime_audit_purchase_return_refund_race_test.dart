@@ -327,6 +327,8 @@ void main() {
       final positiveResults = results.whereType<double>().where((x) => x > 0);
       expect(positiveResults, hasLength(1));
       expect(positiveResults.single, 20);
+      expect(await refund('r06-ordinary-refund-a'), 0);
+      expect(await refund('r06-ordinary-refund-b'), 0);
 
       final refunds = await database.customSelect(
         '''
