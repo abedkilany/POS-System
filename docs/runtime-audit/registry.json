@@ -2758,7 +2758,8 @@
       "caseIds": [
         "LEG-103",
         "LEG-388",
-        "LEG-386"
+        "LEG-386",
+        "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2779,7 +2780,8 @@
       "caseIds": [
         "AUD-EXP-SETTLE",
         "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-        "AUD-EXP-SETTLEMENT-CANCELLED"
+        "AUD-EXP-SETTLEMENT-CANCELLED",
+        "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3042,7 +3044,8 @@
         "LEG-359",
         "LEG-360",
         "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
-        "AUD-EXP-SETTLEMENT-CANCELLED"
+        "AUD-EXP-SETTLEMENT-CANCELLED",
+        "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7674,8 +7677,10 @@
       "observation": "Expense edit guard blocks downstream settlements/refunds; cancel delegates generic reversal without equivalent visible checks.",
       "verification": "Trace cancellation with settled/refunded expense; require explicit reject or complete unwind, no orphan liabilities.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-EXP-CANCEL-AFTER-SETTLEMENT"
+      ]
     },
     {
       "id": "R24",
@@ -23120,6 +23125,23 @@
         "R22"
       ],
       "scope": "A disposable SQLite fixture reverses the credit-expense journal and marks its expense row cancelled, then attempts generic cash withdrawal with an expense-settlement key. It requires no cash operation, drawer movement, or net payable journal effect. Direct SQL sets only the cancelled fixture status, so AppStore cancellation UI/runtime is not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-EXP-CANCEL-AFTER-SETTLEMENT",
+      "path": "test/runtime_audit_expense_cancel_after_settlement_test.dart",
+      "selector": "cancelling a partially settled credit expense rejects or fully unwinds it",
+      "functionIds": [
+        "EXP-007",
+        "EXP-008",
+        "CSH-004"
+      ],
+      "riskIds": [
+        "R23"
+      ],
+      "scope": "A posted $50 credit expense is partially settled through a $20 cash withdrawal, then cancelled through CashReversalService. The acceptable outcomes are atomic rejection with the payable, cash and expense unchanged, or full unwind of the settled cash operation and all linked journal effects. The test does not cover cash-refund UI or concurrent cancellation.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
