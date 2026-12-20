@@ -14123,13 +14123,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+          ]
         },
         "retry_idempotency": {
           "applicability": "PENDING",
@@ -20062,7 +20066,9 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
@@ -20070,7 +20076,8 @@
           "evidence": [],
           "caseIds": [
             "AUD-ACC-INACTIVE-HISTORY",
-            "AUD-ACC-PERIOD-INACTIVE-HISTORY"
+            "AUD-ACC-PERIOD-INACTIVE-HISTORY",
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
         },
         "retry_idempotency": {
@@ -20152,14 +20159,17 @@
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
-          "caseIds": []
+          "caseIds": [
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+          ]
         },
         "cross_module": {
           "applicability": "PENDING",
           "reason": null,
           "evidence": [],
           "caseIds": [
-            "AUD-ACC-INACTIVE-HISTORY"
+            "AUD-ACC-INACTIVE-HISTORY",
+            "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
         },
         "retry_idempotency": {
