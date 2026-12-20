@@ -133,15 +133,17 @@ void main() {
           from: entryDate.subtract(const Duration(days: 1)),
           to: entryDate.add(const Duration(days: 1)),
         );
-        expect(afterLedger, isEmpty);
+        expect(afterLedger, hasLength(1));
+        expect(afterLedger.single.totalDebit, 25);
+        expect(afterLedger.single.lines, hasLength(1));
         final afterTrialBalance = await AccountingService.trialBalanceReport(
           from: entryDate.subtract(const Duration(days: 1)),
           to: entryDate.add(const Duration(days: 1)),
         );
-        expect(
-          afterTrialBalance.any((row) => row.accountId == expense.id),
-          isFalse,
+        final afterRow = afterTrialBalance.singleWhere(
+          (row) => row.accountId == expense.id,
         );
+        expect(afterRow.debit, 25);
         final afterIncomeStatement =
             await AccountingService.incomeStatementReport(
           from: entryDate.subtract(const Duration(days: 1)),
@@ -149,8 +151,9 @@ void main() {
         );
         expect(
           afterIncomeStatement.expenseLines
-              .any((line) => line.accountId == expense.id),
-          isFalse,
+              .singleWhere((line) => line.accountId == expense.id)
+              .amount,
+          25,
         );
       },
     );
