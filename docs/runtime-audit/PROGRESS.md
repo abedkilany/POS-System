@@ -11,3 +11,9 @@
 - No application or test file was changed. No tests, analyzer, build, app, or Actions were run.
 
 Next: review SEC-001 onward by functional group, including its 9 unknown cells, against the baseline source and direct dependencies. Record any source-insufficient policy dependency without blocking other groups.
+
+## Follow-up: SEC evidence assessment started
+
+- Examined SEC group registry descriptions, source links, mask positions, and the matching final residual-source note. The group has 14 functions and 9 unknown cells; none was certified in this assessment.
+- The source note for SEC-001.T/R and SEC-002.R / SEC-004.R–SEC-009.R reports a bounded search with no same-ID rollback/restore, and deliberately retains `?` because the absence evidence is not exhaustive. See `DECISIONS.md` for scope and the eventual owner-policy choice.
+- SEC remains `IN_PROGRESS`; no source review status was changed. Continue SEC and all independent T01a work.

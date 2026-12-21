@@ -1,29 +1,50 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "baseline-reconciled",
+  "checkpoint": "SEC-evidence-assessment-in-progress",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
   "latestObservedRemoteHead": "e45862fb6699d1ad539bdd2dcd3030cbc6e81ede",
   "workCommit": null,
   "phase": "T01a",
-  "nextTask": "T01A-SEC",
+  "nextTask": "continue SEC group review; do not certify unresolved cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
     "risks": 67,
     "applicabilitySlots": 4596,
-    "applicability": {"REQUIRED":1934,"N/A":71,"PENDING":2591},
-    "unknownCells": {"OPEN":331},
+    "applicability": {
+      "REQUIRED": 1934,
+      "N/A": 71,
+      "PENDING": 2591
+    },
+    "unknownCells": {
+      "OPEN": 331
+    },
     "legacyCases": 600,
     "legacyLinked": 347,
     "legacyUnlinked": 253,
-    "legacyReview": {"PENDING":600},
-    "legacyExecution": {"NOT_RUN":600},
+    "legacyReview": {
+      "PENDING": 600
+    },
+    "legacyExecution": {
+      "NOT_RUN": 600
+    },
     "authoredAuditCases": 374,
-    "allCasesReview": {"PENDING":974},
-    "allCasesExecution": {"NOT_RUN":974}
+    "allCasesReview": {
+      "PENDING": 974
+    },
+    "allCasesExecution": {
+      "NOT_RUN": 974
+    }
   },
   "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; execution not assessed",
   "changedApplicationOrTests": false,
-  "testsOrBuildsRun": false
+  "testsOrBuildsRun": false,
+  "currentBatch": {
+    "id": "T01A-SEC",
+    "functionsInGroup": 14,
+    "unknownCellsInGroup": 9,
+    "dispositionsCertified": 0,
+    "note": "Registry rows and linked issue evidence inspected; no adjudication entered. Direct source review and a complete evidence disposition remain outstanding."
+  }
 }
