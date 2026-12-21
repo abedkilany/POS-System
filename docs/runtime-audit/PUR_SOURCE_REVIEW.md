@@ -25,3 +25,7 @@ PUR-014.W and PUR-018.R were individually re-reviewed and remain OPEN. Print req
 - **PUR-020 edit received purchase:** `app_store_purchases_draft_edit.dart#L4-L120` validates version, payment and supplier constraints and drives posted-document persistence with stock/accounting dependencies and sync updates.
 
 PUR-001/002 draft reversal applicability and PUR-015/016/017 line-level inverse operations are REQUIRED where source-backed follow-on create/edit/remove operations exist. PUR-003 delete and PUR-018 clear reversal remain pending under OD-009 because neither source path shows a same-ID restore/preimage route. PUR-019 duplicate-template reversal/restart are N/A because the template remains transient until a separate save.
+
+## Evidence-field reconciliation
+
+Added direct source evidence for PUR-011 refund input, persistence, supplier/cash/accounting link, idempotency, concurrency, failure and reversal applicability; PUR-014 print permission review; PUR-015/016 transient draft line validation/calculation; and PUR-018 cart-clear confirmation boundary. PUR-014's print callback has no local permission check in the cited method; REQUIRED records the access-control behavior to review, not a passing gate.

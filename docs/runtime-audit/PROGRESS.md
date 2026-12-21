@@ -279,3 +279,7 @@ Added per-axis evidence for RPT trial-balance/income/cash-flow/tax/general-ledge
 ## 2026-01-08 — Inventory, manufacturing and quotation evidence reconciliation
 
 Added direct evidence for 16 existing decisions across inventory costing/count flows, BOM create/manufacturing completion and quotation draft line calculation. Recount remains REQUIRED 3,362 / N/A 968 / PENDING 266; 23 approved classifications remain without stored reason/evidence.
+
+## 2026-01-08 — Sales and purchase evidence reconciliation
+
+Added direct evidence for 23 existing SAL/PUR permission, return/refund, draft-line and cart-clear applicability classifications. Corrected PUR-014 permission rationale: the callback lacks a local gate, so REQUIRED denotes the access-control behavior needing review, not a gate that passed. Independent audit now finds zero approved classifications missing a reason or evidence reference. Recount: REQUIRED 3,362 / N/A 968 / PENDING 266.

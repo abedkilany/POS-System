@@ -38,3 +38,7 @@ These decisions are applicability classifications only. No source inspection has
 - **SAL-018 held-cart deletion:** `sales_page_held_carts_scanner.dart#L208-L246` removes matching local draft state, serializes the remaining list, and does no monetary calculation or other domain write.
 
 SAL-002/003/004 and SAL-014/015/016/017 local/draft persistence axes were also classified where source boundary was explicit. Remaining SAL pending axes are chiefly R/reversal applicability for draft mutations and SAL-009/SAL-011 financial reversal/sync boundaries. These stay open pending specific evidence; they are not hidden by N/A.
+
+## Evidence-field reconciliation
+
+Added direct authorization evidence for SAL-002 hold-cart access, SAL-019 invoice share permission, and SAL-020 credit-note print permission; added direct sale-return persistence/cross-module evidence and refund voucher, ledger, idempotency, concurrency and transaction boundary reasons for SAL-007/011. All remain applicability decisions; no refund was executed.

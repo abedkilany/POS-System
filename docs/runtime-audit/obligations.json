@@ -9432,8 +9432,10 @@
         },
         "permissions": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Hold-cart handler requires seller access and is reachable only within the authorized sales route; both permitted and denied actor behavior apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L106-L149"
+          ],
           "caseIds": [
             "AUD-SAL-HOLD-CART"
           ]
@@ -10020,16 +10022,20 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Sale return reads the source sale/previous returns and persists credit note, inventory/batch, cash/accounting and sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_return.dart#L1-L165"
+          ],
           "caseIds": [
             "AUD-SALE-NONSTOCK-RETURN"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Return coordinates original sale quantity/discount, inventory restoration, credit-note/ledger and accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_return.dart#L1-L165"
+          ],
           "caseIds": [
             "AUD-SALE-NONSTOCK-RETURN"
           ]
@@ -10476,8 +10482,11 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Cash refund reads sale/return/unallocated voucher state and writes refund voucher, cash ledger, drawer and journal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart#L5-L190"
+          ],
           "caseIds": [
             "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
             "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
@@ -10485,8 +10494,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Refund entitlement is derived from sale returns/overpayment and the cash refund posts through PaymentVoucherService to cash/accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart#L5-L190"
+          ],
           "caseIds": [
             "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
             "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
@@ -10494,8 +10506,11 @@
         },
         "retry_idempotency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Refund passes an explicit refund idempotency key to the voucher service, which checks/reuses refund records; replay behavior requires coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart#L5-L190"
+          ],
           "caseIds": [
             "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
             "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
@@ -10503,16 +10518,22 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Refundable entitlement and outstanding allocation are queried before the transactional refund write; concurrent refunds against one sale can race and require review.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart#L5-L190"
+          ],
           "caseIds": [
             "AUD-SALE-REFUND-SAME-KEY-CONCURRENT"
           ]
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "PaymentVoucherService persists refund voucher, journal, cash ledger and drawer state in one SQLite transaction; rollback behavior remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_03.dart#L5-L190"
+          ],
           "caseIds": [
             "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
           ]
@@ -11311,8 +11332,10 @@
         },
         "permissions": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Invoice share action is gated by the salesExport permission in the invoice action controls.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L480-L510"
+          ],
           "caseIds": [
             "AUD-SAL-INVOICE-SHARE"
           ]
@@ -11420,8 +11443,10 @@
         },
         "permissions": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Credit-note print action is shown only when the active actor has salesPrint permission.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": [
             "AUD-SAL-RETURN-PRINT"
           ]
@@ -13855,8 +13880,11 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier cash refund validates purchase-return/source state, refundable amount and cash drawer/location context before posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-NONCASH-REFUND-GUARD"
           ]
@@ -13880,8 +13908,11 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Refund reads purchase-return and voucher state and persists cash ledger, drawer, journal and supplier refund rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
@@ -13891,8 +13922,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier refund links a purchase return/supplier payable to cash drawer and accounting journal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
@@ -13902,32 +13936,44 @@
         },
         "retry_idempotency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The refund path passes a stable refund reference/idempotency key into voucher posting and performs duplicate checks; replay behavior requires coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY"
           ]
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Refundable purchase-return balance is checked before payment voucher posting; concurrent refund attempts can compete for the same entitlement.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE"
           ]
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The refund path coordinates voucher, cash ledger, drawer and journal rows in a SQLite transaction; failure rollback remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-ORDINARY-REFUND-ATOMICITY"
           ]
         },
         "reversal": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "This cash refund creates durable supplier/cash/accounting effects, so reversal applicability is required; exact same-ID inverse semantics remain distinct from behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L700",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-PUR-CANCELLED-REFUND"
           ]
@@ -14211,8 +14257,10 @@
         },
         "permissions": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Purchase print is a user-facing operation, so permission applicability must be reviewed for both allowed and denied actors. The indexed _printPurchase callback itself directly invokes PurchasePdfService and contains no local permission check; this is evidence of a guard gap to assess, not evidence that access is gated.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_methods_02.dart#L553-L575"
+          ],
           "caseIds": [
             "AUD-PUR-PRINT"
           ]
@@ -14317,8 +14365,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Purchase draft line add validates selected product/unit and numeric quantity/price inputs before adding a transient line.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L347-L410"
+          ],
           "caseIds": [
             "AUD-PUR-ADD-LINE"
           ]
@@ -14334,8 +14384,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Adding a purchase draft line derives line amount/subtotal from quantity and unit price in draft form state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L347-L410"
+          ],
           "caseIds": [
             "AUD-PUR-ADD-LINE"
           ]
@@ -14424,8 +14476,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Purchase draft line edit validates line selection and edited unit/quantity/price values before replacing the draft line.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_ui.dart#L650-L710"
+          ],
           "caseIds": [
             "AUD-PUR-EDIT-LINE"
           ]
@@ -14441,8 +14495,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Edited purchase draft quantity/unit-price values update derived line and document totals in the unsaved draft.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_ui.dart#L650-L710"
+          ],
           "caseIds": [
             "AUD-PUR-EDIT-LINE"
           ]
@@ -14640,8 +14696,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Workstation clear checks whether the in-memory cart is empty and requires a confirmation boundary before clearing a nonempty draft.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchase_workstation_page.dart#L227-L245"
+          ],
           "caseIds": [
             "AUD-PUR-CLEAR-WORKSTATION"
           ]
