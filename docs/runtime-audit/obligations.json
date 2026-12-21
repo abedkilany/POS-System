@@ -12512,27 +12512,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase creation validates supplier/products, can receive inventory and can create accounting/payment state depending on receive/payment options.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase creation allocates a persistent invoice identity and can coordinate inventory/accounting/receipt writes; duplicate, concurrent and partial-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase creation allocates a persistent invoice identity and can coordinate inventory/accounting/receipt writes; duplicate, concurrent and partial-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase creation allocates a persistent invoice identity and can coordinate inventory/accounting/receipt writes; duplicate, concurrent and partial-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -12551,9 +12559,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase creation persists sale-like purchase state and schedules/records purchase synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140"
+          ],
           "caseIds": []
         }
       }
@@ -12575,9 +12585,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft edit validates product lines, purchase existence/status, expected version, allocated payment limits and supplier-change guard.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -12590,9 +12602,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit totals line amounts and compares total with already allocated supplier payment.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -12605,27 +12619,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Received purchase edits coordinate supplier, warehouse, stock/cost and accounting/payment state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase edit persists draft or posted document state; expected-version validation and coordinated write handling make replay/concurrency/atomicity applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase edit persists draft or posted document state; expected-version validation and coordinated write handling make replay/concurrency/atomicity applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase edit persists draft or posted document state; expected-version validation and coordinated write handling make replay/concurrency/atomicity applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -12644,9 +12666,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The updated received purchase is marked pending sync and purchase changes are persisted to sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_draft_edit.dart#L4-L120"
+          ],
           "caseIds": []
         }
       }
@@ -12667,9 +12691,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete-draft resolves an existing purchase and delegates to a draft-only soft-delete service; missing purchase is a no-op.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -12682,9 +12708,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Soft deletion changes purchase draft status/deleted metadata without amount derivation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -12697,27 +12725,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded delete operation soft-deletes draft purchase data and does not post inventory or accounting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft deletion is a persistent status/sync mutation and may be repeated or raced; write failure and duplicate-operation behavior are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft deletion is a persistent status/sync mutation and may be repeated or raced; write failure and duplicate-operation behavior are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft deletion is a persistent status/sync mutation and may be repeated or raced; write failure and duplicate-operation behavior are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -12736,9 +12772,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service records a purchase delete sync change and saves purchase/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L369-L430"
+          ],
           "caseIds": []
         }
       }
@@ -12866,9 +12904,13 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "A received purchase has explicit return/cancel operations that reverse inventory/accounting; reversal applicability is direct.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_create.dart#L4-L140",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_reversal.dart#L4-L110",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_reversal.dart#L370-L470"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -12914,9 +12956,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receive resolves the purchase, no-ops received/cancelled records and validates the initial payment before receipt.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -12929,9 +12973,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receipt derives planned initial payment and applies line/batch allocations to inventory amounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -12944,9 +12990,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receiving changes inventory/batches, product costs and optionally receipt/accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -12986,9 +13034,12 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receipt changes a draft to a received posted document; purchase cancel/return operations provide the direct reversal boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L4-L125",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -13002,9 +13053,11 @@
           ]
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receipt persists purchase and stock movement synchronization state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_receipt.dart#L4-L125"
+          ],
           "caseIds": []
         }
       }
@@ -13128,9 +13181,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return creation requires nonempty items, existing received source purchase, source-line match and finite positive quantities within remaining source quantity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart#L4-L120"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -13225,9 +13280,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase return create persists a purchase-return document and associated inventory/accounting synchronization state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_create.dart#L4-L120"
+          ],
           "caseIds": []
         }
       }
@@ -13249,9 +13306,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return edit requires valid item amounts, active products, authoritative store, nonempty purchase ID, expected version and fully posted return state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_edit.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -13264,9 +13323,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return edit recalculates item/return accounting, stock quantity and supplier ledger values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_edit.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -13279,9 +13340,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit coordinates purchase return, warehouse/batches, stock, supplier and accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_edit.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -13312,9 +13375,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posted return edit replaces/reverses prior return effects through a guarded posted-document edit pipeline.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_edit.dart#L4-L125"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -13327,9 +13392,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edit records purchase/stock sync state after committing return changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_return_edit.dart#L4-L125"
+          ],
           "caseIds": []
         }
       }
@@ -13355,9 +13422,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement rejects non-finite/negative/zero values, missing/cancelled/unreceived purchase, return invoices and amounts above balance due.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L273-L380"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -13370,9 +13439,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement compares amount plus discount against purchase balance due and allocates amount/reference amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L273-L380"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -13386,9 +13457,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement creates supplier payment allocation and may bind a cash drawer while refreshing accounting transactions.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L273-L380"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -13420,9 +13493,12 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier-payment records have refund/reversal workflows; their reversal applicability must be checked independently of purchase return.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L273-L380",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L562-L620"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -13435,9 +13511,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Purchase settlement updates purchase/accounting caches and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L273-L380"
+          ],
           "caseIds": []
         }
       }
@@ -41909,7 +41987,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Purchase print invokes PurchasePdfService/platform printing. The source confirms document creation request but cannot establish OS spool/physical print completion; W therefore remains OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_methods_02.dart#L553-L575",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/purchase_pdf_service.dart#L90-L115"
+        ]
       },
       {
         "id": "PUR-018.R",
@@ -41918,7 +42003,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The bounded purchase reversal source provides return/cancel paths and checks active stock/accounting state, but does not establish the accepted exact same-ID inverse evidence threshold for all return variants. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_reversal.dart#L4-L125",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchases_reversal.dart#L370-L470"
+        ]
       },
       {
         "id": "QUO-001.R",

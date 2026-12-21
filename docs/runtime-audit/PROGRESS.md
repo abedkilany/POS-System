@@ -150,3 +150,7 @@ Resolved 57 additional SAL applicability cells from direct view, local-preferenc
 ## SAL residual owner boundary
 
 SAL has 10 applicability cells still PENDING, all reversal-axis questions for drafts/preferences or financial operations; eight historical unknown cells remain REVIEWED_OPEN. OD-008 records the source evidence and two possible owner boundaries. Work continues with independent T01a groups.
+
+## 2026-01-08 — PUR creation/receipt/return/settlement batch
+
+Started PUR and reviewed create/edit/delete draft, create/receive, purchase-return creation/edit and specific-invoice settlement. Added 37 direct-source applicability decisions. Both historical PUR unknown cells were individually reviewed and remain OPEN for output/reversal evidence boundaries.
