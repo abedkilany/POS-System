@@ -47,13 +47,13 @@
     "unknownCellsReviewed": 11,
     "unknownCellsResolved": 0,
     "dispositionsCertified": 23,
-    "note": "BAR-002–005 bounded applicability reviewed. BAR-001 scanner and BAR-004 grouped routes have scope blockers OD-005; continue later groups."
+    "note": "BAR-002–005 bounded applicability reviewed. BAR-001 scanner and BAR-004 grouped routes have scope blockers OD-005; continue later groups. Checkpoint applicability counts reconciled to the inventory script."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2255,
       "N/A": 119,
-      "PENDING": 2245
+      "PENDING": 2246,
+      "REQUIRED": 2231
     },
     "unknownCells": {
       "OPEN": 330,
