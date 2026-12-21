@@ -4180,9 +4180,11 @@
           ]
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L74-L171"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4291,15 +4293,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L74-L171"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L74-L171"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4393,15 +4399,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L425"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L425"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4500,15 +4510,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4601,15 +4615,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4700,15 +4718,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4803,15 +4825,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -4904,15 +4930,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5103,15 +5133,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5205,15 +5239,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5305,15 +5343,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5406,15 +5448,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L289"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L289"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5505,15 +5551,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L306"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L306"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5601,15 +5651,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L308-L470"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L308-L470"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5693,15 +5747,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L520-L559"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L520-L559"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5788,15 +5846,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L562-L582"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L562-L582"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5883,15 +5945,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The price-history function performs bounded reads and sorting, with no state mutation; retry is a repeat read.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -5983,15 +6049,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The cost-snapshot operation is a read/view boundary; the indexed path does not mutate product or accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6083,15 +6153,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L334"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L334"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6183,15 +6257,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L335-L365"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L335-L365"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6370,15 +6448,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6461,15 +6543,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L679"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L679"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6558,15 +6644,21 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L264-L275"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L264-L275"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6659,15 +6751,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -6752,15 +6848,19 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded action writes persistent/shared application state or produces a print side effect. Retrying can revisit that transition/output, so retry/idempotency is applicable to assess; no safe-retry result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L130"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded operation reads or mutates shared product/catalog/pricing/supplier-price state or print state; concurrent invocations or overlapping writes can contend on that state, so concurrency applicability must be assessed. No serialization or race-free result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L130"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {

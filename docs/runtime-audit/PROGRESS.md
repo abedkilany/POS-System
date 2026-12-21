@@ -67,3 +67,8 @@ Recorded source-backed calculation applicability for 23 PRD rows: 8 REQUIRED for
 ## T01A-PRD invalid-boundary applicability batch
 
 Resolved 16 pending PRD invalid-boundary slots as REQUIRED from direct field, identifier, range, supported-type, replacement, and malformed-storage guards. PRD-022 remains open pending route/function-scope trace. No test execution or coverage claim is made.
+
+
+## T01A-PRD retry and concurrency applicability batch
+
+Recorded retry/idempotency applicability for 24 rows (22 REQUIRED, two read-only N/A) and concurrency applicability for 25 rows as REQUIRED based on shared state/read boundaries. PRD-009 and PRD-022 remained pending because their operation scopes are not established. No runtime conclusions are implied.

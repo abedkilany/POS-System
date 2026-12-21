@@ -30,3 +30,8 @@ For PRD rows with direct monetary, quantity, or conversion behavior, `calculatio
 ## Invalid-boundary applicability batch
 
 Sixteen operations are now REQUIRED for `invalid_boundary` where source code validates payloads, IDs, range/format values, supported types, replacement state, or malformed stored input. PRD-022 remains unresolved because its indexed function has no direct UI call in the retrieved source and the bounded service scope still needs full definition. Other rows already resolved on this axis were retained. The group is not closed.
+
+
+## Retry and concurrency applicability batch
+
+Retry/idempotency is REQUIRED for 22 pending persistent mutation or print paths and N/A for the two explicitly read-only price-history/cost-snapshot paths; PRD-001 was already REQUIRED. Concurrency is REQUIRED for the 25 traced operation scopes that read or mutate shared product/catalog/pricing/supplier-price or print state. PRD-009 (brand replace/delete mismatch) and PRD-022 (unverified direct route) remain pending. These are applicability decisions only and do not assert safe retries, locking, or successful concurrency behavior.
