@@ -312,12 +312,12 @@
       "functions": 83,
       "unknownCells": 145,
       "status": "IN_PROGRESS",
-      "functionsSourceReviewed": 18,
-      "unknownCellsReviewed": 25,
-      "unknownCellsResolved": 3,
-      "applicabilityResolved": 136,
-      "ownerDecision": "OD-018",
-      "note": "AUX-001–018 source-reviewed; 136 applicability dispositions. Three read/check/output R cells resolved N/A, 22 residual cells individually reviewed OPEN. Continue remaining AUX groups."
+      "functionsSourceReviewed": 44,
+      "unknownCellsReviewed": 72,
+      "unknownCellsResolved": 15,
+      "applicabilityResolved": 308,
+      "ownerDecision": "OD-018; OD-019",
+      "note": "AUX-001–044 reviewed; 308 applicability dispositions. 72/145 unknowns reviewed, 15 resolved, 57 remain open in reviewed cells. Continue AUX-045–083."
     },
     {
       "id": "T01A-CLOSURE",

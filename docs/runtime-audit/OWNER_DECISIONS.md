@@ -150,3 +150,10 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** AUX-015.R and AUX-018.R (plus the cost-repair residual dimensions AUX-015.D/I/T/W and migration residuals AUX-018.D/I/T/W).
 - **Evidence:** `AUX_SOURCE_REVIEW.md` traces product-cost repair through batch repair, product cost rebuild, inventory-account reconciliation and possible revaluation journals; Cash Phase 7 is a confirmed maintenance migration creating/reconciling cash/payment/journal-related state. No operation was run.
 - **Decision needed:** approve the intended repair/migration acceptance data and whether rollback, repeat execution, or compensating recovery is required before classifying R. The source identifies implementation steps but cannot invent the expected business result or allowed migration recovery policy.
+
+
+## OD-019 — Assistant, subscriber, sync and update external-state reversibility
+
+- **Open cells:** AUX-019.R/T, AUX-020.R/T/W, AUX-021.R–AUX-027.R, AUX-029.R, AUX-030.D/G/I/R/T/W, AUX-034.R/T/W and AUX-040.R/AUX-041.R.
+- **Evidence:** `AUX_SOURCE_REVIEW.md` traces provider configuration and attachments, platform subscriber operations, automatic sync/backup, Direct supplier trace, updater installation and technical log deletion. Some state is local conversation/configuration, some remote platform/peer state, some external artifacts.
+- **Decision needed:** define accepted reversal/recovery evidence per state owner (local conversation/config, provider/platform account, sync queue/peer, installer, technical logs). No single compensating behavior is assumed.

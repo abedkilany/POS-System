@@ -35126,9 +35126,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35141,9 +35143,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35156,9 +35160,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -35204,9 +35210,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+          ],
           "caseIds": []
         }
       }
@@ -35226,9 +35234,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35241,9 +35251,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35256,27 +35268,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -35286,15 +35306,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for restart; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+          ],
           "caseIds": []
         }
       }
@@ -35316,9 +35340,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35331,9 +35357,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35346,27 +35374,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -35385,9 +35421,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+          ],
           "caseIds": []
         }
       }
@@ -35409,9 +35447,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35424,9 +35464,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35439,27 +35481,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -35478,9 +35528,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+          ],
           "caseIds": []
         }
       }
@@ -35502,9 +35554,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35517,9 +35571,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35532,27 +35588,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -35571,9 +35635,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+          ],
           "caseIds": []
         }
       }
@@ -35593,9 +35659,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L402"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35607,9 +35675,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L402"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35622,9 +35692,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L402"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -35670,9 +35742,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct sync boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L402"
+          ],
           "caseIds": []
         }
       }
@@ -35692,9 +35766,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35706,9 +35782,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35721,9 +35799,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -35769,9 +35849,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct sync boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425"
+          ],
           "caseIds": []
         }
       }
@@ -35791,9 +35873,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35805,9 +35889,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35820,9 +35906,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -35868,9 +35956,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155"
+          ],
           "caseIds": []
         }
       }
@@ -35890,9 +35980,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -35904,9 +35996,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -35919,9 +36013,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -35967,9 +36063,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166"
+          ],
           "caseIds": []
         }
       }
@@ -35991,9 +36089,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36006,9 +36106,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct calculation boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36021,45 +36123,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for restart; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+          ],
           "caseIds": []
         }
       }
@@ -36079,9 +36195,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36093,9 +36211,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36108,9 +36228,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -36156,9 +36278,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct sync boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137"
+          ],
           "caseIds": []
         }
       }
@@ -36178,9 +36302,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36193,9 +36319,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36208,27 +36336,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -36247,9 +36383,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+          ],
           "caseIds": []
         }
       }
@@ -36271,9 +36409,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36286,9 +36426,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36301,33 +36443,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -36340,9 +36492,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         }
       }
@@ -36364,9 +36518,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36379,9 +36535,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36394,33 +36552,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -36433,9 +36601,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+          ],
           "caseIds": []
         }
       }
@@ -36457,9 +36627,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36472,9 +36644,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36487,33 +36661,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -36526,9 +36710,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+          ],
           "caseIds": []
         }
       }
@@ -36550,9 +36736,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36565,9 +36753,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36580,27 +36770,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct cross module boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct retry idempotency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct concurrency boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct failure atomicity boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -36619,9 +36817,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+          ],
           "caseIds": []
         }
       }
@@ -36641,9 +36841,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36656,9 +36858,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36671,33 +36875,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -36710,9 +36924,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+          ],
           "caseIds": []
         }
       }
@@ -36734,9 +36950,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36749,9 +36967,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct calculation boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36764,45 +36984,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for restart; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+          ],
           "caseIds": []
         }
       }
@@ -36824,9 +37058,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36839,9 +37075,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36854,45 +37092,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for restart; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+          ],
           "caseIds": []
         }
       }
@@ -36914,9 +37166,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -36929,9 +37183,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -36944,33 +37200,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -36983,9 +37249,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+          ],
           "caseIds": []
         }
       }
@@ -37007,9 +37275,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37022,9 +37292,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37037,33 +37309,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -37076,9 +37358,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+          ],
           "caseIds": []
         }
       }
@@ -37100,9 +37384,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37115,9 +37401,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37130,9 +37418,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -37178,9 +37468,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169"
+          ],
           "caseIds": []
         }
       }
@@ -37202,9 +37494,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37217,9 +37511,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37232,9 +37528,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -37280,9 +37578,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183"
+          ],
           "caseIds": []
         }
       }
@@ -37304,9 +37604,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37319,9 +37621,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct calculation boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37334,9 +37638,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -37367,9 +37673,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -37382,9 +37690,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+          ],
           "caseIds": []
         }
       }
@@ -37406,9 +37716,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37421,9 +37733,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37436,45 +37750,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for restart; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+          ],
           "caseIds": []
         }
       }
@@ -37496,9 +37824,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded function has a direct invalid boundary boundary in this provider/subscriber/sync/update/diagnostic route. Applicability only; no external service or OS action was invoked.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37511,9 +37841,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for calculation; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37526,33 +37858,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for cross module; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for retry idempotency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for concurrency; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for failure atomicity; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for reversal; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -37565,9 +37907,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: this bounded read/export/check route does not change the application business state for sync; external output completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+          ],
           "caseIds": []
         }
       }
@@ -41409,7 +41753,7 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 317,
+    "count": 305,
     "enumeratedVector": [
       0,
       7,
@@ -41418,7 +41762,7 @@
       52,
       0,
       6,
-      208
+      196
     ],
     "reportedVector": [
       0,
@@ -41428,11 +41772,11 @@
       52,
       0,
       6,
-      208
+      196
     ],
     "groups": {
       "ACC": 12,
-      "AUX": 142,
+      "AUX": 130,
       "BAR": 11,
       "CSH": 11,
       "CUS": 11,
@@ -41979,7 +42323,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+        ],
+        "reviewFinding": "Individually reviewed AUX-019.R: this route is a provider setting or file attachment with local conversation/credential state; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-019.T",
@@ -41988,7 +42337,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L249-L265"
+        ],
+        "reviewFinding": "Individually reviewed AUX-019.T: this route is a provider setting or file attachment with local conversation/credential state; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-020.R",
@@ -41997,7 +42351,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+        ],
+        "reviewFinding": "Individually reviewed AUX-020.R: this route is a provider setting or file attachment with local conversation/credential state; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-020.T",
@@ -42006,7 +42365,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+        ],
+        "reviewFinding": "Individually reviewed AUX-020.T: this route is a provider setting or file attachment with local conversation/credential state; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-020.W",
@@ -42015,7 +42379,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266-L285"
+        ],
+        "reviewFinding": "Individually reviewed AUX-020.W: this route is a provider setting or file attachment with local conversation/credential state; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-021.R",
@@ -42024,7 +42393,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357"
+        ],
+        "reviewFinding": "Individually reviewed AUX-021.R: this route is a platform subscriber mutation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-022.R",
@@ -42033,7 +42407,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L400-L425"
+        ],
+        "reviewFinding": "Individually reviewed AUX-022.R: this route is a platform subscriber mutation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-023.R",
@@ -42042,7 +42421,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L440-L479"
+        ],
+        "reviewFinding": "Individually reviewed AUX-023.R: this route is a platform subscriber mutation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-024.R",
@@ -42051,7 +42435,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L402"
+        ],
+        "reviewFinding": "Individually reviewed AUX-024.R: this route is a background sync/backup operation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-025.R",
@@ -42060,7 +42449,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425"
+        ],
+        "reviewFinding": "Individually reviewed AUX-025.R: this route is a background sync/backup operation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-026.R",
@@ -42069,7 +42463,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155"
+        ],
+        "reviewFinding": "Individually reviewed AUX-026.R: this route is a background sync/backup operation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-027.R",
@@ -42078,16 +42477,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166"
+        ],
+        "reviewFinding": "Individually reviewed AUX-027.R: this route is a background sync/backup operation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-028.R",
         "functionId": "AUX-028",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L518-L591"
+        ]
       },
       {
         "id": "AUX-029.R",
@@ -42096,7 +42503,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137"
+        ],
+        "reviewFinding": "Individually reviewed AUX-029.R: this route is a background sync/backup operation; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.D",
@@ -42105,7 +42517,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.D: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.G",
@@ -42114,7 +42531,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.G: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.I",
@@ -42123,7 +42545,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.I: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.R",
@@ -42132,7 +42559,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.R: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.T",
@@ -42141,7 +42573,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.T: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-030.W",
@@ -42150,16 +42587,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612"
+        ],
+        "reviewFinding": "Individually reviewed AUX-030.W: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-031.R",
         "functionId": "AUX-031",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ]
       },
       {
         "id": "AUX-031.T",
@@ -42168,7 +42613,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Update check runs from the page route and calls a remote release check; source shows the trigger/request, so the historical T-field cannot be N/A from a business-state argument. Exact legacy-field meaning remains open.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-031.W",
@@ -42177,16 +42630,27 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Update check reads remote release metadata and updates page state; the route does not establish whether the historical W field means any write or durable business write. Leave open pending field contract.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-032.R",
         "functionId": "AUX-032",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+        ]
       },
       {
         "id": "AUX-032.T",
@@ -42195,7 +42659,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Update download is a user-triggered request. The source does not support N/A for the historical T field; exact field meaning remains open.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-032.W",
@@ -42204,16 +42676,27 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L144-L195"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Update download writes/caches a package artifact. This is a write path; external artifact completion and the legacy W-field criterion remain open.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-033.R",
         "functionId": "AUX-033",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+        ]
       },
       {
         "id": "AUX-033.T",
@@ -42222,7 +42705,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cancellation is a user-triggered action on an active download. The historical T field cannot be resolved N/A using the business-state reversal rationale.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-033.W",
@@ -42231,7 +42722,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L229-L245"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cancel changes request/download state but no durable business record. The legacy W-field meaning for request state versus persisted business data remains open.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L245"
+        ]
       },
       {
         "id": "AUX-034.R",
@@ -42240,7 +42739,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+        ],
+        "reviewFinding": "Individually reviewed AUX-034.R: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-034.T",
@@ -42249,7 +42753,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+        ],
+        "reviewFinding": "Individually reviewed AUX-034.T: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-034.W",
@@ -42258,16 +42767,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L196-L228"
+        ],
+        "reviewFinding": "Individually reviewed AUX-034.W: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-035.R",
         "functionId": "AUX-035",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+        ]
       },
       {
         "id": "AUX-035.T",
@@ -42276,7 +42793,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Windows installer download is a user-triggered request; the legacy T-field criterion is not established by business-state absence.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+        ]
       },
       {
         "id": "AUX-035.W",
@@ -42285,43 +42810,63 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+        ],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Windows installer download targets an external artifact. Its file-write boundary is present, but the legacy W-field criterion and artifact completion are not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L328-L360"
+        ]
       },
       {
         "id": "AUX-036.R",
         "functionId": "AUX-036",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725"
+        ]
       },
       {
         "id": "AUX-037.R",
         "functionId": "AUX-037",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114"
+        ]
       },
       {
         "id": "AUX-038.R",
         "functionId": "AUX-038",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134"
+        ]
       },
       {
         "id": "AUX-039.R",
         "functionId": "AUX-039",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154"
+        ]
       },
       {
         "id": "AUX-040.R",
@@ -42330,7 +42875,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169"
+        ],
+        "reviewFinding": "Individually reviewed AUX-040.R: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-041.R",
@@ -42339,34 +42889,48 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183"
+        ],
+        "reviewFinding": "Individually reviewed AUX-041.R: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result."
       },
       {
         "id": "AUX-042.R",
         "functionId": "AUX-042",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L185-L207"
+        ]
       },
       {
         "id": "AUX-043.R",
         "functionId": "AUX-043",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493"
+        ]
       },
       {
         "id": "AUX-044.R",
         "functionId": "AUX-044",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded observer, check, download, copy or report-output route does not mutate business state to reverse. This does not assert provider, package, clipboard or file completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L495-L499"
+        ]
       },
       {
         "id": "AUX-045.R",
@@ -45499,7 +46063,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 317,
+      "currentOpenCount": 305,
       "currentOpenVector": [
         0,
         7,
@@ -45508,9 +46072,9 @@
         52,
         0,
         6,
-        208
+        196
       ],
-      "resolvedSinceBaseline": 14
+      "resolvedSinceBaseline": 27
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."

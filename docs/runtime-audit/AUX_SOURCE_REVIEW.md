@@ -18,3 +18,16 @@ Evidence target: baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. This note 
 ## Individual historical unknown review
 
 AUX-001.G, AUX-008.D/G/I/R/T/W, AUX-010.R/T, AUX-004.R, AUX-005.R, AUX-013.R, AUX-015.D/I/R/T/W and AUX-018.D/I/R/T/W were individually reviewed and remain OPEN with cell-level findings/evidence in `obligations.json`. AUX-001.R, AUX-003.R and AUX-017.R were resolved N/A from their bounded check/read/output routes. No health check, update, assistant request, account query, startup, sync, backup, cost repair or cash migration was executed.
+
+## AUX-019–044 — assistant, platform admin, background, update and diagnostics batch
+
+- **AUX-019/020:** provider configuration and chat attachment are user-triggered assistant state flows (`assistant_chat_page_split_02.dart#L249-L285`). Provider configuration and attachment parsing/persistence are separate from sending a question. No credentials/provider/file picker were used.
+- **AUX-021–023/028:** subscriber edit/delete/reset and register view are platform-admin API-backed operations (`admin_subscribers_page_split_01.dart#L122-L591`). Mutations and read-only register view are distinct; no platform call was made.
+- **AUX-024/025/029:** automatic LAN/Direct sync and startup accounting-sync recovery are background paths (`unified_auto_sync_controller.dart#L373-L425`, `app_split_01.dart#L125-L137`). They can send/pull or reconcile durable queues. No sync ran.
+- **AUX-026/027:** automatic local/Drive backup due checks run after login (`app_split_01.dart#L143-L166`). They may create external backup artifacts; none was created.
+- **AUX-030:** supplier Direct sync trace is observed/copied after supplier save (`suppliers_page.dart#L545-L612`). The supplier save and trace observer are not the same operation; the external trace contents are not asserted.
+- **AUX-031–035:** update check, package download, cancel, install and selected Windows-installer download are separate paths (`settings_page_update_widgets.dart#L85-L245`, `login_gate_page_methods_02.dart#L328-L360`). No request, download, cancellation or installer launch occurred.
+- **AUX-036–042:** diagnostic log view/copy/download/delete/clear and audit-chain verification are individually scoped (`diagnostics_page.dart#L106-L207`, `#L706-L725`). Log deletion is a write; integrity verification is an observer. No logs were queried, copied, exported or deleted.
+- **AUX-043/044:** startup timing report copy and save are output paths (`diagnostics_page.dart#L489-L499`). Neither changes business state; clipboard/file output was not invoked.
+
+Forty-seven historical residual cells in this slice were individually reviewed. AUX-028.R, AUX-031/032/033/035/036/037/038/039/042/043/044.R were resolved N/A from bounded view/check/download/copy routes (12 cells); provider, attachment, subscriber, sync/backup, supplier trace, update install and diagnostic log-delete reversibility cells remain OPEN with per-cell findings. No external service, sync, backup, update or diagnostics action was exercised.
