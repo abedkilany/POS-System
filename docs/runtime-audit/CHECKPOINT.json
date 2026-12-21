@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-cross-group-sync-and-cash-expense",
+  "checkpoint": "T01A-product-pricing-snapshot-sync",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "ef8b32b2a9933d2fbbeb797d1e86e1860b48d272",
-  "workCommit": "ef8b32b2a9933d2fbbeb797d1e86e1860b48d272",
+  "latestObservedRemoteHead": "83d194993a58d4711b286d24496cc71cafea7eeb",
+  "workCommit": "83d194993a58d4711b286d24496cc71cafea7eeb",
   "phase": "T01a",
-  "nextTask": "T01A continue independent pending applicability and source-scope gaps; then revisit every owner decision",
+  "nextTask": "T01A continue ACC cheque/master-data sync scope and all owner-policy reversal residuals",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-CROSS-GROUP-SYNC-CASH-EXPENSE",
-    "functionsTouched": 3,
+    "id": "T01A-PRD-PRICE-SNAPSHOT-SYNC",
+    "functionsTouched": 5,
     "dispositionsCertified": 5,
-    "pendingApplicability": 264,
-    "note": "SAL-011 refund sync tied to snapshot collections, CSH-006 service expense boundary/calculation/cross-module classified from direct handler+service, AUX-066 peer ACK cross-service mapping classified."
+    "pendingApplicability": 259,
+    "note": "PRD-013\u2013017 persist product price/history/override collections included in unified snapshot sync; sync applicability REQUIRED, execution not claimed."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3364,
+      "REQUIRED": 3369,
       "N/A": 968,
-      "PENDING": 264
+      "PENDING": 259
     },
     "unknownCells": {
       "OPEN": 298,

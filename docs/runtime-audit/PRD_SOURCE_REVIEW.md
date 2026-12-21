@@ -54,3 +54,7 @@ Issue #15 comment 7847801642 was retrieved from GitHub and its exact PRD residua
 ## Residual applicability evidence sweep
 
 Resolved PRD-009 calculation N/A from brand metadata/archive paths. PRD-022 purchase-price history/comparison is a read-only product/supplier query: input/cross-domain boundaries apply; retry, concurrency, failure atomicity, reversal, restart and sync do not apply to the observer. PRD-023 price-list print failure atomicity is N/A for external output and its invalid/empty boundary is REQUIRED. PRD-025 CSV row import is parsing into product-editor draft state, with no derived amount calculation in the helper. PRD-027 removal of an extra unit draft has a form-boundary requirement. PRD-013–017 sync applicability remains open pending the existing evidence threshold because a price persistence write alone does not establish the accepted app-sync contract.
+
+## PRD pricing sync applicability residual
+
+PRD-013–017 write product price/history/override records through the catalog pricing service. Their respective source paths, the `products_customers_suppliers` unified snapshot collections, and Direct snapshot application flow establish sync applicability, so all five sync slots are REQUIRED. This does not claim successful transport, merge safety or conflict behavior. PRD-009 remains a source-index scope mismatch under OD-003.

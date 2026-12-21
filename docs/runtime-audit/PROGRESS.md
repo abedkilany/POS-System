@@ -247,3 +247,7 @@ Resolved retry, concurrency and failure-atomicity applicability for ACC-008–01
 ## 2026-01-08 — Cross-group sync and cash expense residuals
 
 Resolved SAL-011 sync applicability from cash-refund persistence and snapshot collections; resolved CSH-006 invalid-input, amount and cross-module applicability from the expense route and CashOperationService; and AUX-066 cross-service ACK/queue applicability from its protocol handler. CSH-006 dedicated UI exposure remains a separate owner scope question. Recount: REQUIRED 3,364, N/A 968, PENDING 264; OPEN unknown cells remain 298.
+
+## 2026-01-08 — Product pricing snapshot sync
+
+Resolved PRD-013–017 sync applicability from each price/history/override persistence path and the products/customers/suppliers unified snapshot collections consumed by snapshot sync. Delivery and conflict behavior remain unverified. Recount: REQUIRED 3,369, N/A 968, PENDING 259; OPEN unknown cells remain 298. PRD-009 remains blocked by the indexed operation scope mismatch (OD-003).

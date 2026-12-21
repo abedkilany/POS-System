@@ -5510,9 +5510,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes product price, price history or currency override state, and those collections are included in the products/customers/suppliers unified snapshot section used by direct/LAN snapshot sync. Sync applicability is required; delivery, reconciliation and conflict behavior are not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L188-L265",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L397-L449",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L78-L95",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L530-L575"
+          ],
           "caseIds": []
         }
       }
@@ -5617,9 +5622,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes product price, price history or currency override state, and those collections are included in the products/customers/suppliers unified snapshot section used by direct/LAN snapshot sync. Sync applicability is required; delivery, reconciliation and conflict behavior are not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L188-L265",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L397-L449",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L78-L95",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L530-L575"
+          ],
           "caseIds": []
         }
       }
@@ -5720,9 +5730,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes product price, price history or currency override state, and those collections are included in the products/customers/suppliers unified snapshot section used by direct/LAN snapshot sync. Sync applicability is required; delivery, reconciliation and conflict behavior are not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L310-L470",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_01.dart#L438-L650",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L78-L95",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L530-L575"
+          ],
           "caseIds": []
         }
       }
@@ -5823,9 +5838,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes product price, price history or currency override state, and those collections are included in the products/customers/suppliers unified snapshot section used by direct/LAN snapshot sync. Sync applicability is required; delivery, reconciliation and conflict behavior are not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L520-L560",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L210-L250",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L78-L95",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L530-L575"
+          ],
           "caseIds": []
         }
       }
@@ -5926,9 +5946,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes product price, price history or currency override state, and those collections are included in the products/customers/suppliers unified snapshot section used by direct/LAN snapshot sync. Sync applicability is required; delivery, reconciliation and conflict behavior are not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L562-L580",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L229-L250",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L78-L95",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L530-L575"
+          ],
           "caseIds": []
         }
       }
