@@ -1,6 +1,8 @@
 # ACC source review notes (T01a)
 
-Baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. This first accounting batch traced account master/role operations only; other ACC functions continue in later batches.
+Baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. Reviews below classify applicability from the service/UI implementation. They do not record test execution or assert successful behavior.
+
+## ACC-001–005: account master and roles
 
 - **ACC-001 create account:** service validates code/name/type/normal balance, duplicate code and parent, inserts into SQLite, invalidates/account-notifies and writes audit. Invalid-boundary, cross-module, retry, concurrency and failure applicability are REQUIRED; calculation is N/A.
 - **ACC-002 edit account:** validates account ID/payload, hierarchy cycle/system-account constraints and duplicate code, then updates persistent account and audit state. Calculation is N/A; other pending mutation axes are REQUIRED.
@@ -8,4 +10,16 @@ Baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. This first accounting batch
 - **ACC-004 delete account:** deletion route checks account identity and use constraints before changing persistent account state; calculation N/A, with invalid-boundary/cross-module/retry/concurrency/failure REQUIRED.
 - **ACC-005 configure account roles:** role assignments are shared accounting configuration consumed by posting paths; invalid-boundary/retry/concurrency/failure applicability REQUIRED, calculation N/A. Sync remains pending until its outbound accounting synchronization boundary is traced.
 
-The 12 ACC unknown cells were individually reviewed against Issue #15 comment 7847797774 and marked `REVIEWED_OPEN`. Bounded accounting service/UI search found no same-ID inverse for account create/edit/delete, role configuration, cash location/opening/payment-account create, period close/create or master-data create. No neighboring operation was treated as exact rollback.
+## ACC-006–013: journals, cash setup and cheques
+
+- **ACC-006 post manual journal:** `accounting_service_manual_journals.dart#L3-L26` routes a manual draft to `createPostedEntry`; posting consumes debit/credit lines. Invalid-boundary, calculation and cross-module are REQUIRED. This is a journal/ledger write, not an execution result.
+- **ACC-007 edit manual journal:** `accounting_service_manual_journals.dart#L28-L120` validates a balanced draft, manual source, posted active state and optimistic active-family version. It reverses the active manual member then posts an append-only member. Invalid-boundary, calculation, cross-module and reversal applicability are REQUIRED; behavioral outcomes remain untested.
+- **ACC-008 create cash location:** `accounting_service_cash_transfers.dart#L3-L66` rejects an empty name, resolves/validates an account, may create an accounting account, and inserts the location with zero current balance. Invalid-boundary and cross-module are REQUIRED; calculation is N/A for this metadata operation.
+- **ACC-009 record opening balance:** `accounting_service_cash_drawers.dart#L6-L57` rejects nonpositive values and duplicate opening references, rounds the amount, and within a transaction posts equal debit/credit lines and updates the location balance. Invalid-boundary, calculation and cross-module are REQUIRED.
+- **ACC-010 create payment account:** `accounting_service_cash_transfers.dart#L397-L446` validates the linked account snapshot then inserts payment-account metadata/default selection. Invalid-boundary and cross-module are REQUIRED; calculation is N/A.
+- **ACC-011 create cheque:** `accounting_service_cash_transfers.dart#L448-L495` rejects nonpositive cleaned amount, normalizes direction and rounds persisted amount. Invalid-boundary and calculation are REQUIRED. This method writes cheque state; no ledger impact is inferred.
+- **ACC-012 settle cheque / ACC-013 bounce cheque:** `accounting_service_cash_transfers.dart#L497-L570` selects only pending cheques, otherwise returns, and updates cheque status (bounce also appends a reason) plus audit. Eligibility/repeat boundaries are REQUIRED. Calculation and cross-module are N/A for these bounded methods because they contain no amount-derived value or ledger/cash write.
+
+## Unknown cells and remaining work
+
+The 12 ACC unknown cells were individually reviewed against Issue #15 comment `7847797774` and remain `REVIEWED_OPEN` under owner decision OD-007. Bounded accounting service/UI search found no same-ID inverse for account create/edit/delete, role configuration, cash location/opening/payment-account create, period close/create or master-data create. No neighboring operation was treated as exact rollback. ACC-014–022 still require source review, including VAT settings, asset creation/depreciation, period creation/close and master-data routes. Sync/restart/retry/concurrency/failure axes remain pending wherever the source boundary does not resolve their applicability.

@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "ACC-account-master-partial",
+  "checkpoint": "ACC-journal-cash-cheque",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "d9c8920e97c8480a9b1ea4587c4c4ebaa0aa1ca6",
-  "workCommit": "d9c8920e97c8480a9b1ea4587c4c4ebaa0aa1ca6",
+  "latestObservedRemoteHead": "b1ffacf16f112cd6f32130d22bcb6ee0f185439d",
+  "workCommit": "b1ffacf16f112cd6f32130d22bcb6ee0f185439d",
   "phase": "T01a",
-  "nextTask": "T01A-ACC: review manual journals, cash locations, payments, cheques, periods, VAT, assets and depreciation",
-  "completedBatches": [],
+  "nextTask": "T01A-ACC: review period, VAT, fixed-asset and master-data functions ACC-014–022",
+  "completedBatches": [
+    "ACC-journal-cash-cheque"
+  ],
   "baseline": {
     "functions": 383,
     "risks": 67,
@@ -37,23 +39,25 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 330 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
     "id": "T01A-ACC",
     "functionsInGroup": 22,
+    "functionsReviewedThrough": "ACC-013",
     "unknownCellsInGroup": 12,
     "unknownCellsReviewed": 12,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 27,
-    "note": "ACC account master and role functions reviewed; unknown cells remain OPEN under OD-007. Continue remaining ACC functions."
+    "dispositionsCertified": 51,
+    "newDispositionsThisBatch": 24,
+    "note": "ACC-001–013 source reviewed. 24 additional applicability decisions are directly evidenced; ACC-014–022 continue."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2391,
-      "N/A": 153,
-      "PENDING": 2052
+      "REQUIRED": 2409,
+      "N/A": 159,
+      "PENDING": 2028
     },
     "unknownCells": {
       "OPEN": 330,

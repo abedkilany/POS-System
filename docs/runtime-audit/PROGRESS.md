@@ -122,3 +122,7 @@ Reviewed drawer open/close, deposit, withdrawal, transfer, cash reversal and led
 ## T01A-ACC account master batch
 
 Reviewed ACC-001–005 account create/edit/activate/delete and role configuration through UI and accounting SQLite services. Twelve ACC unknown cells were individually marked `REVIEWED_OPEN` from the historical bounded inverse review; none was resolved. OD-007 records the evidence threshold. ACC-006–022 remain active work.
+
+## 2026-01-08 — ACC journal/cash/cheque batch
+
+Reviewed ACC-006–013 against direct accounting UI/service paths. Added 24 evidence-backed applicability dispositions (18 REQUIRED, 6 N/A) for journal, cash-location, opening-balance, payment-account and cheque operations. Manual journal edit's explicit reversal pipeline was marked applicable; this is not a claim that reversal behavior has passed. Rebuilt inventory and ran the static registry validator: `STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 330 unknown cells open; execution not assessed`. Live applicability totals: REQUIRED 2,409; N/A 159; PENDING 2,028. ACC reversal/sync and other uncertain boundaries remain pending. No application or test files changed; no tests, analyzer, build, app, or Actions ran.

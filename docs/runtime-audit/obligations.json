@@ -17846,9 +17846,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service hands a journal draft to the posting pipeline; for edit the service explicitly validates a balanced draft, the active entry identity/status, and optimistic version before writing. Invalid or stale journal inputs therefore have an observable rejection path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L3-L26"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17861,9 +17863,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Journal entry posting uses debit/credit amounts and balance validation, so arithmetic and accounting total assertions apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L3-L26",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journals.dart#L1-L160"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -17876,9 +17881,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The journal writes shared accounting ledger state; manual edit explicitly restricts edits to manual entries so system journals remain coupled to their originating business document.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L3-L26"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -17946,9 +17953,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service hands a journal draft to the posting pipeline; for edit the service explicitly validates a balanced draft, the active entry identity/status, and optimistic version before writing. Invalid or stale journal inputs therefore have an observable rejection path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L28-L120"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17961,9 +17970,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Journal entry posting uses debit/credit amounts and balance validation, so arithmetic and accounting total assertions apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L28-L120",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_journals.dart#L1-L160"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -17976,9 +17988,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The journal writes shared accounting ledger state; manual edit explicitly restricts edits to manual entries so system journals remain coupled to their originating business document.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L28-L120"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -18009,9 +18023,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edit pipeline explicitly reverses the active posted family member before posting a new append-only member; this classification asserts applicability, not successful reversal behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L28-L120"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -18048,9 +18064,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash location creation rejects an empty name and resolves/validates the linked account before insertion.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18063,9 +18081,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Creation persists location metadata/default selection and initializes current_balance to zero; no amount calculation is part of this operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18078,9 +18098,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation resolves or creates an accounting account and stores its account_id on the cash location.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L451-L490"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -18139,9 +18162,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Opening balance rejects nonpositive values, requires a cash-location snapshot, and rejects a duplicate opening-balance reference.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18154,9 +18179,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation rounds the amount and posts equal debit and credit journal lines to cash and owner capital.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18169,9 +18196,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "One SQLite transaction posts an accounting journal and moves the cash-location balance.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -18230,9 +18259,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Payment-account creation first snapshots the referenced accounting account, making missing/invalid account references an observable boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18245,9 +18276,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The operation inserts payment-account metadata and default flags; its source contains no amount or derived-value calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18260,9 +18293,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "A payment account is persisted with a required accounting account_id after _accountSnapshot validates the linked account.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -18321,9 +18356,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cheque creation rejects amounts that are not positive after cleaning, normalizes direction and rounds the persisted amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L448-L495"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18336,9 +18373,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cheque creation applies clean-amount validation and monetary rounding before persisting amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L448-L495"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18421,9 +18460,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Each operation first selects a cheque in pending status and otherwise returns without mutation; state eligibility and repeat-call behavior apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18436,9 +18477,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The settlement/bounce service only changes cheque status, notes, and audit fields; no amount calculation or ledger posting occurs in this method.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18451,9 +18494,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded service method updates the cheques row and audit log only; no accounting journal or cash balance write is present in the operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -18521,9 +18566,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Each operation first selects a cheque in pending status and otherwise returns without mutation; state eligibility and repeat-call behavior apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18536,9 +18583,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The settlement/bounce service only changes cheque status, notes, and audit fields; no amount calculation or ledger posting occurs in this method.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18551,9 +18600,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded service method updates the cheques row and audit log only; no accounting journal or cash balance write is present in the operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L497-L570"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
