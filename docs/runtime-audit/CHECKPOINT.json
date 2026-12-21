@@ -1,17 +1,18 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SAL-sale-settlement-refund",
+  "checkpoint": "SAL-edit-return-draft-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "4debd40fed1bd47202df5eca1af5982581752e34",
-  "workCommit": "4debd40fed1bd47202df5eca1af5982581752e34",
+  "latestObservedRemoteHead": "4611262dfe2d13f63c69513dace858ba0622ac52",
+  "workCommit": "4611262dfe2d13f63c69513dace858ba0622ac52",
   "phase": "T01a",
-  "nextTask": "T01A-SAL: review sale edit/return and cart line paths SAL-005/007/008/010/015/016",
+  "nextTask": "T01A-SAL: finish print/export, edit-line, held-cart and sync axis evidence; then continue PUR",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
     "SAL-cart-config-boundaries",
-    "SAL-sale-settlement-refund"
+    "SAL-sale-settlement-refund",
+    "SAL-edit-return-draft-review"
   ],
   "baseline": {
     "functions": 383,
@@ -48,34 +49,19 @@
   "currentBatch": {
     "id": "T01A-SAL",
     "functionsInGroup": 20,
-    "functionsReviewed": [
-      "SAL-001",
-      "SAL-002",
-      "SAL-003",
-      "SAL-004",
-      "SAL-006",
-      "SAL-009",
-      "SAL-011",
-      "SAL-012",
-      "SAL-013",
-      "SAL-014",
-      "SAL-017",
-      "SAL-018",
-      "SAL-019",
-      "SAL-020"
-    ],
+    "functionsSourceReviewed": 20,
     "unknownCellsInGroup": 8,
     "unknownCellsReviewed": 8,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 26,
-    "newDispositionsThisBatch": 15,
-    "note": "Transactional SAL slice reviewed; listed missing functions and pending axes remain."
+    "dispositionsCertified": 57,
+    "newDispositionsThisBatch": 31,
+    "note": "Initial source review for all functions; 79 applicability axes remain pending and require further evidence."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2463,
-      "N/A": 167,
-      "PENDING": 1966
+      "REQUIRED": 2488,
+      "N/A": 173,
+      "PENDING": 1935
     },
     "unknownCells": {
       "OPEN": 330,

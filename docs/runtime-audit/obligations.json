@@ -9551,9 +9551,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service requires nonempty sale items, validates edit payload and rejects stale expectedVersion inside a SQLite transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9566,9 +9568,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit flow derives totals from quantity/unit price and updates sale/accounting amounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -9581,33 +9585,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale edit coordinates sales, stock/cost layers, customer and warehouse/accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This is a persistent posted-document edit with version-gated transaction and append/revision behavior; replay semantics are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The SQLite transaction validates expectedVersion against the authoritative record before changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edit applies coordinated durable sale/stock/accounting changes in a transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posted-document edit pipeline replaces active posted state with revised state; reversal applicability is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -9620,9 +9634,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Service records sale sync change and saves sales/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_sale.dart#L1-L105"
+          ],
           "caseIds": []
         }
       }
@@ -9868,9 +9884,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return flow records durable sync changes for credit note, sale and inventory.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_return.dart#L1-L165"
+          ],
           "caseIds": []
         }
       }
@@ -9890,9 +9908,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The return edit service requires authoritative SQLite, nonempty credit-note ID, existing note/sale and validates active status/version/quantity or latest-return ordering before writing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_return.dart#L1-L130"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9905,9 +9925,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return operation recalculates returned quantities, credit/ledger amounts, cost/batch allocations and remaining sale totals.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_return.dart#L1-L130"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -9920,9 +9942,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return operation coordinates credit note, source sale, inventory/batches, customer subledger and journal references.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_return.dart#L1-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -9953,9 +9977,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation explicitly updates/reverses prior return accounting and operational state; reversibility checks are part of its contract.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_return.dart#L1-L130"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -9968,9 +9994,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service records return/sale sync changes and saves persistent sync state after the transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_edit_return.dart#L1-L130"
+          ],
           "caseIds": []
         }
       }
@@ -10105,9 +10133,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The return cancel service requires authoritative SQLite, nonempty credit-note ID, existing note/sale and validates active status/version/quantity or latest-return ordering before writing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_return.dart#L1-L115"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10120,9 +10150,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return operation recalculates returned quantities, credit/ledger amounts, cost/batch allocations and remaining sale totals.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_return.dart#L1-L115"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10135,9 +10167,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Return operation coordinates credit note, source sale, inventory/batches, customer subledger and journal references.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_return.dart#L1-L115"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -10168,9 +10202,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation explicitly updates/reverses prior return accounting and operational state; reversibility checks are part of its contract.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_return.dart#L1-L115"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -10183,9 +10219,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service records return/sale sync changes and saves persistent sync state after the transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_return.dart#L1-L115"
+          ],
           "caseIds": []
         }
       }
@@ -10593,9 +10631,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Product add is permission-gated, barcode lookup rejects empty/not-found values, and sale-unit selection comes from the active product.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10608,9 +10648,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Adding a product resolves sale-unit price and can auto-correct invalid draft quantity/price fields.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10623,27 +10665,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The Sales draft reads catalog products/barcodes and effective sale units.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed add operation mutates only the in-memory draft cart; durable sale posting is a separate SAL-001 operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed add operation mutates only UI draft state and does not independently persist business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed add operation mutates only UI draft state; no durable multi-write boundary exists in this handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -10685,9 +10735,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity changes validate the selected cart index and value before applying a draft update.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10700,9 +10752,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity changes affect line totals and cart-level amount calculations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10715,27 +10769,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line quantities/products are read from catalog-backed sale items; this axis covers their shared catalog/sales boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed quantity change mutates only the in-memory Sales draft; the durable sale operation is SAL-001.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed quantity change mutates only the in-memory Sales draft; the durable sale operation is SAL-001.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed quantity change mutates only the in-memory Sales draft; the durable sale operation is SAL-001.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L126-L174"
+          ],
           "caseIds": []
         },
         "reversal": {

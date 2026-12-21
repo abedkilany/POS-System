@@ -138,3 +138,7 @@ Reviewed held-cart hold/restore/delete, current-cart clear and quick-grid edit/p
 ## 2026-01-08 — SAL sale posting and money paths
 
 Source-reviewed sale creation, cancellation, specific-invoice settlement and cash refund. Added 15 code-backed applicability dispositions covering validation, arithmetic, cross-domain effects, persistence/replay and sync where explicit. SAL historical unknowns remain open. Structural validator only; no runtime checks.
+
+## 2026-01-08 — SAL sale edit/return/cart batch
+
+Reviewed posted sale edit, sale return create/edit/cancel, and draft add/quantity paths. Added 31 direct-source applicability decisions. Eight SAL unknown cells remain open. Current SAL group still has pending axes, so work continues.

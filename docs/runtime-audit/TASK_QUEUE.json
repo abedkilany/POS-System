@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "4debd40fed1bd47202df5eca1af5982581752e34",
+  "latestObservedRemoteHead": "4611262dfe2d13f63c69513dace858ba0622ac52",
   "currentPhase": "T01a",
   "items": [
     {
@@ -157,12 +157,18 @@
         "SAL-002",
         "SAL-003",
         "SAL-004",
+        "SAL-005",
         "SAL-006",
+        "SAL-007",
+        "SAL-008",
         "SAL-009",
+        "SAL-010",
         "SAL-011",
         "SAL-012",
         "SAL-013",
         "SAL-014",
+        "SAL-015",
+        "SAL-016",
         "SAL-017",
         "SAL-018",
         "SAL-019",
@@ -170,8 +176,8 @@
       ],
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 26,
-      "note": "Fourteen SAL functions/operations have source review slices; 26 evidence-backed dispositions total. Eight SAL unknowns remain REVIEWED_OPEN. Continue unreviewed SAL-005/007/008/010/015/016 and remaining axis gaps."
+      "applicabilityResolved": 57,
+      "note": "All 20 SAL function IDs have initial bounded source review; 57 evidence-backed dispositions recorded across batches. Eight unknown cells remain REVIEWED_OPEN; 79 SAL axis cells remain PENDING and require further tracing/disposition."
     },
     {
       "id": "T01A-PUR",
