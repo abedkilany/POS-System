@@ -62,3 +62,8 @@ Resolved 14 `cross_module` slots as REQUIRED where source shows distinct product
 ## T01A-PRD calculation applicability batch
 
 Recorded source-backed calculation applicability for 23 PRD rows: 8 REQUIRED for price/stock/conversion transformations and 15 N/A for bounded operations with no numeric transformation. PRD-019, PRD-022 and PRD-025 were left pending pending exact calculation/data-lineage trace. This remains a partial group review.
+
+
+## T01A-PRD invalid-boundary applicability batch
+
+Resolved 16 pending PRD invalid-boundary slots as REQUIRED from direct field, identifier, range, supported-type, replacement, and malformed-storage guards. PRD-022 remains open pending route/function-scope trace. No test execution or coverage claim is made.

@@ -38,10 +38,11 @@
       "unknownCells": 25,
       "status": "IN_PROGRESS",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 46,
-      "note": "PRD sync, direct cross-module boundaries, and calculation applicability partially reviewed. Calculation was resolved only where the operation clearly performs or omits numeric transformation; PRD-009, 25 unknown cells and other axes remain open.",
+      "applicabilityResolved": 62,
+      "note": "PRD sync, cross-module, calculation and invalid-boundary axes are partially reviewed. PRD-009 mismatch, 25 unknown cells and remaining axes remain open.",
       "crossModuleSlotsResolved": 9,
-      "calculationSlotsResolved": 23
+      "calculationSlotsResolved": 23,
+      "invalidBoundarySlotsResolved": 16
     },
     {
       "id": "T01A-BAR",

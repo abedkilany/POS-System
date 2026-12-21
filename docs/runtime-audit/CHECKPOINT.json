@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-calculation-applicability-reviewed",
+  "checkpoint": "PRD-invalid-boundary-applicability-reviewed",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "2cd75455764b6b78daf79a02a6cd93289247434a",
-  "workCommit": "2cd75455764b6b78daf79a02a6cd93289247434a",
+  "latestObservedRemoteHead": "4059a6a5a712d8bf6d6ec4610f17430092728f49",
+  "workCommit": "4059a6a5a712d8bf6d6ec4610f17430092728f49",
   "phase": "T01a",
   "nextTask": "T01A-PRD: review remaining applicability axes and literal unknown cells",
   "completedBatches": [],
@@ -44,14 +44,14 @@
     "id": "T01A-PRD",
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
-    "dispositionsCertified": 23,
-    "note": "Calculation axis decisions are source-backed. Unknown cells, PRD-009 scope mismatch, remaining axes and unresolved paths stay open."
+    "dispositionsCertified": 16,
+    "note": "Sixteen invalid-boundary applicability decisions are source-backed. PRD-022 remains unverified; 25 unknown cells and remaining axes stay open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2118,
+      "REQUIRED": 2134,
       "N/A": 103,
-      "PENDING": 2376
+      "PENDING": 2360
     },
     "unknownCells": {
       "OPEN": 330,

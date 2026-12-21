@@ -25,3 +25,8 @@ Fourteen PRD rows are now REQUIRED for `cross_module` because their exact code p
 ## Calculation applicability batch
 
 For PRD rows with direct monetary, quantity, or conversion behavior, `calculation` is REQUIRED (product save/opening stock, base/list/bulk pricing, overrides, supplier price, sale-unit conversion). Direct catalog CRUD, soft deletion, history display, print rendering and quick-grid insertion were set N/A where the bounded path contains no numeric transformation. PRD-019 (cost snapshot), PRD-022 (price comparison/history), and PRD-025 (CSV price import) remain pending because the indexed read/import scope requires more exact lineage before deciding whether this axis applies.
+
+
+## Invalid-boundary applicability batch
+
+Sixteen operations are now REQUIRED for `invalid_boundary` where source code validates payloads, IDs, range/format values, supported types, replacement state, or malformed stored input. PRD-022 remains unresolved because its indexed function has no direct UI call in the retrieved source and the bounded service scope still needs full definition. Other rows already resolved on this axis were retained. The group is not closed.
