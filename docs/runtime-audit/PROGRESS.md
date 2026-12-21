@@ -275,3 +275,7 @@ Added 15 direct-evidence rationales for EXP edit/cancel, credit settlement, cash
 ## 2026-01-08 — Report evidence reconciliation
 
 Added per-axis evidence for RPT trial-balance/income/cash-flow/tax/general-ledger reads and cross-domain lineage. Reclassified RPT-006 failure_atomicity to N/A from its read/display-only route. Recount: REQUIRED 3,362 / N/A 968 / PENDING 266; 39 approved classifications still lack stored reason/evidence fields.
+
+## 2026-01-08 — Inventory, manufacturing and quotation evidence reconciliation
+
+Added direct evidence for 16 existing decisions across inventory costing/count flows, BOM create/manufacturing completion and quotation draft line calculation. Recount remains REQUIRED 3,362 / N/A 968 / PENDING 266; 23 approved classifications remain without stored reason/evidence.

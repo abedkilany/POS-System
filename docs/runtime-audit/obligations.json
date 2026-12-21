@@ -12105,8 +12105,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Removing a quotation line changes the draft item list and recomputes subtotal/discount/total values for the unsaved quotation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/quotations_page.dart#L514-L522"
+          ],
           "caseIds": [
             "AUD-QUO-REMOVE-LINE"
           ]
@@ -21117,16 +21119,21 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Costing-method selection reads/writes persisted inventory costing policy and policy history.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": [
             "AUD-POLICY-COST-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Costing-method changes affect downstream inventory valuation and accounting reclassification paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_setup.dart#L366-L430"
+          ],
           "caseIds": [
             "AUD-POLICY-COST-HISTORY"
           ]
@@ -22256,8 +22263,10 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Count-line entry reads the open count session and writes a shared product/warehouse count line; concurrent entry or session approval can race.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-EDIT-APPROVAL-RACE"
           ]
@@ -22421,8 +22430,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Count approval requires an open session with counted lines and rejects aggregate counts for expiry-tracked products before deriving variance.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L151-L220"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-BACKDATED-MOVEMENT"
           ]
@@ -22446,8 +22457,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Approval reads count lines/current stock and writes count status, stock movements, batch/cost and journal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L151-L220"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
             "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
@@ -22464,16 +22477,20 @@
         },
         "retry_idempotency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Approval posts stock/journal variance for a count session; duplicate approval/replay must be covered even though the code guards current session state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L151-L220"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-ZERO-APPROVAL-RACE"
           ]
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Count state and stock variance are checked then posted under shared inventory/accounting state; concurrent approval or stock posting requires coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L151-L220"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
             "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
@@ -22482,8 +22499,10 @@
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Approval coordinates count status, stock movements, batches, journal and sync persistence; source places business writes in a transaction but failure behavior still requires verification.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L151-L220"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
             "AUD-INV-COUNT-BACKDATED-MOVEMENT"
@@ -22693,8 +22712,10 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Cancel only accepts an open unapproved count session; a concurrent approval/cancel can contend for the same lifecycle state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L225-L285"
+          ],
           "caseIds": [
             "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
           ]
@@ -24535,16 +24556,20 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Settings observer reads the current/fixed costing method and recent costing history from inventory policy state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": [
             "AUD-POLICY-COST-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The settings panel reads inventory costing policy/history through the Inventory domain from the Settings surface.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": [
             "AUD-POLICY-COST-HISTORY"
           ]
@@ -24617,8 +24642,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "BOM create validates name, positive output/component quantities, existing products and prohibits self-component references.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": [
             "AUD-MFG-NONFINITE-COMPONENT"
           ]
@@ -24642,8 +24669,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "BOM create reads product/component costs and persists BOM, inventory account reconciliation and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": [
             "AUD-MFG-NONFINITE-COMPONENT"
           ]
@@ -24676,8 +24705,10 @@
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "SQLite-authoritative BOM payload persistence is transaction-wrapped, followed by inventory-account reconciliation/sync/cache side effects; failure between boundaries must be reviewed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": [
             "AUD-MFG-NONFINITE-COMPONENT"
           ]
@@ -25438,8 +25469,10 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Order completion checks BOM/order/version, component availability and costing before transactional stock/journal writes; concurrent completion or stock consumption can contend.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L4-L730"
+          ],
           "caseIds": [
             "AUD-MFG-COMPLETION-CONCURRENT"
           ]

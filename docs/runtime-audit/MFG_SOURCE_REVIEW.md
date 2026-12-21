@@ -32,3 +32,7 @@ Six lifecycle reversibility cells (MFG-001/002/003/005/006/007) stay PENDING und
 ## Residual evidence sweep
 
 Resolved additional direct-source cells: MFG-008.R and MFG-010.R are REQUIRED because completion/reversal paths include explicit stock and journal reversal effects; MFG-004 cross-module is REQUIRED because cost estimation reads component inventory valuation; MFG-007 cross-module is N/A for the bounded soft-delete of an unposted order with no stock/accounting repost; MFG-012 calculation and cross-module are N/A for formatting the supplied selected-order list. Draft CRUD reversal cells remain open under OD-012.
+
+## Evidence-field reconciliation
+
+Added direct evidence for MFG-001 BOM validation, persistence and follow-on account/sync boundaries and MFG-008 completion concurrency against shared stock/order state. No manufacturing order was run.

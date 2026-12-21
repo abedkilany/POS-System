@@ -40,3 +40,7 @@ Four read-only historical unknowns—INV-022.R, INV-028.R, INV-029.R and INV-033
 - **INV-034 costing policy observation:** settings route is `settings_page_sections.dart#L482-L590`; it reads current/fixed costing method and up to five history rows without changing policy. Read-only restart/sync/reversal are N/A at this observer boundary.
 
 Across INV, 235 applicability slots now have direct source dispositions. Six reversal cells remain pending under OD-011. Four historical read-only R cells were resolved N/A; the other nine INV unknowns remain OPEN.
+
+## Evidence-field reconciliation
+
+Added source-specific evidence for INV-003 costing policy persistence/valuation use, INV-013 count-line concurrency, INV-015 count approval input and inventory/accounting writes, INV-017 lifecycle contention, and INV-034 settings observer reads. Applicability does not assert count, costing or stock behavior passed.

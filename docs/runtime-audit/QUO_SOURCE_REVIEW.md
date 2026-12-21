@@ -10,3 +10,7 @@ Baseline: `02b8cef554d2caf26b485b6813e366963d97ee49`. The six quotation operatio
 - **QUO-006 remove item:** removes a selected line from the local draft and changes totals; calculation/retry REQUIRED; invalid-boundary/cross-module/concurrency/failure/sync N/A at this callback boundary.
 
 All five literal-unknown cells from Issue #15 comment 7847801642 were individually marked `REVIEWED_OPEN` with findings in `obligations.json`: QUO-001.R, QUO-004.R/T/W and QUO-005.R. The bounded review found no delete restore for persisted quote, no prior draft state for draft add/remove, and no source-visible inverse/complete transaction/spool behavior for print. These remain unresolved, not N/A.
+
+## Evidence-field reconciliation
+
+Added direct evidence that QUO-006 draft line removal recomputes quotation subtotal/discount/total values; this is a calculation applicability decision for an unsaved draft only.
