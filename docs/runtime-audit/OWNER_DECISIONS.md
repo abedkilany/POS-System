@@ -70,3 +70,13 @@ These items are recorded for later escalation. Continue every independent source
 **Evidence:** The bounded accounting service/UI review [Issue #15 comment 7847797774](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774) found no same-ID inverse/restore for the listed operations. Neighboring account deletion, period close, tax-profile selection, or opposite accounting route was not treated as rollback. Relevant source links are attached to each unknown ledger cell.
 
 **Decision needed:** confirm whether bounded source absence can be represented as partial/no-inverse evidence, or whether a wider call-graph/persistence/lifecycle trace is required before changing `?`. No cell is closed here. Continue independent ACC and later groups.
+
+## OD-008 — Reversal applicability for sales drafts and external-output operations
+
+**Affected scope:** SAL-002/003/004/009/011/014/015/016/017/018 reversal applicability, plus the eight source-reviewed OPEN SAL literal-unknown cells identified in `SAL_SOURCE_REVIEW.md`.
+
+**Evidence:** held-cart operations move a serialized draft between local held storage and the active cart; clear/remove can discard a draft; quick-grid edits have a pre-save cancel snapshot but no same-ID restore after save. Sale settlement and cash refund write financial records with distinct payment/refund paths. Print/share operations invoke platform output whose recipient/spool completion is outside application source. Cell-level findings and exact code links are attached in `obligations.json`.
+
+**Decision needed:** define the accepted reversal-axis boundary for (a) local draft/preferences with partial UI cancel/restore paths, (b) financial settlement/refund records with distinct later financial operations, and (c) external print/share outputs. Options: (1) require evidence of a same-ID preimage/compensating transaction for each operation and record partial/none when absent; or (2) scope the axis to business-posting operations and classify transient UI/preferences or external-output actions N/A when they do not mutate posted business state. No option is assumed here; N/A is not used to hide missing evidence.
+
+**Current state:** OPEN. Continue other T01a groups; do not pause independent reviews.

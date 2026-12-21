@@ -9253,9 +9253,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Hold-cart returns false for an empty cart and denies actors without canSell before serializing held-cart data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9294,21 +9296,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Held-cart JSON is a durable local preference write; replay, concurrent serialization and write-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Held-cart JSON is a durable local preference write; replay, concurrent serialization and write-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Held-cart JSON is a durable local preference write; replay, concurrent serialization and write-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9327,9 +9335,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The held-cart handler writes a local draft preference and does not record a business sync change.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         }
       }
@@ -9391,21 +9401,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restore consumes a persisted held-cart entry and writes the remaining preference list; replay/concurrent restore/write failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restore consumes a persisted held-cart entry and writes the remaining preference list; replay/concurrent restore/write failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restore consumes a persisted held-cart entry and writes the remaining preference list; replay/concurrent restore/write failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9424,9 +9443,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Restore affects a local held draft and active UI cart; it does not record a business sync change.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         }
       }
@@ -9488,21 +9509,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clear only changes an in-memory draft cart after confirmation and makes no durable business or sync write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clear only changes an in-memory draft cart after confirmation and makes no durable business or sync write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clear only changes an in-memory draft cart after confirmation and makes no durable business or sync write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9521,9 +9548,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clear only changes an in-memory draft cart after confirmation and makes no durable business or sync write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         }
       }
@@ -10356,9 +10385,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "History query/search and detail route must handle empty results, unmatched identifiers and SQLite query fallback.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10371,9 +10402,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10386,45 +10419,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Invoice history queries/display cached sale summaries and credit notes; this bounded view handler performs no amount derivation or business mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L294-L430"
+          ],
           "caseIds": []
         }
       }
@@ -10444,9 +10491,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print action can encounter unavailable invoice/credit-note data and an external print operation failure.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10459,9 +10508,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Rendered document includes monetary values and currency-formatted line/total output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_03.dart#L1-L80"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10474,45 +10526,60 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation renders PDF data and invokes platform printing, crossing sales/accounting display and OS print boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         }
       }
@@ -10576,21 +10643,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -10609,9 +10682,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler changes local quick-grid/held-draft preferences and does not emit a business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         }
       }
@@ -10712,9 +10787,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed operation changes only in-memory draft cart state; durable sale sync occurs in SAL-001.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         }
       }
@@ -10816,9 +10893,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed operation changes only in-memory draft cart state; durable sale sync occurs in SAL-001.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_sale_payment.dart#L156-L220"
+          ],
           "caseIds": []
         }
       }
@@ -10838,9 +10917,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Remove returns without mutation when the provided cart line index is outside the current draft.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10853,9 +10934,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Removing a line changes the draft total and selected-line state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10868,27 +10951,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded remove handler mutates only the current in-memory cart draft and does not call another module.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler is an in-memory draft mutation with no durable business or synchronization write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler is an in-memory draft mutation with no durable business or synchronization write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler is an in-memory draft mutation with no durable business or synchronization write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -10907,9 +10998,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler is an in-memory draft mutation with no durable business or synchronization write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+          ],
           "caseIds": []
         }
       }
@@ -10929,9 +11022,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deleting a held cart removes the matching ID when present and is a no-op when no cart matches; missing/deleted identity boundary applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L208-L246"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10944,9 +11039,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Held-cart deletion removes serialized draft data without deriving monetary values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L208-L246"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10959,27 +11056,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded deletion handler updates local held-cart preferences only; it does not call catalog, inventory, accounting or sales posting services.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L208-L246"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This handler serializes durable local preference state; replay, concurrent update and persistence-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -10998,9 +11103,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This handler changes local quick-grid/held-draft preferences and does not emit a business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L24-L48"
+          ],
           "caseIds": []
         }
       }
@@ -11020,9 +11127,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "PDF share consumes a sale/profile and invokes platform share; missing or malformed source data and platform rejection require observable handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L489-L506",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11034,9 +11144,12 @@
           ]
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "PDF generation formats invoice line/total money and display currencies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_03.dart#L1-L80"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11049,33 +11162,44 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The share action builds a PDF and invokes the OS sharing plugin.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L489-L506",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated share calls can launch repeated external share operations; retry behavior is applicable even though it does not persist a business record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Concurrent share invocations can open multiple external share operations; this is an observable platform boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Share does not mutate durable business records; there is no business transaction to roll back atomically.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Sharing/exporting a PDF does not change the source sale and has no business reversal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -11088,9 +11212,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The PDF share route does not create a business sync change.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L489-L506",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         }
       }
@@ -11110,9 +11237,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print action can encounter unavailable invoice/credit-note data and an external print operation failure.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11124,9 +11253,12 @@
           ]
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Rendered document includes monetary values and currency-formatted line/total output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_03.dart#L1-L80"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11139,45 +11271,60 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation renders PDF data and invokes platform printing, crossing sales/accounting display and OS print boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service_impl_01.dart#L90-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print produces an external document action without changing durable business state; retry/atomic rollback/reversal/restart/sync of the source sale are not operation writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L75-L104"
+          ],
           "caseIds": []
         }
       }

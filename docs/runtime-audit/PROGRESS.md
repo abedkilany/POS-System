@@ -142,3 +142,11 @@ Source-reviewed sale creation, cancellation, specific-invoice settlement and cas
 ## 2026-01-08 — SAL sale edit/return/cart batch
 
 Reviewed posted sale edit, sale return create/edit/cancel, and draft add/quantity paths. Added 31 direct-source applicability decisions. Eight SAL unknown cells remain open. Current SAL group still has pending axes, so work continues.
+
+## 2026-01-08 — SAL read/print/share follow-up
+
+Resolved 57 additional SAL applicability cells from direct view, local-preference and PDF/OS source boundaries. Historical external-delivery unknowns remain OPEN. SAL's remaining pending cells concentrate in reversal and a small number of financial/output boundaries.
+
+## SAL residual owner boundary
+
+SAL has 10 applicability cells still PENDING, all reversal-axis questions for drafts/preferences or financial operations; eight historical unknown cells remain REVIEWED_OPEN. OD-008 records the source evidence and two possible owner boundaries. Work continues with independent T01a groups.

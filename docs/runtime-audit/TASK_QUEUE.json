@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "4611262dfe2d13f63c69513dace858ba0622ac52",
+  "latestObservedRemoteHead": "4e5fa029972e9aed9fceda39d882d6f3d2c9be66",
   "currentPhase": "T01a",
   "items": [
     {
@@ -151,7 +151,7 @@
       "group": "SAL",
       "functions": 20,
       "unknownCells": 8,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_OWNER_DECISION",
       "functionsPartiallyReviewed": [
         "SAL-001",
         "SAL-002",
@@ -176,8 +176,9 @@
       ],
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 57,
-      "note": "All 20 SAL function IDs have initial bounded source review; 57 evidence-backed dispositions recorded across batches. Eight unknown cells remain REVIEWED_OPEN; 79 SAL axis cells remain PENDING and require further tracing/disposition."
+      "applicabilityResolved": 125,
+      "note": "All 20 SAL operations have bounded source review and 125 applicability dispositions. Ten reversal applicability cells remain pending under OD-008; all eight historical unknown cells remain OPEN. Continue independent T01a groups.",
+      "ownerDecision": "OD-008"
     },
     {
       "id": "T01A-PUR",
@@ -185,7 +186,7 @@
       "group": "PUR",
       "functions": 20,
       "unknownCells": 2,
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "T01A-EXP",
