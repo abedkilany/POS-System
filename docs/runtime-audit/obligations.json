@@ -7105,9 +7105,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Label rows include unit price and per-row requested quantity; selected print data passes both into label rendering, so numeric print formatting/quantity applicability is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7120,27 +7123,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The barcode label page reads product/unit data, persists print options/logo, builds a PDF and dispatches it through platform printing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Printing has an external output side effect and persists multiple user options/logo state; replay is an applicable contract to assess, not an assertion of safe output replay.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The action reads shared product selections and writes shared preferences/logo storage before platform print dispatch; concurrent print/settings actions can contend.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The action performs sequential preference writes and logo file write/delete before print dispatch, creating multi-step persistence/output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7150,15 +7165,21 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print preferences and logo are persisted and loaded from application storage on a later route open, so restart/reload applicability is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The barcode label route writes local SharedPreferences/application-support logo data and invokes platform printing; it does not dispatch business-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": []
         }
       }
@@ -7192,9 +7213,11 @@
           ]
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Generated barcodes calculate a check digit from 12 digits using weighted sum and modulo arithmetic.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7207,27 +7230,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The barcode page iterates catalog products and saves each generated value through the product catalog service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation processes only active products with empty barcode and persists each result; a retry revisits the remaining subset after partial completion.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Barcode uniqueness is checked against shared product barcode values while product rows are saved sequentially; concurrent generation/mutation can contend.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Each missing product barcode is saved separately in a loop, so a later failure can leave earlier rows updated.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7246,9 +7277,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Each generated barcode uses `addOrUpdateProduct`, which records and persists product sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+          ],
           "caseIds": []
         }
       }
@@ -7285,9 +7318,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Barcode generation calculates a check digit from 12 digits using a weighted sum and modulo arithmetic.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7300,27 +7337,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The grouped routes invoke barcode generation from product and purchase UI, then update a product/unit controller or draft value.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated generation overwrites the current barcode controller/draft with a newly generated value; retry applicability is direct for that shared draft state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The generator checks current product barcodes while editing a local product/unit/purchase draft, so overlapping drafts can observe the same unreserved code space.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Barcode generation updates a local form controller or draft and does not persist business state at this action boundary; persistence occurs only through a later caller save.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7339,9 +7392,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "This action changes an editor/purchase draft only; the later product or purchase save is a separate operation and owns any synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": []
         }
       }
@@ -7378,9 +7435,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Copying a non-empty barcode string to the clipboard performs no numeric transformation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7411,9 +7470,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The action dispatches one clipboard write and does not mutate app-owned business persistence or a multi-step transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7423,15 +7484,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clipboard copy is a transient external output and this action persists no app state across restart.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clipboard copy dispatches external output and does not mutate or synchronize application business data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         }
       }
@@ -39426,7 +39491,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-001.G",
@@ -39435,7 +39506,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-001.I",
@@ -39444,7 +39521,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-001.R",
@@ -39453,7 +39536,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-001.T",
@@ -39462,7 +39551,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-001.W",
@@ -39471,7 +39566,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shared scanner widget has caller-specific callbacks; the bounded operation cannot be assigned one exact same-ID behavior across its caller contexts.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-002.R",
@@ -39480,7 +39581,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print preferences and logo are written before printing and the bounded route retains no old-value journal for restore.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+        ]
       },
       {
         "id": "BAR-003.R",
@@ -39489,7 +39597,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Missing barcodes are persisted one product at a time; no exact prior-value or batch restore was found in the bounded path.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L159"
+        ]
       },
       {
         "id": "BAR-004.G",
@@ -39498,7 +39612,16 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Product-editor, extra-unit and purchase quick-form callbacks have differing gates and mutate local controller/draft state; no prior draft value is preserved.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-004.R",
@@ -39507,7 +39630,16 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Product-editor, extra-unit and purchase quick-form callbacks have differing gates and mutate local controller/draft state; no prior draft value is preserved.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+        ],
+        "scopeNote": "Shared/grouped caller context prevents one exact cell disposition without an operation-scope decision."
       },
       {
         "id": "BAR-005.R",
@@ -39516,7 +39648,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Clipboard write does not read or save the previous OS clipboard contents.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+        ]
       },
       {
         "id": "CSH-008.R",

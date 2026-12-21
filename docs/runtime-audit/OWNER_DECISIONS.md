@@ -41,3 +41,14 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** confirm whether these bounded source findings may be represented as partial/no-inverse/out-of-boundary field values, or whether a wider source/OS or route trace is required before changing `?`. No option is selected. Absence in the bounded search remains OPEN.
 
 **Current state:** OPEN. Continue all independent T01a groups before escalation.
+
+
+## OD-005 — BAR shared-widget and grouped-route scope
+
+**Affected scope:** BAR-001.G/I/W/T/D/R and BAR-004.G/R.
+
+**Evidence:** The barcode scanner is a shared widget with callbacks provided by Products, Sales and Purchases callers. The source-only residual review [Issue #15 comment 7847801642](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642) states that one same-ID operation boundary cannot be bounded across those caller contexts. BAR-004 groups product-editor, sale-unit and purchase quick-form callbacks with differing gates; generated values update a controller/draft, not one common persisted operation. Paths and individual findings are in `BAR_SOURCE_REVIEW.md` and `obligations.json`.
+
+**Decision needed:** confirm whether these stable IDs should be decomposed by caller/route for mask review, or whether the current group-level unknowns must remain unresolved until a single common contract can be evidenced. No route is removed or counted twice here.
+
+**Current state:** OPEN. Continue independent groups.

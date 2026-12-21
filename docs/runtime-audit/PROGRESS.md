@@ -87,3 +87,8 @@ Resolved remaining traced cross-module boundaries, four restart applicability sl
 ## T01A-PRD unknown-cell batch
 
 Re-read Issue #15 comment 7847801642 through the connected GitHub repository tool. Its 25 PRD cells were individually reconciled against the ledger and each marked `REVIEWED_OPEN` with a field-specific finding and evidence. None was forced closed: R lacks an evidenced same-ID inverse, T lacks a route-wide transaction boundary, and PRD-023.W crosses the external print/spool boundary. OD-004 records the evidence threshold question; work continues in BAR and later independent groups.
+
+
+## T01A-BAR source and applicability batch
+
+Reviewed BAR-002 through BAR-005 against direct source. Applicability was adjudicated for label print/persistence, batch barcode generation, draft barcode generation, and clipboard output. All 11 literal-unknown BAR cells are individually `REVIEWED_OPEN`; BAR-001 shared caller scope and BAR-004 grouped caller scope remain under OD-005. Continue with QUO.

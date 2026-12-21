@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-unknown-cells-reviewed-open",
+  "checkpoint": "BAR-applicability-and-unknown-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "9ef6b6cc0cdfe527856dc22abf8f2792cbc34c91",
-  "workCommit": "9ef6b6cc0cdfe527856dc22abf8f2792cbc34c91",
+  "latestObservedRemoteHead": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
+  "workCommit": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
   "phase": "T01a",
-  "nextTask": "T01A-BAR: review all applicability slots and 11 unknowns",
+  "nextTask": "T01A-QUO: review all applicability slots and five unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,18 +41,19 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-PRD",
-    "functionsInGroup": 27,
-    "unknownCellsInGroup": 25,
-    "unknownCellsReviewed": 25,
+    "id": "T01A-BAR",
+    "functionsInGroup": 5,
+    "unknownCellsInGroup": 11,
+    "unknownCellsReviewed": 11,
     "unknownCellsResolved": 0,
-    "note": "All 25 unknowns individually re-reviewed from exact GitHub residual list. They remain OPEN under OD-004; continue independent functional groups."
+    "dispositionsCertified": 23,
+    "note": "BAR-002–005 bounded applicability reviewed. BAR-001 scanner and BAR-004 grouped routes have scope blockers OD-005; continue later groups."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2218,
-      "N/A": 112,
-      "PENDING": 2268
+      "REQUIRED": 2255,
+      "N/A": 119,
+      "PENDING": 2245
     },
     "unknownCells": {
       "OPEN": 330,

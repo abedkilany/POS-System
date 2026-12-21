@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "9ef6b6cc0cdfe527856dc22abf8f2792cbc34c91",
+  "latestObservedRemoteHead": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
   "currentPhase": "T01a",
   "items": [
     {
@@ -58,7 +58,12 @@
       "group": "BAR",
       "functions": 5,
       "unknownCells": 11,
-      "status": "READY"
+      "status": "BLOCKED_OWNER_DECISION",
+      "ownerDecision": "OD-005",
+      "unknownCellsReviewed": 11,
+      "unknownCellsResolved": 0,
+      "applicabilityResolved": 23,
+      "note": "Applicability decisions recorded for BAR-002–005. BAR-001 shared scanner and BAR-004 grouped context leave owner-boundary questions; all 11 unknown cells remain open."
     },
     {
       "id": "T01A-QUO",
