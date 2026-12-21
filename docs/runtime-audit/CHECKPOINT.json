@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-ACC-invalid-boundary-residual",
+  "checkpoint": "T01A-ACC-persistence-and-snapshot-sync",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "ea425d4d94565c865c5ad83ba10ea6d0a8bf7feb",
-  "workCommit": "ea425d4d94565c865c5ad83ba10ea6d0a8bf7feb",
+  "latestObservedRemoteHead": "cf643e3d412b8fad358413273fb83f5967772200",
+  "workCommit": "cf643e3d412b8fad358413273fb83f5967772200",
   "phase": "T01a",
-  "nextTask": "T01A continue ACC sync and remaining independently decidable applicability slots",
+  "nextTask": "T01A continue independent residuals: PRD-009 mismatch, CSH-006 scope, remaining sync evidence and owner decisions",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-ACC-INVALID-BOUNDARY",
-    "functionsTouched": 1,
-    "dispositionsCertified": 1,
-    "pendingApplicability": 291,
-    "note": "ACC-002 edit-account invalid/state boundary verified in service source. Reversal and sync questions remain open where source/policy is insufficient."
+    "id": "T01A-ACC-PERSISTENCE-SNAPSHOT-SYNC",
+    "functionsTouched": 13,
+    "dispositionsCertified": 22,
+    "pendingApplicability": 269,
+    "note": "Resolved retry/concurrency/failure applicability for ACC-008\u2013010 and sync for ACC operations writing tables explicitly included in the unified accounting snapshot. Nine other ACC sync slots stay pending due absent mapping evidence."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3337,
+      "REQUIRED": 3359,
       "N/A": 968,
-      "PENDING": 291
+      "PENDING": 269
     },
     "unknownCells": {
       "OPEN": 298,

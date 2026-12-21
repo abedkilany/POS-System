@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "ea425d4d94565c865c5ad83ba10ea6d0a8bf7feb",
+  "latestObservedRemoteHead": "cf643e3d412b8fad358413273fb83f5967772200",
   "currentPhase": "T01a",
   "items": [
     {
@@ -140,9 +140,9 @@
       "masterAccountsReviewed": 5,
       "unknownCellsReviewed": 12,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 88,
+      "applicabilityResolved": 110,
       "ownerDecision": "OD-007",
-      "note": "ACC-001\u2013022 source-reviewed; ACC-002 invalid edit/state boundary resolved from service implementation. Reversal and sync residuals remain open; 12 unknown cells remain under OD-007.",
+      "note": "ACC-001\u2013022 reviewed; retry/concurrency/failure for ACC-008\u2013010 and snapshot-backed sync for ACC-001\u2013010, ACC-014/016/020 resolved. Nine sync and 21 reversal slots remain pending; 12 unknown cells remain under OD-007.",
       "accountingFunctionsReviewedThrough": "ACC-022"
     },
     {

@@ -18349,9 +18349,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounts, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L19-L98",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -18455,9 +18459,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounts, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L99-L183",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -18564,9 +18572,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounts, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L184-L211",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -18673,9 +18685,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounts, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L212-L248",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -18791,9 +18807,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounting_settings, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L475-L560",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -18899,9 +18919,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes journal_entries and journal_lines, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L3-L26",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19008,9 +19032,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes journal_entries and journal_lines, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_manual_journals.dart#L28-L120",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19075,21 +19103,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation creates a fresh cash-location identifier and performs a multi-step persistent write (including optional linked account creation and optional default-location update) before audit logging. Replay, concurrent duplicate/default selection and partial-failure behavior therefore require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation creates a fresh cash-location identifier and performs a multi-step persistent write (including optional linked account creation and optional default-location update) before audit logging. Replay, concurrent duplicate/default selection and partial-failure behavior therefore require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation creates a fresh cash-location identifier and performs a multi-step persistent write (including optional linked account creation and optional default-location update) before audit logging. Replay, concurrent duplicate/default selection and partial-failure behavior therefore require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -19108,9 +19142,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes cash_locations, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L3-L66",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19172,21 +19210,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation checks for an existing opening-balance journal reference, then transactionally posts a journal entry and updates the cash-location balance. Duplicate/replay, concurrent first-open and transaction-failure boundaries are applicable; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation checks for an existing opening-balance journal reference, then transactionally posts a journal entry and updates the cash-location balance. Duplicate/replay, concurrent first-open and transaction-failure boundaries are applicable; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation checks for an existing opening-balance journal reference, then transactionally posts a journal entry and updates the cash-location balance. Duplicate/replay, concurrent first-open and transaction-failure boundaries are applicable; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -19205,9 +19249,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes journal_entries, journal_lines and cash ledger/location state, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L6-L57",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19269,21 +19317,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation changes payment-account metadata and may reset same-type default selections before inserting the new record. Replay, concurrent defaults and partial-failure behavior require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation changes payment-account metadata and may reset same-type default selections before inserting the new record. Replay, concurrent defaults and partial-failure behavior require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation changes payment-account metadata and may reset same-type default selections before inserting the new record. Replay, concurrent defaults and partial-failure behavior require coverage; safe behavior is not claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -19302,9 +19356,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes payment_accounts, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L397-L446",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19727,9 +19785,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounting_periods, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L435-L474",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -19945,9 +20007,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounting_settings, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/app_store_persistence_sync_core_maintenance.dart#L360-L510",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -20373,9 +20439,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation writes accounting_periods, which are included in the cash/accounting unified snapshot section; sync applicability is required for this persisted state. This classification does not claim successful propagation or conflict handling.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L433",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }

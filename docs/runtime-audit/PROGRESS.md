@@ -239,3 +239,7 @@ Resolved 49 additional code-backed cells for customer/supplier ledger observers 
 ## 2026-01-08 — ACC edit boundary residual
 
 Resolved ACC-002 invalid-boundary applicability from the account edit service: nonblank identity, system-account, hierarchy-cycle and duplicate-code guards precede persistent update. This is one additional disposition; no execution result is claimed. Recount: REQUIRED 3,337, N/A 968, PENDING 291; OPEN unknown cells remain 298. ACC sync and owner-policy reversal slots remain pending.
+
+## 2026-01-08 — ACC persistence and snapshot sync residuals
+
+Resolved retry, concurrency and failure-atomicity applicability for ACC-008–010 from their persistent multi-step service paths, and 13 ACC sync cells where written tables are explicitly included in the unified accounting snapshot/table mapping. Nine other ACC sync cells remain pending because the inspected sync mapping does not establish their contract; absence is not treated as N/A. Recount: REQUIRED 3,359, N/A 968, PENDING 269; OPEN unknown cells remain 298. Reversal applicability remains under OD-007.
