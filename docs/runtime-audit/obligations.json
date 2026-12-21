@@ -29297,9 +29297,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29312,9 +29314,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; calculation is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29327,45 +29331,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; cross module is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; retry idempotency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; concurrency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; failure atomicity is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; reversal is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; restart is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71"
+          ],
           "caseIds": []
         }
       }
@@ -29385,9 +29403,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29400,9 +29420,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; calculation is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29415,33 +29437,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; cross module is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; retry idempotency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; concurrency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; failure atomicity is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; reversal is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -29454,9 +29486,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
+          ],
           "caseIds": []
         }
       }
@@ -29476,9 +29510,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29506,27 +29542,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29545,9 +29589,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         }
       }
@@ -29567,9 +29613,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29597,27 +29645,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29636,9 +29692,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         }
       }
@@ -31651,9 +31709,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31666,9 +31726,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; calculation is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31681,45 +31743,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; cross module is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; retry idempotency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; concurrency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; failure atomicity is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; reversal is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; restart is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L1-L37"
+          ],
           "caseIds": []
         }
       }
@@ -31740,9 +31816,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31755,9 +31833,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; calculation is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31770,45 +31850,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; cross module is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; retry idempotency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; concurrency is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; failure atomicity is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; reversal is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; restart is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81"
+          ],
           "caseIds": []
         }
       }
@@ -31830,9 +31924,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31860,27 +31956,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31890,15 +31994,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; restart applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         }
       }
@@ -31918,9 +32026,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31948,27 +32058,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31987,9 +32105,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         }
       }
@@ -32009,9 +32129,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32039,27 +32161,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32078,9 +32208,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         }
       }
@@ -32100,9 +32232,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; invalid boundary applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32130,27 +32264,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; cross module applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; retry idempotency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; concurrency applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the database tool exposes a bounded query/write route with permission, SQL/JSON or row-selection inputs and the cited local persistence boundary; failure atomicity applicability applies. This does not authorize production use or prove behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32169,9 +32311,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded database observer/export route does not mutate application business records in this operation; sync is not a durable business-state effect in this scope. External file completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         }
       }

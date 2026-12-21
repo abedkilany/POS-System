@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SYS-recovery-batch-1",
+  "checkpoint": "SYS-database-tools-batch",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "32a4ba3aa6d643958763c286f5216b9c2333e150",
-  "workCommit": "32a4ba3aa6d643958763c286f5216b9c2333e150",
+  "latestObservedRemoteHead": "02fe8e5d5fc0ad74f67bd9919cd1a236261abf7d",
+  "workCommit": "02fe8e5d5fc0ad74f67bd9919cd1a236261abf7d",
   "phase": "T01a",
-  "nextTask": "T01A-SYS: review SYS-009–044 database, sync, device, backup and reset routes",
+  "nextTask": "T01A-SYS: review SYS-013–033 and SYS-040–044 sync/device/backup/settings routes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -57,22 +57,24 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SYS-RECOVERY",
-    "functionsInGroup": 8,
-    "functionsSourceReviewed": 8,
-    "unknownCellsInGroup": 8,
-    "unknownCellsReviewed": 8,
+    "id": "T01A-SYS-DATABASE",
+    "functionsInGroup": 10,
+    "functionsSourceReviewed": 10,
+    "cumulativeFunctionsSourceReviewed": 18,
+    "unknownCellsInGroup": 9,
+    "cumulativeUnknownCellsReviewed": 17,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 45,
-    "pendingApplicability": 7,
-    "ownerDecision": "OD-014",
-    "note": "Recovery and reset routes traced; no operation executed; continue remaining SYS routes."
+    "dispositionsCertified": 72,
+    "cumulativeDispositionsCertified": 117,
+    "pendingApplicability": 12,
+    "ownerDecision": "OD-015",
+    "note": "Database tool scope corrected; no isolated-profile guard is source-backed. No database operation invoked."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2929,
-      "N/A": 551,
-      "PENDING": 1116
+      "REQUIRED": 2964,
+      "N/A": 588,
+      "PENDING": 1044
     },
     "unknownCells": {
       "OPEN": 320,

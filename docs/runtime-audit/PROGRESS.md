@@ -194,3 +194,7 @@ Reviewed RPT-001–023 across financial statements, ledger/journal, aging, cash,
 ## 2026-01-08 — SYS backup and recovery batch 1
 
 Source-reviewed SYS-001–008 (encrypted backup export, selected-section import, merge service, recovery identity export, Direct recovery, host snapshot rebuild, business reset and local factory reset). Added 45 direct applicability dispositions. The eight historical SYS R unknowns remain OPEN under OD-014 because file artifacts, durable imports and destructive recovery/reset need an accepted reversal/recovery evidence definition. Remaining SYS-009–044 work continues; SYS group is not complete. Recount: REQUIRED 2,929, N/A 551, PENDING 1,116; OPEN unknowns 320. No export/import/reset/recovery operation was invoked.
+
+## 2026-01-08 — SYS database tools batch
+
+Reviewed SYS-009–012 and SYS-034–039: database browse/query, SQL export, row/cell and key editing/deletion, write-mode SQL and record add. Added 72 source-grounded applicability dispositions. Corrected unsupported “isolated admin only” descriptions: handlers check database-admin permission, but no isolated-profile guard appears in the cited source. Nine R unknowns remain open under OD-015; no database operation was run and no production database was accessed. Cumulative SYS review: 18/44 functions. Recount: REQUIRED 2,964, N/A 588, PENDING 1,044; OPEN unknowns 320.

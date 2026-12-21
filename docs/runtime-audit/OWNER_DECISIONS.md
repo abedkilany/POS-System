@@ -126,3 +126,9 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** SYS-001.R through SYS-008.R. These cover external backup/recovery file output, selected-section import/merge, Direct store recovery, client rebuild, business-data reset and local factory reset.
 - **Evidence:** `SYS_SOURCE_REVIEW.md` traces the bounded routes. Source shows file save calls, durable import/merge, host snapshot recovery, and destructive reset operations; it does not establish a general reversible/undo policy or whether external artifact deletion, restoring a pre-operation snapshot, or compensating restore qualifies as the registry `R` behavior.
 - **Decision choices:** define reversal only for application-owned durable business state (then external-only export cells could be N/A, while imports/resets require isolated restore proof); or require a specific recovery artifact/undo path for every listed destructive/output operation. No option is selected here and no R cell is closed.
+
+## OD-015 — Raw database administration reversal scope
+
+- **Open cells:** SYS-010.R, SYS-011.R, SYS-012.R, SYS-034.R, SYS-035.R, SYS-036.R, SYS-037.R, SYS-038.R and SYS-039.R.
+- **Evidence:** `SYS_SOURCE_REVIEW.md` identifies read-only table/query routes, external query export, and local SQL/raw JSON/row/key mutation paths. The mutation handlers check database-admin permission; source does not establish a disposable/isolated profile guard. No database operation was executed.
+- **Open point:** define whether `R` applies to read/export observers and, for raw writes, what rollback evidence is acceptable. The source does not prove a generic before-image, transaction or restore path for arbitrary SQL/JSON/key changes. The user’s no-production restriction remains in force; this review did not connect to a production database.

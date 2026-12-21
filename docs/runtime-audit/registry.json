@@ -5249,8 +5249,7 @@
       "class": "U",
       "description": "Export SQL results; Database",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "g????g??",
@@ -5264,10 +5263,9 @@
     {
       "id": "SYS-011",
       "class": "U",
-      "description": "Edit database row/cell; Database (isolated only)",
+      "description": "Edit database row/cell; Database admin page",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???pp?",
@@ -5281,10 +5279,9 @@
     {
       "id": "SYS-012",
       "class": "U",
-      "description": "Delete selected database rows; Database (isolated only)",
+      "description": "Delete selected database rows; Database admin page",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???pp?",
@@ -5743,10 +5740,9 @@
     {
       "id": "SYS-036",
       "class": "U",
-      "description": "Execute SQL in write mode (isolated admin only); database/database_page_methods_02.dart#L35-L81",
+      "description": "Execute SQL in write mode; database admin page; database/database_page_methods_02.dart#L35-L81",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???pp?",
@@ -5762,10 +5758,9 @@
     {
       "id": "SYS-037",
       "class": "U",
-      "description": "Add database record (isolated admin only); database/database_page_methods_03.dart#L70-L145",
+      "description": "Add database record; database admin page; database/database_page_methods_03.dart#L70-L145",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L145",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???pp?",
@@ -5779,10 +5774,9 @@
     {
       "id": "SYS-038",
       "class": "U",
-      "description": "Edit raw JSON database value (isolated admin only); database/database_page_methods_01.dart#L554-L587",
+      "description": "Edit raw JSON database value; database admin page; database/database_page_methods_01.dart#L554-L587",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L554-L587",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???pp?",
@@ -5796,10 +5790,9 @@
     {
       "id": "SYS-039",
       "class": "U",
-      "description": "Delete selected table/key (isolated admin only); database/database_page_methods_01.dart#L555-L591",
+      "description": "Delete selected table/key; database admin page; database/database_page_methods_01.dart#L555-L591",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L555-L591",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???pp?",
