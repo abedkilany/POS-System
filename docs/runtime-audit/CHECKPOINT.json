@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "INV-count-and-transfer-create",
+  "checkpoint": "INV-source-review-complete",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "410672fd889cafb1f3869535b952aeda8f14debe",
-  "workCommit": "410672fd889cafb1f3869535b952aeda8f14debe",
+  "latestObservedRemoteHead": "15750699f4e6493b02e8b0021c88ab287fcd6701",
+  "workCommit": "15750699f4e6493b02e8b0021c88ab287fcd6701",
   "phase": "T01a",
-  "nextTask": "T01A-INV: review transfer lifecycle and inventory read/output functions INV-019–034",
+  "nextTask": "T01A-MFG: review manufacturing operations and unknown cells",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -19,7 +19,8 @@
     "EXP-financial-workflow-slice",
     "EXP-source-review-complete",
     "INV-warehouse-adjustment-slice",
-    "INV-count-and-transfer-create"
+    "INV-count-and-transfer-create",
+    "INV-source-review-complete"
   ],
   "baseline": {
     "functions": 383,
@@ -50,47 +51,31 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 330 unknown cells open; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 326 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
     "id": "T01A-INV",
     "functionsInGroup": 34,
-    "functionsReviewed": [
-      "INV-001",
-      "INV-002",
-      "INV-003",
-      "INV-004",
-      "INV-005",
-      "INV-006",
-      "INV-007",
-      "INV-008",
-      "INV-009",
-      "INV-010",
-      "INV-012",
-      "INV-013",
-      "INV-014",
-      "INV-015",
-      "INV-016",
-      "INV-017",
-      "INV-018"
-    ],
+    "functionsSourceReviewed": 34,
     "unknownCellsInGroup": 13,
     "unknownCellsReviewed": 13,
-    "unknownCellsResolved": 0,
-    "dispositionsCertified": 96,
-    "newDispositionsThisBatch": 42,
-    "note": "Continue transfer edit and reports."
+    "unknownCellsResolved": 4,
+    "dispositionsCertified": 235,
+    "pendingApplicability": 6,
+    "ownerDecision": "OD-011",
+    "note": "All inventory functions source-reviewed; four unknowns resolved N/A, nine remain OPEN; six reversal slots pending."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2772,
-      "N/A": 286,
-      "PENDING": 1538
+      "REQUIRED": 2832,
+      "N/A": 365,
+      "PENDING": 1399
     },
     "unknownCells": {
-      "OPEN": 330,
-      "RESOLVED_PARTIAL": 1
+      "OPEN": 326,
+      "RESOLVED_PARTIAL": 1,
+      "RESOLVED": 4
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,

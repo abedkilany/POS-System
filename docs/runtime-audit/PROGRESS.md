@@ -178,3 +178,7 @@ Started INV, source-reviewed warehouse creation, sale warehouse/costing policy, 
 ## 2026-01-08 — INV counts and transfer creation batch
 
 Reviewed INV-012–018 and INV-018 transfer creation, adding 42 direct applicability decisions. Count draft writes were distinguished from approval's stock/accounting variance transaction and explicit reversal. Remaining INV functions and all static output/report routes continue.
+
+## 2026-01-08 — INV transfer lifecycle and read/output batch
+
+Reviewed INV-019–034, including transfer edit, query/history, batch trace/integrity, printing/export, draft transfer lines and costing observer. Added 124 direct applicability dispositions, then 15 lifecycle/auto-correction follow-ups. Four read-only unknown R cells were resolved N/A from exact query/display source; nine INV unknowns remain OPEN. Six reversal applicability cells remain pending under OD-011.

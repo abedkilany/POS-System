@@ -16,7 +16,7 @@
   },
   "provisionalIndependentCount": 358,
   "unknownEvidence": {
-    "count": 330,
+    "count": 326,
     "vector": [
       0,
       7,
@@ -25,7 +25,7 @@
       52,
       0,
       6,
-      221
+      217
     ],
     "fields": [
       "E",
@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T resolved as partial evidence, 330 cells remain open",
+    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved and four INV read-only R cells resolved N/A; 326 cells remain OPEN",
     "previousReportedVector": [
       0,
       7,

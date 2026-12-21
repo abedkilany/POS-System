@@ -21,3 +21,22 @@ All 13 INV historical unknowns were individually re-reviewed and remain OPEN. Wa
 - **INV-018 create transfer order:** `app_store_warehouse_cash.dart#L110-L245` validates distinct existing warehouses, nonempty/unique product lines, positive quantities and tracked products; it resolves unit quantities/costs then transactionally writes paired transfer movements and a pending-sync order.
 
 Count draft/sync boundaries are distinct from approval/reversal. Approval and transfer outcome assertions remain unexecuted.
+
+## INV-019–034: transfer edit, views, outputs and draft lines
+
+- **INV-019 one-line transfer:** registry-scoped UI route delegates to the same transfer-order validation/stock movement contract as INV-018; no independent service was found. It is treated as a single-line variant of that operation, with source route `warehouse_transfer_page.dart#L106-L245` and service `app_store_warehouse_cash.dart#L110-L245`.
+- **INV-020 edit transfer:** `app_store_warehouse_cash_transfer_edit.dart#L4-L160` requires valid order ID, distinct warehouses, nonempty lines, completed status and expected version; it reads active movement family and uses a posted-document transaction to reverse/repost transfer effects.
+- **INV-021–024, INV-028/029/033/034:** warehouse stock balance, transfer/movement history, batch details, integrity check and waste/loss history are read/review boundaries. Stock quantities/expiry/integrity values may be derived; these routes do not post stock movements. Catalog/warehouse joins apply where source shows them.
+- **INV-025/026/027:** warehouse inventory print, transfer print and expiry CSV export build external PDF/file output. Empty/source-data and output failures apply; there is no stock transaction or reversal/sync write in the output handler. External artifact completion remains outside code.
+- **INV-030/031/032:** warehouse transfer draft line add/remove/edit handlers mutate unsaved UI form state. Product/unit/positive quantity and base-quantity boundaries apply; persistence begins at separate transfer-order create/edit operations.
+
+Four read-only historical unknowns—INV-022.R, INV-028.R, INV-029.R and INV-033.R—were resolved N/A because exact bounded source routes query/display only and do not mutate source state. The remaining nine INV unknowns remain OPEN for config/count/transfer reversibility or external output evidence. Ledger open count is now 326, recounting from the 331 unique historical cells.
+
+## INV-011/030–034 and lifecycle follow-up
+
+- **INV-011 review auto-correction:** `app_store_inventory_count_reversal_batches.dart#L248-L285` accepts an existing `auto_correction` movement, no-ops an already-reviewed row, persists reviewer/time/note and records a sync change. It does not change stock quantity or accounting state.
+- **INV-030/031/032 transfer draft lines:** `warehouse_transfer_page.dart#L106-L148` and `#L587-L618` are unsaved form changes, not independent stock writes. Add/remove/edit inverse interactions are applicable within the draft form.
+- **INV-012 count-session create / INV-013 count entry / INV-014 reset / INV-017 cancel:** count draft state is saved locally; explicit sync changes arise in later approval/reversal. Count-line reset/cancel same-ID restore semantics remain pending under OD-011.
+- **INV-034 costing policy observation:** settings route is `settings_page_sections.dart#L482-L590`; it reads current/fixed costing method and up to five history rows without changing policy. Read-only restart/sync/reversal are N/A at this observer boundary.
+
+Across INV, 235 applicability slots now have direct source dispositions. Six reversal cells remain pending under OD-011. Four historical read-only R cells were resolved N/A; the other nine INV unknowns remain OPEN.

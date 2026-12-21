@@ -21567,9 +21567,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Review requires an existing stock movement and only accepts auto_correction movement type; already-reviewed movements no-op.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -21582,9 +21584,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Review updates reviewer/time/note metadata without recalculating stock quantity or valuation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -21597,45 +21601,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded review operation mutates stock-movement review metadata only and does not post accounting or inventory quantity changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Review is a durable movement metadata update with version and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Review is a durable movement metadata update with version and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Review is a durable movement metadata update with version and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Review metadata does not reverse or alter source stock/accounting effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Reviewed fields are persisted with the stock movement and should survive restart.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The method marks movement sync pending, records a review sync change and saves movement/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L248-L285"
+          ],
           "caseIds": []
         }
       }
@@ -21723,9 +21741,12 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "An open count session has a distinct cancel operation, making lifecycle reversal applicability explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L1-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L225-L285"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -21738,9 +21759,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Session creation saves local count-session data without recording an inventory sync event; sync begins on approve/reverse paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L1-L220"
+          ],
           "caseIds": []
         }
       }
@@ -21827,9 +21850,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Counted line can be reset through the same session/product line operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory.dart#L1-L220"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -22413,9 +22438,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The one-line transfer route delegates to transfer-order validation for distinct warehouses, product tracking and positive base quantity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L245",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L110-L245"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22427,9 +22455,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The single line is normalized to base quantity and valued at current product cost by the order service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L245",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L110-L245"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22442,9 +22473,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The route is a UI variant of warehouse transfer order creation and uses catalog, warehouse and stock movement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L245",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L110-L245"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -22475,9 +22509,13 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The one-line route delegates to the transfer-order lifecycle with edit/reversal operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L245",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L110-L245",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -22490,9 +22528,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The created transfer order and movements carry pending sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L110-L245"
+          ],
           "caseIds": []
         }
       }
@@ -22513,9 +22553,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit requires nonempty order ID, distinct warehouses, nonempty valid lines, completed status and matching expectedVersion.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22528,9 +22570,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit normalizes unit quantities, cost and paired warehouse movement values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22543,9 +22587,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit coordinates order, warehouses, catalog products, stock/batches/cost and downstream movements.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -22576,9 +22622,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The posted-document edit pipeline reverses old transfer movements and writes revised transfer state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -22591,9 +22639,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edited order and movements are persisted as sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfer_edit.dart#L4-L160"
+          ],
           "caseIds": []
         }
       }
@@ -22614,9 +22664,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22629,9 +22682,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed inventory balances, batch expiry days, or integrity comparison derives quantities/consistency values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22645,45 +22701,66 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This view joins inventory with warehouse/catalog/batch/stock state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L4-L56",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L1-L110"
+          ],
           "caseIds": []
         }
       }
@@ -22703,9 +22780,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22718,9 +22798,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route displays already-stored records/metadata without business amount derivation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22733,33 +22816,48 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded read path is confined to inventory record display.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -22772,9 +22870,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L100-L110"
+          ],
           "caseIds": []
         }
       }
@@ -22796,9 +22897,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22810,9 +22913,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed inventory balances, batch expiry days, or integrity comparison derives quantities/consistency values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22825,45 +22930,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This view joins inventory with warehouse/catalog/batch/stock state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         }
       }
@@ -22886,9 +23005,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22900,9 +23021,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed inventory balances, batch expiry days, or integrity comparison derives quantities/consistency values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -22915,45 +23038,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This view joins inventory with warehouse/catalog/batch/stock state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L1-L180"
+          ],
           "caseIds": []
         }
       }
@@ -22975,9 +23112,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print/export requires source data and must surface PDF/file/OS failure or empty-data boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -22990,9 +23129,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Inventory document output formats stock quantities, amounts, expiry or transfer lines.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23005,45 +23146,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads inventory/warehouse/transfer data and invokes PDF/CSV platform output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L150-L210"
+          ],
           "caseIds": []
         }
       }
@@ -23065,9 +23220,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print/export requires source data and must surface PDF/file/OS failure or empty-data boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23080,9 +23237,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Inventory document output formats stock quantities, amounts, expiry or transfer lines.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23095,33 +23254,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads inventory/warehouse/transfer data and invokes PDF/CSV platform output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -23134,9 +23303,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L600-L650"
+          ],
           "caseIds": []
         }
       }
@@ -23156,9 +23327,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print/export requires source data and must surface PDF/file/OS failure or empty-data boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23171,9 +23344,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Inventory document output formats stock quantities, amounts, expiry or transfer lines.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23186,33 +23361,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads inventory/warehouse/transfer data and invokes PDF/CSV platform output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print/export can create repeated external artifact operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -23225,9 +23410,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The output operation does not mutate posted stock/business records or emit inventory sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L300-L355"
+          ],
           "caseIds": []
         }
       }
@@ -23291,45 +23478,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded read path is confined to inventory record display.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+          ],
           "caseIds": []
         }
       }
@@ -23351,9 +23552,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23366,9 +23569,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed inventory balances, batch expiry days, or integrity comparison derives quantities/consistency values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23381,45 +23586,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This view joins inventory with warehouse/catalog/batch/stock state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+          ],
           "caseIds": []
         }
       }
@@ -23439,9 +23658,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line operation checks product/line identity and positive quantity/unit conversion boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23454,9 +23675,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Line quantity/unit changes normalize base quantity and affect transfer totals.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23469,33 +23692,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft transfer lines reference catalog product and warehouse state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line add/remove/edit operations have paired line changes within the same transfer form; inverse/edit-back applicability applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L148"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -23508,9 +23741,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L138"
+          ],
           "caseIds": []
         }
       }
@@ -23530,9 +23765,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line operation checks product/line identity and positive quantity/unit conversion boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23545,9 +23782,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Line quantity/unit changes normalize base quantity and affect transfer totals.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23560,33 +23799,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft transfer lines reference catalog product and warehouse state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line add/remove/edit operations have paired line changes within the same transfer form; inverse/edit-back applicability applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L148"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -23599,9 +23848,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L144-L148"
+          ],
           "caseIds": []
         }
       }
@@ -23621,9 +23872,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line operation checks product/line identity and positive quantity/unit conversion boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23636,9 +23889,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Line quantity/unit changes normalize base quantity and affect transfer totals.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23651,33 +23906,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft transfer lines reference catalog product and warehouse state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft line add/remove/edit operations have paired line changes within the same transfer form; inverse/edit-back applicability applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L106-L148"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -23690,9 +23955,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The indexed line mutation changes unsaved transfer-form state; persistent transfer creation/edit is separately indexed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L587-L618"
+          ],
           "caseIds": []
         }
       }
@@ -23714,9 +23981,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23729,9 +23998,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route displays already-stored records/metadata without business amount derivation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23744,45 +24015,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded read path is confined to inventory record display.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+          ],
           "caseIds": []
         }
       }
@@ -23803,9 +24088,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Read/review route must handle unavailable IDs, empty query results and data/query fallback as applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -23818,9 +24105,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route displays already-stored records/metadata without business amount derivation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -23840,39 +24129,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded view/review route reads or annotates review metadata without a stock/accounting transaction or business sync mutation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L482-L590"
+          ],
           "caseIds": []
         }
       }
@@ -39767,7 +40068,7 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 330,
+    "count": 326,
     "enumeratedVector": [
       0,
       7,
@@ -39776,7 +40077,7 @@
       52,
       0,
       6,
-      221
+      217
     ],
     "reportedVector": [
       0,
@@ -39786,27 +40087,27 @@
       52,
       0,
       6,
-      221
+      217
     ],
     "groups": {
+      "ACC": 12,
+      "AUX": 145,
+      "BAR": 11,
+      "CSH": 11,
+      "CUS": 11,
+      "DLV": 5,
+      "EXP": 13,
+      "INV": 9,
+      "MFG": 6,
+      "PRD": 25,
+      "PUR": 2,
+      "QUO": 5,
+      "RPT": 5,
+      "SAL": 8,
       "SEC": 8,
       "SET": 2,
-      "PRD": 25,
-      "BAR": 11,
-      "QUO": 5,
-      "DLV": 5,
-      "CUS": 11,
       "SUP": 8,
-      "CSH": 11,
-      "ACC": 12,
-      "SAL": 8,
-      "PUR": 2,
-      "EXP": 13,
-      "INV": 13,
-      "MFG": 6,
-      "RPT": 5,
-      "SYS": 40,
-      "AUX": 145
+      "SYS": 40
     },
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
     "cells": [
@@ -42191,14 +42492,18 @@
         "functionId": "INV-022",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
+        "status": "RESOLVED",
+        "resolution": "N/A — the bounded indexed operation is a read/display route and does not mutate source business state; reversal is not applicable at this operation boundary.",
         "caseIds": [],
-        "reviewStatus": "REVIEWED_OPEN",
-        "reviewFinding": "Transfer history is a read route; the meaning of historical R for a read-only function is not established by source inspection alone.",
+        "reviewStatus": "REVIEWED_RESOLVED",
+        "reviewFinding": "Direct route inspection shows query/display only; any separately indexed edit/cancel actions are separate operations and do not change this function boundary.",
         "reviewEvidence": [
           "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500"
+        ],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L400-L500"
         ]
       },
       {
@@ -42233,15 +42538,18 @@
         "functionId": "INV-028",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
+        "status": "RESOLVED",
+        "resolution": "N/A — the bounded indexed operation is a read/display route and does not mutate source business state; reversal is not applicable at this operation boundary.",
         "caseIds": [],
-        "reviewStatus": "REVIEWED_OPEN",
-        "reviewFinding": "Stock-movement history is observational and does not define inverse behavior; keep OPEN until the registry R criterion is confirmed.",
+        "reviewStatus": "REVIEWED_RESOLVED",
+        "reviewFinding": "Direct route inspection shows query/display only; any separately indexed edit/cancel actions are separate operations and do not change this function boundary.",
         "reviewEvidence": [
           "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L348",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
+        ],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L360"
         ]
       },
       {
@@ -42249,15 +42557,18 @@
         "functionId": "INV-029",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
+        "status": "RESOLVED",
+        "resolution": "N/A — the bounded indexed operation is a read/display route and does not mutate source business state; reversal is not applicable at this operation boundary.",
         "caseIds": [],
-        "reviewStatus": "REVIEWED_OPEN",
-        "reviewFinding": "Batch/expiry detail is observational; bounded source does not establish the intended R-axis disposition.",
+        "reviewStatus": "REVIEWED_RESOLVED",
+        "reviewFinding": "Direct route inspection shows query/display only; any separately indexed edit/cancel actions are separate operations and do not change this function boundary.",
         "reviewEvidence": [
           "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
+        ],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280"
         ]
       },
       {
@@ -42265,15 +42576,18 @@
         "functionId": "INV-033",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
+        "status": "RESOLVED",
+        "resolution": "N/A — the bounded indexed operation is a read/display route and does not mutate source business state; reversal is not applicable at this operation boundary.",
         "caseIds": [],
-        "reviewStatus": "REVIEWED_OPEN",
-        "reviewFinding": "Waste/loss history is observational; related delete/reversal is a separate operation and does not prove same-ID inverse for the view.",
+        "reviewStatus": "REVIEWED_RESOLVED",
+        "reviewFinding": "Direct route inspection shows query/display only; any separately indexed edit/cancel actions are separate operations and do not change this function boundary.",
         "reviewEvidence": [
           "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510",
-          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
+        ],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510"
         ]
       },
       {
@@ -43673,7 +43987,7 @@
       }
     ],
     "status": "RECONCILED",
-    "note": "The historical 331-cell list is preserved. SEC-001.T has a source-backed partial resolution; 330 cells remain OPEN. PRD unknowns were individually re-reviewed and marked REVIEWED_OPEN with cell-specific bounded findings; they remain unresolved pending evidence boundary/owner decisions.",
+    "note": "The historical 331-cell list is preserved. SEC-001.T is partially resolved. Four INV read-only R cells were independently reviewed and resolved N/A with direct route evidence; 326 cells remain OPEN under current owner evidence boundaries.",
     "reconciliation": {
       "status": "RECONCILED_FROM_EXACT_CELL_LEDGER",
       "method": "Independently recounted the 331 unique residual cells by E/G/I/W/T/O/D/R and compared every cell with its function's originalMask at the matching field position.",
@@ -43707,7 +44021,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 330,
+      "currentOpenCount": 326,
       "currentOpenVector": [
         0,
         7,
@@ -43716,8 +44030,9 @@
         52,
         0,
         6,
-        221
-      ]
+        217
+      ],
+      "resolvedSinceBaseline": 5
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."

@@ -98,3 +98,13 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** define the evidence threshold for exact inverse vs separate compensating operation for expense draft/catalog and refund axes, and for unresolved OS print completion. Options: require same-ID/preimage or transaction-level compensation evidence, recording partial scope when only a separate operation exists; or limit reversal applicability to explicit posted-document compensation and classify non-posted config/draft actions N/A under that agreed scope. Print W needs either an accepted application boundary (request handoff) or remains OPEN until platform output can be observed.
 
 **Current state:** OPEN. Continue independent T01a groups.
+
+## OD-011 — Reversal applicability for inventory policy and count lifecycle
+
+**Affected scope:** INV-001 warehouse create, INV-002 sale warehouse selection, INV-003 costing method, INV-008 expiry batch status, INV-014 count-line reset and INV-017 count-session cancel reversal applicability.
+
+**Evidence:** warehouse/configuration/costing changes persist shared settings or identity used by later documents; expiry status persists inventory batch state; count reset/cancel changes draft-session state. Source links and exact current dispositions remain in `obligations.json` and `INV_SOURCE_REVIEW.md`. Re-entering a value or starting another count is not automatically an exact same-ID inverse.
+
+**Decision needed:** define whether reversal applicability requires an explicit same-ID preimage/restore, a separate compensating operation, or applies only to posted business effects. Options: require and trace exact restore/compensation for every persisted policy/draft mutation; or scope reversal to posted inventory/business effects and set non-posted preferences/drafts N/A only under that agreed scope. No option chosen here.
+
+**Current state:** OPEN. Continue independent inventory and other functional work.
