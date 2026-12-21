@@ -769,7 +769,8 @@
         "LEG-286",
         "LEG-300",
         "AUD-SYNC-STOCK-CATALOG-SEQUENCE",
-        "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE"
+        "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE",
+        "AUD-R60-EXPIRY-OPENING-STOCK-ATOMICITY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -790,7 +791,8 @@
         "LEG-350",
         "LEG-351",
         "LEG-101",
-        "LEG-286"
+        "LEG-286",
+        "AUD-R37-STALE-PRODUCT-SYNC-ROW"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1792,7 +1794,9 @@
         "AUD-SALE-RETURN-DISCOUNT-VAT",
         "AUD-SALE-COST-LAYERS",
         "LEG-274",
-        "LEG-502"
+        "LEG-502",
+        "AUD-SALE-NONSTOCK-RETURN",
+        "AUD-SALE-RETURN-CONCURRENT"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -1877,7 +1881,8 @@
         "AUD-SALE-RETURN-CASH",
         "AUD-CASH-REFUND-CONCURRENT",
         "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
-        "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+        "AUD-SALE-REFUND-ATOMIC-ROLLBACK",
+        "AUD-SALE-REFUND-CASH-UI"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2071,7 +2076,8 @@
       "caseIds": [
         "AUD-QUO-CREATE",
         "AUD-QUO-CONVERSION-RACE",
-        "AUD-QUO-CONVERSION-LINK-FAILURE"
+        "AUD-QUO-CONVERSION-LINK-FAILURE",
+        "AUD-R28-QUOTATION-CONVERSION-PERMISSION"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2403,7 +2409,8 @@
       "originalUnknownCount": 0,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-411"
+        "LEG-411",
+        "AUD-R31-PURCHASE-RETURN-EDIT-REAUTH"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2469,7 +2476,10 @@
         "LEG-203",
         "LEG-204",
         "LEG-206",
-        "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE"
+        "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
+        "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
+        "AUD-PUR-CANCELLED-REFUND",
+        "AUD-PUR-NONCASH-REFUND-GUARD"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -2491,7 +2501,8 @@
         "LEG-207",
         "AUD-PUR-RETURN-REFUND-REPLAY",
         "AUD-PUR-RETURN-REFUND-CONCURRENT",
-        "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL"
+        "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
+        "AUD-PUR-RETURN-REFUND-UI"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -3740,7 +3751,9 @@
         "LEG-353",
         "AUD-INV-ADJUSTMENT-REPLAY",
         "AUD-INV-ADJUSTMENT-CONFLICT",
-        "AUD-INV-ADJUSTMENT-CONCURRENT"
+        "AUD-INV-ADJUSTMENT-CONCURRENT",
+        "AUD-R47-STOCK-DEFAULT-SYNC-TARGET",
+        "AUD-R40-STOCK-EVENT-EPOCH"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4598,7 +4611,8 @@
         "LEG-070",
         "AUD-REPORT-FINANCIAL-LINEAGE",
         "AUD-ACC-INACTIVE-HISTORY",
-        "AUD-ACC-ACCOUNT-TYPE-HISTORY"
+        "AUD-ACC-ACCOUNT-TYPE-HISTORY",
+        "AUD-ACC-PERIOD-INACTIVE-HISTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -4925,7 +4939,8 @@
         "AUD-RPT-PURCHASE-RETURN-NET",
         "AUD-RPT-SALES-USD-LBP-AGGREGATES",
         "AUD-RPT-DAILY-METRICS-SALE-CANCEL",
-        "AUD-RPT-INFLIGHT-REVISION-CACHE"
+        "AUD-RPT-INFLIGHT-REVISION-CACHE",
+        "AUD-RPT-CASH-LOCAL-DAY-UTC-BOUNDARIES"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -5089,7 +5104,8 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "LEG-382"
+        "LEG-382",
+        "AUD-R59-PARTIAL-RESTORE-INVENTORY"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -6292,7 +6308,8 @@
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SUBSCRIBER-EDIT"
+        "AUD-SUBSCRIBER-EDIT",
+        "AUD-CONTROL-PLANE-SUBSCRIBER-SERVICE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -6330,7 +6347,8 @@
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SUBSCRIBER-PASSWORD-RESET"
+        "AUD-SUBSCRIBER-PASSWORD-RESET",
+        "AUD-CONTROL-PLANE-PASSWORD-RESET-SERVICE"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7000,7 +7018,8 @@
       "applicability": "PENDING",
       "caseIds": [
         "LEG-221",
-        "LEG-298"
+        "LEG-298",
+        "AUD-R42-ACCOUNTING-DELTA-OUT-OF-ORDER"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7108,7 +7127,8 @@
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
-        "AUD-SYNC-ACK-SETTLEMENT"
+        "AUD-SYNC-ACK-SETTLEMENT",
+        "AUD-SYNC-REJECTED-ACK"
       ],
       "status": "PARTIAL_WRITTEN"
     },
@@ -7439,8 +7459,10 @@
       "observation": "No-stock return lacks the stock branch's authoritative credit-note reread.",
       "verification": "If reachable, simultaneous selected returns must never exceed original quantity/value.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SALE-RETURN-CONCURRENT"
+      ]
     },
     {
       "id": "R03",
@@ -7456,7 +7478,8 @@
         "AUD-CASH-REFUND",
         "AUD-CASH-REFUND-CONCURRENT",
         "AUD-SALE-REFUND-SAME-KEY-CONCURRENT",
-        "AUD-SALE-REFUND-ATOMIC-ROLLBACK"
+        "AUD-SALE-REFUND-ATOMIC-ROLLBACK",
+        "AUD-SALE-REFUND-CASH-UI"
       ]
     },
     {
@@ -7504,7 +7527,8 @@
         "AUD-PUR-ORDINARY-REFUND-OVERPAYMENT-RACE",
         "AUD-PUR-ORDINARY-REFUND-ATOMICITY",
         "AUD-PUR-CANCELLED-REFUND",
-        "AUD-PUR-NONCASH-REFUND-GUARD"
+        "AUD-PUR-NONCASH-REFUND-GUARD",
+        "AUD-PUR-RETURN-REFUND-UI"
       ]
     },
     {
@@ -7516,8 +7540,10 @@
       "observation": "Purchase target uses caller voucher currency; usual AppStore path uses base currency.",
       "verification": "Find non-base caller; reject or normalize incompatible currencies without wrong allocation.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R07-NON-BASE-PAYMENT"
+      ]
     },
     {
       "id": "R08",
@@ -7528,8 +7554,10 @@
       "observation": "Zero-paid allocation rebuild emits unpaid; receipt helper emits credit.",
       "verification": "Define status contract and compare filters, credit/aging lists after receive and rebuild.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R08-ZERO-CREDIT-REBUILD"
+      ]
     },
     {
       "id": "R09",
@@ -7645,8 +7673,10 @@
       "observation": "Inventory role allocation zeroes raw/finished at nonpositive total and can skip offsetting categories at zero; total may remain correct.",
       "verification": "Negative/offsetting category fixture; validate role mappings, migration, GL category and total under defined policy.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R16-OFFSETTING-INVENTORY"
+      ]
     },
     {
       "id": "R17",
@@ -7672,8 +7702,10 @@
       "observation": "Unfunded drawer opening resets location balance without matched GL/ledger movement in branch.",
       "verification": "Fresh and reopened drawer, opening 100->150; establish physical count baseline/funding policy and reconcile ledger/cache/GL.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R18-REOPEN-COUNT"
+      ]
     },
     {
       "id": "R19",
@@ -7702,8 +7734,10 @@
       "observation": "Cheque registry create/clear/bounce status-only; settlement policy undecided; pending pre-read vs update race.",
       "verification": "Clarify informational vs posting contract; concurrent clear/bounce; if financial, require bank/GL/party settlement trace.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R20-CHEQUE-INFORMATIONAL"
+      ]
     },
     {
       "id": "R21",
@@ -7760,8 +7794,10 @@
       "observation": "Manual journal UI lists active postable cash accounts; GL posting/edit has no corresponding operational cash mutation.",
       "verification": "Manual cash debit/credit/edit, compare ledger/location/drawer/GL; decide prohibition or paired posting contract.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R24-MANUAL-CASH-JOURNAL"
+      ]
     },
     {
       "id": "R25",
@@ -7816,8 +7852,10 @@
       "observation": "Quotation conversion UI demands quotationsManage only; domain also salesCreate.",
       "verification": "Role with only quotationsManage must see correct disabled/hidden action or guided permission response; no bypass claim.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R28-QUOTATION-CONVERSION-PERMISSION"
+      ]
     },
     {
       "id": "R29",
@@ -7828,8 +7866,10 @@
       "observation": "User/role management delegates all known permissions/roles without visible actor-grant ceiling; owner invariants exist.",
       "verification": "Define explicit delegation policy, least privilege and owner constraints; negative actor/role matrix, no exploit assumed.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R29-ROLE-DELEGATION-CEILING"
+      ]
     },
     {
       "id": "R30",
@@ -7840,8 +7880,10 @@
       "observation": "Reauth stores reusable action set sharing expiry; new authorization extends prior actions.",
       "verification": "Define per-action lifetime/consumption and session transition policy; separate users/actions, expiry, switch/revocation.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R30-REAUTH-ONE-TIME"
+      ]
     },
     {
       "id": "R31",
@@ -7852,8 +7894,10 @@
       "observation": "Purchase return edit opens/saves without fresh purchaseReverse request; domain enforces grant and permissions.",
       "verification": "Fresh no-grant vs valid grant, keyboard/button convergence; UI must handle challenge and domain rejection correctly.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R31-PURCHASE-RETURN-EDIT-REAUTH"
+      ]
     },
     {
       "id": "R32",
@@ -7864,8 +7908,10 @@
       "observation": "Cash-history reversal accountingManage and static service vs ordinary cash session-aware authorizations; differing guard boundaries.",
       "verification": "Define reversal authorization explicitly; alternate service callers, revocation/session and negative-permission cases, no bypass asserted.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R32-CASH-REVERSAL-PERMISSIONS"
+      ]
     },
     {
       "id": "R33",
@@ -7876,8 +7922,10 @@
       "observation": "Party ledger action offers payment OR manage but common settlement requires payment permission and cashBoxManage for cash.",
       "verification": "Roles with each key, cash/noncash, direct/voucher paths; correct action gating and domain enforcement.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R33-CASH-PERMISSION-MATRIX"
+      ]
     },
     {
       "id": "R34",
@@ -7888,8 +7936,10 @@
       "observation": "permissionsManage alone enters settings nav but cannot enter user/role editor.",
       "verification": "Define key purpose; role with only this key and each management key, navigation vs action matrix.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R34-ROLE-MANAGER-UI"
+      ]
     },
     {
       "id": "R35",
@@ -7928,8 +7978,10 @@
       "observation": "Stale remote payload may lose RAM conflict check yet be staged for unconditional typed row replacement.",
       "verification": "Nonduplicate incoming version 2 vs local 3; compare RAM/SQLite after persistence/restart and upstream rejection.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R37-STALE-PRODUCT-SYNC-ROW"
+      ]
     },
     {
       "id": "R38",
@@ -7969,8 +8021,10 @@
       "observation": "Direct stock event uses epoch=1 and positive seq, unlike current-store epoch and Client drafts.",
       "verification": "Post-reset epoch >1 and client/host push; trace normalization and accept correct stock movements exactly once.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R40-STOCK-EVENT-EPOCH"
+      ]
     },
     {
       "id": "R41",
@@ -7981,8 +8035,12 @@
       "observation": "Direct/LAN push-only empty ACK list falls back to all sent IDs even after mark rejected.",
       "verification": "All-rejected vs omitted legacy ACK vs mixed ACK protocol; queue/rejection state must preserve explicit rejection.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-SYNC-REJECTED-ACK",
+        "AUD-R41-PEER-ROUNDTRIP",
+        "AUD-R41-DIRECT-HOST-ACCEPTANCE"
+      ]
     },
     {
       "id": "R42",
@@ -7993,8 +8051,10 @@
       "observation": "Accounting delta most rows unconditional PK overwrite; drawer has status/revision check; capture not one read transaction.",
       "verification": "Out-of-order journal/voucher/cash deltas, concurrent capture; verify ordering/versions and consistent cut across tables.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R42-ACCOUNTING-DELTA-OUT-OF-ORDER"
+      ]
     },
     {
       "id": "R43",
@@ -8005,8 +8065,10 @@
       "observation": "Snapshot replacement imports host history as synced, empty queue; unsent work preservation not shown.",
       "verification": "Manual repair, rejected pending draft/concurrent edits; enforce exact generation/store/branch/epoch and defined conflict disposition before replace.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R43-CLIENT-SNAPSHOT-PENDING-WORK"
+      ]
     },
     {
       "id": "R44",
@@ -8017,8 +8079,10 @@
       "observation": "Secure pairing present but push/ACK consumes claimed device/store/branch/cursor fields; complete binding unproven.",
       "verification": "Document authority binding; authenticated mismatched claims, invalid cursor/sequence, tenant isolation negative matrix; no demonstrated exploit.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R44-FOREIGN-STORE-PUSH"
+      ]
     },
     {
       "id": "R45",
@@ -8029,8 +8093,10 @@
       "observation": "Active replay/dirty handling omits inventory_batch, cash_accounting_delta, warehouse_transfer_order; alternate implementation not active evidence.",
       "verification": "Per type send/accept/apply/ack, compare actual table sets and references, not event count only; include missing financial children.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ]
     },
     {
       "id": "R46",
@@ -8041,8 +8107,10 @@
       "observation": "Active stock replay persists movement without equivalent warehouse/batch mutation; alternate service differs.",
       "verification": "Receive movement with batch/warehouse impact; compare movements, balances, projections and valuation across stores/restart.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R46-SYNC-STOCK-BATCH-PROJECTION"
+      ]
     },
     {
       "id": "R47",
@@ -8053,8 +8121,10 @@
       "observation": "Nonempty direct method default overrides configured host/local target when omitted.",
       "verification": "Each configured mode and caller omitted/explicit target; prove intended delivery/repair or local-only behavior.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R47-STOCK-DEFAULT-SYNC-TARGET"
+      ]
     },
     {
       "id": "R48",
@@ -8065,8 +8135,10 @@
       "observation": "Snapshot collection mismatch: creditNotes, cashRefundAllocations, transfer orders, deficits/settlements absent as named collections; fixed assets/depreciation/cheques outside reviewed phase8 capture/map.",
       "verification": "Decode required collections, prove reconstruction or inclusion, verify empty vs missing and preexisting rows, consistency/lineage, all affected tables/observers incl GL.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R48-SNAPSHOT-COLLECTION-KEYS"
+      ]
     },
     {
       "id": "R49",
@@ -8119,8 +8191,10 @@
       "observation": "Party compatibility sums invoice currency raw, journal uses base amounts without per-line currency; settlement cash/raw allocation may differ.",
       "verification": "Sale/pay/return/refund in at least two currencies, rate/date and rounding; compare invoice, party, allocation, cash location, GL/control and reports.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R52-USD-LBP-RECEIPT"
+      ]
     },
     {
       "id": "R53",
@@ -8131,8 +8205,10 @@
       "observation": "UTC ledger timestamps vs Reports local-midnight strings, unlike Accounting UTC bounds.",
       "verification": "Local midnight/DST boundaries and previous/next day entries; same direction/context, compare report cash daily totals.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7840002968",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-RPT-CASH-LOCAL-DAY-UTC-BOUNDARIES"
+      ]
     },
     {
       "id": "R54",
@@ -8216,8 +8292,10 @@
       "observation": "Selected backup restore unconditionally replaces some inventory tables.",
       "verification": "Restore customers only and compare all inventory state, including missing legacy keys.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7846494535",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R59-PARTIAL-RESTORE-INVENTORY"
+      ]
     },
     {
       "id": "R60",
@@ -8228,8 +8306,10 @@
       "observation": "Expiry-enabled product with opening stock may commit master before stock error.",
       "verification": "Check failed form outcome and persistence before/after restart.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7846494535",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R60-EXPIRY-OPENING-STOCK-ATOMICITY"
+      ]
     },
     {
       "id": "R61",
@@ -8240,8 +8320,10 @@
       "observation": "Shell clears account cache before remote logout revocation path.",
       "verification": "Verify local and remote session policy on isolated accounts.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7846640553",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R61-REMOTE-LOGOUT-SERVICE"
+      ]
     },
     {
       "id": "R62",
@@ -8252,8 +8334,10 @@
       "observation": "Remote password reset success may ignore local reset failure.",
       "verification": "Verify matching/missing local user, restart and login convergence.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7846640553",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R62-RESET-LOCAL-MISMATCH"
+      ]
     },
     {
       "id": "R63",
@@ -8264,8 +8348,10 @@
       "observation": "Protected owner remote update precedes local persistence.",
       "verification": "Inject local persistence failure after isolated remote success.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R63-OWNER-REMOTE-LOCAL-FAILURE"
+      ]
     },
     {
       "id": "R64",
@@ -8276,8 +8362,10 @@
       "observation": "Subscriber account/store/subscription updates are separate statements.",
       "verification": "Verify partial failure, retry and all-or-nothing policy.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R64-SUBSCRIBER-EDIT-ATOMICITY"
+      ]
     },
     {
       "id": "R65",
@@ -8288,8 +8376,10 @@
       "observation": "Subscriber deletion removes dependent control-plane rows separately.",
       "verification": "Interrupt deletion on disposable control plane; verify recovery and isolation.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R65-SUBSCRIBER-DELETE-ATOMICITY"
+      ]
     },
     {
       "id": "R66",
@@ -8300,8 +8390,10 @@
       "observation": "Old reset grants invalidated before new grant insertion.",
       "verification": "Verify issuance failure, retry, expiry.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R66-RESET-GRANT-ATOMICITY"
+      ]
     },
     {
       "id": "R67",
@@ -8312,8 +8404,10 @@
       "observation": "Subscriber ensureTables executes before admin authentication.",
       "verification": "Verify denied requests cause no unintended state change on isolated server.",
       "sourceComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-      "status": "UNMAPPED",
-      "caseIds": []
+      "status": "PARTIAL_WRITTEN",
+      "caseIds": [
+        "AUD-R67-AUTH-BEFORE-SCHEMA"
+      ]
     }
   ],
   "legacyTestFiles": [
@@ -23793,6 +23887,561 @@
       ],
       "scope": "A three-unit receipt at $5 is physically and financially posted, then its warehouse projection is removed in the disposable fixture. The read-only integrity check must flag the mismatch while retaining the independently known $15 GL and batch values. The report may show the batch value or explicitly block the inconsistent read. Automatic repair and offsetting category/rounding cases remain open.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CONTROL-PLANE-PASSWORD-RESET-SERVICE",
+      "path": "test/runtime_audit_control_plane_subscriber_service_test.dart",
+      "selector": "admin password reset service sends the reason and returns the reset code",
+      "functionIds": [
+        "AUX-023"
+      ],
+      "riskIds": [],
+      "scope": "AccountAuthService uses an injected MockClient. The case checks the admin reset POST route, bearer token, account ID, trimmed reason and decoded reset code. It does not call the server, create a one-time grant, or test grant expiry/atomicity.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-CONTROL-PLANE-SUBSCRIBER-SERVICE",
+      "path": "test/runtime_audit_control_plane_subscriber_service_test.dart",
+      "selector": "subscriber admin service sends the normalized update and returns success",
+      "functionIds": [
+        "AUX-021"
+      ],
+      "riskIds": [],
+      "scope": "AccountAuthService is called with an injected MockClient. The case checks PATCH route, platform admin bearer token, normalized subscriber fields, UTC trial date serialization, and the decoded success response. The HTTP server and database transaction are not exercised, so control-plane atomicity remains open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-PUR-RETURN-REFUND-UI",
+      "path": "test/runtime_audit_purchase_return_refund_ui_test.dart",
+      "selector": "cash page posts a partial supplier refund for a purchase return (R06)",
+      "functionIds": [
+        "PUR-012"
+      ],
+      "riskIds": [
+        "R06"
+      ],
+      "scope": "Windows employee cash-page widget route posts a $15 partial cash refund against a $40 purchase-return entitlement and checks remaining entitlement, drawer balance, and one supplier-refund ledger row. Does not claim native Windows execution or full supplier-ledger/GL reconciliation.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R07-NON-BASE-PAYMENT",
+      "path": "test/runtime_audit_purchase_payment_currency_test.dart",
+      "selector": "non-base supplier payment is rejected or keeps its USD reference allocation (R07)",
+      "functionIds": [],
+      "riskIds": [
+        "R07"
+      ],
+      "scope": "SQLite purchase fixture submits an LBP supplier payment for a USD purchase with an explicit USD reference amount and exchange rate. The case permits safe rejection with no durable voucher/allocation, or successful posting only when the reference remains USD 40 at the stated rate. It does not cover AppStore payment UI, other exchange rates, or subsequent refund/reversal.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R08-ZERO-CREDIT-REBUILD",
+      "path": "test/runtime_audit_purchase_payment_currency_test.dart",
+      "selector": "zero-paid credit purchase keeps credit status when allocation cache rebuilds (R08)",
+      "functionIds": [],
+      "riskIds": [
+        "R08"
+      ],
+      "scope": "SQLite purchase fixture verifies a received zero-paid credit purchase retains the canonical credit status after rebuilding its active-allocation cache. It does not cover partial allocations, nonzero receipt helper paths, supplier-credit aging reports, or payment allocation migration.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R16-OFFSETTING-INVENTORY",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "inventory classification repairs an offsetting negative category without changing total value (R16)",
+      "functionIds": [],
+      "riskIds": [
+        "R16"
+      ],
+      "scope": "SQLite fixture makes the raw-material GL category negative by moving value to merchandise without changing the total. Classification reconciliation must restore raw, finished and merchandise balances to physical valuation while preserving the inventory total. Negative physical category rows and migration lineage remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R18-REOPEN-COUNT",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "reopening a drawer at a higher count requires an explicit funding movement (R18)",
+      "functionIds": [],
+      "riskIds": [
+        "R18"
+      ],
+      "scope": "SQLite fixture starts with a $100 opening balance, closes the first shift at $100, then tries to reopen at $150 without a funding location. Chosen policy treats a higher opening count as a distinct funding event and requires rejection or an explicit transfer; silent cache-only increase is not accepted.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R20-CHEQUE-INFORMATIONAL",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "cheque clear and bounce remain informational and cannot repost a terminal cheque (R20)",
+      "functionIds": [],
+      "riskIds": [
+        "R20"
+      ],
+      "scope": "SQLite cheque registry case clears a received cheque, then attempts a bounce. Chosen policy treats registry state as informational until a separate posted settlement; the terminal state must remain cleared and no journal or cash-ledger row may be created.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R24-MANUAL-CASH-JOURNAL",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "manual journal cannot change an operational cash account without a cash event (R24)",
+      "functionIds": [],
+      "riskIds": [
+        "R24"
+      ],
+      "scope": "SQLite accounting case submits a manual journal directly against the cash account. Chosen policy rejects manual cash/bank GL mutation because it has no matching operational cash event; journal state must remain unchanged.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R28-QUOTATION-CONVERSION-PERMISSION",
+      "path": "test/runtime_audit_quotation_conversion_permission_test.dart",
+      "selector": "a quotation-only role cannot convert a quotation into a sale (R28)",
+      "functionIds": [
+        "QUO-002"
+      ],
+      "riskIds": [
+        "R28"
+      ],
+      "scope": "SQLite-backed AppStore scenario creates a draft quotation as owner, then signs in as a role with quotationsManage but without salesCreate. Conversion must be refused with the quotation still Draft, no converted sale ID, and no additional sale. This covers the domain permission boundary only; action visibility, guided UI feedback, and Windows runtime are open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R29-ROLE-DELEGATION-CEILING",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "role manager cannot grant accounting authority outside the actor permission set (R29)",
+      "functionIds": [],
+      "riskIds": [
+        "R29"
+      ],
+      "scope": "SQLite AppStore session has role-management permission only and attempts to create a role with accounting-management permission. Chosen policy applies a least-privilege delegation ceiling and requires rejection without persisting the role.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R30-REAUTH-ONE-TIME",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "sensitive authorization is consumed by its first matching operation (R30)",
+      "functionIds": [],
+      "riskIds": [
+        "R30"
+      ],
+      "scope": "SQLite AppStore session receives an action-specific reauthorization, then the test switches off the fixture-only domain gate bypass and requires the same action twice. Chosen policy accepts the first operation and rejects reuse.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R31-PURCHASE-RETURN-EDIT-REAUTH",
+      "path": "test/runtime_audit_purchase_return_edit_authorization_test.dart",
+      "selector": "editing a returned purchase requires a fresh purchase-reverse grant (R31)",
+      "functionIds": [
+        "PUR-008"
+      ],
+      "riskIds": [
+        "R31"
+      ],
+      "scope": "SQLite-backed AppStore scenario creates a posted return as owner, then signs in as a user with purchase manage/cancel permissions but no purchaseReverse sensitive-action grant. Editing must be refused and the returned purchase status/version must remain unchanged. The purchase editor dialog, guided authorization prompt, and Windows runtime remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R32-CASH-REVERSAL-PERMISSIONS",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "cash reversal service rejects an accounting-only session (R32)",
+      "functionIds": [],
+      "riskIds": [
+        "R32"
+      ],
+      "scope": "SQLite AppStore posts a cash deposit, then applies an accounting-only session and calls CashReversalService directly. Chosen policy requires accounting-management and cash-box-management authority at the service boundary and rejects reversal without adding a ledger row.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R33-CASH-PERMISSION-MATRIX",
+      "path": "test/runtime_audit_remaining_policy_contracts_test.dart",
+      "selector": "cash settlement requires both party payment permission and cash-box permission (R33)",
+      "functionIds": [],
+      "riskIds": [
+        "R33"
+      ],
+      "scope": "SQLite AppStore case tries customer cash settlement with only customer-payment permission, then with only cash-box permission. Chosen policy requires both permissions and rejects both attempts before inserting a receipt voucher.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R34-ROLE-MANAGER-UI",
+      "path": "test/runtime_audit_employee_role_management_ui_test.dart",
+      "selector": "role manager can access role controls without user controls (R34)",
+      "functionIds": [],
+      "riskIds": [
+        "R34"
+      ],
+      "scope": "Flutter widget case provisions and signs in as an employee with rolesManage and without usersManage. It requires the role-management action to be enabled and user-management actions to remain unavailable. It does not define the separate permissionsManage key policy, exercise a completed edit/save through sensitive-action UI, or establish native Windows runtime behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R37-STALE-PRODUCT-SYNC-ROW",
+      "path": "test/runtime_audit_stale_product_sync_reconciliation_test.dart",
+      "selector": "a stale remote product version cannot replace the newer local SQLite row (R37)",
+      "functionIds": [
+        "PRD-002"
+      ],
+      "riskIds": [
+        "R37"
+      ],
+      "scope": "SQLite-backed AppStore applies a remote product payload at version 2 after the local product reaches version 3. It independently requires the current name and version in both memory and SQLite to remain at revision 3. Other entity types, upstream rejection, restart, and host/client process delivery remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R40-STOCK-EVENT-EPOCH",
+      "path": "test/runtime_audit_stock_sync_epoch_test.dart",
+      "selector": "stock movement events preserve the current post-reset store epoch (R40)",
+      "functionIds": [
+        "INV-004"
+      ],
+      "riskIds": [
+        "R40"
+      ],
+      "scope": "SQLite service fixture advances the isolated store identity to epoch 2, records one local stock movement, and requires its persisted sync event to carry epoch 2. Direct/LAN host-client replay, reset reconstruction, and cross-device delivery remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R41-DIRECT-HOST-ACCEPTANCE",
+      "path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+      "selector": "Direct Host acknowledges an applied Client product command (R41)",
+      "functionIds": [],
+      "riskIds": [
+        "R41"
+      ],
+      "scope": "A DirectHostSyncEndpoint backed by the isolated SQLite host receives one Client product command. The case requires the original command ID in ACKs, no rejection, the product row to be visible, and a synced Host-authored event with a positive sequence. It does not exercise a live peer transport, device binding, rejection variants, or process restart.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R41-PEER-ROUNDTRIP",
+      "path": "test/runtime_audit_sync_peer_roundtrip_test.dart",
+      "selector": "LAN peer roundtrip accepts a client command and applies host authority",
+      "functionIds": [],
+      "riskIds": [
+        "R41"
+      ],
+      "scope": "LAN adapter and AppStore client exercise one in-memory peer exchange: a pending Client command is accepted and acknowledged, then one Host-authoritative customer event is applied. This checks normal success-path queue and business state at the adapter boundary; no live second process, network, rejected ACK, restart, or production Host acceptance path is exercised.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R42-ACCOUNTING-DELTA-OUT-OF-ORDER",
+      "path": "test/runtime_audit_accounting_delta_order_test.dart",
+      "selector": "an older accounting delta cannot overwrite a newer applied sequence (R42)",
+      "functionIds": [
+        "AUX-060"
+      ],
+      "riskIds": [
+        "R42"
+      ],
+      "scope": "SQLite-backed authoritative sync service applies a cash/accounting delta at sequence 2, then delivers a conflicting sequence 1 value for the same accounting setting. It requires the newer value to remain stored. This covers out-of-order sequence rejection for one settings row; concurrent snapshot capture and journal/voucher/drawer cross-table consistency remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R43-CLIENT-SNAPSHOT-PENDING-WORK",
+      "path": "test/runtime_audit_peer_snapshot_pending_work_test.dart",
+      "selector": "client host-snapshot replacement keeps a pending local command queued (R43)",
+      "functionIds": [],
+      "riskIds": [
+        "R43"
+      ],
+      "scope": "SQLite-free AppStore client fixture seeds a pending product command and host-target queue row, then applies a host restore_snapshot event. It requires the pending command and its queue entry to remain unsynced and available for retry. This does not start a live Host/Client pair, test transport acceptance/acknowledgement, or resolve replacement policy for concurrent edits.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R44-FOREIGN-STORE-PUSH",
+      "path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+      "selector": "Direct Host rejects a client push claiming a foreign store (R44)",
+      "functionIds": [],
+      "riskIds": [
+        "R44"
+      ],
+      "scope": "DirectHostSyncEndpoint probe sends a client product command with a foreign store and branch claim, unpaired device claim, and arbitrary sequence. It requires rejection and no product row. This pending negative probe does not verify authenticated pairing, acknowledgement cursor binding, invalid sequence handling, or the full tenant-isolation matrix.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R45-SYNC-ENTITY-FAMILIES",
+      "path": "test/runtime_audit_sync_entity_families_test.dart",
+      "selector": "AppStore replay persists batch, transfer, and accounting rows; authoritative replay stores those entity families (R45)",
+      "functionIds": [],
+      "riskIds": [
+        "R45"
+      ],
+      "scope": "Two SQLite-backed cases distinguish the active AppStore replay path from the authoritative SQLite service. The AppStore case requires inventory-batch, warehouse-transfer, and accounting-setting rows to persist and checks the transfer-to-batch reference. The service case applies one inventory batch, warehouse transfer order referencing that batch, and accounting-settings delta, then compares persisted business rows, batch and purchase-line references, accounting value, and stored event type/entity sets. Remote peer acknowledgement and missing financial child collections remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R46-SYNC-STOCK-BATCH-PROJECTION",
+      "path": "test/runtime_audit_stock_sync_batch_projection_test.dart",
+      "selector": "a synced stock movement updates movement, warehouse, batch, and valuation rows (R46)",
+      "functionIds": [],
+      "riskIds": [
+        "R46"
+      ],
+      "scope": "SQLite authoritative-sync service receives one remote sale movement for a five-unit purchase batch. It independently requires the append-only movement, warehouse balance and batch balance to move from five to three, with inventory valuation at $12 for the remaining units. Restart and host/client transport delivery remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R47-STOCK-DEFAULT-SYNC-TARGET",
+      "path": "test/runtime_audit_stock_default_sync_target_test.dart",
+      "selector": "omitted stock sync target follows the configured local or host default (R47)",
+      "functionIds": [
+        "INV-004"
+      ],
+      "riskIds": [
+        "R47"
+      ],
+      "scope": "Direct SQLite service scenario calls StockTransactionService with configured local and host defaults while omitting the per-call target. It independently expects local movements to settle their event without a queue row and host movements to remain unsynced with one host-target queue row. Explicit targets, transport delivery, repair flows, and native inventory UI remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R48-SNAPSHOT-COLLECTION-KEYS",
+      "path": "test/runtime_audit_snapshot_collection_coverage_test.dart",
+      "selector": "full snapshot keeps required business collection keys even when empty (R48)",
+      "functionIds": [],
+      "riskIds": [
+        "R48"
+      ],
+      "scope": "SQLite AppStore snapshot export is decoded and requires five named business collections to remain present even when empty. This is a pending structural behavior probe against the current collection catalog; it does not verify nonempty row reconstruction, related journals/GL, fixed assets, depreciation, cheques, or observer refresh.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R52-USD-LBP-RECEIPT",
+      "path": "test/runtime_audit_multicurrency_receipt_reconciliation_test.dart",
+      "selector": "USD cash receipt settles an LBP invoice without currency drift (R52)",
+      "functionIds": [],
+      "riskIds": [
+        "R52"
+      ],
+      "scope": "SQLite AppStore fixture posts a $10 USD cash receipt against an LBP 900,000 sale at 90,000 LBP/USD. It reconciles invoice paid amount/status, voucher allocation amount and reference currency/rate, cash-ledger amount/currency, and customer control-account balance. It does not cover mixed-rate line items, returns/refunds, alternative rounding, or reports.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R59-PARTIAL-RESTORE-INVENTORY",
+      "path": "test/runtime_audit_partial_backup_inventory_preservation_test.dart",
+      "selector": "restoring customers from a full backup preserves current warehouse inventory (R59)",
+      "functionIds": [
+        "SYS-002"
+      ],
+      "riskIds": [
+        "R59"
+      ],
+      "scope": "SQLite-backed backup import exports a full-device snapshot at two units, advances current stock to five, then imports only the customers section. It requires the backup customer to restore while the current warehouse inventory remains five. This is a focused defect probe for unconditional inventory replacement; batch, reconciliation, legacy-key, UI, restart, and multi-device state are not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R60-EXPIRY-OPENING-STOCK-ATOMICITY",
+      "path": "test/runtime_audit_expiry_product_create_atomicity_test.dart",
+      "selector": "failed expiry-tracked product creation leaves no product row or cached product (R60)",
+      "functionIds": [
+        "PRD-001"
+      ],
+      "riskIds": [
+        "R60"
+      ],
+      "scope": "SQLite-backed AppStore product creation requests expiry tracking with three units of opening stock. The documented domain rejection must leave neither the in-memory product nor its SQLite row. Restart and native product-form behavior are not covered.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R61-REMOTE-LOGOUT-SERVICE",
+      "path": "test/runtime_audit_control_plane_subscriber_service_test.dart",
+      "selector": "online logout service sends remote session revocation (R61)",
+      "functionIds": [],
+      "riskIds": [
+        "R61"
+      ],
+      "scope": "AccountAuthService uses an injected MockClient to verify remote logout path, bearer account token, and refresh-token body. It does not exercise LoginGate or AppStore shell callbacks, local cache clearing, a real revocation endpoint, or post-logout session reuse.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R62-RESET-LOCAL-MISMATCH",
+      "path": "test/runtime_audit_password_reset_local_convergence_test.dart",
+      "selector": "remote reset success does not imply local password changed when user is missing (R62)",
+      "functionIds": [],
+      "riskIds": [
+        "R62"
+      ],
+      "scope": "SQLite AppStore fixture receives a mocked successful remote reset response for a username with no local user. It requires the local password-reset method to report false, no matching local user to appear, and the existing local owner to retain a working password. UI feedback, matching-user reset, reopen/restart and remote/local convergence remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R63-OWNER-REMOTE-LOCAL-FAILURE",
+      "path": "test/runtime_audit_owner_remote_before_local_persistence_test.dart",
+      "selector": "protected owner profile updates remotely before failed local persistence (R63)",
+      "functionIds": [],
+      "riskIds": [
+        "R63"
+      ],
+      "scope": "SQLite AppStore fixture uses an isolated loopback control-plane server, injects a failure in the typed local owner-user update, and requires that the remote profile update was already accepted while the durable local owner row remains unchanged. It does not verify retry/reconciliation or real control-plane behavior.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R64-SUBSCRIBER-EDIT-ATOMICITY",
+      "selector": "subscriber edit failure does not leave only the account row updated (R64)",
+      "riskIds": [
+        "R64"
+      ],
+      "scope": "Node test injects a PostgreSQL query stub and fails the app_stores update after app_accounts has been updated. It requires a 500 response and no partial account write. The pinned handler uses separate statements; this is an intentional expected-failure probe, not a real PostgreSQL transaction test.",
+      "path": "test/runtime_audit_control_plane_subscriber_atomicity_test.mjs",
+      "functionIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R65-SUBSCRIBER-DELETE-ATOMICITY",
+      "selector": "subscriber deletion failure preserves its dependent control-plane rows (R65)",
+      "riskIds": [
+        "R65"
+      ],
+      "scope": "Node test injects a PostgreSQL query stub and fails the store_devices delete after earlier dependency deletes. It requires a 500 response with no dependent rows removed. This is an intentional expected-failure probe against separate statements; real server/database recovery and tenant isolation remain open.",
+      "path": "test/runtime_audit_control_plane_subscriber_atomicity_test.mjs",
+      "functionIds": [],
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R66-RESET-GRANT-ATOMICITY",
+      "path": "test/runtime_audit_control_plane_reset_grant_atomicity_test.mjs",
+      "selector": "failed reset-grant insertion leaves the prior grant active (R66)",
+      "functionIds": [],
+      "riskIds": [
+        "R66"
+      ],
+      "scope": "Node handler test injects a PostgreSQL query stub and a failure at the new reset-grant INSERT after an existing grant has been invalidated. It requires a 500 response and preservation of the prior grant. The pinned endpoint performs separate UPDATE and INSERT statements, so this is an intentional expected-failure probe; real PostgreSQL transaction behavior, retry, expiry and one-time use remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-R67-AUTH-BEFORE-SCHEMA",
+      "path": "test/runtime_audit_control_plane_auth_before_schema_test.mjs",
+      "selector": "unauthenticated subscriber requests do not initialize control-plane tables",
+      "functionIds": [],
+      "riskIds": [
+        "R67"
+      ],
+      "scope": "Node test calls the subscriber endpoint with an injected pg Pool query stub and no token. It requires a 401 response without any schema DDL/data-migration statements. Source currently orders ensureTables before assertAdmin, so this is an intentional pending regression probe that is expected to fail if executed against the pinned baseline; no database connection is opened.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-RPT-CASH-LOCAL-DAY-UTC-BOUNDARIES",
+      "path": "test/runtime_audit_cash_report_day_boundary_test.dart",
+      "selector": "Reports cash totals use local calendar-day boundaries for UTC ledger instants (R53)",
+      "functionIds": [
+        "RPT-017"
+      ],
+      "riskIds": [
+        "R53"
+      ],
+      "scope": "SQLite-backed report summary seeds UTC ledger instants immediately before, at, and within local midnight boundaries. Independently expects only the local-day $10 opening inflow, $7 midday outflow, and $5 pre-end inflow in today totals and payment-method subtotals. The adjacent-day entries must be excluded. DST-specific transition dates and native Reports UI remain open.",
+      "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-REFUND-CASH-UI",
+      "path": "test/runtime_audit_sale_cash_refund_ui_test.dart",
+      "selector": "cash page posts a partial refund against a sale return entitlement (R03)",
+      "functionIds": [
+        "SAL-011"
+      ],
+      "riskIds": [
+        "R03"
+      ],
+      "scope": "Windows employee cash-page widget route after a settled sale return; a $4 partial cash refund reduces the drawer and refundable entitlement by $4 and writes one sale-refund cash-ledger row. Does not claim native Windows execution or full journal reconciliation.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SALE-RETURN-CONCURRENT",
+      "path": "test/runtime_audit_sale_return_concurrency_test.dart",
+      "selector": "concurrent sale returns cannot credit or restore more than the sold quantity (R02)",
+      "functionIds": [
+        "SAL-007"
+      ],
+      "riskIds": [
+        "R02"
+      ],
+      "scope": "Two simultaneous requests each return the sole sold unit. The isolated SQLite case requires exactly one successful credit note, one unit restored, $10 customer credit, and one balanced $14 return journal. It does not exercise multi-device delivery.",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-SYNC-REJECTED-ACK",
+      "path": "test/runtime_audit_sync_rejected_ack_test.dart",
+      "selector": "push ACK handling preserves explicit rejection and keeps legacy and mixed ACK semantics (R41)",
+      "functionIds": [
+        "AUX-066"
+      ],
+      "riskIds": [
+        "R41"
+      ],
+      "scope": "SQLite-backed sync queue case exercises explicit all-rejected with empty ACK, omitted legacy ACK fallback, and mixed accepted/rejected ACK states. It does not exercise a live LAN/Direct relay, host-client process pair, or restart.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     }

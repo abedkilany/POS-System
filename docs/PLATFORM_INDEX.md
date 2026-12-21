@@ -333,6 +333,7 @@ For Dart application and test files, use [FILE_INDEX.md](FILE_INDEX.md). For dir
 
 | File | Responsibility |
 | --- | --- |
+| [`Contents.json`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json) | Platform resource catalog or configuration. |
 | [`app_icon_1024.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png) | Platform app icon or bundled image resource. |
 | [`app_icon_128.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png) | Platform app icon or bundled image resource. |
 | [`app_icon_16.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png) | Platform app icon or bundled image resource. |
@@ -340,7 +341,6 @@ For Dart application and test files, use [FILE_INDEX.md](FILE_INDEX.md). For dir
 | [`app_icon_32.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png) | Platform app icon or bundled image resource. |
 | [`app_icon_512.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png) | Platform app icon or bundled image resource. |
 | [`app_icon_64.png`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png) | Platform app icon or bundled image resource. |
-| [`Contents.json`](../macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json) | Platform resource catalog or configuration. |
 
 ## `macos/Runner/Base.lproj/`
 
@@ -420,8 +420,8 @@ For Dart application and test files, use [FILE_INDEX.md](FILE_INDEX.md). For dir
 
 | File | Responsibility |
 | --- | --- |
-| [`index.json`](../web/releases/windows/index.json) | Installable web app metadata or web resource manifest. |
 | [`VentioSetup-1.0.64-build64.exe`](../web/releases/windows/VentioSetup-1.0.64-build64.exe) | Published Windows installer download bundled with web release files. |
+| [`index.json`](../web/releases/windows/index.json) | Installable web app metadata or web resource manifest. |
 
 ## `windows/`
 
@@ -444,12 +444,12 @@ For Dart application and test files, use [FILE_INDEX.md](FILE_INDEX.md). For dir
 | File | Responsibility |
 | --- | --- |
 | [`CMakeLists.txt`](../windows/runner/CMakeLists.txt) | CMake build configuration for `windows/runner`. |
+| [`Runner.rc`](../windows/runner/Runner.rc) | Native desktop app resource or application manifest. |
 | [`flutter_window.cpp`](../windows/runner/flutter_window.cpp) | Native desktop runner or plugin implementation for `windows/runner`. |
 | [`flutter_window.h`](../windows/runner/flutter_window.h) | Native desktop runner or plugin implementation for `windows/runner`. |
 | [`main.cpp`](../windows/runner/main.cpp) | Native desktop runner entry point. |
 | [`resource.h`](../windows/runner/resource.h) | Native desktop runner or plugin implementation for `windows/runner`. |
 | [`runner.exe.manifest`](../windows/runner/runner.exe.manifest) | Native desktop app resource or application manifest. |
-| [`Runner.rc`](../windows/runner/Runner.rc) | Native desktop app resource or application manifest. |
 | [`utils.cpp`](../windows/runner/utils.cpp) | Native desktop runner or plugin implementation for `windows/runner`. |
 | [`utils.h`](../windows/runner/utils.h) | Native desktop runner or plugin implementation for `windows/runner`. |
 | [`win32_window.cpp`](../windows/runner/win32_window.cpp) | Native desktop runner or plugin implementation for `windows/runner`. |
