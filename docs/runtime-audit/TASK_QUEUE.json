@@ -38,8 +38,8 @@
       "unknownCells": 25,
       "status": "BLOCKED_OWNER_DECISION",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 154,
-      "note": "All 25 literal-unknown cells were individually re-reviewed and remain OPEN because the owner evidence threshold is unresolved. PRD-009/022 scope mismatches also remain; independent groups must continue.",
+      "applicabilityResolved": 160,
+      "note": "Source review across PRD functions; residuals remain under OD-003/004, including unresolved sync evidence for PRD-013–017.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
@@ -62,8 +62,8 @@
       "ownerDecision": "OD-005",
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 23,
-      "note": "Applicability decisions recorded for BAR-002–005. BAR-001 shared scanner and BAR-004 grouped context leave owner-boundary questions; all 11 unknown cells remain open."
+      "applicabilityResolved": 34,
+      "note": "All five BAR functions source-reviewed; residual scanner/grouped-route and reversal questions remain under OD-005."
     },
     {
       "id": "T01A-QUO",

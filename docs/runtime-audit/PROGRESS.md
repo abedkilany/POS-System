@@ -227,3 +227,7 @@ Reviewed AUX-061–083: startup identity/migration paths, sync history/outbox/AC
 ## 2026-01-08 — MFG/SYS residual applicability sweep
 
 Rechecked remaining non-reversal applicability questions against direct code. MFG completion and reverse operations have explicit stock/journal reversal routes and were marked REQUIRED; MFG-004 cost estimation is cross-module; MFG-007 unposted order delete has no stock/accounting side effect; MFG-012 selected-order print has no independent calculation or cross-module query. Resolved eight SYS calculation cells as N/A for bounded recovery/SQL/row operations that parse/persist but do not compute business amounts. Recount: REQUIRED 3,316, N/A 917, PENDING 363; OPEN unknown cells remain 298. MFG reversal policy and SYS raw/recovery reversal questions remain open.
+
+## 2026-01-08 — PRD/BAR residual applicability sweep
+
+Resolved 22 additional direct-source cells: product-brand operation calculation scope, PRD-022 read-only supplier purchase insight boundaries, price-list print/CSV editor/unit-form boundaries, and barcode scan/generate/copy scopes. PRD-013–017 sync remains pending under OD-004 until the accepted sync evidence threshold is satisfied. Recount: REQUIRED 3,322, N/A 933, PENDING 341; OPEN unknowns 298.

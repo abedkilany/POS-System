@@ -25,3 +25,7 @@ The callback trims the barcode, skips an empty string, and writes one value thro
 ## Open cells
 
 All 11 BAR unknown cells were individually reviewed against Issue #15 comment 7847801642 and marked `REVIEWED_OPEN` with cell-specific findings in `obligations.json`. BAR-001 shared caller semantics and BAR-004 grouped routes require a scope decision; BAR-002/003/005 reversal evidence is bounded and does not prove there is no inverse.
+
+## Residual applicability evidence sweep
+
+BAR-001 scanner decode/output calculation and caller-to-catalog/sales boundary are REQUIRED; its bounded scanner page returns a code and does not persist business state, so retry/concurrency/failure/restart/sync are N/A. BAR-003 missing-barcode generation has a product permission, confirmation and skip boundary. BAR-005 copies the current code only to the OS clipboard, so cross-module/retry/concurrency are N/A. No camera or clipboard was used.

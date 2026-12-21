@@ -50,3 +50,7 @@ Cross-module applicability now covers the remaining traced pricing/history/PDF/q
 ## Individual review of 25 literal-unknown cells
 
 Issue #15 comment 7847801642 was retrieved from GitHub and its exact PRD residual list cross-checked against the 25 ledger IDs. Each `PRD-*.R`, `.T`, and `.W` cell now has an individual `REVIEWED_OPEN` finding and cell-specific code/comment evidence in `obligations.json`. The bounded source trace found no same-ID prior-state inverse for R cells, incomplete consistent transaction proof for T cells, and an external print/spool boundary for PRD-023.W. The findings do not justify filling the mask from absence alone. PRD-009 and PRD-022 are also flagged as scope-candidate rows. All 25 remain OPEN.
+
+## Residual applicability evidence sweep
+
+Resolved PRD-009 calculation N/A from brand metadata/archive paths. PRD-022 purchase-price history/comparison is a read-only product/supplier query: input/cross-domain boundaries apply; retry, concurrency, failure atomicity, reversal, restart and sync do not apply to the observer. PRD-023 price-list print failure atomicity is N/A for external output and its invalid/empty boundary is REQUIRED. PRD-025 CSV row import is parsing into product-editor draft state, with no derived amount calculation in the helper. PRD-027 removal of an extra unit draft has a form-boundary requirement. PRD-013–017 sync applicability remains open pending the existing evidence threshold because a price persistence write alone does not establish the accepted app-sync contract.

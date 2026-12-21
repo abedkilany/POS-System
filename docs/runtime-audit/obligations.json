@@ -5024,9 +5024,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Brand replacement/deletion is catalog metadata reassignment/archive and has no price/quantity/valuation formula in the bounded domain operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L360-L500"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -6379,9 +6381,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier-purchase history query takes product/supplier selectors and empty/missing selectors are report boundary inputs.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -6417,21 +6421,27 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded purchase-history/comparison service is a read-only derived query; it does not persist or sync business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded purchase-history/comparison service is a read-only derived query; it does not persist or sync business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded purchase-history/comparison service is a read-only derived query; it does not persist or sync business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6441,15 +6451,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded purchase-history/comparison service is a read-only derived query; it does not persist or sync business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded purchase-history/comparison service is a read-only derived query; it does not persist or sync business state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": []
         }
       }
@@ -6471,9 +6485,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Price-list print route handles empty/selection and output boundaries before generating the report.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -6527,9 +6543,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded price-list print path reads and formats data then invokes external output; there is no business transaction to partially commit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6692,9 +6710,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Supplier price CSV import parses supplier/price rows into product-editor draft data; the bounded import helper does not calculate a derived business amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -6892,9 +6912,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The product editor allows removing a sale-unit draft line; unit-count/selection boundaries are in scope for this form state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L180"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7015,9 +7037,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Scanner output decoding and barcode value normalization are part of the bounded scan path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7030,27 +7054,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The scanner is launched by product and sales routes; caller resolution connects scanned barcode output to catalog/cart behavior.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L55-L85"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Scanner route returns a code to the caller and does not persist a product, sale or inventory mutation in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Scanner route returns a code to the caller and does not persist a product, sale or inventory mutation in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Scanner route returns a code to the caller and does not persist a product, sale or inventory mutation in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7060,15 +7092,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Scanner route returns a code to the caller and does not persist a product, sale or inventory mutation in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Scanner route returns a code to the caller and does not persist a product, sale or inventory mutation in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L68-L150"
+          ],
           "caseIds": []
         }
       }
@@ -7199,9 +7235,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk barcode generation skips deleted/already-coded products and requires product-management access and explicit confirmation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L180"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7452,21 +7490,27 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The barcode copy handler reads the current code and writes only to the OS clipboard; it has no business module write or durable queue.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The barcode copy handler reads the current code and writes only to the OS clipboard; it has no business module write or durable queue.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The barcode copy handler reads the current code and writes only to the OS clipboard; it has no business module write or durable queue.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {

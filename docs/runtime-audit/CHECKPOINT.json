@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-residual-evidence-sweep-1",
+  "checkpoint": "T01A-residual-evidence-sweep-2",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "85edfa8b31df4dfa5a10a044ada1de0c3942a84f",
-  "workCommit": "85edfa8b31df4dfa5a10a044ada1de0c3942a84f",
+  "latestObservedRemoteHead": "3049b90fc16249930353b3911530a83e10522edc",
+  "workCommit": "3049b90fc16249930353b3911530a83e10522edc",
   "phase": "T01a",
-  "nextTask": "T01A independent residual evidence: PRD, BAR, CUS, SUP, CSH and ACC non-reversal axes",
+  "nextTask": "T01A independent residual evidence: CUS, SUP, CSH and ACC non-reversal axes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-RESIDUAL-MFG-SYS",
-    "functionsTouched": 18,
-    "dispositionsCertified": 14,
-    "pendingApplicability": 363,
-    "note": "Source evidence resolved clear MFG stock/accounting reversal and report/delete boundaries plus SYS no-calculation scopes; remaining residuals are recorded separately."
+    "id": "T01A-RESIDUAL-PRD-BAR",
+    "functionsTouched": 8,
+    "dispositionsCertified": 22,
+    "pendingApplicability": 341,
+    "note": "Source-backed reporting, price-input and barcode scope clarified; unknown-cell count unchanged."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3316,
-      "N/A": 917,
-      "PENDING": 363
+      "REQUIRED": 3322,
+      "N/A": 933,
+      "PENDING": 341
     },
     "unknownCells": {
       "OPEN": 298,
