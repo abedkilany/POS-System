@@ -42,3 +42,7 @@ ACC-008/009/010 retry, concurrency and failure-atomicity slots are REQUIRED from
 ## Evidence-field reconciliation
 
 Added direct service reasons/evidence for ACC-002/003 account writes, ACC-005 persisted role settings and posting consumers, ACC-014 trial-balance/period-close boundaries, and ACC-018/019 depreciation arithmetic, fixed-asset persistence, journal integration and duplicate/concurrency checks. These are applicability classifications; no runtime success is asserted.
+
+## Cheque cross-module and sync scope
+
+ACC-011 cross_module is REQUIRED because cheque creation persists party type/ID together with cheque state. ACC-011–013 cheque sync, ACC-015/021/022 cost-center/branch master-data sync, and ACC-017–019 fixed-asset/depreciation sync remain PENDING: direct source search found these tables absent from the cash/accounting unified snapshot/table map and no alternate registered sync mapping in the inspected sync/snapshot owners. Their local writes are evidenced, but the source alone cannot decide whether these datasets are intentionally local-only or omitted from device synchronization.

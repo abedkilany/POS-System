@@ -163,3 +163,11 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** AUX-061/062/063/064.R, AUX-065.R–AUX-066.R, AUX-068.R–AUX-070.R, AUX-071.R–AUX-076.R, AUX-077.R/T, AUX-078.R/T, AUX-079.R, AUX-080.R/T, AUX-081.R, AUX-082.R and AUX-083.R.
 - **Evidence:** `AUX_SOURCE_REVIEW.md` traces startup account/inventory/cost migrations, deferred snapshot/outbox repair, sync compaction/ACK settlement, device registry adoption, entitlement polling, secure-secret migration, manufacturing repair and report cache rebuild. Their state owners and trigger timing differ.
 - **Decision needed:** agree whether recovery evidence is operation-specific (migration version/compensating migration, queue rebuild, restored snapshot, secure-secret migration, cache rebuild) or a shared `R` criterion. Source review records each trigger and write boundary but does not assert the policy or execute these background paths.
+
+## OD-021 — Sync scope for accounting datasets outside the snapshot map
+
+**Affected applicability:** `ACC-011.sync`, `ACC-012.sync`, `ACC-013.sync`, `ACC-015.sync`, `ACC-017.sync`, `ACC-018.sync`, `ACC-019.sync`, `ACC-021.sync`, and `ACC-022.sync`.
+
+**Evidence:** cheque create/settle/bounce persist to the `cheques` table (`accounting_service_cash_transfers.dart#L448-L570`); fixed asset/depreciation paths persist fixed-asset and depreciation records (`accounting_service_fixed_assets.dart#L3-L455`); cost-center/branch master data persists through `accounting_service_accounting_helpers.dart#L3-L31`. The inspected cash/accounting unified snapshot section and SQLite table map (`unified_snapshot.dart#L140-L160`; `local_database_service.dart#L101-L143`) do not list these tables, and the bounded sync/snapshot source search found no alternate mapping. Current code evidence does not establish product intent for cross-device visibility.
+
+**Decision needed:** (1) confirm these accounting datasets must synchronize, making missing mapping a T01c implementation gap; or (2) confirm they are intentionally device-local and authorize N/A for the sync axis. No option is assumed. Their sync applicability remains PENDING; no app code is changed.

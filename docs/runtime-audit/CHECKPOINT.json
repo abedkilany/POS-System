@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-sales-purchase-evidence-reconciliation",
+  "checkpoint": "T01A-accounting-sync-owner-scope",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "eaaf36937373e1cb5cba74f5fed82cbb0854b8a3",
-  "workCommit": "eaaf36937373e1cb5cba74f5fed82cbb0854b8a3",
+  "latestObservedRemoteHead": "33ec170ac4efa37babefc55d6995f0bfdb0bad09",
+  "workCommit": "33ec170ac4efa37babefc55d6995f0bfdb0bad09",
   "phase": "T01a",
-  "nextTask": "T01A resolve 266 pending applicability cells, beginning nine remaining sync cells and the ACC cheque cross-module scope; all reviewed decisions now have evidence",
+  "nextTask": "T01A closure-independent review: classify 245 reversal slots under existing owner decisions; PRD-009 scope and OD-021 sync-scope decision remain blockers",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SAL-PUR-EVIDENCE-RECONCILIATION",
-    "functionsTouched": 13,
-    "dispositionsCertified": 23,
-    "pendingApplicability": 266,
-    "note": "Added direct evidence to final 23 previously approved classifications. Independent evidence audit now reports zero approved classifications missing a reason or evidence list."
+    "id": "T01A-ACC-CHEQUE-CROSSMODULE-AND-SYNC-SCOPE",
+    "functionsTouched": 1,
+    "dispositionsCertified": 1,
+    "pendingApplicability": 265,
+    "note": "ACC-011 cross-module party link REQUIRED. Nine accounting sync slots remain pending under newly recorded OD-021 because source mapping absence cannot decide local-only product intent."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3362,
+      "REQUIRED": 3363,
       "N/A": 968,
-      "PENDING": 266
+      "PENDING": 265
     },
     "unknownCells": {
       "OPEN": 298,

@@ -283,3 +283,7 @@ Added direct evidence for 16 existing decisions across inventory costing/count f
 ## 2026-01-08 — Sales and purchase evidence reconciliation
 
 Added direct evidence for 23 existing SAL/PUR permission, return/refund, draft-line and cart-clear applicability classifications. Corrected PUR-014 permission rationale: the callback lacks a local gate, so REQUIRED denotes the access-control behavior needing review, not a gate that passed. Independent audit now finds zero approved classifications missing a reason or evidence reference. Recount: REQUIRED 3,362 / N/A 968 / PENDING 266.
+
+## 2026-01-08 — Accounting cheque and sync-scope residual
+
+Resolved ACC-011 cross-module applicability from its persisted customer/supplier party reference. Added OD-021 for nine accounting sync cells whose data tables are absent from the inspected snapshot mapping; the owner must choose shared sync scope or intentional device-local scope. Recount: REQUIRED 3,363 / N/A 968 / PENDING 265; 245 pending reversal cells and PRD-009 scope remain separate blockers.

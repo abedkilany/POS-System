@@ -19642,9 +19642,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cheque creation stores a party_type/party_id relationship for customer or supplier parties alongside the cheque record; this linked party/accounting domain boundary must be covered.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L448-L495",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_operations.dart#L350-L375"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
