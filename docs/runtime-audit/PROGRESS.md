@@ -162,3 +162,7 @@ Reviewed purchase cancel/return, supplier cash refunds, return-refund collection
 ## PUR owner boundary and completion of source slices
 
 Initial source review now covers PUR-001–020. Ten additional applicability cells were resolved where paired draft/edit operations or transient template boundaries were explicit. Two reversal applicability cells (PUR-003 and PUR-018) remain pending under OD-009; PUR-014.W and PUR-018.R remain OPEN. No PUR group closure asserted.
+
+## 2026-01-08 — EXP financial workflow batch
+
+Source-reviewed EXP-001–009 (drafts, posting, bulk, posted edit/cancel, credit settlement and cash refund), added 48 evidence-backed applicability dispositions, and individually re-reviewed all 13 EXP unknown cells as OPEN pending field-specific evidence thresholds. EXP catalog and output axes continue next.

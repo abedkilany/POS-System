@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PUR-source-review-complete",
+  "checkpoint": "EXP-financial-workflow-slice",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "38f353690d49b49127e4e41e1b35c9af16bac9a3",
-  "workCommit": "38f353690d49b49127e4e41e1b35c9af16bac9a3",
+  "latestObservedRemoteHead": "143f936586eb857822580f37d9efc658c7b695d8",
+  "workCommit": "143f936586eb857822580f37d9efc658c7b695d8",
   "phase": "T01a",
-  "nextTask": "T01A-EXP: review expense operations and unknown cells",
+  "nextTask": "T01A-EXP: review statement/individual print and expense catalog/type maintenance EXP-010–018",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -15,7 +15,8 @@
     "SAL-edit-return-draft-review",
     "SAL-residuals-recorded-next-PUR",
     "PUR-core-transaction-paths",
-    "PUR-source-review-complete"
+    "PUR-source-review-complete",
+    "EXP-financial-workflow-slice"
   ],
   "baseline": {
     "functions": 383,
@@ -50,22 +51,32 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-PUR",
-    "functionsInGroup": 20,
-    "functionsSourceReviewed": 20,
-    "unknownCellsInGroup": 2,
-    "unknownCellsReviewed": 2,
+    "id": "T01A-EXP",
+    "functionsInGroup": 18,
+    "functionsPartiallyReviewed": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-003",
+      "EXP-004",
+      "EXP-005",
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009"
+    ],
+    "unknownCellsInGroup": 13,
+    "unknownCellsReviewed": 13,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 116,
-    "pendingApplicability": 2,
-    "ownerDecision": "OD-009",
-    "note": "All PUR operations source-reviewed. Two reversal cells remain pending; both historical unknowns remain OPEN."
+    "dispositionsCertified": 48,
+    "newDispositionsThisBatch": 48,
+    "ownerDecision": "OD-010",
+    "note": "Continue output and expense master-data paths."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2594,
-      "N/A": 251,
-      "PENDING": 1751
+      "REQUIRED": 2640,
+      "N/A": 253,
+      "PENDING": 1703
     },
     "unknownCells": {
       "OPEN": 330,

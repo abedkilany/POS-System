@@ -14792,9 +14792,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense draft create/update rejects empty title/category, non-finite/nonpositive amount and posted/cancelled edits.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -14807,9 +14809,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense amount is a monetary input persisted for later posting/accounting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -14822,27 +14826,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense record is shared with accounting and cash workflows when later posted/settled.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -14861,9 +14873,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The method records expense create/update sync change and saves expense/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         }
       }
@@ -14902,9 +14916,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense amount is a monetary input persisted for later posting/accounting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -14917,27 +14933,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense record is shared with accounting and cash workflows when later posted/settled.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft expense state is persisted with sync changes; duplicate/replay, concurrent update and persistence failure are applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -14956,9 +14980,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The method records expense create/update sync change and saves expense/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L530"
+          ],
           "caseIds": []
         }
       }
@@ -14978,9 +15004,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete resolves an existing draft, rejects posted/cancelled state and no-ops when absent.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -14993,9 +15021,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Draft soft deletion changes status/deleted metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15008,27 +15038,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Draft delete does not post accounting or cash effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft soft-delete mutates durable expense and sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft soft-delete mutates durable expense and sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Draft soft-delete mutates durable expense and sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -15051,9 +15089,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The method writes expense delete sync event and persists expense/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+          ],
           "caseIds": []
         }
       }
@@ -15082,9 +15122,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posting rejects missing/deleted expense, requires eligible draft state and sends positive posted expense through accounting validation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L479-L530"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15097,9 +15139,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash/credit posting uses expense amount and optional cash-paid amount to derive journal and ledger entries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L479-L530",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L19-L72"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15112,9 +15157,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense posting coordinates expense status, journal, cash operations/ledger, drawer and accounting compatibility state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L479-L530",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L19-L72"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -15145,9 +15193,13 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posted expense has explicit cancel and posted-edit flows that reverse financial effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L479-L530",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L650-L740",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -15160,9 +15212,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posted expense records a post sync event after accounting transaction succeeds.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L479-L530"
+          ],
           "caseIds": []
         }
       }
@@ -15183,9 +15237,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk input rejects empty/invalid expense fields and posted/cancelled edits.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15197,9 +15254,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk uses each expense amount and accounting posting calculations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15212,33 +15272,48 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk posts the complete expense batch through accounting/cash services.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk posting creates durable expense/journal/cash records and sync events.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk write is a multi-record persistent accounting transaction.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "AccountingService.recordExpensesBulk commits complete cash/accounting batch before state is exposed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk-posted expenses use the same explicit cancellation/edit reversal routes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -15251,9 +15326,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Bulk records create/update and post sync changes for each expense.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_expenses.dart#L1-L72"
+          ],
           "caseIds": []
         }
       }
@@ -15273,9 +15351,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Posted edit requires nonempty ID, existing active posted record, expected version, valid amount/title/category and valid downstream dependencies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15288,9 +15368,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit recomputes expense amount and replacement cash/accounting amounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15303,9 +15385,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit coordinates expense, cash ledger/operations, journal and downstream refund/settlement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -15336,9 +15420,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The posted-document edit pipeline reverses prior cash/accounting effects and reposts revised state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -15351,9 +15437,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit persists updated expense and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         }
       }
@@ -15375,9 +15463,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancel requires an existing posted expense and returns for an already-cancelled record; drafts must use delete.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L650-L740"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15390,9 +15480,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancel reverses the expense cash/accounting references and related monetary state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L650-L740"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15438,9 +15530,11 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation is the explicit posted-expense cancellation/reversal route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L650-L740"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -15453,9 +15547,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancel records expense cancel sync event and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L650-L740"
+          ],
           "caseIds": []
         }
       }
@@ -15477,9 +15573,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement requires posted credit expense with outstanding balance, positive amount not exceeding payable, permissions and open cash shift.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_02.dart#L292-L520"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15492,9 +15590,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement compares user amount against remaining payable and persists a cash withdrawal amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_02.dart#L292-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15544,9 +15644,12 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash operation reversal support is used by posted expense edit guards; reversal applicability applies to settlement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_02.dart#L292-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L4-L170"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -15559,9 +15662,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The cash withdrawal carries a stable expense-credit-settlement idempotency key and persistent operation state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_02.dart#L292-L520"
+          ],
           "caseIds": []
         }
       }
@@ -15581,9 +15686,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund requires a posted nondeleted expense, positive finite amount and available refundable overpayment.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L4-L58"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15648,9 +15755,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund is a PaymentVoucherService transaction with persistent refund and cash-ledger state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L4-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         }
       }
@@ -41410,7 +41520,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L478"
+        ]
       },
       {
         "id": "EXP-002.R",
@@ -41419,7 +41535,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L400-L478"
+        ]
       },
       {
         "id": "EXP-003.R",
@@ -41428,7 +41550,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L616-L650"
+        ]
       },
       {
         "id": "EXP-005.R",
@@ -41437,7 +41565,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_expense_posting.dart#L532-L615"
+        ]
       },
       {
         "id": "EXP-009.R",
@@ -41446,7 +41580,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The refund route and voucher/cash reversal service paths are distinct from an exact same-ID restoration of the expense refund record; keep OPEN pending owner evidence threshold.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+        ]
       },
       {
         "id": "EXP-010.W",
@@ -41455,7 +41596,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source invokes a PDF/print route but cannot establish OS spool/physical print completion; retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L100-L150"
+        ]
       },
       {
         "id": "EXP-011.W",
@@ -41464,7 +41612,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source invokes a PDF/print route but cannot establish OS spool/physical print completion; retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L88-L110"
+        ]
       },
       {
         "id": "EXP-013.R",
@@ -41473,7 +41628,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+        ]
       },
       {
         "id": "EXP-014.R",
@@ -41482,7 +41643,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L482"
+        ]
       },
       {
         "id": "EXP-015.R",
@@ -41491,7 +41658,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L501"
+        ]
       },
       {
         "id": "EXP-016.R",
@@ -41500,7 +41673,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L412-L520"
+        ]
       },
       {
         "id": "EXP-017.R",
@@ -41509,7 +41688,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L412-L482"
+        ]
       },
       {
         "id": "EXP-018.R",
@@ -41518,7 +41703,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The source shows the indexed draft/catalog operation and related edit/delete/cancel actions, but does not establish the accepted exact same-ID inverse criterion for this field. Keep OPEN; do not infer N/A from a separate action.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L412-L501"
+        ]
       },
       {
         "id": "INV-001.R",

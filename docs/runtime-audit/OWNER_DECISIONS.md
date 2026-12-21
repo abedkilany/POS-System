@@ -88,3 +88,13 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** whether the registry reversal axis requires an exact same-ID restore/preimage path, or whether a soft delete / re-entered draft is enough to make reversal applicable. The source shows no same-ID undelete for PUR-003 and no retained cart snapshot for PUR-018. Options: require a same-ID restore/compensating route and keep these cells open unless it is found, or scope reversal to explicit undo/compensation contracts and classify non-restorable delete/clear as N/A only after that scope is adopted.
 
 **Current state:** OPEN. Other purchase function review continues.
+
+## OD-010 — Reversal and external-output evidence for expenses
+
+**Affected scope:** EXP reversal applicability for draft/create/edit/delete, bulk posting, refunds and expense catalog/type/category maintenance; historical OPEN EXP-001.R, EXP-002.R, EXP-003.R, EXP-005.R, EXP-009.R, EXP-013.R–EXP-018.R and output cells EXP-010.W/EXP-011.W.
+
+**Evidence:** draft expense creation/update/deletion has distinct operations but no single same-ID preimage restore; posted expense edit/cancel explicitly reverses operational effects; refunds write separate cash/journal state; expense category/type maintenance updates local catalog settings; statement/individual print invokes external PDF/OS print. Cell-level links and bounded findings are recorded in `obligations.json` and `EXP_SOURCE_REVIEW.md`.
+
+**Decision needed:** define the evidence threshold for exact inverse vs separate compensating operation for expense draft/catalog and refund axes, and for unresolved OS print completion. Options: require same-ID/preimage or transaction-level compensation evidence, recording partial scope when only a separate operation exists; or limit reversal applicability to explicit posted-document compensation and classify non-posted config/draft actions N/A under that agreed scope. Print W needs either an accepted application boundary (request handoff) or remains OPEN until platform output can be observed.
+
+**Current state:** OPEN. Continue independent T01a groups.
