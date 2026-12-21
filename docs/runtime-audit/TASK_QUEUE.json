@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "8ae66508e1eaf5cb85d270b16efa8e738b2bd392",
+  "latestObservedRemoteHead": "38f353690d49b49127e4e41e1b35c9af16bac9a3",
   "currentPhase": "T01a",
   "items": [
     {
@@ -186,7 +186,7 @@
       "group": "PUR",
       "functions": 20,
       "unknownCells": 2,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_OWNER_DECISION",
       "functionsPartiallyReviewed": [
         "PUR-001",
         "PUR-002",
@@ -199,8 +199,10 @@
       ],
       "unknownCellsReviewed": 2,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 37,
-      "note": "Reviewed purchase create/edit/delete/receive, return create/edit and specific settlement; 37 dispositions. PUR-014.W and PUR-018.R remain REVIEWED_OPEN. Continue other purchase functions/axes."
+      "applicabilityResolved": 116,
+      "note": "All 20 PUR functions source-reviewed; 116 direct applicability dispositions. Two reversal cells remain pending under OD-009. PUR-014.W and PUR-018.R remain OPEN.",
+      "functionsSourceReviewed": 20,
+      "ownerDecision": "OD-009"
     },
     {
       "id": "T01A-EXP",
@@ -208,7 +210,7 @@
       "group": "EXP",
       "functions": 18,
       "unknownCells": 13,
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "T01A-INV",

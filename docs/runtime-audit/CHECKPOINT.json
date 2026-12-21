@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PUR-core-transaction-paths",
+  "checkpoint": "PUR-source-review-complete",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "8ae66508e1eaf5cb85d270b16efa8e738b2bd392",
-  "workCommit": "8ae66508e1eaf5cb85d270b16efa8e738b2bd392",
+  "latestObservedRemoteHead": "38f353690d49b49127e4e41e1b35c9af16bac9a3",
+  "workCommit": "38f353690d49b49127e4e41e1b35c9af16bac9a3",
   "phase": "T01a",
-  "nextTask": "T01A-PUR: review cancellation/return/refund/history/print/draft entry paths PUR-006/010–020",
+  "nextTask": "T01A-EXP: review expense operations and unknown cells",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -14,7 +14,8 @@
     "SAL-sale-settlement-refund",
     "SAL-edit-return-draft-review",
     "SAL-residuals-recorded-next-PUR",
-    "PUR-core-transaction-paths"
+    "PUR-core-transaction-paths",
+    "PUR-source-review-complete"
   ],
   "baseline": {
     "functions": 383,
@@ -51,28 +52,20 @@
   "currentBatch": {
     "id": "T01A-PUR",
     "functionsInGroup": 20,
-    "functionsReviewed": [
-      "PUR-001",
-      "PUR-002",
-      "PUR-003",
-      "PUR-004",
-      "PUR-005",
-      "PUR-007",
-      "PUR-008",
-      "PUR-009"
-    ],
+    "functionsSourceReviewed": 20,
     "unknownCellsInGroup": 2,
     "unknownCellsReviewed": 2,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 37,
-    "newDispositionsThisBatch": 37,
-    "note": "Initial purchase transaction slice reviewed; PUR-006/010–020 remain."
+    "dispositionsCertified": 116,
+    "pendingApplicability": 2,
+    "ownerDecision": "OD-009",
+    "note": "All PUR operations source-reviewed. Two reversal cells remain pending; both historical unknowns remain OPEN."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2551,
-      "N/A": 215,
-      "PENDING": 1830
+      "REQUIRED": 2594,
+      "N/A": 251,
+      "PENDING": 1751
     },
     "unknownCells": {
       "OPEN": 330,

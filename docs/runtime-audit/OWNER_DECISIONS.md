@@ -80,3 +80,11 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** define the accepted reversal-axis boundary for (a) local draft/preferences with partial UI cancel/restore paths, (b) financial settlement/refund records with distinct later financial operations, and (c) external print/share outputs. Options: (1) require evidence of a same-ID preimage/compensating transaction for each operation and record partial/none when absent; or (2) scope the axis to business-posting operations and classify transient UI/preferences or external-output actions N/A when they do not mutate posted business state. No option is assumed here; N/A is not used to hide missing evidence.
 
 **Current state:** OPEN. Continue other T01a groups; do not pause independent reviews.
+
+## OD-009 — Reversal applicability for deleted/cleared purchase drafts
+
+**Affected scope:** PUR-003 draft purchase deletion and PUR-018 workstation cart clear (reversal axis). Source traces: `app_store_purchases_receipt.dart#L369-L430` soft-deletes draft purchase and emits a sync delete; `purchase_workstation_page.dart#L227-L245` clears only the in-memory cart after confirmation.
+
+**Decision needed:** whether the registry reversal axis requires an exact same-ID restore/preimage path, or whether a soft delete / re-entered draft is enough to make reversal applicable. The source shows no same-ID undelete for PUR-003 and no retained cart snapshot for PUR-018. Options: require a same-ID restore/compensating route and keep these cells open unless it is found, or scope reversal to explicit undo/compensation contracts and classify non-restorable delete/clear as N/A only after that scope is adopted.
+
+**Current state:** OPEN. Other purchase function review continues.

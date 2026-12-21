@@ -154,3 +154,11 @@ SAL has 10 applicability cells still PENDING, all reversal-axis questions for dr
 ## 2026-01-08 — PUR creation/receipt/return/settlement batch
 
 Started PUR and reviewed create/edit/delete draft, create/receive, purchase-return creation/edit and specific-invoice settlement. Added 37 direct-source applicability decisions. Both historical PUR unknown cells were individually reviewed and remain OPEN for output/reversal evidence boundaries.
+
+## 2026-01-08 — PUR reversal, cash and UI batch
+
+Reviewed purchase cancel/return, supplier cash refunds, return-refund collection, purchase history/print, draft lines, workstation clear, template duplication and received-purchase edit. Added 69 applicability dispositions. PUR unknowns remain OPEN (PUR-014.W external print; PUR-018.R reversal evidence boundary).
+
+## PUR owner boundary and completion of source slices
+
+Initial source review now covers PUR-001–020. Ten additional applicability cells were resolved where paired draft/edit operations or transient template boundaries were explicit. Two reversal applicability cells (PUR-003 and PUR-018) remain pending under OD-009; PUR-014.W and PUR-018.R remain OPEN. No PUR group closure asserted.
