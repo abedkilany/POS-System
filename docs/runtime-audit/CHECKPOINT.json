@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-failure-atomicity-applicability-reviewed",
+  "checkpoint": "PRD-restart-sync-crossmodule-batch",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "0999e0a2de5232e7037b2367079420bb9836ed85",
-  "workCommit": "0999e0a2de5232e7037b2367079420bb9836ed85",
+  "latestObservedRemoteHead": "47c505b73b66d84820cea1c6433151baf8aa1b2c",
+  "workCommit": "47c505b73b66d84820cea1c6433151baf8aa1b2c",
   "phase": "T01a",
-  "nextTask": "T01A-PRD: review restart/reversal/sync and remaining pending cells",
+  "nextTask": "T01A-PRD: resolve remaining pending applicability or document owner blockers",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,14 +44,14 @@
     "id": "T01A-PRD",
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
-    "dispositionsCertified": 22,
-    "note": "Failure-atomicity applicability reviewed where persistence or read/draft boundaries are directly visible. PRD-009 and PRD-022 remain scope blockers; print output and other remaining axes stay open."
+    "dispositionsCertified": 21,
+    "note": "Cross-module boundaries, restart persistence paths, and explicit sync/non-sync paths were reviewed. PRD-009 and PRD-022 remain scope blockers; pricing sync and unknowns remain open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2200,
-      "N/A": 108,
-      "PENDING": 2289
+      "REQUIRED": 2218,
+      "N/A": 112,
+      "PENDING": 2268
     },
     "unknownCells": {
       "OPEN": 330,

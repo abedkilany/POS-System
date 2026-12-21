@@ -40,3 +40,8 @@ Retry/idempotency is REQUIRED for 22 pending persistent mutation or print paths 
 ## Failure-atomicity applicability batch
 
 Nineteen persistent mutation paths are REQUIRED for failure-atomicity applicability because they update related business/sync state or cross an awaited persistence boundary. Read-only history/cost views and the CSV draft-construction path were set N/A at their bounded boundary. PRD-023 print output remains pending because output failure behavior needs an exact boundary; PRD-009 and PRD-022 remain scope questions. No atomicity behavior is claimed.
+
+
+## Cross-module, restart and sync follow-up
+
+Cross-module applicability now covers the remaining traced pricing/history/PDF/quick-grid/sale-unit paths. Restart is REQUIRED for persistent price adjustment, history, cost and price-list printing paths. Sync was resolved only where the source is explicit: read-only history/cost/print and local quick-grid preference are N/A; supplier-price CSV and sale-unit product save are REQUIRED through their sync-recording persistence paths. PRD-013–017 remain pending until the product-price outbound sync boundary is traced; PRD-009/022 remain open.

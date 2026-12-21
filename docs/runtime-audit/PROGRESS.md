@@ -77,3 +77,8 @@ Recorded retry/idempotency applicability for 24 rows (22 REQUIRED, two read-only
 ## T01A-PRD failure-atomicity applicability batch
 
 Resolved 22 pending rows (19 REQUIRED, three N/A) based on direct multi-step persistence versus read/draft boundaries. PRD-023 output failure scope, PRD-009 indexed source mismatch, and PRD-022 direct-route uncertainty remain pending. No claim of rollback or atomic behavior is made.
+
+
+## T01A-PRD cross-module, restart and sync follow-up
+
+Resolved remaining traced cross-module boundaries, four restart applicability slots, and seven sync applicability slots (three REQUIRED, four N/A). Product-price sync for PRD-013–017 remains pending because its outbound synchronization path was not established by the direct writer trace. PRD-009 and PRD-022 remain scope blockers; no stage closure is claimed.

@@ -5461,9 +5461,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L289"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -5566,9 +5568,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L291-L306"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -5668,9 +5672,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L308-L470"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -5704,9 +5710,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads or writes a persisted product-price/history/cost dataset. Reopening the app can cross the persistence/reload boundary, so restart-state applicability must be assessed; no persistence result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L308-L470"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -5766,9 +5774,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L520-L559"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -5867,9 +5877,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L562-L582"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -5968,9 +5980,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6004,15 +6018,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads or writes a persisted product-price/history/cost dataset. Reopening the app can cross the persistence/reload boundary, so restart-state applicability must be assessed; no persistence result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The price-history operation reads local persisted rows and does not initiate or record application-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         }
       }
@@ -6074,9 +6092,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6110,15 +6130,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads or writes a persisted product-price/history/cost dataset. Reopening the app can cross the persistence/reload boundary, so restart-state applicability must be assessed; no persistence result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The cost-snapshot operation is a read/view and does not initiate or record application-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         }
       }
@@ -6479,9 +6503,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6513,15 +6539,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads or writes a persisted product-price/history/cost dataset. Reopening the app can cross the persistence/reload boundary, so restart-state applicability must be assessed; no persistence result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Price-list printing reads prices and dispatches document output; it does not mutate or dispatch application-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L78-L201"
+          ],
           "caseIds": []
         }
       }
@@ -6574,9 +6604,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L679"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6619,9 +6651,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Quick-grid membership is stored under the local `sale_quick_product_pages_v1` preference and does not dispatch application-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L679"
+          ],
           "caseIds": []
         }
       }
@@ -6786,9 +6820,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6832,9 +6868,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale-unit product data is saved with the product payload through `addOrUpdateProduct`, which records product sync state; the sale-unit price is also persisted through the pricing service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260"
+          ],
           "caseIds": []
         }
       }
@@ -6886,9 +6924,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses the product UI/domain boundary into pricing, cost, persistence, PDF/platform output, or commerce state; the named consumer/service boundary is explicit in code.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -6932,9 +6973,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edited product payload containing its sale-unit collection is saved through `addOrUpdateProduct`, which records product sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L130"
+          ],
           "caseIds": []
         }
       }
