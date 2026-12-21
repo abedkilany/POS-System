@@ -287,3 +287,7 @@ Added direct evidence for 23 existing SAL/PUR permission, return/refund, draft-l
 ## 2026-01-08 — Accounting cheque and sync-scope residual
 
 Resolved ACC-011 cross-module applicability from its persisted customer/supplier party reference. Added OD-021 for nine accounting sync cells whose data tables are absent from the inspected snapshot mapping; the owner must choose shared sync scope or intentional device-local scope. Recount: REQUIRED 3,363 / N/A 968 / PENDING 265; 245 pending reversal cells and PRD-009 scope remain separate blockers.
+
+## 2026-01-08 — Owner-decision coverage audit
+
+Mapped all remaining pending applicability cells to explicit decision records; expanded OD-004, OD-007 and OD-012 to match current pending IDs and added OD-022 for customer/supplier/quotation/delivery reversibility. Counts remain REQUIRED 3,363 / N/A 968 / PENDING 265; 298 unknown cells are individually REVIEWED_OPEN, 0 approved classifications lack reasons/evidence. T01a remains blocked on 22 owner decision records; T01b has not started because its defined prerequisite is T01a closure.

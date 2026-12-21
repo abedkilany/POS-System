@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "33ec170ac4efa37babefc55d6995f0bfdb0bad09",
+  "latestObservedRemoteHead": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
   "currentPhase": "T01a",
   "items": [
     {
@@ -54,7 +54,7 @@
       "additionalSyncSlotsResolved": 11,
       "unknownCellsReviewed": 25,
       "unknownCellsResolved": 0,
-      "ownerDecision": "OD-004"
+      "ownerDecision": "OD-003; OD-004"
     },
     {
       "id": "T01A-BAR",
@@ -76,7 +76,7 @@
       "functions": 6,
       "unknownCells": 5,
       "status": "BLOCKED_OWNER_DECISION",
-      "ownerDecision": "OD-004",
+      "ownerDecision": "OD-022",
       "applicabilityResolved": 39,
       "unknownCellsReviewed": 5,
       "unknownCellsResolved": 0,
@@ -89,7 +89,7 @@
       "functions": 4,
       "unknownCells": 5,
       "status": "BLOCKED_OWNER_DECISION",
-      "ownerDecision": "OD-004",
+      "ownerDecision": "OD-022",
       "applicabilityResolved": 30,
       "unknownCellsReviewed": 5,
       "unknownCellsResolved": 0,
@@ -102,7 +102,7 @@
       "functions": 8,
       "unknownCells": 11,
       "status": "BLOCKED_OWNER_DECISION",
-      "ownerDecision": "OD-004",
+      "ownerDecision": "OD-022",
       "applicabilityResolved": 50,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
@@ -115,7 +115,7 @@
       "functions": 6,
       "unknownCells": 8,
       "status": "BLOCKED_OWNER_DECISION",
-      "ownerDecision": "OD-004",
+      "ownerDecision": "OD-022",
       "applicabilityResolved": 39,
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
@@ -277,7 +277,7 @@
       "unknownCellsReviewed": 6,
       "unknownCellsResolved": 2,
       "applicabilityResolved": 86,
-      "remainingReversalSlots": 6,
+      "remainingReversalSlots": 8,
       "ownerDecision": "OD-012",
       "note": "All 15 MFG functions source-reviewed; 86 applicability dispositions. Eight reversal slots remain open under OD-012."
     },

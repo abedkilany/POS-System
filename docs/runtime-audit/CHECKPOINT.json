@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-accounting-sync-owner-scope",
+  "checkpoint": "T01A-owner-decision-coverage-audit",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "33ec170ac4efa37babefc55d6995f0bfdb0bad09",
-  "workCommit": "33ec170ac4efa37babefc55d6995f0bfdb0bad09",
+  "latestObservedRemoteHead": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
+  "workCommit": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
   "phase": "T01a",
-  "nextTask": "T01A closure-independent review: classify 245 reversal slots under existing owner decisions; PRD-009 scope and OD-021 sync-scope decision remain blockers",
+  "nextTask": "Await owner resolutions for the 22 documented decision records; then complete affected T01a dispositions and proceed to T01b",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,11 +58,11 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-ACC-CHEQUE-CROSSMODULE-AND-SYNC-SCOPE",
-    "functionsTouched": 1,
-    "dispositionsCertified": 1,
+    "id": "T01A-OWNER-DECISION-COVERAGE-AUDIT",
+    "functionsTouched": 383,
+    "dispositionsCertified": 0,
     "pendingApplicability": 265,
-    "note": "ACC-011 cross-module party link REQUIRED. Nine accounting sync slots remain pending under newly recorded OD-021 because source mapping absence cannot decide local-only product intent."
+    "note": "Mapped remaining pending applicability to exact owner decisions; added OD-022 for CUS/SUP/QUO/DLV reversal policy and corrected OD-004/007/012 scopes. T01b remains gated on T01a closure."
   },
   "currentProgress": {
     "applicability": {
@@ -80,6 +80,7 @@
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,
     "SEC_stateful_axis_slots_resolved_this_batch": 42,
     "SEC_sync_slots_resolved_this_batch": 12,
-    "approvedClassificationsMissingEvidence": 0
+    "approvedClassificationsMissingEvidence": 0,
+    "ownerDecisionsOpen": 22
   }
 }

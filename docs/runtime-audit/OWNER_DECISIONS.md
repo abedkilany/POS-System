@@ -34,7 +34,7 @@ These items are recorded for later escalation. Continue every independent source
 
 ## OD-004 — PRD residual reversal and transaction evidence threshold
 
-**Affected scope:** 25 literal-unknown cells: PRD-001.R, PRD-002.R, PRD-004.R, PRD-005.R, PRD-007.R, PRD-008.R, PRD-009.R/T, PRD-010.R, PRD-011.R, PRD-013.R–PRD-016.R, PRD-018.T, PRD-019.T, PRD-020.R, PRD-022.R/T, PRD-023.W/R, PRD-024.R, and PRD-025.R–PRD-027.R. Each has a `REVIEWED_OPEN` cell-level finding in `obligations.json`.
+**Affected applicability:** the 25 pending PRD reversal slots outside the full PRD-009 scope mismatch handled by OD-003. **Affected scope:** 25 literal-unknown cells: PRD-001.R, PRD-002.R, PRD-004.R, PRD-005.R, PRD-007.R, PRD-008.R, PRD-009.R/T, PRD-010.R, PRD-011.R, PRD-013.R–PRD-016.R, PRD-018.T, PRD-019.T, PRD-020.R, PRD-022.R/T, PRD-023.W/R, PRD-024.R, and PRD-025.R–PRD-027.R. Each has a `REVIEWED_OPEN` cell-level finding in `obligations.json`.
 
 **Evidence:** The pinned bounded review [Issue #15 comment 7847801642](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642) checked the product/catalog/pricing owners, UI callbacks, and delete/reversal paths. It reports no same-ID restore for the R cells, no single evidenced consistent transaction for the T read paths, and no app-owned durable output/spool implementation for PRD-023.W. Paired create/delete and history entries were not treated as inverse operations.
 
@@ -65,7 +65,7 @@ These items are recorded for later escalation. Continue every independent source
 
 ## OD-007 — ACC reversal evidence threshold
 
-**Affected scope:** ACC-001.R, ACC-002.R, ACC-004.R, ACC-005.R, ACC-008.R, ACC-009.R, ACC-010.R, ACC-014.R, ACC-016.R, ACC-020.R, ACC-021.R, and ACC-022.R.
+**Affected scope:** all 21 pending ACC reversal applicability slots: ACC-001–005, ACC-006, ACC-008–010, and ACC-011–022 except ACC-007. (Exact current IDs/statuses are enumerated in `obligations.json`; this supersedes the earlier 12-cell partial list.)
 
 **Evidence:** The bounded accounting service/UI review [Issue #15 comment 7847797774](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774) found no same-ID inverse/restore for the listed operations. Neighboring account deletion, period close, tax-profile selection, or opposite accounting route was not treated as rollback. Relevant source links are attached to each unknown ledger cell.
 
@@ -111,6 +111,7 @@ These items are recorded for later escalation. Continue every independent source
 
 ## OD-012 — Manufacturing draft reversibility and output boundaries
 
+- **Open applicability:** MFG-001/002/003/005/006/007/014/015 reversal (8 slots).
 - **Evidence:** MFG-001/002/003 BOM create/edit/delete persist through `app_store_manufacturing.dart#L348-L619`; MFG-005/006/007 order start/edit/delete persist through `app_store_manufacturing_order_lifecycle.dart#L4-L178` and `app_store_manufacturing.dart#L620-L682`. BOM deletion is soft-delete and reconciles inventory accounts; order deletion refuses posted/completed/reversed states. These establish persistence and guardrails, but do not establish the accepted business meaning of reversing a pre-posting create/edit/delete operation.
 - **Open decisions:** whether the reversal axis applies to each of MFG-001, MFG-002, MFG-003, MFG-005, MFG-006 and MFG-007; and what same-ID restoration or compensating record is required for each. No behavior is assumed.
 - **Options requiring owner confirmation:** (A) treat only posted stock/accounting effects as reversal (then draft CRUD reversal cells may be N/A with an approved definition); (B) require undo/restoration semantics for draft CRUD and define the allowed state transitions. This decision affects six T01a applicability cells plus the historical R unknowns for MFG-002/003/006/007.
@@ -171,3 +172,11 @@ These items are recorded for later escalation. Continue every independent source
 **Evidence:** cheque create/settle/bounce persist to the `cheques` table (`accounting_service_cash_transfers.dart#L448-L570`); fixed asset/depreciation paths persist fixed-asset and depreciation records (`accounting_service_fixed_assets.dart#L3-L455`); cost-center/branch master data persists through `accounting_service_accounting_helpers.dart#L3-L31`. The inspected cash/accounting unified snapshot section and SQLite table map (`unified_snapshot.dart#L140-L160`; `local_database_service.dart#L101-L143`) do not list these tables, and the bounded sync/snapshot source search found no alternate mapping. Current code evidence does not establish product intent for cross-device visibility.
 
 **Decision needed:** (1) confirm these accounting datasets must synchronize, making missing mapping a T01c implementation gap; or (2) confirm they are intentionally device-local and authorize N/A for the sync axis. No option is assumed. Their sync applicability remains PENDING; no app code is changed.
+
+## OD-022 — Reversal scope for customer, supplier, quotation and delivery operations
+
+**Affected applicability:** CUS-001/002/004–008 reversal; SUP-001/002/004–006 reversal; QUO-001–006 reversal; DLV-001–004 reversal. **Affected literal unknowns:** all individually listed CUS (11), SUP (8), QUO (5), and DLV (5) cells in `obligations.json` that remain OPEN under their function-specific evidence records.
+
+**Evidence:** customer/supplier records and balance views have separate create/edit/soft-delete/statement paths; quotation operations include durable create/convert/delete and transient draft line actions; delivery notes include durable create/edit/confirm/cancel/delete and output. Source reviews are in `CUS_SOURCE_REVIEW.md`, `SUP_SOURCE_REVIEW.md`, `QUO_SOURCE_REVIEW.md`, and `DLV_SOURCE_REVIEW.md`; each unknown cell carries its own linked route. A nearby create/delete pair or a separate payment/return action does not establish a same-ID inverse.
+
+**Decision needed:** define whether reversal applicability applies to all persisted master/document mutations, only posted financial/inventory effects, or explicit same-ID undo/compensation routes; define how draft-only and report/output operations are scoped. No option is inferred; all listed reversal cells remain PENDING and unknown cells remain OPEN.
