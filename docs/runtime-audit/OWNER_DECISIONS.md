@@ -115,3 +115,8 @@ These items are recorded for later escalation. Continue every independent source
 - **Open decisions:** whether the reversal axis applies to each of MFG-001, MFG-002, MFG-003, MFG-005, MFG-006 and MFG-007; and what same-ID restoration or compensating record is required for each. No behavior is assumed.
 - **Options requiring owner confirmation:** (A) treat only posted stock/accounting effects as reversal (then draft CRUD reversal cells may be N/A with an approved definition); (B) require undo/restoration semantics for draft CRUD and define the allowed state transitions. This decision affects six T01a applicability cells plus the historical R unknowns for MFG-002/003/006/007.
 - MFG-011.R and MFG-012.R were independently resolved N/A from direct print-route evidence: they only read/prepare data and invoke printing. This does not assert external printer delivery.
+
+## OD-013 — Chart-of-accounts reversal meaning
+
+- **Evidence:** RPT-023's indexed chart-of-accounts page contains account create, edit, activate/deactivate and delete handlers (`accounting_page_chart_of_accounts.dart#L68-L460`), backed by local SQLite writes and audit log records (`accounting_service_accounts_settings.dart#L19-L250`). Delete is guarded against system/used accounts; deactivate checks accounting settings. The source shows mutable accounting master data and safeguards, but does not define what the registry's historical `R` means for same-ID restoration versus compensating account state.
+- **Open cell:** RPT-023.R remains OPEN pending the accepted reversal evidence threshold. No assumed undo semantics.

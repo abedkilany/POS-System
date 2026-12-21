@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "MFG-source-review-complete",
+  "checkpoint": "RPT-source-review-complete",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "7b79623d4bad0b10919d21ea2e1c0c6dbe5b4a0a",
-  "workCommit": "7b79623d4bad0b10919d21ea2e1c0c6dbe5b4a0a",
+  "latestObservedRemoteHead": "423aa44b0bb0c4f5d98e379ee5a5b2a5bc5de3ee",
+  "workCommit": "423aa44b0bb0c4f5d98e379ee5a5b2a5bc5de3ee",
   "phase": "T01a",
-  "nextTask": "T01A-RPT: review reports and reporting paths",
+  "nextTask": "T01A-SYS: review system and lifecycle functions",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -21,7 +21,8 @@
     "INV-warehouse-adjustment-slice",
     "INV-count-and-transfer-create",
     "INV-source-review-complete",
-    "MFG-source-review-complete"
+    "MFG-source-review-complete",
+    "RPT-source-review-complete"
   ],
   "baseline": {
     "functions": 383,
@@ -52,31 +53,31 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 324 unknown cells open; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 320 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-MFG",
-    "functionsInGroup": 15,
-    "functionsSourceReviewed": 15,
-    "unknownCellsInGroup": 6,
-    "unknownCellsReviewed": 6,
-    "unknownCellsResolved": 2,
-    "dispositionsCertified": 80,
-    "pendingApplicability": 6,
-    "ownerDecision": "OD-012",
-    "note": "All MFG functions source-reviewed; print-only R unknowns resolved N/A, draft CRUD reversal residuals remain open."
+    "id": "T01A-RPT",
+    "functionsInGroup": 23,
+    "functionsSourceReviewed": 23,
+    "unknownCellsInGroup": 5,
+    "unknownCellsReviewed": 5,
+    "unknownCellsResolved": 4,
+    "dispositionsCertified": 158,
+    "pendingApplicability": 1,
+    "ownerDecision": "OD-013",
+    "note": "RPT-023 chart-of-accounts reversal unknown remains open; reporting metrics/outputs are not behaviorally verified."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2869,
-      "N/A": 408,
-      "PENDING": 1319
+      "REQUIRED": 2901,
+      "N/A": 534,
+      "PENDING": 1161
     },
     "unknownCells": {
-      "OPEN": 324,
+      "OPEN": 320,
       "RESOLVED_PARTIAL": 1,
-      "RESOLVED": 6
+      "RESOLVED": 10
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,

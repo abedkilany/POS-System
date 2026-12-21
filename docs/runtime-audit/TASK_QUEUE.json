@@ -283,7 +283,13 @@
       "group": "RPT",
       "functions": 23,
       "unknownCells": 5,
-      "status": "READY"
+      "status": "BLOCKED_OWNER_DECISION",
+      "functionsSourceReviewed": 23,
+      "unknownCellsReviewed": 5,
+      "unknownCellsResolved": 4,
+      "applicabilityResolved": 158,
+      "ownerDecision": "OD-013",
+      "note": "All 23 RPT functions source-reviewed; 158 direct applicability dispositions, including correction of chart-of-accounts scope. Four report/output R unknowns resolved N/A; RPT-023.R remains open under OD-013."
     },
     {
       "id": "T01A-SYS",

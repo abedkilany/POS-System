@@ -25822,9 +25822,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25864,39 +25866,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L205"
+          ],
           "caseIds": []
         }
       }
@@ -25921,9 +25935,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25962,39 +25978,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L207-L295"
+          ],
           "caseIds": []
         }
       }
@@ -26019,9 +26047,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26052,45 +26082,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L303-L588"
+          ],
           "caseIds": []
         }
       }
@@ -26113,9 +26157,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26153,39 +26199,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L80-L220"
+          ],
           "caseIds": []
         }
       }
@@ -26206,9 +26264,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26251,39 +26311,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L358-L430"
+          ],
           "caseIds": []
         }
       }
@@ -26311,9 +26383,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L100-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26358,15 +26432,19 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L100-L150"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L100-L150"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -26390,15 +26468,19 @@
           ]
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L100-L150"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L100-L150"
+          ],
           "caseIds": []
         }
       }
@@ -26424,9 +26506,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26457,45 +26541,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Journal summary/detail queries expose source reference types, parties, payment/cash references and reversal links produced by multiple business routes; cross-module lineage is in scope. This is an applicability disposition only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L180"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_cash.dart#L104-L114"
+          ],
           "caseIds": []
         }
       }
@@ -26515,9 +26613,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26561,21 +26661,27 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -26590,15 +26696,19 @@
           ]
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L19-L50"
+          ],
           "caseIds": []
         }
       }
@@ -26618,9 +26728,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26664,21 +26776,27 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -26693,15 +26811,19 @@
           ]
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_aging_service.dart#L51-L90"
+          ],
           "caseIds": []
         }
       }
@@ -26721,9 +26843,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26754,45 +26878,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_cash_tax_reports.dart#L14-L68"
+          ],
           "caseIds": []
         }
       }
@@ -26812,9 +26950,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26845,45 +26985,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         }
       }
@@ -26903,9 +27057,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -26936,33 +27092,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -26975,9 +27141,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         }
       }
@@ -27048,39 +27216,51 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L3-L208"
+          ],
           "caseIds": []
         }
       }
@@ -27101,9 +27281,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27134,45 +27316,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L209-L233"
+          ],
           "caseIds": []
         }
       }
@@ -27193,9 +27389,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27226,45 +27424,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L234-L254"
+          ],
           "caseIds": []
         }
       }
@@ -27285,9 +27497,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27318,45 +27532,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_inventory_reports.dart#L255-L273"
+          ],
           "caseIds": []
         }
       }
@@ -27383,9 +27611,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart#L46-L280"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27485,9 +27715,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart#L46-L280"
+          ],
           "caseIds": []
         }
       }
@@ -27507,9 +27739,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27540,45 +27774,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; cross module is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+          ],
           "caseIds": []
         }
       }
@@ -27598,9 +27846,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27631,45 +27881,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; cross module is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+          ],
           "caseIds": []
         }
       }
@@ -27701,9 +27965,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart#L1-L460"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27744,9 +28010,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; cross module boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart#L1-L460"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -27798,9 +28066,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart#L1-L460"
+          ],
           "caseIds": []
         }
       }
@@ -27822,9 +28092,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27855,45 +28127,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; cross module is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         }
       }
@@ -27916,9 +28202,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -27949,33 +28237,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; cross module is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -27988,9 +28286,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L25-L60"
+          ],
           "caseIds": []
         }
       }
@@ -28013,9 +28313,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded report route accepts user/date/selection inputs or aggregates data across the report's explicitly queried domains; invalid boundary boundary coverage applies. This is applicability only and no report result is considered verified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28046,45 +28348,60 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The chart route includes account create/edit/activate/delete handlers and service writes; cross module boundary review applies. Source applicability only; no outcome is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L68-L460",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L19-L250"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; retry idempotency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; concurrency is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; failure atomicity is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; reversal is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; restart is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded report route reads/calculates/displays report state and contains no durable business mutation or application-data sync in its scope; sync is not a write/reversal behavior here. Any in-memory refresh/cache behavior remains separate and is not represented as durable state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L1-L597"
+          ],
           "caseIds": []
         }
       }
@@ -40224,7 +40541,7 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 324,
+    "count": 320,
     "enumeratedVector": [
       0,
       7,
@@ -40233,7 +40550,7 @@
       52,
       0,
       6,
-      215
+      211
     ],
     "reportedVector": [
       0,
@@ -40243,7 +40560,7 @@
       52,
       0,
       6,
-      215
+      211
     ],
     "groups": {
       "ACC": 12,
@@ -40258,7 +40575,7 @@
       "PRD": 25,
       "PUR": 2,
       "QUO": 5,
-      "RPT": 5,
+      "RPT": 1,
       "SAL": 8,
       "SEC": 8,
       "SET": 2,
@@ -43386,36 +43703,48 @@
         "functionId": "RPT-017",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the indexed report/summary/dashboard route reads and derives report data or invokes print output and has no business-state mutation to reverse. This does not assert numerical correctness or external print delivery.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_snapshot_service.dart#L46-L280"
+        ]
       },
       {
         "id": "RPT-018.R",
         "functionId": "RPT-018",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the indexed report/summary/dashboard route reads and derives report data or invokes print output and has no business-state mutation to reverse. This does not assert numerical correctness or external print delivery.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/reports/reports_page.dart#L20-L40"
+        ]
       },
       {
         "id": "RPT-019.R",
         "functionId": "RPT-019",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the indexed report/summary/dashboard route reads and derives report data or invokes print output and has no business-state mutation to reverse. This does not assert numerical correctness or external print delivery.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L25-L295"
+        ]
       },
       {
         "id": "RPT-020.R",
         "functionId": "RPT-020",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the indexed report/summary/dashboard route reads and derives report data or invokes print output and has no business-state mutation to reverse. This does not assert numerical correctness or external print delivery.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service_methods_01.dart#L1-L460"
+        ]
       },
       {
         "id": "RPT-023.R",
@@ -44183,7 +44512,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 324,
+      "currentOpenCount": 320,
       "currentOpenVector": [
         0,
         7,
@@ -44192,9 +44521,9 @@
         52,
         0,
         6,
-        215
+        211
       ],
-      "resolvedSinceBaseline": 7
+      "resolvedSinceBaseline": 11
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."

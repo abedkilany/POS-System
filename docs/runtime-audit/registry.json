@@ -16,7 +16,7 @@
   },
   "provisionalIndependentCount": 358,
   "unknownEvidence": {
-    "count": 324,
+    "count": 320,
     "vector": [
       0,
       7,
@@ -25,7 +25,7 @@
       52,
       0,
       6,
-      215
+      211
     ],
     "fields": [
       "E",
@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells and two MFG print-only R cells resolved N/A; 324 cells remain OPEN",
+    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, and four RPT read/output-only R cells resolved N/A; 320 cells remain OPEN",
     "previousReportedVector": [
       0,
       7,
@@ -5053,12 +5053,10 @@
     {
       "id": "RPT-023",
       "class": "U",
-      "description": "View chart of accounts; accounting/accounting_page_chart_of_accounts.dart#L539-L597",
+      "description": "View and manage chart of accounts; Accounting",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L539-L597",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L68-L460",
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L19-L250"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pp???p??",
