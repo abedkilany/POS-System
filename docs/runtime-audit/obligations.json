@@ -45572,7 +45572,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "INV-025.R individually reviewed for “Print warehouse inventory; Inventory warehouse tab”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-011.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L125-L143",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_02.dart#L84-L130",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "INV-026.R",
@@ -45581,7 +45588,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "INV-026.R individually reviewed for “Print warehouse transfer order; Warehouse transfer”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-011.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/warehouse_transfer_page.dart#L693",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_02.dart#L84-L130",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "INV-027.R",
@@ -45590,7 +45604,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "INV-027.R individually reviewed for “Export expiry batch list; inventory/inventory_page_split_01.dart#L324”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-011.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L324",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "INV-028.R",
@@ -45656,7 +45676,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "MFG-002.R individually reviewed for “Edit bill of materials; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-012.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L35",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "MFG-003.R",
@@ -45665,7 +45691,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "MFG-003.R individually reviewed for “Delete bill of materials; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-012.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L35",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "MFG-006.R",
@@ -45674,7 +45706,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "MFG-006.R individually reviewed for “Edit open order; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-012.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L35",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "MFG-007.R",
@@ -45683,7 +45721,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "MFG-007.R individually reviewed for “Delete order; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-012.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L35",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "MFG-011.R",
@@ -46339,7 +46383,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "RPT-023.R individually reviewed for “View and manage chart of accounts; Accounting”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-013.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L68-L460",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L19-L250",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212"
+        ]
       },
       {
         "id": "SAL-004.R",
@@ -46472,7 +46523,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-001.R individually reviewed for “Create initial administrator; Initial setup; Local initial admin bootstrap implementation exists; current registration screen instead calls online register and recover owner. No standalone local setup screen confirmed.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L16-L95",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-001.T",
@@ -46494,7 +46551,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-002.R individually reviewed for “Login; Login”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-004.R",
@@ -46503,7 +46566,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-004.R individually reviewed for “Create user; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-005.R",
@@ -46512,7 +46581,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-005.R individually reviewed for “Edit user; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-006.R",
@@ -46521,7 +46596,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-006.R individually reviewed for “Delete user; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-007.R",
@@ -46530,7 +46611,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-007.R individually reviewed for “Create role; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-008.R",
@@ -46539,7 +46626,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-008.R individually reviewed for “Edit role/permissions; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SEC-009.R",
@@ -46548,7 +46641,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SEC-009.R individually reviewed for “Delete role; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-001.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SET-001.R",
@@ -46557,7 +46656,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SET-001.R individually reviewed for “Initialize store identity; Initial setup; Local initialization of identity is a bootstrap component; registration provisions store and owner as SEC-013. No standalone user action established.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-002.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_runtime.dart#L68-L70",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SET-001.T",
@@ -46566,7 +46671,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SET-001.T individually reviewed for “Initialize store identity; Initial setup; Local initialization of identity is a bootstrap component; registration provisions store and owner as SEC-013. No standalone user action established.”. The indexed operation and linked persistence path do not establish one all-or-nothing transaction boundary for the exact indexed mutation. Leave the historical unknown OPEN; review is recorded under OD-002.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_runtime.dart#L68-L70",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642"
+        ]
       },
       {
         "id": "SUP-001.R",
@@ -46709,7 +46820,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-001.R individually reviewed for “Export backup; Settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L734-L785",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-002.R",
@@ -46718,7 +46836,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-002.R individually reviewed for “Import backup (selected sections variant); Settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-003.R",
@@ -46727,7 +46852,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-003.R individually reviewed for “Merge backup; Settings (verify separate UI); Merge backup contract, verified UI imports selected sections; merge is not proven as a separate action.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-004.R",
@@ -46736,7 +46867,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-004.R individually reviewed for “Export recovery identity file; Settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L748-L759",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-005.R",
@@ -46745,7 +46883,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-005.R individually reviewed for “Recover existing business data via Direct; Login / Settings / account dashboard — data recovery via Direct; Separate from SEC-011 identity recovery; standalone recovery-file restoration not established.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-006.R",
@@ -46754,7 +46899,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-006.R individually reviewed for “Rebuild client from host; Settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L30-L125",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-007.R",
@@ -46763,7 +46915,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-007.R individually reviewed for “Reset business data; Settings (verify entry); SYS-008 host/business-reset route, separate safeguards; same factoryResetLocalDevice operation.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-008.R",
@@ -46772,7 +46931,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-008.R individually reviewed for “Factory reset local device (local clear / host reset workflows); Settings local clear / host reset (SYS-007); Factory reset invoked by Settings; destructive operation, not an ordinary business action.”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L834-L856",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-010.R",
@@ -46781,7 +46947,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-010.R individually reviewed for “Export SQL results; Database”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-011.R",
@@ -46790,7 +46962,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-011.R individually reviewed for “Edit database row/cell; Database admin page”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-012.R",
@@ -46799,7 +46977,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-012.R individually reviewed for “Delete selected database rows; Database admin page”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-013.R",
@@ -46808,7 +46992,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-013.R individually reviewed for “Connect/pair LAN client; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-015.R",
@@ -46817,7 +47007,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-015.R individually reviewed for “Sync now; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-016.R",
@@ -46826,7 +47022,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-016.R individually reviewed for “Test connection; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-017.R",
@@ -46835,7 +47037,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-017.R individually reviewed for “Automatic retry of failed synchronization; background controller (no separate manual retry route established)”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-018.R",
@@ -46844,7 +47052,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-018.R individually reviewed for “Request host transfer; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-019.R",
@@ -46853,7 +47067,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-019.R individually reviewed for “Approve host transfer; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-020.R",
@@ -46862,7 +47082,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-020.R individually reviewed for “Activate host transfer; Sync settings”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-023.R",
@@ -46871,7 +47097,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-023.R individually reviewed for “Clear invalid pending sync changes; settings/settings_page_sync_pairing_actions.dart#L589-L614”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-025.R",
@@ -46880,7 +47112,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-025.R individually reviewed for “Delete device; settings/settings_page_sync_monitoring.dart#L234”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-026.R",
@@ -46889,7 +47127,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-026.R individually reviewed for “Permanently delete device record; settings/settings_page_sync_monitoring.dart#L275”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-027.R",
@@ -46898,7 +47142,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-027.R individually reviewed for “Configure automatic local backup; settings/settings_page_backup_widgets.dart#L166-L199”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L199",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-028.R",
@@ -46907,7 +47158,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-028.R individually reviewed for “Create local backup now; settings/settings_page_backup_widgets.dart#L199-L206”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L199-L206",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-029.R",
@@ -46916,7 +47174,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-029.R individually reviewed for “Configure automatic Drive backup; settings/settings_page_backup_widgets.dart#L456-L463”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L456-L463",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-030.R",
@@ -46925,7 +47190,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-030.R individually reviewed for “Connect Google Drive backup; settings/settings_page_backup_widgets.dart#L483”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L483",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-031.R",
@@ -46934,7 +47206,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-031.R individually reviewed for “Disconnect Google Drive backup; settings/settings_page_backup_widgets.dart#L510”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L510",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-032.R",
@@ -46943,7 +47222,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-032.R individually reviewed for “Create Drive backup now; settings/settings_page_backup_widgets.dart#L587-L594”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L587-L594",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-033.R",
@@ -46952,7 +47238,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-033.R individually reviewed for “Download backup from Drive; settings/settings_page_backup_widgets.dart#L608”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-034.R",
@@ -46961,7 +47254,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-034.R individually reviewed for “Browse database table structure and data; database/database_page_methods_01.dart#L543-L571”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L543-L571",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-035.R",
@@ -46970,7 +47269,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-035.R individually reviewed for “Run read-only SQL query; database/database_page_methods_02.dart#L35-L81”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L35-L81",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-036.R",
@@ -46979,7 +47284,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-036.R individually reviewed for “Execute SQL in write mode; database admin page; database/database_page_methods_02.dart#L35-L81”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-037.R",
@@ -46988,7 +47299,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-037.R individually reviewed for “Add database record; database admin page; database/database_page_methods_03.dart#L70-L145”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-038.R",
@@ -46997,7 +47314,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-038.R individually reviewed for “Edit raw JSON database value; database admin page; database/database_page_methods_01.dart#L554-L587”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-039.R",
@@ -47006,7 +47329,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-039.R individually reviewed for “Delete selected table/key; database admin page; database/database_page_methods_01.dart#L555-L591”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-040.R",
@@ -47015,7 +47344,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-040.R individually reviewed for “Save synchronization configuration (host/client and transport variants); settings/settings_page_sync_configuration.dart#L226-L299”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-041.R",
@@ -47024,7 +47359,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-041.R individually reviewed for “Import Google backup credential configuration; settings/settings_page_backup_widgets.dart#L521-L554”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L554",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-042.R",
@@ -47033,7 +47375,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-042.R individually reviewed for “Copy Google Drive backup folder link; settings/settings_page_backup_widgets.dart#L576-L585”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L585",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L703-L707",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-043.G",
@@ -47042,7 +47391,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-043.G individually reviewed for “Clear synchronization trace; shared/sync_monitoring_section_split_01.dart#L685-L690”. The registry row groups a condition/trigger boundary whose complete trigger and observable scope is not established by the bounded source evidence. Leave OPEN under OD-014–OD-017; do not treat the group as covered by an adjacent operation.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-043.R",
@@ -47051,7 +47406,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-043.R individually reviewed for “Clear synchronization trace; shared/sync_monitoring_section_split_01.dart#L685-L690”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       },
       {
         "id": "SYS-044.R",
@@ -47060,7 +47421,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "SYS-044.R individually reviewed for “Automatic client local reset following Host revocation (LAN route); Alias to SYS-008 common reset operation; distinct remote trigger and no interactive local permission prompt: LAN push/pull non-success response explicitly requests wipe, acknowledgement followed by factoryResetLocalDevice(enforcePermission:false). **Isolated only; never execute against live data.** , ,”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Leave OPEN under OD-014–OD-017.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207",
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847811131"
+        ]
       }
     ],
     "status": "RECONCILED",

@@ -251,3 +251,7 @@ Resolved SAL-011 sync applicability from cash-refund persistence and snapshot co
 ## 2026-01-08 — Product pricing snapshot sync
 
 Resolved PRD-013–017 sync applicability from each price/history/override persistence path and the products/customers/suppliers unified snapshot collections consumed by snapshot sync. Delivery and conflict behavior remain unverified. Recount: REQUIRED 3,369, N/A 968, PENDING 259; OPEN unknown cells remain 298. PRD-009 remains blocked by the indexed operation scope mismatch (OD-003).
+
+## 2026-01-08 — Individual unknown-cell metadata completion
+
+Added individual REVIEWED_OPEN findings and code/comment citations to 58 previously unannotated OPEN ledger cells across INV, MFG, RPT, SEC, SET and SYS. No unknown was resolved by absence or counted as N/A. All 298 remaining OPEN unknown cells now have an individual review status, finding and evidence reference; 33 prior cells remain RESOLVED and one partial. Applicability remains REQUIRED 3,369 / N/A 968 / PENDING 259.
