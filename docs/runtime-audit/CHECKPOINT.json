@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-sync-applicability-reviewed",
+  "checkpoint": "PRD-cross-module-boundaries-reviewed",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e6335d6544f5ea852e0c04660febc42339e90206",
-  "workCommit": "e6335d6544f5ea852e0c04660febc42339e90206",
+  "latestObservedRemoteHead": "82fffe455007da774d2db3f64a736d5c50823269",
+  "workCommit": "82fffe455007da774d2db3f64a736d5c50823269",
   "phase": "T01a",
-  "nextTask": "T01A-PRD: review remaining axes and 25 unknown cells",
+  "nextTask": "T01A-PRD: inspect remaining applicability axes and literal unknown cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -45,13 +45,13 @@
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
     "dispositionsCertified": 14,
-    "note": "14 PRD sync applicability decisions have direct sync-change persistence evidence. Pricing/extra-unit sync paths and PRD-009 remain pending; all 25 unknown cells remain open."
+    "note": "14 cross-module slots and prior 14 sync slots have explicit code evidence. PRD-009, 25 unknown cells, and remaining axes are open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2101,
+      "REQUIRED": 2110,
       "N/A": 88,
-      "PENDING": 2407
+      "PENDING": 2398
     },
     "unknownCells": {
       "OPEN": 330,

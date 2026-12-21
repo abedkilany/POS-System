@@ -15,3 +15,8 @@ Baseline: `02b8cef554d2caf26b485b6813e366963d97ee49`. This batch inspected sourc
 ## State after this batch
 
 `sync` applicability was marked REQUIRED for 14 rows with direct synchronization persistence evidence. PRD-013–017, PRD-018/019/022/023/024, and PRD-026/027 remain pending where the inspected path did not establish the full sync boundary. PRD-009 also retains a source-to-index mismatch: the traced replacement/deletion handler accepts category and unit, not brand. The 25 PRD unknown ledger cells remain individually OPEN. Calculation, cross-module, retry, concurrency, failure-atomicity, reversal, restart, invalid-boundary, and other pending applicability decisions still need per-operation review. The group is not closed.
+
+
+## Cross-module applicability batch
+
+Fourteen PRD rows are now REQUIRED for `cross_module` because their exact code paths cross catalog/product, product/pricing, or product/supplier-price state. Each decision has path-specific links and rationale in `obligations.json`. PRD-009 remains unresolved because its indexed description names brand replacement/deletion while the traced handler rejects brand and accepts only category/unit. This is recorded as a scope mismatch, not treated as N/A. The group remains open.

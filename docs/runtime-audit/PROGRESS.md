@@ -52,3 +52,8 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 ## T01A-PRD sync applicability batch
 
 Reviewed the sync write boundaries for product/catalog/pricing/supplier-price paths from the pinned code and recorded 14 REQUIRED applicability decisions with row-level source links. Thirteen rows whose sync scope was not established by the inspected path were left unchanged. All 25 PRD unknown cells remain OPEN. This is a partial applicability batch, not group completion. The static validator and inventory are run before commit; no tests or app tooling are run.
+
+
+## T01A-PRD cross-module applicability batch
+
+Resolved 14 `cross_module` slots as REQUIRED where source shows distinct product/catalog/pricing/supplier-price state boundaries. PRD-009 was held open because the indexed brand replacement/deletion operation does not match the traced handler's category/unit type guard. Static registry validation remains structural only; applicability and unknown cells remain incomplete.

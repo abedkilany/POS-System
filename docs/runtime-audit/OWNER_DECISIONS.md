@@ -21,3 +21,12 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed only after independent review:** define whether the reversal axis applies to configuration operations that can be changed again but have no explicit undo/preimage restore path. Options are (a) require a reversal disposition for every persisted setting mutation, with “restore prior value” or “no inverse” supported by source and business policy, or (b) scope reversal to operations with an explicit compensating/undo contract and classify configuration-only operations N/A only when no posted or historical business effects are reversed. No branch is chosen here.
 
 **Current state:** OPEN. SET remains open on these 22 slots. Continue other functional groups; do not ask for a decision until independent review work is exhausted.
+
+
+## OD-003 — PRD-009 indexed operation scope mismatch
+
+**Question:** Is PRD-009 intended to describe brand replacement/deletion, or should the registry operation be narrowed/replaced?
+
+**Evidence:** The indexed function description is “Replace/delete brand; Catalog settings” and points to the catalog manager. The traced `replaceAndDeleteCatalogItem` source at `lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:379-456` explicitly accepts only `category` and `unit`, and rejects other types; brand add/update exists separately at `:230-252`. The registry contains no evidenced brand deletion route in this bounded trace.
+
+**Options:** (1) identify the intended brand deletion/replace route and its caller; (2) correct the indexed operation to the actually implemented category/unit route(s); (3) classify the row as a non-implemented candidate if that is the registry policy. No option is selected here because the registry's intended scope policy is not established by code. This is a T01a blocker for PRD-009; independent PRD rows continue.

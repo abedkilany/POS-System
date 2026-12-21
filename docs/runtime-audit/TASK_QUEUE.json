@@ -38,8 +38,9 @@
       "unknownCells": 25,
       "status": "IN_PROGRESS",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 15,
-      "note": "Sync-axis applicability reviewed; 14 rows have direct sync-change persistence evidence. Seven pricing/extra-unit rows remain pending until the synchronization boundary is traced. PRD-009 also retains a source-to-index mismatch for replacement/deletion of brands. No group closure."
+      "applicabilityResolved": 24,
+      "note": "PRD sync and direct cross-module boundaries reviewed. 25 literal unknowns remain open; PRD-009 index/source scope mismatch and non-established sync/other-axis items remain pending.",
+      "crossModuleSlotsResolved": 9
     },
     {
       "id": "T01A-BAR",
