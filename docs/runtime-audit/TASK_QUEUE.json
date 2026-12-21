@@ -311,13 +311,13 @@
       "group": "AUX",
       "functions": 83,
       "unknownCells": 145,
-      "status": "IN_PROGRESS",
-      "functionsSourceReviewed": 60,
-      "unknownCellsReviewed": 113,
-      "unknownCellsResolved": 21,
-      "applicabilityResolved": 398,
-      "ownerDecision": "OD-018; OD-019",
-      "note": "AUX-001–060 reviewed; 398 applicability dispositions. 113/145 unknowns reviewed, 21 resolved. Continue AUX-061–083."
+      "status": "BLOCKED_OWNER_DECISION",
+      "functionsSourceReviewed": 83,
+      "unknownCellsReviewed": 145,
+      "unknownCellsResolved": 22,
+      "applicabilityResolved": 497,
+      "ownerDecision": "OD-018; OD-019; OD-020",
+      "note": "All 83 AUX functions and 145 historical unknown cells source-reviewed; 22 resolved, 123 open. 497 applicability dispositions; residual pending cells remain under recorded owner/evidence questions."
     },
     {
       "id": "T01A-CLOSURE",

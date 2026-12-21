@@ -157,3 +157,9 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** AUX-019.R/T, AUX-020.R/T/W, AUX-021.R–AUX-027.R, AUX-029.R, AUX-030.D/G/I/R/T/W, AUX-034.R/T/W and AUX-040.R/AUX-041.R.
 - **Evidence:** `AUX_SOURCE_REVIEW.md` traces provider configuration and attachments, platform subscriber operations, automatic sync/backup, Direct supplier trace, updater installation and technical log deletion. Some state is local conversation/configuration, some remote platform/peer state, some external artifacts.
 - **Decision needed:** define accepted reversal/recovery evidence per state owner (local conversation/config, provider/platform account, sync queue/peer, installer, technical logs). No single compensating behavior is assumed.
+
+## OD-020 — Startup migration and background recovery lifecycle policy
+
+- **Open cells:** AUX-061/062/063/064.R, AUX-065.R–AUX-066.R, AUX-068.R–AUX-070.R, AUX-071.R–AUX-076.R, AUX-077.R/T, AUX-078.R/T, AUX-079.R, AUX-080.R/T, AUX-081.R, AUX-082.R and AUX-083.R.
+- **Evidence:** `AUX_SOURCE_REVIEW.md` traces startup account/inventory/cost migrations, deferred snapshot/outbox repair, sync compaction/ACK settlement, device registry adoption, entitlement polling, secure-secret migration, manufacturing repair and report cache rebuild. Their state owners and trigger timing differ.
+- **Decision needed:** agree whether recovery evidence is operation-specific (migration version/compensating migration, queue rebuild, restored snapshot, secure-secret migration, cache rebuild) or a shared `R` criterion. Source review records each trigger and write boundary but does not assert the policy or execute these background paths.

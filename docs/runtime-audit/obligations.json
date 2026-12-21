@@ -39662,9 +39662,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39676,9 +39678,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39691,9 +39695,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -39739,9 +39745,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+          ],
           "caseIds": []
         }
       }
@@ -39762,9 +39770,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L29-L47"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39776,9 +39786,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L29-L47"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39791,9 +39803,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L29-L47"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -39839,9 +39853,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L29-L47"
+          ],
           "caseIds": []
         }
       }
@@ -39866,9 +39882,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39880,9 +39898,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39895,9 +39915,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -39943,9 +39965,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+          ],
           "caseIds": []
         }
       }
@@ -39965,9 +39989,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39979,9 +40005,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39994,9 +40022,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40042,9 +40072,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+          ],
           "caseIds": []
         }
       }
@@ -40064,9 +40096,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L125"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40078,9 +40112,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L125"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40093,9 +40129,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no cross module calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L125"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40141,9 +40179,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L125"
+          ],
           "caseIds": []
         }
       }
@@ -40163,9 +40203,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40177,9 +40219,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40240,9 +40284,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293"
+          ],
           "caseIds": []
         }
       }
@@ -40262,9 +40308,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40276,9 +40324,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40291,45 +40341,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced retry idempotency boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced concurrency boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced failure atomicity boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no reversal calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no restart calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+          ],
           "caseIds": []
         }
       }
@@ -40349,9 +40413,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L1-L28"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40363,9 +40429,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L1-L28"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40378,9 +40446,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L1-L28"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40426,9 +40496,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L1-L28"
+          ],
           "caseIds": []
         }
       }
@@ -40448,9 +40520,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40462,9 +40536,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40477,9 +40553,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40510,9 +40588,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced reversal boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -40525,9 +40605,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+          ],
           "caseIds": []
         }
       }
@@ -40547,9 +40629,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40561,9 +40645,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40576,9 +40662,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40624,9 +40712,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+          ],
           "caseIds": []
         }
       }
@@ -40648,9 +40738,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40662,9 +40754,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40677,9 +40771,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40725,9 +40821,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         }
       }
@@ -40751,9 +40849,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service_impl_01.dart#L203-L216"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40765,9 +40865,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service_impl_01.dart#L203-L216"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40780,9 +40882,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service_impl_01.dart#L203-L216"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40828,9 +40932,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service_impl_01.dart#L203-L216"
+          ],
           "caseIds": []
         }
       }
@@ -40850,9 +40956,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database.dart#L56-L58"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40864,9 +40972,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database.dart#L56-L58"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40879,9 +40989,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database.dart#L56-L58"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40927,9 +41039,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database.dart#L56-L58"
+          ],
           "caseIds": []
         }
       }
@@ -40950,9 +41064,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database_methods_01.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -40964,9 +41080,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database_methods_01.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -40979,9 +41097,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database_methods_01.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41027,9 +41147,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database_methods_01.dart#L105-L130"
+          ],
           "caseIds": []
         }
       }
@@ -41051,9 +41173,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41065,9 +41189,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41080,9 +41206,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41128,9 +41256,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+          ],
           "caseIds": []
         }
       }
@@ -41152,9 +41282,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41166,9 +41298,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41181,9 +41315,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41229,9 +41365,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+          ],
           "caseIds": []
         }
       }
@@ -41251,9 +41389,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41265,9 +41405,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41280,9 +41422,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41328,9 +41472,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+          ],
           "caseIds": []
         }
       }
@@ -41350,9 +41496,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41364,9 +41512,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41379,9 +41529,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41427,9 +41579,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+          ],
           "caseIds": []
         }
       }
@@ -41451,9 +41605,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41465,9 +41621,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41480,9 +41638,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41513,9 +41673,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no reversal calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -41528,9 +41690,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+          ],
           "caseIds": []
         }
       }
@@ -41550,9 +41714,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41564,9 +41730,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41579,9 +41747,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no cross module calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41627,9 +41797,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+          ],
           "caseIds": []
         }
       }
@@ -41649,9 +41821,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L138-L163"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41663,9 +41837,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L138-L163"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41678,9 +41854,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L138-L163"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41726,9 +41904,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L138-L163"
+          ],
           "caseIds": []
         }
       }
@@ -41748,9 +41928,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart#L200-L219"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41762,9 +41944,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no calculation calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart#L200-L219"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41777,9 +41961,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart#L200-L219"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41825,9 +42011,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced sync boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart#L200-L219"
+          ],
           "caseIds": []
         }
       }
@@ -41847,9 +42035,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced invalid boundary boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -41861,9 +42051,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced calculation boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -41876,9 +42068,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited startup/background/cache route has an evidenced cross module boundary over durable migration, sync queue, inventory, accounting, identity or report state. Applicability only; the path was not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41909,9 +42103,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no reversal calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -41924,16 +42120,18 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route has no sync calculation/business effect in the cited lifecycle slice; no external service or restart outcome is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+          ],
           "caseIds": []
         }
       }
     }
   ],
   "literalUnknownLedger": {
-    "count": 299,
+    "count": 298,
     "enumeratedVector": [
       0,
       7,
@@ -41942,7 +42140,7 @@
       52,
       0,
       6,
-      190
+      189
     ],
     "reportedVector": [
       0,
@@ -41952,11 +42150,11 @@
       52,
       0,
       6,
-      190
+      189
     ],
     "groups": {
       "ACC": 12,
-      "AUX": 124,
+      "AUX": 123,
       "BAR": 11,
       "CSH": 11,
       "CUS": 11,
@@ -43681,7 +43879,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+        ],
+        "reviewFinding": "Individually reviewed AUX-061.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-061.T",
@@ -43690,7 +43893,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L48-L70"
+        ],
+        "reviewFinding": "Individually reviewed AUX-061.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-062.R",
@@ -43699,7 +43907,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L29-L47"
+        ],
+        "reviewFinding": "Individually reviewed AUX-062.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-063.R",
@@ -43708,7 +43921,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+        ],
+        "reviewFinding": "Individually reviewed AUX-063.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-063.T",
@@ -43717,7 +43935,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L73-L110"
+        ],
+        "reviewFinding": "Individually reviewed AUX-063.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-064.R",
@@ -43726,7 +43949,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-064.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-064.T",
@@ -43735,7 +43963,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L111-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-064.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-065.R",
@@ -43744,7 +43977,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L125"
+        ],
+        "reviewFinding": "Individually reviewed AUX-065.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-066.R",
@@ -43753,16 +43991,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293"
+        ],
+        "reviewFinding": "Individually reviewed AUX-066.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-067.R",
         "functionId": "AUX-067",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: restarting the Direct Host listener is a transport lifecycle action and does not mutate business state that can be reversed.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+        ]
       },
       {
         "id": "AUX-067.T",
@@ -43771,7 +44017,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+        ],
+        "reviewFinding": "Individually reviewed AUX-067.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-067.W",
@@ -43780,7 +44031,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L638"
+        ],
+        "reviewFinding": "Individually reviewed AUX-067.W: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-068.R",
@@ -43789,7 +44045,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations.dart#L1-L28"
+        ],
+        "reviewFinding": "Individually reviewed AUX-068.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-069.R",
@@ -43798,7 +44059,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+        ],
+        "reviewFinding": "Individually reviewed AUX-069.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-069.T",
@@ -43807,7 +44073,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233"
+        ],
+        "reviewFinding": "Individually reviewed AUX-069.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-070.R",
@@ -43816,7 +44087,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+        ],
+        "reviewFinding": "Individually reviewed AUX-070.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-070.T",
@@ -43825,7 +44101,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L93-L102"
+        ],
+        "reviewFinding": "Individually reviewed AUX-070.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-071.R",
@@ -43834,7 +44115,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+        ],
+        "reviewFinding": "Individually reviewed AUX-071.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-072.R",
@@ -43843,7 +44129,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service_impl_01.dart#L203-L216"
+        ],
+        "reviewFinding": "Individually reviewed AUX-072.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-073.R",
@@ -43852,7 +44143,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database.dart#L56-L58"
+        ],
+        "reviewFinding": "Individually reviewed AUX-073.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-074.R",
@@ -43861,7 +44157,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/ventio_drift_database_methods_01.dart#L105-L130"
+        ],
+        "reviewFinding": "Individually reviewed AUX-074.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-075.R",
@@ -43870,7 +44171,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+        ],
+        "reviewFinding": "Individually reviewed AUX-075.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-075.T",
@@ -43879,7 +44185,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L18-L105"
+        ],
+        "reviewFinding": "Individually reviewed AUX-075.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-076.R",
@@ -43888,7 +44199,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+        ],
+        "reviewFinding": "Individually reviewed AUX-076.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-076.T",
@@ -43897,7 +44213,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L108-L166"
+        ],
+        "reviewFinding": "Individually reviewed AUX-076.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-077.R",
@@ -43906,7 +44227,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+        ],
+        "reviewFinding": "Individually reviewed AUX-077.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-077.T",
@@ -43915,7 +44241,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L130"
+        ],
+        "reviewFinding": "Individually reviewed AUX-077.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-078.R",
@@ -43924,7 +44255,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-078.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-078.T",
@@ -43933,7 +44269,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-078.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-079.R",
@@ -43942,7 +44283,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/dashboard/dashboard_snapshot_service.dart#L20-L80"
+        ],
+        "reviewFinding": "Individually reviewed AUX-079.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-080.R",
@@ -43951,7 +44297,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+        ],
+        "reviewFinding": "Individually reviewed AUX-080.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-080.T",
@@ -43960,7 +44311,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/main.dart#L10-L35"
+        ],
+        "reviewFinding": "Individually reviewed AUX-080.T: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-081.R",
@@ -43969,7 +44325,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L138-L163"
+        ],
+        "reviewFinding": "Individually reviewed AUX-081.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-082.R",
@@ -43978,7 +44339,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_startup_migrations_deferred_loading.dart#L200-L219"
+        ],
+        "reviewFinding": "Individually reviewed AUX-082.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "AUX-083.R",
@@ -43987,7 +44353,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_queries.dart#L577-L610"
+        ],
+        "reviewFinding": "Individually reviewed AUX-083.R: the indexed trigger is an automatic startup/sync/cache/migration/queue operation; its source establishes the listed trigger and affected store boundary but not a complete accepted reversal/restore or legacy-field resolution."
       },
       {
         "id": "BAR-001.D",
@@ -46436,7 +46807,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 299,
+      "currentOpenCount": 298,
       "currentOpenVector": [
         0,
         7,
@@ -46445,9 +46816,9 @@
         52,
         0,
         6,
-        190
+        189
       ],
-      "resolvedSinceBaseline": 33
+      "resolvedSinceBaseline": 34
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."
