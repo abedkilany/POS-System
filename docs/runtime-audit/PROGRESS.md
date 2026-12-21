@@ -1,0 +1,13 @@
+# T01a / T01b progress
+
+## Latest checkpoint: baseline reconciled
+
+- Confirmed GitHub branch `audit/test-registry-v1` at `e45862fb6699d1ad539bdd2dcd3030cbc6e81ede`; checked out that exact HEAD locally.
+- Registry's pinned source baseline remains `02b8cef554d2caf26b485b6813e366963d97ee49`.
+- Recomputed counts with `tool/runtime_audit_inventory.py`; complete output is in `INVENTORY.txt`.
+- Ran the existing static validator: `STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; execution not assessed`.
+- No function, applicability, unknown-cell, legacy-case, or authored-case decision has been certified in this batch. This batch establishes a reproducible baseline and the resumption protocol.
+- T01a status: OPEN. T01b status: NOT STARTED (gated on T01a closure). T01c: EXCLUDED.
+- No application or test file was changed. No tests, analyzer, build, app, or Actions were run.
+
+Next: review SEC-001 onward by functional group, including its 9 unknown cells, against the baseline source and direct dependencies. Record any source-insufficient policy dependency without blocking other groups.

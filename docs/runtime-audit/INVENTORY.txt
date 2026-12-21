@@ -1,0 +1,135 @@
+baseline=02b8cef554d2caf26b485b6813e366963d97ee49
+functions=383 risks=67 test_cases=974
+legacy_cases=600 authored_audit_cases=374
+function_classifications={'A': 4, 'B': 38, 'C': 12, 'P': 9, 'U': 320}
+function_statuses={'PARTIAL_WRITTEN': 383}
+legacy_review={'PENDING': 600}
+legacy_execution={'NOT_RUN': 600}
+legacy_linked=347 legacy_unlinked=253
+legacy_mapping_status={'STATIC_LIMITED': 51, 'SUPPORTING_ONLY': 3, 'UNSPECIFIED': 546}
+all_case_review={'PENDING': 974}
+all_case_execution={'NOT_RUN': 974}
+applicability_slots=4596 applicability={'N/A': 71, 'PENDING': 2591, 'REQUIRED': 1934}
+unknown_cells=331 unknown_status={'OPEN': 331}
+legacy_by_file:
+  integration_test/app_shell_flow_test.dart: 4
+  test/account_ledger_read_service_test.dart: 2
+  test/account_transaction_sqlite_first_contract_test.dart: 2
+  test/accounting_chart_phase1_test.dart: 4
+  test/accounting_closure_phase1_atomicity_contract_test.dart: 5
+  test/accounting_phase2_account_roles_test.dart: 6
+  test/accounting_phase2_cash_reconciliation_contract_test.dart: 3
+  test/accounting_phase2_production_closure_contract_test.dart: 5
+  test/accounting_phase4_operational_posting_test.dart: 6
+  test/accounting_phase5_manufacturing_test.dart: 1
+  test/accounting_phase6_reversal_test.dart: 1
+  test/accounting_phase7_reports_test.dart: 1
+  test/accounting_phase8_completion_regression_test.dart: 7
+  test/accounting_phase8_integrity_test.dart: 3
+  test/accounting_production_integrity_service_test.dart: 3
+  test/accounting_ui_alignment_group1_contract_test.dart: 5
+  test/accounting_ui_alignment_group2_contract_test.dart: 5
+  test/accounting_ui_alignment_group3_contract_test.dart: 5
+  test/accounting_ui_alignment_group4_contract_test.dart: 12
+  test/accounting_ui_alignment_group4_reconciliation_test.dart: 3
+  test/app_runtime_domain_test.dart: 2
+  test/app_store_workflow_test.dart: 54
+  test/assistant_provider_transport_test.dart: 7
+  test/assistant_services_test.dart: 6
+  test/audit_recovered_startup_test.dart: 1
+  test/audit_recovery_regression_test.dart: 5
+  test/authenticated_peer_session_test.dart: 4
+  test/backup_validation_test.dart: 5
+  test/batch_allocation_dialog_test.dart: 1
+  test/batch_expiry_workflow_test.dart: 4
+  test/cash_history_phase4_test.dart: 4
+  test/cash_ledger_phase1_test.dart: 6
+  test/cash_operations_phase5_test.dart: 14
+  test/cash_phase6_test.dart: 17
+  test/cash_phase7_migration_test.dart: 5
+  test/cash_phase8_integration_contract_test.dart: 10
+  test/commerce_read_service_test.dart: 2
+  test/costing_method_transition_contract_test.dart: 3
+  test/dashboard_service_test.dart: 1
+  test/dashboard_snapshot_service_test.dart: 1
+  test/db_first_contract_test.dart: 1
+  test/delivery_note_model_test.dart: 1
+  test/direct_peer_protocol_realtime_test.dart: 2
+  test/direct_snapshot_historical_integrity_regression_test.dart: 1
+  test/direct_transport_foundation_test.dart: 6
+  test/enterprise_stress_test.dart: 2
+  test/fake_database_test.dart: 4
+  test/fixed_asset_cash_purchase_contract_test.dart: 2
+  test/golden_smoke_test.dart: 1
+  test/inventory_movement_links_test.dart: 1
+  test/inventory_read_service_test.dart: 4
+  test/invoice_generation_test.dart: 2
+  test/lan_sync_transport_adapter_test.dart: 1
+  test/legacy_json_api_regression_test.dart: 1
+  test/manufacturing_model_test.dart: 2
+  test/model_business_logic_test.dart: 19
+  test/model_serialization_test.dart: 18
+  test/negative_stock_policy_test.dart: 3
+  test/offline_online_test.dart: 2
+  test/page_smoke_test.dart: 1
+  test/payment_routing_phase3_contract_test.dart: 5
+  test/payment_voucher_phase2_test.dart: 16
+  test/performance_smoke_test.dart: 4
+  test/permission_service_test.dart: 2
+  test/phase2_snapshot_behavior_test.dart: 3
+  test/phase2_sync_payload_test.dart: 3
+  test/phase2_tax_profiles_vat_test.dart: 10
+  test/phase3_permission_enforcement_contract_test.dart: 9
+  test/phase4_5_6_security_contract_test.dart: 11
+  test/phase5_manufacturing_transfer_test.dart: 9
+  test/phase6_multi_warehouse_e2e_test.dart: 1
+  test/phase9_expense_atomicity_test.dart: 4
+  test/phase9_financial_atomicity_phase2_contract_test.dart: 5
+  test/phase9_invoice_atomicity_contract_test.dart: 5
+  test/phase9_post_commit_financial_write_cleanup_contract_test.dart: 1
+  test/posted_document_edit_framework_contract_test.dart: 1
+  test/posted_document_snapshot_test.dart: 5
+  test/posted_edit_batch_phase2_contract_test.dart: 8
+  test/posted_edit_final_integrity_contract_test.dart: 4
+  test/posted_snapshot_backfill_sql_contract_test.dart: 1
+  test/print_settings_test.dart: 3
+  test/product_derived_flush_lifecycle_contract_test.dart: 2
+  test/production_phase10_health_disaster_recovery_contract_test.dart: 3
+  test/production_phase12_structural_refactor_contract_test.dart: 5
+  test/production_phase7_transaction_integrity_contract_test.dart: 6
+  test/production_phase8_golden_financial_scenario_test.dart: 4
+  test/production_phase9_multi_warehouse_manufacturing_traceability_test.dart: 1
+  test/production_phase9_traceability_contract_test.dart: 1
+  test/purchase_draft_service_test.dart: 4
+  test/purchase_edit_journal_repost_contract_test.dart: 4
+  test/purchase_receipt_service_test.dart: 2
+  test/purchases_sqlite_overview_test.dart: 1
+  test/recovery_file_service_test.dart: 5
+  test/sale_cart_test.dart: 6
+  test/sale_edit_journal_repost_contract_test.dart: 5
+  test/sale_workflow_service_test.dart: 3
+  test/sqlite_accounting_metrics_test.dart: 1
+  test/sqlite_business_query_test.dart: 4
+  test/sqlite_migration_regression_test.dart: 2
+  test/sqlite_operational_columns_test.dart: 9
+  test/sqlite_snapshot_summary_test.dart: 2
+  test/stock_transaction_phase0_test.dart: 17
+  test/sync_and_permissions_test.dart: 23
+  test/sync_crash_recovery_test.dart: 2
+  test/sync_domain_isolation_test.dart: 4
+  test/sync_queue_recovery_service_test.dart: 2
+  test/sync_stage5_contract_test.dart: 4
+  test/unified_batch_phase1_test.dart: 11
+  test/unified_batch_phase2_test.dart: 11
+  test/unified_batch_phase3_test.dart: 5
+  test/unified_batch_phase4_test.dart: 8
+  test/unified_pairing_lifecycle_test.dart: 2
+  test/unified_snapshot_transfer_test.dart: 3
+  test/unified_sync_engine_test.dart: 3
+  test/unified_sync_policy_test.dart: 3
+  test/unified_sync_queue_target_test.dart: 1
+  test/unified_sync_transport_helpers_test.dart: 2
+  test/warehouse_inventory_phase1_test.dart: 4
+  test/warehouse_model_test.dart: 1
+  test/widget_smoke_test.dart: 4
+  test/widget_test.dart: 1
