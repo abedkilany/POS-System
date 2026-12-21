@@ -134,3 +134,7 @@ Reviewed ACC-014–022 source routes. Added 36 evidence-backed applicability dis
 ## 2026-01-08 — SAL held-cart and quick-grid batch
 
 Reviewed held-cart hold/restore/delete, current-cart clear and quick-grid edit/persistence paths. Added 11 direct-evidence applicability dispositions. Individually re-reviewed eight SAL unknown cells; all remain OPEN because a complete same-ID inverse or external delivery boundary is not established. T01a continues with later functional groups; no tests or application execution performed.
+
+## 2026-01-08 — SAL sale posting and money paths
+
+Source-reviewed sale creation, cancellation, specific-invoice settlement and cash refund. Added 15 code-backed applicability dispositions covering validation, arithmetic, cross-domain effects, persistence/replay and sync where explicit. SAL historical unknowns remain open. Structural validator only; no runtime checks.

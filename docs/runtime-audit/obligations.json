@@ -9176,9 +9176,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale creation validates catalog items, prepares costing, updates inventory/stock and may create customer receipt/accounting effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_sale.dart#L1-L120"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -9209,9 +9211,12 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The registry contains a distinct source-backed sale cancellation operation that rejects sales with posted returns and restores eligible sale stock; reversal applicability therefore applies, while outcome remains untested.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_sale.dart#L1-L120",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -9224,9 +9229,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale creation sets syncStatus pending, records a sale create sync change and schedules sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_create_sale.dart#L1-L120"
+          ],
           "caseIds": []
         }
       }
@@ -9643,9 +9650,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancellation rejects a missing sale, no-ops an already-cancelled sale, rejects cancellation after posted returns, and validates reversible stock quantities.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9676,27 +9685,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The cancellation path restores stock/cost layers and reverses the associated sale accounting state before saving the cancelled sale.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancellation is a persistent multi-domain operation with transaction guards against duplicate stock restoration and rollback on invalid movement state; replay/concurrent/failure behavior must be covered.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancellation is a persistent multi-domain operation with transaction guards against duplicate stock restoration and rollback on invalid movement state; replay/concurrent/failure behavior must be covered.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancellation is a persistent multi-domain operation with transaction guards against duplicate stock restoration and rollback on invalid movement state; replay/concurrent/failure behavior must be covered.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9719,9 +9736,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cancellation records a sale sync change and persists dirty sale/inventory state for synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns_cancel_sale.dart#L1-L100"
+          ],
           "caseIds": []
         }
       }
@@ -9978,9 +9997,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement rejects non-finite/negative/zero amounts, unavailable/cancelled sales and payments exceeding balance due.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L168-L268"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9993,9 +10014,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement calculates the amount-plus-discount reference allocation and compares it to remaining invoice balance.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L168-L268"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10008,9 +10031,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Settlement creates a customer receipt allocation, may bind an open cash drawer, refreshes accounting transactions and updates the sale cache.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L168-L268"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -10056,9 +10081,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "After receipt persistence, settlement records a sale cache sync change and saves accounting/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L168-L268"
+          ],
           "caseIds": []
         }
       }
@@ -10186,9 +10213,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund rejects missing sale, unavailable authoritative store, absent entitlement and non-finite/nonpositive requested amount; refundable amount can be zero.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10201,9 +10230,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund entitlement combines returned entitlement, overpayment, unallocated cash and cancellation total, then bounds the requested amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {

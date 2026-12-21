@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SAL-cart-config-boundaries",
+  "checkpoint": "SAL-sale-settlement-refund",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "506b8254111a5e2ab5e4f0a8de4485b0705e44f6",
-  "workCommit": "506b8254111a5e2ab5e4f0a8de4485b0705e44f6",
+  "latestObservedRemoteHead": "4debd40fed1bd47202df5eca1af5982581752e34",
+  "workCommit": "4debd40fed1bd47202df5eca1af5982581752e34",
   "phase": "T01a",
-  "nextTask": "T01A-SAL: review posting, edit, return, settlement and refund paths SAL-001/005–011/012/013/015/016",
+  "nextTask": "T01A-SAL: review sale edit/return and cart line paths SAL-005/007/008/010/015/016",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
-    "SAL-cart-config-boundaries"
+    "SAL-cart-config-boundaries",
+    "SAL-sale-settlement-refund"
   ],
   "baseline": {
     "functions": 383,
@@ -48,9 +49,15 @@
     "id": "T01A-SAL",
     "functionsInGroup": 20,
     "functionsReviewed": [
+      "SAL-001",
       "SAL-002",
       "SAL-003",
       "SAL-004",
+      "SAL-006",
+      "SAL-009",
+      "SAL-011",
+      "SAL-012",
+      "SAL-013",
       "SAL-014",
       "SAL-017",
       "SAL-018",
@@ -60,15 +67,15 @@
     "unknownCellsInGroup": 8,
     "unknownCellsReviewed": 8,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 11,
-    "newDispositionsThisBatch": 11,
-    "note": "Partial source batch; eight unknowns remain REVIEWED_OPEN. Continue remaining sales operations."
+    "dispositionsCertified": 26,
+    "newDispositionsThisBatch": 15,
+    "note": "Transactional SAL slice reviewed; listed missing functions and pending axes remain."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2448,
+      "REQUIRED": 2463,
       "N/A": 167,
-      "PENDING": 1981
+      "PENDING": 1966
     },
     "unknownCells": {
       "OPEN": 330,
