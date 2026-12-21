@@ -108,3 +108,10 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** define whether reversal applicability requires an explicit same-ID preimage/restore, a separate compensating operation, or applies only to posted business effects. Options: require and trace exact restore/compensation for every persisted policy/draft mutation; or scope reversal to posted inventory/business effects and set non-posted preferences/drafts N/A only under that agreed scope. No option chosen here.
 
 **Current state:** OPEN. Continue independent inventory and other functional work.
+
+## OD-012 — Manufacturing draft reversibility and output boundaries
+
+- **Evidence:** MFG-001/002/003 BOM create/edit/delete persist through `app_store_manufacturing.dart#L348-L619`; MFG-005/006/007 order start/edit/delete persist through `app_store_manufacturing_order_lifecycle.dart#L4-L178` and `app_store_manufacturing.dart#L620-L682`. BOM deletion is soft-delete and reconciles inventory accounts; order deletion refuses posted/completed/reversed states. These establish persistence and guardrails, but do not establish the accepted business meaning of reversing a pre-posting create/edit/delete operation.
+- **Open decisions:** whether the reversal axis applies to each of MFG-001, MFG-002, MFG-003, MFG-005, MFG-006 and MFG-007; and what same-ID restoration or compensating record is required for each. No behavior is assumed.
+- **Options requiring owner confirmation:** (A) treat only posted stock/accounting effects as reversal (then draft CRUD reversal cells may be N/A with an approved definition); (B) require undo/restoration semantics for draft CRUD and define the allowed state transitions. This decision affects six T01a applicability cells plus the historical R unknowns for MFG-002/003/006/007.
+- MFG-011.R and MFG-012.R were independently resolved N/A from direct print-route evidence: they only read/prepare data and invoke printing. This does not assert external printer delivery.

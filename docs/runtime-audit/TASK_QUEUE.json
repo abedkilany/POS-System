@@ -268,7 +268,14 @@
       "group": "MFG",
       "functions": 15,
       "unknownCells": 6,
-      "status": "IN_PROGRESS"
+      "status": "BLOCKED_OWNER_DECISION",
+      "functionsSourceReviewed": 15,
+      "unknownCellsReviewed": 6,
+      "unknownCellsResolved": 2,
+      "applicabilityResolved": 80,
+      "remainingReversalSlots": 6,
+      "ownerDecision": "OD-012",
+      "note": "All 15 MFG functions source-reviewed; 80 applicability dispositions added and MFG-014/015 persistence/restart classifications corrected. Two print-only R unknowns resolved N/A; four draft CRUD R unknowns and six reversal slots remain under OD-012."
     },
     {
       "id": "T01A-RPT",

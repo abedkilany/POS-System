@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "INV-source-review-complete",
+  "checkpoint": "MFG-source-review-complete",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "15750699f4e6493b02e8b0021c88ab287fcd6701",
-  "workCommit": "15750699f4e6493b02e8b0021c88ab287fcd6701",
+  "latestObservedRemoteHead": "7b79623d4bad0b10919d21ea2e1c0c6dbe5b4a0a",
+  "workCommit": "7b79623d4bad0b10919d21ea2e1c0c6dbe5b4a0a",
   "phase": "T01a",
-  "nextTask": "T01A-MFG: review manufacturing operations and unknown cells",
+  "nextTask": "T01A-RPT: review reports and reporting paths",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -20,7 +20,8 @@
     "EXP-source-review-complete",
     "INV-warehouse-adjustment-slice",
     "INV-count-and-transfer-create",
-    "INV-source-review-complete"
+    "INV-source-review-complete",
+    "MFG-source-review-complete"
   ],
   "baseline": {
     "functions": 383,
@@ -51,31 +52,31 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 326 unknown cells open; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 324 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-INV",
-    "functionsInGroup": 34,
-    "functionsSourceReviewed": 34,
-    "unknownCellsInGroup": 13,
-    "unknownCellsReviewed": 13,
-    "unknownCellsResolved": 4,
-    "dispositionsCertified": 235,
+    "id": "T01A-MFG",
+    "functionsInGroup": 15,
+    "functionsSourceReviewed": 15,
+    "unknownCellsInGroup": 6,
+    "unknownCellsReviewed": 6,
+    "unknownCellsResolved": 2,
+    "dispositionsCertified": 80,
     "pendingApplicability": 6,
-    "ownerDecision": "OD-011",
-    "note": "All inventory functions source-reviewed; four unknowns resolved N/A, nine remain OPEN; six reversal slots pending."
+    "ownerDecision": "OD-012",
+    "note": "All MFG functions source-reviewed; print-only R unknowns resolved N/A, draft CRUD reversal residuals remain open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2832,
-      "N/A": 365,
-      "PENDING": 1399
+      "REQUIRED": 2869,
+      "N/A": 408,
+      "PENDING": 1319
     },
     "unknownCells": {
-      "OPEN": 326,
+      "OPEN": 324,
       "RESOLVED_PARTIAL": 1,
-      "RESOLVED": 4
+      "RESOLVED": 6
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,

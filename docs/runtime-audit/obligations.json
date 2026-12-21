@@ -24212,9 +24212,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24226,9 +24228,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24273,9 +24277,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L348-L447"
+          ],
           "caseIds": []
         }
       }
@@ -24295,9 +24301,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L448-L557"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24310,9 +24318,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L448-L557"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24325,9 +24335,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L448-L557"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24373,9 +24385,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L448-L557"
+          ],
           "caseIds": []
         }
       }
@@ -24395,9 +24409,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L558-L619"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24410,9 +24426,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L558-L619"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24425,9 +24443,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L558-L619"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24473,9 +24493,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L558-L619"
+          ],
           "caseIds": []
         }
       }
@@ -24495,9 +24517,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24510,9 +24534,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24531,39 +24557,51 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or reversal behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or restart behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         }
       }
@@ -24584,9 +24622,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L91-L178"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24599,9 +24639,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L91-L178"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24614,9 +24656,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L91-L178"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24662,9 +24706,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L91-L178"
+          ],
           "caseIds": []
         }
       }
@@ -24684,9 +24730,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L4-L90"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24699,9 +24747,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L4-L90"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24714,9 +24764,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L4-L90"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24762,9 +24814,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_order_lifecycle.dart#L4-L90"
+          ],
           "caseIds": []
         }
       }
@@ -24784,9 +24838,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L620-L682"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24799,9 +24855,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L620-L682"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -24862,9 +24920,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L620-L682"
+          ],
           "caseIds": []
         }
       }
@@ -24891,9 +24951,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L4-L730"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -24906,9 +24968,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completion.dart#L4-L730"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25010,9 +25074,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completed_edit.dart#L4-L360"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25025,9 +25091,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completed_edit.dart#L4-L360"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25040,9 +25108,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completed_edit.dart#L4-L360"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -25073,9 +25143,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced reversal behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completed_edit.dart#L4-L360"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -25088,9 +25160,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_completed_edit.dart#L4-L360"
+          ],
           "caseIds": []
         }
       }
@@ -25111,9 +25185,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25126,9 +25202,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25141,9 +25219,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -25189,9 +25269,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced sync behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         }
       }
@@ -25211,9 +25293,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25226,9 +25310,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced calculation behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25241,45 +25327,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or reversal behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or restart behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L349"
+          ],
           "caseIds": []
         }
       }
@@ -25299,9 +25399,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25335,39 +25437,51 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or reversal behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or restart behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         }
       }
@@ -25389,9 +25503,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25404,9 +25520,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25419,45 +25537,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or reversal behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or restart behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L588-L670"
+          ],
           "caseIds": []
         }
       }
@@ -25478,9 +25610,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25493,42 +25627,51 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
-          "applicability": "REQUIRED",
-          "reason": "This indexed operation has a source-backed store, filesystem, platform, network, or diagnostic data path. Physical read/write tracing applies even when the expected result is no mutation; exact tables, columns, and external side effects remain mapped for later verification.",
+          "applicability": "N/A",
+          "reason": "The indexed add/remove action changes only dialog-local component IDs and text controllers. Durable BOM persistence occurs through the separate create/update service route; this UI fragment itself has no store, filesystem, sync, or restart persistence path.",
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L230-L236",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
           ],
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -25538,18 +25681,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "REQUIRED",
-          "reason": "This operation changes durable business, identity, settings, sync, backup, update, or external artifact state. A process/application restart is an applicable persistence checkpoint; exact value survival remains for later verification.",
+          "applicability": "N/A",
+          "reason": "The indexed add/remove action changes only dialog-local component IDs and text controllers. Durable BOM persistence occurs through the separate create/update service route; this UI fragment itself has no store, filesystem, sync, or restart persistence path.",
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L230-L236",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
           ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
+          ],
           "caseIds": []
         }
       }
@@ -25570,9 +25714,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced invalid boundary behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -25585,42 +25731,51 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or calculation behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
-          "applicability": "REQUIRED",
-          "reason": "This indexed operation has a source-backed store, filesystem, platform, network, or diagnostic data path. Physical read/write tracing applies even when the expected result is no mutation; exact tables, columns, and external side effects remain mapped for later verification.",
+          "applicability": "N/A",
+          "reason": "The indexed add/remove action changes only dialog-local component IDs and text controllers. Durable BOM persistence occurs through the separate create/update service route; this UI fragment itself has no store, filesystem, sync, or restart persistence path.",
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
           ],
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded operation has a directly evidenced cross module behavior at the cited implementation. This is an applicability disposition only; the behavior and expected outcome remain unexecuted and unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or retry idempotency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or concurrency behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or failure atomicity behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -25630,18 +25785,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "REQUIRED",
-          "reason": "This operation changes durable business, identity, settings, sync, backup, update, or external artifact state. A process/application restart is an applicable persistence checkpoint; exact value survival remains for later verification.",
+          "applicability": "N/A",
+          "reason": "The indexed add/remove action changes only dialog-local component IDs and text controllers. Durable BOM persistence occurs through the separate create/update service route; this UI fragment itself has no store, filesystem, sync, or restart persistence path.",
           "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L236"
           ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded operation is a read-only estimate/view/output or transient form-state operation and has no durable business write or sync behavior in the cited route. External print delivery is not inferred from the application call.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_02.dart#L218-L224"
+          ],
           "caseIds": []
         }
       }
@@ -40068,7 +40224,7 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 326,
+    "count": 324,
     "enumeratedVector": [
       0,
       7,
@@ -40077,7 +40233,7 @@
       52,
       0,
       6,
-      217
+      215
     ],
     "reportedVector": [
       0,
@@ -40087,7 +40243,7 @@
       52,
       0,
       6,
-      217
+      215
     ],
     "groups": {
       "ACC": 12,
@@ -40098,7 +40254,7 @@
       "DLV": 5,
       "EXP": 13,
       "INV": 9,
-      "MFG": 6,
+      "MFG": 4,
       "PRD": 25,
       "PUR": 2,
       "QUO": 5,
@@ -42631,18 +42787,24 @@
         "functionId": "MFG-011",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded operation only prepares and invokes printing for existing BOM/order data; it has no business-state mutation or reversal path. This does not assert that a PDF reached a printer.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L410"
+        ]
       },
       {
         "id": "MFG-012.R",
         "functionId": "MFG-012",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded operation only prepares and invokes printing for existing BOM/order data; it has no business-state mutation or reversal path. This does not assert that a PDF reached a printer.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L332-L410"
+        ]
       },
       {
         "id": "PRD-001.R",
@@ -44021,7 +44183,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 326,
+      "currentOpenCount": 324,
       "currentOpenVector": [
         0,
         7,
@@ -44030,9 +44192,9 @@
         52,
         0,
         6,
-        217
+        215
       ],
-      "resolvedSinceBaseline": 5
+      "resolvedSinceBaseline": 7
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."

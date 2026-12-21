@@ -51,3 +51,7 @@ For SET-002–SET-009, SET-012, SET-014–SET-017, SET-020, and SET-022, set ret
 ## PRD literal-unknown review
 
 All 25 PRD residual cells from the exact historical residual list in Issue #15 comment 7847801642 were rechecked individually and remain OPEN. Cell-level findings and paths are recorded in `obligations.json`; group notes are in `PRD_SOURCE_REVIEW.md`. The owner decision OD-004 records that bounded absence, incomplete transaction proof, and external print-output boundaries do not support an unqualified field value without an agreed evidence threshold.
+
+## MFG source applicability decisions
+
+MFG-001–015 were source-reviewed. Eighty previously pending applicability cells were dispositioned with direct implementation links and bounded rationales. BOM creation/edit cost-estimation and accounting reconciliation, order lifecycle cross-domain lookups and sync, and completion/edit/reversal stock and accounting paths were marked where present. Cost estimates, read/view/print routes and dialog-local component actions were separated from durable business writes. MFG-014/015 physical persistence and restart applicability were corrected to N/A for their dialog-local route. MFG-011.R and MFG-012.R are resolved N/A from read/output-only routes. Six draft lifecycle reversal cells and four corresponding historical unknowns remain open under OD-012. Source findings: `MFG_SOURCE_REVIEW.md`; cell evidence is in `obligations.json`.

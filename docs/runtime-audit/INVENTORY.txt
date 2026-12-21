@@ -9,8 +9,8 @@ legacy_linked=347 legacy_unlinked=253
 legacy_mapping_status={'STATIC_LIMITED': 51, 'SUPPORTING_ONLY': 3, 'UNSPECIFIED': 546}
 all_case_review={'PENDING': 974}
 all_case_execution={'NOT_RUN': 974}
-applicability_slots=4596 applicability={'N/A': 365, 'PENDING': 1399, 'REQUIRED': 2832}
-unknown_ledger_cells=331 open_unknown_cells=326 resolved_unknown_cells=5 unknown_status={'OPEN': 326, 'RESOLVED': 5}
+applicability_slots=4596 applicability={'N/A': 408, 'PENDING': 1319, 'REQUIRED': 2869}
+unknown_ledger_cells=331 open_unknown_cells=324 resolved_unknown_cells=7 unknown_status={'OPEN': 324, 'RESOLVED': 7}
 legacy_by_file:
   integration_test/app_shell_flow_test.dart: 4
   test/account_ledger_read_service_test.dart: 2
