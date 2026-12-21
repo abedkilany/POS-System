@@ -5297,8 +5297,7 @@
       "class": "U",
       "description": "Connect/pair LAN client; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gpp??pp?",
@@ -5321,8 +5320,7 @@
       "class": "U",
       "description": "Connect/pair Direct client; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gpp??pp?",
@@ -5348,8 +5346,7 @@
       "class": "U",
       "description": "Sync now; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gpppppp?",
@@ -5369,8 +5366,7 @@
       "class": "U",
       "description": "Test connection; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p??",
@@ -5384,10 +5380,9 @@
     {
       "id": "SYS-017",
       "class": "B",
-      "description": "Retry failed sync; Sync monitoring (verify entry); Automatic retry of failed synchronization (no separate manual retry route established).",
+      "description": "Automatic retry of failed synchronization; background controller (no separate manual retry route established)",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "p????g??",
@@ -5407,8 +5402,7 @@
       "class": "U",
       "description": "Request host transfer; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p??",
@@ -5425,8 +5419,7 @@
       "class": "U",
       "description": "Approve host transfer; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p??",
@@ -5443,8 +5436,7 @@
       "class": "U",
       "description": "Activate host transfer; Sync settings",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p??",
@@ -5461,10 +5453,7 @@
       "class": "U",
       "description": "Generate LAN pairing token; settings/settings_page_sync_pairing_actions.dart#L22-L49",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L27",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
@@ -5480,10 +5469,7 @@
       "class": "U",
       "description": "Generate Direct pairing code; settings/settings_page_sync_pairing_actions.dart#L528-L568",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L27",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
@@ -5499,10 +5485,7 @@
       "class": "U",
       "description": "Clear invalid pending sync changes; settings/settings_page_sync_pairing_actions.dart#L589-L614",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L27",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
@@ -5518,8 +5501,7 @@
       "class": "U",
       "description": "Suspend/resume device; settings/settings_page_sync_monitoring.dart#L177",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p??",
@@ -5535,8 +5517,7 @@
       "class": "U",
       "description": "Delete device; settings/settings_page_sync_monitoring.dart#L234",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
@@ -5552,8 +5533,7 @@
       "class": "U",
       "description": "Permanently delete device record; settings/settings_page_sync_monitoring.dart#L275",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p??",
@@ -5808,8 +5788,7 @@
       "class": "U",
       "description": "Save synchronization configuration (host/client and transport variants); settings/settings_page_sync_configuration.dart#L226-L299",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???p??",
@@ -5865,8 +5844,7 @@
       "class": "U",
       "description": "Clear synchronization trace; shared/sync_monitoring_section_split_01.dart#L685-L690",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "p????g??",
@@ -5882,8 +5860,7 @@
       "class": "A",
       "description": "Automatic client local reset following Host revocation (LAN route); Alias to SYS-008 common reset operation; distinct remote trigger and no interactive local permission prompt: LAN push/pull non-success response explicitly requests wipe, acknowledgement followed by factoryResetLocalDevice(enforcePermission:false). **Isolated only; never execute against live data.** , ,",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???gp?",

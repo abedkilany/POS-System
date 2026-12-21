@@ -198,3 +198,7 @@ Source-reviewed SYS-001–008 (encrypted backup export, selected-section import,
 ## 2026-01-08 — SYS database tools batch
 
 Reviewed SYS-009–012 and SYS-034–039: database browse/query, SQL export, row/cell and key editing/deletion, write-mode SQL and record add. Added 72 source-grounded applicability dispositions. Corrected unsupported “isolated admin only” descriptions: handlers check database-admin permission, but no isolated-profile guard appears in the cited source. Nine R unknowns remain open under OD-015; no database operation was run and no production database was accessed. Cumulative SYS review: 18/44 functions. Recount: REQUIRED 2,964, N/A 588, PENDING 1,044; OPEN unknowns 320.
+
+## 2026-01-08 — SYS sync and device administration batch
+
+Reviewed SYS-013–026, SYS-040 and SYS-043–044 (pairing, sync/test, automatic retry, host transfer, device control, sync configuration, trace clearing and LAN revocation-triggered reset). Added 111 source-grounded applicability dispositions and corrected SYS-017 to describe the automatic retry controller rather than imply a manual retry route. Fourteen historical unknowns remain OPEN under OD-016; remote host/device operations and the destructive background reset were not invoked. Cumulative SYS: 35/44 functions; 228 dispositions. Recount: REQUIRED 3,046, N/A 617, PENDING 933; OPEN unknowns 320.

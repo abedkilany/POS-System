@@ -19,3 +19,17 @@ No unknown cell was resolved in this batch: export/recovery artifacts and destru
 - **SYS-011/012/036/037/038/039:** row/cell edit, selected-row delete, SQL write mode, add record, raw JSON write and key/row deletion are persistent local database administration paths (`database_page_methods_01.dart#L51-L85`, `database_page_methods_02.dart#L354-L475`, `database_page_methods_03.dart#L39-L279`). They check `canManageDatabase`; raw writes also request mutation authorization, audit the operation and refresh runtime data. SQL/JSON validation, row selection, persistence, failure and restart boundaries apply. The source does **not** show an isolated-profile guard in these indexed handlers, so prior “isolated admin only” descriptions were removed. No such operation was invoked. Direct raw changes may bypass domain sync hooks; sync is N/A for the bounded direct-write route.
 
 All ten functions were reviewed for this batch. Their R unknowns remain open; there is no accepted generic rollback/undo contract for arbitrary SQL, raw JSON or record/key changes. Production data was not accessed.
+
+## SYS-013–026, SYS-040, SYS-043–044 — sync, pairing and device administration batch
+
+- **SYS-013/014:** LAN and Direct client pairing enter settings/pairing flows and change connection/identity configuration. The review follows local configuration and request boundaries only; no peer or control-plane request was made.
+- **SYS-015/016/017:** sync-now and connection-test routes were distinguished from the automatic retry controller. SYS-017 is background retry behavior; the registry wording now records that no separate manual retry route was established. Network success and replay safety are not inferred.
+- **SYS-018–020:** host-transfer request, approval and activation are distinct state transitions in pairing actions. Permission, transition and external control-plane outcomes remain review obligations.
+- **SYS-021/022:** LAN token and Direct pairing-code generation are bounded pairing artifacts. Their external/device acceptance was not exercised.
+- **SYS-023:** clearing invalid pending changes is a local queue mutation. The accepted reversion/recovery meaning remains open.
+- **SYS-024–026:** device suspend/resume, delete and permanent-delete routes call device administration paths and refresh monitoring state. Remote device effects were not requested.
+- **SYS-040:** sync configuration save has local configuration/transport boundary. Host/client variants are distinct settings behavior.
+- **SYS-043:** clearing synchronization trace deletes diagnostic trace state; it is not an application business-data sync operation. The prior R unknown remains unresolved.
+- **SYS-044:** LAN revocation response can request reset, send acknowledgement and call local factory reset with permission enforcement disabled (`lan_sync_service_io_methods_03.dart#L176-L207`). This is a background destructive trigger, not an interactive action. It was not invoked and must only be assessed in disposable fixtures.
+
+All listed functions were source-reviewed for this batch, with per-cell links in `obligations.json`. Reversal/unknown cells remain open where the source does not establish a bounded undo or restoration contract. No sync, host-transfer, pairing, device-admin or revocation action was executed.

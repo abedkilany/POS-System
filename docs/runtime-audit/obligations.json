@@ -29740,9 +29740,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29755,27 +29757,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29785,9 +29795,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes restart input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -29844,9 +29856,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29859,27 +29873,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29889,9 +29911,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes restart input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -29924,9 +29948,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29939,9 +29965,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29954,9 +29982,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -30028,9 +30058,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30043,9 +30075,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30058,27 +30092,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; cross module is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; failure atomicity is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30088,15 +30130,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; restart is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; sync is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
+          ],
           "caseIds": []
         }
       }
@@ -30119,9 +30165,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30133,9 +30181,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30148,9 +30198,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -30164,15 +30216,19 @@
           ]
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30191,9 +30247,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
+          ],
           "caseIds": []
         }
       }
@@ -30214,9 +30272,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30229,9 +30289,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30244,27 +30306,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30283,9 +30353,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
+          ],
           "caseIds": []
         }
       }
@@ -30306,9 +30378,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30321,9 +30395,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30336,27 +30412,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30375,9 +30459,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
+          ],
           "caseIds": []
         }
       }
@@ -30398,9 +30484,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30413,9 +30501,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30428,27 +30518,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30467,9 +30565,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
+          ],
           "caseIds": []
         }
       }
@@ -30491,9 +30591,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30506,9 +30608,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30521,27 +30625,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; failure atomicity is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30560,9 +30672,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; sync is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L22-L49"
+          ],
           "caseIds": []
         }
       }
@@ -30584,9 +30698,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30599,9 +30715,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30614,27 +30732,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; failure atomicity is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30653,9 +30779,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; sync is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L528-L568"
+          ],
           "caseIds": []
         }
       }
@@ -30677,9 +30805,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30692,9 +30822,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30707,27 +30839,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30746,9 +30886,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
+          ],
           "caseIds": []
         }
       }
@@ -30768,9 +30910,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30783,9 +30927,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30798,27 +30944,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30837,9 +30991,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L177-L200"
+          ],
           "caseIds": []
         }
       }
@@ -30859,9 +31015,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30874,9 +31032,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30889,27 +31049,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -30928,9 +31096,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
+          ],
           "caseIds": []
         }
       }
@@ -30950,9 +31120,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -30965,9 +31137,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -30980,27 +31154,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31019,9 +31201,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
+          ],
           "caseIds": []
         }
       }
@@ -32354,9 +32538,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32369,27 +32555,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32620,9 +32814,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32635,9 +32831,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32650,27 +32848,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; cross module is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; retry idempotency is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; concurrency is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32689,9 +32895,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; sync is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+          ],
           "caseIds": []
         }
       }
@@ -32711,9 +32919,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes invalid boundary input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32726,9 +32936,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded action does not compute a business amount or persist/synchronize application business records in this route; calculation is not a business-state behavior here. No external request or output success is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32741,27 +32953,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes cross module input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes retry idempotency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes concurrency input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes failure atomicity input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32780,9 +33000,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the bounded sync/device action exposes sync input, state or transport boundary. Applicability only; no service, remote peer or control plane was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
+          ],
           "caseIds": []
         }
       }

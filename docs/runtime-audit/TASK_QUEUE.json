@@ -298,12 +298,12 @@
       "functions": 44,
       "unknownCells": 40,
       "status": "IN_PROGRESS",
-      "functionsSourceReviewed": 18,
-      "unknownCellsReviewed": 17,
+      "functionsSourceReviewed": 35,
+      "unknownCellsReviewed": 31,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 117,
-      "ownerDecision": "OD-014; OD-015",
-      "note": "SYS-001–012 and SYS-034–039 source-reviewed, 117 cumulative applicability dispositions. Database admin code has no isolated-profile guard; nine database R unknowns remain open. Continue SYS-013–033 and SYS-040–044."
+      "applicabilityResolved": 228,
+      "ownerDecision": "OD-014; OD-015; OD-016",
+      "note": "SYS-001–026, SYS-034–040 and SYS-043–044 source-reviewed. 228 applicability dispositions; 31 SYS unknowns individually reviewed remain open. Continue SYS-027–033 and SYS-041–042."
     },
     {
       "id": "T01A-AUX",

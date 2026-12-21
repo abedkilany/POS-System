@@ -132,3 +132,9 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** SYS-010.R, SYS-011.R, SYS-012.R, SYS-034.R, SYS-035.R, SYS-036.R, SYS-037.R, SYS-038.R and SYS-039.R.
 - **Evidence:** `SYS_SOURCE_REVIEW.md` identifies read-only table/query routes, external query export, and local SQL/raw JSON/row/key mutation paths. The mutation handlers check database-admin permission; source does not establish a disposable/isolated profile guard. No database operation was executed.
 - **Open point:** define whether `R` applies to read/export observers and, for raw writes, what rollback evidence is acceptable. The source does not prove a generic before-image, transaction or restore path for arbitrary SQL/JSON/key changes. The user’s no-production restriction remains in force; this review did not connect to a production database.
+
+## OD-016 — Sync/device action reversibility and background reset trigger
+
+- **Open cells:** SYS-013.R, SYS-015.R–SYS-020.R, SYS-023.R–SYS-026.R, SYS-043.R and SYS-044.R.
+- **Evidence:** `SYS_SOURCE_REVIEW.md` traces pairing, sync, host transfer, token/code, queue clearing, device administration, trace clearing and LAN revocation reset routes. They mutate local/remote configuration, pending queues, device records, trace data, or can trigger a local factory reset from a remote response.
+- **Decision needed:** define accepted rollback/recovery evidence for a transport/host transition, pending queue clear, device delete/permanent delete, trace clear and automatic revocation reset. The source does not establish that one generic reversal policy applies. No action was exercised.
