@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "a6d24220c4d69a0522aff0217843920a274dcc16",
+  "latestObservedRemoteHead": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
   "currentPhase": "T01a",
   "items": [
     {
@@ -123,7 +123,12 @@
       "group": "CSH",
       "functions": 12,
       "unknownCells": 11,
-      "status": "READY"
+      "status": "BLOCKED_OWNER_DECISION",
+      "ownerDecision": "OD-006",
+      "applicabilityResolved": 25,
+      "unknownCellsReviewed": 11,
+      "unknownCellsResolved": 0,
+      "note": "Cash session/operations/reversal/view routes source-reviewed. 11 unknown cells remain open; CSH-006 direct UI scope is an owner decision."
     },
     {
       "id": "T01A-ACC",

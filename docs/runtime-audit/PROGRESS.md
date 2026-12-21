@@ -112,3 +112,8 @@ Reviewed customer CRUD, unallocated and invoice-allocated receipts, ledger/balan
 ## T01A-SUP source and applicability batch
 
 Reviewed supplier CRUD, supplier account payment, shared ledger and statement flows. Supplier payment was traced through PaymentVoucherService and SQLite transaction/accounting/cash effects. Eight unknown cells were individually reviewed and remain `REVIEWED_OPEN`; observer/output boundary uncertainty is documented. Continue with CSH.
+
+
+## T01A-CSH source and applicability batch
+
+Reviewed drawer open/close, deposit, withdrawal, transfer, cash reversal and ledger/report/receipt views. The page loader's legacy cash-ledger backfill was traced, so view paths were not classified as immutable from SELECT behavior alone. All 11 unknown cells are `REVIEWED_OPEN`; CSH-006's service branch/UI reachability mismatch is recorded as OD-006. Continue with ACC.

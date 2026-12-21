@@ -15976,9 +15976,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Open-session service enforces cash-box permission, a resolvable location, non-negative opening balance and no existing open drawer for the location.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L75-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15991,9 +15994,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Opening cash is currency-rounded, initializes expected cash and aligns location balance; optional opening funding creates a transfer.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L75-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16006,9 +16012,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sales shift action calls accounting cash-drawer service, SQLite session/cash-location state and optional cash transfer/accounting paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L75-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16081,9 +16090,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Close validates non-negative counted cash and requires an existing open session ID.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L176-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16096,9 +16108,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Close calculates expected cash and the counted-minus-expected difference, then may post a reconciliation difference.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L176-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16111,9 +16126,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sales shift action crosses accounting service, cash-drawer SQLite, reconciliation/accounting posting and cash-location state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L176-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_customer_shift.dart#L403-L438"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16187,9 +16205,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deposit dialog collects amount/location/counterpart and the service validates the amount/location/account context before posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16202,9 +16222,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deposit adjusts cash-location and counterpart accounting balances by the submitted amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16217,9 +16239,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash UI routes deposit to cash/accounting services and persists ledger/accounting effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16294,9 +16318,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Withdrawal dialog and service validate the selected location, counterpart and amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16309,9 +16335,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Withdrawal posts an amount from the cash location to the selected counterpart accounting balance.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16410,9 +16438,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Transfer form supplies distinct source/destination locations and amount; the service validates transfer inputs and cash availability.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L367-L417"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16425,9 +16455,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Transfer debits one location and credits another for the same normalized amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L367-L417"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16440,9 +16472,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash transfer crosses UI to accounting/cash service and updates both cash locations plus ledger state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L367-L417"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16642,9 +16676,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Reversal posts an opposite cash movement against a referenced cash/voucher transaction and refreshes accounting data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L555-L619"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16770,9 +16806,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "History projection computes cash-in/out and movement-count summaries from ledger rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L110",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L424-L449"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16785,9 +16824,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history reads SQLite Cash Ledger and invokes legacy voucher backfill before querying rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L110",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L424-L449"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16881,9 +16923,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash page exposes opening, expected/current and shift-net values derived from session and cash movement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16896,9 +16941,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash page reads drawer/session accounting data and the cash-history projection, whose loader can materialize legacy rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -16969,9 +17017,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Shift report derives movement totals and cash summary from cash history/session records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L115"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16984,9 +17034,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Shift report view uses cash drawer and ledger state from accounting/SQLite services.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L115"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -17057,9 +17109,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Shift report output renders derived cash totals and movement summaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L5-L115",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -17072,9 +17127,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print action passes shift report data through report/print service to platform output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L5-L115",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -17147,9 +17205,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receipt print renders persisted voucher amount/currency and cash transaction fields without deriving a new posting amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L535-L552",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_receipt_pdf_service.dart#L84-L130"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -17162,9 +17223,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash-history receipt action passes a voucher/transaction to the receipt PDF and platform print services.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L535-L552",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_receipt_pdf_service.dart#L84-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40111,7 +40175,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cash-history page load calls legacy ledger backfill before querying the read projection; same-ID undo of that compatibility materialization/print was not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L110",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L424-L449"
+        ]
       },
       {
         "id": "CSH-009.R",
@@ -40120,7 +40191,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cash metrics are hosted with a cash history panel that can trigger legacy ledger materialization; a complete no-write boundary and same-ID inverse were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+        ]
       },
       {
         "id": "CSH-009.T",
@@ -40129,7 +40207,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cash metrics are hosted with a cash history panel that can trigger legacy ledger materialization; a complete no-write boundary and same-ID inverse were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+        ]
       },
       {
         "id": "CSH-009.W",
@@ -40138,7 +40223,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cash metrics are hosted with a cash history panel that can trigger legacy ledger materialization; a complete no-write boundary and same-ID inverse were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L83"
+        ]
       },
       {
         "id": "CSH-010.R",
@@ -40147,7 +40239,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shift report reads/query projections share a page path with cash-history materialization; no same-ID inverse or complete transaction boundary was established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L115"
+        ]
       },
       {
         "id": "CSH-010.T",
@@ -40156,7 +40254,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shift report reads/query projections share a page path with cash-history materialization; no same-ID inverse or complete transaction boundary was established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L115"
+        ]
       },
       {
         "id": "CSH-010.W",
@@ -40165,7 +40269,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Shift report reads/query projections share a page path with cash-history materialization; no same-ID inverse or complete transaction boundary was established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L115"
+        ]
       },
       {
         "id": "CSH-011.R",
@@ -40174,7 +40284,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print output crosses the plugin/OS boundary; cash history may first materialize legacy rows. No exact inverse or complete output transaction/persistence boundary was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L5-L115",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CSH-011.T",
@@ -40183,7 +40300,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print output crosses the plugin/OS boundary; cash history may first materialize legacy rows. No exact inverse or complete output transaction/persistence boundary was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L5-L115",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CSH-011.W",
@@ -40192,7 +40316,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print output crosses the plugin/OS boundary; cash history may first materialize legacy rows. No exact inverse or complete output transaction/persistence boundary was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_04.dart#L5-L115",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CSH-012.R",
@@ -40201,7 +40332,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Receipt view may materialize legacy cash-ledger rows and dispatch external output; no same-ID inverse or complete print persistence boundary was certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L535-L552",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_receipt_pdf_service.dart#L84-L130"
+        ]
       },
       {
         "id": "CUS-001.R",

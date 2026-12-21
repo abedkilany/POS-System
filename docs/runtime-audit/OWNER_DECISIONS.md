@@ -52,3 +52,12 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed:** confirm whether these stable IDs should be decomposed by caller/route for mask review, or whether the current group-level unknowns must remain unresolved until a single common contract can be evidenced. No route is removed or counted twice here.
 
 **Current state:** OPEN. Continue independent groups.
+
+
+## OD-006 — CSH-006 direct cash-expense function scope
+
+**Question:** Is CSH-006 an independent T01a function when the expense service branch exists but the inspected Cash menu does not expose a separate direct-expense action?
+
+**Evidence:** `cash_page_methods_03.dart` has a `_cashOperationDialog` branch that can dispatch `type == 'cash_expense'` to `CashOperationService.expense`; the inspected popup menu in the same Cash page exposes `cash_deposit`, `cash_withdrawal`, `vault_transfer` and `shift_transfer`, with no `cash_expense` menu item. Registry source link points to the grouped cash dialog rather than a distinct reachable callback.
+
+**Options:** (1) retain CSH-006 as a service-level callable operation and review its direct inputs; (2) map the user-facing route if another caller exposes the branch; (3) revise the indexed function scope according to registry policy. No option is selected here; independent CSH rows continue.

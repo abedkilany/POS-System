@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SUP-applicability-and-unknown-review",
+  "checkpoint": "CSH-applicability-and-unknown-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "a6d24220c4d69a0522aff0217843920a274dcc16",
-  "workCommit": "a6d24220c4d69a0522aff0217843920a274dcc16",
+  "latestObservedRemoteHead": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
+  "workCommit": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
   "phase": "T01a",
-  "nextTask": "T01A-CSH: review all applicability slots and 11 unknowns",
+  "nextTask": "T01A-ACC: review all applicability slots and 12 unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,19 +41,19 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SUP",
-    "functionsInGroup": 6,
-    "unknownCellsInGroup": 8,
-    "unknownCellsReviewed": 8,
+    "id": "T01A-CSH",
+    "functionsInGroup": 12,
+    "unknownCellsInGroup": 11,
+    "unknownCellsReviewed": 11,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 31,
-    "note": "Supplier CRUD/payment/ledger paths reviewed. Eight unknowns remain OPEN; continue CSH."
+    "dispositionsCertified": 25,
+    "note": "Cash paths reviewed. Unknown cells remain OPEN; CSH-006 scope has OD-006; continue ACC."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2344,
+      "REQUIRED": 2369,
       "N/A": 148,
-      "PENDING": 2104
+      "PENDING": 2079
     },
     "unknownCells": {
       "OPEN": 330,
