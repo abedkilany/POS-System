@@ -24551,9 +24551,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The cost estimate reads component product and inventory batch cost data to derive a BOM unit cost, crossing manufacturing and inventory valuation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L313-L347"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -24872,9 +24874,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded delete operation soft-deletes an unposted manufacturing order and records order sync; it does not update component stock, product cost or accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing.dart#L620-L682"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -25032,9 +25036,11 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The source has a dedicated completed-order reversal method that writes inverse stock movements and an accounting reversal; reversal applicability is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -25254,9 +25260,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The source has a dedicated completed-order reversal method that writes inverse stock movements and an accounting reversal; reversal applicability is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_manufacturing_reversal.dart#L4-L340"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -25416,9 +25424,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The selected-order print route formats stored order values; it does not calculate or post new business amounts in this bounded operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -25431,9 +25441,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The selected-order print route reads the supplied order list and invokes report output; it does not query or mutate another business module in this bounded function.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/manufacturing_page_methods_01.dart#L352-L410"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -28881,9 +28893,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L430"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -28991,9 +29005,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L30-L125"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29527,9 +29543,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29630,9 +29648,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32215,9 +32235,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32317,9 +32339,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32420,9 +32444,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32523,9 +32549,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded recovery/database route parses, copies or persists state but does not compute a business amount or valuation formula.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {

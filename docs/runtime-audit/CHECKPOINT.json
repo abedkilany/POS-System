@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "AUX-source-review-complete",
+  "checkpoint": "T01A-residual-evidence-sweep-1",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "b84f8a6662876decc876574bd13c689d79ae9016",
-  "workCommit": "b84f8a6662876decc876574bd13c689d79ae9016",
+  "latestObservedRemoteHead": "85edfa8b31df4dfa5a10a044ada1de0c3942a84f",
+  "workCommit": "85edfa8b31df4dfa5a10a044ada1de0c3942a84f",
   "phase": "T01a",
-  "nextTask": "T01A-independent-residual-evidence-sweep across remaining 377 pending slots",
+  "nextTask": "T01A independent residual evidence: PRD, BAR, CUS, SUP, CSH and ACC non-reversal axes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,26 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-AUX-061-083",
-    "functionsInGroup": 23,
-    "functionsSourceReviewed": 23,
-    "cumulativeFunctionsSourceReviewed": 83,
-    "unknownCellsInGroup": 35,
-    "unknownCellsReviewed": 35,
-    "unknownCellsResolved": 1,
-    "cumulativeUnknownCellsReviewed": 145,
-    "cumulativeUnknownCellsResolved": 22,
-    "dispositionsCertified": 99,
-    "cumulativeDispositionsCertified": 497,
-    "pendingApplicability": 20,
-    "ownerDecision": "OD-020",
-    "note": "All AUX function routes and unknown cells individually reviewed. Phase remains open; no background path was executed."
+    "id": "T01A-RESIDUAL-MFG-SYS",
+    "functionsTouched": 18,
+    "dispositionsCertified": 14,
+    "pendingApplicability": 363,
+    "note": "Source evidence resolved clear MFG stock/accounting reversal and report/delete boundaries plus SYS no-calculation scopes; remaining residuals are recorded separately."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3313,
-      "N/A": 906,
-      "PENDING": 377
+      "REQUIRED": 3316,
+      "N/A": 917,
+      "PENDING": 363
     },
     "unknownCells": {
       "OPEN": 298,

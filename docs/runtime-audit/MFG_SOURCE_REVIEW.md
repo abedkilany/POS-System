@@ -28,3 +28,7 @@ Evidence target: baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. This is a 
 ## Residuals
 
 Six lifecycle reversibility cells (MFG-001/002/003/005/006/007) stay PENDING under OD-012. Four historical R cells MFG-002.R, MFG-003.R, MFG-006.R and MFG-007.R remain OPEN pending the same decision. MFG-011.R and MFG-012.R were individually reviewed and resolved N/A based on their read/output-only source routes. No test was edited or run; all case execution remains NOT_RUN.
+
+## Residual evidence sweep
+
+Resolved additional direct-source cells: MFG-008.R and MFG-010.R are REQUIRED because completion/reversal paths include explicit stock and journal reversal effects; MFG-004 cross-module is REQUIRED because cost estimation reads component inventory valuation; MFG-007 cross-module is N/A for the bounded soft-delete of an unposted order with no stock/accounting repost; MFG-012 calculation and cross-module are N/A for formatting the supplied selected-order list. Draft CRUD reversal cells remain open under OD-012.

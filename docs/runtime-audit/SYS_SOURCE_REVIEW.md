@@ -42,3 +42,7 @@ All listed functions were source-reviewed for this batch, with per-cell links in
 - **SYS-041/042:** credential configuration import updates backup configuration; copying the Drive folder link is a clipboard output route (`settings_page_backup_widgets.dart#L521-L608`). The clipboard result was not observed.
 
 All nine functions were reviewed. Their nine historical R cells remain OPEN: artifact cleanup, credential rollback and remote backup restore are not interchangeable and no source-only evidence establishes a universal reversal result. No Google Drive account, credential, local file or clipboard was accessed.
+
+## Residual evidence sweep
+
+Resolved `calculation=N/A` for SYS-005, SYS-006, SYS-011, SYS-012 and SYS-036–039. Their bounded recovery/SQL/row/key routes parse or persist state and do not calculate business amounts. The database write/R cells remain open under OD-015.
