@@ -190,3 +190,7 @@ Reviewed MFG-001–015 across BOM CRUD, cost estimate, order start/edit/delete, 
 ## 2026-01-08 — RPT reports and chart-of-accounts source batch
 
 Reviewed RPT-001–023 across financial statements, ledger/journal, aging, cash, inventory/manufacturing reports, operational summary, dashboards, print output and chart-of-accounts UI/service. Added 158 applicability dispositions and corrected RPT-023's registry scope to include chart-account management, which the indexed page actually exposes. Four historical read/output R unknowns (RPT-017/018/019/020) were individually resolved N/A; RPT-023.R remains OPEN under OD-013 because its route mutates accounting master data and accepted reversal semantics are not defined. Recount: REQUIRED 2,901, N/A 534, PENDING 1,161; 320 of 331 residual unknown cells remain OPEN. Static validation follows in this batch; tests remain NOT_RUN.
+
+## 2026-01-08 — SYS backup and recovery batch 1
+
+Source-reviewed SYS-001–008 (encrypted backup export, selected-section import, merge service, recovery identity export, Direct recovery, host snapshot rebuild, business reset and local factory reset). Added 45 direct applicability dispositions. The eight historical SYS R unknowns remain OPEN under OD-014 because file artifacts, durable imports and destructive recovery/reset need an accepted reversal/recovery evidence definition. Remaining SYS-009–044 work continues; SYS group is not complete. Recount: REQUIRED 2,929, N/A 551, PENDING 1,116; OPEN unknowns 320. No export/import/reset/recovery operation was invoked.

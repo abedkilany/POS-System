@@ -28423,9 +28423,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28438,9 +28440,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no calculation behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -28453,33 +28457,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no retry idempotency behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; concurrency applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no failure atomicity behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no reversal behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -28492,9 +28506,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no sync behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup.dart#L23-L100"
+          ],
           "caseIds": []
         }
       }
@@ -28516,9 +28532,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L180"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28531,9 +28549,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; calculation applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L180"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -28546,9 +28566,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L180"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -28594,9 +28616,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; sync applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L180"
+          ],
           "caseIds": []
         }
       }
@@ -28617,9 +28641,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart#L77-L260"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28632,9 +28658,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; calculation applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart#L77-L260"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -28647,9 +28675,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart#L77-L260"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -28680,9 +28710,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no reversal behavior in application business state: this reset writes locally and does not invoke application-data synchronization in the indexed route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart#L77-L260"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -28695,9 +28727,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; sync applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart#L77-L260"
+          ],
           "caseIds": []
         }
       }
@@ -28721,9 +28755,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded recovery identity file boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28736,9 +28772,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no calculation behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -28751,33 +28789,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no cross module behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no retry idempotency behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no concurrency behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no failure atomicity behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no reversal behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -28790,9 +28838,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no sync behavior in application business state: it only constructs/downloads an external backup/recovery artifact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/recovery_file_service.dart#L16-L90"
+          ],
           "caseIds": []
         }
       }
@@ -28814,9 +28864,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L430"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28844,9 +28896,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L430"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -28892,9 +28946,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; sync applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L430"
+          ],
           "caseIds": []
         }
       }
@@ -28918,9 +28974,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L30-L125"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -28948,9 +29006,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L30-L125"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -28996,9 +29056,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; sync applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L30-L125"
+          ],
           "caseIds": []
         }
       }
@@ -29020,9 +29082,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29035,9 +29099,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no calculation behavior in application business state: this reset writes locally and does not invoke application-data synchronization in the indexed route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29050,27 +29116,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; retry idempotency applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; concurrency applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; failure atomicity applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29089,9 +29163,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no sync behavior in application business state: this reset writes locally and does not invoke application-data synchronization in the indexed route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_domains_recovery.dart#L86-L105"
+          ],
           "caseIds": []
         }
       }
@@ -29114,9 +29190,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; invalid boundary applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -29129,9 +29207,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no calculation behavior in application business state: this reset writes locally and does not invoke application-data synchronization in the indexed route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -29144,27 +29224,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; cross module applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; retry idempotency applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; concurrency applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Direct source tracing shows the operation validates or changes data across its bounded business/identity/backup boundary; failure atomicity applicability is recorded without asserting a successful outcome.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -29183,9 +29271,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded route has no sync behavior in application business state: this reset writes locally and does not invoke application-data synchronization in the indexed route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L437-L511"
+          ],
           "caseIds": []
         }
       }

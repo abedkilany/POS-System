@@ -297,7 +297,13 @@
       "group": "SYS",
       "functions": 44,
       "unknownCells": 40,
-      "status": "READY"
+      "status": "IN_PROGRESS",
+      "functionsSourceReviewed": 8,
+      "unknownCellsReviewed": 8,
+      "unknownCellsResolved": 0,
+      "applicabilityResolved": 45,
+      "ownerDecision": "OD-014",
+      "note": "SYS-001–008 source-reviewed (45 applicability dispositions); all eight R unknowns remain open. Continue SYS-009–044 and independent slices; no reset/recovery was invoked."
     },
     {
       "id": "T01A-AUX",

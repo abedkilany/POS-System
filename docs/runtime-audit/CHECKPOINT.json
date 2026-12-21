@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "RPT-source-review-complete",
+  "checkpoint": "SYS-recovery-batch-1",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "423aa44b0bb0c4f5d98e379ee5a5b2a5bc5de3ee",
-  "workCommit": "423aa44b0bb0c4f5d98e379ee5a5b2a5bc5de3ee",
+  "latestObservedRemoteHead": "32a4ba3aa6d643958763c286f5216b9c2333e150",
+  "workCommit": "32a4ba3aa6d643958763c286f5216b9c2333e150",
   "phase": "T01a",
-  "nextTask": "T01A-SYS: review system and lifecycle functions",
+  "nextTask": "T01A-SYS: review SYS-009–044 database, sync, device, backup and reset routes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -57,22 +57,22 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-RPT",
-    "functionsInGroup": 23,
-    "functionsSourceReviewed": 23,
-    "unknownCellsInGroup": 5,
-    "unknownCellsReviewed": 5,
-    "unknownCellsResolved": 4,
-    "dispositionsCertified": 158,
-    "pendingApplicability": 1,
-    "ownerDecision": "OD-013",
-    "note": "RPT-023 chart-of-accounts reversal unknown remains open; reporting metrics/outputs are not behaviorally verified."
+    "id": "T01A-SYS-RECOVERY",
+    "functionsInGroup": 8,
+    "functionsSourceReviewed": 8,
+    "unknownCellsInGroup": 8,
+    "unknownCellsReviewed": 8,
+    "unknownCellsResolved": 0,
+    "dispositionsCertified": 45,
+    "pendingApplicability": 7,
+    "ownerDecision": "OD-014",
+    "note": "Recovery and reset routes traced; no operation executed; continue remaining SYS routes."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2901,
-      "N/A": 534,
-      "PENDING": 1161
+      "REQUIRED": 2929,
+      "N/A": 551,
+      "PENDING": 1116
     },
     "unknownCells": {
       "OPEN": 320,

@@ -120,3 +120,9 @@ These items are recorded for later escalation. Continue every independent source
 
 - **Evidence:** RPT-023's indexed chart-of-accounts page contains account create, edit, activate/deactivate and delete handlers (`accounting_page_chart_of_accounts.dart#L68-L460`), backed by local SQLite writes and audit log records (`accounting_service_accounts_settings.dart#L19-L250`). Delete is guarded against system/used accounts; deactivate checks accounting settings. The source shows mutable accounting master data and safeguards, but does not define what the registry's historical `R` means for same-ID restoration versus compensating account state.
 - **Open cell:** RPT-023.R remains OPEN pending the accepted reversal evidence threshold. No assumed undo semantics.
+
+## OD-014 — Backup, recovery and reset reversal evidence threshold
+
+- **Open cells:** SYS-001.R through SYS-008.R. These cover external backup/recovery file output, selected-section import/merge, Direct store recovery, client rebuild, business-data reset and local factory reset.
+- **Evidence:** `SYS_SOURCE_REVIEW.md` traces the bounded routes. Source shows file save calls, durable import/merge, host snapshot recovery, and destructive reset operations; it does not establish a general reversible/undo policy or whether external artifact deletion, restoring a pre-operation snapshot, or compensating restore qualifies as the registry `R` behavior.
+- **Decision choices:** define reversal only for application-owned durable business state (then external-only export cells could be N/A, while imports/resets require isolated restore proof); or require a specific recovery artifact/undo path for every listed destructive/output operation. No option is selected here and no R cell is closed.
