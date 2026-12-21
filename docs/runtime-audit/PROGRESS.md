@@ -47,3 +47,8 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - SET stateful axes: resolved 48 applicability slots across retry/idempotency, concurrency, and failure atomicity (15 persistent-setting actions require each axis; SET-021 has scoped output-only applicability decisions). Resolved SET-021 restart as N/A because this operation emits output and persists no state. Recount: 2,086 REQUIRED / 88 N/A / 2,422 PENDING. SET reversal remains open across 22 functions; SET-001.R/T remain open.
 
 - SET has 22 remaining `reversal` applicability slots; logged OD-002 rather than assigning N/A without an axis contract. The other SET axes are disposed. Moved to independent PRD work.
+
+
+## T01A-PRD sync applicability batch
+
+Reviewed the sync write boundaries for product/catalog/pricing/supplier-price paths from the pinned code and recorded 14 REQUIRED applicability decisions with row-level source links. Thirteen rows whose sync scope was not established by the inspected path were left unchanged. All 25 PRD unknown cells remain OPEN. This is a partial applicability batch, not group completion. The static validator and inventory are run before commit; no tests or app tooling are run.

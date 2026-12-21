@@ -1,0 +1,17 @@
+# PRD source review notes (T01a)
+
+Baseline: `02b8cef554d2caf26b485b6813e366963d97ee49`. This batch inspected source for all 27 PRD rows and adjudicated synchronization applicability only where a direct sync-change persistence boundary was visible. It does not certify runtime behavior, test coverage, or successful execution.
+
+## Source findings relevant to the sync axis
+
+- Product create/edit (PRD-001/002) reaches `AppStore.addOrUpdateProduct`: permission check, normalization/validation, product index mutation, derived price/cost entry creation, sync change recording, dirty product/sync persistence, and optional opening-stock creation. The opening-stock path has a SQLite transaction for batch and stock movement writes, followed by cache/sync work. Sources: `lib/data/app_store_catalog_parties_expenses.dart:74-171,225-370`; `lib/features/products/products_page_methods_03.dart:207-277`.
+- Product deletion (PRD-003) checks references in sales/purchases/stock movements, soft-deletes the product and related supplier prices, records sync changes, then persists product/supplier-price/sync state. Source: `lib/data/app_store_catalog_parties_expenses.dart:383-425,427-464`.
+- Category, brand, and unit create/edit (PRD-004/005/007/008/010/011) each normalize/validate a catalog item, propagate renames into products, record a sync change, and save catalog/product/sync state. Their paired replacement/delete rows are separately indexed but remain pending until their exact handler paths are reviewed. Sources: `lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-276` and the function-specific links in `obligations.json`.
+- Product base-price/list/bulk adjustment/override mutations (PRD-013 through PRD-017) persist price/history data. The inspected paths do not show the same explicit sync-change recording boundary; sync applicability remains PENDING pending a trace through the registered sync mechanism.
+- Supplier price add/update/delete (PRD-020/021) updates supplier-price rows, change history/preferred-row state where applicable, records sync changes, and saves supplier-price/sync data. Sources: `lib/data/app_store_supplier_insights.dart:212-365`.
+- CSV supplier-price import (PRD-025) builds draft rows in memory; the product editor later persists through `addOrUpdateSupplierProductPrice` and deletion of omitted rows. The actual persistence boundary is recorded as the source for its sync applicability.
+- Extra sale-unit changes (PRD-026/027) are collected as product-editor drafts and later persisted through product price writes in `_saveProductPriceDrafts`; whether that reaches the registered synchronization mechanism remains PENDING.
+
+## State after this batch
+
+`sync` applicability was marked REQUIRED for 14 rows with direct synchronization persistence evidence. PRD-013–017, PRD-018/019/022/023/024, and PRD-026/027 remain pending where the inspected path did not establish the full sync boundary. PRD-009 also retains a source-to-index mismatch: the traced replacement/deletion handler accepts category and unit, not brand. The 25 PRD unknown ledger cells remain individually OPEN. Calculation, cross-module, retry, concurrency, failure-atomicity, reversal, restart, invalid-boundary, and other pending applicability decisions still need per-operation review. The group is not closed.

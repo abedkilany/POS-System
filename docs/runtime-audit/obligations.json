@@ -4309,9 +4309,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L74-L171",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L207-L277"
+          ],
           "caseIds": []
         }
       }
@@ -4404,9 +4407,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L425"
+          ],
           "caseIds": []
         }
       }
@@ -4497,9 +4502,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         }
       }
@@ -4593,9 +4600,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         }
       }
@@ -4684,9 +4693,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L369-L456"
+          ],
           "caseIds": []
         }
       }
@@ -4777,9 +4788,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         }
       }
@@ -4873,9 +4886,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         }
       }
@@ -4967,9 +4982,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         }
       }
@@ -5060,9 +5077,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         }
       }
@@ -5154,9 +5173,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         }
       }
@@ -5252,9 +5273,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L369-L456"
+          ],
           "caseIds": []
         }
       }
@@ -6002,9 +6025,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L334"
+          ],
           "caseIds": []
         }
       }
@@ -6093,9 +6118,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L335-L365"
+          ],
           "caseIds": []
         }
       }
@@ -6456,9 +6483,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L263-L277",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L334"
+          ],
           "caseIds": []
         }
       }

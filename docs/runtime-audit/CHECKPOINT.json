@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SET-reversal-owner-decision-logged-PRD-started",
+  "checkpoint": "PRD-sync-applicability-reviewed",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e19727a03e9b0d026d172a0ea9bcb666419c758c",
-  "workCommit": "e19727a03e9b0d026d172a0ea9bcb666419c758c",
+  "latestObservedRemoteHead": "e6335d6544f5ea852e0c04660febc42339e90206",
+  "workCommit": "e6335d6544f5ea852e0c04660febc42339e90206",
   "phase": "T01a",
-  "nextTask": "T01A-PRD: review applicability and unknown cells",
+  "nextTask": "T01A-PRD: review remaining axes and 25 unknown cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,14 +44,14 @@
     "id": "T01A-PRD",
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
-    "dispositionsCertified": 0,
-    "note": "PRD independent group active. SEC and SET retain owner-decision blockers OD-001 and OD-002; continue other groups."
+    "dispositionsCertified": 14,
+    "note": "14 PRD sync applicability decisions have direct sync-change persistence evidence. Pricing/extra-unit sync paths and PRD-009 remain pending; all 25 unknown cells remain open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2086,
+      "REQUIRED": 2101,
       "N/A": 88,
-      "PENDING": 2422
+      "PENDING": 2407
     },
     "unknownCells": {
       "OPEN": 330,
