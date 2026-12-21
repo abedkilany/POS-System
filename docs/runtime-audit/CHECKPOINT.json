@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "EXP-financial-workflow-slice",
+  "checkpoint": "EXP-source-review-complete",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "143f936586eb857822580f37d9efc658c7b695d8",
-  "workCommit": "143f936586eb857822580f37d9efc658c7b695d8",
+  "latestObservedRemoteHead": "e77e60170db131fa5f7229b48513481a7d4707c3",
+  "workCommit": "e77e60170db131fa5f7229b48513481a7d4707c3",
   "phase": "T01a",
-  "nextTask": "T01A-EXP: review statement/individual print and expense catalog/type maintenance EXP-010–018",
+  "nextTask": "T01A-INV: review inventory operations and unknown cells",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -16,7 +16,8 @@
     "SAL-residuals-recorded-next-PUR",
     "PUR-core-transaction-paths",
     "PUR-source-review-complete",
-    "EXP-financial-workflow-slice"
+    "EXP-financial-workflow-slice",
+    "EXP-source-review-complete"
   ],
   "baseline": {
     "functions": 383,
@@ -53,30 +54,20 @@
   "currentBatch": {
     "id": "T01A-EXP",
     "functionsInGroup": 18,
-    "functionsPartiallyReviewed": [
-      "EXP-001",
-      "EXP-002",
-      "EXP-003",
-      "EXP-004",
-      "EXP-005",
-      "EXP-006",
-      "EXP-007",
-      "EXP-008",
-      "EXP-009"
-    ],
+    "functionsSourceReviewed": 18,
     "unknownCellsInGroup": 13,
     "unknownCellsReviewed": 13,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 48,
-    "newDispositionsThisBatch": 48,
+    "dispositionsCertified": 111,
+    "pendingApplicability": 9,
     "ownerDecision": "OD-010",
-    "note": "Continue output and expense master-data paths."
+    "note": "All expense operations source-reviewed; nine reversal cells remain pending, all unknowns open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2640,
-      "N/A": 253,
-      "PENDING": 1703
+      "REQUIRED": 2687,
+      "N/A": 275,
+      "PENDING": 1634
     },
     "unknownCells": {
       "OPEN": 330,

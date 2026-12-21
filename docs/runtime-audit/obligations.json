@@ -15719,39 +15719,57 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Refund reads posted expense cash allocations and overpayment, then writes a durable PaymentVoucherService refund/cash-ledger transaction. Cross-domain, replay, concurrency, failure, reversal and restart boundaries apply; result remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L20-L58",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_04.dart#L266-L340"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -15780,9 +15798,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print route consumes expense/statement data and must handle empty or invalid date/data boundary plus platform failure.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15812,45 +15833,66 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads expense/accounting data, builds PDF bytes and invokes the OS print service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print requests can launch repeated external print operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print requests can launch repeated external print operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L270-L300",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L105-L145"
+          ],
           "caseIds": []
         }
       }
@@ -15871,9 +15913,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print route consumes expense/statement data and must handle empty or invalid date/data boundary plus platform failure.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15886,9 +15931,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement rows/totals or individual expense amount/currency are derived and formatted for PDF.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15901,45 +15949,66 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation reads expense/accounting data, builds PDF bytes and invokes the OS print service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print requests can launch repeated external print operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Repeated/overlapping print requests can launch repeated external print operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "PDF printing does not mutate durable business state; there is no business transaction, reversal, restart-persistence or sync write in the print handler.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_01.dart#L747-L770",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L1-L110"
+          ],
           "caseIds": []
         }
       }
@@ -15960,9 +16029,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog manager rejects duplicate active names, protects used entries by archiving and requires a selected category for type management.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -15975,9 +16046,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog/category/type maintenance edits labels and archived flags without monetary calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -15990,27 +16063,36 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog values populate expense category/title fields later consumed by expense posting and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Category/type catalog is persisted through local preference writes; repeat/concurrent/save-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Category/type catalog is persisted through local preference writes; repeat/concurrent/save-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Category/type catalog is persisted through local preference writes; repeat/concurrent/save-failure boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16020,15 +16102,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense categories/types are persisted to local preference keys and are loaded after application initialization; restart persistence is applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog categories/types are local preference data and the manager writes no business sync event.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16065,9 +16151,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16080,27 +16168,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16119,9 +16219,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16158,9 +16260,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16173,27 +16277,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16212,9 +16328,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16234,9 +16352,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog create/edit rejects duplicate names; delete removes unused items but archives entries referenced by existing expenses.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16249,9 +16369,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16264,27 +16386,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16303,9 +16437,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16342,9 +16478,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16357,27 +16495,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16396,9 +16546,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16435,9 +16587,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16450,27 +16604,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16489,9 +16655,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }
@@ -16511,9 +16679,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog create/edit rejects duplicate names; delete removes unused items but archives entries referenced by existing expenses.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -16526,9 +16696,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog create/edit/archive changes names/category metadata only.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -16541,27 +16713,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expense category/type identifiers and names are consumed by expense records, forms, filters and reports.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Catalog mutations persist local preference JSON after updating shared category/type state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L392-L520",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -16580,9 +16764,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Catalog maintenance writes local preference keys and does not create an expense business sync record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/expenses/expenses_page_split_03.dart#L177-L218"
+          ],
           "caseIds": []
         }
       }

@@ -166,3 +166,7 @@ Initial source review now covers PUR-001–020. Ten additional applicability cel
 ## 2026-01-08 — EXP financial workflow batch
 
 Source-reviewed EXP-001–009 (drafts, posting, bulk, posted edit/cancel, credit settlement and cash refund), added 48 evidence-backed applicability dispositions, and individually re-reviewed all 13 EXP unknown cells as OPEN pending field-specific evidence thresholds. EXP catalog and output axes continue next.
+
+## 2026-01-08 — EXP print and catalog batch
+
+Reviewed EXP-010–018. Added 62 direct-source applicability decisions for statement/individual PDF output and category/type create/edit/archive preference state. EXP-009 refund was further classified across voucher/cash/restart boundaries. All 13 EXP unknowns remain individually REVIEWED_OPEN; reversal/output semantics remain an owner boundary.
