@@ -17,3 +17,7 @@ All 13 EXP literal unknowns were individually re-reviewed and remain `REVIEWED_O
 
 - **EXP-010 statement print / EXP-011 individual print:** `expenses_page_split_01.dart#L270-L300` and `#L747-L770` route to account-statement or expense PDF generation and PrintService. Date/data boundary, monetary formatting and PDF/OS handoff apply. Repeated/overlapping external print requests apply; business atomicity, reversal, restart and sync are N/A. EXP-010.W and EXP-011.W remain OPEN because physical output completion is external.
 - **EXP-012 parent catalog; EXP-013–018 category/type create/edit/delete/archive:** `expenses_page_split_03.dart#L392-L520` protects used catalog entries by archive, checks duplicate active names and routes categories/types to local preference persistence at `#L177-L218`. No monetary calculation occurs. Catalog values feed expense entry/report paths. Retry/concurrency/failure and restart applicability apply to preference persistence; no business sync event is emitted. Reversal cells remain OPEN/PENDING under OD-010 where the exact same-ID inverse boundary is not established.
+
+## Evidence-field reconciliation
+
+Added per-axis direct evidence for EXP-002 edit validation, EXP-007 cancel persistence/accounting/sync boundary, EXP-008 credit settlement store/cross-module/concurrency/failure boundary, EXP-009 refund authorization and amount entitlement, EXP-010 statement calculation, and EXP-013/014/016/017 expense-catalog validation. No financial result or runtime success is claimed.

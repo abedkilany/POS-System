@@ -267,3 +267,7 @@ Added per-cell source evidence to 18 PRD approvals. Reopened all seven approved 
 ## 2026-01-08 — Accounting evidence reconciliation
 
 Added direct source reasons/evidence for 20 existing ACC decisions across account edit/activation, account roles, period close and single/batch depreciation. Recount remains REQUIRED 3,363 / N/A 967 / PENDING 266; 64 approved classifications still lack a stored reason or evidence list.
+
+## 2026-01-08 — Expense evidence reconciliation
+
+Added 15 direct-evidence rationales for EXP edit/cancel, credit settlement, cash refund, statement calculation and expense catalog boundaries. Recount remains REQUIRED 3,363 / N/A 967 / PENDING 266; 49 approved classifications still need stored reason/evidence fields.
