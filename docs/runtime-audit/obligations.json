@@ -7520,9 +7520,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer persistence rejects a blank name and duplicate normalized active names; input boundary is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7535,9 +7538,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Customer create/edit changes identity/contact fields and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7550,27 +7556,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer UI and Sales quick-customer routes call shared commerce/customer persistence and product/sales flows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Create/update writes customer plus sync change; replay can revisit a shared identity row, so retry applicability is direct.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Name uniqueness and customer indexes are shared mutable state read/updated during save.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer list/index and sync event mutate before awaited customer/sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7589,9 +7607,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer create/update records a customer sync change and saves customer/sync data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         }
       }
@@ -7630,9 +7651,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Customer edit changes identity/contact fields and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7645,27 +7669,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer edit UI calls commerce/customer persistence and updates shared customer projections used by account/sales flows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit persists a customer identity row and sync change; retry applicability is direct.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer name indexes and customer rows are shared state during edit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer list/index and sync event mutate before awaited customer/sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7684,9 +7720,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer edit records a customer update sync change and saves customer/sync data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+          ],
           "caseIds": []
         }
       }
@@ -7706,9 +7745,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete accepts an ID, returns for a missing row and protects the walk-in customer from deletion.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7721,9 +7763,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Customer delete soft-deletes an identity row and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7736,27 +7781,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer UI confirmation calls commerce customer deletion, which mutates customer indexes and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deletion soft-deletes by stable ID; repeating a delete after the first transition is an applicable contract to assess.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete mutates shared customer row/index and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer is soft-deleted/reindexed and sync change recorded before awaited persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7779,9 +7836,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete records a customer delete change and persists customer/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L586-L616",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L5-L69"
+          ],
           "caseIds": []
         }
       }
@@ -7808,9 +7868,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Payment route validates account type, finite positive amount/discount, payment method/cash context and allocation inputs.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7823,9 +7887,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Voucher operation normalizes money, computes unallocated amount, posts AR/discount and optional cash movement; the unallocated route passes an empty allocation list.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7838,27 +7906,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer/account UI calls accounting domain, PaymentVoucherService and accounting/cash ledger persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "A timestamp/device-derived idempotency key is passed to a voucher service that searches by voucher identity inside the transaction; retry behavior is applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Voucher creation and customer/account balances are shared SQLite state, with allocations and cash/accounting effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Receipt, allocations, accounting posting, optional cash movement and compatibility account movement run inside a SQLite transaction, followed by cache/sync refresh.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -7877,9 +7961,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "After voucher persistence the AppStore refreshes account transactions and saves accountTransactions/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         }
       }
@@ -7909,9 +7997,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Allocated payment validates selected invoices, amount against selected total, exchange conversion availability and payment voucher allocation constraints.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L606-L650",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -7924,9 +8016,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Allocation drafts convert voucher currency to invoice currency, cap reference amount to balance due and decrement remaining amount; receipt service posts allocations and accounting effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L606-L650",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -7939,9 +8035,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer invoice selection crosses sales balances, account-payment dialog, accounting domain, voucher, allocation and accounting ledgers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L606-L650",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -7987,9 +8087,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Payment persistence refreshes account transactions and saves sync state after voucher and allocation posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L606-L650",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L18-L157"
+          ],
           "caseIds": []
         }
       }
@@ -8014,9 +8118,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Ledger route is keyed by customer/account type and account ID; the shared sheet filters transaction rows by this scoped identity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8029,9 +8137,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed customer balance aggregates account transactions and formats receivable/credit polarity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8044,9 +8156,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer page opens the shared account ledger projection and accounting balance service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -8102,9 +8218,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement action takes an account identity and a date range bounded by the date-range picker.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8117,9 +8237,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement generation filters transaction rows by the selected date interval and computes monetary statement output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8132,21 +8256,33 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Account ledger action reads accounting transactions, generates account-statement PDF and dispatches platform printing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print dispatch is an external output side effect; replay can produce another statement output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement data is read from shared accounting transactions while print preferences/output are shared across print actions.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -8222,21 +8358,30 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Customer page pages through SQLite customer data, computes accounting balances, builds receivable rows and dispatches customer-receivables PDF output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print dispatch can be repeated and produce duplicate external output.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The route performs paginated reads then reads balances and dispatches print; concurrent account/customer changes can affect the combined report.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -39956,7 +40101,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Customer create/update writes a new sync state; separate customer soft-delete is a different stable ID and no same-ID preimage restore was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+        ]
       },
       {
         "id": "CUS-002.R",
@@ -39965,7 +40117,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Customer update writes a new sync state; no exact same-ID prior customer and sync-state restoration was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L617-L640",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L574"
+        ]
       },
       {
         "id": "CUS-006.R",
@@ -39974,7 +40133,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The bounded observer chain includes deferred projection/cache reads and shared ledger data; same-ID no-write and restore boundaries were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "CUS-006.T",
@@ -39983,7 +40150,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The bounded observer chain includes deferred projection/cache reads and shared ledger data; same-ID no-write and restore boundaries were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "CUS-006.W",
@@ -39992,7 +40167,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The bounded observer chain includes deferred projection/cache reads and shared ledger data; same-ID no-write and restore boundaries were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L180-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "CUS-007.R",
@@ -40001,7 +40184,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The statement path includes projection/ledger reads and external print; no same-ID inverse and no complete app/platform output persistence boundary were evidenced.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CUS-007.T",
@@ -40010,7 +40201,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The statement path includes projection/ledger reads and external print; no same-ID inverse and no complete app/platform output persistence boundary were evidenced.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CUS-007.W",
@@ -40019,7 +40218,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The statement path includes projection/ledger reads and external print; no same-ID inverse and no complete app/platform output persistence boundary were evidenced.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "CUS-008.R",
@@ -40028,7 +40235,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The unpaid-customer report pages customer data and reads accounting balances before external print; same-ID inverse and complete no-write/output boundary were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+        ]
       },
       {
         "id": "CUS-008.T",
@@ -40037,7 +40251,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The unpaid-customer report pages customer data and reads accounting balances before external print; same-ID inverse and complete no-write/output boundary were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+        ]
       },
       {
         "id": "CUS-008.W",
@@ -40046,7 +40267,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The unpaid-customer report pages customer data and reads accounting balances before external print; same-ID inverse and complete no-write/output boundary were not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L25-L130"
+        ]
       },
       {
         "id": "DLV-001.R",

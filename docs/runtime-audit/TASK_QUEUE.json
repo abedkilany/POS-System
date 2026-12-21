@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "bdf47d60a5a0b88f6da05aa9f7cee95db3cdb449",
+  "latestObservedRemoteHead": "76730c5c637e531714da24289ccd53bca20ba3e5",
   "currentPhase": "T01a",
   "items": [
     {
@@ -97,7 +97,12 @@
       "group": "CUS",
       "functions": 8,
       "unknownCells": 11,
-      "status": "READY"
+      "status": "BLOCKED_OWNER_DECISION",
+      "ownerDecision": "OD-004",
+      "applicabilityResolved": 42,
+      "unknownCellsReviewed": 11,
+      "unknownCellsResolved": 0,
+      "note": "Eight customer functions traced; 11 residual cells individually reviewed and remain OPEN. Observer and print persistence boundary evidence remains incomplete."
     },
     {
       "id": "T01A-SUP",

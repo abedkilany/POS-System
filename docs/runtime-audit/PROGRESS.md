@@ -102,3 +102,8 @@ Reviewed six quotation operations through UI, commerce domain and persistence. R
 ## T01A-DLV source and applicability batch
 
 Reviewed all four delivery-note operations through UI, commerce and data owners. Recorded source-backed create/deliver/delete/print applicability. All five literal-unknown cells were individually reviewed and remain `REVIEWED_OPEN` under OD-004. Continue with CUS.
+
+
+## T01A-CUS source and applicability batch
+
+Reviewed customer CRUD, unallocated and invoice-allocated receipts, ledger/balance view, statements and unpaid-account output. The two receipt paths were traced through PaymentVoucherService SQLite transaction, allocation, accounting and optional cash effects. All 11 literal-unknown cells were individually marked `REVIEWED_OPEN`; exact observer/print boundaries are not certified. Continue with SUP.
