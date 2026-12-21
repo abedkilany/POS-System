@@ -3,7 +3,7 @@
   "checkpoint": "SAL-residuals-recorded-next-PUR",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "4e5fa029972e9aed9fceda39d882d6f3d2c9be66",
+  "latestObservedRemoteHead": "dd54dd33bc15aa2641ed8f26d3281ac297d9d028",
   "workCommit": "4e5fa029972e9aed9fceda39d882d6f3d2c9be66",
   "phase": "T01a",
   "nextTask": "T01A-PUR: review purchase operations and unknown cells",
