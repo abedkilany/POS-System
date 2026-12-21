@@ -1,0 +1,20 @@
+# AUX source review notes (T01a, batch 1)
+
+Evidence target: baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. This note covers AUX-001–018 only; remaining AUX IDs are queued separately.
+
+- **AUX-001/003:** maintenance health and business-data integrity checks read SQLite/business state and aggregate checks (`phase10_health_service.dart#L70-L346`). No repair is performed by the read/check route. Health calculations and cross-domain reads apply; execution remains NOT_RUN.
+- **AUX-002:** update check/download/install/cancel have distinct request/download/install routes (`settings_page_update_widgets.dart#L85-L229`). They involve remote release metadata, external package/file output and restart/install state. No request, download, cancel or install was performed.
+- **AUX-004:** snapshot lifecycle conditionally cleans eligible soft-deleted data after snapshot application (`unified_snapshot_lifecycle.dart#L24-L49`). It is a background write; exact retention and restore/reversal scope remains open.
+- **AUX-005/006/007:** assistant question sends a provider request and persists conversation state; start/reopen reads or creates conversation state; PDF/Excel export reads a response/report and invokes external output (`assistant_chat_page_split_02.dart#L101-L550`). Provider output and file delivery are not asserted.
+- **AUX-008:** store account dashboard displays cached/remote account and subscription status (`store_account_dashboard_page.dart#L1-L310`). No account mutation occurs in this view. Actor-specific field visibility, offline/expiry fallback and timing edges remain OPEN in individual unknown records.
+- **AUX-009:** subscriber edit/delete/password-reset are separate platform-admin actions in the subscribers page (`admin_subscribers_page_split_01.dart#L122-L479`). No platform request or mutation was made.
+- **AUX-010–012:** startup initialization, automatic sync and automatic backup are separate lifecycle hooks (`app_split_01.dart#L96-L168`, `unified_auto_sync_controller.dart#L373-L425`, local/Drive backup services). Startup migrations, background transport and due-backup conditions remain non-executed.
+- **AUX-013/014:** checkpoint creation writes and verifies a local recovery artifact; verification reads the latest backup and records verification/audit status (`disaster_recovery_service_io.dart#L82-L160`). No backup was created or verified.
+- **AUX-015:** product-cost repair reads inventory/cost closure, may repair batches, rebuild product costs, post revaluation and reconcile inventory accounts (`product_cost_repair_service.dart#L47-L230`). This affects inventory valuation and accounting. All resulting arithmetic, transaction outcomes and recovery semantics remain unexecuted.
+- **AUX-016:** recovery readiness displays checks and status from maintenance services (`maintenance_page_split_02.dart#L209-L260`); it is a bounded observer.
+- **AUX-017:** diagnostic report export builds an external report artifact (`maintenance_page_split_02.dart#L389-L423`). AUX-017.R was resolved N/A because no business state is mutated by the route; file delivery remains outside evidence.
+- **AUX-018:** Cash Phase 7 migration is explicitly confirmed in maintenance and calls migration service (`maintenance_page_split_02.dart#L428-L453`, `maintenance_service.dart#L115-L180`). It creates/reconciles cash/payment/journal-related rows; migration calculation, persistence and failure boundaries apply. No migration was run.
+
+## Individual historical unknown review
+
+AUX-001.G, AUX-008.D/G/I/R/T/W, AUX-010.R/T, AUX-004.R, AUX-005.R, AUX-013.R, AUX-015.D/I/R/T/W and AUX-018.D/I/R/T/W were individually reviewed and remain OPEN with cell-level findings/evidence in `obligations.json`. AUX-001.R, AUX-003.R and AUX-017.R were resolved N/A from their bounded check/read/output routes. No health check, update, assistant request, account query, startup, sync, backup, cost repair or cash migration was executed.

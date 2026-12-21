@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SYS-source-review-complete",
+  "checkpoint": "AUX-maintenance-assistant-batch-1",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "daa351b65214ef71d7d5339ab94be97e5c2625fe",
-  "workCommit": "daa351b65214ef71d7d5339ab94be97e5c2625fe",
+  "latestObservedRemoteHead": "52f5f45833ae3bac997be4a8ed19d5e92a3c08bf",
+  "workCommit": "52f5f45833ae3bac997be4a8ed19d5e92a3c08bf",
   "phase": "T01a",
-  "nextTask": "T01A-AUX: review auxiliary operations and remaining unknown cells",
+  "nextTask": "T01A-AUX: review AUX-019–044 assistant, subscriber, sync, update and diagnostics routes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -54,31 +54,31 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 320 unknown cells open; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 317 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SYS",
-    "functionsInGroup": 44,
-    "functionsSourceReviewed": 44,
-    "unknownCellsInGroup": 40,
-    "unknownCellsReviewed": 40,
-    "unknownCellsResolved": 0,
-    "dispositionsCertified": 287,
-    "pendingApplicability": 45,
-    "ownerDecision": "OD-014; OD-015; OD-016; OD-017",
-    "note": "All system source routes reviewed; residuals remain. No database, external account, device admin, sync, backup or reset action executed."
+    "id": "T01A-AUX-001-018",
+    "functionsInGroup": 18,
+    "functionsSourceReviewed": 18,
+    "unknownCellsInGroup": 25,
+    "unknownCellsReviewed": 25,
+    "unknownCellsResolved": 3,
+    "dispositionsCertified": 136,
+    "pendingApplicability": 10,
+    "ownerDecision": "OD-018",
+    "note": "22 unknowns remain open; no update, assistant, startup, backup, repair, or migration action invoked."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3076,
-      "N/A": 646,
-      "PENDING": 874
+      "REQUIRED": 3151,
+      "N/A": 707,
+      "PENDING": 738
     },
     "unknownCells": {
-      "OPEN": 320,
+      "OPEN": 317,
       "RESOLVED_PARTIAL": 1,
-      "RESOLVED": 10
+      "RESOLVED": 13
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,

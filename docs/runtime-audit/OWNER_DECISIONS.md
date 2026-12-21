@@ -144,3 +144,9 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** SYS-027.R, SYS-028.R, SYS-029.R, SYS-030.R, SYS-031.R, SYS-032.R, SYS-033.R, SYS-041.R and SYS-042.R.
 - **Evidence:** `SYS_SOURCE_REVIEW.md` traces local backup scheduling/file generation, Drive configuration/auth/connect/disconnect/upload/download, credential import and clipboard link output. These have different persistence owners (local settings, secrets, filesystem, Drive, clipboard).
 - **Decision needed:** define whether reversal means restoring local settings/credentials, deleting generated artifacts, undoing an external Drive artifact, or restoring business data. Source does not prove these consequences were undone. No credential, Drive, file or clipboard operation was performed.
+
+## OD-018 — Cost repair and cash migration recovery evidence
+
+- **Open cells:** AUX-015.R and AUX-018.R (plus the cost-repair residual dimensions AUX-015.D/I/T/W and migration residuals AUX-018.D/I/T/W).
+- **Evidence:** `AUX_SOURCE_REVIEW.md` traces product-cost repair through batch repair, product cost rebuild, inventory-account reconciliation and possible revaluation journals; Cash Phase 7 is a confirmed maintenance migration creating/reconciling cash/payment/journal-related state. No operation was run.
+- **Decision needed:** approve the intended repair/migration acceptance data and whether rollback, repeat execution, or compensating recovery is required before classifying R. The source identifies implementation steps but cannot invent the expected business result or allowed migration recovery policy.

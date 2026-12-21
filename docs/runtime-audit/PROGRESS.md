@@ -206,3 +206,7 @@ Reviewed SYS-013–026, SYS-040 and SYS-043–044 (pairing, sync/test, automatic
 ## 2026-01-08 — SYS backup and Drive batch
 
 Reviewed SYS-027–033 and SYS-041–042: local backup scheduling/create, Drive scheduling/connect/disconnect/upload/download, credential configuration import and folder-link copy. Added 59 source applicability dispositions. Nine historical R cells remain OPEN under OD-017 due distinct local settings, secret, file, remote Drive and clipboard boundaries. No file or external account action was performed. SYS source coverage is now 44/44 functions; some applicability and 40 unknown cells still prevent group/phase closure. Recount: REQUIRED 3,076, N/A 646, PENDING 874; OPEN unknowns 320.
+
+## 2026-01-08 — AUX maintenance, assistant, startup and account batch 1
+
+Reviewed AUX-001–018: health/integrity checks, updater, snapshot cleanup, assistant question/conversation/export, account view, subscriber parent, startup, automatic sync/backup, recovery checkpoint/verification, product-cost repair, readiness, diagnostic export and Cash Phase 7 migration. Added 136 applicability dispositions. Individually reviewed 25 residual cells: AUX-001.R, AUX-003.R and AUX-017.R resolved N/A from read/check/output-only source; 22 remain OPEN with per-cell findings. Product-cost repair and Cash Phase 7 expected results/recovery remain an owner decision under OD-018. Recount: REQUIRED 3,151, N/A 707, PENDING 738; OPEN unknowns 317. AUX continues (18/83 functions); no operation was run.

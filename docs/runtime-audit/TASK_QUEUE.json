@@ -311,7 +311,13 @@
       "group": "AUX",
       "functions": 83,
       "unknownCells": 145,
-      "status": "READY"
+      "status": "IN_PROGRESS",
+      "functionsSourceReviewed": 18,
+      "unknownCellsReviewed": 25,
+      "unknownCellsResolved": 3,
+      "applicabilityResolved": 136,
+      "ownerDecision": "OD-018",
+      "note": "AUX-001–018 source-reviewed; 136 applicability dispositions. Three read/check/output R cells resolved N/A, 22 residual cells individually reviewed OPEN. Continue remaining AUX groups."
     },
     {
       "id": "T01A-CLOSURE",

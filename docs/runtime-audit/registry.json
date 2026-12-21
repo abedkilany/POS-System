@@ -16,7 +16,7 @@
   },
   "provisionalIndependentCount": 358,
   "unknownEvidence": {
-    "count": 320,
+    "count": 317,
     "vector": [
       0,
       7,
@@ -25,7 +25,7 @@
       52,
       0,
       6,
-      211
+      208
     ],
     "fields": [
       "E",
@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, and four RPT read/output-only R cells resolved N/A; all 40 SYS unknowns remain OPEN; 320 cells remain OPEN",
+    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, four RPT read/output-only R cells, and three AUX read/output-only R cells resolved N/A; 317 cells remain OPEN",
     "previousReportedVector": [
       0,
       7,
@@ -5876,8 +5876,7 @@
       "class": "U",
       "description": "Run health check; Maintenance",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart#L70-L119"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "g????g??",
@@ -5898,8 +5897,7 @@
       "class": "P",
       "description": "Check/download application update; Maintenance / Settings; Parent → AUX-031–035",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L229"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -5919,8 +5917,7 @@
       "class": "B",
       "description": "Verify local business data integrity; Maintenance (verify entry); Business data integrity check called by maintenance health and conditional snapshot lifecycle; not an independent button.",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart#L86-L110",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart#L257-L346"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppp??gp?",
@@ -5940,8 +5937,7 @@
       "class": "B",
       "description": "Cleanup soft-deleted records; Maintenance (verify entry); Conditional cleanup on snapshot application; no independent manual button established.",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_snapshot_lifecycle.dart#L24-L49",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_snapshot_lifecycle.dart#L24-L49"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppp??pp?",
@@ -5957,10 +5953,7 @@
       "class": "U",
       "description": "Ask assistant business question; Assistant",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L307",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L419"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppplpgp?",
@@ -5983,8 +5976,7 @@
       "class": "P",
       "description": "Start/reopen assistant conversation; Assistant; Parent → AUX-045/046",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L101-L245"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -6001,8 +5993,7 @@
       "class": "P",
       "description": "Export assistant report PDF/Excel; Assistant; Parent → AUX-050/051",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L550"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -6019,8 +6010,7 @@
       "class": "U",
       "description": "View store account information; Account",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L1-L310"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "g????g??",
@@ -6036,8 +6026,7 @@
       "class": "P",
       "description": "Manage subscribers; Platform admin (outside first business simulation); Parent → AUX-021/022/023/028",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L23-L25",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L479"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -6056,8 +6045,7 @@
       "class": "B",
       "description": "Initialize application/store on startup; Startup (background); Migration/hydration substeps need trigger inventory.",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L95-L116",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L96-L125"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppl?pp?",
@@ -6075,8 +6063,7 @@
       "class": "P",
       "description": "Automatic sync; Background; Parent → AUX-024/025",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L125-L137",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L425"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -6094,8 +6081,7 @@
       "class": "P",
       "description": "Automatic local/Drive backup; Background; Parent → AUX-026/027",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L166",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
@@ -6112,10 +6098,7 @@
       "class": "U",
       "description": "Create recovery checkpoint; maintenance/maintenance_page_split_02.dart#L34-L42",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L42",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L102",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/disaster_recovery_service_io.dart#L82-L117"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
@@ -6132,10 +6115,7 @@
       "class": "U",
       "description": "Verify latest recovery backup; maintenance/maintenance_page_split_02.dart#L62-L70",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L62-L70",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L102",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/disaster_recovery_service_io.dart#L118-L160"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
@@ -6151,10 +6131,7 @@
       "class": "U",
       "description": "Repair product costs (maintenance only); maintenance/maintenance_page_split_02.dart#L101-L126",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L101-L126",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L102",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/product_cost_repair_service.dart#L47-L230"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
@@ -6170,10 +6147,7 @@
       "class": "U",
       "description": "View recovery readiness; maintenance/maintenance_page_split_02.dart#L209",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L209",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L102",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L209-L260"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
@@ -6189,8 +6163,7 @@
       "class": "U",
       "description": "Export diagnostics report; maintenance/maintenance_page_split_02.dart#L389",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L389",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L389-L423"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
@@ -6206,10 +6179,7 @@
       "class": "U",
       "description": "Run Cash Phase 7 maintenance migration; maintenance/maintenance_page_split_02.dart#L428-L453",
       "sourceLinks": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L428-L453",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L34-L102",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_service.dart#L115-L180"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
