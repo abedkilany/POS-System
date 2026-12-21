@@ -312,12 +312,12 @@
       "functions": 83,
       "unknownCells": 145,
       "status": "IN_PROGRESS",
-      "functionsSourceReviewed": 44,
-      "unknownCellsReviewed": 72,
-      "unknownCellsResolved": 15,
-      "applicabilityResolved": 308,
+      "functionsSourceReviewed": 60,
+      "unknownCellsReviewed": 113,
+      "unknownCellsResolved": 21,
+      "applicabilityResolved": 398,
       "ownerDecision": "OD-018; OD-019",
-      "note": "AUX-001–044 reviewed; 308 applicability dispositions. 72/145 unknowns reviewed, 15 resolved, 57 remain open in reviewed cells. Continue AUX-045–083."
+      "note": "AUX-001–060 reviewed; 398 applicability dispositions. 113/145 unknowns reviewed, 21 resolved. Continue AUX-061–083."
     },
     {
       "id": "T01A-CLOSURE",

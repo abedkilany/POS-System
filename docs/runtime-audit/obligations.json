@@ -37931,9 +37931,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -37946,9 +37948,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -37961,9 +37965,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38009,9 +38015,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+          ],
           "caseIds": []
         }
       }
@@ -38031,9 +38039,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38046,9 +38056,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38061,9 +38073,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38109,9 +38123,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+          ],
           "caseIds": []
         }
       }
@@ -38131,9 +38147,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38146,9 +38164,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38161,9 +38181,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38209,9 +38231,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+          ],
           "caseIds": []
         }
       }
@@ -38231,9 +38255,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38246,9 +38272,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38261,9 +38289,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38309,9 +38339,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+          ],
           "caseIds": []
         }
       }
@@ -38331,9 +38363,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L418"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38346,9 +38380,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L418"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38361,9 +38397,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L418"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38409,9 +38447,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L418"
+          ],
           "caseIds": []
         }
       }
@@ -38431,9 +38471,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38446,9 +38488,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit calculation behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38461,33 +38505,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business retry idempotency effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business concurrency effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business failure atomicity effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -38500,9 +38554,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+          ],
           "caseIds": []
         }
       }
@@ -38522,9 +38578,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38537,9 +38595,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit calculation behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38552,33 +38612,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business retry idempotency effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business concurrency effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business failure atomicity effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -38591,9 +38661,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+          ],
           "caseIds": []
         }
       }
@@ -38616,9 +38688,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38631,9 +38705,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38646,9 +38722,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38679,9 +38757,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -38694,9 +38774,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+          ],
           "caseIds": []
         }
       }
@@ -38719,9 +38801,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38734,9 +38818,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38749,9 +38835,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38797,9 +38885,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+          ],
           "caseIds": []
         }
       }
@@ -38822,9 +38912,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38837,9 +38929,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38852,9 +38946,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -38900,9 +38996,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+          ],
           "caseIds": []
         }
       }
@@ -38922,9 +39020,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -38937,9 +39037,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -38952,45 +39054,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit retry idempotency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit concurrency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business failure atomicity effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business restart effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+          ],
           "caseIds": []
         }
       }
@@ -39010,9 +39126,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39024,9 +39142,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39039,33 +39159,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit retry idempotency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit concurrency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business failure atomicity effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -39078,9 +39208,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+          ],
           "caseIds": []
         }
       }
@@ -39100,9 +39232,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39114,9 +39248,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39129,45 +39265,59 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business cross module effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit retry idempotency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit concurrency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business failure atomicity effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business restart effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+          ],
           "caseIds": []
         }
       }
@@ -39187,9 +39337,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39201,9 +39353,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39216,33 +39370,43 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit retry idempotency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit concurrency behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit failure atomicity behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business reversal effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -39255,9 +39419,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business sync effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+          ],
           "caseIds": []
         }
       }
@@ -39279,9 +39445,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sync_apply_queue_recovery.dart#L224-L260"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39293,9 +39461,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sync_apply_queue_recovery.dart#L224-L260"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39308,9 +39478,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sync_apply_queue_recovery.dart#L224-L260"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -39357,9 +39529,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit sync behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sync_apply_queue_recovery.dart#L224-L260"
+          ],
           "caseIds": []
         }
       }
@@ -39379,9 +39553,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit invalid boundary behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_outbox.dart#L184-L240"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -39393,9 +39569,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded assistant export/observer/refresh/lifecycle route has no durable business calculation effect in this operation. External provider, clipboard, file or UI completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_outbox.dart#L184-L240"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -39408,9 +39586,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: the cited assistant/background/lifecycle route has an explicit cross module behavior in scope. Applicability only; no provider, persistence, lifecycle or sync result was executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_outbox.dart#L184-L240"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41753,7 +41933,7 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 305,
+    "count": 299,
     "enumeratedVector": [
       0,
       7,
@@ -41762,7 +41942,7 @@
       52,
       0,
       6,
-      196
+      190
     ],
     "reportedVector": [
       0,
@@ -41772,11 +41952,11 @@
       52,
       0,
       6,
-      196
+      190
     ],
     "groups": {
       "ACC": 12,
-      "AUX": 130,
+      "AUX": 124,
       "BAR": 11,
       "CSH": 11,
       "CUS": 11,
@@ -42939,7 +43119,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+        ],
+        "reviewFinding": "Individually reviewed AUX-045.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-045.T",
@@ -42948,7 +43133,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L193-L204"
+        ],
+        "reviewFinding": "Individually reviewed AUX-045.T: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-046.R",
@@ -42957,7 +43147,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+        ],
+        "reviewFinding": "Individually reviewed AUX-046.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-046.T",
@@ -42966,7 +43161,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L205-L245"
+        ],
+        "reviewFinding": "Individually reviewed AUX-046.T: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-047.R",
@@ -42975,7 +43175,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+        ],
+        "reviewFinding": "Individually reviewed AUX-047.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-047.T",
@@ -42984,7 +43189,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144"
+        ],
+        "reviewFinding": "Individually reviewed AUX-047.T: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-048.R",
@@ -42993,7 +43203,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-048.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-048.T",
@@ -43002,7 +43217,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L114-L150"
+        ],
+        "reviewFinding": "Individually reviewed AUX-048.T: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-049.R",
@@ -43011,16 +43231,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L418"
+        ],
+        "reviewFinding": "Individually reviewed AUX-049.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-050.R",
         "functionId": "AUX-050",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+        ]
       },
       {
         "id": "AUX-050.T",
@@ -43029,7 +43257,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+        ],
+        "reviewFinding": "Individually reviewed AUX-050.T: the source route is a assistant report export; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-050.W",
@@ -43038,16 +43271,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L497"
+        ],
+        "reviewFinding": "Individually reviewed AUX-050.W: the source route is a assistant report export; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-051.R",
         "functionId": "AUX-051",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+        ]
       },
       {
         "id": "AUX-051.T",
@@ -43056,7 +43297,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+        ],
+        "reviewFinding": "Individually reviewed AUX-051.T: the source route is a assistant report export; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-051.W",
@@ -43065,16 +43311,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520"
+        ],
+        "reviewFinding": "Individually reviewed AUX-051.W: the source route is a assistant report export; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-052.R",
         "functionId": "AUX-052",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+        ]
       },
       {
         "id": "AUX-052.T",
@@ -43083,7 +43337,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253"
+        ],
+        "reviewFinding": "Individually reviewed AUX-052.T: the source route is a provider model refresh or settings mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-053.R",
@@ -43092,7 +43351,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+        ],
+        "reviewFinding": "Individually reviewed AUX-053.R: the source route is a provider model refresh or settings mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-053.T",
@@ -43101,7 +43365,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275"
+        ],
+        "reviewFinding": "Individually reviewed AUX-053.T: the source route is a provider model refresh or settings mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-054.R",
@@ -43110,7 +43379,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+        ],
+        "reviewFinding": "Individually reviewed AUX-054.R: the source route is a provider model refresh or settings mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-054.T",
@@ -43119,7 +43393,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L300"
+        ],
+        "reviewFinding": "Individually reviewed AUX-054.T: the source route is a provider model refresh or settings mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.D",
@@ -43128,7 +43407,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.D: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.G",
@@ -43137,7 +43421,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.G: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.I",
@@ -43146,7 +43435,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.I: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.R",
@@ -43155,7 +43449,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.R: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.T",
@@ -43164,7 +43463,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.T: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-055.W",
@@ -43173,7 +43477,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L172-L210"
+        ],
+        "reviewFinding": "Individually reviewed AUX-055.W: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-056.I",
@@ -43182,16 +43491,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ],
+        "reviewFinding": "Individually reviewed AUX-056.I: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-056.R",
         "functionId": "AUX-056",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ]
       },
       {
         "id": "AUX-056.T",
@@ -43200,7 +43517,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ],
+        "reviewFinding": "Individually reviewed AUX-056.T: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-056.W",
@@ -43209,7 +43531,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L85-L143"
+        ],
+        "reviewFinding": "Individually reviewed AUX-056.W: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-057.I",
@@ -43218,16 +43545,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+        ],
+        "reviewFinding": "Individually reviewed AUX-057.I: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-057.R",
         "functionId": "AUX-057",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+        ]
       },
       {
         "id": "AUX-057.T",
@@ -43236,7 +43571,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+        ],
+        "reviewFinding": "Individually reviewed AUX-057.T: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-057.W",
@@ -43245,7 +43585,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync.dart#L105-L107"
+        ],
+        "reviewFinding": "Individually reviewed AUX-057.W: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-058.I",
@@ -43254,16 +43599,24 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+        ],
+        "reviewFinding": "Individually reviewed AUX-058.I: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-058.R",
         "functionId": "AUX-058",
         "field": "R",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "N/A: the bounded export/model-refresh/update-check/status/close route does not mutate business state to reverse. This does not assert provider or OS action completion.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+        ]
       },
       {
         "id": "AUX-058.T",
@@ -43272,7 +43625,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+        ],
+        "reviewFinding": "Individually reviewed AUX-058.T: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-058.W",
@@ -43281,7 +43639,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L262-L304"
+        ],
+        "reviewFinding": "Individually reviewed AUX-058.W: the source route is a store refresh or periodic/startup lifecycle route; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-059.R",
@@ -43290,7 +43653,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sync_apply_queue_recovery.dart#L224-L260"
+        ],
+        "reviewFinding": "Individually reviewed AUX-059.R: the source route is a sync queue recovery/accounting outbox mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-060.R",
@@ -43299,7 +43667,12 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847602720",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_outbox.dart#L184-L240"
+        ],
+        "reviewFinding": "Individually reviewed AUX-060.R: the source route is a sync queue recovery/accounting outbox mutation; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics."
       },
       {
         "id": "AUX-061.R",
@@ -46063,7 +46436,7 @@
       },
       "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
       "resolutionOverlayCount": 1,
-      "currentOpenCount": 305,
+      "currentOpenCount": 299,
       "currentOpenVector": [
         0,
         7,
@@ -46072,9 +46445,9 @@
         52,
         0,
         6,
-        196
+        190
       ],
-      "resolvedSinceBaseline": 27
+      "resolvedSinceBaseline": 33
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."

@@ -31,3 +31,13 @@ AUX-001.G, AUX-008.D/G/I/R/T/W, AUX-010.R/T, AUX-004.R, AUX-005.R, AUX-013.R, AU
 - **AUX-043/044:** startup timing report copy and save are output paths (`diagnostics_page.dart#L489-L499`). Neither changes business state; clipboard/file output was not invoked.
 
 Forty-seven historical residual cells in this slice were individually reviewed. AUX-028.R, AUX-031/032/033/035/036/037/038/039/042/043/044.R were resolved N/A from bounded view/check/download/copy routes (12 cells); provider, attachment, subscriber, sync/backup, supplier trace, update install and diagnostic log-delete reversibility cells remain OPEN with per-cell findings. No external service, sync, backup, update or diagnostics action was exercised.
+
+## AUX-045–060 — assistant history and shell lifecycle batch
+
+- **AUX-045–049:** start/reopen, rename/delete saved conversation and retry exchange map to distinct conversation-history methods and UI actions (`assistant_chat_page_split_02.dart#L193-L418`, `assistant_chat_history_dialog.dart#L100-L150`). Retry reuses an exchange ID; persistence/replay and failure boundaries apply. No conversation was created or modified.
+- **AUX-050/051:** assistant report PDF/Excel routes build export content and invoke file/report output (`assistant_chat_page_split_02.dart#L471-L520`). Numerical/content assertions remain unverified; output completion is not inferred.
+- **AUX-052–054:** provider model refresh, API-key removal and business-data sharing consent are distinct settings operations (`assistant_provider_settings_page.dart#L204-L300`). Remote model-list request and local setting/secret writes were not exercised.
+- **AUX-055–058:** shell refresh, automatic update check, periodic host status refresh and graceful shutdown are separately triggered (`app_split_02.dart#L172-L210`, `settings_page_update_widgets.dart#L85-L143`, `settings_page_sync.dart#L105-L107`, `app_split_01.dart#L262-L304`). Shutdown drains runtime/storage work before SQLite close; app lifecycle was not invoked.
+- **AUX-059/060:** stale sync-queue recovery and accounting mutation outbox recovery are distinct background persistence paths (`app_store_sync_apply_queue_recovery.dart#L224-L260`, `app_store_persistence_sync_core_outbox.dart#L184-L240`). They can alter queue state; no queue processing was triggered.
+
+Forty-one unknown cells in this batch were individually reviewed. Six read/output-only R cells (AUX-050.R, AUX-051.R, AUX-052.R, AUX-056.R, AUX-057.R and AUX-058.R) were resolved N/A; other cells remain OPEN with individual findings. Provider settings, conversation history, shutdown and sync queue changes were not exercised.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "AUX-assistant-sync-update-batch-2",
+  "checkpoint": "AUX-assistant-shell-lifecycle-batch-3",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "0301d196a0b5856dfc4a662ab4fbed76da55b0cc",
-  "workCommit": "0301d196a0b5856dfc4a662ab4fbed76da55b0cc",
+  "latestObservedRemoteHead": "ce337ba3872016ddcf38913fafd38b1e182cde17",
+  "workCommit": "ce337ba3872016ddcf38913fafd38b1e182cde17",
   "phase": "T01a",
-  "nextTask": "T01A-AUX: review AUX-045–083 remaining assistant/background/store and timing operations",
+  "nextTask": "T01A-AUX: review AUX-061–083 startup migration, sync recovery, and cache routes",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -54,35 +54,35 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 305 unknown cells open; execution not assessed",
+  "staticValidation": "STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 299 unknown cells open; execution not assessed",
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-AUX-019-044",
-    "functionsInGroup": 26,
-    "functionsSourceReviewed": 26,
-    "cumulativeFunctionsSourceReviewed": 44,
-    "unknownCellsInGroup": 47,
-    "unknownCellsReviewed": 47,
-    "unknownCellsResolved": 12,
-    "cumulativeUnknownCellsReviewed": 72,
-    "cumulativeUnknownCellsResolved": 15,
-    "dispositionsCertified": 172,
-    "cumulativeDispositionsCertified": 308,
-    "pendingApplicability": 14,
+    "id": "T01A-AUX-045-060",
+    "functionsInGroup": 16,
+    "functionsSourceReviewed": 16,
+    "cumulativeFunctionsSourceReviewed": 60,
+    "unknownCellsInGroup": 41,
+    "unknownCellsReviewed": 41,
+    "unknownCellsResolved": 6,
+    "cumulativeUnknownCellsReviewed": 113,
+    "cumulativeUnknownCellsResolved": 21,
+    "dispositionsCertified": 90,
+    "cumulativeDispositionsCertified": 398,
+    "pendingApplicability": 9,
     "ownerDecision": "OD-019",
-    "note": "Per-cell open T/W/W fields retained where trigger or artifact writes exist; no service action executed."
+    "note": "No assistant/provider/account, update, app close or sync queue action invoked."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3212,
-      "N/A": 818,
-      "PENDING": 566
+      "REQUIRED": 3247,
+      "N/A": 873,
+      "PENDING": 476
     },
     "unknownCells": {
-      "OPEN": 305,
+      "OPEN": 299,
       "RESOLVED_PARTIAL": 1,
-      "RESOLVED": 26
+      "RESOLVED": 32
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,
