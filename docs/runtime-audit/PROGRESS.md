@@ -259,3 +259,7 @@ Added individual REVIEWED_OPEN findings and code/comment citations to 58 previou
 ## 2026-01-08 — Approved classification evidence reconciliation 1
 
 Added per-axis reason and direct source links to 19 previously approved SEC/BAR/CUS/SUP/CSH cells that lacked evidence fields. No dispositions were changed. Independent audit now finds 103 approved classifications still missing a stored reason or evidence list; those will be traced before closure. Pending applicability remains 259; all 298 OPEN unknown cells now have individual review fields.
+
+## 2026-01-08 — Product/catalog evidence and scope reconciliation
+
+Added per-cell source evidence to 18 PRD approvals. Reopened all seven approved applicability axes on PRD-009 because the indexed brand replace/delete function does not match the traced category/unit handler. Recount: REQUIRED 3,363, N/A 967, PENDING 266; 84 approved classifications still lack stored reason/evidence fields. All 298 open unknown cells remain individually reviewed.

@@ -58,3 +58,7 @@ Resolved PRD-009 calculation N/A from brand metadata/archive paths. PRD-022 purc
 ## PRD pricing sync applicability residual
 
 PRD-013–017 write product price/history/override records through the catalog pricing service. Their respective source paths, the `products_customers_suppliers` unified snapshot collections, and Direct snapshot application flow establish sync applicability, so all five sync slots are REQUIRED. This does not claim successful transport, merge safety or conflict behavior. PRD-009 remains a source-index scope mismatch under OD-003.
+
+## Evidence reconciliation and scope gate
+
+Added cell-level reasons and exact source evidence to 18 approved PRD cells across category/brand/unit edits, supplier pricing, cost/price history, quick-grid storage and CSV draft import. PRD-009 remains a brand-replace/delete index mismatch: all seven previously approved applicability statuses for that F-ID were returned to PENDING because the traced handler only supports category/unit and cannot substantiate the indexed brand operation. This raises the global pending count and is intentional until the owner resolves the registry scope.

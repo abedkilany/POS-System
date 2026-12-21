@@ -4599,8 +4599,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Category update requires catalog permission and rejects blank/duplicate normalized names before updating the category.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L300"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-EDIT"
           ]
@@ -4634,8 +4636,10 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Category rename propagates changed category references into product records and records catalog/product sync changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L300"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-EDIT"
           ]
@@ -4920,8 +4924,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Brand update requires catalog permission and rejects blank/duplicate normalized names before updating the brand.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L300"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-EDIT"
           ]
@@ -4955,8 +4961,10 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Brand rename propagates changed brand references into product records and records catalog/product sync changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L300"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-EDIT"
           ]
@@ -5014,49 +5022,33 @@
       "functionId": "PRD-009",
       "axes": {
         "normal": {
-          "applicability": "REQUIRED",
-          "reason": "Every indexed operation, component, alias, or trigger needs a baseline successful or observable path. Components and aliases are exercised through their documented parent route where no standalone route exists.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
-          ],
-          "caseIds": [
-            "AUD-PRD-BRAND-DELETE",
-            "AUD-PRD-CATALOG-UI"
-          ]
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
+          "caseIds": []
         },
         "invalid_boundary": {
-          "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
+          "applicability": "PENDING",
+          "reason": null,
           "evidence": [],
-          "caseIds": [
-            "AUD-PRD-BRAND-DELETE",
-            "AUD-PRD-CATALOG-UI"
-          ]
+          "caseIds": []
         },
         "permissions": {
-          "applicability": "REQUIRED",
-          "reason": "The catalog replace/delete action is gated by canManageProducts in the Products page.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577"
-          ],
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
           "caseIds": []
         },
         "calculation": {
-          "applicability": "N/A",
-          "reason": "Brand replacement/deletion is catalog metadata reassignment/archive and has no price/quantity/valuation formula in the bounded domain operation.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L360-L500"
-          ],
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
           "caseIds": []
         },
         "physical_reads_writes": {
-          "applicability": "REQUIRED",
-          "reason": "This indexed operation has a source-backed store, filesystem, platform, network, or diagnostic data path. Physical read/write tracing applies even when the expected result is no mutation; exact tables, columns, and external side effects remain mapped for later verification.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
-          ],
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
           "caseIds": []
         },
         "cross_module": {
@@ -5090,20 +5082,15 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "REQUIRED",
-          "reason": "This operation changes durable business, identity, settings, sync, backup, update, or external artifact state. A process/application restart is an applicable persistence checkpoint; exact value survival remains for later verification.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-            "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
-          ],
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
           "caseIds": []
         },
         "sync": {
-          "applicability": "REQUIRED",
-          "reason": "The bounded write path records product/catalog/supplier-price state for synchronization and persists sync state with the changed business rows. This establishes sync-axis applicability only; no sync outcome or coverage is inferred.",
-          "evidence": [
-            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
-          ],
+          "applicability": "PENDING",
+          "reason": null,
+          "evidence": [],
           "caseIds": []
         }
       }
@@ -5270,8 +5257,10 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Unit rename propagates product unit references and saves the unit/product/sync state together at the AppStore boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L300"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-EDIT"
           ]
@@ -5342,8 +5331,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Replacement/delete accepts only category or unit, refuses removal of the final active item, validates item/replacement identity and refuses a missing replacement when products use the item.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-DELETE"
           ]
@@ -5376,8 +5367,10 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Replacement/delete updates matching product references before soft-deleting the catalog item and records product/catalog synchronization changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-DELETE"
           ]
@@ -5400,8 +5393,10 @@
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Replacement/delete changes in-memory product/catalog rows and records several sync changes before awaiting the dirty-state save; partial-write/notification failure boundaries are applicable and no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": [
             "AUD-PRD-CATALOG-DELETE"
           ]
@@ -6131,8 +6126,11 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Product cost snapshot reads current and component cost records and may query/persist snapshot-derived state through the pricing-costing domain; data-store reads apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L4-L28",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L166-L230"
+          ],
           "caseIds": [
             "AUD-PRD-COST-SNAPSHOT"
           ]
@@ -6214,8 +6212,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier-price save requires product and supplier IDs, rejects negative cost, normalizes currency, and resolves duplicate product/supplier entries before persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L300"
+          ],
           "caseIds": [
             "AUD-PRD-SUPPLIER-PRICE-VALIDATION"
           ]
@@ -6231,8 +6231,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier price carries a numeric unit cost and optional minimum quantity/lead-time values; cost history compares prior/new price and caps retained history, so numeric boundary/calculation coverage applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L300"
+          ],
           "caseIds": [
             "AUD-PRD-SUPPLIER-PRICE"
           ]
@@ -6248,8 +6250,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier-price save links a product ID to a supplier ID and persists supplier-specific cost/history state consumed by product purchase insights.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L365",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": [
             "AUD-PRD-SUPPLIER-PRICE",
             "AUD-PRD-PURCHASE-PRICE-PROMPT"
@@ -6346,8 +6351,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier-price deletion soft-deletes matched rows and records the change for persistence/synchronization; store writes apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L300-L365"
+          ],
           "caseIds": [
             "AUD-PRD-SUPPLIER-PRICE"
           ]
@@ -6442,24 +6449,30 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The history view returns supplier-price history; comparison selects the latest row per supplier and sorts by unit cost. Numeric comparison/sort behavior applies; no computed accounting amount is inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": [
             "AUD-PRD-PURCHASE-INSIGHTS"
           ]
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The indexed insight reads purchase/supplier price history from the AppStore-owned history/cache state; read-path tracing applies even though it does not mutate business rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L1-L145"
+          ],
           "caseIds": [
             "AUD-PRD-PURCHASE-INSIGHTS"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The read combines product identity with supplier-specific purchase-price history and returns latest prices by supplier.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_purchase_insights.dart#L111-L145"
+          ],
           "caseIds": [
             "AUD-PRD-PURCHASE-INSIGHTS"
           ]
@@ -6659,8 +6672,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Quick-grid insertion reads the stored page preference and writes updated product slot data through LocalDatabaseService.setString.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L678"
+          ],
           "caseIds": [
             "AUD-PRD-QUICK-GRID"
           ]
@@ -6738,8 +6753,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "CSV import parses each input row into supplier-price draft fields and has malformed/empty row, numeric amount and selection boundaries before the later save.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453"
+          ],
           "caseIds": [
             "AUD-PRD-CSV-IMPORT"
           ]

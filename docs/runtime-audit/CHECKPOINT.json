@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-approved-classification-evidence-reconciliation-1",
+  "checkpoint": "T01A-product-catalog-evidence-reconciliation",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "4be291e9b72d8f2d68e2c1b497e8c9d98a475a79",
-  "workCommit": "4be291e9b72d8f2d68e2c1b497e8c9d98a475a79",
+  "latestObservedRemoteHead": "71460af1fc65f2464d8c5dab882a1ff0e21227c3",
+  "workCommit": "71460af1fc65f2464d8c5dab882a1ff0e21227c3",
   "phase": "T01a",
-  "nextTask": "T01A continue direct evidence reconciliation for 103 approved classifications with missing reason/evidence",
+  "nextTask": "T01A continue evidence reconciliation for 84 approved classifications, especially ACC/EXP/INV/PUR/RPT",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-APPROVED-EVIDENCE-RECONCILIATION-SEC-BAR-CUS-SUP-CSH",
-    "functionsTouched": 19,
-    "dispositionsCertified": 19,
-    "pendingApplicability": 259,
-    "note": "Added per-cell reason/evidence to previously unsupported approved classifications; no classification changed."
+    "id": "T01A-PRD-EVIDENCE-AND-SCOPE-RECONCILIATION",
+    "functionsTouched": 11,
+    "dispositionsCertified": 18,
+    "pendingApplicability": 266,
+    "note": "Added evidence/rationale to 18 approved PRD cells. Reopened all seven previously approved PRD-009 axes because indexed brand replacement is not supported by the traced category/unit handler."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3369,
-      "N/A": 968,
-      "PENDING": 259
+      "REQUIRED": 3363,
+      "N/A": 967,
+      "PENDING": 266
     },
     "unknownCells": {
       "OPEN": 298,
@@ -80,6 +80,6 @@
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,
     "SEC_stateful_axis_slots_resolved_this_batch": 42,
     "SEC_sync_slots_resolved_this_batch": 12,
-    "approvedClassificationsMissingEvidence": 103
+    "approvedClassificationsMissingEvidence": 84
   }
 }

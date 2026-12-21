@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "4286980a9718dd540c1559d9195c458724939edb",
+  "latestObservedRemoteHead": "71460af1fc65f2464d8c5dab882a1ff0e21227c3",
   "currentPhase": "T01a",
   "items": [
     {
@@ -42,8 +42,8 @@
       "unknownCells": 25,
       "status": "BLOCKED_OWNER_DECISION",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 165,
-      "note": "Source reviewed; PRD-013\u2013017 sync applicability now supported by product pricing persistence and unified snapshot collections. PRD-009 indexed scope mismatch and reversal/unknown policy remain open.",
+      "applicabilityResolved": 158,
+      "note": "Added per-cell evidence for catalog edits, supplier pricing, insights and quick-grid/CSV paths. All seven previous PRD-009 applicability approvals reopened PENDING because the index says brand replacement while source handler only supports category/unit; OD-003 blocks scope.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
