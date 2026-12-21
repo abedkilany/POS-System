@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "EXP-source-review-complete",
+  "checkpoint": "INV-warehouse-adjustment-slice",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e77e60170db131fa5f7229b48513481a7d4707c3",
-  "workCommit": "e77e60170db131fa5f7229b48513481a7d4707c3",
+  "latestObservedRemoteHead": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
+  "workCommit": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
   "phase": "T01a",
-  "nextTask": "T01A-INV: review inventory operations and unknown cells",
+  "nextTask": "T01A-INV: review count sessions, transfers and reports INV-011–034",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -17,7 +17,8 @@
     "PUR-core-transaction-paths",
     "PUR-source-review-complete",
     "EXP-financial-workflow-slice",
-    "EXP-source-review-complete"
+    "EXP-source-review-complete",
+    "INV-warehouse-adjustment-slice"
   ],
   "baseline": {
     "functions": 383,
@@ -52,22 +53,32 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-EXP",
-    "functionsInGroup": 18,
-    "functionsSourceReviewed": 18,
+    "id": "T01A-INV",
+    "functionsInGroup": 34,
+    "functionsReviewed": [
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006",
+      "INV-007",
+      "INV-008",
+      "INV-009",
+      "INV-010"
+    ],
     "unknownCellsInGroup": 13,
     "unknownCellsReviewed": 13,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 111,
-    "pendingApplicability": 9,
-    "ownerDecision": "OD-010",
-    "note": "All expense operations source-reviewed; nine reversal cells remain pending, all unknowns open."
+    "dispositionsCertified": 54,
+    "newDispositionsThisBatch": 54,
+    "note": "Continue count, transfer and read/output paths."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2687,
-      "N/A": 275,
-      "PENDING": 1634
+      "REQUIRED": 2738,
+      "N/A": 278,
+      "PENDING": 1580
     },
     "unknownCells": {
       "OPEN": 330,

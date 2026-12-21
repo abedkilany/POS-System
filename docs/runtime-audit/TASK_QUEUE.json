@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "e77e60170db131fa5f7229b48513481a7d4707c3",
+  "latestObservedRemoteHead": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
   "currentPhase": "T01a",
   "items": [
     {
@@ -235,7 +235,23 @@
       "group": "INV",
       "functions": 34,
       "unknownCells": 13,
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS",
+      "functionsPartiallyReviewed": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008",
+        "INV-009",
+        "INV-010"
+      ],
+      "unknownCellsReviewed": 13,
+      "unknownCellsResolved": 0,
+      "applicabilityResolved": 54,
+      "note": "INV-001–010 source-reviewed for this batch; 54 dispositions. All 13 historical unknowns individually reviewed OPEN. Continue INV-011–034."
     },
     {
       "id": "T01A-MFG",

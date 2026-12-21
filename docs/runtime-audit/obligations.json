@@ -20456,9 +20456,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse creation validates name/code and persists normalized identity; input-boundary behavior applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_03.dart#L57-L100"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20471,9 +20474,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Warehouse creation stores metadata and does not derive stock or financial amounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20486,27 +20491,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse IDs are consumed by inventory receipt, transfer and sales/purchase stock paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse creation is a persistent shared inventory identity write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse creation is a persistent shared inventory identity write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse creation is a persistent shared inventory identity write.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -20525,9 +20538,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse state is persisted as application data and used by synchronized stock documents.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash.dart#L9-L110"
+          ],
           "caseIds": []
         }
       }
@@ -20547,9 +20562,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale warehouse selection must resolve an existing active warehouse before sale posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20562,9 +20579,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Selecting a sale warehouse changes routing/configuration and does not derive an amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20577,27 +20596,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Sale warehouse setting is consumed by Sales and Inventory stock movement paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The selection persists shared store configuration used by business documents.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The selection persists shared store configuration used by business documents.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The selection persists shared store configuration used by business documents.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -20616,9 +20643,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Warehouse preference/configuration is persisted in the shared profile/configuration state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         }
       }
@@ -20641,9 +20670,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Costing-method setter normalizes/validates method values before persisting the policy.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20655,9 +20686,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Costing method changes how inventory valuation and subsequent unit-cost calculations are derived.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_layers.dart#L1-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20719,9 +20753,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Costing policy is persisted to shared settings state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart#L486-L580"
+          ],
           "caseIds": []
         }
       }
@@ -20746,9 +20782,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Operation requires a stock-tracked product and validates quantity/reason/batch allocation before writing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L4-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20761,9 +20799,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity and unit-cost/batch allocations determine inventory valuation and any accounting adjustment.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L4-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20779,9 +20819,11 @@
           ]
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Operation changes stock movements/batches and may write accounting journal/cost-layer effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L4-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -20818,9 +20860,13 @@
           ]
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Inventory adjustment/waste has explicit edit/delete/reverse operation paths in the registry and service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L4-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -20833,9 +20879,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Stock movements and adjustment state carry sync metadata and update inventory sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L4-L150"
+          ],
           "caseIds": []
         }
       }
@@ -20856,9 +20904,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit validates operation ID, nonzero finite delta, active movement family and expected version.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20871,9 +20921,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit recalculates movement quantity, batch allocation and inventory cost.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20886,9 +20938,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit coordinates stock/batch/cost and accounting movement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -20919,9 +20973,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit reverses active stock/accounting effects and appends a versioned member.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -20934,9 +20990,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edited movements persist sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150"
+          ],
           "caseIds": []
         }
       }
@@ -20956,9 +21014,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Operation requires a stock-tracked product and validates quantity/reason/batch allocation before writing.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L347-L410"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -20971,9 +21031,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity and unit-cost/batch allocations determine inventory valuation and any accounting adjustment.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L347-L410"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -20986,9 +21048,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Operation changes stock movements/batches and may write accounting journal/cost-layer effects.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L347-L410"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -21019,9 +21083,13 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Inventory adjustment/waste has explicit edit/delete/reverse operation paths in the registry and service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L347-L410",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustment_edit.dart#L9-L150",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -21034,9 +21102,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Stock movements and adjustment state carry sync metadata and update inventory sync records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_adjustments_waste.dart#L347-L410"
+          ],
           "caseIds": []
         }
       }
@@ -21056,9 +21126,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete validates movement identity and active/reversible movement state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -21071,9 +21143,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete/reversal restores the movement quantity and inventory value.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -21086,9 +21160,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete affects inventory, batch/cost layers and accounting reference state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -21119,9 +21195,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This function is itself the indexed waste/loss reverse/delete operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -21134,9 +21212,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Reversal movement and updated source state are synchronized.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_purchase_movements.dart#L4-L95"
+          ],
           "caseIds": []
         }
       }
@@ -21158,9 +21238,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Expiry batch status update checks batch identity and allowed status transition.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -21173,9 +21255,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Status transition changes batch metadata and does not itself calculate stock quantity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -21188,27 +21272,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch status controls which expiry inventory can be allocated/consumed in stock operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch status is shared durable inventory state with concurrent stock consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch status is shared durable inventory state with concurrent stock consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch status is shared durable inventory state with concurrent stock consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -21227,9 +21319,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch status metadata persists with inventory sync fields.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L286-L365"
+          ],
           "caseIds": []
         }
       }
@@ -21251,9 +21345,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch adjustment/reversal checks product tracking, database, movement/batch identity and already-reversed state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L366-L455"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -21266,9 +21362,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity delta and batch unit cost determine inventory valuation and journal impact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L366-L455"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -21281,9 +21379,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch operations coordinate stock movements, batch quantity/cost layers and accounting journal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L366-L455"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -21314,9 +21414,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Adjustment/reversal service explicitly creates or reverses the indexed batch movement.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L366-L455"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -21329,9 +21431,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch movement/reversal records carry inventory sync metadata.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_count_reversal_batches.dart#L366-L455"
+          ],
           "caseIds": []
         }
       }
@@ -21353,9 +21457,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch adjustment/reversal checks product tracking, database, movement/batch identity and already-reversed state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -21368,9 +21474,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quantity delta and batch unit cost determine inventory valuation and journal impact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -21383,9 +21491,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch operations coordinate stock movements, batch quantity/cost layers and accounting journal state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -21416,9 +21526,11 @@
           "caseIds": []
         },
         "reversal": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Adjustment/reversal service explicitly creates or reverses the indexed batch movement.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         },
         "restart": {
@@ -21431,9 +21543,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Batch movement/reversal records carry inventory sync metadata.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_inventory_batch_reversal.dart#L4-L110"
+          ],
           "caseIds": []
         }
       }
@@ -41904,7 +42018,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Warehouse creation has no same-ID restore contract in the bounded create path; a different warehouse delete/edit route does not prove exact inverse.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+        ]
       },
       {
         "id": "INV-002.R",
@@ -41913,7 +42033,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Sale warehouse configuration can be changed again, but the bounded setter does not establish preimage restoration or reversal of historical document effects.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L33-L41"
+        ]
       },
       {
         "id": "INV-003.R",
@@ -41922,7 +42048,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Costing method changes affect subsequent valuation policy; the bounded setting route does not establish reversal of previously posted valuation effects.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing_policy.dart"
+        ]
       },
       {
         "id": "INV-011.R",
@@ -41931,7 +42063,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Auto-correction movement review source scope contains read/review controls; the registry R field meaning for an observational function remains uncertain, so do not infer N/A.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+        ]
       },
       {
         "id": "INV-014.R",
@@ -41940,7 +42078,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Reset counted-line route mutates count-session draft data; source does not show an exact same-ID restore for the prior count value.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+        ]
       },
       {
         "id": "INV-018.R",
@@ -41949,7 +42093,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Transfer-order creation has edit/cancel workflows, but bounded creation source does not establish same-ID preimage restoration and final reversal policy.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+        ]
       },
       {
         "id": "INV-022.R",
@@ -41958,7 +42108,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Transfer history is a read route; the meaning of historical R for a read-only function is not established by source inspection alone.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L120-L207"
+        ]
       },
       {
         "id": "INV-025.R",
@@ -41994,7 +42150,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Stock-movement history is observational and does not define inverse behavior; keep OPEN until the registry R criterion is confirmed.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_04.dart#L285-L348",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+        ]
       },
       {
         "id": "INV-029.R",
@@ -42003,7 +42166,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Batch/expiry detail is observational; bounded source does not establish the intended R-axis disposition.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_01.dart#L228-L280",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+        ]
       },
       {
         "id": "INV-033.R",
@@ -42012,7 +42182,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Waste/loss history is observational; related delete/reversal is a separate operation and does not prove same-ID inverse for the view.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847792212",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/inventory/inventory_page_split_06.dart#L491-L510",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L406-L479"
+        ]
       },
       {
         "id": "MFG-002.R",
