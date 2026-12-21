@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-cross-module-boundaries-reviewed",
+  "checkpoint": "PRD-calculation-applicability-reviewed",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "82fffe455007da774d2db3f64a736d5c50823269",
-  "workCommit": "82fffe455007da774d2db3f64a736d5c50823269",
+  "latestObservedRemoteHead": "2cd75455764b6b78daf79a02a6cd93289247434a",
+  "workCommit": "2cd75455764b6b78daf79a02a6cd93289247434a",
   "phase": "T01a",
-  "nextTask": "T01A-PRD: inspect remaining applicability axes and literal unknown cells",
+  "nextTask": "T01A-PRD: review remaining applicability axes and literal unknown cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,14 +44,14 @@
     "id": "T01A-PRD",
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
-    "dispositionsCertified": 14,
-    "note": "14 cross-module slots and prior 14 sync slots have explicit code evidence. PRD-009, 25 unknown cells, and remaining axes are open."
+    "dispositionsCertified": 23,
+    "note": "Calculation axis decisions are source-backed. Unknown cells, PRD-009 scope mismatch, remaining axes and unresolved paths stay open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2110,
-      "N/A": 88,
-      "PENDING": 2398
+      "REQUIRED": 2118,
+      "N/A": 103,
+      "PENDING": 2376
     },
     "unknownCells": {
       "OPEN": 330,

@@ -57,3 +57,8 @@ Reviewed the sync write boundaries for product/catalog/pricing/supplier-price pa
 ## T01A-PRD cross-module applicability batch
 
 Resolved 14 `cross_module` slots as REQUIRED where source shows distinct product/catalog/pricing/supplier-price state boundaries. PRD-009 was held open because the indexed brand replacement/deletion operation does not match the traced handler's category/unit type guard. Static registry validation remains structural only; applicability and unknown cells remain incomplete.
+
+
+## T01A-PRD calculation applicability batch
+
+Recorded source-backed calculation applicability for 23 PRD rows: 8 REQUIRED for price/stock/conversion transformations and 15 N/A for bounded operations with no numeric transformation. PRD-019, PRD-022 and PRD-025 were left pending pending exact calculation/data-lineage trace. This remains a partial group review.

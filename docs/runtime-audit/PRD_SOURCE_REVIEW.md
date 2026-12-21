@@ -20,3 +20,8 @@ Baseline: `02b8cef554d2caf26b485b6813e366963d97ee49`. This batch inspected sourc
 ## Cross-module applicability batch
 
 Fourteen PRD rows are now REQUIRED for `cross_module` because their exact code paths cross catalog/product, product/pricing, or product/supplier-price state. Each decision has path-specific links and rationale in `obligations.json`. PRD-009 remains unresolved because its indexed description names brand replacement/deletion while the traced handler rejects brand and accepts only category/unit. This is recorded as a scope mismatch, not treated as N/A. The group remains open.
+
+
+## Calculation applicability batch
+
+For PRD rows with direct monetary, quantity, or conversion behavior, `calculation` is REQUIRED (product save/opening stock, base/list/bulk pricing, overrides, supplier price, sale-unit conversion). Direct catalog CRUD, soft deletion, history display, print rendering and quick-grid insertion were set N/A where the bounded path contains no numeric transformation. PRD-019 (cost snapshot), PRD-022 (price comparison/history), and PRD-025 (CSV price import) remain pending because the indexed read/import scope requires more exact lineage before deciding whether this axis applies.
