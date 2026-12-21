@@ -33,3 +33,12 @@ All ten functions were reviewed for this batch. Their R unknowns remain open; th
 - **SYS-044:** LAN revocation response can request reset, send acknowledgement and call local factory reset with permission enforcement disabled (`lan_sync_service_io_methods_03.dart#L176-L207`). This is a background destructive trigger, not an interactive action. It was not invoked and must only be assessed in disposable fixtures.
 
 All listed functions were source-reviewed for this batch, with per-cell links in `obligations.json`. Reversal/unknown cells remain open where the source does not establish a bounded undo or restoration contract. No sync, host-transfer, pairing, device-admin or revocation action was executed.
+
+## SYS-027–033 and SYS-041–042 — backup settings and Drive batch
+
+- **SYS-027/028:** local backup schedule/location settings are saved separately from the “backup now” file creation path (`local_auto_backup_service_io.dart#L76-L190`). Manual/automatic schedule input, local file creation, daily de-duplication and retention logic are in source; no backup was created.
+- **SYS-029/030/031:** Drive schedule settings, authorization/connect and disconnect have separate local settings/credential paths (`google_drive_backup_service_split_02.dart#L37-L238`). They involve account authorization and secret/config persistence; no external account request occurred.
+- **SYS-032/033:** Drive backup upload and backup-file list/download are distinct remote artifact routes (`#L363-L562`). They do not restore application data in this bounded operation. Network upload/download and file completion were not exercised.
+- **SYS-041/042:** credential configuration import updates backup configuration; copying the Drive folder link is a clipboard output route (`settings_page_backup_widgets.dart#L521-L608`). The clipboard result was not observed.
+
+All nine functions were reviewed. Their nine historical R cells remain OPEN: artifact cleanup, credential rollback and remote backup restore are not interchangeable and no source-only evidence establishes a universal reversal result. No Google Drive account, credential, local file or clipboard was accessed.

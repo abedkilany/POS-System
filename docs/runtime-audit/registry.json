@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, and four RPT read/output-only R cells resolved N/A; 320 cells remain OPEN",
+    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, and four RPT read/output-only R cells resolved N/A; all 40 SYS unknowns remain OPEN; 320 cells remain OPEN",
     "previousReportedVector": [
       0,
       7,

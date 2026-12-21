@@ -202,3 +202,7 @@ Reviewed SYS-009–012 and SYS-034–039: database browse/query, SQL export, row
 ## 2026-01-08 — SYS sync and device administration batch
 
 Reviewed SYS-013–026, SYS-040 and SYS-043–044 (pairing, sync/test, automatic retry, host transfer, device control, sync configuration, trace clearing and LAN revocation-triggered reset). Added 111 source-grounded applicability dispositions and corrected SYS-017 to describe the automatic retry controller rather than imply a manual retry route. Fourteen historical unknowns remain OPEN under OD-016; remote host/device operations and the destructive background reset were not invoked. Cumulative SYS: 35/44 functions; 228 dispositions. Recount: REQUIRED 3,046, N/A 617, PENDING 933; OPEN unknowns 320.
+
+## 2026-01-08 — SYS backup and Drive batch
+
+Reviewed SYS-027–033 and SYS-041–042: local backup scheduling/create, Drive scheduling/connect/disconnect/upload/download, credential configuration import and folder-link copy. Added 59 source applicability dispositions. Nine historical R cells remain OPEN under OD-017 due distinct local settings, secret, file, remote Drive and clipboard boundaries. No file or external account action was performed. SYS source coverage is now 44/44 functions; some applicability and 40 unknown cells still prevent group/phase closure. Recount: REQUIRED 3,076, N/A 646, PENDING 874; OPEN unknowns 320.

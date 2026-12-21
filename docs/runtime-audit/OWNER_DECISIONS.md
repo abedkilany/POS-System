@@ -138,3 +138,9 @@ These items are recorded for later escalation. Continue every independent source
 - **Open cells:** SYS-013.R, SYS-015.R–SYS-020.R, SYS-023.R–SYS-026.R, SYS-043.R and SYS-044.R.
 - **Evidence:** `SYS_SOURCE_REVIEW.md` traces pairing, sync, host transfer, token/code, queue clearing, device administration, trace clearing and LAN revocation reset routes. They mutate local/remote configuration, pending queues, device records, trace data, or can trigger a local factory reset from a remote response.
 - **Decision needed:** define accepted rollback/recovery evidence for a transport/host transition, pending queue clear, device delete/permanent delete, trace clear and automatic revocation reset. The source does not establish that one generic reversal policy applies. No action was exercised.
+
+## OD-017 — Backup scheduling, credential and Drive artifact reversal
+
+- **Open cells:** SYS-027.R, SYS-028.R, SYS-029.R, SYS-030.R, SYS-031.R, SYS-032.R, SYS-033.R, SYS-041.R and SYS-042.R.
+- **Evidence:** `SYS_SOURCE_REVIEW.md` traces local backup scheduling/file generation, Drive configuration/auth/connect/disconnect/upload/download, credential import and clipboard link output. These have different persistence owners (local settings, secrets, filesystem, Drive, clipboard).
+- **Decision needed:** define whether reversal means restoring local settings/credentials, deleting generated artifacts, undoing an external Drive artifact, or restoring business data. Source does not prove these consequences were undone. No credential, Drive, file or clipboard operation was performed.

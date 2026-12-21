@@ -31227,9 +31227,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31242,9 +31244,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31257,27 +31261,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced cross module boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced retry idempotency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced concurrency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced failure atomicity boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31296,9 +31308,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L166-L206"
+          ],
           "caseIds": []
         }
       }
@@ -31323,9 +31337,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31338,9 +31354,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31353,9 +31371,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced cross module boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -31401,9 +31421,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190"
+          ],
           "caseIds": []
         }
       }
@@ -31425,9 +31447,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31440,9 +31464,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31455,27 +31481,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced cross module boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced retry idempotency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced concurrency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced failure atomicity boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31494,9 +31528,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L406-L510"
+          ],
           "caseIds": []
         }
       }
@@ -31518,9 +31554,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31533,9 +31571,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31548,27 +31588,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this cross module axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced retry idempotency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced concurrency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced failure atomicity boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31578,15 +31626,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced restart boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L115-L238"
+          ],
           "caseIds": []
         }
       }
@@ -31608,9 +31660,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31623,9 +31677,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31638,27 +31694,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this cross module axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced retry idempotency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced concurrency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced failure atomicity boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31668,15 +31732,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced restart boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L77-L114"
+          ],
           "caseIds": []
         }
       }
@@ -31700,9 +31768,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L363-L484"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31715,9 +31785,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L363-L484"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31730,9 +31802,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced cross module boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L363-L484"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -31778,9 +31852,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L363-L484"
+          ],
           "caseIds": []
         }
       }
@@ -31802,9 +31878,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -31817,9 +31895,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -31832,27 +31912,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this cross module axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this retry idempotency axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this concurrency axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this failure atomicity axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -31871,9 +31959,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/google_drive_backup_service_split_02.dart#L485-L562"
+          ],
           "caseIds": []
         }
       }
@@ -32630,9 +32720,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32645,9 +32737,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32660,27 +32754,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this cross module axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced retry idempotency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced concurrency boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced failure atomicity boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32699,9 +32801,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L521-L555"
+          ],
           "caseIds": []
         }
       }
@@ -32723,9 +32827,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Source review: this backup/settings route has a directly evidenced invalid boundary boundary across local scheduling/configuration, credentials or external backup artifact handling. Applicability only; no cloud, file picker, credential or backup operation was exercised.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -32738,9 +32844,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this calculation axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -32753,27 +32861,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this cross module axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this retry idempotency axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this concurrency axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this failure atomicity axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -32792,9 +32908,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Source review: the bounded route does not compute a business amount or write/synchronize the application's business records for this sync axis. External file/Drive completion is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L576-L608"
+          ],
           "caseIds": []
         }
       }

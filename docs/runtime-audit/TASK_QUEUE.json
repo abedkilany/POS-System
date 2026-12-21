@@ -297,13 +297,13 @@
       "group": "SYS",
       "functions": 44,
       "unknownCells": 40,
-      "status": "IN_PROGRESS",
-      "functionsSourceReviewed": 35,
-      "unknownCellsReviewed": 31,
+      "status": "BLOCKED_OWNER_DECISION",
+      "functionsSourceReviewed": 44,
+      "unknownCellsReviewed": 40,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 228,
-      "ownerDecision": "OD-014; OD-015; OD-016",
-      "note": "SYS-001–026, SYS-034–040 and SYS-043–044 source-reviewed. 228 applicability dispositions; 31 SYS unknowns individually reviewed remain open. Continue SYS-027–033 and SYS-041–042."
+      "applicabilityResolved": 287,
+      "ownerDecision": "OD-014; OD-015; OD-016; OD-017",
+      "note": "All 44 SYS functions source-reviewed (287 dispositions). All 40 SYS unknown cells remain open; SYS group cannot close and T01a continues with AUX."
     },
     {
       "id": "T01A-AUX",
