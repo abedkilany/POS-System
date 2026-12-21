@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "INV-warehouse-adjustment-slice",
+  "checkpoint": "INV-count-and-transfer-create",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
-  "workCommit": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
+  "latestObservedRemoteHead": "410672fd889cafb1f3869535b952aeda8f14debe",
+  "workCommit": "410672fd889cafb1f3869535b952aeda8f14debe",
   "phase": "T01a",
-  "nextTask": "T01A-INV: review count sessions, transfers and reports INV-011–034",
+  "nextTask": "T01A-INV: review transfer lifecycle and inventory read/output functions INV-019–034",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -18,7 +18,8 @@
     "PUR-source-review-complete",
     "EXP-financial-workflow-slice",
     "EXP-source-review-complete",
-    "INV-warehouse-adjustment-slice"
+    "INV-warehouse-adjustment-slice",
+    "INV-count-and-transfer-create"
   ],
   "baseline": {
     "functions": 383,
@@ -65,20 +66,27 @@
       "INV-007",
       "INV-008",
       "INV-009",
-      "INV-010"
+      "INV-010",
+      "INV-012",
+      "INV-013",
+      "INV-014",
+      "INV-015",
+      "INV-016",
+      "INV-017",
+      "INV-018"
     ],
     "unknownCellsInGroup": 13,
     "unknownCellsReviewed": 13,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 54,
-    "newDispositionsThisBatch": 54,
-    "note": "Continue count, transfer and read/output paths."
+    "dispositionsCertified": 96,
+    "newDispositionsThisBatch": 42,
+    "note": "Continue transfer edit and reports."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2738,
-      "N/A": 278,
-      "PENDING": 1580
+      "REQUIRED": 2772,
+      "N/A": 286,
+      "PENDING": 1538
     },
     "unknownCells": {
       "OPEN": 330,

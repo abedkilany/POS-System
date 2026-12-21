@@ -174,3 +174,7 @@ Reviewed EXP-010–018. Added 62 direct-source applicability decisions for state
 ## 2026-01-08 — INV warehouse and adjustment slice
 
 Started INV, source-reviewed warehouse creation, sale warehouse/costing policy, stock adjustment/edit, waste/loss, expiry status/adjustment/reversal. Added 54 code-backed applicability dispositions. Individually re-reviewed 13 INV unknown cells; all remain OPEN where reversal/read-only or external output scope is unresolved.
+
+## 2026-01-08 — INV counts and transfer creation batch
+
+Reviewed INV-012–018 and INV-018 transfer creation, adding 42 direct applicability decisions. Count draft writes were distinguished from approval's stock/accounting variance transaction and explicit reversal. Remaining INV functions and all static output/report routes continue.

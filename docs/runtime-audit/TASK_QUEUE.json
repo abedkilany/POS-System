@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "4ffac2acfc9983db9d311dd89fa7eaf73ec0559d",
+  "latestObservedRemoteHead": "410672fd889cafb1f3869535b952aeda8f14debe",
   "currentPhase": "T01a",
   "items": [
     {
@@ -246,12 +246,19 @@
         "INV-007",
         "INV-008",
         "INV-009",
-        "INV-010"
+        "INV-010",
+        "INV-012",
+        "INV-013",
+        "INV-014",
+        "INV-015",
+        "INV-016",
+        "INV-017",
+        "INV-018"
       ],
       "unknownCellsReviewed": 13,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 54,
-      "note": "INV-001–010 source-reviewed for this batch; 54 dispositions. All 13 historical unknowns individually reviewed OPEN. Continue INV-011–034."
+      "applicabilityResolved": 96,
+      "note": "INV-001–010 and INV-012–018 source reviewed; 96 applicability dispositions total. Thirteen historical unknowns remain REVIEWED_OPEN. Continue transfer/edit/read/output routes INV-019–034."
     },
     {
       "id": "T01A-MFG",
