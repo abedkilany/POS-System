@@ -97,3 +97,8 @@ Reviewed BAR-002 through BAR-005 against direct source. Applicability was adjudi
 ## T01A-QUO source and applicability batch
 
 Reviewed six quotation operations through UI, commerce domain and persistence. Recorded source-backed create/convert/delete/print/draft applicability. All five literal-unknown cells were individually reviewed and remain `REVIEWED_OPEN`; print spool/transaction and no-inverse evidence do not close them. Continue with DLV.
+
+
+## T01A-DLV source and applicability batch
+
+Reviewed all four delivery-note operations through UI, commerce and data owners. Recorded source-backed create/deliver/delete/print applicability. All five literal-unknown cells were individually reviewed and remain `REVIEWED_OPEN` under OD-004. Continue with CUS.

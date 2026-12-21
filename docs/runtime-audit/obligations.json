@@ -11500,9 +11500,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Creation resolves a selected sale ID, rejects missing, deleted or cancelled sales, and returns an existing note rather than creating a duplicate.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11515,9 +11518,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Creation copies the selected sale line items and does not recalculate financial or inventory values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11530,27 +11536,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The delivery screen selects a sale from sales data and calls the commerce domain to create a note from sale/customer/items.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Create checks for an existing delivery note for the sale and returns it, so retry/idempotency is a direct contract to assess.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Creation derives a delivery number from current shared note count and checks existing notes by sale before insertion; concurrent creates can contend.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Creation adds the note and sync event to memory before awaiting dirty delivery-note/sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -11569,9 +11587,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Creation records a delivery_note create change and persists note and sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+          ],
           "caseIds": []
         }
       }
@@ -11591,9 +11612,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Mark-delivered accepts a note ID and throws when the note is not found.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11606,9 +11630,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Mark-delivered changes only status and timestamp; it performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11621,27 +11648,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The Delivery Notes UI invokes the commerce delivery-note state transition.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service returns when the note is already delivered or deleted, making repeated delivery applicable to assess.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The transition mutates shared delivery-note status and sync state, which can contend with delete/other status actions.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The in-memory note and sync event are updated before awaited persistence of delivery-note/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -11651,15 +11690,21 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delivered status and timestamp are persisted on the delivery-note row and reloaded across app restart.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation records a delivery_note deliver change and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+          ],
           "caseIds": []
         }
       }
@@ -11679,9 +11724,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete accepts a delivery-note ID and treats an absent row as a no-op.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11694,9 +11742,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Delete soft-deletes the delivery note and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11709,27 +11760,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The UI confirmation dispatches deletion through the commerce domain to delivery-note persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deletion soft-deletes by stable ID and repeated absent/deleted state is observable; retry applicability is direct.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete mutates shared delivery-note and sync state and can overlap with delivery status changes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The in-memory row and sync event change before awaited persistence of note and sync data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -11748,9 +11811,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete records a delivery_note delete event and saves delivery-note/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L139-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L218-L240"
+          ],
           "caseIds": []
         }
       }
@@ -11770,9 +11836,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print receives an existing delivery-note snapshot and has no free-form mutation payload in the bounded route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -11785,9 +11854,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Print renders stored item quantities and note fields; it does not compute a new financial/inventory value.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -11800,27 +11872,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The delivery-note UI passes a note snapshot to report PDF generation and platform print dispatch.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Printing dispatches external output; replay can print a duplicate, so retry applicability must be assessed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print dispatch uses shared platform output and reads application print settings while other print actions may run.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The action constructs report output and dispatches it to the printing service without mutating delivery-note business persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -11830,15 +11914,21 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The print action persists no delivery-note state; the supplied note snapshot is read and rendered.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Printing reads delivery data and dispatches external output without application-data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+          ],
           "caseIds": []
         }
       }
@@ -39965,7 +40055,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Create records a delivery note and sync event; the bounded paths show no same-ID delete/restore or reversal of those effects.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L66-L128",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L140-L192"
+        ]
       },
       {
         "id": "DLV-002.R",
@@ -39974,7 +40071,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Delivery changes status/timestamp and records a sync event; no reopen route restoring prior status, timestamps and sync history was found in the bounded review.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L130-L137",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_sales_returns.dart#L194-L216"
+        ]
       },
       {
         "id": "DLV-004.R",
@@ -39983,7 +40087,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print builds PDF bytes in memory and dispatches to external printing; no app-owned inverse, durable output, or complete spool transaction boundary is visible.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+        ]
       },
       {
         "id": "DLV-004.T",
@@ -39992,7 +40103,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print builds PDF bytes in memory and dispatches to external printing; no app-owned inverse, durable output, or complete spool transaction boundary is visible.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+        ]
       },
       {
         "id": "DLV-004.W",
@@ -40001,7 +40119,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Print builds PDF bytes in memory and dispatches to external printing; no app-owned inverse, durable output, or complete spool transaction boundary is visible.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L160-L181",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/simple_report_pdf_service.dart#L21-L51"
+        ]
       },
       {
         "id": "EXP-001.R",

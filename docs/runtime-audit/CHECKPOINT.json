@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "QUO-applicability-and-unknown-review",
+  "checkpoint": "DLV-applicability-and-unknown-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "7776c7010d89d8b017e241a40d05aab5264a33a5",
-  "workCommit": "7776c7010d89d8b017e241a40d05aab5264a33a5",
+  "latestObservedRemoteHead": "bdf47d60a5a0b88f6da05aa9f7cee95db3cdb449",
+  "workCommit": "bdf47d60a5a0b88f6da05aa9f7cee95db3cdb449",
   "phase": "T01a",
-  "nextTask": "T01A-DLV: review all applicability slots and five unknowns",
+  "nextTask": "T01A-CUS: review all applicability slots and 11 unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,19 +41,19 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-QUO",
-    "functionsInGroup": 6,
+    "id": "T01A-DLV",
+    "functionsInGroup": 4,
     "unknownCellsInGroup": 5,
     "unknownCellsReviewed": 5,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 39,
-    "note": "Six quotation operations traced. Five unknown cells remain OPEN under OD-004; later groups continue."
+    "dispositionsCertified": 30,
+    "note": "Delivery note operations and five unknown cells reviewed. Unknowns remain OPEN under OD-004; continue CUS."
   },
   "currentProgress": {
     "applicability": {
-      "N/A": 134,
-      "PENDING": 2207,
-      "REQUIRED": 2255
+      "REQUIRED": 2277,
+      "N/A": 142,
+      "PENDING": 2177
     },
     "unknownCells": {
       "OPEN": 330,
