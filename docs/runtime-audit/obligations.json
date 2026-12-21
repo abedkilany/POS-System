@@ -3022,8 +3022,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "User edit validates user ID/name, role existence, username uniqueness and password constraints before persistence; these are direct edit input and state boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users_credentials_persistence.dart#L91-L165"
+          ],
           "caseIds": [
             "AUD-SEC-USER-EDIT"
           ]
@@ -3348,8 +3350,11 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Role edit validates nonblank role name and rejects edits to built-in/system roles; permission values are constrained to recognized permissions before save.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users_authentication.dart#L392-L449",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/users_permissions_page.dart#L172-L283"
+          ],
           "caseIds": [
             "AUD-SEC-ROLE-EDIT"
           ]
@@ -3566,8 +3571,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Support reset validates account syntax, confirmation code and password/confirmation lengths before calling the remote confirmation endpoint and matching the local account.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L5-L135"
+          ],
           "caseIds": [
             "AUD-SEC-RESET-PASSWORD",
             "AUD-SEC-RESET-UI"
@@ -3678,8 +3685,11 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Owner recovery validates store and branch identifiers, username and password constraints, and rejects recovery into a Web Host profile before local identity provisioning.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L136-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L296"
+          ],
           "caseIds": [
             "AUD-SEC-OWNER-RECOVERY"
           ]
@@ -3744,8 +3754,11 @@
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Owner recovery awaits the Direct control-plane recovery before applying runtime identity and local owner provisioning across separate remote/local persistence boundaries; partial-failure behavior requires coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L296",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_access_auth.dart#L298-L421"
+          ],
           "caseIds": [
             "AUD-SEC-OWNER-RECOVERY"
           ]
@@ -3794,8 +3807,11 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Owner password change locally verifies the current password and constrains the new credential before the remote password call; local credential update is additionally scoped to the matching online store.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L60-L112",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users_credentials_persistence.dart#L4-L60"
+          ],
           "caseIds": [
             "AUD-SEC-OWNER-PASSWORD",
             "AUD-SEC-PASSWORD-UI"
@@ -4095,8 +4111,11 @@
         },
         "sync": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The suspended-client resume check invokes the active sync engine, which can push/pull/repair state; it is a sync operation with a status result, not a local-only status read.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L67-L93",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page.dart#L215-L238"
+          ],
           "caseIds": [
             "AUD-SEC-RESUME"
           ]
@@ -7046,8 +7065,14 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The camera scanner handles decode/cancel/error and callback input across product, unit, purchase and sales callers; caller-dependent scan boundaries apply and the row is not assumed read-only across those contexts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L11-L115",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_01.dart#L79-L81",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L57-L59",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L40-L42",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_methods_01.dart#L107-L109"
+          ],
           "caseIds": [
             "AUD-BAR-SCANNER"
           ]
@@ -7150,8 +7175,11 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Label selection/print accepts selected product or unit, quantity and price inputs and persists print options/logo before invoking PDF output; empty selection and invalid quantity/output boundaries apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L138-L220",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L275-L306"
+          ],
           "caseIds": [
             "AUD-BAR-LABELS"
           ]
@@ -7269,8 +7297,11 @@
         },
         "permissions": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Missing-barcode generation is a product mutation: page route checks product-management permission and confirms before iterating product writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_labels_page.dart#L120-L159",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L74-L171"
+          ],
           "caseIds": [
             "AUD-BAR-MISSING-GENERATE"
           ]
@@ -7365,8 +7396,12 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Grouped editor/unit/purchase routes validate caller-specific product/unit draft and barcode input before updating a controller or draft; save remains a distinct operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L85-L105",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L15-L32",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_01.dart#L195-L217"
+          ],
           "caseIds": [
             "AUD-BAR-EDITOR-GENERATE"
           ]
@@ -7482,8 +7517,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The clipboard handler trims the barcode and returns without writing for an empty value; this is the indexed route input boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L75-L82"
+          ],
           "caseIds": [
             "AUD-BAR-CLIPBOARD"
           ]
@@ -7704,8 +7741,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Customer edit requires customer-management permission, nonempty name and rejects a duplicate active normalized name before updating customer state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L500-L570"
+          ],
           "caseIds": [
             "AUD-CUS-EDIT"
           ]
@@ -8429,8 +8468,11 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The unpaid-accounts report reads each customer ledger balance, filters positive receivables, sorts by balance and sums displayed amounts for the PDF summary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L231-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/customer_receivables_pdf_service.dart#L20-L70"
+          ],
           "caseIds": [
             "AUD-CUS-UNPAID-PRINT"
           ]
@@ -8638,8 +8680,10 @@
         },
         "invalid_boundary": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Supplier edit validates required supplier identity/name and duplicate active normalized names before persisting the supplier record.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L570-L650"
+          ],
           "caseIds": [
             "AUD-SUP-EDIT"
           ]
@@ -17281,8 +17325,11 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Withdrawal reads cash location, open drawer session and active counterpart account, then writes cash operation, journal and related cash ledger state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L155-L260"
+          ],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
             "AUD-EXP-SETTLEMENT-CANCELLED",
@@ -17291,8 +17338,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Withdrawal posts from a cash location against a counterpart accounting account through the accounting cash-operation service; the cash and ledger domains interact.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L155-L260"
+          ],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP",
             "AUD-EXP-SETTLEMENT-CANCELLED",
@@ -17310,16 +17360,22 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Withdrawal checks shared location/session and cash-out allowance inside a SQLite transaction before recording the operation; concurrent balance/session boundaries apply, while safety is unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L155-L260"
+          ],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CONCURRENT-CAP"
           ]
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Withdrawal writes cash operation and journal/ledger effects through the service transaction; rollback/partial failure behavior is an applicable boundary, not a claimed guarantee.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L155-L260"
+          ],
           "caseIds": [
             "AUD-EXP-SETTLEMENT-CANCELLED",
             "AUD-EXP-CANCEL-AFTER-SETTLEMENT"

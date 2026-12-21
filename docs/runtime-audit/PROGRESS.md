@@ -255,3 +255,7 @@ Resolved PRD-013–017 sync applicability from each price/history/override persi
 ## 2026-01-08 — Individual unknown-cell metadata completion
 
 Added individual REVIEWED_OPEN findings and code/comment citations to 58 previously unannotated OPEN ledger cells across INV, MFG, RPT, SEC, SET and SYS. No unknown was resolved by absence or counted as N/A. All 298 remaining OPEN unknown cells now have an individual review status, finding and evidence reference; 33 prior cells remain RESOLVED and one partial. Applicability remains REQUIRED 3,369 / N/A 968 / PENDING 259.
+
+## 2026-01-08 — Approved classification evidence reconciliation 1
+
+Added per-axis reason and direct source links to 19 previously approved SEC/BAR/CUS/SUP/CSH cells that lacked evidence fields. No dispositions were changed. Independent audit now finds 103 approved classifications still missing a stored reason or evidence list; those will be traced before closure. Pending applicability remains 259; all 298 OPEN unknown cells now have individual review fields.

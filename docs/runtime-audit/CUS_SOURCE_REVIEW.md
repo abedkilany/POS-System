@@ -15,3 +15,7 @@ All 11 CUS literal-unknown cells were individually reviewed against Issue #15 co
 ## Residual observer evidence sweep
 
 CUS-006 and SUP-005 are read-only balance/ledger panels; retry/idempotency, concurrency, failure atomicity, restart persistence and sync are N/A for the bounded query/display route. CUS-007, CUS-008 and SUP-006 statement/print output has no business transaction to partially commit or sync. CUS-008 empty-ledger and output boundary is REQUIRED. This does not assert report arithmetic or printer completion.
+
+## Evidence-field reconciliation
+
+Added direct service evidence for CUS-002 name/duplicate edit validation and the CUS-008 receivables report balance/filter/sort/total calculation.

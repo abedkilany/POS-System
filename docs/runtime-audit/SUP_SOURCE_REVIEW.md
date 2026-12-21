@@ -13,3 +13,7 @@ All eight SUP unknown cells were individually reviewed against Issue #15 comment
 ## Residual observer evidence sweep
 
 SUP-005 is a read-only supplier balance/ledger panel; retry/idempotency, concurrency, failure atomicity, restart and sync are N/A for the bounded query/display route. SUP-006 statement output has no business transaction to partially commit or sync. No report result was executed or accepted.
+
+## Evidence-field reconciliation
+
+Added direct supplier service evidence for SUP-002 required-name and duplicate-active-name edit boundaries.

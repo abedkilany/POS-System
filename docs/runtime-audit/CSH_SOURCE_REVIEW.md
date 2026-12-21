@@ -14,3 +14,7 @@ All 11 CSH unknown cells were individually re-reviewed against Issue #15 comment
 ## Residual sync and report evidence sweep
 
 Cash drawer/deposit/withdrawal/transfer/reversal routes affect cash drawer/location or ledger records included in `unified_snapshot.dart#L145-L160`; sync applicability is REQUIRED for CSH-001–007. CSH-008 history load invokes idempotent legacy voucher-to-ledger materialization before querying and therefore also has a sync write boundary. CSH-009 current cash summary is read-only; retry/concurrency/failure/restart/sync are N/A for this view. CSH-008–012 invalid/empty/session/output boundaries are REQUIRED; CSH-010–012 bounded report/receipt output has no business transaction to retry or sync. CSH-006's independent UI-menu scope remains open under OD-006.
+
+## Evidence-field reconciliation
+
+Added service-level evidence for CSH-004 physical cash/journal persistence, cross-module accounting interaction, transaction/concurrency boundary and applicable failure atomicity. These are required review dimensions; no transaction success is claimed.

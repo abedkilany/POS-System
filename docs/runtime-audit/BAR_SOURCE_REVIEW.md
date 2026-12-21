@@ -29,3 +29,7 @@ All 11 BAR unknown cells were individually reviewed against Issue #15 comment 78
 ## Residual applicability evidence sweep
 
 BAR-001 scanner decode/output calculation and caller-to-catalog/sales boundary are REQUIRED; its bounded scanner page returns a code and does not persist business state, so retry/concurrency/failure/restart/sync are N/A. BAR-003 missing-barcode generation has a product permission, confirmation and skip boundary. BAR-005 copies the current code only to the OS clipboard, so cross-module/retry/concurrency are N/A. No camera or clipboard was used.
+
+## Evidence-field reconciliation
+
+Added direct evidence and per-axis rationale for BAR-001/002/004/005 input boundaries and BAR-003 product permission gate. Caller-specific scanner scope remains bounded as described above.
