@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
+  "latestObservedRemoteHead": "7776c7010d89d8b017e241a40d05aab5264a33a5",
   "currentPhase": "T01a",
   "items": [
     {
@@ -71,7 +71,12 @@
       "group": "QUO",
       "functions": 6,
       "unknownCells": 5,
-      "status": "READY"
+      "status": "BLOCKED_OWNER_DECISION",
+      "ownerDecision": "OD-004",
+      "applicabilityResolved": 39,
+      "unknownCellsReviewed": 5,
+      "unknownCellsResolved": 0,
+      "note": "Six QUO operations source-reviewed; 5 residual cells individually reviewed and remain OPEN under OD-004 evidence threshold."
     },
     {
       "id": "T01A-DLV",

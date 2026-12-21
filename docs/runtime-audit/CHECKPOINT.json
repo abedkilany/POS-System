@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "BAR-applicability-and-unknown-review",
+  "checkpoint": "QUO-applicability-and-unknown-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
-  "workCommit": "47ed824bacb2983ca5943b2fc768b8d8d9525ded",
+  "latestObservedRemoteHead": "7776c7010d89d8b017e241a40d05aab5264a33a5",
+  "workCommit": "7776c7010d89d8b017e241a40d05aab5264a33a5",
   "phase": "T01a",
-  "nextTask": "T01A-QUO: review all applicability slots and five unknowns",
+  "nextTask": "T01A-DLV: review all applicability slots and five unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,13 +41,13 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-BAR",
-    "functionsInGroup": 5,
-    "unknownCellsInGroup": 11,
-    "unknownCellsReviewed": 11,
+    "id": "T01A-QUO",
+    "functionsInGroup": 6,
+    "unknownCellsInGroup": 5,
+    "unknownCellsReviewed": 5,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 23,
-    "note": "BAR-002–005 bounded applicability reviewed. BAR-001 scanner and BAR-004 grouped routes have scope blockers OD-005; continue later groups. Checkpoint applicability counts reconciled to the inventory script."
+    "dispositionsCertified": 39,
+    "note": "Six quotation operations traced. Five unknown cells remain OPEN under OD-004; later groups continue."
   },
   "currentProgress": {
     "applicability": {

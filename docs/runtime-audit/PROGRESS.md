@@ -92,3 +92,8 @@ Re-read Issue #15 comment 7847801642 through the connected GitHub repository too
 ## T01A-BAR source and applicability batch
 
 Reviewed BAR-002 through BAR-005 against direct source. Applicability was adjudicated for label print/persistence, batch barcode generation, draft barcode generation, and clipboard output. All 11 literal-unknown BAR cells are individually `REVIEWED_OPEN`; BAR-001 shared caller scope and BAR-004 grouped caller scope remain under OD-005. Continue with QUO.
+
+
+## T01A-QUO source and applicability batch
+
+Reviewed six quotation operations through UI, commerce domain and persistence. Recorded source-backed create/convert/delete/print/draft applicability. All five literal-unknown cells were individually reviewed and remain `REVIEWED_OPEN`; print spool/transaction and no-inverse evidence do not close them. Continue with DLV.
