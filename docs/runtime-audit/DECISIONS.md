@@ -38,3 +38,7 @@ Set `sync` to REQUIRED for SEC-004 through SEC-009 because the exact user/role m
 ## SET synchronization-axis decisions recorded in this batch
 
 Set `sync` to REQUIRED for SET-001–SET-009, SET-012, SET-014–SET-017, SET-020, and SET-022 (16 slots): the source shows initial transport state, store-profile sync records, device-identity sync records, or accounting mutation hooks that record accounting changes for sync. Set it to N/A for SET-010, SET-011, SET-013, SET-018, SET-019, and SET-021 (6 slots): the bounded operation persists a local theme/locale/shortcut/barcode-feedback preference or emits a sound test, without dispatching application data sync. This N/A classification does not imply those paths are covered by tests. All rows have direct source evidence in `obligations.json`; retry, concurrency, failure, cross-module and reversal axes remain under review.
+
+## SET cross-module applicability decisions recorded in this batch
+
+Set `cross_module` to REQUIRED for all 22 SET functions. The operation-level source traces show each path crossing from a settings control into a shared runtime, profile, accounting, identity, shortcut, barcode-feedback, shell, sync, or platform-output service/consumer. This is a boundary-applicability disposition only: it does not claim every consumer path is covered or that business results reconcile. Per-ID reason and source links are in `obligations.json`.

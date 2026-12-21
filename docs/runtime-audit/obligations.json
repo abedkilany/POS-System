@@ -67,9 +67,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The operation crosses bootstrap/runtime identity and local security/persistence owners; role, transport and user/session setup are distinct module boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L62-L72",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L333-L346"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -182,9 +185,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The settings UI writes a shared StoreProfile; the service updates the accounting money policy, records a sync change, persists and notifies downstream consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L244",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -283,9 +289,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The branch editor updates shared StoreProfile state consumed by branch-scoped operations; profile save records sync state and notifies consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L4-L100",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -384,9 +393,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The legal-details editor updates shared StoreProfile fields used by document/report output; save runs through the cross-consumer profile service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L182-L283",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -485,9 +497,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The branding editor updates shared logo/footer profile state used by document output; save runs through the profile service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L285-L469",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -592,9 +607,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The currency editor changes shared financial profile state consumed by accounting and document operations; the profile service also configures accounting policy.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L247-L446",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -693,9 +711,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The exchange-rate editor changes shared financial profile state consumed by transaction/report flows; the profile service configures and notifies downstream consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L448-L572",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -794,9 +815,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Document numbering is saved in shared StoreProfile state consumed by document workflows; profile save records sync state and notifies consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -897,9 +921,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Device-name settings update identity, sync projections and conditionally the remote Direct device registry.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_shortcuts_identity_widgets.dart#L297-L375",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L90"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -998,9 +1025,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The language control updates persisted application locale through the shell callback; the locale is shared across feature UI, not confined to the settings page.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L220-L270",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L315-L322"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1106,9 +1136,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The theme control updates persisted application ThemeMode through the shell callback; the theme is shared across feature UI.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L220-L242",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L320-L322"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1215,9 +1248,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Printer/document-output settings update the shared StoreProfile consumed by print/document workflows and accounting/store state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_printer.dart#L198-L202",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1316,9 +1352,14 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Shortcut settings are persisted by a shared service and consumed by both Sales and Purchases handlers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_shortcuts_identity_widgets.dart#L41-L103",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/shortcuts/app_shortcuts.dart#L349-L370",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L50-L52",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_methods_01.dart#L125-L127"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1436,9 +1477,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Negative-stock policy is shared StoreProfile state consumed by stock-sensitive sale/inventory operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L180-L192",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1543,9 +1587,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Negative-cash policy is shared StoreProfile state consumed by cash/accounting operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L198-L210",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1646,9 +1693,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The settings route calls AccountingService, whose mutation hook notifies the AppStore and records the accounting mutation for sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L159",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L84-L144",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L52-L55"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1750,9 +1801,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The settings route calls AccountingService, whose mutation hook notifies the AppStore and records the accounting mutation for sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L159",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L146-L158",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L52-L55"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1854,9 +1909,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Barcode-feedback settings are saved by a shared service consumed by barcode scanning and sale/purchase feedback paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L21-L24",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L71-L78",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/barcode/barcode_scanner_page.dart#L91"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -1965,9 +2024,14 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Shortcut reset writes the shared shortcut map consumed by Sales and Purchases handlers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_shortcuts_identity_widgets.dart#L105-L109",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/shortcuts/app_shortcuts.dart#L349-L370",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L50-L52",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_methods_01.dart#L125-L127"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2077,9 +2141,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Branch creation changes shared StoreProfile data consumed by branch-scoped operations; the save path syncs/notifies consumers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L4-L100",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2178,9 +2245,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The sound-test control invokes the shared BarcodeFeedbackService and platform audio/haptic output path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L65-L70",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L85-L116"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2278,9 +2348,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Financial defaults update StoreProfile and AccountingService money policy consumed by financial operations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L244",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {

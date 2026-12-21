@@ -23,8 +23,9 @@
       "functions": 22,
       "unknownCells": 2,
       "status": "IN_PROGRESS",
-      "applicabilityResolved": 22,
-      "syncSlotsResolved": 22
+      "applicabilityResolved": 44,
+      "syncSlotsResolved": 22,
+      "crossModuleSlotsResolved": 22
     },
     {
       "id": "T01A-PRD",

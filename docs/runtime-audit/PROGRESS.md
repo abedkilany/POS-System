@@ -41,3 +41,5 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 
 - Source-reviewed the 22 SET sync slots. Sixteen are REQUIRED from explicit identity/profile/accounting sync-record paths. Six are N/A for bounded local presentation/shortcut/feedback preference or sound-output operations with no application data-sync dispatch.
 - Recount: 2,018 REQUIRED / 85 N/A / 2,493 PENDING; 330 unknown cells remain OPEN and one is resolved partial. SET remains in progress; its SET-001.R and SET-001.T unknowns remain open.
+
+- SET cross-module batch: all 22 slots are now REQUIRED, with per-function source paths and the shared consumer/service boundary stated in `obligations.json`. Combined with SET sync-axis review, 44 SET applicability slots have source-backed dispositions. Recount: 2,040 REQUIRED / 85 N/A / 2,471 PENDING; 330 unknown cells remain open and one partial cell is resolved.
