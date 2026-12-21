@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "cf643e3d412b8fad358413273fb83f5967772200",
+  "latestObservedRemoteHead": "ef8b32b2a9933d2fbbeb797d1e86e1860b48d272",
   "currentPhase": "T01a",
   "items": [
     {
@@ -125,10 +125,10 @@
       "unknownCells": 11,
       "status": "BLOCKED_OWNER_DECISION",
       "ownerDecision": "OD-006",
-      "applicabilityResolved": 39,
+      "applicabilityResolved": 42,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "note": "Cash write sync routes tied to cash ledger/unified snapshot; CSH-006 scope and reversal unknowns remain under OD-006."
+      "note": "CSH-006 service expense input, amount and accounting cross-module boundaries resolved from handler and CashOperationService; independent menu exposure remains an owner scope question."
     },
     {
       "id": "T01A-ACC",
@@ -176,8 +176,8 @@
       ],
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 125,
-      "note": "All 20 SAL operations have bounded source review and 125 applicability dispositions. Ten reversal applicability cells remain pending under OD-008; all eight historical unknown cells remain OPEN. Continue independent T01a groups.",
+      "applicabilityResolved": 126,
+      "note": "SAL-011 refund cash sync applicability resolved from persisted voucher/ledger collections in the unified snapshot; reversal and unknowns remain open.",
       "ownerDecision": "OD-008"
     },
     {
@@ -315,9 +315,9 @@
       "functionsSourceReviewed": 83,
       "unknownCellsReviewed": 145,
       "unknownCellsResolved": 22,
-      "applicabilityResolved": 497,
+      "applicabilityResolved": 498,
       "ownerDecision": "OD-018; OD-019; OD-020",
-      "note": "All 83 AUX functions and 145 historical unknown cells source-reviewed; 22 resolved, 123 open. 497 applicability dispositions; residual pending cells remain under recorded owner/evidence questions."
+      "note": "AUX-066 peer ACK sync cross-service integration classified REQUIRED from protocol path; reversal and unknown cells remain open."
     },
     {
       "id": "T01A-CLOSURE",

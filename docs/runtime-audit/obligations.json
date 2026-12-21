@@ -10447,9 +10447,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash refund persists refund voucher, allocation, journal and cash-ledger state; these collections are explicitly included in the unified snapshot and accounting snapshot table mapping. This requires sync-path coverage but does not claim delivery or conflict safety.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_transfers_refunds.dart#L483-L559",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L140-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_database_service.dart#L101-L143"
+          ],
           "caseIds": []
         }
       }
@@ -17462,9 +17466,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The expense route passes drawer/session/account/amount inputs into the cash-operation service, whose operation validates persisted location/session and amount preconditions; route and service boundaries apply even though no dedicated menu entry was found.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L108-L235"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17476,9 +17483,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The direct expense path posts the supplied amount to journal and cash-ledger records, so amount and ledger effects are part of its financial behavior; correctness remains unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L108-L235"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -17491,9 +17501,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The cash page routes the expense branch through AccountingService, which posts accounting journal and cash-ledger effects for the cash operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_03.dart#L222-L263",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_operation_service.dart#L108-L235"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -40487,9 +40500,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The Direct Host protocol ACK handler persists peer synchronization state, settles the application sync queue and compacts synchronized history through distinct sync/device state services; this cross-service integration is applicable.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {

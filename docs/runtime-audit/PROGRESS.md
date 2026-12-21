@@ -243,3 +243,7 @@ Resolved ACC-002 invalid-boundary applicability from the account edit service: n
 ## 2026-01-08 — ACC persistence and snapshot sync residuals
 
 Resolved retry, concurrency and failure-atomicity applicability for ACC-008–010 from their persistent multi-step service paths, and 13 ACC sync cells where written tables are explicitly included in the unified accounting snapshot/table mapping. Nine other ACC sync cells remain pending because the inspected sync mapping does not establish their contract; absence is not treated as N/A. Recount: REQUIRED 3,359, N/A 968, PENDING 269; OPEN unknown cells remain 298. Reversal applicability remains under OD-007.
+
+## 2026-01-08 — Cross-group sync and cash expense residuals
+
+Resolved SAL-011 sync applicability from cash-refund persistence and snapshot collections; resolved CSH-006 invalid-input, amount and cross-module applicability from the expense route and CashOperationService; and AUX-066 cross-service ACK/queue applicability from its protocol handler. CSH-006 dedicated UI exposure remains a separate owner scope question. Recount: REQUIRED 3,364, N/A 968, PENDING 264; OPEN unknown cells remain 298.
