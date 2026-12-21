@@ -22,12 +22,13 @@
       "group": "SET",
       "functions": 22,
       "unknownCells": 2,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_OWNER_DECISION",
       "applicabilityResolved": 93,
       "syncSlotsResolved": 22,
       "crossModuleSlotsResolved": 22,
       "retryConcurrencyAtomicitySlotsResolved": 48,
-      "soundRestartSlotResolved": 1
+      "soundRestartSlotResolved": 1,
+      "ownerDecision": "OD-002"
     },
     {
       "id": "T01A-PRD",
@@ -35,7 +36,7 @@
       "group": "PRD",
       "functions": 27,
       "unknownCells": 25,
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "T01A-BAR",

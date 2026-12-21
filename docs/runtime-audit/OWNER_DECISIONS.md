@@ -11,3 +11,13 @@ These items are recorded for later escalation. Continue every independent source
 **Decision needed only after further independent review:** define the accepted source boundary for concluding that a security operation has no reversal path. Options are (a) require a wider call-graph and persistence/lifecycle trace before recording an explicit “no same-ID inverse found” disposition, or (b) permit a bounded same-ID owner/method trace to support a partial/no-inverse field classification with its scope stated. This decision must not convert missing evidence into N/A or imply runtime behavior.
 
 **Current state:** OPEN. T01a remains open. Continue other T01a functional groups; do not ask for a decision until independent review work is exhausted.
+
+## OD-002 — Reversal applicability for configuration changes
+
+**Affected scope:** `reversal` applicability for SET-001–SET-022. All 22 slots remain PENDING; no N/A has been used to close this question.
+
+**Evidence:** store profile settings are applied through `updateStoreProfile` and persisted/synchronized; locale/theme and shortcut preferences are persisted through local setters; device/cash-location operations mutate identity/accounting state. The traced operations do not expose a same-operation preimage restore/undo contract. Some settings can be edited again, but that is a new mutation and does not prove reversal of prior business effects or historical documents. See `obligations.json`, `SEC_SOURCE_REVIEW.md` for same-ID criteria, and the SET matrix entries in `matrices.json` for the historical-output scope.
+
+**Decision needed only after independent review:** define whether the reversal axis applies to configuration operations that can be changed again but have no explicit undo/preimage restore path. Options are (a) require a reversal disposition for every persisted setting mutation, with “restore prior value” or “no inverse” supported by source and business policy, or (b) scope reversal to operations with an explicit compensating/undo contract and classify configuration-only operations N/A only when no posted or historical business effects are reversed. No branch is chosen here.
+
+**Current state:** OPEN. SET remains open on these 22 slots. Continue other functional groups; do not ask for a decision until independent review work is exhausted.
