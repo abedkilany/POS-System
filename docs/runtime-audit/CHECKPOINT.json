@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "CUS-applicability-and-unknown-review",
+  "checkpoint": "SUP-applicability-and-unknown-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "76730c5c637e531714da24289ccd53bca20ba3e5",
-  "workCommit": "76730c5c637e531714da24289ccd53bca20ba3e5",
+  "latestObservedRemoteHead": "a6d24220c4d69a0522aff0217843920a274dcc16",
+  "workCommit": "a6d24220c4d69a0522aff0217843920a274dcc16",
   "phase": "T01a",
-  "nextTask": "T01A-SUP: review all applicability slots and eight unknowns",
+  "nextTask": "T01A-CSH: review all applicability slots and 11 unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,19 +41,19 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-CUS",
-    "functionsInGroup": 8,
-    "unknownCellsInGroup": 11,
-    "unknownCellsReviewed": 11,
+    "id": "T01A-SUP",
+    "functionsInGroup": 6,
+    "unknownCellsInGroup": 8,
+    "unknownCellsReviewed": 8,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 42,
-    "note": "Customer and account paths source-reviewed; 11 unknowns remain OPEN. Continue SUP."
+    "dispositionsCertified": 31,
+    "note": "Supplier CRUD/payment/ledger paths reviewed. Eight unknowns remain OPEN; continue CSH."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2316,
-      "N/A": 145,
-      "PENDING": 2135
+      "REQUIRED": 2344,
+      "N/A": 148,
+      "PENDING": 2104
     },
     "unknownCells": {
       "OPEN": 330,

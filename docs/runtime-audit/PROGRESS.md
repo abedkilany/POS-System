@@ -107,3 +107,8 @@ Reviewed all four delivery-note operations through UI, commerce and data owners.
 ## T01A-CUS source and applicability batch
 
 Reviewed customer CRUD, unallocated and invoice-allocated receipts, ledger/balance view, statements and unpaid-account output. The two receipt paths were traced through PaymentVoucherService SQLite transaction, allocation, accounting and optional cash effects. All 11 literal-unknown cells were individually marked `REVIEWED_OPEN`; exact observer/print boundaries are not certified. Continue with SUP.
+
+
+## T01A-SUP source and applicability batch
+
+Reviewed supplier CRUD, supplier account payment, shared ledger and statement flows. Supplier payment was traced through PaymentVoucherService and SQLite transaction/accounting/cash effects. Eight unknown cells were individually reviewed and remain `REVIEWED_OPEN`; observer/output boundary uncertainty is documented. Continue with CSH.

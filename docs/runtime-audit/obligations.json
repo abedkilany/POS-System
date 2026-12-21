@@ -8448,9 +8448,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Supplier create/edit mutates identity/name fields and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8463,27 +8466,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier UI uses shared commerce/supplier persistence; suppliers are also referenced by purchases and supplier-price records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Create/edit mutates a stable supplier row and sync state; replay is applicable to assess.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier names/indexes and supplier rows are shared state during create/edit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier row/index and sync event mutate before awaited supplier/sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8502,9 +8517,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier create/update records a supplier sync change and saves supplier/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         }
       }
@@ -8543,9 +8561,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Supplier edit mutates identity/contact fields and performs no numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8558,27 +8579,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier edit UI calls commerce/supplier persistence and the row is shared with purchases and supplier prices.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Edit mutates a stable supplier row and sync state; replay is applicable to assess.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier rows and normalized-name index are shared mutable state during edit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier row/index and sync event mutate before awaited supplier/sync persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8597,9 +8630,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier edit records a supplier update sync change and saves supplier/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+          ],
           "caseIds": []
         }
       }
@@ -8619,9 +8655,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete accepts a supplier ID and returns when no matching row exists.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8634,9 +8673,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Supplier deletion soft-deletes identity and related price rows without numeric calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8649,27 +8691,39 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier delete soft-deletes supplier and related active supplier-price rows through shared commerce persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete is a stable-ID soft-delete that can be replayed; retry applicability is direct.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier and related supplier-price rows/indexes are shared state during delete.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier and related prices are mutated and sync events recorded before awaited multi-domain persistence.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8692,9 +8746,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Delete records supplier and affected supplier-price sync changes and saves sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L514-L542",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L147-L199"
+          ],
           "caseIds": []
         }
       }
@@ -8723,9 +8780,14 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier account payment validates account type, finite positive amount/discount, payment method, required reference/note in UI, cash context and voucher constraints.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L367",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L157-L300"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8738,9 +8800,14 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Payment voucher normalizes amount/discount, computes account payment posting and optional cash outflow; unallocated route passes an empty allocation list.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L367",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L157-L300"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8753,9 +8820,14 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Accounting subledger action calls payment dialog, accounting domain, PaymentVoucherService, AP/accounting and optional cash movement services.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L367",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L157-L300"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -8801,9 +8873,14 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "After voucher persistence, account transactions refresh and AppStore saves accountTransactions/sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L367",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L63-L118",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_warehouse_cash_settlement.dart#L68-L143",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/payment_voucher_service_methods_01.dart#L157-L300"
+          ],
           "caseIds": []
         }
       }
@@ -8828,9 +8905,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Ledger view is keyed by supplier/account type and account ID; the shared sheet filters transaction rows by that identity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8843,9 +8924,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Displayed supplier balance aggregates account transactions and formats payable/advance polarity.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8858,9 +8943,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Supplier page opens the shared account ledger projection and accounting balance service.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -8916,9 +9005,13 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement action takes supplier account identity and a date interval from the date-range picker.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8931,9 +9024,13 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement generation filters and totals supplier account transactions for the selected interval.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -8946,21 +9043,33 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Ledger action reads accounting transactions, builds account-statement PDF and dispatches platform print.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Print is an external output side effect; replay can generate another statement.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Statement reads shared accounting rows and print settings/output while account mutations or other print actions can occur.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -41432,7 +41541,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Supplier create/update writes a new sync state; separate supplier delete is a different stable ID, not same-ID restore.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+        ]
       },
       {
         "id": "SUP-002.R",
@@ -41441,7 +41557,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Supplier edit writes a new sync state and no exact same-ID prior supplier/sync-state restore was found.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L570",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L73-L145"
+        ]
       },
       {
         "id": "SUP-005.R",
@@ -41450,7 +41573,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The ledger observer uses deferred projection/cache loading; a complete immutable no-write boundary is not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "SUP-005.T",
@@ -41459,7 +41590,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The ledger observer uses deferred projection/cache loading; a complete immutable no-write boundary is not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "SUP-005.W",
@@ -41468,7 +41607,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The ledger observer uses deferred projection/cache loading; a complete immutable no-write boundary is not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L352",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L12-L41",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_core_loading_projections.dart#L283-L315"
+        ]
       },
       {
         "id": "SUP-006.R",
@@ -41477,7 +41624,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Statement reads accounting transactions and dispatches external print; same-ID inverse and complete app/platform output persistence boundary are not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "SUP-006.T",
@@ -41486,7 +41641,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Statement reads accounting transactions and dispatches external print; same-ID inverse and complete app/platform output persistence boundary are not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "SUP-006.W",
@@ -41495,7 +41658,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Statement reads accounting transactions and dispatches external print; same-ID inverse and complete app/platform output persistence boundary are not certified.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L26-L51",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/account_statement_pdf_service.dart#L55-L85",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118"
+        ]
       },
       {
         "id": "SYS-001.R",
