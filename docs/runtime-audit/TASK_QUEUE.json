@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "15750699f4e6493b02e8b0021c88ab287fcd6701",
+  "latestObservedRemoteHead": "ea425d4d94565c865c5ad83ba10ea6d0a8bf7feb",
   "currentPhase": "T01a",
   "items": [
     {
@@ -39,7 +39,7 @@
       "status": "BLOCKED_OWNER_DECISION",
       "syncSlotsResolved": 14,
       "applicabilityResolved": 160,
-      "note": "Source review across PRD functions; residuals remain under OD-003/004, including unresolved sync evidence for PRD-013–017.",
+      "note": "Source review across PRD functions; residuals remain under OD-003/004, including unresolved sync evidence for PRD-013\u2013017.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
@@ -140,9 +140,9 @@
       "masterAccountsReviewed": 5,
       "unknownCellsReviewed": 12,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 87,
+      "applicabilityResolved": 88,
       "ownerDecision": "OD-007",
-      "note": "ACC-001–022 source reviewed. 87 applicability dispositions recorded with code evidence. All 12 unknown cells individually reviewed but remain OPEN under OD-007; ACC group cannot close.",
+      "note": "ACC-001\u2013022 source-reviewed; ACC-002 invalid edit/state boundary resolved from service implementation. Reversal and sync residuals remain open; 12 unknown cells remain under OD-007.",
       "accountingFunctionsReviewedThrough": "ACC-022"
     },
     {
@@ -303,7 +303,7 @@
       "unknownCellsResolved": 0,
       "applicabilityResolved": 295,
       "ownerDecision": "OD-014; OD-015; OD-016; OD-017",
-      "note": "All 44 SYS functions source-reviewed; 295 applicability dispositions. Thirty-seven reversal slots remain open under OD-014–017."
+      "note": "All 44 SYS functions source-reviewed; 295 applicability dispositions. Thirty-seven reversal slots remain open under OD-014\u2013017."
     },
     {
       "id": "T01A-AUX",

@@ -18371,9 +18371,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edit service validates a nonblank ID, rejects system accounts and hierarchy cycles, and rejects an active duplicate code before issuing the persistent update; these input and state boundaries are directly present in the source.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L110-L183"
+          ],
           "caseIds": []
         },
         "permissions": {

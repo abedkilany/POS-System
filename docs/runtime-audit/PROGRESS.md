@@ -235,3 +235,7 @@ Resolved 22 additional direct-source cells: product-brand operation calculation 
 ## 2026-01-08 — CUS/SUP/CSH residual applicability sweep
 
 Resolved 49 additional code-backed cells for customer/supplier ledger observers and cash routes. Customer/supplier balance/statement report observer retry, concurrency, failure, restart and sync axes are N/A where the bounded route only reads/outputs; CUS-008 empty/output boundary is REQUIRED. CSH-001–007 sync is REQUIRED because cash drawer/location/ledger state participates in unified snapshots; CSH-008 is REQUIRED because history load materializes legacy ledger rows. CSH-009–012 report boundaries and read/output scopes were dispositioned. Recount: REQUIRED 3,336, N/A 968, PENDING 292; OPEN unknown cells 298. No cash transaction, report, print or production action was run.
+
+## 2026-01-08 — ACC edit boundary residual
+
+Resolved ACC-002 invalid-boundary applicability from the account edit service: nonblank identity, system-account, hierarchy-cycle and duplicate-code guards precede persistent update. This is one additional disposition; no execution result is claimed. Recount: REQUIRED 3,337, N/A 968, PENDING 291; OPEN unknown cells remain 298. ACC sync and owner-policy reversal slots remain pending.
