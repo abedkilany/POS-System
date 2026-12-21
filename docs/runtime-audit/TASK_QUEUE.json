@@ -38,12 +38,13 @@
       "unknownCells": 25,
       "status": "IN_PROGRESS",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 111,
-      "note": "PRD sync, cross-module, calculation, invalid-boundary, retry and concurrency decisions are partially recorded. PRD-009 and PRD-022 remain scope blockers; unknown cells and failure/reversal/restart and sync paths remain open.",
+      "applicabilityResolved": 133,
+      "note": "PRD applicability through failure-atomicity has partial code-backed decisions. PRD-009 and PRD-022 scope remain unresolved; restart, reversal, remaining sync and unknown cells are still open.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
-      "retryConcurrencySlotsResolved": 49
+      "retryConcurrencySlotsResolved": 49,
+      "failureAtomicitySlotsResolved": 22
     },
     {
       "id": "T01A-BAR",

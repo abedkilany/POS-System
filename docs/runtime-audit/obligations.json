@@ -4309,9 +4309,12 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L567-L596",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L207-L276"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4415,9 +4418,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L425"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4526,9 +4531,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4631,9 +4638,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L201-L228"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4734,9 +4743,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4841,9 +4852,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -4946,9 +4959,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L230-L252"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5149,9 +5164,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5255,9 +5272,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L254-L276"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5464,9 +5483,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5567,9 +5588,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L306"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5667,9 +5690,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L308-L470"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5763,9 +5788,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L520-L559"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5862,9 +5889,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L562-L582"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -5961,9 +5990,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded action is a read or in-memory draft construction step and does not perform a persistent multi-step state transition; failure atomicity of business persistence does not apply at this boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6065,9 +6096,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded action is a read or in-memory draft construction step and does not perform a persistent multi-step state transition; failure atomicity of business persistence does not apply at this boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6169,9 +6202,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L212-L334"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6273,9 +6308,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_supplier_insights.dart#L335-L365"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6559,9 +6596,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L606-L679"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6662,9 +6701,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded action is a read or in-memory draft construction step and does not perform a persistent multi-step state transition; failure atomicity of business persistence does not apply at this boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L453"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6767,9 +6808,12 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L567-L596",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_03.dart#L248-L260"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -6864,9 +6908,12 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bounded path mutates shared/persistent state across an awaited persistence boundary (and for some rows multiple related domains or rows). Partial failure can expose a split in-memory/storage or related-row state, so failure-atomicity applicability must be assessed; no atomicity result is asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L567-L596",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L101-L130"
+          ],
           "caseIds": []
         },
         "reversal": {

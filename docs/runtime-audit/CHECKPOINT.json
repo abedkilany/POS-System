@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "PRD-retry-concurrency-applicability-reviewed",
+  "checkpoint": "PRD-failure-atomicity-applicability-reviewed",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "73383a2bdafbe2e082694e4c647dd6d90cf20cf0",
-  "workCommit": "73383a2bdafbe2e082694e4c647dd6d90cf20cf0",
+  "latestObservedRemoteHead": "0999e0a2de5232e7037b2367079420bb9836ed85",
+  "workCommit": "0999e0a2de5232e7037b2367079420bb9836ed85",
   "phase": "T01a",
-  "nextTask": "T01A-PRD: review failure, restart and remaining applicability axes",
+  "nextTask": "T01A-PRD: review restart/reversal/sync and remaining pending cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,14 +44,14 @@
     "id": "T01A-PRD",
     "functionsInGroup": 27,
     "unknownCellsInGroup": 25,
-    "dispositionsCertified": 49,
-    "note": "Retry/idempotency and concurrency applicability partially reviewed with direct code evidence. PRD-009 and PRD-022 scope remain unresolved; other axes and unknown cells remain open."
+    "dispositionsCertified": 22,
+    "note": "Failure-atomicity applicability reviewed where persistence or read/draft boundaries are directly visible. PRD-009 and PRD-022 remain scope blockers; print output and other remaining axes stay open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2181,
-      "N/A": 105,
-      "PENDING": 2311
+      "REQUIRED": 2200,
+      "N/A": 108,
+      "PENDING": 2289
     },
     "unknownCells": {
       "OPEN": 330,

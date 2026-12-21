@@ -35,3 +35,8 @@ Sixteen operations are now REQUIRED for `invalid_boundary` where source code val
 ## Retry and concurrency applicability batch
 
 Retry/idempotency is REQUIRED for 22 pending persistent mutation or print paths and N/A for the two explicitly read-only price-history/cost-snapshot paths; PRD-001 was already REQUIRED. Concurrency is REQUIRED for the 25 traced operation scopes that read or mutate shared product/catalog/pricing/supplier-price or print state. PRD-009 (brand replace/delete mismatch) and PRD-022 (unverified direct route) remain pending. These are applicability decisions only and do not assert safe retries, locking, or successful concurrency behavior.
+
+
+## Failure-atomicity applicability batch
+
+Nineteen persistent mutation paths are REQUIRED for failure-atomicity applicability because they update related business/sync state or cross an awaited persistence boundary. Read-only history/cost views and the CSV draft-construction path were set N/A at their bounded boundary. PRD-023 print output remains pending because output failure behavior needs an exact boundary; PRD-009 and PRD-022 remain scope questions. No atomicity behavior is claimed.

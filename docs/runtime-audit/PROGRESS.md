@@ -72,3 +72,8 @@ Resolved 16 pending PRD invalid-boundary slots as REQUIRED from direct field, id
 ## T01A-PRD retry and concurrency applicability batch
 
 Recorded retry/idempotency applicability for 24 rows (22 REQUIRED, two read-only N/A) and concurrency applicability for 25 rows as REQUIRED based on shared state/read boundaries. PRD-009 and PRD-022 remained pending because their operation scopes are not established. No runtime conclusions are implied.
+
+
+## T01A-PRD failure-atomicity applicability batch
+
+Resolved 22 pending rows (19 REQUIRED, three N/A) based on direct multi-step persistence versus read/draft boundaries. PRD-023 output failure scope, PRD-009 indexed source mismatch, and PRD-022 direct-route uncertainty remain pending. No claim of rollback or atomic behavior is made.
