@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SEC-evidence-assessment-in-progress",
+  "checkpoint": "SEC-source-notes-recorded-axis-review-open",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
   "latestObservedRemoteHead": "e45862fb6699d1ad539bdd2dcd3030cbc6e81ede",
@@ -45,6 +45,7 @@
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
     "dispositionsCertified": 0,
-    "note": "Registry rows and linked issue evidence inspected; no adjudication entered. Direct source review and a complete evidence disposition remain outstanding."
+    "note": "Source-path review notes recorded for SEC-001..014 in SEC_SOURCE_REVIEW.md. No applicability or unknown-cell disposition was certified. Continue source-gap reconciliation.",
+    "sourceNotesRecorded": 14
   }
 }
