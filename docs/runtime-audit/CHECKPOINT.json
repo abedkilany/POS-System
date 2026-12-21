@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "one SEC partial field resolved; SET independent review active",
+  "checkpoint": "SET-sync-axis-adjudicated",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "40940994e365e8adeddc027442a2c255c7f310f6",
-  "workCommit": "40940994e365e8adeddc027442a2c255c7f310f6",
+  "latestObservedRemoteHead": "6a541db972da8fc4c3a53a11bd32314d9f980bef",
+  "workCommit": "6a541db972da8fc4c3a53a11bd32314d9f980bef",
   "phase": "T01a",
-  "nextTask": "T01A-SET: adjudicate evidence-backed slots",
+  "nextTask": "T01A-SET: continue remaining axes and unknown cells",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,17 +41,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SEC-SET",
-    "functionsInGroup": 14,
-    "unknownCellsInGroup": 9,
-    "dispositionsCertified": 1,
-    "note": "Resolved SEC-001.T as partial transaction-boundary evidence; 8 SEC unknowns remain open and reversal applicability remains an owner decision. SET is the active independent group."
+    "id": "T01A-SET",
+    "functionsInGroup": 22,
+    "unknownCellsInGroup": 2,
+    "dispositionsCertified": 22,
+    "note": "All 22 SET sync applicability slots now have evidence-backed REQUIRED/N/A dispositions. Remaining SET axes and SET-001.R/T unknown cells are open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2002,
-      "N/A": 79,
-      "PENDING": 2515
+      "REQUIRED": 2018,
+      "N/A": 85,
+      "PENDING": 2493
     },
     "unknownCells": {
       "OPEN": 330,

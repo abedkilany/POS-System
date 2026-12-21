@@ -36,3 +36,8 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - SEC has no remaining PENDING applicability except 14 reversal-axis cells; its 9 literal-unknown cells remain unresolved. Logged OD-001 in `OWNER_DECISIONS.md` and moved to the independent SET group.
 
 - Individual unknown-cell resolution: SEC-001.T is now recorded RESOLVED as `p` (partial explicit transaction-boundary evidence) with source links. The setup method writes identity before an authoritative transaction, roles/users and default seeding inside it, then applies session state after it; the resolution explicitly leaves whole-operation atomicity/recovery/concurrency unclaimed. Ledger now has 330 OPEN and 1 resolved cell.
+
+## SET sync-axis batch
+
+- Source-reviewed the 22 SET sync slots. Sixteen are REQUIRED from explicit identity/profile/accounting sync-record paths. Six are N/A for bounded local presentation/shortcut/feedback preference or sound-output operations with no application data-sync dispatch.
+- Recount: 2,018 REQUIRED / 85 N/A / 2,493 PENDING; 330 unknown cells remain OPEN and one is resolved partial. SET remains in progress; its SET-001.R and SET-001.T unknowns remain open.

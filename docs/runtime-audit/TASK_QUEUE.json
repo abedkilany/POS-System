@@ -22,7 +22,9 @@
       "group": "SET",
       "functions": 22,
       "unknownCells": 2,
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS",
+      "applicabilityResolved": 22,
+      "syncSlotsResolved": 22
     },
     {
       "id": "T01A-PRD",
