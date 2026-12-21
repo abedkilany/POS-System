@@ -51,9 +51,9 @@
   },
   "currentProgress": {
     "applicability": {
-      "N/A": 119,
-      "PENDING": 2246,
-      "REQUIRED": 2231
+      "N/A": 134,
+      "PENDING": 2207,
+      "REQUIRED": 2255
     },
     "unknownCells": {
       "OPEN": 330,
