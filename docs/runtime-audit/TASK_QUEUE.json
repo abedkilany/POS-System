@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
+  "latestObservedRemoteHead": "969c9080d252172bc0dbacd44479ae4c641383b3",
   "currentPhase": "T01a",
   "items": [
     {
@@ -327,7 +327,8 @@
       "id": "T01A-CLOSURE",
       "phase": "T01a",
       "scope": "independent full-count and evidence-link review",
-      "status": "BLOCKED_ON_ALL_T01A_GROUPS"
+      "status": "BLOCKED_OWNER_DECISION",
+      "note": "All 383 functions were source-reviewed; current evidence audit: 0 unsupported approved classifications, but 265 applicability cells remain pending and 298 unknown cells remain open under OD-001\u2013OD-022."
     },
     {
       "id": "T01B-LEGACY-600",
@@ -345,7 +346,7 @@
       "id": "T01B-COVERAGE-GAPS",
       "phase": "T01b",
       "scope": "produce precise coverage matrix and T01c-ready gap list without implementing T01c",
-      "status": "BLOCKED_ON_T01B_REVIEW"
+      "status": "BLOCKED_ON_T01A_CLOSURE"
     },
     {
       "id": "T01-IND-CLOSURE",

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-owner-decision-coverage-audit",
+  "checkpoint": "T01A-all-independent-work-exhausted-owner-blocked",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
-  "workCommit": "318d9b8e7f02632dfc3d6a636feb90515bfe935a",
+  "latestObservedRemoteHead": "969c9080d252172bc0dbacd44479ae4c641383b3",
+  "workCommit": "969c9080d252172bc0dbacd44479ae4c641383b3",
   "phase": "T01a",
-  "nextTask": "Await owner resolutions for the 22 documented decision records; then complete affected T01a dispositions and proceed to T01b",
+  "nextTask": "Resume after owner resolves OD-001\u2013OD-022; apply approved options to T01a, run static closure audit, then start T01b legacy review",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,11 +58,11 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-OWNER-DECISION-COVERAGE-AUDIT",
+    "id": "T01A-INDEPENDENT-CLOSURE-AUDIT",
     "functionsTouched": 383,
     "dispositionsCertified": 0,
     "pendingApplicability": 265,
-    "note": "Mapped remaining pending applicability to exact owner decisions; added OD-022 for CUS/SUP/QUO/DLV reversal policy and corrected OD-004/007/012 scopes. T01b remains gated on T01a closure."
+    "note": "Independent closure audit confirms 0 unsupported approved classifications, all 298 OPEN unknowns individually reviewed but unresolved, 22 owner decision records open. T01b stays gated until T01a closure."
   },
   "currentProgress": {
     "applicability": {
@@ -73,7 +73,6 @@
     "unknownCells": {
       "OPEN": 298,
       "REVIEWED_OPEN": 298,
-      "RESOLVED_PARTIAL": 1,
       "RESOLVED": 33
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
