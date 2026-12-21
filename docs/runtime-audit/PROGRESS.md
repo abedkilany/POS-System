@@ -26,3 +26,5 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - SEC-011 was already `REQUIRED`; it was checked and left unchanged.
 - Recount: applicability moved from 1,934 REQUIRED / 71 N/A / 2,591 PENDING to 1,947 REQUIRED / 71 N/A / 2,578 PENDING. The 331 unknown cells remain OPEN. SEC remains in progress.
 - No runtime/test outcome was inferred; all test review and execution statuses are unchanged.
+
+- Additional SEC batch: resolved nine `invalid_boundary` slots. Seven are REQUIRED from explicit input/identifier/state validation; SEC-003 and SEC-014 are N/A because their bounded commands accept no user-supplied payload, with remote failure separately in scope. Recount: 1,954 REQUIRED / 73 N/A / 2,569 PENDING. SEC unknown cells remain 331 globally.

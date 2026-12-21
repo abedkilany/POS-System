@@ -2276,9 +2276,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The setup accepts username and password values and validates username length and password length; it also branches on existing active-user state. Invalid input/state boundaries apply.",
+          "evidence": [
+            "lib/core/services/store_bootstrap_service.dart#L16-L31"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -2383,9 +2385,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Local and online login validate credential/identifier forms and have inactive, duplicate, rate-limited and credential-failure branches. Invalid boundary applicability is direct.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_01.dart#L481-L565",
+            "lib/data/app_store_identity_users_authentication.dart#L70-L141"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -2479,9 +2484,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Logout has no user-supplied operation payload or free-form setting to validate. Remote failure is handled under the failure axis, so invalid-boundary N/A is scoped to input validation only.",
+          "evidence": [
+            "lib/data/app_store_identity_users_authentication.dart#L219-L237"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -2572,9 +2579,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "User create/edit accepts name, username, role, permission overrides and optional password; the service validates required fields, role existence, duplicate names and password length.",
+          "evidence": [
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L62-L113",
+            "lib/features/settings/users_permissions_page.dart#L327-L568"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -2770,9 +2780,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deletion checks target existence, last-active-admin protection and system-user protection; invalid target and prohibited state boundaries apply.",
+          "evidence": [
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L193-L205",
+            "lib/features/settings/users_permissions_page.dart#L711-L750"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -2867,9 +2880,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role creation/edit accepts role name and permission selection; the service rejects blank names and restricts accepted permission keys.",
+          "evidence": [
+            "lib/data/app_store_identity_users_authentication.dart#L392-L411",
+            "lib/features/settings/users_permissions_page.dart#L172-L283"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -3066,9 +3082,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role deletion has target, built-in-role and assigned-user guards; invalid/prohibited boundary applicability is direct.",
+          "evidence": [
+            "lib/data/app_store_identity_users_authentication.dart#L451-L460",
+            "lib/features/settings/users_permissions_page.dart#L286-L325"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -3480,9 +3499,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Registration validates username/store-name form, reserved store name and password confirmation before remote registration.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_02.dart#L154-L187",
+            "lib/core/services/account_auth_service.dart#L395"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -3575,9 +3597,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The resume-status command is parameterless and accepts no user-supplied value. Remote sync/result failures belong to failure and sync axes, not input-boundary applicability.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_01.dart#L67-L93",
+            "lib/features/security/login_gate_page.dart#L215-L238"
+          ],
           "caseIds": []
         },
         "permissions": {

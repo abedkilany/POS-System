@@ -9,7 +9,7 @@ legacy_linked=347 legacy_unlinked=253
 legacy_mapping_status={'STATIC_LIMITED': 51, 'SUPPORTING_ONLY': 3, 'UNSPECIFIED': 546}
 all_case_review={'PENDING': 974}
 all_case_execution={'NOT_RUN': 974}
-applicability_slots=4596 applicability={'N/A': 71, 'PENDING': 2578, 'REQUIRED': 1947}
+applicability_slots=4596 applicability={'N/A': 73, 'PENDING': 2569, 'REQUIRED': 1954}
 unknown_cells=331 unknown_status={'OPEN': 331}
 legacy_by_file:
   integration_test/app_shell_flow_test.dart: 4

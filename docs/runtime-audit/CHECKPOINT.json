@@ -44,19 +44,20 @@
     "id": "T01A-SEC",
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
-    "dispositionsCertified": 13,
-    "note": "SEC cross_module applicability is resolved for 13 functions with per-row source evidence. Other SEC axes and 9 SEC unknown cells remain open.",
+    "dispositionsCertified": 22,
+    "note": "SEC cross_module (13) and invalid_boundary (9) applicability slots have per-row source-backed dispositions. Remaining SEC axes and 9 unknown cells are open.",
     "sourceNotesRecorded": 14
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 1947,
-      "N/A": 71,
-      "PENDING": 2578
+      "REQUIRED": 1954,
+      "N/A": 73,
+      "PENDING": 2569
     },
     "unknownCells": {
       "OPEN": 331
     },
-    "SEC_cross_module_slots_resolved_this_batch": 13
+    "SEC_cross_module_slots_resolved_this_batch": 13,
+    "SEC_invalid_boundary_slots_resolved_this_batch": 9
   }
 }
