@@ -2362,9 +2362,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded initial-admin bootstrap writes local identity, role/user and session state; it has no data-sync dispatch in the indexed operation. N/A is limited to the sync axis, not a claim that setup has no writes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L16-L95"
+          ],
           "caseIds": []
         }
       }
@@ -2467,9 +2469,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Local login writes local session state and online login uses AccountAuthService authentication/cache. Neither branch dispatches application data synchronization in the indexed login operation; auth/control-plane state is covered separately.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -2577,9 +2581,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Logout calls AccountAuthService logout and clears account/session cache and local session preferences; it does not dispatch application data synchronization in this operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L531-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -2683,9 +2690,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service emits a sync change for user creation and persists sync state; this is an explicit data-sync path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -2790,9 +2799,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The edit path emits a sync change for the saved user and persists sync state; Store Owner edit also has a control-plane path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -2896,9 +2907,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The delete path records a user delete payload as a sync change and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -3003,9 +3016,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role creation records the role as a sync change and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -3110,9 +3125,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role edit uses the same role mutation service, which records the role update as a sync change and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -3216,9 +3233,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role deletion records a role delete payload as a sync change and persists sync state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -3324,9 +3343,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Support password reset calls the account-auth reset endpoint and applies the new password to the local user; the bounded handler does not dispatch application data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         }
       }
@@ -3550,9 +3571,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Owner password change updates account-auth credentials and conditionally saves the matching local owner credentials; the bounded path does not dispatch application data synchronization.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L60-L105"
+          ],
           "caseIds": []
         }
       }
@@ -3657,9 +3680,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Registration uses account-auth registration and local owner provisioning; the bounded path does not dispatch application data synchronization. Control-plane registration remains covered by cross-module and stateful axes.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L154-L234"
+          ],
           "caseIds": []
         }
       }

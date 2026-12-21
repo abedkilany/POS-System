@@ -30,3 +30,7 @@ Set `invalid_boundary` to REQUIRED for SEC-001, SEC-002, SEC-004, SEC-006, SEC-0
 ## SEC stateful-path applicability decisions recorded in this batch
 
 For the SEC rows whose source paths persist shared state or cross remote/local steps, set `retry_idempotency` REQUIRED on SEC-002–010 and SEC-011–014 (13 slots), `concurrency` REQUIRED on the same 13 slots, and `failure_atomicity` REQUIRED on SEC-002–010 and SEC-012–014 (12 slots). Set `restart` REQUIRED on SEC-002, SEC-003, SEC-013, and SEC-014 (4 slots). Each row carries code links and a scope-limited rationale in `obligations.json`. These are applicability requirements to inspect; none asserts a safe retry, serialization, rollback, or restart result.
+
+## SEC synchronization-axis decisions recorded in this batch
+
+Set `sync` to REQUIRED for SEC-004 through SEC-009 because the exact user/role mutation service records sync changes and persists sync state. Set `sync` to N/A for SEC-001, SEC-002, SEC-003, SEC-010, SEC-012, and SEC-013 because the bounded functions are setup, auth/session, password-reset, or registration/control-plane paths that persist their own local/account state but do not dispatch application data synchronization. N/A is scoped to the application data-sync axis and does not hide their physical writes or remote control-plane dependencies. SEC-011 and SEC-014 were already REQUIRED and were not changed. Per-row evidence and exact reasons are in `obligations.json`.

@@ -3,8 +3,8 @@
   "checkpoint": "SEC-cross-module-slots-adjudicated",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "2b4f481c3b9dce5df87b29ca06c953e56462c563",
-  "workCommit": "2b4f481c3b9dce5df87b29ca06c953e56462c563",
+  "latestObservedRemoteHead": "f6d0b830967735045c9a96d8430910d7ff79f6da",
+  "workCommit": "f6d0b830967735045c9a96d8430910d7ff79f6da",
   "phase": "T01a",
   "nextTask": "continue SEC applicability and unknown-cell adjudication",
   "completedBatches": [],
@@ -44,21 +44,22 @@
     "id": "T01A-SEC",
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
-    "dispositionsCertified": 64,
-    "note": "SEC source-backed applicability dispositions recorded for cross_module (13), invalid_boundary (9), retry_idempotency (13), concurrency (13), failure_atomicity (12), and restart (4). Remaining SEC axes and its 9 unknown cells remain open.",
+    "dispositionsCertified": 76,
+    "note": "SEC applicability source dispositions now cover cross_module (13), invalid_boundary (9), retry_idempotency (13), concurrency (13), failure_atomicity (12), restart (4), and sync (12). SEC reversal applicability and 9 unknown cells remain open.",
     "sourceNotesRecorded": 14
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 1996,
-      "N/A": 73,
-      "PENDING": 2527
+      "REQUIRED": 2002,
+      "N/A": 79,
+      "PENDING": 2515
     },
     "unknownCells": {
       "OPEN": 331
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,
-    "SEC_stateful_axis_slots_resolved_this_batch": 42
+    "SEC_stateful_axis_slots_resolved_this_batch": 42,
+    "SEC_sync_slots_resolved_this_batch": 12
   }
 }
