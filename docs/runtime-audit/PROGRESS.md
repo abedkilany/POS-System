@@ -263,3 +263,7 @@ Added per-axis reason and direct source links to 19 previously approved SEC/BAR/
 ## 2026-01-08 — Product/catalog evidence and scope reconciliation
 
 Added per-cell source evidence to 18 PRD approvals. Reopened all seven approved applicability axes on PRD-009 because the indexed brand replace/delete function does not match the traced category/unit handler. Recount: REQUIRED 3,363, N/A 967, PENDING 266; 84 approved classifications still lack stored reason/evidence fields. All 298 open unknown cells remain individually reviewed.
+
+## 2026-01-08 — Accounting evidence reconciliation
+
+Added direct source reasons/evidence for 20 existing ACC decisions across account edit/activation, account roles, period close and single/batch depreciation. Recount remains REQUIRED 3,363 / N/A 967 / PENDING 266; 64 approved classifications still lack a stored reason or evidence list.

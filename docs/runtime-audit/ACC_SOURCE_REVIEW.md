@@ -38,3 +38,7 @@ The 12 ACC unknown cells remain `REVIEWED_OPEN` under OD-007. No synchronization
 ## ACC residual retry and snapshot synchronization pass
 
 ACC-008/009/010 retry, concurrency and failure-atomicity slots are REQUIRED from their actual multi-step writes (cash location plus optional linked account/default selection; opening journal plus balance update in a transaction; payment-account/default update). ACC-001–010, ACC-014, ACC-016 and ACC-020 sync slots are REQUIRED because their affected accounting tables appear in the unified snapshot section and explicit snapshot-to-SQLite table map. ACC-011–013, ACC-015, ACC-017–019 and ACC-021/022 remain sync PENDING: the inspected accounting snapshot mapping does not include their cheque, fixed-asset, cost-center or branch tables, and absence of a mapping alone is not used to assert N/A or to invent a sync contract. Reversal slots remain under OD-007.
+
+## Evidence-field reconciliation
+
+Added direct service reasons/evidence for ACC-002/003 account writes, ACC-005 persisted role settings and posting consumers, ACC-014 trial-balance/period-close boundaries, and ACC-018/019 depreciation arithmetic, fixed-asset persistence, journal integration and duplicate/concurrency checks. These are applicability classifications; no runtime success is asserted.

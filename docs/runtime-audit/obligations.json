@@ -18513,16 +18513,21 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Account edit reads the existing account and duplicate-code references, then updates SQLite account fields and audit state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L99-L183"
+          ],
           "caseIds": [
             "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Account edits change shared chart-of-accounts records consumed by accounting posting and payment-account validation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L99-L183",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_voucher_posting.dart#L95-L135"
+          ],
           "caseIds": [
             "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
@@ -18625,8 +18630,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Account activation updates the persisted account status/version and records the mutation in accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L184-L211"
+          ],
           "caseIds": [
             "AUD-ACC-INACTIVE-HISTORY"
           ]
@@ -18859,8 +18866,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Account-role configuration reads and updates persisted accounting role/settings records.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L475-L560"
+          ],
           "caseIds": [
             "AUD-ACC-TAX-ROLE-HISTORY",
             "AUD-ACC-CASH-ROLE-HISTORY"
@@ -18868,8 +18877,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Configured accounting account roles are resolved by voucher/journal posting paths to select shared receivable/payable accounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L475-L560",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_voucher_posting.dart#L115-L135"
+          ],
           "caseIds": [
             "AUD-ACC-TAX-ROLE-HISTORY",
             "AUD-ACC-CASH-ROLE-HISTORY"
@@ -19829,8 +19841,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Period close reads trial-balance totals and rejects an unbalanced period before persisting the closed status.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": [
             "AUD-ACC-PERIOD-SCOPE-PASS",
             "AUD-ACC-PERIOD-SCOPE-IMBALANCE"
@@ -19838,8 +19852,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Period close reads journal/account totals and writes the period closed status to persistent accounting state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": [
             "AUD-ACC-PERIOD-SCOPE-PASS",
             "AUD-ACC-PERIOD-INACTIVE-HISTORY",
@@ -19848,8 +19864,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The close-period decision depends on journal/account trial-balance state and then changes the period consumed by accounting posting/report paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L230-L290"
+          ],
           "caseIds": [
             "AUD-ACC-PERIOD-INACTIVE-HISTORY"
           ]
@@ -19865,16 +19884,21 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Close-period balance validation and closed-status update are separate read/write steps; concurrent posting or close attempts can race and require review.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_voucher_posting.dart#L200-L285"
+          ],
           "caseIds": [
             "AUD-ACC-PERIOD-POST-CLOSE-RACE"
           ]
         },
         "failure_atomicity": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Period close calculates balance and then updates period status; failure between validation and persistence is an applicable boundary, with no atomicity result asserted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": [
             "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
             "AUD-ACC-PERIOD-AUDIT-ATOMICITY"
@@ -20271,8 +20295,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Depreciation derives elapsed eligible months, caps depreciation at remaining value and rounds monthly/remaining amounts before posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20280,8 +20306,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The operation reads fixed assets and existing depreciation periods and persists depreciation records and journal rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20289,16 +20317,20 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Depreciation posts journal entries against configured expense/accumulated-depreciation accounts and persists fixed-asset depreciation state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE"
           ]
         },
         "retry_idempotency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The operation checks existing depreciation rows for the target period before creating a journal/depreciation record; replay and duplicate-period behavior require coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20306,8 +20338,10 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Eligibility/existing-period checks precede journal and depreciation writes; concurrent depreciation attempts can race and require review.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20378,8 +20412,10 @@
         },
         "calculation": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Depreciation derives elapsed eligible months, caps depreciation at remaining value and rounds monthly/remaining amounts before posting.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20387,8 +20423,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The operation reads fixed assets and existing depreciation periods and persists depreciation records and journal rows.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20396,16 +20434,20 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Depreciation posts journal entries against configured expense/accumulated-depreciation accounts and persists fixed-asset depreciation state.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE"
           ]
         },
         "retry_idempotency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "The operation checks existing depreciation rows for the target period before creating a journal/depreciation record; replay and duplicate-period behavior require coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
@@ -20413,8 +20455,10 @@
         },
         "concurrency": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Eligibility/existing-period checks precede journal and depreciation writes; concurrent depreciation attempts can race and require review.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": [
             "AUD-ACC-DEPRECIATION-PERIOD-RACE",
             "AUD-ACC-DEPRECIATION-MULTI-RACE"
