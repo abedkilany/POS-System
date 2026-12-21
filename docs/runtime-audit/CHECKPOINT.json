@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "ACC-journal-cash-cheque",
+  "checkpoint": "ACC-complete-source-review",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "b1ffacf16f112cd6f32130d22bcb6ee0f185439d",
-  "workCommit": "b1ffacf16f112cd6f32130d22bcb6ee0f185439d",
+  "latestObservedRemoteHead": "da6f5abf6ddede62dc99210a52ea152ff5000253",
+  "workCommit": "da6f5abf6ddede62dc99210a52ea152ff5000253",
   "phase": "T01a",
-  "nextTask": "T01A-ACC: review period, VAT, fixed-asset and master-data functions ACC-014–022",
+  "nextTask": "T01A-SAL: review sales function applicability and unknown cells",
   "completedBatches": [
-    "ACC-journal-cash-cheque"
+    "ACC-journal-cash-cheque",
+    "ACC-complete-source-review"
   ],
   "baseline": {
     "functions": 383,
@@ -45,19 +46,19 @@
   "currentBatch": {
     "id": "T01A-ACC",
     "functionsInGroup": 22,
-    "functionsReviewedThrough": "ACC-013",
+    "functionsReviewed": 22,
     "unknownCellsInGroup": 12,
     "unknownCellsReviewed": 12,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 51,
-    "newDispositionsThisBatch": 24,
-    "note": "ACC-001–013 source reviewed. 24 additional applicability decisions are directly evidenced; ACC-014–022 continue."
+    "dispositionsCertified": 87,
+    "newDispositionsThisBatch": 36,
+    "note": "All ACC source/UI functions reviewed. 12 unknowns remain REVIEWED_OPEN under OD-007."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2409,
-      "N/A": 159,
-      "PENDING": 2028
+      "REQUIRED": 2441,
+      "N/A": 163,
+      "PENDING": 1992
     },
     "unknownCells": {
       "OPEN": 330,

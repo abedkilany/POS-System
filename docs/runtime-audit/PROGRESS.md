@@ -126,3 +126,7 @@ Reviewed ACC-001–005 account create/edit/activate/delete and role configuratio
 ## 2026-01-08 — ACC journal/cash/cheque batch
 
 Reviewed ACC-006–013 against direct accounting UI/service paths. Added 24 evidence-backed applicability dispositions (18 REQUIRED, 6 N/A) for journal, cash-location, opening-balance, payment-account and cheque operations. Manual journal edit's explicit reversal pipeline was marked applicable; this is not a claim that reversal behavior has passed. Rebuilt inventory and ran the static registry validator: `STRUCTURAL_OK: 383 functions, 67 risks, 0 without mapped cases; 330 unknown cells open; execution not assessed`. Live applicability totals: REQUIRED 2,409; N/A 159; PENDING 2,028. ACC reversal/sync and other uncertain boundaries remain pending. No application or test files changed; no tests, analyzer, build, app, or Actions ran.
+
+## 2026-01-08 — ACC periods/assets/settings batch
+
+Reviewed ACC-014–022 source routes. Added 36 evidence-backed applicability dispositions, including explicit close-period balance validation, tax-setting persistence/consumption, fixed-asset acquisition and depreciation journaling, and cost center/branch master-data scope. The 12 unknown cells remain open under OD-007. Inventory and structural validation are being refreshed from live registry records; no runtime execution is represented.

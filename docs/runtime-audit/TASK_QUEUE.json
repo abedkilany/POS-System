@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "b1ffacf16f112cd6f32130d22bcb6ee0f185439d",
+  "latestObservedRemoteHead": "da6f5abf6ddede62dc99210a52ea152ff5000253",
   "currentPhase": "T01a",
   "items": [
     {
@@ -136,14 +136,14 @@
       "group": "ACC",
       "functions": 22,
       "unknownCells": 12,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_OWNER_DECISION",
       "masterAccountsReviewed": 5,
       "unknownCellsReviewed": 12,
       "unknownCellsResolved": 0,
-      "applicabilityResolved": 51,
+      "applicabilityResolved": 87,
       "ownerDecision": "OD-007",
-      "note": "ACC-001–013 source reviewed. This batch dispositioned 24 applicability cells with direct code evidence (18 REQUIRED, 6 N/A); prior 27 retained. Twelve unknown cells stay REVIEWED_OPEN; ACC-014–022 remain.",
-      "accountingFunctionsReviewedThrough": "ACC-013"
+      "note": "ACC-001–022 source reviewed. 87 applicability dispositions recorded with code evidence. All 12 unknown cells individually reviewed but remain OPEN under OD-007; ACC group cannot close.",
+      "accountingFunctionsReviewedThrough": "ACC-022"
     },
     {
       "id": "T01A-SAL",

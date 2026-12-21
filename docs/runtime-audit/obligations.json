@@ -18674,9 +18674,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The close operation no-ops for a missing/already-closed period and rejects a non-balanced trial balance before updating status.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18779,9 +18781,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The shared service accepts only cost_centers or accounting_branches; unsupported table identifiers throw before SQL interpolation. Code/name payload boundary behavior also needs coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18794,9 +18799,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The operation inserts code/name/status metadata and performs no amount or derived-value calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18809,27 +18816,36 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Master data is created for accounting use; the UI exposes cost center and branch creation, and journal/accounting records carry these identifiers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -18877,9 +18893,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The settings UI parses an entered percentage and the maintenance service clamps/normalizes the default rate; tax-profile updates also persist a selected default profile.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_settings.dart#L58-L83"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18892,9 +18911,12 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Tax configuration includes percent-rate normalization and downstream tax amount derivation from the selected profile/rate.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L70-L106"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -18907,27 +18929,36 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The configured default tax rate/profile is consumed by accounting tax breakdown and business-document accounting calculations.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L70-L106"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Tax configuration updates persistent application settings/profile state, making replay, concurrent update and partial persistence checks applicable; result is not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Tax configuration updates persistent application settings/profile state, making replay, concurrent update and partial persistence checks applicable; result is not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Tax configuration updates persistent application settings/profile state, making replay, concurrent update and partial persistence checks applicable; result is not executed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L360-L510"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -18971,9 +19002,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Asset creation rejects nonpositive purchase value, non-postable/non-fixed asset accounts, same debit/credit account and missing cash drawer session when cash is selected.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L3-L130"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18986,9 +19019,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Asset acquisition rounds purchase value and posts corresponding debit/credit journal amounts.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L3-L130"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -19001,9 +19036,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The service inserts a fixed asset, posts an accounting journal, and can update cash drawer/location state within the acquisition flow.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L3-L130"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -19071,9 +19108,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Single-asset depreciation rejects missing/inactive assets; the all-assets route filters for active assets with positive life and value. Per-period duplicate detection is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -19176,9 +19215,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Single-asset depreciation rejects missing/inactive assets; the all-assets route filters for active assets with positive life and value. Per-period duplicate detection is explicit.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_fixed_assets.dart#L260-L455"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -19283,9 +19324,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Period creation accepts name/start/end inputs and persists their UTC values; date-range input boundary assertions apply, while the service currently contains no validation outcome to assume.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -19298,9 +19341,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The operation persists a period name and supplied dates without deriving an accounting amount.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -19313,27 +19358,35 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Created accounting periods are the persistent records consumed by the period-close operation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Accounting period creation is a durable database insert, so duplicate/replay, concurrent creation and partial persistence boundaries are applicable; results remain unexecuted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Accounting period creation is a durable database insert, so duplicate/replay, concurrent creation and partial persistence boundaries are applicable; results remain unexecuted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Accounting period creation is a durable database insert, so duplicate/replay, concurrent creation and partial persistence boundaries are applicable; results remain unexecuted.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_drawers.dart#L398-L474"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -19376,9 +19429,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The shared service accepts only cost_centers or accounting_branches; unsupported table identifiers throw before SQL interpolation. Code/name payload boundary behavior also needs coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -19391,9 +19447,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The operation inserts code/name/status metadata and performs no amount or derived-value calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -19406,27 +19464,36 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Master data is created for accounting use; the UI exposes cost center and branch creation, and journal/accounting records carry these identifiers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -19469,9 +19536,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The shared service accepts only cost_centers or accounting_branches; unsupported table identifiers throw before SQL interpolation. Code/name payload boundary behavior also needs coverage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -19484,9 +19554,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The operation inserts code/name/status metadata and performs no amount or derived-value calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -19499,27 +19571,36 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Master data is created for accounting use; the UI exposes cost center and branch creation, and journal/accounting records carry these identifiers.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L224-L257"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "This operation performs an application-persistent master-data insert, so duplicate/replay, concurrent insert and partial persistence boundaries are applicable; outcomes are unverified.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounting_helpers.dart#L3-L31"
+          ],
           "caseIds": []
         },
         "reversal": {
