@@ -28,3 +28,5 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - No runtime/test outcome was inferred; all test review and execution statuses are unchanged.
 
 - Additional SEC batch: resolved nine `invalid_boundary` slots. Seven are REQUIRED from explicit input/identifier/state validation; SEC-003 and SEC-014 are N/A because their bounded commands accept no user-supplied payload, with remote failure separately in scope. Recount: 1,954 REQUIRED / 73 N/A / 2,569 PENDING. SEC unknown cells remain 331 globally.
+
+- Additional SEC stateful-path batch: resolved 42 slots as REQUIRED: retry/idempotency 13, concurrency 13, failure atomicity 12, restart 4. The reasons are limited to applicability from source-visible writes, shared state and multi-step boundaries. Recount: 1,996 REQUIRED / 73 N/A / 2,527 PENDING. The 331 unknown cells remain OPEN; all cases remain pending and not run.

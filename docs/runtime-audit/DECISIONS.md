@@ -26,3 +26,7 @@ Set `cross_module` to `REQUIRED` for SEC-001 through SEC-010 except SEC-011, and
 ## SEC invalid-boundary applicability decisions recorded in this batch
 
 Set `invalid_boundary` to REQUIRED for SEC-001, SEC-002, SEC-004, SEC-006, SEC-007, SEC-009, and SEC-013 because each accepts a username/password, role/user identifier, permission selection, or registration payload and the cited code validates it or guards an invalid/prohibited state. Set it to N/A for SEC-003 and SEC-014 because logout and resume-status are parameterless actions with no user-supplied payload; remote result/failure boundaries remain tracked by their own axes. Each row carries its own reason and source evidence in `obligations.json`. This is applicability only and does not claim the scenarios are covered or executed.
+
+## SEC stateful-path applicability decisions recorded in this batch
+
+For the SEC rows whose source paths persist shared state or cross remote/local steps, set `retry_idempotency` REQUIRED on SEC-002–010 and SEC-011–014 (13 slots), `concurrency` REQUIRED on the same 13 slots, and `failure_atomicity` REQUIRED on SEC-002–010 and SEC-012–014 (12 slots). Set `restart` REQUIRED on SEC-002, SEC-003, SEC-013, and SEC-014 (4 slots). Each row carries code links and a scope-limited rationale in `obligations.json`. These are applicability requirements to inspect; none asserts a safe retry, serialization, rollback, or restart result.

@@ -44,20 +44,21 @@
     "id": "T01A-SEC",
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
-    "dispositionsCertified": 22,
-    "note": "SEC cross_module (13) and invalid_boundary (9) applicability slots have per-row source-backed dispositions. Remaining SEC axes and 9 unknown cells are open.",
+    "dispositionsCertified": 64,
+    "note": "SEC source-backed applicability dispositions recorded for cross_module (13), invalid_boundary (9), retry_idempotency (13), concurrency (13), failure_atomicity (12), and restart (4). Remaining SEC axes and its 9 unknown cells remain open.",
     "sourceNotesRecorded": 14
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 1954,
+      "REQUIRED": 1996,
       "N/A": 73,
-      "PENDING": 2569
+      "PENDING": 2527
     },
     "unknownCells": {
       "OPEN": 331
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
-    "SEC_invalid_boundary_slots_resolved_this_batch": 9
+    "SEC_invalid_boundary_slots_resolved_this_batch": 9,
+    "SEC_stateful_axis_slots_resolved_this_batch": 42
   }
 }

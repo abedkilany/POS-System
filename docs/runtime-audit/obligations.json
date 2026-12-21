@@ -2429,21 +2429,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2453,9 +2459,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation persists or clears session/owner state, provisions local state, or synchronizes durable store state. Restart behavior must be assessed for this operation; persistence success is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -2527,21 +2535,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L531-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L531-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L531-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2551,9 +2568,12 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation persists or clears session/owner state, provisions local state, or synchronizes durable store state. Restart behavior must be assessed for this operation; persistence success is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L531-L570",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -2624,21 +2644,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2725,21 +2751,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2825,21 +2857,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2926,21 +2964,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3027,21 +3071,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3127,21 +3177,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3229,21 +3285,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3335,15 +3397,21 @@
           ]
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L283-L303",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L283-L303",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_01.dart#L95-L544"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
@@ -3443,21 +3511,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L60-L105"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L60-L105"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L60-L105"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3545,21 +3619,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L154-L234"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L154-L234"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L154-L234"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3569,9 +3649,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation persists or clears session/owner state, provisions local state, or synchronizes durable store state. Restart behavior must be assessed for this operation; persistence success is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page_methods_02.dart#L154-L234"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -3642,21 +3724,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation writes local application state or control-plane state. Retrying the same user action can revisit that state transition, so retry/idempotency behavior is an applicable contract to assess; this is not a claim that retries are safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page.dart#L215-L234"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation changes shared session, user/role, credential, registration, or synchronized store state. Concurrent invocations can contend on that state, so concurrency applicability is direct; this is not a claim that concurrent execution is safe.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page.dart#L215-L234"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation has multiple persistence or remote/local steps, or a sync operation with stateful stages. Partial failure can leave a cross-step state boundary, so failure-atomicity applicability is direct; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page.dart#L215-L234"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -3666,9 +3754,11 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required: the bounded operation persists or clears session/owner state, provisions local state, or synchronizes durable store state. Restart behavior must be assessed for this operation; persistence success is not inferred.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/security/login_gate_page.dart#L215-L234"
+          ],
           "caseIds": []
         },
         "sync": {
