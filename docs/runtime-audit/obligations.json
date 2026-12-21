@@ -26282,16 +26282,22 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Trial-balance view queries persisted account/journal entry and line records; physical read tracing applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Trial balance aggregates journal postings originating from sales, purchases, expenses, inventory and cash accounting paths.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L1-L150"
+          ],
           "caseIds": [
             "AUD-ACC-INACTIVE-HISTORY",
             "AUD-ACC-PERIOD-INACTIVE-HISTORY",
@@ -26395,16 +26401,22 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Income-statement report reads persisted journal lines and account classifications over a bounded period.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L150-L300"
+          ],
           "caseIds": [
             "AUD-ACC-ACCOUNT-TYPE-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Income statement combines account/journal balances produced by multiple operating modules.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_financial_statements.dart#L150-L300"
+          ],
           "caseIds": [
             "AUD-ACC-INACTIVE-HISTORY",
             "AUD-ACC-ACCOUNT-TYPE-HISTORY"
@@ -26617,16 +26629,22 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Cash-flow report queries persisted journal/account and cash transaction state for the selected date range.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart#L1-L180"
+          ],
           "caseIds": [
             "AUD-ACC-CASH-ROLE-HISTORY"
           ]
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Cash-flow derivation combines accounting entries and cash movement/operation data.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart#L1-L180"
+          ],
           "caseIds": [
             "AUD-ACC-CASH-ROLE-HISTORY"
           ]
@@ -26725,8 +26743,10 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "Tax report reads persisted journal/tax account configuration and business transaction rows for its reporting range.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_tax_reports.dart#L180-L330"
+          ],
           "caseIds": [
             "AUD-ACC-TAX-ROLE-HISTORY"
           ]
@@ -26845,8 +26865,11 @@
         },
         "physical_reads_writes": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "General-ledger filters query persisted accounts, journal entries and journal lines.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116-L190"
+          ],
           "caseIds": [
             "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
             "AUD-ACC-REVERSAL-CLOSED-BRANCH",
@@ -26855,8 +26878,11 @@
         },
         "cross_module": {
           "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "reason": "General-ledger rows retain source/reference types from different operating modules and expose their journal lineage.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116-L190"
+          ],
           "caseIds": [
             "AUD-ACC-INACTIVE-HISTORY",
             "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
@@ -26881,9 +26907,12 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "REQUIRED",
-          "reason": "An indexed case is explicitly linked to this function and axis, so the axis applies. The case remains pending review/execution.",
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded general-ledger route only queries and displays persisted rows; it does not mutate business, sync or external durable state whose partial persistence requires atomicity review.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_ledger_reports.dart#L3-L337",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116-L190"
+          ],
           "caseIds": [
             "AUD-ACC-REVERSAL-CLOSED-GLOBAL",
             "AUD-ACC-REVERSAL-CLOSED-BRANCH"

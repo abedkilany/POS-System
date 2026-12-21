@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-expense-evidence-reconciliation",
+  "checkpoint": "T01A-report-evidence-reconciliation",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "9acc56f1bc272ad6bf01f6d2444caa9fa3f6f80b",
-  "workCommit": "9acc56f1bc272ad6bf01f6d2444caa9fa3f6f80b",
+  "latestObservedRemoteHead": "5634d5c83f09d1c63e066793d93df1a10aaa9746",
+  "workCommit": "5634d5c83f09d1c63e066793d93df1a10aaa9746",
   "phase": "T01a",
-  "nextTask": "T01A continue evidence reconciliation for 49 approved classifications lacking stored reasons/evidence",
+  "nextTask": "T01A continue evidence reconciliation for 39 approved classifications still lacking stored reasons/evidence",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,16 +58,16 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-EXP-EVIDENCE-RECONCILIATION",
-    "functionsTouched": 8,
-    "dispositionsCertified": 15,
+    "id": "T01A-RPT-EVIDENCE-RECONCILIATION",
+    "functionsTouched": 6,
+    "dispositionsCertified": 10,
     "pendingApplicability": 266,
-    "note": "Added exact service/UI evidence for draft, posted expense, cash settlement/refund, statement and expense-catalog decisions."
+    "note": "Added report read/cross-domain evidence; classified RPT-006 failure atomicity N/A for a read-only view."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3363,
-      "N/A": 967,
+      "REQUIRED": 3362,
+      "N/A": 968,
       "PENDING": 266
     },
     "unknownCells": {
@@ -80,6 +80,6 @@
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,
     "SEC_stateful_axis_slots_resolved_this_batch": 42,
     "SEC_sync_slots_resolved_this_batch": 12,
-    "approvedClassificationsMissingEvidence": 49
+    "approvedClassificationsMissingEvidence": 39
   }
 }

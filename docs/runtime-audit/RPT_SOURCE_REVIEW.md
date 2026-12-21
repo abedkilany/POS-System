@@ -22,3 +22,7 @@ Evidence target: baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. The review
 ## Residuals
 
 All 23 RPT functions were source-reviewed. 157 applicability cells were dispositioned for report/read/output paths; RPT-023's mutation boundaries were corrected to the actual chart page. Four read/output-only historical R cells (RPT-017/018/019/020) were individually resolved N/A. RPT-023.R remains OPEN. T01a remains open; report calculations and assertions remain unexecuted.
+
+## Evidence-field reconciliation
+
+Added direct report/service evidence for RPT-001/002/004/005 database-read and cross-domain findings and RPT-006 general-ledger query/lineage. Reclassified RPT-006 failure_atomicity to N/A because the bounded view performs reads/display only and has no persistent mutation or external durable output boundary. Report arithmetic remains unexecuted.

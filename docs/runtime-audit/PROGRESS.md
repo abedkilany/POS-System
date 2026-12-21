@@ -271,3 +271,7 @@ Added direct source reasons/evidence for 20 existing ACC decisions across accoun
 ## 2026-01-08 — Expense evidence reconciliation
 
 Added 15 direct-evidence rationales for EXP edit/cancel, credit settlement, cash refund, statement calculation and expense catalog boundaries. Recount remains REQUIRED 3,363 / N/A 967 / PENDING 266; 49 approved classifications still need stored reason/evidence fields.
+
+## 2026-01-08 — Report evidence reconciliation
+
+Added per-axis evidence for RPT trial-balance/income/cash-flow/tax/general-ledger reads and cross-domain lineage. Reclassified RPT-006 failure_atomicity to N/A from its read/display-only route. Recount: REQUIRED 3,362 / N/A 968 / PENDING 266; 39 approved classifications still lack stored reason/evidence fields.
