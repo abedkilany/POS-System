@@ -9,3 +9,7 @@ Baseline `02b8cef554d2caf26b485b6813e366963d97ee49`. Supplier operations were tr
 - **SUP-006 statement:** selects date range, filters accounting transactions and dispatches statement PDF to platform print. Invalid-boundary, calculation, cross-module, retry and concurrency are REQUIRED; failure/reversal/restart/sync remain open under source-boundary evidence.
 
 All eight SUP unknown cells were individually reviewed against Issue #15 comment 7847797774 and marked `REVIEWED_OPEN` in `obligations.json`. Supplier create/edit has no exact same-ID inverse; ledger and statement observer/output boundaries remain incomplete. OD-004 applies.
+
+## Residual observer evidence sweep
+
+SUP-005 is a read-only supplier balance/ledger panel; retry/idempotency, concurrency, failure atomicity, restart and sync are N/A for the bounded query/display route. SUP-006 statement output has no business transaction to partially commit or sync. No report result was executed or accepted.

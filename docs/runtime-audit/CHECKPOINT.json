@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-residual-evidence-sweep-2",
+  "checkpoint": "T01A-residual-customer-supplier-cash",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "3049b90fc16249930353b3911530a83e10522edc",
-  "workCommit": "3049b90fc16249930353b3911530a83e10522edc",
+  "latestObservedRemoteHead": "8a914bb7367fc7966a2c716f32a1ba20b90d01e5",
+  "workCommit": "8a914bb7367fc7966a2c716f32a1ba20b90d01e5",
   "phase": "T01a",
-  "nextTask": "T01A independent residual evidence: CUS, SUP, CSH and ACC non-reversal axes",
+  "nextTask": "T01A independent residual evidence: ACC synchronization and mutation boundaries",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-RESIDUAL-PRD-BAR",
-    "functionsTouched": 8,
-    "dispositionsCertified": 22,
-    "pendingApplicability": 341,
-    "note": "Source-backed reporting, price-input and barcode scope clarified; unknown-cell count unchanged."
+    "id": "T01A-RESIDUAL-CUS-SUP-CSH",
+    "functionsTouched": 26,
+    "dispositionsCertified": 49,
+    "pendingApplicability": 292,
+    "note": "Cash sync writes traced to unified snapshots and legacy materialization. No business actions run."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 3322,
-      "N/A": 933,
-      "PENDING": 341
+      "REQUIRED": 3336,
+      "N/A": 968,
+      "PENDING": 292
     },
     "unknownCells": {
       "OPEN": 298,

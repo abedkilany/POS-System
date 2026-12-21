@@ -99,10 +99,10 @@
       "unknownCells": 11,
       "status": "BLOCKED_OWNER_DECISION",
       "ownerDecision": "OD-004",
-      "applicabilityResolved": 42,
+      "applicabilityResolved": 50,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "note": "Eight customer functions traced; 11 residual cells individually reviewed and remain OPEN. Observer and print persistence boundary evidence remains incomplete."
+      "note": "Eight customer functions reviewed; observer/report boundaries now have direct applicability dispositions. Reversal/unknown policy remains open under OD-004."
     },
     {
       "id": "T01A-SUP",
@@ -112,10 +112,10 @@
       "unknownCells": 8,
       "status": "BLOCKED_OWNER_DECISION",
       "ownerDecision": "OD-004",
-      "applicabilityResolved": 31,
+      "applicabilityResolved": 39,
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
-      "note": "Supplier CRUD, payment and ledger routes source-reviewed. Eight residual cells individually reviewed; all remain OPEN under OD-004."
+      "note": "Supplier service and statement/view scopes reviewed; reversal and unknown evidence residuals remain under OD-004."
     },
     {
       "id": "T01A-CSH",
@@ -125,10 +125,10 @@
       "unknownCells": 11,
       "status": "BLOCKED_OWNER_DECISION",
       "ownerDecision": "OD-006",
-      "applicabilityResolved": 25,
+      "applicabilityResolved": 39,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "note": "Cash session/operations/reversal/view routes source-reviewed. 11 unknown cells remain open; CSH-006 direct UI scope is an owner decision."
+      "note": "Cash write sync routes tied to cash ledger/unified snapshot; CSH-006 scope and reversal unknowns remain under OD-006."
     },
     {
       "id": "T01A-ACC",

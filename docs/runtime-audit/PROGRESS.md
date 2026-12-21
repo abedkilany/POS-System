@@ -231,3 +231,7 @@ Rechecked remaining non-reversal applicability questions against direct code. MF
 ## 2026-01-08 — PRD/BAR residual applicability sweep
 
 Resolved 22 additional direct-source cells: product-brand operation calculation scope, PRD-022 read-only supplier purchase insight boundaries, price-list print/CSV editor/unit-form boundaries, and barcode scan/generate/copy scopes. PRD-013–017 sync remains pending under OD-004 until the accepted sync evidence threshold is satisfied. Recount: REQUIRED 3,322, N/A 933, PENDING 341; OPEN unknowns 298.
+
+## 2026-01-08 — CUS/SUP/CSH residual applicability sweep
+
+Resolved 49 additional code-backed cells for customer/supplier ledger observers and cash routes. Customer/supplier balance/statement report observer retry, concurrency, failure, restart and sync axes are N/A where the bounded route only reads/outputs; CUS-008 empty/output boundary is REQUIRED. CSH-001–007 sync is REQUIRED because cash drawer/location/ledger state participates in unified snapshots; CSH-008 is REQUIRED because history load materializes legacy ledger rows. CSH-009–012 report boundaries and read/output scopes were dispositioned. Recount: REQUIRED 3,336, N/A 968, PENDING 292; OPEN unknown cells 298. No cash transaction, report, print or production action was run.

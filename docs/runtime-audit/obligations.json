@@ -8210,21 +8210,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8234,15 +8240,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         }
       }
@@ -8330,9 +8340,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8342,15 +8354,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         }
       }
@@ -8370,9 +8386,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Unpaid customer account print/report must handle empty source rows and output failure boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L1-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -8429,9 +8447,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L1-L160"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -8441,15 +8461,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L1-L160"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/customers/customers_page.dart#L1-L160"
+          ],
           "caseIds": []
         }
       }
@@ -8997,21 +9021,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9021,15 +9051,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded customer/supplier balance and ledger panel queries journal/subledger rows and displays derived values. It does not mutate the underlying account or ledger in this route.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_subledgers.dart#L343-L520"
+          ],
           "caseIds": []
         }
       }
@@ -9117,9 +9151,11 @@
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -9129,15 +9165,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded account statement/unpaid customer output reads ledger data and invokes report output; it has no business mutation transaction to partially commit or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_ledger_widgets.dart#L164-L220"
+          ],
           "caseIds": []
         }
       }
@@ -16922,9 +16962,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17036,9 +17079,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17148,9 +17194,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17263,9 +17312,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17381,9 +17433,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17484,9 +17539,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17616,9 +17674,12 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash drawer/deposit/withdrawal/transfer/reversal writes affect cash drawer/location or cash-ledger state included in unified snapshots; sync impact applies.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17650,9 +17711,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history/summary/report/receipt routes include empty selection, session/location and report-output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17734,9 +17797,13 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history load calls idempotent legacy voucher-to-cash-ledger materialization before reading; cash ledger state is included in unified snapshots.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L124",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/cash_ledger_service.dart#L100-L180",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/snapshot/unified_snapshot.dart#L145-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17767,9 +17834,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history/summary/report/receipt routes include empty selection, session/location and report-output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17809,21 +17878,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The current balance/movement summary reads current ledger/session values and does not mutate cash state in this bounded view.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The current balance/movement summary reads current ledger/session values and does not mutate cash state in this bounded view.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The current balance/movement summary reads current ledger/session values and does not mutate cash state in this bounded view.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -17833,15 +17908,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The current balance/movement summary reads current ledger/session values and does not mutate cash state in this bounded view.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The current balance/movement summary reads current ledger/session values and does not mutate cash state in this bounded view.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page.dart#L60-L133"
+          ],
           "caseIds": []
         }
       }
@@ -17861,9 +17940,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history/summary/report/receipt routes include empty selection, session/location and report-output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17901,21 +17982,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -17925,15 +18012,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         }
       }
@@ -17953,9 +18044,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history/summary/report/receipt routes include empty selection, session/location and report-output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -17995,21 +18088,27 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -18019,15 +18118,19 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         }
       }
@@ -18049,9 +18152,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Cash history/summary/report/receipt routes include empty selection, session/location and report-output boundaries.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -18133,9 +18238,11 @@
           "caseIds": []
         },
         "sync": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded shift report/receipt route queries existing cash data and invokes report output; it has no business transaction to retry, reverse or sync.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_history_panel.dart#L70-L160"
+          ],
           "caseIds": []
         }
       }
