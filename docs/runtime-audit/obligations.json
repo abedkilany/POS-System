@@ -40056,7 +40056,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-002.R",
@@ -40065,7 +40075,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-004.R",
@@ -40074,7 +40094,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-005.R",
@@ -40083,7 +40113,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-007.R",
@@ -40092,7 +40132,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-008.R",
@@ -40101,7 +40151,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-009.R",
@@ -40110,7 +40170,18 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ],
+        "scopeNote": "Indexed route/function scope is not directly verified; keep the mask cell open while preserving the candidate row."
       },
       {
         "id": "PRD-009.T",
@@ -40119,7 +40190,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned review found alternative SQLite/cache read paths or multiple reads without one evidenced consistent transaction boundary for this indexed operation. This cell remains OPEN because route-wide transaction semantics are not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+        ],
+        "scopeNote": "Indexed route/function scope is not directly verified; keep the mask cell open while preserving the candidate row."
       },
       {
         "id": "PRD-010.R",
@@ -40128,7 +40207,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-011.R",
@@ -40137,7 +40226,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-013.R",
@@ -40146,7 +40245,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-014.R",
@@ -40155,7 +40264,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-015.R",
@@ -40164,7 +40283,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-016.R",
@@ -40173,7 +40302,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-018.T",
@@ -40182,7 +40321,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned review found alternative SQLite/cache read paths or multiple reads without one evidenced consistent transaction boundary for this indexed operation. This cell remains OPEN because route-wide transaction semantics are not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+        ]
       },
       {
         "id": "PRD-019.T",
@@ -40191,7 +40337,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned review found alternative SQLite/cache read paths or multiple reads without one evidenced consistent transaction boundary for this indexed operation. This cell remains OPEN because route-wide transaction semantics are not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+        ]
       },
       {
         "id": "PRD-020.R",
@@ -40200,7 +40353,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-022.R",
@@ -40209,7 +40372,18 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ],
+        "scopeNote": "Indexed route/function scope is not directly verified; keep the mask cell open while preserving the candidate row."
       },
       {
         "id": "PRD-022.T",
@@ -40218,7 +40392,15 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned review found alternative SQLite/cache read paths or multiple reads without one evidenced consistent transaction boundary for this indexed operation. This cell remains OPEN because route-wide transaction semantics are not established.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L472-L518",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_02.dart#L490-L525"
+        ],
+        "scopeNote": "Indexed route/function scope is not directly verified; keep the mask cell open while preserving the candidate row."
       },
       {
         "id": "PRD-023.R",
@@ -40227,7 +40409,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-023.W",
@@ -40236,7 +40428,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned review found in-memory PDF bytes dispatched through PrintService/printing APIs, while durable app-owned output and OS spool behavior are outside the inspected source boundary. This cell remains OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/print_service.dart#L61-L118",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/price_list_pdf_service.dart#L74-L105"
+        ]
       },
       {
         "id": "PRD-024.R",
@@ -40245,7 +40444,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-025.R",
@@ -40254,7 +40463,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-026.R",
@@ -40263,7 +40482,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PRD-027.R",
@@ -40272,7 +40501,17 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. This cell remains OPEN because bounded absence does not establish that no inverse exists elsewhere.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses.dart#L383-L421",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L159-L183",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_pricing_costing.dart#L186-L270",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_03.dart#L369-L454",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_components_04.dart#L65-L105"
+        ]
       },
       {
         "id": "PUR-014.W",
@@ -40991,7 +41230,7 @@
       }
     ],
     "status": "RECONCILED",
-    "note": "The 331 original residual cells remain recorded individually. One cell (SEC-001.T) now has a source-backed partial-field resolution; 330 cells remain OPEN. The historical 331-cell vector reconciliation is retained below.",
+    "note": "The historical 331-cell list is preserved. SEC-001.T has a source-backed partial resolution; 330 cells remain OPEN. PRD unknowns were individually re-reviewed and marked REVIEWED_OPEN with cell-specific bounded findings; they remain unresolved pending evidence boundary/owner decisions.",
     "reconciliation": {
       "status": "RECONCILED_FROM_EXACT_CELL_LEDGER",
       "method": "Independently recounted the 331 unique residual cells by E/G/I/W/T/O/D/R and compared every cell with its function's originalMask at the matching field position.",

@@ -82,3 +82,8 @@ Resolved 22 pending rows (19 REQUIRED, three N/A) based on direct multi-step per
 ## T01A-PRD cross-module, restart and sync follow-up
 
 Resolved remaining traced cross-module boundaries, four restart applicability slots, and seven sync applicability slots (three REQUIRED, four N/A). Product-price sync for PRD-013–017 remains pending because its outbound synchronization path was not established by the direct writer trace. PRD-009 and PRD-022 remain scope blockers; no stage closure is claimed.
+
+
+## T01A-PRD unknown-cell batch
+
+Re-read Issue #15 comment 7847801642 through the connected GitHub repository tool. Its 25 PRD cells were individually reconciled against the ledger and each marked `REVIEWED_OPEN` with a field-specific finding and evidence. None was forced closed: R lacks an evidenced same-ID inverse, T lacks a route-wide transaction boundary, and PRD-023.W crosses the external print/spool boundary. OD-004 records the evidence threshold question; work continues in BAR and later independent groups.

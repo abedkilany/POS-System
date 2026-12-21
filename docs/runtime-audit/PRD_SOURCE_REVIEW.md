@@ -45,3 +45,8 @@ Nineteen persistent mutation paths are REQUIRED for failure-atomicity applicabil
 ## Cross-module, restart and sync follow-up
 
 Cross-module applicability now covers the remaining traced pricing/history/PDF/quick-grid/sale-unit paths. Restart is REQUIRED for persistent price adjustment, history, cost and price-list printing paths. Sync was resolved only where the source is explicit: read-only history/cost/print and local quick-grid preference are N/A; supplier-price CSV and sale-unit product save are REQUIRED through their sync-recording persistence paths. PRD-013–017 remain pending until the product-price outbound sync boundary is traced; PRD-009/022 remain open.
+
+
+## Individual review of 25 literal-unknown cells
+
+Issue #15 comment 7847801642 was retrieved from GitHub and its exact PRD residual list cross-checked against the 25 ledger IDs. Each `PRD-*.R`, `.T`, and `.W` cell now has an individual `REVIEWED_OPEN` finding and cell-specific code/comment evidence in `obligations.json`. The bounded source trace found no same-ID prior-state inverse for R cells, incomplete consistent transaction proof for T cells, and an external print/spool boundary for PRD-023.W. The findings do not justify filling the mask from absence alone. PRD-009 and PRD-022 are also flagged as scope-candidate rows. All 25 remain OPEN.

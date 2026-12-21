@@ -30,3 +30,14 @@ These items are recorded for later escalation. Continue every independent source
 **Evidence:** The indexed function description is “Replace/delete brand; Catalog settings” and points to the catalog manager. The traced `replaceAndDeleteCatalogItem` source at `lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:379-456` explicitly accepts only `category` and `unit`, and rejects other types; brand add/update exists separately at `:230-252`. The registry contains no evidenced brand deletion route in this bounded trace.
 
 **Options:** (1) identify the intended brand deletion/replace route and its caller; (2) correct the indexed operation to the actually implemented category/unit route(s); (3) classify the row as a non-implemented candidate if that is the registry policy. No option is selected here because the registry's intended scope policy is not established by code. This is a T01a blocker for PRD-009; independent PRD rows continue.
+
+
+## OD-004 — PRD residual reversal and transaction evidence threshold
+
+**Affected scope:** 25 literal-unknown cells: PRD-001.R, PRD-002.R, PRD-004.R, PRD-005.R, PRD-007.R, PRD-008.R, PRD-009.R/T, PRD-010.R, PRD-011.R, PRD-013.R–PRD-016.R, PRD-018.T, PRD-019.T, PRD-020.R, PRD-022.R/T, PRD-023.W/R, PRD-024.R, and PRD-025.R–PRD-027.R. Each has a `REVIEWED_OPEN` cell-level finding in `obligations.json`.
+
+**Evidence:** The pinned bounded review [Issue #15 comment 7847801642](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642) checked the product/catalog/pricing owners, UI callbacks, and delete/reversal paths. It reports no same-ID restore for the R cells, no single evidenced consistent transaction for the T read paths, and no app-owned durable output/spool implementation for PRD-023.W. Paired create/delete and history entries were not treated as inverse operations.
+
+**Decision needed:** confirm whether these bounded source findings may be represented as partial/no-inverse/out-of-boundary field values, or whether a wider source/OS or route trace is required before changing `?`. No option is selected. Absence in the bounded search remains OPEN.
+
+**Current state:** OPEN. Continue all independent T01a groups before escalation.

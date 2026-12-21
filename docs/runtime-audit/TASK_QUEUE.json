@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "e6335d6544f5ea852e0c04660febc42339e90206",
+  "latestObservedRemoteHead": "9ef6b6cc0cdfe527856dc22abf8f2792cbc34c91",
   "currentPhase": "T01a",
   "items": [
     {
@@ -36,10 +36,10 @@
       "group": "PRD",
       "functions": 27,
       "unknownCells": 25,
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_OWNER_DECISION",
       "syncSlotsResolved": 14,
       "applicabilityResolved": 154,
-      "note": "PRD has source-backed decisions through restart and for several sync paths. Price mutation sync paths PRD-013–017, PRD-009 mismatch, PRD-022 unverified route, remaining axes and 25 unknown cells remain open.",
+      "note": "All 25 literal-unknown cells were individually re-reviewed and remain OPEN because the owner evidence threshold is unresolved. PRD-009/022 scope mismatches also remain; independent groups must continue.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
@@ -47,7 +47,10 @@
       "failureAtomicitySlotsResolved": 22,
       "remainingCrossModuleSlots": 2,
       "restartSlotsResolved": 4,
-      "additionalSyncSlotsResolved": 6
+      "additionalSyncSlotsResolved": 6,
+      "unknownCellsReviewed": 25,
+      "unknownCellsResolved": 0,
+      "ownerDecision": "OD-004"
     },
     {
       "id": "T01A-BAR",

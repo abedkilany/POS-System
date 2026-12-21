@@ -46,3 +46,8 @@ Set `cross_module` to REQUIRED for all 22 SET functions. The operation-level sou
 ## SET retry, concurrency, failure and restart decisions recorded in this batch
 
 For SET-002–SET-009, SET-012, SET-014–SET-017, SET-020, and SET-022, set retry/idempotency, concurrency, and failure atomicity to REQUIRED because each path persists shared profile, identity, or cash-location state across storage/sync/accounting boundaries. SET-021 sound test has retry/idempotency N/A and failure atomicity N/A because it emits audio/haptic output without a persistent business/settings transaction; its concurrency axis is REQUIRED because the shared player path serializes forced playback through `_activePlayback`. Its restart axis is N/A because the action is one-shot output and writes no persistent state. Each status is backed by exact code links in `obligations.json`; no safe behavior is inferred.
+
+
+## PRD literal-unknown review
+
+All 25 PRD residual cells from the exact historical residual list in Issue #15 comment 7847801642 were rechecked individually and remain OPEN. Cell-level findings and paths are recorded in `obligations.json`; group notes are in `PRD_SOURCE_REVIEW.md`. The owner decision OD-004 records that bounded absence, incomplete transaction proof, and external print-output boundaries do not support an unqualified field value without an agreed evidence threshold.
