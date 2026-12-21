@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SET-sync-and-cross-module-adjudicated",
+  "checkpoint": "SET-stateful-axes-adjudicated",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e1bdcec89127108c7ac79c1b8dde71f70007b515",
-  "workCommit": "e1bdcec89127108c7ac79c1b8dde71f70007b515",
+  "latestObservedRemoteHead": "24b1581694025e4f6abfde1d1c1dc7290242f5da",
+  "workCommit": "24b1581694025e4f6abfde1d1c1dc7290242f5da",
   "phase": "T01a",
-  "nextTask": "T01A-SET: review remaining applicable axes and unknowns",
+  "nextTask": "T01A-SET: reversal applicability, SET-001 unknowns",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,14 +44,14 @@
     "id": "T01A-SET",
     "functionsInGroup": 22,
     "unknownCellsInGroup": 2,
-    "dispositionsCertified": 44,
-    "note": "SET sync (22) and cross_module (22) slots have per-row evidence-backed dispositions. Other SET axes and SET-001.R/T remain open."
+    "dispositionsCertified": 93,
+    "note": "SET sync (22), cross_module (22), retry/concurrency/failure (48) and SET-021 restart (1) slots resolved. Remaining SET reversal applicability and SET-001.R/T are open."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2040,
-      "N/A": 85,
-      "PENDING": 2471
+      "REQUIRED": 2086,
+      "N/A": 88,
+      "PENDING": 2422
     },
     "unknownCells": {
       "OPEN": 330,

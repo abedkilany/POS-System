@@ -194,21 +194,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -298,21 +307,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -402,21 +420,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -506,21 +533,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -616,21 +652,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -720,21 +765,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -824,21 +878,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -930,21 +993,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L65",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L90"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L65",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L90"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L65",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_identity_users.dart#L64-L90"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -1257,21 +1332,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L574",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -1486,21 +1570,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L180-L192",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L180-L192",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L180-L192",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -1596,21 +1692,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L198-L210",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L198-L210",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L198-L210",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -1703,21 +1811,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L84-L144"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L84-L144"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L84-L144"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -1811,21 +1931,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L146-L158"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L146-L158"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L141-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_cash_widgets.dart#L142-L173",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_cash_transfers.dart#L146-L158"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2150,21 +2282,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L68-L100",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L68-L100",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L68-L100",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2254,21 +2398,30 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The test-sound action deliberately emits audio/haptic output on invocation and does not persist a business or settings mutation; retry-idempotency of persisted state does not apply.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L65-L70",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L85-L130"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The forced sound-test call shares BarcodeFeedbackService._activePlayback and serializes through the audio player; concurrent invocation/output behavior is an applicable boundary.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L65-L70",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L91-L116"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The test-sound action emits audio/haptic output and has no multi-write persistence transaction to roll back; device output errors are handled on the output/failure path.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L65-L70",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L85-L130"
+          ],
           "caseIds": []
         },
         "reversal": {
@@ -2278,9 +2431,12 @@
           "caseIds": []
         },
         "restart": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The function is a one-shot sound-test output command. It writes no persistent business or application state whose post-restart continuity is part of this action; future invocation reads current feedback preferences separately.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L65-L70",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/barcode_feedback_service.dart#L85-L116"
+          ],
           "caseIds": []
         },
         "sync": {
@@ -2357,21 +2513,33 @@
           "caseIds": []
         },
         "retry_idempotency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation persists a shared profile, identity or cash-location setting and writes sync/accounting state. Replay can revisit the state transition; no safe-retry result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L239",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "concurrency": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation writes shared profile, identity or cash-location state. Concurrent edits can race or overwrite a stale projection; no concurrency result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L239",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "failure_atomicity": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Required because this operation has persistent writes across one or more profile, identity, database and sync boundaries. Partial-failure behavior must be assessed; no atomicity result is claimed.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_financial_actions.dart#L22-L239",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_organization_actions.dart#L461-L464",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_persistence_sync_core_maintenance.dart#L343-L357"
+          ],
           "caseIds": []
         },
         "reversal": {

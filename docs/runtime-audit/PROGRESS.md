@@ -43,3 +43,5 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - Recount: 2,018 REQUIRED / 85 N/A / 2,493 PENDING; 330 unknown cells remain OPEN and one is resolved partial. SET remains in progress; its SET-001.R and SET-001.T unknowns remain open.
 
 - SET cross-module batch: all 22 slots are now REQUIRED, with per-function source paths and the shared consumer/service boundary stated in `obligations.json`. Combined with SET sync-axis review, 44 SET applicability slots have source-backed dispositions. Recount: 2,040 REQUIRED / 85 N/A / 2,471 PENDING; 330 unknown cells remain open and one partial cell is resolved.
+
+- SET stateful axes: resolved 48 applicability slots across retry/idempotency, concurrency, and failure atomicity (15 persistent-setting actions require each axis; SET-021 has scoped output-only applicability decisions). Resolved SET-021 restart as N/A because this operation emits output and persists no state. Recount: 2,086 REQUIRED / 88 N/A / 2,422 PENDING. SET reversal remains open across 22 functions; SET-001.R/T remain open.

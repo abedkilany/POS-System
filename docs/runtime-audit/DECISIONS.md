@@ -42,3 +42,7 @@ Set `sync` to REQUIRED for SET-001–SET-009, SET-012, SET-014–SET-017, SET-02
 ## SET cross-module applicability decisions recorded in this batch
 
 Set `cross_module` to REQUIRED for all 22 SET functions. The operation-level source traces show each path crossing from a settings control into a shared runtime, profile, accounting, identity, shortcut, barcode-feedback, shell, sync, or platform-output service/consumer. This is a boundary-applicability disposition only: it does not claim every consumer path is covered or that business results reconcile. Per-ID reason and source links are in `obligations.json`.
+
+## SET retry, concurrency, failure and restart decisions recorded in this batch
+
+For SET-002–SET-009, SET-012, SET-014–SET-017, SET-020, and SET-022, set retry/idempotency, concurrency, and failure atomicity to REQUIRED because each path persists shared profile, identity, or cash-location state across storage/sync/accounting boundaries. SET-021 sound test has retry/idempotency N/A and failure atomicity N/A because it emits audio/haptic output without a persistent business/settings transaction; its concurrency axis is REQUIRED because the shared player path serializes forced playback through `_activePlayback`. Its restart axis is N/A because the action is one-shot output and writes no persistent state. Each status is backed by exact code links in `obligations.json`; no safe behavior is inferred.

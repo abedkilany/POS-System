@@ -23,9 +23,11 @@
       "functions": 22,
       "unknownCells": 2,
       "status": "IN_PROGRESS",
-      "applicabilityResolved": 44,
+      "applicabilityResolved": 93,
       "syncSlotsResolved": 22,
-      "crossModuleSlotsResolved": 22
+      "crossModuleSlotsResolved": 22,
+      "retryConcurrencyAtomicitySlotsResolved": 48,
+      "soundRestartSlotResolved": 1
     },
     {
       "id": "T01A-PRD",
