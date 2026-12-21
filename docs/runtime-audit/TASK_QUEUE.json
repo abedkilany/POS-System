@@ -11,7 +11,8 @@
       "group": "SEC",
       "functions": 14,
       "unknownCells": 9,
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS",
+      "applicabilityResolved": 13
     },
     {
       "id": "T01A-SET",

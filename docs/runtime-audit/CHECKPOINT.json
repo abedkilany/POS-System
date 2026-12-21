@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SEC-source-notes-recorded-axis-review-open",
+  "checkpoint": "SEC-cross-module-slots-adjudicated",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e45862fb6699d1ad539bdd2dcd3030cbc6e81ede",
-  "workCommit": null,
+  "latestObservedRemoteHead": "2b4f481c3b9dce5df87b29ca06c953e56462c563",
+  "workCommit": "2b4f481c3b9dce5df87b29ca06c953e56462c563",
   "phase": "T01a",
-  "nextTask": "continue SEC group review; do not certify unresolved cells",
+  "nextTask": "continue SEC applicability and unknown-cell adjudication",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -44,8 +44,19 @@
     "id": "T01A-SEC",
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
-    "dispositionsCertified": 0,
-    "note": "Source-path review notes recorded for SEC-001..014 in SEC_SOURCE_REVIEW.md. No applicability or unknown-cell disposition was certified. Continue source-gap reconciliation.",
+    "dispositionsCertified": 13,
+    "note": "SEC cross_module applicability is resolved for 13 functions with per-row source evidence. Other SEC axes and 9 SEC unknown cells remain open.",
     "sourceNotesRecorded": 14
+  },
+  "currentProgress": {
+    "applicability": {
+      "REQUIRED": 1947,
+      "N/A": 71,
+      "PENDING": 2578
+    },
+    "unknownCells": {
+      "OPEN": 331
+    },
+    "SEC_cross_module_slots_resolved_this_batch": 13
   }
 }

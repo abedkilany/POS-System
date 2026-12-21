@@ -2309,9 +2309,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The bootstrap operation uses the runtime-identity domain and local security/persistence state: it updates Host identity, hashes/provisions the administrator, then persists the user/session. Cross-domain applicability is established; atomicity and successful execution are not asserted.",
+          "evidence": [
+            "lib/core/services/store_bootstrap_service.dart#L16-L95",
+            "lib/data/app_store_domains_runtime.dart#L68-L70"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2412,9 +2415,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The login route branches across local authentication/session persistence and AccountAuthService online authentication/cache state. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_01.dart#L481-L565",
+            "lib/data/app_store_identity_users_authentication.dart#L70-L217"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2505,9 +2511,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Logout spans online AccountAuthService/cache cleanup and local active-session preference state; cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/data/app_store_identity_users_authentication.dart#L219-L255",
+            "lib/features/account/store_account_dashboard_page.dart#L568-L570"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2596,9 +2605,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "User creation coordinates permission authorization, user model changes, sync state, persistence, audit, and UI result. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L327-L568",
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L62-L190"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2693,9 +2705,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "User editing can call owner control-plane synchronization before local user, sync, and audit persistence. Cross-module applicability is source-visible; remote/local atomicity is not asserted.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L327-L568",
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L91-L165",
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L496"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2787,9 +2803,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Deletion coordinates local user state, sync-change persistence, audit, and the permission boundary. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L711-L750",
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L193-L237"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2882,9 +2901,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role creation coordinates permission authorization, role state, sync-state persistence, audit, and UI state. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L172-L283",
+            "lib/data/app_store_identity_users_authentication.dart#L392-L449"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -2980,9 +3002,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role edit coordinates the permission UI/authorization path with role, sync, and audit persistence. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L172-L283",
+            "lib/data/app_store_identity_users_authentication.dart#L392-L449"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -3074,9 +3099,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Role deletion coordinates permission authorization, role/user constraints, local role state, sync-state persistence, and audit. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/settings/users_permissions_page.dart#L286-L325",
+            "lib/data/app_store_identity_users_authentication.dart#L451-L490"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -3172,9 +3200,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Support reset calls the online AccountAuthService and then applies the new password through local AppStore security. Cross-module applicability is source-visible; remote grant policy remains separately scoped.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_02.dart#L5-L135",
+            "lib/core/services/account_auth_service.dart#L456",
+            "lib/data/app_store_identity_users_authentication.dart#L332-L353"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -3382,9 +3414,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Password change spans online account credentials and conditionally synchronized local owner credentials after store-ID matching. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/account/store_account_dashboard_page.dart#L60-L112",
+            "lib/core/services/account_auth_service.dart",
+            "lib/data/app_store_identity_users_credentials_persistence.dart#L4-L60"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -3477,9 +3513,13 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Registration calls the online account service, caches its result, provisions local identity/owner state, and logs out the local session. Cross-module applicability is source-visible.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_02.dart#L154-L240",
+            "lib/core/services/account_auth_service.dart#L395",
+            "lib/data/app_store_access_auth.dart#L298-L421"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -3568,9 +3608,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "The suspended-client action calls a sync engine that crosses transport and local runtime/sync state, then reads the updated suspension flag. Cross-module applicability is source-visible; no behavior is claimed as executed.",
+          "evidence": [
+            "lib/features/security/login_gate_page_methods_01.dart#L67-L93",
+            "lib/features/security/login_gate_page.dart#L215-L238"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {

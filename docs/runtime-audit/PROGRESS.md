@@ -19,3 +19,10 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - SEC remains `IN_PROGRESS`; no source review status was changed. Continue SEC and all independent T01a work.
 
 - Added `SEC_SOURCE_REVIEW.md` with bounded source observations for SEC-001–SEC-014. This is evidence capture only; the SEC applicability axes and its nine unknown cells remain unadjudicated.
+
+## SEC cross-module applicability batch
+
+- Reviewed SEC cross-boundary paths against the pinned code and changed 13 `cross_module` applicability slots from `PENDING` to `REQUIRED`, with per-function reasons and exact source links in `obligations.json`.
+- SEC-011 was already `REQUIRED`; it was checked and left unchanged.
+- Recount: applicability moved from 1,934 REQUIRED / 71 N/A / 2,591 PENDING to 1,947 REQUIRED / 71 N/A / 2,578 PENDING. The 331 unknown cells remain OPEN. SEC remains in progress.
+- No runtime/test outcome was inferred; all test review and execution statuses are unchanged.
