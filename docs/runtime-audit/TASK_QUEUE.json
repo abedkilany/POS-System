@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "da6f5abf6ddede62dc99210a52ea152ff5000253",
+  "latestObservedRemoteHead": "506b8254111a5e2ab5e4f0a8de4485b0705e44f6",
   "currentPhase": "T01a",
   "items": [
     {
@@ -151,7 +151,21 @@
       "group": "SAL",
       "functions": 20,
       "unknownCells": 8,
-      "status": "READY"
+      "status": "IN_PROGRESS",
+      "functionsPartiallyReviewed": [
+        "SAL-002",
+        "SAL-003",
+        "SAL-004",
+        "SAL-014",
+        "SAL-017",
+        "SAL-018",
+        "SAL-019",
+        "SAL-020"
+      ],
+      "unknownCellsReviewed": 8,
+      "unknownCellsResolved": 0,
+      "applicabilityResolved": 11,
+      "note": "Eight SAL unknown cells individually reviewed and remain OPEN. Held-cart, clear-cart, quick-grid, and supported print/share routes source-reviewed; remaining SAL function axes continue."
     },
     {
       "id": "T01A-PUR",

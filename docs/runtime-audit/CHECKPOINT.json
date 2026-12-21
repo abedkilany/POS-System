@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "ACC-complete-source-review",
+  "checkpoint": "SAL-cart-config-boundaries",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "da6f5abf6ddede62dc99210a52ea152ff5000253",
-  "workCommit": "da6f5abf6ddede62dc99210a52ea152ff5000253",
+  "latestObservedRemoteHead": "506b8254111a5e2ab5e4f0a8de4485b0705e44f6",
+  "workCommit": "506b8254111a5e2ab5e4f0a8de4485b0705e44f6",
   "phase": "T01a",
-  "nextTask": "T01A-SAL: review sales function applicability and unknown cells",
+  "nextTask": "T01A-SAL: review posting, edit, return, settlement and refund paths SAL-001/005–011/012/013/015/016",
   "completedBatches": [
     "ACC-journal-cash-cheque",
-    "ACC-complete-source-review"
+    "ACC-complete-source-review",
+    "SAL-cart-config-boundaries"
   ],
   "baseline": {
     "functions": 383,
@@ -44,21 +45,30 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-ACC",
-    "functionsInGroup": 22,
-    "functionsReviewed": 22,
-    "unknownCellsInGroup": 12,
-    "unknownCellsReviewed": 12,
+    "id": "T01A-SAL",
+    "functionsInGroup": 20,
+    "functionsReviewed": [
+      "SAL-002",
+      "SAL-003",
+      "SAL-004",
+      "SAL-014",
+      "SAL-017",
+      "SAL-018",
+      "SAL-019",
+      "SAL-020"
+    ],
+    "unknownCellsInGroup": 8,
+    "unknownCellsReviewed": 8,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 87,
-    "newDispositionsThisBatch": 36,
-    "note": "All ACC source/UI functions reviewed. 12 unknowns remain REVIEWED_OPEN under OD-007."
+    "dispositionsCertified": 11,
+    "newDispositionsThisBatch": 11,
+    "note": "Partial source batch; eight unknowns remain REVIEWED_OPEN. Continue remaining sales operations."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2441,
-      "N/A": 163,
-      "PENDING": 1992
+      "REQUIRED": 2448,
+      "N/A": 167,
+      "PENDING": 1981
     },
     "unknownCells": {
       "OPEN": 330,

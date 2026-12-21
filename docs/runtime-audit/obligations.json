@@ -9260,9 +9260,12 @@
           ]
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Holding a cart snapshots draft item fields and saves JSON; the operation does not post sale amounts or compute a financial total.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L106-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L45-L48"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -9275,9 +9278,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Held cart entries preserve product IDs and sale units; restoration resolves them against current catalog products.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L106-L149",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -9336,9 +9342,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restore is blocked when a live cart is nonempty; missing/inactive products are skipped and an empty restoration returns without consuming the held cart.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9351,9 +9359,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restoration rebuilds line sale units using the current catalog price via _salePriceFor, so price/quantity draft arithmetic is in scope.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -9366,9 +9376,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Restore reads catalog product activity, effective sale units and current sale price while mutating the Sales cart.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L154-L202"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -9427,9 +9439,11 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Clear is a no-op for an empty cart and requires a positive confirmation before clearing the current draft.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -9442,9 +9456,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "Clear removes current draft lines and selection; it does not compute or post monetary values.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -9457,9 +9473,11 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The bounded clear handler mutates only in-memory cart draft and scanner UI state; no other domain service is called.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -10445,9 +10463,12 @@
           ]
         },
         "invalid_boundary": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quick-grid editing has indexed page/slot guards and an explicit edit snapshot cancel path; boundary assertions apply to invalid indexes and edit/save transitions.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L138-L160",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         },
         "permissions": {
@@ -10460,9 +10481,11 @@
           "caseIds": []
         },
         "calculation": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "N/A",
+          "reason": "The configuration mutates page names, ordering and product-slot IDs without a monetary calculation.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+          ],
           "caseIds": []
         },
         "physical_reads_writes": {
@@ -10475,9 +10498,12 @@
           "caseIds": []
         },
         "cross_module": {
-          "applicability": "PENDING",
-          "reason": null,
-          "evidence": [],
+          "applicability": "REQUIRED",
+          "reason": "Quick-grid product slots store catalog product identifiers and resolve active products from Catalog when rendered/used.",
+          "evidence": [
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370",
+            "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L342-L345"
+          ],
           "caseIds": []
         },
         "retry_idempotency": {
@@ -41785,7 +41811,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Clear-cart handler resets current in-memory cart state after confirmation; no same-draft restore path is present in the bounded handler. Retain OPEN pending owner decision on the registry R-axis acceptance rule.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L298-L322"
+        ]
       },
       {
         "id": "SAL-012.R",
@@ -41794,7 +41826,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Invoice history/detail view includes additional guarded actions and navigable invoice content; the bounded source does not define a complete inverse for all represented actions. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L362-L575"
+        ]
       },
       {
         "id": "SAL-013.W",
@@ -41803,7 +41841,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Invoice printing routes through InvoicePdfService and a platform print operation; spool/physical output completion is outside the bounded application code. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L460-L507",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service.dart#L1-L200"
+        ]
       },
       {
         "id": "SAL-014.R",
@@ -41812,7 +41857,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Quick-grid editing stores an in-memory snapshot for Cancel before save; saved preferences have no single same-ID restore operation in the bounded path. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L138-L160",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_quick_products.dart#L338-L370"
+        ]
       },
       {
         "id": "SAL-017.R",
@@ -41821,7 +41873,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Cart-line removal mutates an in-memory draft; no same-line restore contract is shown in the bounded remove handler. Retain OPEN pending owner rule.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_shortcuts_cart.dart#L138-L174"
+        ]
       },
       {
         "id": "SAL-018.R",
@@ -41830,7 +41888,13 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Held-cart deletion removes the selected persisted JSON entry and saves the list; no same-ID undelete/restore path is exposed. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_held_carts_scanner.dart#L208-L246"
+        ]
       },
       {
         "id": "SAL-019.W",
@@ -41839,7 +41903,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Invoice PDF share/export delegates to platform sharing; application source cannot establish recipient-side retention or delivery. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_invoice_workflows.dart#L489-L506",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service.dart#L1-L200"
+        ]
       },
       {
         "id": "SAL-020.W",
@@ -41848,7 +41919,14 @@
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
         "status": "OPEN",
         "resolution": null,
-        "caseIds": []
+        "caseIds": [],
+        "reviewStatus": "REVIEWED_OPEN",
+        "reviewFinding": "Credit-note print routes through invoice/PDF print workflow; external spool completion is outside the bounded application path. Retain OPEN.",
+        "reviewEvidence": [
+          "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847590203",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/sales_page_credit_notes_returns.dart#L79-L100",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/invoice_pdf_service.dart#L1-L200"
+        ]
       },
       {
         "id": "SEC-001.R",

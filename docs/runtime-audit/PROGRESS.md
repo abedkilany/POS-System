@@ -130,3 +130,7 @@ Reviewed ACC-006–013 against direct accounting UI/service paths. Added 24 evid
 ## 2026-01-08 — ACC periods/assets/settings batch
 
 Reviewed ACC-014–022 source routes. Added 36 evidence-backed applicability dispositions, including explicit close-period balance validation, tax-setting persistence/consumption, fixed-asset acquisition and depreciation journaling, and cost center/branch master-data scope. The 12 unknown cells remain open under OD-007. Inventory and structural validation are being refreshed from live registry records; no runtime execution is represented.
+
+## 2026-01-08 — SAL held-cart and quick-grid batch
+
+Reviewed held-cart hold/restore/delete, current-cart clear and quick-grid edit/persistence paths. Added 11 direct-evidence applicability dispositions. Individually re-reviewed eight SAL unknown cells; all remain OPEN because a complete same-ID inverse or external delivery boundary is not established. T01a continues with later functional groups; no tests or application execution performed.
