@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
+  "latestObservedRemoteHead": "d9c8920e97c8480a9b1ea4587c4c4ebaa0aa1ca6",
   "currentPhase": "T01a",
   "items": [
     {
@@ -136,7 +136,13 @@
       "group": "ACC",
       "functions": 22,
       "unknownCells": 12,
-      "status": "READY"
+      "status": "IN_PROGRESS",
+      "masterAccountsReviewed": 5,
+      "unknownCellsReviewed": 12,
+      "unknownCellsResolved": 0,
+      "applicabilityResolved": 27,
+      "ownerDecision": "OD-007",
+      "note": "ACC-001–005 account master/role applicability traced. All 12 ACC unknowns individually remain OPEN; ACC-006–022 source review continues."
     },
     {
       "id": "T01A-SAL",

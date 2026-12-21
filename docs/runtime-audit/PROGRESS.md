@@ -117,3 +117,8 @@ Reviewed supplier CRUD, supplier account payment, shared ledger and statement fl
 ## T01A-CSH source and applicability batch
 
 Reviewed drawer open/close, deposit, withdrawal, transfer, cash reversal and ledger/report/receipt views. The page loader's legacy cash-ledger backfill was traced, so view paths were not classified as immutable from SELECT behavior alone. All 11 unknown cells are `REVIEWED_OPEN`; CSH-006's service branch/UI reachability mismatch is recorded as OD-006. Continue with ACC.
+
+
+## T01A-ACC account master batch
+
+Reviewed ACC-001–005 account create/edit/activate/delete and role configuration through UI and accounting SQLite services. Twelve ACC unknown cells were individually marked `REVIEWED_OPEN` from the historical bounded inverse review; none was resolved. OD-007 records the evidence threshold. ACC-006–022 remain active work.

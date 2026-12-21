@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "CSH-applicability-and-unknown-review",
+  "checkpoint": "ACC-account-master-partial",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
-  "workCommit": "c8c6ab09030a83e5941ab208154dae12a3bdfa24",
+  "latestObservedRemoteHead": "d9c8920e97c8480a9b1ea4587c4c4ebaa0aa1ca6",
+  "workCommit": "d9c8920e97c8480a9b1ea4587c4c4ebaa0aa1ca6",
   "phase": "T01a",
-  "nextTask": "T01A-ACC: review all applicability slots and 12 unknowns",
+  "nextTask": "T01A-ACC: review manual journals, cash locations, payments, cheques, periods, VAT, assets and depreciation",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,19 +41,19 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-CSH",
-    "functionsInGroup": 12,
-    "unknownCellsInGroup": 11,
-    "unknownCellsReviewed": 11,
+    "id": "T01A-ACC",
+    "functionsInGroup": 22,
+    "unknownCellsInGroup": 12,
+    "unknownCellsReviewed": 12,
     "unknownCellsResolved": 0,
-    "dispositionsCertified": 25,
-    "note": "Cash paths reviewed. Unknown cells remain OPEN; CSH-006 scope has OD-006; continue ACC."
+    "dispositionsCertified": 27,
+    "note": "ACC account master and role functions reviewed; unknown cells remain OPEN under OD-007. Continue remaining ACC functions."
   },
   "currentProgress": {
     "applicability": {
-      "REQUIRED": 2369,
-      "N/A": 148,
-      "PENDING": 2079
+      "REQUIRED": 2391,
+      "N/A": 153,
+      "PENDING": 2052
     },
     "unknownCells": {
       "OPEN": 330,

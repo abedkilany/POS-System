@@ -61,3 +61,12 @@ These items are recorded for later escalation. Continue every independent source
 **Evidence:** `cash_page_methods_03.dart` has a `_cashOperationDialog` branch that can dispatch `type == 'cash_expense'` to `CashOperationService.expense`; the inspected popup menu in the same Cash page exposes `cash_deposit`, `cash_withdrawal`, `vault_transfer` and `shift_transfer`, with no `cash_expense` menu item. Registry source link points to the grouped cash dialog rather than a distinct reachable callback.
 
 **Options:** (1) retain CSH-006 as a service-level callable operation and review its direct inputs; (2) map the user-facing route if another caller exposes the branch; (3) revise the indexed function scope according to registry policy. No option is selected here; independent CSH rows continue.
+
+
+## OD-007 — ACC reversal evidence threshold
+
+**Affected scope:** ACC-001.R, ACC-002.R, ACC-004.R, ACC-005.R, ACC-008.R, ACC-009.R, ACC-010.R, ACC-014.R, ACC-016.R, ACC-020.R, ACC-021.R, and ACC-022.R.
+
+**Evidence:** The bounded accounting service/UI review [Issue #15 comment 7847797774](https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847797774) found no same-ID inverse/restore for the listed operations. Neighboring account deletion, period close, tax-profile selection, or opposite accounting route was not treated as rollback. Relevant source links are attached to each unknown ledger cell.
+
+**Decision needed:** confirm whether bounded source absence can be represented as partial/no-inverse evidence, or whether a wider call-graph/persistence/lifecycle trace is required before changing `?`. No cell is closed here. Continue independent ACC and later groups.
