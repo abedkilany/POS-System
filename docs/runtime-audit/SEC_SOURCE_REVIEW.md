@@ -21,6 +21,6 @@ Baseline: `02b8cef554d2caf26b485b6813e366963d97ee49`. This is a source-path inve
 
 ## Still open for this group
 
-- Nine literal-unknown cells remain: SEC-001.T, SEC-001.R, SEC-002.R, SEC-004.R, SEC-005.R, SEC-006.R, SEC-007.R, SEC-008.R, SEC-009.R. Existing bounded inverse-search evidence and its limit are recorded in `DECISIONS.md`; no cell was silently changed.
+- Eight literal-unknown cells remain OPEN: SEC-001.R, SEC-002.R, SEC-004.R, SEC-005.R, SEC-006.R, SEC-007.R, SEC-008.R, SEC-009.R. SEC-001.T is resolved as a partial transaction-boundary field with direct source evidence in `obligations.json`. Existing bounded inverse-search evidence and its limit are recorded in `DECISIONS.md`; no cell was silently changed.
 - The `cross_module`, `invalid_boundary`, `retry_idempotency`, `concurrency`, `failure_atomicity`, `restart`, and `sync` applicability decisions have been recorded for SEC with per-row reasons in `obligations.json`. The remaining SEC applicability axis is `reversal`; the 14 slots on that axis and the 9 literal-unknown cells still require individual review.
 - Link review and content review of any related legacy cases is still gated on full T01a closure under the requested work order. All cases remain `PENDING`/`NOT_RUN`.

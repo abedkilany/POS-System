@@ -31,7 +31,7 @@ print(f"legacy_mapping_status={dict(sorted((str(k), v) for k, v in collections.C
 print(f"all_case_review={dict(sorted(collections.Counter(c['review'] for c in cases).items()))}")
 print(f"all_case_execution={dict(sorted(collections.Counter(c['execution'] for c in cases).items()))}")
 print(f"applicability_slots={len(slots)} applicability={dict(sorted(collections.Counter(s['applicability'] for s in slots).items()))}")
-print(f"unknown_cells={len(unknown)} unknown_status={dict(sorted(collections.Counter(c['status'] for c in unknown).items()))}")
+print(f"unknown_ledger_cells={len(unknown)} open_unknown_cells={sum(c['status'] == 'OPEN' for c in unknown)} resolved_unknown_cells={sum(c['status'] == 'RESOLVED' for c in unknown)} unknown_status={dict(sorted(collections.Counter(c['status'] for c in unknown).items()))}")
 print("legacy_by_file:")
 for path, count in sorted(collections.Counter(c['path'] for c in legacy).items()):
     print(f"  {path}: {count}")

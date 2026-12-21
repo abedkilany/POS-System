@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "SEC-cross-module-slots-adjudicated",
+  "checkpoint": "one SEC partial field resolved; SET independent review active",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "f6d0b830967735045c9a96d8430910d7ff79f6da",
-  "workCommit": "f6d0b830967735045c9a96d8430910d7ff79f6da",
+  "latestObservedRemoteHead": "40940994e365e8adeddc027442a2c255c7f310f6",
+  "workCommit": "40940994e365e8adeddc027442a2c255c7f310f6",
   "phase": "T01a",
-  "nextTask": "continue SEC applicability and unknown-cell adjudication",
+  "nextTask": "T01A-SET: adjudicate evidence-backed slots",
   "completedBatches": [],
   "baseline": {
     "functions": 383,
@@ -41,12 +41,11 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-SEC",
+    "id": "T01A-SEC-SET",
     "functionsInGroup": 14,
     "unknownCellsInGroup": 9,
-    "dispositionsCertified": 76,
-    "note": "SEC applicability source dispositions now cover cross_module (13), invalid_boundary (9), retry_idempotency (13), concurrency (13), failure_atomicity (12), restart (4), and sync (12). SEC reversal applicability and 9 unknown cells remain open.",
-    "sourceNotesRecorded": 14
+    "dispositionsCertified": 1,
+    "note": "Resolved SEC-001.T as partial transaction-boundary evidence; 8 SEC unknowns remain open and reversal applicability remains an owner decision. SET is the active independent group."
   },
   "currentProgress": {
     "applicability": {
@@ -55,7 +54,8 @@
       "PENDING": 2515
     },
     "unknownCells": {
-      "OPEN": 331
+      "OPEN": 330,
+      "RESOLVED_PARTIAL": 1
     },
     "SEC_cross_module_slots_resolved_this_batch": 13,
     "SEC_invalid_boundary_slots_resolved_this_batch": 9,

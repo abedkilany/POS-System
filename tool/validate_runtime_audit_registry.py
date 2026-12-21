@@ -70,13 +70,22 @@ def main():
     ledger = obligations["literalUnknownLedger"]
     unknowns = ledger["cells"]
     unique(unknowns, "id", 331)
-    require([sum(x["field"] == f for x in unknowns) for f in "EGIWTODR"] ==
-            ledger["enumeratedVector"], "residual enumerated vector drift")
+    open_cells = [cell for cell in unknowns if cell["status"] == "OPEN"]
+    resolved_cells = [cell for cell in unknowns if cell["status"] == "RESOLVED"]
+    require(len(open_cells) == ledger["count"], "open residual cell count mismatch")
+    require([sum(x["field"] == f for x in open_cells) for f in "EGIWTODR"] ==
+            ledger["enumeratedVector"], "open residual vector drift")
     require(ledger["reportedVector"] == registry["unknownEvidence"]["vector"],
             "reported vector mismatch")
     for cell in unknowns:
         require(cell["functionId"] in fids and cell["id"] ==
                 cell["functionId"] + "." + cell["field"], "invalid cell")
+        require(cell["status"] in {"OPEN", "RESOLVED"}, "invalid cell status")
+        if cell["status"] == "OPEN":
+            require(cell.get("resolution") is None, "open cell has a resolution")
+        else:
+            require(bool(cell.get("resolution")) and bool(cell.get("evidence")),
+                    "resolved cell lacks evidence")
         require(set(cell["caseIds"]) <= tids, "cell case link")
     for case in cases:
         for fid in case["functionIds"]:
@@ -97,7 +106,7 @@ def main():
                 if axis["applicability"] == "REQUIRED":
                     require(axis["caseIds"], "required axis lacks case")
         for cell in unknowns:
-            require(cell["status"] == "RESOLVED" and cell["resolution"],
+            require(cell["status"] == "RESOLVED" and cell["resolution"] and cell.get("evidence"),
                     "residual field not resolved: " + cell["id"])
         require(registry["acceptance"] == "READY_FOR_REVIEW",
                 "registry must pass independent semantic review")
@@ -106,7 +115,7 @@ def main():
         require(matrix["lineage"]["status"] == "REVIEWED",
                 "field-level lineage not reviewed")
     print(f"STRUCTURAL_OK: {len(fids)} functions, {len(rids)} risks, "
-          f"{len(unmapped)} without mapped cases; execution not assessed")
+          f"{len(unmapped)} without mapped cases; {len(open_cells)} unknown cells open; execution not assessed")
     return 0
 
 if __name__ == "__main__":

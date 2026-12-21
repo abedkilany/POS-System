@@ -15,7 +15,7 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 ## Follow-up: SEC evidence assessment started
 
 - Examined SEC group registry descriptions, source links, mask positions, and the matching final residual-source note. The group has 14 functions and 9 unknown cells; none was certified in this assessment.
-- The source note for SEC-001.T/R and SEC-002.R / SEC-004.R–SEC-009.R reports a bounded search with no same-ID rollback/restore, and deliberately retains `?` because the absence evidence is not exhaustive. See `DECISIONS.md` for scope and the eventual owner-policy choice.
+- The source note originally covered SEC-001.T/R and SEC-002.R / SEC-004.R–SEC-009.R; it reports a bounded search with no same-ID rollback/restore and deliberately retained `?` because absence evidence was not exhaustive. SEC-001.T was later resolved as partial transaction-boundary evidence; the R cells remain open. See `DECISIONS.md` for scope and the eventual owner-policy choice.
 - SEC remains `IN_PROGRESS`; no source review status was changed. Continue SEC and all independent T01a work.
 
 - Added `SEC_SOURCE_REVIEW.md` with bounded source observations for SEC-001–SEC-014. This is evidence capture only; the SEC applicability axes and its nine unknown cells remain unadjudicated.
@@ -32,3 +32,7 @@ Next: review SEC-001 onward by functional group, including its 9 unknown cells, 
 - Additional SEC stateful-path batch: resolved 42 slots as REQUIRED: retry/idempotency 13, concurrency 13, failure atomicity 12, restart 4. The reasons are limited to applicability from source-visible writes, shared state and multi-step boundaries. Recount: 1,996 REQUIRED / 73 N/A / 2,527 PENDING. The 331 unknown cells remain OPEN; all cases remain pending and not run.
 
 - SEC sync-axis batch: six `REQUIRED` decisions for direct user/role sync-change writers; six scoped `N/A` decisions for bootstrap/auth/session/reset/registration paths that do not dispatch application data sync. SEC-011 and SEC-014 were already REQUIRED. Recount: 2,002 REQUIRED / 79 N/A / 2,515 PENDING. SEC still has 14 pending reversal-axis cells, including its nine literal-unknown entries.
+
+- SEC has no remaining PENDING applicability except 14 reversal-axis cells; its 9 literal-unknown cells remain unresolved. Logged OD-001 in `OWNER_DECISIONS.md` and moved to the independent SET group.
+
+- Individual unknown-cell resolution: SEC-001.T is now recorded RESOLVED as `p` (partial explicit transaction-boundary evidence) with source links. The setup method writes identity before an authoritative transaction, roles/users and default seeding inside it, then applies session state after it; the resolution explicitly leaves whole-operation atomicity/recovery/concurrency unclaimed. Ledger now has 330 OPEN and 1 resolved cell.

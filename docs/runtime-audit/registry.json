@@ -16,13 +16,13 @@
   },
   "provisionalIndependentCount": 358,
   "unknownEvidence": {
-    "count": 331,
+    "count": 330,
     "vector": [
       0,
       7,
       9,
       35,
-      53,
+      52,
       0,
       6,
       221
@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PENDING_RECONSTRUCTION; aggregate W/T count reconciled from exact 331-cell ledger, but residual cells remain unresolved",
+    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T resolved as partial evidence, 330 cells remain open",
     "previousReportedVector": [
       0,
       7,

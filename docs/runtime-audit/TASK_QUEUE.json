@@ -11,8 +11,10 @@
       "group": "SEC",
       "functions": 14,
       "unknownCells": 9,
-      "status": "IN_PROGRESS",
-      "applicabilityResolved": 76
+      "status": "BLOCKED_OWNER_DECISION",
+      "applicabilityResolved": 76,
+      "ownerDecision": "OD-001",
+      "unknownCellsResolved": 1
     },
     {
       "id": "T01A-SET",
@@ -20,7 +22,7 @@
       "group": "SET",
       "functions": 22,
       "unknownCells": 2,
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "T01A-PRD",

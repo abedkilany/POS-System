@@ -37318,13 +37318,13 @@
     }
   ],
   "literalUnknownLedger": {
-    "count": 331,
+    "count": 330,
     "enumeratedVector": [
       0,
       7,
       9,
       35,
-      53,
+      52,
       0,
       6,
       221
@@ -37334,13 +37334,13 @@
       7,
       9,
       35,
-      53,
+      52,
       0,
       6,
       221
     ],
     "groups": {
-      "SEC": 9,
+      "SEC": 8,
       "SET": 2,
       "PRD": 25,
       "BAR": 11,
@@ -39823,9 +39823,13 @@
         "functionId": "SEC-001",
         "field": "T",
         "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7847801642",
-        "status": "OPEN",
-        "resolution": null,
-        "caseIds": []
+        "status": "RESOLVED",
+        "resolution": "p — partial explicit evidence: local identity is saved before an authoritative SQLite transaction; role/user rows and catalog defaults are written inside that transaction; the active session is applied after it. This establishes the operation ordering and partial transaction boundary. It does not establish whole-operation atomicity, recovery after a failure between the identity write and transaction, or concurrent setup behavior.",
+        "caseIds": [],
+        "evidence": [
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L56-L72",
+          "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/store_bootstrap_service.dart#L96-L134"
+        ]
       },
       {
         "id": "SEC-002.R",
@@ -40342,7 +40346,7 @@
       }
     ],
     "status": "RECONCILED",
-    "note": "The previous W36/T52 aggregate is preserved as priorReportedVector. The exact 331-cell ledger independently recounts to W35/T53. Only the aggregate vector discrepancy is reconciled. All residual field resolutions and applicability decisions remain open.",
+    "note": "The 331 original residual cells remain recorded individually. One cell (SEC-001.T) now has a source-backed partial-field resolution; 330 cells remain OPEN. The historical 331-cell vector reconciliation is retained below.",
     "reconciliation": {
       "status": "RECONCILED_FROM_EXACT_CELL_LEDGER",
       "method": "Independently recounted the 331 unique residual cells by E/G/I/W/T/O/D/R and compared every cell with its function's originalMask at the matching field position.",
@@ -40374,7 +40378,19 @@
         "missingFunctionIds": 0,
         "cellsNotUnknownInOriginalMask": 0
       },
-      "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open."
+      "conclusion": "The per-ID ledger supports W=35 and T=53. The earlier W=36/T=52 aggregate is retained as superseded historical data. No residual cell was removed or reclassified. This closes the vector-count discrepancy only. All 331 field resolutions and 4,596 applicability decisions remain open.",
+      "resolutionOverlayCount": 1,
+      "currentOpenCount": 330,
+      "currentOpenVector": [
+        0,
+        7,
+        9,
+        35,
+        52,
+        0,
+        6,
+        221
+      ]
     }
   },
   "scope": "All 12 axes on each stable F-ID must be adjudicated; this is not a test count. Remaining partial/non-question-mark masks still require review. No execution."
