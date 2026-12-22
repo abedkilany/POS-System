@@ -3,7 +3,7 @@
   "workerId": "W16",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "74311b00e28b38724abce867b7e8560192b80dae",
+  "latestCommit": "59b20ad8f44c76d528e53890a33fe1526817888a",
   "exactAssignedPairs": [
     {
       "functionId": "SEC-001",
@@ -536,6 +536,17 @@
     },
     {
       "functionId": "SEC-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-004-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore runtime.initialize loads newly created staff account from SQLite.",
+      "independentExpectedBehavior": "A user created before store reinitialization must remain available from durable account storage.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-004",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W16-SEC-004-INVALID",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -591,6 +602,17 @@
     },
     {
       "functionId": "SEC-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-005-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore rehydrates edited user name from SQLite.",
+      "independentExpectedBehavior": "An edited user record must preserve its latest fields after store reinitialization.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-005",
       "axis": "sync",
       "caseId": "AUD-T01C-W16-SEC-005-SYNC",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -635,6 +657,17 @@
     },
     {
       "functionId": "SEC-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-006-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore does not restore deleted user from durable state.",
+      "independentExpectedBehavior": "A deleted user must remain absent after store reinitialization.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-006",
       "axis": "sync",
       "caseId": "AUD-T01C-W16-SEC-006-SYNC",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -663,6 +696,17 @@
       "testDeclaration": "role permissions are normalized on create and edit",
       "assertionEvidence": "Read role from SQLite after create/edit and verify stored name and known permission set.",
       "independentExpectedBehavior": "Role changes must persist the chosen known permissions and normalized name.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-007-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore loads the created role by its stable role ID.",
+      "independentExpectedBehavior": "A created role must remain available after store reinitialization.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -723,12 +767,34 @@
     },
     {
       "functionId": "SEC-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-008-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore loads updated role name and permission set.",
+      "independentExpectedBehavior": "Edited role values must survive store reinitialization.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-008",
       "axis": "sync",
       "caseId": "AUD-T01C-W16-SEC-008-SYNC",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
       "testDeclaration": "role permissions are normalized on create and edit",
       "assertionEvidence": "Read pending role update event and assert it includes the latest name/permission payload.",
       "independentExpectedBehavior": "A role edit creates a durable sync event carrying its final selected permissions.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-SEC-009-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "security records rehydrate after a new AppStore initialize",
+      "assertionEvidence": "New AppStore leaves deleted unassigned role absent.",
+      "independentExpectedBehavior": "A deleted role must remain absent after store reinitialization.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -828,6 +894,17 @@
       "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
       "assertionEvidence": "Equivalent completed Direct setup preserves remembered active user on new AppStore startup.",
       "independentExpectedBehavior": "Completed setup must not invalidate a valid remembered session.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W16-AUX-061-RESTART-AXIS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
+      "assertionEvidence": "A newly initialized AppStore reads persisted Direct identity/settings and applies the session gate.",
+      "independentExpectedBehavior": "On startup from incomplete Direct bootstrap state, the remembered session must not be restored.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -939,16 +1016,8 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "SEC-004",
-      "axis": "restart"
-    },
-    {
       "functionId": "SEC-005",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SEC-005",
-      "axis": "restart"
     },
     {
       "functionId": "SEC-006",
@@ -963,24 +1032,12 @@
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "SEC-006",
-      "axis": "restart"
-    },
-    {
       "functionId": "SEC-007",
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "SEC-007",
-      "axis": "restart"
-    },
-    {
       "functionId": "SEC-008",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "restart"
     },
     {
       "functionId": "SEC-009",
@@ -993,10 +1050,6 @@
     {
       "functionId": "SEC-009",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SEC-009",
-      "axis": "restart"
     },
     {
       "functionId": "SEC-009",
@@ -1148,10 +1201,6 @@
     },
     {
       "functionId": "AUX-061",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-061",
       "axis": "sync"
     },
     {
@@ -1194,8 +1243,7 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-004",
       "remainingAxes": [
-        "retry_idempotency",
-        "restart"
+        "retry_idempotency"
       ],
       "description": "The concurrent duplicate-name and SQLite-abort regression cases are authored but NOT_RUN, so outcomes are unverified. Replayed upsert outbox event cardinality and restart are not asserted.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:62-191"
@@ -1204,8 +1252,7 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-005",
       "remainingAxes": [
-        "retry_idempotency",
-        "restart"
+        "retry_idempotency"
       ],
       "description": "Owner remote profile/password synchronization and restart remain unverified. The local concurrency and injected-failure regression tests are authored but NOT_RUN.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:117-183"
@@ -1216,8 +1263,7 @@
       "remainingAxes": [
         "retry_idempotency",
         "concurrency",
-        "failure_atomicity",
-        "restart"
+        "failure_atomicity"
       ],
       "description": "Deletion invalid-ID/system-user boundaries, concurrent delete, injected failure rollback, restart and outbox behavior are unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:193-235"
@@ -1226,8 +1272,7 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-007",
       "remainingAxes": [
-        "retry_idempotency",
-        "restart"
+        "retry_idempotency"
       ],
       "description": "Role create/edit and pending payload are covered. Concurrency and SQLite create-failure regressions are authored but NOT_RUN; exact retry event cardinality and restart remain unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
@@ -1236,8 +1281,7 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-008",
       "remainingAxes": [
-        "retry_idempotency",
-        "restart"
+        "retry_idempotency"
       ],
       "description": "Role edit and pending payload are covered. Concurrency and SQLite edit-failure regressions are authored but NOT_RUN; exact replay event cardinality and restart remain unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
@@ -1249,7 +1293,6 @@
         "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
         "sync"
       ],
       "description": "Protected delete and user-role linkage are covered; invalid ID, concurrent delete, write failure, restart, retry and sync are unverified.",
@@ -1343,7 +1386,6 @@
         "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
         "sync"
       ],
       "description": "Incomplete and completed Direct startup session paths are covered. Concurrent startup, injected persistence failure, sync event behavior and retry remain unverified.",
