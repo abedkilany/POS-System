@@ -2209,3 +2209,39 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0054 failed held-cart save preserves active draft',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    const key = 'sale_held_carts_v1';
+    await LocalDatabaseService.setString(key, '[]');
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TRIGGER w01_fail_held_cart_insert
+      BEFORE INSERT ON local_key_values
+      WHEN NEW.key = 'sale_held_carts_v1'
+      BEGIN SELECT RAISE(ABORT, 'injected held-cart save failure'); END;
+    ''');
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 failed hold');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final saveError = tester.takeException();
+    await db.customStatement('DROP TRIGGER w01_fail_held_cart_insert');
+    expect(saveError, isNotNull);
+    expect(await LocalDatabaseService.getString(key), '[]');
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
