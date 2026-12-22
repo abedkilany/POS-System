@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "86d4c8516037d8e8bb1789d0770996f761d21d79",
+  "latestCommit": "38381e6dd7254cde46a7f74c24762414ee360045",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -1043,24 +1043,45 @@
       "independentExpectedBehavior": "If authoritative batch repair fails, related product and financial changes must roll back.",
       "fixtureSetup": "Corrupt one purchase batch and install a SQLite trigger that aborts its repair UPDATE.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W11-INV-002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-BOUNDARY: unknown selection falls back to default warehouse",
+      "assertionEvidence": "A nonexistent configured warehouse ID is normalized and the next sale resolves to Warehouse.defaultId; stock falls from 2 to 1 there.",
+      "independentExpectedBehavior": "An invalid configured warehouse must not be used as an orphan location for a sale; sale resolves to valid default warehouse.",
+      "fixtureSetup": "Set invalid sales warehouse twice, seed two units in default warehouse and post a one-unit credit sale.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-BOUNDARY: unknown selection falls back to default warehouse",
+      "assertionEvidence": "Two concurrent writes of the same invalid setting leave that exact selected preference visible before the sale fallback path.",
+      "independentExpectedBehavior": "Concurrent duplicate writes of the same configuration value converge to that value.",
+      "fixtureSetup": "Two overlapping setSaleWarehouseId calls write the same missing warehouse identifier.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV-003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV003-ATOMICITY: failed costing transition preserves method",
+      "assertionEvidence": "SQLite trigger aborts FIFO history insertion; setter throws, current method stays batch, history count is unchanged and no active FIFO row exists.",
+      "independentExpectedBehavior": "A failed costing transition must roll back its persisted history update and leave current method unchanged.",
+      "fixtureSetup": "Trigger a deterministic SQLite abort on FIFO costing_method_history insert.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "INV-002",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-002",
       "axis": "sync"
-    },
-    {
-      "functionId": "INV-003",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "INV-003",
