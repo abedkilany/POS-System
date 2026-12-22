@@ -19,24 +19,25 @@
 | W11 | Stock and expiry | 86 | 73 | 13 | Partial; remaining contract/entry-point blockers documented |
 | W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; remaining contract blockers documented |
 | W13 | Manufacturing and costing | 102 | 102 | 0 | Written and statically reviewed; NOT_RUN |
-| W14 | Store configuration and currencies | 75 | 0 | 75 | Active; worker delivery not yet integrated |
+| W14 | Store configuration and currencies | 75 | 65 | 10 | Partial; 10 retry/idempotency pairs remain without a stable replay contract |
 | W15 | Device settings and operational policy | 80 | 0 | 80 | Active; worker delivery not yet integrated |
 | W16 | Security and accounts | 107 | 0 | 107 | Dispatched; worker delivery not yet integrated |
-| **Total** |  | **803** | **512** | **291** |  |
+| **Total** |  | **803** | **577** | **226** |  |
 
-All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. Current worker-authored progress outside the manager integration is W14 58/75 and W15 21/80; these counts are pending manager review and are not included in the 512 integrated total. W16 has been dispatched and is active. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
+All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. W14 was reviewed and integrated at 65/75; its 10 remaining retry/idempotency pairs have no stable request token or documented replay contract. W15 is in progress (latest worker worktree draft: 45/80, not yet reviewed/integrated); W16 is active (28/107 latest worker delivery draft). W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
 
 ## Current documented blockers
 
 - W10: 13 assigned pairs remain, including PRD-014 through PRD-017 sync axes (no explicit product price outbox write found), BAR-001/BAR-002 physical or retry behavior, BAR-003/BAR-004 concurrency/failure/retry, PRD-024 concurrency, and other assigned UI/I/O contracts. See `docs/runtime-audit/t01c-deliveries/w10.json`.
 - W11: 13 assigned pairs remain across INV-002/003 sync, INV-006/008/009 retry idempotency, INV-033/034 boundary and permissions, AUX-015 boundary/permissions/reversal/sync, and AUX-063 reversal. No tests were run.
 - W12: AUX-064 sync contract, AUX-072 reversal contract, and INV-031 invalid-index contract remain unsupported by a reachable, specified behavioral contract. Evidence is in `docs/runtime-audit/t01c-deliveries/w12.json`.
+- W14: SET-001/002/003/004/005/006/007/008/020/022 retry/idempotency remain unverified because no stable request token or documented replay contract exists; same-value writes alone cannot establish idempotent sync side effects.
 - W09 has a potential missing PRD-009 brand replace/delete route; written coverage is not execution evidence.
 - W13 has potential failed-update cache and retry-idempotency concerns; written coverage is not execution evidence.
 
 ## Review and execution rules
 
-1. Continue W14/W15/W16 to the full assigned partition where behavior can be specified; latest worker checkpoints show W14 58/75 and W15 21/80, with the rest still in progress. Record true blockers with source evidence.
+1. Continue W15/W16 to the full assigned partition where behavior can be specified; W14 is integrated at 65/75 with 10 documented replay-contract blockers. Record true blockers with source evidence.
 2. Review exact manifest partition, unique source-visible case IDs, direct behavior assertions, independently derived expected outcomes, test-only changes, and accurate NOT_RUN status for each handoff.
 3. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
 4. Do not run tests, analyzer, build, app, or GitHub Actions. Do not mark PASS without execution.
