@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c2da0675c4acdd75be142e9327d4b9a5fa5b62f9",
+  "latestCommit": "8fffb241da906dc1447d7c4cc9ba3661cd538dfa",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -320,6 +320,17 @@
       "independentExpectedBehavior": "Saving Direct sync configuration updates the persisted active sync transport state to Direct while retaining the expected device/store association; this verifies local routing configuration only and does not run synchronization.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore and local settings writes only; no network, pairing, listener, or external service is invoked.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-DEVICE-LIMIT",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code respects the cached active-device limit boundary",
+      "assertionEvidence": "Seed an isolated local host registry with one active linked client and a local account cache device limit of one, then call the actual LAN adapter. Assert forbiddenRole, no generated code, zero fake startHost calls, and preservation of the existing code, expiry, and host registry.",
+      "independentExpectedBehavior": "When local pairing policy reports the active-device limit reached, LAN pairing is refused before host-start boundary work and existing pairing configuration remains unchanged.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore, persisted LAN settings/host registry and AccountAuthCache scalar fixture, plus a fake local startHost boundary. No entitlement endpoint or network request is made.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -338,7 +349,6 @@
     "SYS-016.concurrency",
     "SYS-017.concurrency",
     "SYS-017.restart",
-    "SYS-021.invalid_boundary",
     "SYS-021.cross_module",
     "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
@@ -405,7 +415,8 @@
     "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service.",
     "Concurrent Direct settings save coverage checks local same-key serialization and the final persisted value only; it does not establish how simultaneous UI drafts are resolved or which writer wins.",
     "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available.",
-    "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange."
+    "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange.",
+    "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
