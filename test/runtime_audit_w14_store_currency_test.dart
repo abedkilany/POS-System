@@ -541,4 +541,86 @@ void main() {
     expect(store.runtime.identity.deviceId, deviceId);
   });
 
+
+  test(
+    'AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely',
+    () {
+      final profile = StoreProfile.fromJson(<String, dynamic>{
+        'baseCurrency': 'NO-SUCH-CURRENCY',
+        'currency': 'NO-SUCH-CURRENCY',
+        'usdToLbpRate': -1,
+        'priceDisplayMode': 'unrecognized-mode',
+        'defaultProductCurrency': 'EUR',
+        'defaultSaleInvoiceCurrency': 'EUR',
+        'defaultSalePaymentCurrency': 'EUR',
+        'priceStorageDecimals': 99,
+        'documentNumbering': <String, dynamic>{},
+        'branches': <Map<String, dynamic>>[
+          <String, dynamic>{'id': 'blank-branch', 'name': '   '},
+          <String, dynamic>{'id': 'valid-branch', 'name': 'North'},
+        ],
+      });
+
+      expect(profile.name, 'Ventio');
+      expect(profile.baseCurrency, 'USD');
+      expect(profile.currency, 'USD');
+      expect(profile.currencyByCode('USD').isBase, isTrue);
+      expect(profile.usdToLbpRate, 89500);
+      expect(profile.defaultProductCurrency, 'USD');
+      expect(profile.defaultSaleInvoiceCurrency, 'USD');
+      expect(profile.defaultSalePaymentCurrency, 'USD');
+      expect(profile.priceDisplayMode, 'default');
+      expect(profile.priceStorageDecimals, 6);
+      expect(profile.documentNumbering.invoicePrefix, 'INV-');
+      expect(profile.branches, hasLength(1));
+      expect(profile.branches.single.id, 'valid-branch');
+    },
+  );
+
+
+  test(
+    'AUD-T01C-W14-SET-022-X-01 financial default currency selects the pricing override',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(
+          baseCurrency: 'USD',
+          currencies: const <FinancialCurrency>[
+            FinancialCurrency(code: 'USD', name: 'US Dollar', symbol: r'$',
+                decimalPlaces: 2, cashDecimalPlaces: 2),
+            FinancialCurrency(code: 'LBP', name: 'Lebanese Pound', symbol: 'LBP',
+                decimalPlaces: 0, cashDecimalPlaces: 0),
+          ],
+          exchangeRates: <CurrencyExchangeRate>[
+            CurrencyExchangeRate(
+              id: 'audit-w14-default-price-fx', fromCurrency: 'USD',
+              toCurrency: 'LBP', rate: 90000,
+              effectiveAt: DateTime.utc(2020), source: 'W14 fixed fixture'),
+          ],
+          defaultSaleInvoiceCurrency: 'LBP',
+        ),
+      );
+      final product = support.phase5Product(
+        id: 'audit-w14-default-price', code: 'AUD-W14-DEFAULT-PRICE',
+        stock: 1, price: 10, cost: 4);
+      await store.catalog.addOrUpdateProduct(product);
+      final basePrice = store.catalog.productPriceFor(product.id, 'retail')!;
+      await store.catalog.setProductPriceOverride(
+        productPriceId: basePrice.id,
+        currencyCode: 'LBP',
+        amount: 1800000,
+      );
+
+      // Independent oracle: LBP 1,800,000 / 90,000 LBP per USD = USD 20.
+      expect(store.catalog.defaultProductUsdPrice(product), 20);
+
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(defaultSaleInvoiceCurrency: 'USD'),
+      );
+      // With USD as the configured invoice currency, no LBP override applies;
+      // the stored USD base price is 10.
+      expect(store.catalog.defaultProductUsdPrice(product), 10);
+    },
+  );
+
 }
