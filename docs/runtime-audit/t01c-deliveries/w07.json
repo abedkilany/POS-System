@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "528823ce6726a00fc8f248e134588353bb2444fd",
+  "latestCommit": "33c4faef7160ea8bc06f6987706f7fb7d96fee9d",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -373,9 +373,9 @@
     {
       "functionId": "ACC-017",
       "axis": "normal",
-      "caseId": "AUD-T01C-W07-ACC017",
+      "caseId": "AUD-T01C-W07-ACC017-NORMAL",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "testDeclaration": "AUD-T01C-W07-ACC017-NORMAL acquisition writes the asset and balanced journal",
       "assertionEvidence": "Queries active fixed_assets and posted journal lines linked by reference_id.",
       "independentExpectedBehavior": "A $125.50 purchase creates one active asset with balanced $125.50 acquisition posting.",
       "fixtureSetup": "Fresh in-memory SQLite; fixed-equipment asset account, cash payment account, date, store and branch.",
@@ -384,9 +384,9 @@
     {
       "functionId": "ACC-017",
       "axis": "calculation",
-      "caseId": "AUD-T01C-W07-ACC017",
+      "caseId": "AUD-T01C-W07-ACC017-CALC",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CALC stores the independently specified purchase amount",
       "assertionEvidence": "Compares stored asset value and GL debit/credit to fixture value 125.50.",
       "independentExpectedBehavior": "The asset and journal both represent the independently specified $125.50 purchase.",
       "fixtureSetup": "Same successful acquisition fixture.",
@@ -395,9 +395,9 @@
     {
       "functionId": "ACC-017",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W07-ACC017",
+      "caseId": "AUD-T01C-W07-ACC017-PHYSICAL",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "testDeclaration": "AUD-T01C-W07-ACC017-PHYSICAL persists an acquisition record and posted journal",
       "assertionEvidence": "Queries fixed_assets, journal_entries and journal_lines after the call.",
       "independentExpectedBehavior": "The asset and posted journal rows persist with their acquisition reference.",
       "fixtureSetup": "Same successful acquisition fixture; direct SQLite reads.",
@@ -406,9 +406,9 @@
     {
       "functionId": "ACC-017",
       "axis": "cross_module",
-      "caseId": "AUD-T01C-W07-ACC017",
+      "caseId": "AUD-T01C-W07-ACC017-CROSS",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CROSS reconciles asset account and payment account",
       "assertionEvidence": "Matches fixed asset account debit and cash credit in the persisted journal.",
       "independentExpectedBehavior": "Fixed-asset subledger and GL acquisition amounts reconcile.",
       "fixtureSetup": "Same successful acquisition fixture with explicit detail asset and cash accounts.",
@@ -417,9 +417,9 @@
     {
       "functionId": "ACC-017",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W07-ACC017",
+      "caseId": "AUD-T01C-W07-ACC017-BOUNDARY",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC017 nonpositive purchase is rejected without persistence",
+      "testDeclaration": "AUD-T01C-W07-ACC017-BOUNDARY nonpositive purchase is rejected without persistence",
       "assertionEvidence": "Expects ArgumentError for zero purchase value, then queries asset and journal counts.",
       "independentExpectedBehavior": "A zero-value purchase is rejected without creating asset or journal rows.",
       "fixtureSetup": "Fresh in-memory SQLite; valid asset account; purchase value zero.",
@@ -428,9 +428,9 @@
     {
       "functionId": "ACC-018",
       "axis": "normal",
-      "caseId": "AUD-T01C-W07-ACC018",
+      "caseId": "AUD-T01C-W07-ACC018-NORMAL",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC018 concurrent depreciation caps each month at remaining cost",
+      "testDeclaration": "AUD-T01C-W07-ACC018-NORMAL concurrent depreciation caps each month at remaining cost",
       "assertionEvidence": "Checks three persisted periods and aggregate balanced depreciation journal lines.",
       "independentExpectedBehavior": "A $100 three-month asset depreciates through three periods and its schedule balances to $100.",
       "fixtureSetup": "Fresh SQLite; $100 asset, 3-month life, acquired Jan 1, cutoff Mar 15, fixed store/branch.",
@@ -441,7 +441,7 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W07-ACC018-ATOMIC",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC018 depreciation journal and schedule fail atomically",
+      "testDeclaration": "AUD-T01C-W07-ACC018-ATOMIC depreciation journal and schedule fail atomically",
       "assertionEvidence": "SQLite trigger aborts the schedule insert; after the error checks zero schedule and depreciation journal rows.",
       "independentExpectedBehavior": "The journal insertion rolls back when its paired schedule row fails.",
       "fixtureSetup": "Fresh database, one valid asset, deterministic BEFORE INSERT failure trigger.",
@@ -450,9 +450,9 @@
     {
       "functionId": "ACC-019",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W07-ACC019",
+      "caseId": "AUD-T01C-W07-ACC019-BOUNDARY",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC019 future and zero-life assets receive no depreciation",
+      "testDeclaration": "AUD-T01C-W07-ACC019-BOUNDARY future and zero-life assets receive no depreciation",
       "assertionEvidence": "Calls all-assets operation before acquisition month with future and zero-life assets; checks zero result and no rows.",
       "independentExpectedBehavior": "No elapsed month or no positive life yields no depreciation periods.",
       "fixtureSetup": "Fresh SQLite; future-dated $60 asset and $60 zero-life asset; cutoff Dec 31 2025.",
@@ -463,10 +463,21 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W07-ACC019-ATOMIC",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC019 all-asset failure leaves no partial depreciation rows",
+      "testDeclaration": "AUD-T01C-W07-ACC019-ATOMIC all-asset failure leaves no partial depreciation rows",
       "assertionEvidence": "Injects schedule insert abort, catches failure, checks schedule and depreciation-journal counts.",
       "independentExpectedBehavior": "The failed first schedule transaction leaves no journal or schedule partial rows.",
       "fixtureSetup": "Fresh SQLite; two valid assets; trigger aborts the first schedule insert.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT017-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-PERM reports page denies a session without report permission",
+      "assertionEvidence": "Renders ReportsPage for a store session with reports.view removed; requires the localized access-denied message and absence of report data content.",
+      "independentExpectedBehavior": "A user without the report-view permission cannot read the operational summary through the Reports page.",
+      "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply a session permission set copied from all permissions minus reports.view; mount localized ReportsPage.",
       "relatedRiskIds": []
     }
   ],
@@ -638,10 +649,6 @@
     {
       "functionId": "RPT-016",
       "axis": "calculation"
-    },
-    {
-      "functionId": "RPT-017",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-017",
