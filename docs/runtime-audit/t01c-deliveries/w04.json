@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "de481e7fd53e9d383e151859e549a841e48a2e44",
+  "latestCommit": "e5f800c61b7db89fd307d5ef808db4f3746d0c9d",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -673,6 +673,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "AUX-071",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-AUX-071-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "Two concurrent legacy ledger backfill calls and a later rerun leave exactly one RC-W04 cash-ledger row.",
+      "independentExpectedBehavior": "Concurrent or repeated compatibility materialization should not duplicate a legacy receipt movement.",
+      "fixtureSetup": "Fresh SQLite with one legacy paymentReceived account transaction and one cash location; concurrently run PaymentVoucherService.backfillLegacyCashLedger and count resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-001",
       "axis": "calculation",
       "caseId": "AUD-T01C-W04-CSH-001-CALCULATION",
@@ -772,6 +783,39 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-005-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer atomically moves value once across two cash locations",
+      "assertionEvidence": "Two simultaneous requests with one idempotency key return the same transfer ID; balances become 70 and 50 and exactly two opposite $30 ledger legs exist.",
+      "independentExpectedBehavior": "Concurrent duplicate $30 transfer requests should produce a single transfer: source 100-30=70 and destination 20+30=50.",
+      "fixtureSetup": "Fresh SQLite with two locations at 100 and 20; launch two createCashTransfer calls together with the same idempotency key, then query balances and ledger legs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-005-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer rejects an unauthorised and unfunded request without partial writes",
+      "assertionEvidence": "A $11 transfer from a location holding $10 fails; source and destination remain 10 and 20 and no transfer row is present.",
+      "independentExpectedBehavior": "An unfunded transfer should leave both cash locations unchanged and persist no partial transfer.",
+      "fixtureSetup": "Fresh SQLite with source balance $10 and destination balance $20; invoke transfer for $11 and inspect both locations and cash_transfers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-005-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer rejects an unauthorised and unfunded request without partial writes",
+      "assertionEvidence": "A context with no permissions gets StateError, and the query confirms no transfer rows or balance changes.",
+      "independentExpectedBehavior": "A caller without cash-box management permission cannot transfer cash.",
+      "fixtureSetup": "Fresh SQLite with two cash locations; call AccountingService.createCashTransfer with a no-permission session and query balances/transfer rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-006",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-CSH-006-RETRY_IDEMPOTENCY",
@@ -859,18 +903,6 @@
     {
       "functionId": "CSH-004",
       "axis": "sync"
-    },
-    {
-      "functionId": "CSH-005",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-005",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "CSH-005",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "CSH-005",
@@ -1199,10 +1231,6 @@
     {
       "functionId": "AUX-071",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-071",
-      "axis": "concurrency"
     },
     {
       "functionId": "AUX-071",
