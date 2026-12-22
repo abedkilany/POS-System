@@ -929,6 +929,100 @@ void main() {
       expect(reopened.sync.changes.length, changesBeforeReopen);
     });
 
+    test('concurrent duplicate wipe acknowledgments do not finalize either device deletion',
+        () async {
+      // AUD-T01C-W20-014: duplicate ACK race remains non-destructive.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final host = fixture.store;
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'W20-concurrent-ack-secret',
+        pairedDevices: const <String, String>{
+          'device-A': 'token-A-current',
+          'device-B': 'token-B-current',
+        },
+      ).save();
+      await SyncDeviceAccessStore.markWipePending(
+        'device-A',
+        deviceToken: 'token-A-current',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        'device-B',
+        deviceToken: 'token-B-current',
+      );
+      final reservation =
+          await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = reservation.port;
+      await reservation.close();
+      var service = LanSyncService(host);
+      await service.startHost(port: port);
+      final client = HttpClient();
+      addTearDown(() async {
+        client.close(force: true);
+        await service.stopHost();
+      });
+
+      Future<(int, Map<String, dynamic>)> acknowledge(
+        String deviceId,
+        String token,
+      ) async {
+        final request = await client.postUrl(
+          Uri.parse('http://127.0.0.1:$port/device-wipe-ack'),
+        );
+        request.headers.contentType = ContentType.json;
+        request.write(jsonEncode(<String, String>{
+          'deviceId': deviceId,
+          'deviceToken': token,
+        }));
+        final response = await request.close();
+        final body = await utf8.decoder.bind(response).join();
+        return (
+          response.statusCode,
+          jsonDecode(body) as Map<String, dynamic>,
+        );
+      }
+
+      final changesBefore = host.sync.changes.length;
+      final acknowledgments = await Future.wait<
+          (int, Map<String, dynamic>)>(<Future<(int, Map<String, dynamic>)>>[
+        acknowledge('device-A', 'token-A-current'),
+        acknowledge('device-A', 'token-A-current'),
+        acknowledge('device-B', 'token-B-current'),
+      ]);
+      expect(acknowledgments.map((result) => result.$1),
+          everyElement(HttpStatus.ok));
+      expect(acknowledgments.map((result) => result.$2['wipeConfirmed']),
+          everyElement(isTrue));
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(host.sync.changes.length, changesBefore);
+
+      await service.stopHost();
+      final reopened = await fixture.reopen();
+      service = LanSyncService(reopened);
+      await service.startHost(port: port);
+      final repeatedAfterReopen = await Future.wait<
+          (int, Map<String, dynamic>)>(<Future<(int, Map<String, dynamic>)>>[
+        acknowledge('device-A', 'token-A-current'),
+        acknowledge('device-B', 'token-B-current'),
+      ]);
+      expect(repeatedAfterReopen.map((result) => result.$1),
+          everyElement(HttpStatus.ok));
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(reopened.sync.changes.length, changesBefore);
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
