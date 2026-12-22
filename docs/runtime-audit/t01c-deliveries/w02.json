@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b0d937e04d8d8b2513a102abff102a5d668f75d2",
+  "latestCommit": "0d3339399ec84415d055d1d596ee646ffc33ffea",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -878,6 +878,39 @@
       "independentExpectedBehavior": "Persisting after removal writes only the remaining line and leaves inventory untouched.",
       "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-041",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "From the purchase details page the duplicate action opens the editable purchase form and saves a second draft with a distinct ID/number.",
+      "independentExpectedBehavior": "Duplicating a purchase creates a new editable draft while preserving source record identity.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-042",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "Duplicate line product and quantity match the source and duplicate subtotal equals source subtotal.",
+      "independentExpectedBehavior": "Duplicated document reproduces source line amounts before further edits.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-043",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "SQLite contains two purchase rows and one item row for the duplicate; stock remains zero because it is saved as draft.",
+      "independentExpectedBehavior": "Duplicate persistence is separate from the source and does not receive inventory.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1131,23 +1164,11 @@
     },
     {
       "functionId": "PUR-019",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-019",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-019",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-019",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-019",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PUR-019",
