@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1160e156651c2dc7824b013314bcc294957a2d5d",
+  "latestCommit": "2193cd289ed3e18aaab210d28944a4d1c4692c59",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -996,6 +996,161 @@
       "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
       "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-ACC-001-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account creation validates before writing and normalizes accepted data",
+      "assertionEvidence": "newly created postable expense account is referenced by a successful posted journal and both stored lines are read back",
+      "independentExpectedBehavior": "a valid newly created ledger account can participate in balanced journal posting",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent edits of one account persist one complete requested value set",
+      "assertionEvidence": "two concurrent updates finish and final persisted code/name/currency all belong to writer A or all belong to writer B",
+      "independentExpectedBehavior": "one complete account edit wins without a mixed field set",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "assertionEvidence": "calling activate(true) twice leaves one account active and readable",
+      "independentExpectedBehavior": "replaying the same activation request preserves the same active state",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-004-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "assertionEvidence": "two concurrent delete calls for one unused account leave one durable deleted row",
+      "independentExpectedBehavior": "racing delete requests cannot create duplicate account rows",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent manual journal posts each commit one balanced entry",
+      "assertionEvidence": "two concurrent manual journal calls persist two entries and 4 lines with independent totals 78 debit and 78 credit",
+      "independentExpectedBehavior": "both independent manual journal requests commit balanced ledger lines",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W03-ACC-007-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal edit rejects an unbalanced replacement and preserves the active source",
+      "assertionEvidence": "replacement with 40 debit and 39 credit raises ArgumentError; original stays posted and no replacement row exists",
+      "independentExpectedBehavior": "unbalanced journal edits are rejected before reversal or replacement writes",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-ACC-007-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal edit appends a replacement and reverses original postings",
+      "assertionEvidence": "trial balance for the journal date range reports the expense account debit as 53 after source reversal and replacement",
+      "independentExpectedBehavior": "edited journal history flows through to the independently read trial balance",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-015-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "concurrent same-code requests produce one persisted master row in each target table",
+      "independentExpectedBehavior": "racing create requests preserve unique master-data codes",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-016-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "default VAT setting enforces permissions, clamps boundaries and persists repeat updates",
+      "assertionEvidence": "two concurrent VAT updates leave one setting row and read back one complete requested value (13 or 22)",
+      "independentExpectedBehavior": "concurrent default-rate updates preserve a single valid setting row",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-020-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "period close records the closer and master data rejects unsupported tables",
+      "assertionEvidence": "two concurrent distinct period creations persist exactly two named periods",
+      "independentExpectedBehavior": "independent accounting-period creations remain present under concurrent calls",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-021-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "two concurrent same-code cost-center requests leave exactly one W03-RACE-CC row",
+      "independentExpectedBehavior": "cost-center code uniqueness is preserved under concurrent creation",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-022-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "two concurrent same-code branch requests leave exactly one W03-RACE-BR row",
+      "independentExpectedBehavior": "accounting-branch code uniqueness is preserved under concurrent creation",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-AUX-074-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "assertionEvidence": "two concurrent initializeFoundation calls complete and preserve original account count and role map",
+      "independentExpectedBehavior": "concurrent repeated foundation initialization preserves seeded accounting defaults",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1006,13 +1161,8 @@
     },
     {
       "functionId": "ACC-001",
-      "axis": "cross_module",
-      "reason": "No downstream business module is exercised or asserted for this function."
-    },
-    {
-      "functionId": "ACC-001",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-002",
@@ -1021,23 +1171,13 @@
     },
     {
       "functionId": "ACC-002",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-002",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-003",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-003",
-      "axis": "retry_idempotency",
-      "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-003",
@@ -1047,7 +1187,7 @@
     {
       "functionId": "ACC-003",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-004",
@@ -1066,13 +1206,8 @@
     },
     {
       "functionId": "ACC-004",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-004",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-006",
@@ -1081,18 +1216,8 @@
     },
     {
       "functionId": "ACC-006",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-006",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
-    },
-    {
-      "functionId": "ACC-007",
-      "axis": "invalid_boundary",
-      "reason": "No boundary/invalid input is asserted for this function."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-007",
@@ -1101,13 +1226,8 @@
     },
     {
       "functionId": "ACC-007",
-      "axis": "cross_module",
-      "reason": "No downstream business module is exercised or asserted for this function."
-    },
-    {
-      "functionId": "ACC-007",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-014",
@@ -1117,7 +1237,7 @@
     {
       "functionId": "ACC-014",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-015",
@@ -1126,28 +1246,18 @@
     },
     {
       "functionId": "ACC-015",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-015",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
-    },
-    {
-      "functionId": "ACC-016",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-016",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-020",
       "axis": "invalid_boundary",
-      "reason": "No boundary/invalid input is asserted for this function."
+      "reason": "A reversed-date-range test is written, but the reviewed service path has no range-order guard and the expectation has not been executed; retain as unverified potential defect."
     },
     {
       "functionId": "ACC-020",
@@ -1161,43 +1271,28 @@
     },
     {
       "functionId": "ACC-020",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-020",
       "axis": "failure_atomicity",
       "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "ACC-020",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-021",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-021",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-021",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-022",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-022",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-022",
@@ -1207,17 +1302,12 @@
     {
       "functionId": "ACC-022",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
+      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "AUX-074",
       "axis": "invalid_boundary",
       "reason": "No boundary/invalid input is asserted for this function."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "AUX-074",
