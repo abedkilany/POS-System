@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_aging_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/features/reports/reports_page.dart';
@@ -511,6 +512,156 @@ void main() {
       );
       expect(unbounded, hasLength(1));
       expect(unbounded.single.referenceNo, 'W07-BOUNDARY-1');
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT003-BOUNDARY balance sheet excludes a later journal date',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final revenue = await AccountingService.createAccount(
+        code: 'W079921',
+        name: 'W07 balance sheet boundary revenue',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2026, 6, 1),
+          referenceType: 'w07_balance_boundary',
+          referenceId: 'w07-balance-later',
+          referenceNo: 'W07-BALANCE-LATER',
+          description: 'Balance sheet future-to-cutoff fixture',
+          lines: <JournalLineDraft>[
+            const JournalLineDraft(
+              accountId: 'acc_cash',
+              debit: 30,
+              credit: 0,
+            ),
+            JournalLineDraft(
+              accountId: revenue.id,
+              debit: 0,
+              credit: 30,
+            ),
+          ],
+        ),
+      );
+      final report = await AccountingService.balanceSheetReport(
+        asOf: DateTime.utc(2026, 5, 31, 23, 59, 59),
+      );
+      expect(report.assets, 0);
+      expect(report.liabilities, 0);
+      expect(report.equity, 0);
+      expect(report.difference, 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT008-BOUNDARY customer aging excludes a receivable after the cutoff',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final receivable = await AccountingService.createAccount(
+        code: 'W079922',
+        name: 'W07 boundary receivable',
+        type: 'asset',
+        normalBalance: 'debit',
+      );
+      final revenue = await AccountingService.createAccount(
+        code: 'W079923',
+        name: 'W07 boundary revenue',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      await AccountingService.updateDefaultAccount(
+        key: 'default_customers_account_id',
+        accountId: receivable.id,
+      );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2026, 6, 1),
+          referenceType: 'w07_customer_invoice',
+          referenceId: 'w07-customer-later',
+          referenceNo: 'W07-CUST-LATER',
+          description: 'Customer aging cutoff fixture',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(
+              accountId: receivable.id,
+              debit: 80,
+              credit: 0,
+              partyType: 'customer',
+              partyId: 'w07-customer',
+              partyName: 'W07 customer',
+            ),
+            JournalLineDraft(
+              accountId: revenue.id,
+              debit: 0,
+              credit: 80,
+            ),
+          ],
+        ),
+      );
+      final report = await AccountingAgingService.customerAgingReport(
+        asOfDate: DateTime.utc(2026, 5, 31),
+      );
+      expect(report.rows, isEmpty);
+      expect(report.openDocuments, isEmpty);
+      expect(report.total, 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT009-BOUNDARY supplier aging excludes a payable after the cutoff',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final payable = await AccountingService.createAccount(
+        code: 'W079924',
+        name: 'W07 boundary payable',
+        type: 'liability',
+        normalBalance: 'credit',
+      );
+      final inventoryExpense = await AccountingService.createAccount(
+        code: 'W079925',
+        name: 'W07 boundary expense',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      await AccountingService.updateDefaultAccount(
+        key: 'default_suppliers_account_id',
+        accountId: payable.id,
+      );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2026, 6, 1),
+          referenceType: 'w07_supplier_invoice',
+          referenceId: 'w07-supplier-later',
+          referenceNo: 'W07-SUP-LATER',
+          description: 'Supplier aging cutoff fixture',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(
+              accountId: inventoryExpense.id,
+              debit: 90,
+              credit: 0,
+            ),
+            JournalLineDraft(
+              accountId: payable.id,
+              debit: 0,
+              credit: 90,
+              partyType: 'supplier',
+              partyId: 'w07-supplier',
+              partyName: 'W07 supplier',
+            ),
+          ],
+        ),
+      );
+      final report = await AccountingAgingService.supplierAgingReport(
+        asOfDate: DateTime.utc(2026, 5, 31),
+      );
+      expect(report.rows, isEmpty);
+      expect(report.openDocuments, isEmpty);
+      expect(report.total, 0);
     },
   );
 }
