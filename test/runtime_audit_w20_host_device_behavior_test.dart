@@ -1550,6 +1550,53 @@ void main() {
       );
     });
 
+    test('Client cannot issue Direct suspend or revoke commands for Host-owned devices',
+        () async {
+      // AUD-T01C-W20-022: non-owner device command gates are mutation-free.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      var requestCount = 0;
+      final httpClient = MockClient((request) async {
+        requestCount += 1;
+        return http.Response('{"ok":true}', 200);
+      });
+      addTearDown(httpClient.close);
+      const settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'http://control-plane.test',
+      );
+      final service = DirectControlPlaneService(clientStore, client: httpClient);
+
+      final suspend = await service.setDeviceSuspended(
+        settings,
+        'W20-OWNED-DEVICE',
+        suspended: true,
+      );
+      final revoke = await service.revokeDevice(
+        settings,
+        'W20-OWNED-DEVICE',
+      );
+
+      expect(suspend.ok, isFalse);
+      expect(suspend.message, contains('Only the Host'));
+      expect(revoke.ok, isFalse);
+      expect(revoke.message, contains('Only the Host'));
+      expect(requestCount, 0);
+      expect(SyncDeviceAccessStore.isSuspended('W20-OWNED-DEVICE'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('W20-OWNED-DEVICE'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('W20-OWNED-DEVICE'), isFalse);
+      final changesBeforeReopen = clientStore.sync.changes.length;
+
+      final reopened = await fixture.reopen();
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      expect(SyncDeviceAccessStore.isSuspended('W20-OWNED-DEVICE'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('W20-OWNED-DEVICE'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('W20-OWNED-DEVICE'), isFalse);
+      expect(reopened.sync.changes.length, changesBeforeReopen);
+      expect(requestCount, 0);
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
