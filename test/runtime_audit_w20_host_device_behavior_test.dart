@@ -171,6 +171,107 @@ void main() {
       expect(reloaded.runtime.identity.deviceRole, DeviceRole.client);
     });
 
+    test('failed Direct request retry preserves the locally owned pending transfer request',
+        () async {
+      // AUD-T01C-W20-016: external request failure does not rewrite local ownership.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      await clientStore.sync.requestHostTransfer(reason: 'owner rotation');
+      final beforeRaw =
+          LocalDatabaseService.getString('host_transfer_request_v1')!;
+      final beforeRequest = jsonDecode(beforeRaw) as Map<String, dynamic>;
+      expect(beforeRequest['status'], 'pending');
+      expect(beforeRequest['requestingDeviceId'], clientStore.sync.deviceId);
+      expect(beforeRequest['hostDeviceId'], 'W20-HOST');
+      final beforeChangeIds = clientStore.sync.changes
+          .where((change) =>
+              change.entityType == 'host_transfer' &&
+              change.operation == 'request')
+          .map((change) => change.id)
+          .toSet();
+      var calls = 0;
+      final requestBodies = <Map<String, dynamic>>[];
+      final httpClient = MockClient((request) async {
+        calls += 1;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/sync/host-transfer/request');
+        requestBodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+        return calls == 1
+            ? http.Response('fixture offline', 503)
+            : http.Response('{"ok":true}', 200);
+      });
+      addTearDown(httpClient.close);
+      const settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'http://control-plane.test',
+      );
+      final service =
+          DirectControlPlaneService(clientStore, client: httpClient);
+
+      final failed = await service.requestHostTransfer(
+        settings,
+        reason: 'owner rotation',
+      );
+      expect(failed.ok, isFalse);
+      expect(failed.message, contains('503'));
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        beforeRaw,
+      );
+      expect(
+        clientStore.sync.changes
+            .where((change) =>
+                change.entityType == 'host_transfer' &&
+                change.operation == 'request')
+            .map((change) => change.id)
+            .toSet(),
+        beforeChangeIds,
+      );
+
+      final retried = await service.requestHostTransfer(
+        settings,
+        reason: 'owner rotation',
+      );
+      expect(retried.ok, isTrue);
+      expect(calls, 2);
+      for (final body in requestBodies) {
+        expect(body['storeId'], 'ST-W20TEST');
+        expect(body['branchId'], 'BR-W20TEST');
+        expect(body['requestingDeviceId'], clientStore.sync.deviceId);
+        expect(body['currentHostDeviceId'], 'W20-HOST');
+        expect(body['reason'], 'owner rotation');
+      }
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        beforeRaw,
+      );
+      expect(
+        clientStore.sync.changes
+            .where((change) =>
+                change.entityType == 'host_transfer' &&
+                change.operation == 'request')
+            .map((change) => change.id)
+            .toSet(),
+        beforeChangeIds,
+      );
+      final reopened = await fixture.reopen();
+      final persisted = jsonDecode(
+        LocalDatabaseService.getString('host_transfer_request_v1')!,
+      ) as Map<String, dynamic>;
+      expect(persisted, beforeRequest);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      expect(
+        reopened.sync.changes
+            .where((change) =>
+                change.entityType == 'host_transfer' &&
+                change.operation == 'request')
+            .map((change) => change.id)
+            .toSet(),
+        beforeChangeIds,
+      );
+    });
+
     test('host transfer rejects host requests and empty or self approval targets',
         () async {
       // AUD-T01C-W20-002 covers the invalid role and target boundaries.
