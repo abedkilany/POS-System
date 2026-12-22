@@ -160,7 +160,8 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
-  // AUD-T01C-W02-034 through AUD-T01C-W02-040 and AUD-T01C-W02-057.
+  // AUD-T01C-W02-034 through AUD-T01C-W02-040, AUD-T01C-W02-057,
+  // and AUD-T01C-W02-068.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
@@ -251,6 +252,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3'), findsOneWidget);
     expect(find.textContaining('21'), findsOneWidget);
+
+    await tester.tap(find.byTooltip(tr.text('edit')).last);
+    await tester.pumpAndSettle();
+    final revertQty = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('quantity'),
+    ).last;
+    final revertCost = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('unit_cost'),
+    ).last;
+    await tester.enterText(revertQty, '2');
+    await tester.enterText(revertCost, '6');
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+    expect(find.textContaining('12'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.delete_outline).last);
     await tester.pumpAndSettle();
