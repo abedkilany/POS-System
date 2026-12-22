@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4bdfc13d3f345c9d4a68be4dd45165c5f6f34b77",
+  "latestCommit": "cb759a36ed5596c7178e1c0af28a441bc0cbcd9b",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -488,7 +488,7 @@
   "claims": [
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-018",
       "axis": "normal",
@@ -501,7 +501,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-018",
       "axis": "physical_reads_writes",
@@ -514,7 +514,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-018",
       "axis": "cross_module",
@@ -527,7 +527,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-018",
       "axis": "restart",
@@ -540,7 +540,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-018",
       "axis": "sync",
@@ -553,7 +553,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities are recovered with a test-only owner account. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-019",
       "axis": "invalid_boundary",
@@ -566,7 +566,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-019",
       "axis": "normal",
@@ -579,7 +579,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-019",
       "axis": "physical_reads_writes",
@@ -592,7 +592,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-019",
       "axis": "cross_module",
@@ -605,7 +605,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-019",
       "axis": "sync",
@@ -618,7 +618,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "invalid_boundary",
@@ -631,7 +631,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "normal",
@@ -644,7 +644,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "physical_reads_writes",
@@ -657,7 +657,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "cross_module",
@@ -670,7 +670,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "restart",
@@ -683,7 +683,7 @@
     },
     {
       "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
-      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-020",
       "axis": "sync",
@@ -1117,8 +1117,9 @@
   "status": "PARTIAL_REVIEWED",
   "execution": "NOT_RUN",
   "notes": [
-    "The tests were reviewed statically only; execution was intentionally not performed under the task restrictions.",
-    "No claim is made for remote Direct/LAN service outcomes, host activation, deletion UI confirmation, or automatic LAN revocation reset.",
-    "The local device-state test exercises the persistence helper transitions but does not claim SYS-024/025/026 route-level coverage. Remaining pairs include those route-level obligations."
+    "Tests and delivery claims were reviewed statically only; execution remains NOT_RUN under task restrictions.",
+    "Every test owns a unique temporary database file and async teardown checkpoints/closes it, resets LocalDatabaseService, clears secure-storage state and removes the temporary directory.",
+    "Restart claims represent graceful database close/reopen and AppStore reinitialization against the same persistent file within the isolated test process; no external service response or remote host approval is inferred.",
+    "No claim is made for Direct/LAN service outcomes, deletion UI confirmation, or automatic LAN revocation reset. Route-level SYS-024/025/026 and AUX-075–078 obligations remain unclaimed."
   ]
 }
