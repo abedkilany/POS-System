@@ -18,3 +18,4 @@
 - W03 later checkpoint pushed through `2513b3d`: 50 claims / 46 remaining; includes a file-backed close/reopen persistence scenario. Partial and not accepted; no runtime execution.
 - Engineering review of W01 partial metadata found a blocking structural issue: duplicate `caseId` values across claims and placeholder `testDeclaration` strings that do not match literal test declarations. Returned to W01 for correction; no acceptance or merge.
 - Static metadata check found W02 and W03 partial delivery case IDs unique and referenced declarations present in their test files; semantic review remains pending and partial scopes are not accepted.
+- W02 checkpoint advanced to branch head `a595e0a`: 30 claims / 81 remaining. Another uncommitted batch is being developed; no W02 engineering review has yet been marked accepted.
