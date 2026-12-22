@@ -4,31 +4,40 @@
 - Manager branch: `audit/t01c/m02/integration`
 - Preparation base: `audit/t01c/preparation` at `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3`
 - Pinned audit baseline: `578b9281841d620c112d2af5b7b497e1e48a6f8c` (ancestor of preparation HEAD)
-- Static validator: `python tool/validate_t01_closure.py` -> `T01_CLOSURE_STATIC_OK`; reports `execution=NOT_RUN`.
+- Static validator at kickoff: `python tool/validate_t01_closure.py` -> `T01_CLOSURE_STATIC_OK`; reports `execution=NOT_RUN`.
 - Test execution: NOT_RUN.
 - Application changes: 0.
 - Worker model: `gpt-6-luna`, high reasoning effort.
 - Effective parallel worker capacity: 3, in addition to the manager.
 
-## Current accepted counts
+## Current reviewed/integrated counts
 
 | Worker | Scope | Assigned | Reviewed/integrated | Remaining | State |
 | --- | --- | ---: | ---: | ---: | --- |
-| W09 | Catalog master data | 98 | 98 | 0 | Written and reviewed; delivery remains NOT_RUN |
-| W10 | Prices and barcode | 134 | 121 | 13 | Partial; 13 price-sync contract gaps documented for architect review |
-| W11 | Stock and expiry | 86 | 73 | 13 | Partial; 13 source-backed contract/entry-point blockers documented |
-| W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; 3 source-backed contract blockers remain for architect review |
-| W13 | Manufacturing and costing | 102 | 102 | 0 | Written and reviewed; execution NOT_RUN |
-| W14 | Store configuration and currencies | 75 | 0 | 75 | Launched |
-| W15 | Device settings and operational policy | 80 | 0 | 80 | Launched |
-| W16 | Security and accounts | 107 | 0 | 107 | Queued |
-| **Total** |  | **803** | **375** | **428** |  |
+| W09 | Catalog master data | 98 | 98 | 0 | Written and statically reviewed; NOT_RUN |
+| W10 | Prices and barcode | 134 | 121 | 13 | Partial; remaining sync/concurrency/retry/failure and physical-I/O axes documented |
+| W11 | Stock and expiry | 86 | 73 | 13 | Partial; remaining contract/entry-point blockers documented |
+| W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; remaining contract blockers documented |
+| W13 | Manufacturing and costing | 102 | 102 | 0 | Written and statically reviewed; NOT_RUN |
+| W14 | Store configuration and currencies | 75 | 0 | 75 | Active; worker delivery not yet integrated |
+| W15 | Device settings and operational policy | 80 | 0 | 80 | Active; worker delivery not yet integrated |
+| W16 | Security and accounts | 107 | 0 | 107 | Dispatched; worker delivery not yet integrated |
+| **Total** |  | **803** | **512** | **291** |  |
 
-All eight worker branches and isolated worktrees were created from the preparation HEAD and pushed to GitHub. Current active workers are W10, W14 and W15. W11 handed off 73/86 with its remaining pairs documented as blocked by missing contracts or test entry points. W13 is complete in writing and awaits runtime verification outside this task. W12 completed its feasible behavioral pass with three source-backed contract blockers. W15-W16 are queued. No delivery has been marked as executed. Potential defects remain recorded in worker JSON, including the PRD-009 brand route and unverified price permission/validation behavior.
+All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134; W14 and W15 are active, and W16 has been dispatched as capacity became available. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
 
-## Next actions
+## Current documented blockers
 
-1. Continue W10, W14 and W15, then dispatch W16 as capacity frees.
-2. Revisit W12’s three source-backed contract blockers during architect review; do not claim unsupported behavior.
-3. Review every delivery for exact manifest partition, unique source-visible case IDs, direct behavioral assertions, independent expected values, no application edits, and accurate NOT_RUN status.
-4. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
+- W10: 13 assigned pairs remain, including PRD-014 through PRD-017 sync axes (no explicit product price outbox write found), BAR-001/BAR-002 physical or retry behavior, BAR-003/BAR-004 concurrency/failure/retry, PRD-024 concurrency, and other assigned UI/I/O contracts. See `docs/runtime-audit/t01c-deliveries/w10.json`.
+- W11: 13 assigned pairs remain across INV-002/003 sync, INV-006/008/009 retry idempotency, INV-033/034 boundary and permissions, AUX-015 boundary/permissions/reversal/sync, and AUX-063 reversal. No tests were run.
+- W12: AUX-064 sync contract, AUX-072 reversal contract, and INV-031 invalid-index contract remain unsupported by a reachable, specified behavioral contract. Evidence is in `docs/runtime-audit/t01c-deliveries/w12.json`.
+- W09 has a potential missing PRD-009 brand replace/delete route; written coverage is not execution evidence.
+- W13 has potential failed-update cache and retry-idempotency concerns; written coverage is not execution evidence.
+
+## Review and execution rules
+
+1. Continue W14/W15/W16 to the full assigned partition where behavior can be specified; record true blockers with source evidence.
+2. Review exact manifest partition, unique source-visible case IDs, direct behavior assertions, independently derived expected outcomes, test-only changes, and accurate NOT_RUN status for each handoff.
+3. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
+4. Do not run tests, analyzer, build, app, or GitHub Actions. Do not mark PASS without execution.
+5. Revisit source-backed blockers during architect review; do not claim unsupported behavior.
