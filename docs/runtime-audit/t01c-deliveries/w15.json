@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "20131c1",
+  "latestCommit": "935b07d",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -446,6 +446,171 @@
       "independentExpectedBehavior": "Loaded search key is F2, the declared default.",
       "fixtureSetup": "save changed search key F6, save defaults, then load settings",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "link rejects empty location or device identifiers without changing the existing device assignment",
+      "independentExpectedBehavior": "Empty identifiers are rejected and the prior device association remains.",
+      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "link stores normalized device and branch association, and moving a device clears its old drawer",
+      "independentExpectedBehavior": "Exactly one drawer row is associated with the device and it contains the requested branch.",
+      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "repeating the same link leaves exactly one row assigned to that device",
+      "independentExpectedBehavior": "A retry does not create a second device assignment.",
+      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "rejected empty link inputs preserve the prior linked assignment",
+      "independentExpectedBehavior": "The row remains linked to the same device after invalid link requests.",
+      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "the linked device association remains visible after reloading persisted application data",
+      "independentExpectedBehavior": "Reload still reads device-w15 from the backup drawer row.",
+      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "unlink with empty device id is an explicit no-op",
+      "independentExpectedBehavior": "Empty device id leaves the active association intact.",
+      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "unlink clears device_id for the selected device assignment",
+      "independentExpectedBehavior": "After unlink, the drawer device_id is empty.",
+      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "repeating unlink after the first unlink keeps the association empty",
+      "independentExpectedBehavior": "Second unlink does not restore or duplicate an assignment.",
+      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "invalid empty-device unlink does not partially clear a non-empty device assignment",
+      "independentExpectedBehavior": "The device remains linked after an empty-id request.",
+      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-007",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007",
+      "assertionEvidence": "the cleared device association remains cleared after application data reload",
+      "independentExpectedBehavior": "Reloaded SQL row remains unlinked.",
+      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-008",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-008",
+      "assertionEvidence": "cash policy update is denied to a permission-empty session and preserves its previous value",
+      "independentExpectedBehavior": "The rejected allowNegativeCashBalance update leaves the original policy unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-008",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-008",
+      "assertionEvidence": "concurrent cash policy edits settle to a value that survives data reload",
+      "independentExpectedBehavior": "Persisted policy after reload equals the final in-memory value after both updates complete.",
+      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-008",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-008",
+      "assertionEvidence": "a denied cash policy update leaves the active accounting policy unchanged",
+      "independentExpectedBehavior": "After rejected settings write, AccountingService retains prior policy.",
+      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-008",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-008",
+      "assertionEvidence": "allow-negative-cash policy is restored and gates later outflow checks",
+      "independentExpectedBehavior": "Disabled policy rejects $25 from $10; enabled policy permits the same outflow check after reload.",
+      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W15-008",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-008",
+      "assertionEvidence": "cash policy edits emit a store_profile sync record containing the new setting",
+      "independentExpectedBehavior": "The recorded payload contains allowNegativeCashBalance=false.",
+      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -575,27 +740,7 @@
     },
     {
       "functionId": "SET-015",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-015",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-015",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-015",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-015",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-015",
-      "axis": "sync"
     },
     {
       "functionId": "SET-016",
@@ -603,27 +748,7 @@
     },
     {
       "functionId": "SET-016",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-016",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SET-016",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SET-016",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-016",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-016",
@@ -635,27 +760,7 @@
     },
     {
       "functionId": "SET-017",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-017",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-017",
@@ -729,15 +834,19 @@
   "potentialDefects": [
     {
       "functionId": "SET-009",
-      "evidence": "No behavioral test hook was found here for parallel same-device identity writes; concurrency semantics need a source-backed contract before claiming that axis."
+      "evidence": "No isolated behavior seam is available for concurrent same-device identity updates."
     },
     {
-      "functionId": "SET-014",
-      "evidence": "The store-profile update records sync writes even when the boolean value is unchanged, so retry idempotency cannot be asserted as a no-op; failure-injection seam for persistence is not exposed by the inspected API."
+      "functionId": "SET-014/SET-015",
+      "evidence": "Repeated store-profile writes persist a sync change even when policy value is unchanged, so retry idempotency cannot be claimed as a no-op; a persistence failure-injection seam is not exposed by the inspected update API."
     },
     {
-      "functionId": "SET-010/SET-011/SET-012/SET-015/SET-016/SET-017/SET-021",
-      "evidence": "These UI/device side-effect operations have no isolated behavior seam in this batch; preference persistence, role-denial and printer/sound/hardware effects remain unproven."
+      "functionId": "SET-016/SET-017",
+      "evidence": "AccountingService drawer link/unlink writes SQLite and calls its mutation listener but has no observed device-sync event or authorization parameter; the expected sync and permission behavior needs a specified application contract."
+    },
+    {
+      "functionId": "SET-010/SET-011/SET-012/SET-018/SET-019/SET-021",
+      "evidence": "Language/theme/printer/sound/shortcut UI permission, retry and concurrent behavior is not covered by the current behavior cases; hardware audio/printer execution has no deterministic injected output seam in the inspected UI/service."
     }
   ],
   "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
