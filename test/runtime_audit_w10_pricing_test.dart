@@ -692,7 +692,9 @@ void main() {
   // AUD-T01C-W10-PRICE-062 covers quick-grid write;
   // AUD-T01C-W10-PRICE-063 covers physical persistence;
   // AUD-T01C-W10-PRICE-064 covers sale reuse;
-  // AUD-T01C-W10-PRICE-065 covers short-name boundary.
+  // AUD-T01C-W10-PRICE-065 covers short-name boundary;
+  // AUD-T01C-W10-PRICE-066 covers repeated assignment idempotency;
+  // AUD-T01C-W10-PRICE-067 covers reload persistence.
   testWidgets('adding a product to quick products stores it for the sales grid',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -726,7 +728,31 @@ void main() {
     final pages = jsonDecode(rawPages!) as List<dynamic>;
     final slots = (pages.single as Map<String, dynamic>)['slots'] as List<dynamic>;
     expect((slots.first as Map<String, dynamic>)['productId'], product.id);
-    expect((slots.first as Map<String, dynamic>)['shortName'], 'W10 Quick Produ');
+    expect((slots.first as Map<String, dynamic>)['shortName'], 'W10 Quick Prod');
+
+    final originalStoredPages = rawPages;
+    await tester.tap(find.byTooltip(tr.text('edit')).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final editQuickToggle = find.widgetWithText(
+      SwitchListTile, tr.text('add_to_quick_products'));
+    await tester.ensureVisible(editQuickToggle);
+    await tester.tap(editQuickToggle);
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final repeatedPages = jsonDecode(
+      LocalDatabaseService.getString('sale_quick_product_pages_v1')!) as List<dynamic>;
+    final repeatedSlots = (repeatedPages.single as Map<String, dynamic>)['slots']
+        as List<dynamic>;
+    expect(repeatedSlots.where((slot) =>
+        (slot as Map<String, dynamic>)['productId'] == product.id), hasLength(1));
+
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect(LocalDatabaseService.getString('sale_quick_product_pages_v1'),
+        originalStoredPages);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
 
     await tester.pumpWidget(_saleHarness(SalesPage(store: store)));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
