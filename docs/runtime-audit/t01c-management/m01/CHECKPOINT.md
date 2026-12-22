@@ -109,3 +109,4 @@
 - W05 Expenses (83) launched on its isolated branch/worktree with GPT-6 Luna High after W02 capacity freed.
 - W04 checkpoint `5a41101` (test `e5f800c`): 29/125, 104 remaining. Adds concurrent transfer, insufficient-funds atomicity, cash location/opening balance, drawer close variance and cheque status behavior. Partial/unaccepted.
 - W01 checkpoint `bb6cba1`: 106/117, 11 remaining. Added held-cart SQLite-trigger failure-injection contract asserting the active draft remains and no held row is persisted; `NOT_RUN`, potential defect possible.
+- W01 checkpoint `1ecfbc2` (test `612decb`): 107/117, 10 remaining. Added held-cart restore persistence-failure injection; contract asserts the stored held cart survives remount and active cart remains empty. `NOT_RUN`.
