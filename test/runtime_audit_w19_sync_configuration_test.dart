@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 
 void main() {
   tearDown(() async {
@@ -12,7 +15,10 @@ void main() {
 
   test('Direct sync configuration persists and reloads its complete local state',
       () async {
-    LocalDatabaseService.useInMemoryStoreForTesting();
+    final db = VentioDriftDatabase(NativeDatabase.memory());
+    await db.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+    addTearDown(LocalDatabaseService.resetForTesting);
     const settings = DirectSyncSettings(
       apiBaseUrl: 'https://sync.example.invalid',
       peerDeviceId: 'DV-HOST-17',
@@ -32,9 +38,15 @@ void main() {
 
     await settings.save();
 
-    final raw = LocalDatabaseService.getString(DirectSyncSettings.storageKey);
-    expect(raw, isNotNull);
-    expect(jsonDecode(raw!)['peerDeviceId'], 'DV-HOST-17');
+    final rows = await db.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(DirectSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(rows, hasLength(1));
+    final storedJson = rows.single.read<String>('value');
+    expect(jsonDecode(storedJson)['peerDeviceId'], 'DV-HOST-17');
     final reopened = DirectSyncSettings.load();
     expect(reopened.apiBaseUrl, 'https://sync.example.invalid');
     expect(reopened.peerDeviceId, 'DV-HOST-17');
