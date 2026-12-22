@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4ba4bc41f23cf3e76f392c69ca171c445342faf0",
+  "latestCommit": "0b8e83b98082ee72c1c1e311572925fa13b9c5cf",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -766,6 +766,17 @@
       "testDeclaration": "typed row delete is idempotent, recoverable and durable",
       "assertionEvidence": "The previously omitted customer is included again through LocalDatabaseService; its deleted_at becomes empty and the active query returns both original ids.",
       "independentExpectedBehavior": "Restoring a recoverable typed row must clear its deletion marker and return it to active business queries."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_boundary_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows seeded through BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService is attached to that isolated file; malformed or wrong-shaped list payloads are submitted without production data or services.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-MALFORMED-LIST",
+      "testDeclaration": "malformed delete-list payload is rejected and keeps rows active",
+      "assertionEvidence": "Malformed JSON and a JSON object instead of a list both throw FormatException; afterward the active customer query still returns both original ids and SQL counts two rows with two active markers.",
+      "independentExpectedBehavior": "A malformed selected-row deletion payload must be rejected before it can soft-delete or remove valid database rows."
     }
   ],
   "remainingPairs": [
@@ -804,10 +815,6 @@
     {
       "functionId": "SYS-011",
       "axis": "restart"
-    },
-    {
-      "functionId": "SYS-012",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SYS-012",
@@ -1018,7 +1025,8 @@
     "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
     "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
     "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
-    "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted."
+    "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
