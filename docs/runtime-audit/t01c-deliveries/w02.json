@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "26684ac0ec794927ea82a79d18add470bcd36b78",
+  "latestCommit": "0fdc8e607bf537b3c2e2b944ea83f138b6b1e102",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1050,7 +1050,7 @@
       "caseId": "AUD-T01C-W02-059",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase print and duplicate actions require grants",
-      "assertionEvidence": "A logged-in purchase-view-only user opens the purchase detail and has no print invoice action.",
+      "assertionEvidence": "A logged-in purchase-view-only user opens the purchase detail, sees no print invoice action, and SQLite still holds one purchase.",
       "independentExpectedBehavior": "Purchase viewing alone does not grant invoice printing.",
       "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
       "relatedRiskIds": []
@@ -1061,8 +1061,8 @@
       "caseId": "AUD-T01C-W02-060",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase print and duplicate actions require grants",
-      "assertionEvidence": "The same view-only user has no duplicate action and the durable purchase count remains one.",
-      "independentExpectedBehavior": "Purchase viewing alone does not grant permission to duplicate a purchase into a new draft.",
+      "assertionEvidence": "The view-only user taps the visible duplicate action, but no save form opens and the durable purchase count remains one.",
+      "independentExpectedBehavior": "A visible duplicate affordance must not create or open an editable duplicate for a user without purchase management permission.",
       "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
       "relatedRiskIds": []
     },
