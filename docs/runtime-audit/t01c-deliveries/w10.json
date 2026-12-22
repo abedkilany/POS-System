@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "312a3f6e47281320ae3d3cfc8c9b0f69040bf50e",
+  "latestCommit": "4b7a74ba5bc9180d34dccb24a9042e9b03252e1d",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1432,6 +1432,28 @@
       "independentExpectedBehavior": "Invalid supplier references and costs that are negative or not numeric do not create supplier-price records.",
       "fixtureSetup": "CSV import contains three invalid rows and one valid W10 supplier row for a new product.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-074",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "The same valid supplier/product row is imported twice before save and produces exactly one persisted comparison entry.",
+      "independentExpectedBehavior": "Re-importing a supplier/product pair replaces its draft entry instead of duplicating it.",
+      "fixtureSetup": "Product editor receives the same CSV file twice with one matching supplier-price row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-075",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "After a fresh AppStore initialization, commerce comparison still returns the imported product supplier price at 12.5.",
+      "independentExpectedBehavior": "Imported supplier-price data remains available to commerce after store reload.",
+      "fixtureSetup": "CSV-imported price saved in SQLite followed by creation and initialization of a new AppStore.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1517,15 +1539,7 @@
     },
     {
       "functionId": "PRD-025",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PRD-025",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-025",
