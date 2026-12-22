@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/expense.dart';
+import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as fixture;
 
 Expense _draft(AppStore store, String id, {String title = 'Rent', double amount = 80}) {
@@ -35,6 +36,7 @@ void main() {
       expect(saved.title, 'Monthly rent'); expect(saved.amount, 93.40);
       expect(await _rows('expenses', "id='w05-draft-edit' AND expense_status='Draft' AND amount=93.4"), 1);
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-draft-edit'"), 0);
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && c.entityId == 'w05-draft-edit').map((c) => c.operation), containsAll(<String>['create', 'update']));
     });
 
     test('[AUD-T01C-W05-011] draft rejects whitespace title, missing category and nonpositive amount without overwriting a valid row', () async {
@@ -70,6 +72,94 @@ void main() {
       await store.commerce.cancelExpense('w05-posted-lock', reason: 'duplicate entry');
       expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-posted-lock').isCancelled, isTrue);
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-posted-lock' AND status='posted'"), 2);
+    });
+
+    test('[AUD-T01C-W05-015] expense create permission denial leaves no draft row or sync operation', () async {
+      final actor = store.security.activeUser!;
+      await store.security.applySessionUser(activeUser: actor.copyWith(deniedPermissions: <String>{AppPermission.expensesManage}),
+        currentRole: 'Admin', permissions: Set<String>.from(AppPermission.all), rememberLogin: true);
+      await expectLater(store.commerce.addOrUpdateExpense(_draft(store, 'w05-denied-create')), throwsStateError);
+      expect(await _rows('expenses', "id='w05-denied-create'"), 0);
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && c.entityId == 'w05-denied-create'), isEmpty);
+    });
+
+    test('[AUD-T01C-W05-016] simultaneous create requests for one expense ID leave one persisted draft', () async {
+      final request = _draft(store, 'w05-concurrent-create');
+      await Future.wait(<Future<void>>[
+        store.commerce.addOrUpdateExpense(request),
+        store.commerce.addOrUpdateExpense(request),
+      ]);
+      expect(await _rows('expenses', "id='w05-concurrent-create' AND expense_status='Draft' AND amount=80"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-concurrent-create'"), 0);
+    });
+
+    test('[AUD-T01C-W05-017] simultaneous draft deletes leave one tombstone and no posted finance', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-concurrent-delete'));
+      await Future.wait(<Future<void>>[
+        store.commerce.deleteDraftExpense('w05-concurrent-delete'),
+        store.commerce.deleteDraftExpense('w05-concurrent-delete'),
+      ]);
+      expect(await _rows('expenses', "id='w05-concurrent-delete' AND deleted_at <> ''"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-concurrent-delete'"), 0);
+    });
+
+    test('[AUD-T01C-W05-018] bulk expense posting independently totals two credit expenses and persists one journal per expense', () async {
+      final first = _draft(store, 'w05-bulk-a', title: 'Bulk A', amount: 12);
+      final second = _draft(store, 'w05-bulk-b', title: 'Bulk B', amount: 18);
+      await store.commerce.createAndPostExpensesBulk(<Expense>[first, second]);
+      expect(store.commerce.expenses.where((e) => e.id == 'w05-bulk-a' || e.id == 'w05-bulk-b').every((e) => e.isPosted), isTrue);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id IN ('w05-bulk-a','w05-bulk-b') AND status='posted'"), 2);
+      final debit = await SqliteMigrationManager.database!.customSelect("SELECT SUM(jl.debit) total FROM journal_lines jl JOIN journal_entries je ON je.id=jl.entry_id WHERE je.reference_type='expense' AND je.reference_id IN ('w05-bulk-a','w05-bulk-b') AND je.deleted_at='' AND je.status='posted'").getSingle();
+      expect((debit.data['total'] as num).toDouble(), 30);
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && (c.entityId == 'w05-bulk-a' || c.entityId == 'w05-bulk-b') && c.operation == 'post').length, 2);
+    });
+
+    test('[AUD-T01C-W05-019] retrying bulk post does not add duplicate journals', () async {
+      final batch = <Expense>[_draft(store, 'w05-bulk-retry-a', amount: 12), _draft(store, 'w05-bulk-retry-b', amount: 18)];
+      await store.commerce.createAndPostExpensesBulk(batch);
+      await expectLater(store.commerce.createAndPostExpensesBulk(batch), throwsStateError);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id IN ('w05-bulk-retry-a','w05-bulk-retry-b') AND status='posted'"), 2);
+    });
+
+    test('[AUD-T01C-W05-020] bulk post permission denial leaves all batch rows absent', () async {
+      final actor = store.security.activeUser!;
+      await store.security.applySessionUser(activeUser: actor.copyWith(deniedPermissions: <String>{AppPermission.expensesManage}),
+        currentRole: 'Admin', permissions: Set<String>.from(AppPermission.all), rememberLogin: true);
+      await expectLater(store.commerce.createAndPostExpensesBulk(<Expense>[
+        _draft(store, 'w05-bulk-denied-a'), _draft(store, 'w05-bulk-denied-b')]), throwsStateError);
+      expect(await _rows('expenses', "id IN ('w05-bulk-denied-a','w05-bulk-denied-b')"), 0);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id IN ('w05-bulk-denied-a','w05-bulk-denied-b')"), 0);
+    });
+
+    test('[AUD-T01C-W05-021] cancelling a bulk-posted credit expense writes the inverse while retaining both entries', () async {
+      await store.commerce.createAndPostExpensesBulk(<Expense>[
+        _draft(store, 'w05-bulk-reverse', amount: 24)]);
+      await store.commerce.cancelExpense('w05-bulk-reverse', reason: 'bulk reversal');
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-bulk-reverse' AND status='posted'"), 2);
+      expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-bulk-reverse').isCancelled, isTrue);
+    });
+
+    test('[AUD-T01C-W05-022] posting an expense records the post operation in the local sync stream', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-post-sync', amount: 24));
+      await store.commerce.postExpense('w05-post-sync', paidInCash: false);
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && c.entityId == 'w05-post-sync').map((c) => c.operation), contains('post'));
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-post-sync' AND status='posted'"), 1);
+    });
+
+    test('[AUD-T01C-W05-023] failed draft persistence leaves no SQLite row', () async {
+      await SqliteMigrationManager.database!.customStatement('''CREATE TRIGGER w05_abort_draft BEFORE INSERT ON expenses
+        WHEN NEW.id='w05-create-fail' BEGIN SELECT RAISE(ABORT, 'W05 injected draft failure'); END;''');
+      await expectLater(store.commerce.addOrUpdateExpense(_draft(store, 'w05-create-fail')), throwsA(anything));
+      expect(await _rows('expenses', "id='w05-create-fail'"), 0);
+    });
+
+    test('[AUD-T01C-W05-024] repeating the same draft update retains the intended values and one expense row', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-retry'));
+      final revised = _draft(store, 'w05-update-retry', title: 'Rent revised', amount: 91.25);
+      await store.commerce.addOrUpdateExpense(revised);
+      await store.commerce.addOrUpdateExpense(revised);
+      expect(await _rows('expenses', "id='w05-update-retry' AND expense_status='Draft' AND amount=91.25"), 1);
+      expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-update-retry').title, 'Rent revised');
     });
 
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
