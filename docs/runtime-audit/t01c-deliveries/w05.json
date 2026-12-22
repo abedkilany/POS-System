@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "857e2f9b46c60e4d9b1dbf18531b64ebb3036c3f",
+  "latestCommit": "a8e964e",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -397,6 +397,111 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W05-010",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-010] create and edit draft persists user fields without posting financial records",
+      "assertionEvidence": "Asserts initial draft row exists in SQLite, then updates the same draft and independently checks persisted amount 93.4, Draft status and zero journal rows.",
+      "independentExpectedBehavior": "Initialized isolated AppStore/SQLite fixture; create 80 draft then edit to 93.40 and read persisted expense and journal tables.",
+      "fixtureSetup": "Initialized isolated AppStore/SQLite fixture; create 80 draft then edit to 93.40 and read persisted expense and journal tables.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W05-010",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-010] create and edit draft persists user fields without posting financial records",
+      "assertionEvidence": "The edit path reads the persisted draft row after an update and asserts amount 93.4, Draft status, and no journal effects.",
+      "independentExpectedBehavior": "Same isolated SQLite draft fixture; edit same expense ID and verify persisted value with independent fixture value 93.40.",
+      "fixtureSetup": "Same isolated SQLite draft fixture; edit same expense ID and verify persisted value with independent fixture value 93.40.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W05-013",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-013] posted expense cannot be draft edited or draft deleted; cancel is the supported reversal route",
+      "assertionEvidence": "After actual credit post, assert draft delete throws StateError and posted document retains two posted journal entries after the separate cancellation route.",
+      "independentExpectedBehavior": "Isolated AppStore with one 80 credit expense; attempting draft delete against a Posted record is the invalid state.",
+      "fixtureSetup": "Isolated AppStore with one 80 credit expense; attempting draft delete against a Posted record is the invalid state.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W05-012",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-012] deleting a draft soft deletes only the target and creates no journal",
+      "assertionEvidence": "Calls actual draft-delete operation and asserts SQLite row has nonempty deleted_at, no journal entry, and is not Posted.",
+      "independentExpectedBehavior": "Isolated AppStore with one 80 draft; inspect the persisted expense and journal tables after deletion.",
+      "fixtureSetup": "Isolated AppStore with one 80 draft; inspect the persisted expense and journal tables after deletion.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W05-013",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-013] posted expense cannot be draft edited or draft deleted; cancel is the supported reversal route",
+      "assertionEvidence": "Actual AppStore expense is posted on credit then cancelled; assert expense is Cancelled and two posted journal entries retain original plus inverse.",
+      "independentExpectedBehavior": "80 credit expense in isolated AppStore/SQLite fixture; lifecycle is post then cancel; original amount is preserved in equal inverse entry.",
+      "fixtureSetup": "80 credit expense in isolated AppStore/SQLite fixture; lifecycle is post then cancel; original amount is preserved in equal inverse entry.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W05-013",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-013] posted expense cannot be draft edited or draft deleted; cancel is the supported reversal route",
+      "assertionEvidence": "Actual posted expense update with amount 90 is rejected with StateError; original posted journal count remains one until explicit cancellation.",
+      "independentExpectedBehavior": "80 credit expense posted in isolated AppStore; attempted edit changes amount to 90 and must be rejected.",
+      "fixtureSetup": "80 credit expense posted in isolated AppStore; attempted edit changes amount to 90 and must be rejected.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-014",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent",
+      "assertionEvidence": "After first cancellation, invoke cancellation again; assert posted journal count remains unchanged and original cancel reason remains `first`.",
+      "independentExpectedBehavior": "One 80 credit expense posted and cancelled, followed by a repeated cancellation request with a different reason.",
+      "fixtureSetup": "One 80 credit expense posted and cancelled, followed by a repeated cancellation request with a different reason.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "remainingPairs": [
@@ -413,11 +518,6 @@
     {
       "functionId": "EXP-001",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "physical_reads_writes",
       "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
     },
     {
@@ -448,11 +548,6 @@
     {
       "functionId": "EXP-002",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-002",
-      "axis": "physical_reads_writes",
       "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
     },
     {
@@ -487,16 +582,6 @@
     },
     {
       "functionId": "EXP-003",
-      "axis": "invalid_boundary",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-003",
-      "axis": "physical_reads_writes",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-003",
       "axis": "retry_idempotency",
       "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
     },
@@ -523,11 +608,6 @@
     {
       "functionId": "EXP-003",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-004",
-      "axis": "reversal",
       "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
     },
     {
@@ -568,11 +648,6 @@
     {
       "functionId": "EXP-005",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "invalid_boundary",
       "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
     },
     {
