@@ -118,4 +118,67 @@ void main() {
     expect(reloaded.setupComplete, isFalse);
     expect(reloaded.isConfigured, isFalse);
   });
+
+  test('concurrent Direct settings saves persist one complete configuration',
+      () async {
+    final directory = await Directory.systemTemp.createTemp('audit-w19-race-');
+    final databasePath =
+        '${directory.path}${Platform.pathSeparator}settings.sqlite';
+    final db = VentioDriftDatabase(NativeDatabase(File(databasePath)));
+    await db.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+    addTearDown(() async {
+      await LocalDatabaseService.resetForTesting();
+      await directory.delete(recursive: true);
+    });
+    const first = DirectSyncSettings(
+      apiBaseUrl: 'https://first-sync.example.invalid',
+      peerDeviceId: 'DV-W19-FIRST',
+      setupComplete: true,
+      autoSyncEnabled: true,
+      iceTransportPolicy: 'relay',
+      iceCandidatePoolSize: 3,
+    );
+    const second = DirectSyncSettings(
+      apiBaseUrl: 'https://second-sync.example.invalid',
+      peerDeviceId: 'DV-W19-SECOND',
+      setupComplete: false,
+      autoSyncEnabled: false,
+      iceTransportPolicy: 'all',
+      iceCandidatePoolSize: 9,
+    );
+
+    await Future.wait<void>(<Future<void>>[first.save(), second.save()]);
+    await LocalDatabaseService.flushPendingWrites();
+
+    final rows = await db.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(DirectSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(rows, hasLength(1));
+    final stored = DirectSyncSettings.fromJson(
+        jsonDecode(rows.single.read<String>('value')) as Map<String, dynamic>);
+    final isFirst = stored.apiBaseUrl == first.apiBaseUrl &&
+        stored.peerDeviceId == first.peerDeviceId &&
+        stored.setupComplete == first.setupComplete &&
+        stored.autoSyncEnabled == first.autoSyncEnabled &&
+        stored.iceTransportPolicy == first.iceTransportPolicy &&
+        stored.iceCandidatePoolSize == first.iceCandidatePoolSize;
+    final isSecond = stored.apiBaseUrl == second.apiBaseUrl &&
+        stored.peerDeviceId == second.peerDeviceId &&
+        stored.setupComplete == second.setupComplete &&
+        stored.autoSyncEnabled == second.autoSyncEnabled &&
+        stored.iceTransportPolicy == second.iceTransportPolicy &&
+        stored.iceCandidatePoolSize == second.iceCandidatePoolSize;
+    expect(isFirst || isSecond, isTrue);
+    final loaded = DirectSyncSettings.load();
+    expect(loaded.apiBaseUrl, stored.apiBaseUrl);
+    expect(loaded.peerDeviceId, stored.peerDeviceId);
+    expect(loaded.setupComplete, stored.setupComplete);
+    expect(loaded.autoSyncEnabled, stored.autoSyncEnabled);
+    expect(loaded.iceTransportPolicy, stored.iceTransportPolicy);
+    expect(loaded.iceCandidatePoolSize, stored.iceCandidatePoolSize);
+  });
 }
