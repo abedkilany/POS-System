@@ -1006,6 +1006,7 @@ void main() {
   // AUD-T01C-W13-MFG-009-NORMAL
   // AUD-T01C-W13-MFG-009-CALCULATION
   // AUD-T01C-W13-MFG-009-CROSS_MODULE
+  // AUD-T01C-W13-MFG-009-PHYSICAL_READS_WRITES
   // AUD-T01C-W13-MFG-009-SYNC
   test('editing a completed order replaces its posted production with the requested quantity',
       () async {
@@ -1051,6 +1052,16 @@ void main() {
     expect(edited.version, completed.version + 1);
     expect(edited.totalMaterialCost, 42);
     expect(edited.actualUnitCost, 10.5);
+    final persistedEdit = await SqliteMigrationManager.database!.customSelect(
+      'SELECT status, version, quantity, total_material_cost, actual_unit_cost '
+      'FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(completed.id)],
+    ).getSingle();
+    expect(persistedEdit.data['status'], 'completed');
+    expect(persistedEdit.data['version'], edited.version);
+    expect(persistedEdit.data['quantity'], 4);
+    expect(persistedEdit.data['total_material_cost'], 42);
+    expect(persistedEdit.data['actual_unit_cost'], 10.5);
     expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 14);
     expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 4);
     expect(
@@ -1154,4 +1165,142 @@ void main() {
     expect(persisted.data['quantity'], completed.quantity);
     expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 9);
     expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 1);
+  });
+
+  // AUD-T01C-W13-MFG-009-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-009-CONCURRENCY
+  // AUD-T01C-W13-MFG-009-REVERSAL
+  test('concurrent completed-order edits commit once and stale retries cannot repost reversed movements',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 race raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 race output');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 20,
+      reason: 'Known inventory for edit race',
+    );
+    final bom = await _makeBom(store);
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    Future<ManufacturingOrder> edit(double quantity) =>
+        store.inventory.editCompletedManufacturingOrder(
+          orderId: completed.id,
+          expectedVersion: completed.version,
+          bomId: bom.id,
+          quantity: quantity,
+          rawMaterialsWarehouseId: raw.id,
+          rawMaterialsWarehouseName: raw.name,
+          finishedGoodsWarehouseId: finished.id,
+          finishedGoodsWarehouseName: finished.name,
+        );
+    await expectLater(
+      Future.wait(<Future<ManufacturingOrder>>[edit(2), edit(3)]),
+      throwsStateError,
+    );
+    final winner = store.inventory.manufacturingOrders
+        .singleWhere((order) => order.id == completed.id);
+    expect(winner.version, completed.version + 1);
+    expect(<double>{2, 3}, contains(winner.quantity));
+    final stockBeforeRetry = await store.inventory.stockForWarehouse(_rawId, raw.id);
+    final outputBeforeRetry =
+        await store.inventory.stockForWarehouse(_outputId, finished.id);
+    await expectLater(edit(4), throwsStateError);
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), stockBeforeRetry);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), outputBeforeRetry);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        'reversal_of_movement_id <> ? AND reference_id = ? AND movement_type = ?',
+        <Variable<Object>>[
+          const Variable<String>(''),
+          Variable<String>(completed.id),
+          const Variable<String>('manufacturing_produce'),
+        ],
+      ),
+      greaterThanOrEqualTo(1),
+    );
+  });
+
+  // AUD-T01C-W13-MFG-010-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-010-SYNC
+  test('completion database failure rolls back inventory and retry posts one durable completion event',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 atomic raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 atomic output');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 10,
+      reason: 'Known inventory for completion rollback',
+    );
+    final bom = await _makeBom(store, outputQuantity: 2, componentQuantity: 3);
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 2,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_manufacturing_output
+      BEFORE INSERT ON stock_movements
+      WHEN NEW.reference_id = '${order.id}' AND NEW.movement_type = 'manufacturing_produce'
+      BEGIN SELECT RAISE(ABORT, 'W13 injected completion failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.finishManufacturingOrder(
+          orderId: order.id,
+          actualQuantity: 2,
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected completion failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_manufacturing_output');
+    }
+    final rolledBackOrder = await db.customSelect(
+      'SELECT status FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(rolledBackOrder.data['status'], 'in_progress');
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 10);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 0);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        'reference_id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+      ),
+      0,
+    );
+
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: order.id,
+      actualQuantity: 2,
+    );
+    expect(completed.status, 'completed');
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 7);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 2);
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+        <Variable<Object>>[Variable<String>(order.id)],
+      ),
+      1,
+    );
   });
