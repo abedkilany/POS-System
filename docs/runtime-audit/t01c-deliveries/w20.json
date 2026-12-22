@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cb759a36ed5596c7178e1c0af28a441bc0cbcd9b",
+  "latestCommit": "3ed192b192ce1d86bcb39758d3a69fc7a9e88330",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1118,8 +1118,8 @@
   "execution": "NOT_RUN",
   "notes": [
     "Tests and delivery claims were reviewed statically only; execution remains NOT_RUN under task restrictions.",
-    "Every test owns a unique temporary database file and async teardown checkpoints/closes it, resets LocalDatabaseService, clears secure-storage state and removes the temporary directory.",
-    "Restart claims represent graceful database close/reopen and AppStore reinitialization against the same persistent file within the isolated test process; no external service response or remote host approval is inferred.",
+    "Every test owns a unique temporary database file; fixture teardown calls prepareForShutdown and dispose for each tracked AppStore, then checkpoints/closes SQLite, resets LocalDatabaseService, clears secure-storage state and removes the temporary directory.",
+    "Restart claims represent AppStore prepareForShutdown/dispose followed by graceful database close/reopen and a new AppStore initialization against the same persistent file within the isolated test process; no external service response or remote host approval is inferred.",
     "No claim is made for Direct/LAN service outcomes, deletion UI confirmation, or automatic LAN revocation reset. Route-level SYS-024/025/026 and AUX-075–078 obligations remain unclaimed."
   ]
 }
