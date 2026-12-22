@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4ddbda0397fa3b5371aedc46da910e110bc81dc2",
+  "latestCommit": "71e2f506ba40063c203cf1d28629e1a9a07640af",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1405,6 +1405,30 @@
       "independentExpectedBehavior": "Concurrent removals from two different products leave no sale-unit rows for either product.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W09-027-PRD003-reversal",
+      "scenarioId": "AUD-T01C-W09-027",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "restoring a deleted product clears its tombstone",
+      "assertionEvidence": "After product deletion, saving the same product with clearDeletedAt restores one durable active product row.",
+      "independentExpectedBehavior": "After product deletion, saving the same product with clearDeletedAt restores one durable active product row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with deterministic product and sale-unit identifiers; product state is checked through the store and SQLite.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W09-018-PRD027-cross-module",
+      "scenarioId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "After the sale-unit removal is saved, the product\u2019s effective sale-unit list no longer exposes the removed unit to sales.",
+      "independentExpectedBehavior": "After the sale-unit removal is saved, the product\u2019s effective sale-unit list no longer exposes the removed unit to sales.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with deterministic product and sale-unit identifiers; product state is checked through the store and SQLite.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1416,11 +1440,6 @@
     {
       "functionId": "PRD-003",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-003",
-      "axis": "reversal",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1466,11 +1485,6 @@
     {
       "functionId": "PRD-027",
       "axis": "invalid_boundary",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "cross_module",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
