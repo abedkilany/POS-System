@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "bc4cfc906a5c8f0b0b9c51d3454feae766114a00",
+  "latestCommit": "c4c5669e824766fd761907e32075eb4ad8658a0f",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1514,18 +1514,31 @@
       "independentExpectedBehavior": "A retry of the same edit to the same BOM does not duplicate the BOM and persists the catalog-derived $5 unit estimate.",
       "fixtureSetup": "SQLite-backed store; BOM updated to five raw units at seeded $4 cost and four output units; replay uses identical business values with deliberately untrusted component metadata.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "MFG-001",
-      "axis": "retry_idempotency"
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-001-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_retry_idempotency_test.dart",
+      "testDeclaration": "retrying the same BOM create request returns the same recipe without duplication",
+      "assertionEvidence": "The test repeats the same recipe-create payload and requires the same recipe ID and exactly one active recipe with that name.",
+      "independentExpectedBehavior": "Transport replay of one BOM creation is one logical create and must not persist a second recipe identity.",
+      "fixtureSetup": "SQLite-backed AppStore, seeded current catalog products and warehouses, and one identical business request submitted twice.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "MFG-005",
-      "axis": "retry_idempotency"
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-005-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_retry_idempotency_test.dart",
+      "testDeclaration": "retrying the same manufacturing start request returns one draft order",
+      "assertionEvidence": "The test repeats the same start payload and requires the same order ID and exactly one matching draft order.",
+      "independentExpectedBehavior": "Transport replay of one start request is one logical order and must not create duplicate draft orders.",
+      "fixtureSetup": "SQLite-backed AppStore, seeded current catalog products and warehouses, and one identical business request submitted twice.",
+      "relatedRiskIds": []
     }
   ],
+  "remainingPairs": [],
   "potentialDefects": [
     {
       "status": "UNVERIFIED",
