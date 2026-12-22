@@ -1,0 +1,244 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<bool> _authorize(AppStore store, String action) =>
+    store.security.authorizeSensitiveAction(
+      action: action,
+      password: 'OwnerPass123',
+    );
+
+void main() {
+  group('W16 account behavior', () {
+    late AppStore store;
+
+    setUp(() async {
+      store = await support.readyPhase5SqliteStore();
+    });
+
+    tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+    test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
+      final activeBefore = store.security.activeUser?.id;
+      expect(await store.security.login('missing_user', 'bad-password'), isFalse);
+      expect(await store.security.login('owner', 'bad-password'), isFalse);
+      expect(store.security.activeUser?.id, activeBefore);
+    });
+
+    test('AUD-T01C-W16-SEC-002 remembered login persists normalized credentials', () async {
+      await store.security.logout();
+      expect(await store.security.login(' OWNER ', 'OwnerPass123', remember: true), isTrue);
+      expect(store.security.activeUser?.username, 'owner');
+      final row = (await BusinessSqliteStore.readUsers(
+        SqliteMigrationManager.database!,
+      )).singleWhere((user) => user.id == store.security.activeUser!.id);
+      expect(row.lastLoginAt, isNotNull);
+      expect(row.passwordHash, isNot('OwnerPass123'));
+      await store.security.logout();
+      expect(store.security.activeUser, isNull);
+    });
+
+    test('AUD-T01C-W16-SEC-003 logout clears active session', () async {
+      expect(store.security.activeUser, isNotNull);
+      await store.security.logout();
+      expect(store.security.activeUser, isNull);
+      expect(await store.security.login('owner', 'OwnerPass123'), isTrue);
+    });
+
+    test('AUD-T01C-W16-SEC-004 invalid and duplicate user writes are rejected atomically', () async {
+      final before = store.security.users.length;
+      await _authorize(store, SensitiveAction.usersManage);
+      await expectLater(
+        store.security.addOrUpdateUser(
+          const AppUser(id: 'w16-invalid', fullName: ' ', username: 'blank', passwordHash: '', roleId: 'admin'),
+          password: 'ValidPass123',
+        ),
+        throwsArgumentError,
+      );
+      await expectLater(
+        store.security.addOrUpdateUser(
+          const AppUser(id: 'w16-duplicate', fullName: 'Duplicate', username: ' OWNER ', passwordHash: '', roleId: 'admin'),
+          password: 'ValidPass123',
+        ),
+        throwsArgumentError,
+      );
+      expect(store.security.users, hasLength(before));
+      expect((await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!)), hasLength(before));
+    });
+
+    test('AUD-T01C-W16-SEC-004 repeat user upsert has one durable identity', () async {
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(
+        id: 'w16-idempotent-user',
+        fullName: 'W16 Staff',
+        username: 'w16_staff',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      await store.security.addOrUpdateUser(user.copyWith(fullName: 'W16 Staff'), password: 'StaffPass123');
+      expect(store.security.users.where((item) => item.id == user.id), hasLength(1));
+      final persisted = (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+          .where((item) => item.id == user.id);
+      expect(persisted, hasLength(1));
+      expect(persisted.single.username, 'w16_staff');
+    });
+
+    test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(id: 'w16-edit-user', fullName: 'Before', username: 'w16_before', passwordHash: '', roleId: 'admin');
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      await store.security.addOrUpdateUser(user.copyWith(fullName: 'After', username: ' W16_AFTER '));
+      final persisted = (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+          .singleWhere((item) => item.id == user.id);
+      expect(persisted.fullName, 'After');
+      expect(persisted.username, 'w16_after');
+    });
+
+    test('AUD-T01C-W16-SEC-006 deleting a user removes the database row', () async {
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(id: 'w16-delete-user', fullName: 'Delete Me', username: 'w16_delete', passwordHash: '', roleId: 'admin');
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      await _authorize(store, SensitiveAction.usersManage);
+      await store.security.deleteUser(user.id);
+      expect(store.security.users.any((item) => item.id == user.id), isFalse);
+      expect((await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!)).any((item) => item.id == user.id), isFalse);
+    });
+
+    test('AUD-T01C-W16-SEC-007 and SEC-008 role permissions are normalized on create and edit', () async {
+      await _authorize(store, SensitiveAction.rolesManage);
+      const role = UserRole(id: 'w16-role', name: '  Clerk ', permissions: {AppPermission.salesView, 'not.a.permission'});
+      await store.security.addOrUpdateRole(role);
+      expect(store.security.roleById(role.id)!.name, 'Clerk');
+      expect(store.security.roleById(role.id)!.permissions, {AppPermission.salesView});
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.addOrUpdateRole(role.copyWith(name: 'Senior Clerk', permissions: {AppPermission.salesView, AppPermission.salesCreate}));
+      final persisted = (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!)).singleWhere((item) => item.id == role.id);
+      expect(persisted.name, 'Senior Clerk');
+      expect(persisted.permissions, {AppPermission.salesView, AppPermission.salesCreate});
+    });
+
+    test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
+      await _authorize(store, SensitiveAction.rolesManage);
+      await expectLater(store.security.deleteRole('admin'), throwsStateError);
+      await store.security.addOrUpdateRole(const UserRole(id: 'w16-assigned-role', name: 'Assigned', permissions: {}));
+      await _authorize(store, SensitiveAction.usersManage);
+      await store.security.addOrUpdateUser(
+        const AppUser(id: 'w16-assigned-user', fullName: 'Assigned', username: 'w16_assigned', passwordHash: '', roleId: 'w16-assigned-role'),
+        password: 'StaffPass123',
+      );
+      await _authorize(store, SensitiveAction.rolesManage);
+      await expectLater(store.security.deleteRole('w16-assigned-role'), throwsStateError);
+      expect(store.security.roleById('w16-assigned-role'), isNotNull);
+      expect(
+        (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!))
+            .any((item) => item.id == 'w16-assigned-role'),
+        isTrue,
+      );
+    });
+
+    test('AUD-T01C-W16-SEC-004 regular account cannot create users without permission', () async {
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.addOrUpdateRole(const UserRole(
+        id: 'w16-restricted-role',
+        name: 'Read Only',
+        permissions: {AppPermission.salesView},
+      ));
+      await _authorize(store, SensitiveAction.usersManage);
+      await store.security.addOrUpdateUser(
+        const AppUser(
+          id: 'w16-restricted-user',
+          fullName: 'Read Only',
+          username: 'w16_readonly',
+          passwordHash: '',
+          roleId: 'w16-restricted-role',
+        ),
+        password: 'ReadOnlyPass123',
+      );
+      await store.security.logout();
+      expect(await store.security.login('w16_readonly', 'ReadOnlyPass123'), isTrue);
+      await expectLater(
+        store.security.addOrUpdateUser(
+          const AppUser(
+            id: 'w16-forbidden-user',
+            fullName: 'Forbidden',
+            username: 'w16_forbidden',
+            passwordHash: '',
+            roleId: 'w16-restricted-role',
+          ),
+          password: 'ForbiddenPass123',
+        ),
+        throwsStateError,
+      );
+      expect(store.security.users.any((item) => item.id == 'w16-forbidden-user'), isFalse);
+    });
+
+    test('AUD-T01C-W16-SEC-010 permission reset rejects invalid targets and accepts valid reset', () async {
+      expect(await store.security.applySupportPasswordResetToLocalUser(username: 'missing', newPassword: 'ValidPass123'), isFalse);
+      expect(await store.security.applySupportPasswordResetToLocalUser(username: 'owner', newPassword: 'short'), isFalse);
+      expect(await store.security.applySupportPasswordResetToLocalUser(username: ' OWNER ', newPassword: 'ResetPass123'), isTrue);
+      expect(await store.security.login('owner', 'OwnerPass123'), isFalse);
+      expect(await store.security.login(' OWNER ', 'ResetPass123'), isTrue);
+    });
+
+    test('AUD-T01C-W16-SEC-012 owner password change replaces local credential', () async {
+      await _authorize(store, SensitiveAction.storeOwnerCredentials);
+      await expectLater(
+        store.security.applyStoreOwnerCredentials(username: 'new_owner', password: '12345'),
+        throwsArgumentError,
+      );
+      await _authorize(store, SensitiveAction.storeOwnerCredentials);
+      await store.security.applyStoreOwnerCredentials(username: ' new_owner ', password: 'NewOwnerPass123');
+      expect(await store.security.login('owner', 'OwnerPass123'), isFalse);
+      expect(await store.security.login(' NEW_OWNER ', 'NewOwnerPass123'), isTrue);
+      expect(store.security.storeOwnerUser!.passwordHash, isNot('NewOwnerPass123'));
+    });
+
+    test('AUD-T01C-W16-SEC-011 recovery rejects malformed identity before local mutation', () async {
+      final priorStoreId = store.runtime.identity.storeId;
+      await expectLater(
+        store.security.recoverOnlineStoreOwnerIdentity(
+          storeId: 'bad', branchId: 'BR-RECOVERY1', storeName: 'Recovered',
+          username: 'owner', password: 'RecoveryPass123', activateUser: false,
+        ),
+        throwsArgumentError,
+      );
+      expect(store.runtime.identity.storeId, priorStoreId);
+    });
+
+    test('AUD-T01C-W16-AUX-080 migration moves legacy tokens to secure storage once', () async {
+      final legacy = <String, Object?>{
+        'mode': 'account',
+        'accountId': 'w16-legacy-account',
+        'storeId': 'ST-W16LEGACY',
+        'branchId': 'BR-W16LEGACY',
+        'subscriptionStatus': 'active',
+        'accountType': 'store_owner',
+        'adminToken': 'legacy-admin-token',
+        'accountToken': 'legacy-account-token',
+        'refreshToken': 'legacy-refresh-token',
+      };
+      await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
+      await AccountAuthCache.migrateLegacySecrets();
+      await AccountAuthCache.migrateLegacySecrets();
+      final safeJson = jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
+      expect(safeJson.containsKey('adminToken'), isFalse);
+      expect(safeJson.containsKey('accountToken'), isFalse);
+      expect(safeJson.containsKey('refreshToken'), isFalse);
+      expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), 'legacy-admin-token');
+      expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), 'legacy-account-token');
+      expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), 'legacy-refresh-token');
+      expect(AccountAuthCache.load()?.accountToken, 'legacy-account-token');
+    });
+  });
+}
