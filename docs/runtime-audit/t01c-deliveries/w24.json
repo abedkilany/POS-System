@@ -2,7 +2,7 @@
   "workerId": "W24",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d280ffd52dd0acaefcca5066f2534cddb556eb3c",
+  "latestCommit": "5d224b787b5f3c6f38845105653b1e8c717407db",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-001",
@@ -497,9 +497,10 @@
       "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
       "testDeclaration": "selected products restore replaces only the requested section and persists after reopen",
       "assertionEvidence": [
-        "After file close/reopen, the restored product and preserved customer values remain."
+        "A selected restore replaces the requested product value while preserving the unrelated current customer value.",
+        "The backup payload carries foreign store and branch IDs plus a foreign device ID in appIdentity; the paired local host store, branch and device IDs remain unchanged before and after file-backed database reopen."
       ],
-      "independentExpectedBehavior": "A successful selected-section restore survives database reopen.",
+      "independentExpectedBehavior": "A selected-section restore survives database reopen, preserves unrelated business sections, and cannot replace the paired host store or device identity with backup-supplied foreign identity values.",
       "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
       "relatedRiskIds": []
     },
