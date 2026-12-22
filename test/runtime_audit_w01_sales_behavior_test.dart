@@ -512,6 +512,12 @@ void main() {
     expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
         '2');
     expect(find.textContaining('20.00'), findsWidgets);
+    await tester.enterText(find.byType(TextFormField).first, '0');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    expect(find.textContaining('10.00'), findsWidgets);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     await tester.tap(find.byTooltip(tr.text('delete')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
