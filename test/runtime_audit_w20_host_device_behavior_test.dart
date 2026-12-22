@@ -19,14 +19,20 @@ const _secureStorageChannel =
 final _secureStorageValues = <String, String>{};
 
 class _W20Fixture {
-  _W20Fixture(this.directory, this.store);
+  _W20Fixture(this.directory, AppStore store) : _currentStore = store {
+    _stores.add(store);
+  }
 
   final Directory directory;
-  final AppStore store;
+  final List<AppStore> _stores = <AppStore>[];
+  AppStore _currentStore;
+  AppStore get store => _currentStore;
   String get databasePath =>
       '${directory.path}${Platform.pathSeparator}w20.sqlite';
 
   Future<AppStore> reopen() async {
+    final previous = _currentStore;
+    await _releaseStore(previous);
     await SqliteMigrationManager.shutdown();
     await LocalDatabaseService.resetForTesting();
     final database = VentioDriftDatabase(
@@ -37,16 +43,33 @@ class _W20Fixture {
     await LocalDatabaseService.initialize();
     final reloaded = AppStore();
     await reloaded.runtime.initialize();
+    _currentStore = reloaded;
+    _stores.add(reloaded);
     return reloaded;
   }
 
   Future<void> close() async {
-    await SqliteMigrationManager.shutdown();
-    await LocalDatabaseService.resetForTesting();
-    _secureStorageValues.clear();
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(_secureStorageChannel, null);
-    await directory.delete(recursive: true);
+    try {
+      for (final store in List<AppStore>.from(_stores)) {
+        await _releaseStore(store);
+      }
+    } finally {
+      await SqliteMigrationManager.shutdown();
+      await LocalDatabaseService.resetForTesting();
+      _secureStorageValues.clear();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(_secureStorageChannel, null);
+      await directory.delete(recursive: true);
+    }
+  }
+
+  Future<void> _releaseStore(AppStore store) async {
+    if (!_stores.remove(store)) return;
+    try {
+      await store.runtime.prepareForShutdown();
+    } finally {
+      store.dispose();
+    }
   }
 }
 
