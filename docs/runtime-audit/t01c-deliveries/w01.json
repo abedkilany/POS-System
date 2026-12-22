@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "612decbbd254241a8aff8ff60f228f4f15f32e95",
+  "latestCommit": "f1f47190dd4f1e682f8790896a41b6443ec5e180",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1757,6 +1757,18 @@
       "fixtureSetup": "Fresh SQLite AppStore with one persisted held cart; a BEFORE INSERT trigger injects failure during the real restore UI action, then SalesPage remounts from the held-cart key.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W01-SAL-018-0056-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0056 failed held-cart delete preserves persisted row'",
+      "assertionEvidence": "An injected SQLite write abort during delete is expected to preserve the original held-cart JSON; a SalesPage remount must show the held row again.",
+      "independentExpectedBehavior": "A failed held-cart deletion must not durably remove the entry or leave a stale deletion after restart/remount.",
+      "fixtureSetup": "Fresh SQLite AppStore with one held cart; a BEFORE INSERT trigger injects a write failure during the actual delete callback and the page is remounted after dropping the trigger.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1789,10 +1801,6 @@
       "axis": "permissions"
     },
     {
-      "functionId": "SAL-018",
-      "axis": "failure_atomicity"
-    },
-    {
       "functionId": "SAL-019",
       "axis": "calculation"
     },
@@ -1804,8 +1812,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 107,
-  "remainingPairCount": 10,
+  "writtenPairCount": 108,
+  "remainingPairCount": 9,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
