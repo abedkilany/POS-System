@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-T01B-CLOSED-STATIC-T01C-READY",
+  "checkpoint": "T01A-T01B-STATIC-CLOSED-T01C-READY",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "dad9961",
-  "workCommit": "dad9961",
+  "latestObservedRemoteHead": "a592defcf8354c438666325c7755496025bb8170",
+  "workCommit": "a592defcf8354c438666325c7755496025bb8170",
   "phase": "T01b",
-  "nextTask": "T01a and T01b static closure complete. T01c is ready for execution; this workstream stops before T01c as directed.",
+  "nextTask": "No T01a/T01b work remains. T01c has 2,160 actionable REQUIRED coverage gaps and is outside the current scope.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
