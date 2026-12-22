@@ -105,7 +105,8 @@ void main() {
         .data['base_currency_code'], 'USD');
   });
 
-  // AUD-T01C-W10-PRICE-001 covers invalid boundary rejection.
+  // AUD-T01C-W10-PRICE-001 covers invalid boundary rejection;
+  // AUD-T01C-W10-PRICE-077 covers failure atomicity.
   test('invalid price inputs leave both price and history unchanged', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
