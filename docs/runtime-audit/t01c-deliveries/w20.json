@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ae989ff9da346a994fe29ce3fda25234139ed7ec",
+  "latestCommit": "e69a87b3f694d1b2fe9e415d5c13963c881abaa1",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1170,6 +1170,34 @@
       "independentExpectedBehavior": "A retry of permanent deletion for one device must remain idempotent, preserve its existing token, and leave another device\u2019s lifecycle state unchanged.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W20-022",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "Client cannot issue Direct suspend or revoke commands for Host-owned devices",
+      "assertionEvidence": [
+        "A Client call to the Direct suspend adapter returns a Host-only denial before the injected HTTP client receives any request.",
+        "The local target device remains neither suspended, wipe-pending nor deleted before and after file-backed reopen, and the client sync outbox does not change."
+      ],
+      "independentExpectedBehavior": "Only a Host may issue the Direct device suspend command; a Client denial must not mutate local device-access state.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W20-022",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "Client cannot issue Direct suspend or revoke commands for Host-owned devices",
+      "assertionEvidence": [
+        "A Client call to the Direct revoke adapter returns a Host-only denial before the injected HTTP client receives any request.",
+        "The local target device remains neither suspended, wipe-pending nor deleted before and after file-backed reopen, and the client sync outbox does not change."
+      ],
+      "independentExpectedBehavior": "Only a Host may issue the Direct device revoke command; a Client denial must not mutate local device-access state.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1231,19 +1259,11 @@
     },
     {
       "functionId": "SYS-024",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-024",
       "axis": "concurrency"
     },
     {
       "functionId": "SYS-024",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-025",
-      "axis": "permissions"
     },
     {
       "functionId": "SYS-026",
@@ -1459,10 +1479,10 @@
     "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The fake request adapter test begins with a locally persisted pending transfer and checks that 503/200 adapter responses do not rewrite local owner fields or outbox IDs.",
-    "Permission tests use isolated local users and roles; a permission-denied activation preserves its locally seeded approval until the owner retries. No external account or service authorization is inferred.",
-    "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
+    "Permission tests use isolated local users and roles; permission-denied transfer actions preserve or leave unchanged local state. No external account or service authorization is inferred.",
+    "The non-Host approval and device-command tests verify local role gating before injected HTTP requests and unchanged state after reopen; they do not establish server policy.",
     "Concurrent request, activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
-    "Device access tests cover local per-device lifecycle state, token rotation, suspend/resume, cursor preservation and deletion replay. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
+    "Device access tests cover local per-device lifecycle state, token rotation, suspend/resume, cursor preservation, deletion replay and command guards. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
