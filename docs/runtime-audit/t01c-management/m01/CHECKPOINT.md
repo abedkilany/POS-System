@@ -15,3 +15,4 @@
 - W02 interim report: 10 claims / 101 remaining; worker asked to push its current partial checkpoint before continuing. None of these counts indicates closure; all execution remains `NOT_RUN`.
 - W02 latest reported checkpoint: branch head `524e76a` contains 13 claims; the worker reports a later unpushed draft at 22 claims / 89 remaining. Do not integrate until a durable, reviewed, manifest-consistent delivery is pushed.
 - W02 checkpoint pushed to branch head `9fa8e35`: 24 claims / 87 remaining (delivery says `NOT_RUN`). Partial and not accepted; worker continues.
+- W03 later checkpoint pushed through `2513b3d`: 50 claims / 46 remaining; includes a file-backed close/reopen persistence scenario. Partial and not accepted; no runtime execution.
