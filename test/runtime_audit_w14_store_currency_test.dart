@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -626,7 +628,7 @@ void main() {
 
 
   test(
-    'AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 AUD-T01C-W14-SET-022-X-02 posted sales freeze store configuration used at posting',
+    'AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting',
     () async {
       final store = await support.readyPhase5SqliteStore();
       const branch = OrganizationBranch(
@@ -779,6 +781,118 @@ void main() {
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.identity.deviceRole, DeviceRole.host);
       expect(store.runtime.identity.storeId, hostIdentity.storeId);
+    },
+  );
+
+
+  test(
+    'AUD-T01C-W14-SET-002-RI-01 AUD-T01C-W14-SET-003-RI-01 AUD-T01C-W14-SET-004-RI-01 AUD-T01C-W14-SET-005-RI-01 AUD-T01C-W14-SET-006-RI-01 AUD-T01C-W14-SET-007-RI-01 AUD-T01C-W14-SET-008-RI-01 AUD-T01C-W14-SET-020-RI-01 AUD-T01C-W14-SET-022-RI-01 replaying profile configuration retains one logical setting value',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.sync.ensureLoaded();
+      final next = store.runtime.profile.copyWith(
+        name: 'W14 Replay Store',
+        legalName: 'W14 Replay Legal',
+        logoFileName: 'w14-replay.png',
+        branches: const <OrganizationBranch>[
+          OrganizationBranch(id: 'w14-replay-branch', name: 'Replay', code: 'R'),
+        ],
+        currencies: const <FinancialCurrency>[
+          FinancialCurrency(code: 'USD', name: 'US Dollar', symbol: r'$',
+              decimalPlaces: 2, cashDecimalPlaces: 2, isBase: true),
+          FinancialCurrency(code: 'LBP', name: 'Lebanese Pound', symbol: 'LBP',
+              decimalPlaces: 0, cashDecimalPlaces: 0),
+        ],
+        baseCurrency: 'USD',
+        exchangeRates: <CurrencyExchangeRate>[
+          CurrencyExchangeRate(
+            id: 'w14-replay-rate', fromCurrency: 'USD', toCurrency: 'LBP',
+            rate: 90000, effectiveAt: DateTime.utc(2026, 1, 1)),
+        ],
+        documentNumbering: const DocumentNumberingSettings(
+          invoicePrefix: 'REPLAY-',
+        ),
+        defaultSaleInvoiceCurrency: 'LBP',
+      );
+
+      await store.runtime.updateStoreProfile(next);
+      await store.runtime.updateStoreProfile(next);
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      final saved = store.runtime.profile;
+      expect(saved.name, 'W14 Replay Store');
+      expect(saved.legalName, 'W14 Replay Legal');
+      expect(saved.logoFileName, 'w14-replay.png');
+      expect(saved.branches, hasLength(1));
+      expect(saved.branches.single.id, 'w14-replay-branch');
+      expect(saved.currencyByCode('LBP').code, 'LBP');
+      expect(saved.currencies.where((item) => item.code == 'LBP'), hasLength(1));
+      expect(saved.exchangeRates.where((item) => item.id == 'w14-replay-rate'),
+          hasLength(1));
+      expect(saved.documentNumbering.invoicePrefix, 'REPLAY-');
+      expect(saved.defaultSaleInvoiceCurrency, 'LBP');
+      expect(
+        store.sync.changes.where((item) => item.entityType == 'store_profile'),
+        hasLength(1),
+        reason: 'replaying the same profile update must not enqueue a duplicate store-profile change',
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'audit_w14_fail_store_profile';
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON settings
+        WHEN NEW.key = 'store_profile_v5'
+        BEGIN SELECT RAISE(ABORT, 'W14 injected store profile failure'); END;
+      ''');
+      final before = store.runtime.profile;
+
+      await expectLater(
+        store.runtime.updateStoreProfile(before.copyWith(
+          name: 'Must Roll Back',
+          legalName: 'Must Roll Back Legal',
+          logoFileName: 'must-rollback.png',
+          baseCurrency: 'LBP',
+          currencies: before.currencies
+              .map((item) => item.copyWith(isBase: item.code == 'LBP'))
+              .toList(growable: false),
+          exchangeRates: const <CurrencyExchangeRate>[
+            CurrencyExchangeRate(
+              id: 'w14-failing-rate', fromCurrency: 'USD', toCurrency: 'LBP',
+              rate: 93000, effectiveAt: DateTime.utc(2026, 1, 1)),
+          ],
+          branches: const <OrganizationBranch>[
+            OrganizationBranch(id: 'must-rollback', name: 'Must roll back'),
+          ],
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'ROLLBACK-',
+          ),
+          defaultSaleInvoiceCurrency: 'LBP',
+        )),
+        throwsA(anything),
+      );
+      await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+
+      expect(store.runtime.profile.name, before.name);
+      expect(store.runtime.profile.legalName, before.legalName);
+      expect(store.runtime.profile.logoFileName, before.logoFileName);
+      expect(store.runtime.profile.baseCurrency, before.baseCurrency);
+      expect(store.runtime.profile.currencies, before.currencies);
+      expect(store.runtime.profile.exchangeRates, before.exchangeRates);
+      expect(store.runtime.profile.branches, before.branches);
+      expect(store.runtime.profile.documentNumbering.invoicePrefix,
+          before.documentNumbering.invoicePrefix);
+      expect(store.runtime.profile.defaultSaleInvoiceCurrency,
+          before.defaultSaleInvoiceCurrency);
+      expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
+          isEmpty);
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.profile.name, before.name);
     },
   );
 
