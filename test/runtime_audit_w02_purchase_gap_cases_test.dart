@@ -117,7 +117,7 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
-  // AUD-T01C-W02-034, AUD-T01C-W02-035, and AUD-T01C-W02-036.
+  // AUD-T01C-W02-034 through AUD-T01C-W02-040.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
