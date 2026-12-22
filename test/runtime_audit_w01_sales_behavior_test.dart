@@ -1,13 +1,16 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/invoice_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -495,6 +498,11 @@ void main() {
     await tester.pumpWidget(_salesHost(store));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('W01 Quick'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W01 Quick'), findsOneWidget);
     await tester.tap(find.text('W01 Quick'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
@@ -927,6 +935,10 @@ void main() {
       find.widgetWithText(TextButton, 'Restore (1)'),
     );
     expect(restoreButton.onPressed, isNull);
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -1093,6 +1105,10 @@ void main() {
       find.widgetWithText(OutlinedButton, tr.text('print_invoice')),
     );
     expect(deniedPrint.onPressed, isNull);
+    final deniedShare = tester.widget<OutlinedButton>(
+      find.widgetWithText(OutlinedButton, tr.text('share_pdf')),
+    );
+    expect(deniedShare.onPressed, isNull);
     expect(find.text('Coffee'), findsOneWidget);
     expect(find.textContaining('30.00'), findsWidgets);
     expect(tester.takeException(), isNull);
@@ -1284,6 +1300,13 @@ void main() {
     await tester.enterText(find.byType(TextField).last, 'W01 durable held');
     await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W01 Durable'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 delete after restart');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
@@ -1294,11 +1317,36 @@ void main() {
     tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
     expect(find.text('W01 Durable'), findsOneWidget);
     expect(find.text('W01 durable held'), findsOneWidget);
+    expect(find.text('W01 delete after restart'), findsOneWidget);
+    expect(find.textContaining('Restore (2)'), findsOneWidget);
+    await tester.tap(find.textContaining('Restore (2)'));
+    await tester.pumpAndSettle();
+    final deleteRow = find.ancestor(
+      of: find.text('W01 delete after restart'),
+      matching: find.byType(ListTile),
+    ).first;
+    await tester.tap(
+      find.descendant(of: deleteRow, matching: find.byTooltip(tr.text('delete'))),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W01 delete after restart'), findsNothing);
+    await tester.tap(find.text(tr.text('close')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('Restore (1)'), findsOneWidget);
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('W01 durable held'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(find.textContaining('10.00'), findsWidgets);
+    await tester.tap(find.byTooltip(tr.text('increase_qty')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '2');
+    expect(find.textContaining('20.00'), findsWidgets);
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('items: 0'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1331,5 +1379,150 @@ void main() {
     expect((afterRestart.data['amount'] as num).toDouble(), 10);
     expect(afterRestart.data['sync_status'], 'pending');
     expect(await reopened.inventory.totalStockFromSqlite(_productId), 8);
+  });
+
+  test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final before = await _businessSnapshot();
+    final sharedFiles = <Map<String, Object?>>[];
+    const channel = MethodChannel('net.nfet.printing');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'sharePdf') return null;
+      final arguments = Map<String, Object?>.from(call.arguments as Map);
+      sharedFiles.add(arguments);
+      return 1;
+    });
+    try {
+      await Future.wait(<Future<void>>[
+        InvoicePdfService.shareInvoice(
+          sale: sale,
+          profile: store.runtime.profile,
+          locale: const Locale('en'),
+        ),
+        InvoicePdfService.shareInvoice(
+          sale: sale,
+          profile: store.runtime.profile,
+          locale: const Locale('en'),
+        ),
+      ]);
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    }
+    expect(sharedFiles, hasLength(2));
+    for (final file in sharedFiles) {
+      expect(file['name'], '${sale.invoiceNo}.pdf');
+      final bytes = file['doc'] as List<int>;
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+    }
+    expect(await _businessSnapshot(), before);
+  });
+
+  testWidgets('AUD-T01C-W01-0034 empty invoice history has no stale detail action',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.widgetWithText(OutlinedButton, tr.text('recent_invoices')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('no_sales')), findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, tr.text('print_invoice')), findsNothing);
+    expect(find.widgetWithText(OutlinedButton, tr.text('share_pdf')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AUD-T01C-W01-0035 malformed quick-grid storage falls back without changing inventory',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await LocalDatabaseService.setString('sale_quick_product_pages_v1', '{malformed');
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text(tr.text('quick_product_grid')), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox',
+      () async {
+    final store = await _openSalesFixture();
+    await store.runtime.recoverExistingStoreIdentity(
+      storeId: 'ST-W01-SYNC',
+      deviceRole: DeviceRole.host,
+      syncMode: SyncMode.directConnected,
+    );
+
+    final cancelledSale = await _postCreditSale(store);
+    await store.commerce.cancelSale(cancelledSale.id);
+    final returnedSale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      returnedSale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.commerce.cancelSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+    );
+    final editedReturnSale = await _postCreditSale(store);
+    final editableNote = await store.commerce.returnSale(
+      editedReturnSale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.commerce.editSaleReturn(
+      creditNoteId: editableNote.id,
+      expectedVersion: editableNote.version,
+      returnedQuantities: const <String, double>{_productId: 2},
+    );
+    final settledSale = await _postCreditSale(store);
+    await store.commerce.settleSalePayment(
+      saleId: settledSale.id,
+      amount: 5,
+      idempotencyKey: 'w01-sync-receipt',
+    );
+
+    Future<List<Map<String, Object?>>> operations(String saleId) async {
+      final rows = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT event.operation, event.is_synced, queue.status AS queue_status
+        FROM sync_events event
+        JOIN sync_queue queue ON queue.change_id = event.id
+        WHERE event.entity_type = 'sale' AND event.entity_id = ?
+          AND queue.target = 'host'
+        ORDER BY event.sequence
+        ''',
+        variables: <Variable<Object>>[Variable<String>(saleId)],
+      ).get();
+      return rows.map((row) => Map<String, Object?>.from(row.data)).toList();
+    }
+
+    final cancellationOps = await operations(cancelledSale.id);
+    expect(cancellationOps.map((row) => row['operation']), containsAll(<String>['create', 'sale_cancel']));
+    final returnOps = await operations(returnedSale.id);
+    expect(returnOps.map((row) => row['operation']), containsAll(<String>['create', 'return', 'cancel_return']));
+    final editOps = await operations(editedReturnSale.id);
+    expect(editOps.map((row) => row['operation']), containsAll(<String>['create', 'return', 'edit_return']));
+    final settlementOps = await operations(settledSale.id);
+    expect(settlementOps.map((row) => row['operation']), contains('payment_cache_update'));
+    for (final row in <Map<String, Object?>>[
+      ...cancellationOps,
+      ...returnOps,
+      ...editOps,
+      ...settlementOps,
+    ]) {
+      expect((row['is_synced'] as num).toInt(), 0);
+      expect(row['queue_status'], 'pending');
+    }
   });
 }
