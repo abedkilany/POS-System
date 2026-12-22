@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "21bdf6e79112d5c0402ecd8b56d9811ad9f5bb3f",
+  "latestCommit": "b24df95e192611294c1503e3702596b1a0fb9f0f",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -773,6 +773,17 @@
     },
     {
       "functionId": "CSH-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-003-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-003",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-CSH-003-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -780,6 +791,17 @@
       "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
       "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
       "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-004-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
       "relatedRiskIds": []
     },
     {
@@ -824,6 +846,17 @@
       "assertionEvidence": "A context with no permissions gets StateError, and the query confirms no transfer rows or balance changes.",
       "independentExpectedBehavior": "A caller without cash-box management permission cannot transfer cash.",
       "fixtureSetup": "Fresh SQLite with two cash locations; call AccountingService.createCashTransfer with a no-permission session and query balances/transfer rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-006-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
       "relatedRiskIds": []
     },
     {
@@ -908,19 +941,11 @@
     },
     {
       "functionId": "CSH-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "CSH-003",
       "axis": "sync"
     },
     {
       "functionId": "CSH-004",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-004",
-      "axis": "restart"
     },
     {
       "functionId": "CSH-004",
@@ -949,10 +974,6 @@
     {
       "functionId": "CSH-006",
       "axis": "reversal"
-    },
-    {
-      "functionId": "CSH-006",
-      "axis": "restart"
     },
     {
       "functionId": "CSH-006",
