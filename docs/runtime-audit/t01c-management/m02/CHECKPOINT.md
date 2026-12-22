@@ -15,7 +15,7 @@
 | Worker | Scope | Assigned | Reviewed/integrated | Remaining | State |
 | --- | --- | ---: | ---: | ---: | --- |
 | W09 | Catalog master data | 98 | 98 | 0 | Written and reviewed; delivery remains NOT_RUN |
-| W10 | Prices and barcode | 134 | 95 | 39 | Active; incremental batches continue |
+| W10 | Prices and barcode | 134 | 97 | 37 | Active; incremental batches continue |
 | W11 | Stock and expiry | 86 | 52 | 34 | Partial batch integrated; queued to resume |
 | W12 | Counts, transfers and traceability | 121 | 96 | 25 | Active; incremental batches continue |
 | W13 | Manufacturing and costing | 102 | 61 | 41 | Active; incremental batches continue |
