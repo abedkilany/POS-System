@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "37a8b8e08195b214d6ac598211d1f56672586521",
+  "latestCommit": "16683adcf333331b131026d65a17fa88a55f479e",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -645,13 +645,20 @@
       "testDeclaration": "application scalar writes are visible through SQL after reopen",
       "assertionEvidence": "The value written via LocalDatabaseService appears in a read-only SQL editor query; after LocalDatabaseService reset closes the first connection and a fresh file-backed DB is attached, LocalDatabaseService.getString and a second SQL query both return the exact expected value.",
       "independentExpectedBehavior": "The application scalar store and database SQL view must share the same committed SQLite state across a clean close and reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_query_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory with a file-backed VentioDriftDatabase and a seeded one-row fixture table. The SQL editor is attached to that isolated database; no production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-UNKNOWN-TABLE-RECOVERY",
+      "testDeclaration": "unknown-table query fails without damaging the database or later reads",
+      "assertionEvidence": "A read-only query against a missing table surfaces an error; the next valid SQL view returns the original fixture row, and SQLite integrity_check reports ok.",
+      "independentExpectedBehavior": "An invalid database query must fail without corrupting stored rows or preventing later valid reads from the same database."
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SYS-009",
-      "axis": "invalid_boundary"
-    },
     {
       "functionId": "SYS-009",
       "axis": "permissions"
@@ -937,7 +944,8 @@
     "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
     "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
     "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
-    "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted."
+    "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
+    "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
