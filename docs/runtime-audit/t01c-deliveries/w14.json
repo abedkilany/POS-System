@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cd6c075c1125a7d84899b96b01cbbff35170f107",
+  "latestCommit": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -307,61 +307,6 @@
   ],
   "claims": [
     {
-      "functionId": "SET-002",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-002-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "profile fields survive a SQLite reload",
-      "assertionEvidence": "Each changed identity/legal profile field is compared with an independently fixed expected string after updateStoreProfile and reloadAllAfterDatabaseChange.",
-      "independentExpectedBehavior": "Each changed identity/legal profile field is compared with an independently fixed expected string after updateStoreProfile and reloadAllAfterDatabaseChange.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-003",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-003-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "branch configuration persists by identity",
-      "assertionEvidence": "Branch count, stable id, name, code, address, and phone are compared after a SQLite reload.",
-      "independentExpectedBehavior": "Branch count, stable id, name, code, address, and phone are compared after a SQLite reload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-004",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-004-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "legal details and SET-005 branding persist",
-      "assertionEvidence": "Legal identifiers and branding payload/file metadata are each compared after a SQLite reload.",
-      "independentExpectedBehavior": "Legal identifiers and branding payload/file metadata are each compared after a SQLite reload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-005-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "legal details and SET-005 branding persist",
-      "assertionEvidence": "Logo bytes, file name, MIME type and associated profile fields are read back after reload.",
-      "independentExpectedBehavior": "Logo bytes, file name, MIME type and associated profile fields are read back after reload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-006-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "currency, defaults, and FX history persist",
-      "assertionEvidence": "Base/display currency, currency base flag, three default currency selections, and dated exchange-rate lookup are asserted after reload.",
-      "independentExpectedBehavior": "Base/display currency, currency base flag, three default currency selections, and dated exchange-rate lookup are asserted after reload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "SET-006",
       "axis": "sync",
       "caseId": "AUD-T01C-W14-SET-006-S-01",
@@ -380,28 +325,6 @@
       "testDeclaration": "rate edits are represented in store sync payload",
       "assertionEvidence": "The configured USD to LBP rate is asserted in the emitted store_profile payload.",
       "independentExpectedBehavior": "The configured USD to LBP rate is asserted in the emitted store_profile payload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-008",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-008-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "numbering defaults survive persistence",
-      "assertionEvidence": "All five configured document prefixes are compared with fixed expected strings after reload.",
-      "independentExpectedBehavior": "All five configured document prefixes are compared with fixed expected strings after reload.",
-      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-020-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "branch creation syncs and reloads once",
-      "assertionEvidence": "Branch id is read back after reload.",
-      "independentExpectedBehavior": "Branch id is read back after reload.",
       "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
       "relatedRiskIds": []
     },
@@ -557,39 +480,6 @@
       "assertionEvidence": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
       "independentExpectedBehavior": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
       "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-001",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-001-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "store identity is stable after reload",
-      "assertionEvidence": "The initialized store and device ids are nonempty and exactly unchanged after the SQLite reload.",
-      "independentExpectedBehavior": "The initialized store and device ids are nonempty and exactly unchanged after the SQLite reload.",
-      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-007-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "currency, defaults, and FX history persist",
-      "assertionEvidence": "The configured dated USD/LBP rate is loaded by date after SQLite reload.",
-      "independentExpectedBehavior": "The configured dated USD/LBP rate is loaded by date after SQLite reload.",
-      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W14-SET-022-R-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "currency, defaults, and FX history persist",
-      "assertionEvidence": "Base and default product, invoice, and payment currencies are compared after SQLite reload.",
-      "independentExpectedBehavior": "Base and default product, invoice, and payment currencies are compared after SQLite reload.",
-      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
       "relatedRiskIds": []
     },
     {
@@ -891,17 +781,6 @@
     },
     {
       "functionId": "SET-001",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-001-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying setup identity keeps the same effective identity",
-      "assertionEvidence": "Applying the same identity request twice then reloading preserves exactly the requested store id, branch id, and token; no duplicate app_identity sync records are produced by the setup-only operation.",
-      "independentExpectedBehavior": "Applying the same identity request twice then reloading preserves exactly the requested store id, branch id, and token; no duplicate app_identity sync records are produced by the setup-only operation.",
-      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-001",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W14-SET-001-C-01",
       "testPath": "test/runtime_audit_w14_store_currency_test.dart",
@@ -931,105 +810,6 @@
       "assertionEvidence": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
       "independentExpectedBehavior": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
       "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-002",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-002-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-003",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-003-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-004",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-004-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-005-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-006-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-007-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-008",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-008-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-020-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W14-SET-022-RI-01",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "replaying profile configuration retains one logical setting value",
-      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
-      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
-      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
       "relatedRiskIds": []
     },
     {
@@ -1130,14 +910,205 @@
       "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
       "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-001-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store identity is stable after same-store reload",
+      "assertionEvidence": "Fresh AppStore is initialized after the old SQLite connection is shut down and reopened; exact store id, branch id, and device token are reloaded.",
+      "independentExpectedBehavior": "Fresh AppStore is initialized after the old SQLite connection is shut down and reopened; exact store id, branch id, and device token are reloaded.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-002-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the persisted store name after a closed SQLite connection is reopened.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted store name after a closed SQLite connection is reopened.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-003-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the persisted organization branch and code after file-backed database reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted organization branch and code after file-backed database reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-004-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the persisted legal name after database close/reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted legal name after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-005-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the persisted logo filename after database close/reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted logo filename after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-006-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads base currency and supported currency definitions after database close/reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads base currency and supported currency definitions after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-007-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the dated exchange rate of 91,000 after database close/reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the dated exchange rate of 91,000 after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-008-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the configured REOPEN invoice prefix after database close/reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the configured REOPEN invoice prefix after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-020-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the newly created branch after file-backed database reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the newly created branch after file-backed database reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-022-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads persisted product, sale invoice, and sale payment currency defaults.",
+      "independentExpectedBehavior": "Fresh AppStore reads persisted product, sale invoice, and sale payment currency defaults.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": []
     }
   ],
-  "remainingPairs": [],
+  "remainingPairs": [
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_identity_users.dart:333-347"
+      ]
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    }
+  ],
   "potentialDefects": [
-    "Identical store-profile updates appear to append a fresh store_profile sync change each time; the replay test expects only one and may fail. This is unexecuted.",
-    "updateStoreProfile updates in-memory profile and sync state before awaiting SQLite persistence. The injected SQLite trigger test expects rollback and may fail, revealing a failure-atomicity defect. This is unexecuted."
+    "Identical store-profile updates appear to append a fresh store_profile sync change each time; replay tests are retained as unclaimed probes because no stable replay contract exists. They are unexecuted.",
+    "updateStoreProfile mutates in-memory profile and appends sync state before awaiting SQLite persistence. The injected SQLite trigger test expects rollback and may fail, revealing a failure-atomicity defect. This is unexecuted."
   ],
   "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "cd6c075c1125a7d84899b96b01cbbff35170f107"
+  "latestTestCommit": "9c26f859780275a007fa57e5c0c4a7416ab51d70"
 }
