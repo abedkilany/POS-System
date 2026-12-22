@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
@@ -195,6 +196,7 @@ void main() {
     test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
       // AUD-T01C-W16-SEC-005-CROSS: security domain and SQLite record converge.
       // AUD-T01C-W16-SEC-005-PHYSICAL: verify through the durable SQLite store.
+      // AUD-T01C-W16-SEC-005-SYNC: user edit creates a durable pending event.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-edit-user', fullName: 'Before', username: 'w16_before', passwordHash: '', roleId: 'admin');
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
@@ -203,11 +205,26 @@ void main() {
           .singleWhere((item) => item.id == user.id);
       expect(persisted.fullName, 'After');
       expect(persisted.username, 'w16_after');
+      final events = await SqliteMigrationManager.database!.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(user.id),
+        ],
+      ).get();
+      expect(events.map((row) => row.data['operation']), contains('update'));
+      final updatePayload = events
+          .where((row) => row.data['operation'] == 'update')
+          .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+          .single;
+      expect(updatePayload['fullName'], 'After');
+      expect(updatePayload['username'], 'w16_after');
     });
 
     test('AUD-T01C-W16-SEC-006 deleting a user removes the database row', () async {
       // AUD-T01C-W16-SEC-006-PHYSICAL: the target row is removed from SQLite.
       // AUD-T01C-W16-SEC-006-CROSS: cached and durable account state agree.
+      // AUD-T01C-W16-SEC-006-SYNC: deletion writes a matching durable event.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-delete-user', fullName: 'Delete Me', username: 'w16_delete', passwordHash: '', roleId: 'admin');
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
@@ -215,6 +232,19 @@ void main() {
       await store.security.deleteUser(user.id);
       expect(store.security.users.any((item) => item.id == user.id), isFalse);
       expect((await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!)).any((item) => item.id == user.id), isFalse);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(user.id),
+        ],
+      ).get();
+      expect(events.map((row) => row.data['operation']), contains('delete'));
+      final deletePayload = events
+          .where((row) => row.data['operation'] == 'delete')
+          .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+          .single;
+      expect(deletePayload['username'], 'w16_delete');
     });
 
     test('AUD-T01C-W16-SEC-006 invalid deletion targets leave administrator intact', () async {
@@ -235,6 +265,8 @@ void main() {
       // AUD-T01C-W16-SEC-007-RETRY: replay create/edit does not duplicate the stable ID.
       // AUD-T01C-W16-SEC-008-RETRY: repeat the identical role edit safely.
       // AUD-T01C-W16-SEC-007-PHYSICAL: created role fields are read from SQLite.
+      // AUD-T01C-W16-SEC-007-SYNC: role changes create durable pending events.
+      // AUD-T01C-W16-SEC-008-SYNC: repeated role edit writes the latest payload.
       await _authorize(store, SensitiveAction.rolesManage);
       const role = UserRole(id: 'w16-role', name: '  Clerk ', permissions: {AppPermission.salesView, 'not.a.permission'});
       await store.security.addOrUpdateRole(role);
@@ -247,6 +279,20 @@ void main() {
       expect(persisted.name, 'Senior Clerk');
       expect(persisted.permissions, {AppPermission.salesView, AppPermission.salesCreate});
       expect(store.security.roles.where((item) => item.id == role.id), hasLength(1));
+      final events = await SqliteMigrationManager.database!.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('role'),
+          Variable<String>(role.id),
+        ],
+      ).get();
+      expect(events.map((row) => row.data['operation']), contains('update'));
+      final updatePayload = events
+          .where((row) => row.data['operation'] == 'update')
+          .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+          .single;
+      expect(updatePayload['name'], 'Senior Clerk');
+      expect(updatePayload['permissions'], contains(AppPermission.salesCreate));
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
