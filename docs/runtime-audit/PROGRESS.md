@@ -337,3 +337,8 @@ A follow-up audit found 148 authored scenarios whose own scopes explicitly descr
 - Corrected T01c gap rows: 2,456, made up of 2,065 without any case link, 370 with source-contract-only cases, and 21 with supporting-only cases.
 - A static-validator guard now rejects source-contract-only IDs in behavioral coverage and verifies the gap row set.
 - All test declarations remain NOT_RUN. No application code or tests were changed, and no tests, analyzer, build, app, or Actions were run.
+
+
+## Partial unknown disposition wording correction
+
+The 298 scoped partial unknown-cell dispositions were retained as resolved under the owner-approved evidence policy. Their explanatory text was normalized so it no longer says to leave the same cell open. Remaining unverified behavior stays listed as a T01c obligation. A validator guard now checks the disposition count, owner policy marker, and absence of contradictory wording. No runtime behavior is claimed.
