@@ -19,7 +19,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 16 claims, 78 remaining |
+| W18 | 94 | Partial delivery accepted: 19 claims, 75 remaining |
 | W19 | 90 | Partial delivery accepted: 9 claims, 81 remaining |
 | W20 | 120 | Partial delivery accepted: 35 claims, 85 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
@@ -75,7 +75,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W20 added Client-side approval denial before HTTP dispatch and verified the client role, Host pointer and absent approval marker after database reopen. Accepted SYS-019.permissions/restart. Claims now 29/120; 91 remain. Test commit `924bc12`; delivery commit `137f3c6`. No server-side policy result is claimed.
 - W18 added a file-backed WAL shutdown checkpoint obstruction case; after the manager records the checkpoint error and clears the DB handle, reopening retains the committed WAL value and passes SQLite integrity inspection. Accepted AUX-058.failure_atomicity. Claims now 14/94; 80 remain. Test commit `82435d4`; delivery commit `7020306`. The test was not executed; busy-reader timing remains unverified.
 - W18 added isolated SQL editor coverage for blocked schema destruction in write mode and a corrective SQL write that restores the original row through close/reopen. Accepted SYS-036.permissions/reversal. Claims now 16/94; 78 remain. Test commit `94a16a9`; delivery commit `6dae805`.
+- W18 added SQL result JSON export checks for exact local file contents, empty-result rejection before picker invocation, and cancellation with no artifact. Accepted SYS-010.normal/physical_reads_writes/invalid_boundary. Claims now 19/94; 75 remain. Test commit `d584478`; delivery commit `513e9b7`. The fake picker covers app file-writing behavior only.
 - W20 added simultaneous activation of one locally approved client plus replay rejection. Exactly one Host transition and one `HOST_CHANGED` event are asserted through file reopen. Accepted SYS-020.concurrency/retry_idempotency. Claims now 31/120; 89 remain. Test commit `8b75706`; delivery commit `3eaa2f2`. This covers local state only; remote propagation is not claimed.
 - W20 added device A wipe-token rotation and deletion while preserving device B’s independent pending token/state, rejecting stale and cross-device tokens, and verifying persistence after reopen. Accepted SYS-025.physical_reads_writes/restart and SYS-026.invalid_boundary/physical_reads_writes. Claims now 35/120; 85 remain. Test commit `e3539c3`; delivery commit `8d5ebbf`. Coverage is local token/state only.
 
-Accepted partial delivery total: 186 exact pairs across all eight workers. M03 still has 577 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 189 exact pairs across all eight workers. M03 still has 574 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
