@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4dca995",
+  "latestCommit": "c435d73",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1359,34 +1359,84 @@
       "independentExpectedBehavior": "One immutable Posted individual expense sent to two concurrent PDF builder calls.",
       "fixtureSetup": "One immutable Posted individual expense sent to two concurrent PDF builder calls.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "EXP-002",
       "axis": "permissions",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-072",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-072] edit draft permission denial preserves the original value",
+      "assertionEvidence": "Actor denied expenses.manage attempts draft edit; assert request denied and persisted original amount/status remain unchanged.",
+      "independentExpectedBehavior": "80.00 draft exists; active user is denied expenses.manage before attempt to update to 95.00.",
+      "fixtureSetup": "80.00 draft exists; active user is denied expenses.manage before attempt to update to 95.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
     {
       "functionId": "EXP-005",
       "axis": "concurrency",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-074",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-074] retrying a concurrent identical bulk batch leaves only one posted set",
+      "assertionEvidence": "Two simultaneous same-ID bulk requests produce exactly one successful request; assert two final expense rows and two posted journals, not duplicates.",
+      "independentExpectedBehavior": "Concurrent repeated two-expense batch with independent amounts 12.00 and 18.00.",
+      "fixtureSetup": "Concurrent repeated two-expense batch with independent amounts 12.00 and 18.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
     {
       "functionId": "EXP-008",
       "axis": "sync",
-      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-080",
+      "testPath": "test/runtime_audit_w05_expense_transactions_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-080] credit expense settlement marks its durable cash ledger row for sync",
+      "assertionEvidence": "Actual credit settlement writes one posted operation and one pending-sync cash ledger row under deterministic key.",
+      "independentExpectedBehavior": "20.00 posted credit expense settled by 5.00 through CashOperationService; query local sync_status.",
+      "fixtureSetup": "20.00 posted credit expense settled by 5.00 through CashOperationService; query local sync_status.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
     {
       "functionId": "EXP-009",
       "axis": "permissions",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-073",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-073] expense refund permission denial leaves no refund transaction",
+      "assertionEvidence": "Actor denied expenses.manage invokes actual refund API; assert denied and no refund ledger/journal writes.",
+      "independentExpectedBehavior": "AppStore active actor denied expenses.manage before refund request; request targets unique expense key.",
+      "fixtureSetup": "AppStore active actor denied expenses.manage before refund request; request targets unique expense key.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
     {
       "functionId": "EXP-009",
       "axis": "sync",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
-    },
+      "caseId": "AUD-T01C-W05-081",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-081] posted expense refund stores a pending sync ledger row",
+      "assertionEvidence": "Actual refund creates one posted journal and one expense_refund ledger row marked pending for sync.",
+      "independentExpectedBehavior": "Refund 10.00 from a seeded 20.00 overpayment; inspect local ledger sync status and posted journal.",
+      "fixtureSetup": "Refund 10.00 from a seeded 20.00 overpayment; inspect local ledger sync status and posted journal.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    }
+  ],
+  "remainingPairs": [
     {
       "functionId": "EXP-010",
       "axis": "calculation",
