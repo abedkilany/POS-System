@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "151744dc84b7e3e39f53eab90ffac2740782f2ae",
+  "latestCommit": "72e623d8cbe82a7e9ddf8dfad41e8d7fafc8f4e1",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -999,6 +999,50 @@
       "independentExpectedBehavior": "The supplier cash refund is persisted with pending sync state.",
       "fixtureSetup": "SQLite-backed AppStore with seeded product/supplier and open cash drawer; create a one-unit linked purchase return; exercise refund API or restricted role; inspect cash ledger, posted journal and sync status.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-055",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "Two units at cost 6 create one supplier cancel debit of 12 and credit 0.",
+      "independentExpectedBehavior": "Cancellation supplier-ledger adjustment is independently 2\u00d76=12.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-056",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "After empty-line edit is rejected, reloaded return remains quantity 3/subtotal 18 and stock remains 2.",
+      "independentExpectedBehavior": "Rejected posted return edit preserves return, supplier, and physical state.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-057",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Line editor remains open and original row intact when quantity 0 is submitted.",
+      "independentExpectedBehavior": "Zero quantity is outside the purchase line edit boundary and cannot replace an existing line.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-058",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase settlement replay with same key posts only one supplier payment",
+      "assertionEvidence": "SQLite sync_events contains a purchase/payment_cache_update event after settlement replay.",
+      "independentExpectedBehavior": "Settled purchase cache changes are recorded for synchronization.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1040,10 +1084,6 @@
     },
     {
       "functionId": "PUR-006",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-006",
       "axis": "concurrency"
     },
     {
@@ -1060,10 +1100,6 @@
     },
     {
       "functionId": "PUR-008",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PUR-008",
       "axis": "restart"
     },
     {
@@ -1077,10 +1113,6 @@
     {
       "functionId": "PUR-009",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-009",
-      "axis": "sync"
     },
     {
       "functionId": "PUR-010",
@@ -1157,10 +1189,6 @@
     {
       "functionId": "PUR-015",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-016",
