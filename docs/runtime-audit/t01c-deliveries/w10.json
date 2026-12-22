@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1b5d6bcfe2f5f42742043436ecf618af602991d4",
+  "latestCommit": "cb2b157fb39922cd0ac54ff309903d6c33b20192",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1542,6 +1542,17 @@
       "independentExpectedBehavior": "A label target with zero requested copies is not counted as a selected print row.",
       "fixtureSetup": "SQLite product with a barcode, selected in BarcodeLabelsPage, then quantity field set to one and minus tapped.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-017",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product barcode scanner explains unsupported platform use",
+      "assertionEvidence": "On Linux, tapping the product editor camera scan control opens the scanner fallback and displays both unsupported-platform explanation strings.",
+      "independentExpectedBehavior": "Unsupported platforms provide clear scanner-unavailable feedback instead of attempting camera access.",
+      "fixtureSetup": "ProductsPage editor with the widget binding target platform overridden to Linux.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1552,10 +1563,6 @@
     {
       "functionId": "BAR-001",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "BAR-001",
