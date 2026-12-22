@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "00b6631e716888e52c70acf8a29b58647bd018f9",
+  "latestCommit": "2c90fd47cee0f4e4af58679d1af20663dc0b8baf",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -843,6 +843,61 @@
       "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
       "assertionEvidence": "A trigger rejects the second row after a preceding update in the same typed payload batch; the operation errors, SQL shows the original row name and no rejected id, and the admin snapshot after reopen still contains only the original accepted row.",
       "independentExpectedBehavior": "A failed multi-row add must roll back earlier statements in the same batch rather than leave partial row changes."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-RAW-JSON-EDIT",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "LocalDatabaseService changes the raw JSON text from the initial value to the expected edited value, and a read-only SQL query returns that exact text.",
+      "independentExpectedBehavior": "Editing a raw JSON database value must persist the requested scalar content."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-RAW-JSON-PHYSICAL",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "SQL reads the edited JSON string from the settings table in the isolated file before and after a fresh connection opens the file.",
+      "independentExpectedBehavior": "The edited raw JSON value must exist in actual SQLite storage and remain readable from the file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-RAW-JSON-CROSS-MODULE",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "The value is written through LocalDatabaseService and independently read through DatabaseSqlEditorService, then LocalDatabaseService rehydrates the same value after reopen.",
+      "independentExpectedBehavior": "Application storage and the database SQL view must observe the same committed raw JSON value."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-RAW-JSON-RETRY",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "The exact same edited JSON scalar is written twice; SQL still returns one settings row with the exact expected value.",
+      "independentExpectedBehavior": "Repeating the same raw JSON edit must not create duplicate settings rows or change the final scalar value."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-RAW-JSON-RESTART",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "After LocalDatabaseService reset closes SQLite, reopening the same file causes LocalDatabaseService.getString and the SQL query to return the edited value; integrity_check reports ok.",
+      "independentExpectedBehavior": "A committed raw JSON database edit must survive close and reopen without integrity errors."
     }
   ],
   "remainingPairs": [
@@ -932,27 +987,11 @@
     },
     {
       "functionId": "SYS-038",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-038",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "SYS-038",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-038",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-038",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-038",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-038",
@@ -965,10 +1004,6 @@
     {
       "functionId": "SYS-038",
       "axis": "reversal"
-    },
-    {
-      "functionId": "SYS-038",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-039",
@@ -1070,7 +1105,8 @@
     "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
     "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
     "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
-    "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted."
+    "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
+    "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
