@@ -2131,9 +2131,7 @@ void main() {
     for (var cycle = 0; cycle < 2; cycle += 1) {
       await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
       await tester.pumpAndSettle();
-      if (cycle == 0) {
-        await tester.enterText(find.byType(TextField).last, 'W01 replay cart');
-      }
+      await tester.enterText(find.byType(TextField).last, 'W01 replay cart');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.textContaining('Restore (1)'), findsOneWidget);
