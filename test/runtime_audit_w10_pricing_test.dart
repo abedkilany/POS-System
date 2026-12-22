@@ -244,7 +244,8 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012 covers override;
-  // AUD-T01C-W10-PRICE-023 and AUD-T01C-W10-PRICE-024 cover supplier edit/delete; AUD-T01C-W10-PRICE-036 covers bulk denial.
+  // AUD-T01C-W10-PRICE-023 and AUD-T01C-W10-PRICE-024 cover supplier edit/delete;
+  // AUD-T01C-W10-PRICE-036 covers bulk denial; AUD-T01C-W10-PRICE-051 covers denied override removal.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
