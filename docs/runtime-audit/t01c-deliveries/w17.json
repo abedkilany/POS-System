@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": null,
+  "latestCommit": "16b8bb2754db7dc8a1b7a4e970822d1a63d56501",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -429,6 +429,17 @@
       "independentExpectedBehavior": "The archive is physically written, contains the expected business snapshot, and leaves active business data intact.",
       "fixtureSetup": "Fresh SQLite-backed Host store, one fixture product, and a temporary filesystem root.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W17-CLIENT-BACKUP-DENIED",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup refuses a client before writing any artifact",
+      "assertionEvidence": "Changes the isolated store identity to Client, invokes manual backup, expects StateError, and verifies the isolated destination remains empty.",
+      "independentExpectedBehavior": "A Client device cannot create a local backup artifact and must be denied before filesystem writes.",
+      "fixtureSetup": "Fresh SQLite-backed Host fixture transitioned to a Client identity and a temporary filesystem directory.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -804,6 +815,6 @@
   "potentialDefects": [
     "The assigned UI and Drive workflows, automatic schedule triggers, retry/concurrency/failure recovery, credential safety, link/download boundaries, and restart behavior are not exercised by this partial delivery. No defect has been observed because execution is NOT_RUN."
   ],
-  "status": "PARTIAL",
+  "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
