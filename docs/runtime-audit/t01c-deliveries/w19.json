@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "287a0c92792b6101387859fbd50b2be770652b2b",
+  "latestCommit": "4f1caf52755bdeec2722ecce6c67edb52aa8d0f4",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -375,6 +375,17 @@
       "independentExpectedBehavior": "A failed local start attempt does not partially rotate pairing state; a subsequent successful local attempt stores one complete new pairing configuration without duplicate settings rows.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore and fake startHost boundary that throws once then returns locally; no socket or network is opened.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W19-LAN-CONNECTION-FAILURE-MAPPING",
+      "testPath": "test/runtime_audit_w19_lan_connection_boundary_test.dart",
+      "testDeclaration": "LAN connection check maps local auth and conflict failures",
+      "assertionEvidence": "Call the actual LAN adapter testConnection through a local fake service that returns deterministic 401 and 409 results. Assert both failures remain unsuccessful, preserve their messages, map to unauthorized/conflict error codes, and forward the configured host/port/token to the fake boundary.",
+      "independentExpectedBehavior": "Authentication and conflict failures from the injected connection boundary are surfaced with the corresponding app error classes; no success is inferred.",
+      "fixtureSetup": "Temporary SQLite-backed Client AppStore with fake LanSyncService.testConnection results; the .invalid host is never resolved and no socket/network is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -386,7 +397,6 @@
     "SYS-013.restart",
     "SYS-014.concurrency",
     "SYS-015.concurrency",
-    "SYS-016.invalid_boundary",
     "SYS-016.permissions",
     "SYS-016.physical_reads_writes",
     "SYS-016.retry_idempotency",
@@ -459,7 +469,8 @@
     "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit.",
     "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart.",
     "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted.",
-    "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created."
+    "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created.",
+    "LAN connection checks cover injected authorization/conflict failures only; no real host reachability, peer pairing, successful connectivity, or external service behavior is tested."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
