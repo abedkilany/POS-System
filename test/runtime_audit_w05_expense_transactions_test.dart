@@ -189,6 +189,17 @@ void main() {
     expect(await _count(reopened, "SELECT COUNT(*) n FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-restart' AND status='posted'"), 1);
   });
 
+  test('[AUD-T01C-W05-080] credit expense settlement marks its durable cash ledger row for sync', () async {
+    final db=await _open(); addTearDown(db.close); await _drawer(db);
+    await AccountingService.recordExpenseOnCredit(_expense('w05-settle-sync',amount:20));
+    final payable=await AccountingService.resolveCreditExpensePayableAccount('w05-settle-sync');
+    await CashOperationService(db,authorization:TestBusinessSessionContext()).withdrawal(cashLocationId:'w05-drawer',cashDrawerSessionId:'w05-shift',
+      counterpartAccountId:payable,amount:5,notes:'sync state',createdBy:'tester',createdByUserId:'user-1',deviceId:'dev-1',branchId:'main',storeId:'store-1',
+      idempotencyKey:'w05-settle-sync-key');
+    expect(await _count(db,"SELECT COUNT(*) n FROM cash_ledger_transactions WHERE idempotency_key='w05-settle-sync-key:ledger' AND sync_status='pending'"),1);
+    expect(await _count(db,"SELECT COUNT(*) n FROM cash_operations WHERE idempotency_key='w05-settle-sync-key' AND status='posted'"),1);
+  });
+
   test('[AUD-T01C-W05-008] non-posted expense status does not create accounting or cash effects', () async {
     final db = await _open(); addTearDown(db.close); await _drawer(db);
     await AccountingService.recordExpense(_expense('w05-draft', status: 'Draft'));

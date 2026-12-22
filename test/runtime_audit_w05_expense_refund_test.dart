@@ -160,6 +160,14 @@ void main() {
     expect(await _cash(db),20);
   });
 
+  test('[AUD-T01C-W05-081] posted expense refund stores a pending sync ledger row', () async {
+    final db=await _open(); addTearDown(db.close); await _seedOverpayment(db,'w05-refund-sync');
+    await PaymentVoucherService(db).refundExpenseCash(expenseId:'w05-refund-sync',expenseTitle:'Refund sync',requestedAmount:10,
+      maxRefundAmount:20,cashLocationId:'w05-refund-drawer',cashDrawerSessionId:'w05-refund-shift',refundKey:'sync');
+    expect(await _count(db,"SELECT COUNT(*) n FROM cash_ledger_transactions WHERE idempotency_key='expense_refund:w05-refund-sync:sync' AND sync_status='pending'"),1);
+    expect(await _count(db,"SELECT COUNT(*) n FROM journal_entries WHERE reference_type='expense_refund' AND reference_id='w05-refund-sync:sync' AND status='posted'"),1);
+  });
+
   test('[AUD-T01C-W05-033] reversing a refund restores drawer cash and retains refund audit rows', () async {
     final db = await _open(); addTearDown(db.close); await _seedOverpayment(db, 'w05-refund-reverse');
     final service = PaymentVoucherService(db);
