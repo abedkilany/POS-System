@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0b8e83b98082ee72c1c1e311572925fa13b9c5cf",
+  "latestCommit": "3350f9b54a26cd6bb01e83d42d911a7e029e42d6",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -777,6 +777,28 @@
       "testDeclaration": "malformed delete-list payload is rejected and keeps rows active",
       "assertionEvidence": "Malformed JSON and a JSON object instead of a list both throw FormatException; afterward the active customer query still returns both original ids and SQL counts two rows with two active markers.",
       "independentExpectedBehavior": "A malformed selected-row deletion payload must be rejected before it can soft-delete or remove valid database rows."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_reversal_restart_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and a typed customer row seeded through BusinessSqliteStore.upsertEntityPayload. Two row edits run through LocalDatabaseService; the file is closed and reopened before final SQL verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-TYPED-EDIT-REVERSE",
+      "testDeclaration": "corrective row edit survives close and does not restore intermediate data",
+      "assertionEvidence": "The row is updated to a temporary name/address and then edited back; direct SQL checks show the original values before and after close/reopen.",
+      "independentExpectedBehavior": "A corrective edit must restore the target row values and leave the restored values as the committed final state."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_reversal_restart_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and a typed customer row seeded through BusinessSqliteStore.upsertEntityPayload. Two row edits run through LocalDatabaseService; the file is closed and reopened before final SQL verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-TYPED-EDIT-RESTART",
+      "testDeclaration": "corrective row edit survives close and does not restore intermediate data",
+      "assertionEvidence": "After the corrected row is committed, LocalDatabaseService reset closes SQLite; a new connection reads the original name/address and integrity_check reports ok.",
+      "independentExpectedBehavior": "The final edited database row must survive a clean close and reopen without restoring the superseded intermediate edit."
     }
   ],
   "remainingPairs": [
@@ -807,14 +829,6 @@
     {
       "functionId": "SYS-011",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-011",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "SYS-011",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-012",
@@ -1026,7 +1040,8 @@
     "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
     "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
     "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
-    "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted."
+    "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
