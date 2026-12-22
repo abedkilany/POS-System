@@ -500,6 +500,10 @@ void main() {
       expect(location.read<String>('account_id'), 'acc_cash');
       await expectLater(AccountingService.recordOpeningCashLocationBalance(
         cashLocationId: locationId, amount: 0), throwsArgumentError);
+      final beforeOpening = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type=\'opening_balance\' AND reference_id=?',
+        variables: <Variable<Object>>[Variable<String>('opening-balance-$locationId')]).getSingle();
+      expect(beforeOpening.read<int>('n'), 0);
       await AccountingService.recordOpeningCashLocationBalance(
         cashLocationId: locationId, amount: 25.35,
         storeId: 'store-1', branchId: 'main', notes: 'counted opening cash');
@@ -682,7 +686,10 @@ void main() {
         partyType: 'supplier', partyId: 'supp-1', partyName: 'Supplier', bankName: 'Bank',
         dueDate: DateTime.utc(2026,9,1), amount: 40);
       final clearId = (await db.customSelect("SELECT id FROM cheques WHERE cheque_no='W04-CLEAR'").getSingle()).read<String>('id');
-      await AccountingService.settleCheque(chequeId: clearId);
+      await Future.wait(<Future<void>>[
+        AccountingService.settleCheque(chequeId: clearId),
+        AccountingService.settleCheque(chequeId: clearId),
+      ]);
       await AccountingService.bounceCheque(chequeId: clearId, reason: 'late return');
       final cleared = await db.customSelect('SELECT status,notes FROM cheques WHERE id=?', variables: <Variable<Object>>[Variable<String>(clearId)]).getSingle();
       expect(cleared.read<String>('status'), 'cleared');
@@ -692,11 +699,15 @@ void main() {
         partyType: 'customer', partyId: 'cust-2', partyName: 'Customer 2', bankName: 'Bank',
         dueDate: DateTime.utc(2026,9,1), amount: 22);
       final bounceId = (await db.customSelect("SELECT id FROM cheques WHERE cheque_no='W04-BOUNCE'").getSingle()).read<String>('id');
-      await AccountingService.bounceCheque(chequeId: bounceId, reason: 'NSF');
+      await Future.wait(<Future<void>>[
+        AccountingService.bounceCheque(chequeId: bounceId, reason: 'NSF'),
+        AccountingService.bounceCheque(chequeId: bounceId, reason: 'NSF'),
+      ]);
       await AccountingService.settleCheque(chequeId: bounceId);
       final bounced = await db.customSelect('SELECT status,notes FROM cheques WHERE id=?', variables: <Variable<Object>>[Variable<String>(bounceId)]).getSingle();
       expect(bounced.read<String>('status'), 'bounced');
       expect(bounced.read<String>('notes'), contains('Bounced: NSF'));
+      expect(bounced.read<String>('notes').split('Bounced: NSF').length - 1, 1);
     });
 
     test('concurrent reversal requests append one opposite cash movement', () async {
@@ -719,7 +730,7 @@ void main() {
           reason: 'duplicate correction'),
       ]);
       final rows = await db.customSelect(
-        'SELECT direction,amount,reversal_of_id FROM cash_ledger_transactions WHERE reference_type IN ('cash_deposit','cash_deposit_reversal') AND reference_id=?',
+        "SELECT direction,amount,reversal_of_id FROM cash_ledger_transactions WHERE reference_type IN ('cash_deposit','cash_deposit_reversal') AND reference_id=?",
         variables: <Variable<Object>>[Variable<String>(operation.id)]).get();
       expect(rows.where((r) => r.read<String>('reversal_of_id').isEmpty), hasLength(1));
       expect(rows.where((r) => r.read<String>('reversal_of_id').isNotEmpty), hasLength(1));
