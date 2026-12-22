@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "40b0cb8",
+  "latestCommit": "34a2bf1",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -757,6 +757,96 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W05-025",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-025] posted credit edit persists revised value and matching expense journal",
+      "assertionEvidence": "Actual posted edit persists amount 95/version 2 and one versioned posted expense journal; direct SQL reads verify the row and accounting write.",
+      "independentExpectedBehavior": "Posted 80.00 credit expense edited once to 95.00; read document and journal tables from SQLite.",
+      "fixtureSetup": "Posted 80.00 credit expense edited once to 95.00; read document and journal tables from SQLite.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W05-025",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-025] posted credit edit persists revised value and matching expense journal",
+      "assertionEvidence": "The edit changes the persisted expense and its accounting module together; the versioned journal debit independently sums to 95.",
+      "independentExpectedBehavior": "Same 80.00 credit expense revised to 95.00; expected posted expense debit is 95.00.",
+      "fixtureSetup": "Same 80.00 credit expense revised to 95.00; expected posted expense debit is 95.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-026",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-026] posted edit retry with stale version cannot change the committed amount",
+      "assertionEvidence": "After version 1 changes to version 2, retry with stale expectedVersion 1 is rejected; persisted amount/journal remain at the first edit.",
+      "independentExpectedBehavior": "First edit changes 80.00 to 95.00 and increments version; retry requests 96.00 with old version 1.",
+      "fixtureSetup": "First edit changes 80.00 to 95.00 and increments version; retry requests 96.00 with old version 1.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-027",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-027] concurrent posted edits with one expected version commit exactly one revision",
+      "assertionEvidence": "Two concurrent edit calls share expectedVersion 1; assert exactly one succeeds, row advances to version 2 and one versioned posted journal exists.",
+      "independentExpectedBehavior": "Competing revision amounts 95.00 and 96.00 race against the same 80.00 version 1 record. Exactly one revision should commit.",
+      "fixtureSetup": "Competing revision amounts 95.00 and 96.00 race against the same 80.00 version 1 record. Exactly one revision should commit.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W05-028",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-028] failed posted edit rolls back old accounting and expense state",
+      "assertionEvidence": "A trigger aborts the document UPDATE after edit processing begins; assert the original version/amount and original journal remain, with no version 2 entry.",
+      "independentExpectedBehavior": "Posted 80.00 credit expense; deterministic SQLite trigger aborts its update to 95.00.",
+      "fixtureSetup": "Posted 80.00 credit expense; deterministic SQLite trigger aborts its update to 95.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W05-025",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-025] posted credit edit persists revised value and matching expense journal",
+      "assertionEvidence": "After edit, assert one posted reversal entry linked to the original expense journal and one new versioned 95.00 journal.",
+      "independentExpectedBehavior": "Original 80.00 posted credit journal is preserved and linked to its inverse; revised 95.00 entry is independently checked.",
+      "fixtureSetup": "Original 80.00 posted credit journal is preserved and linked to its inverse; revised 95.00 entry is independently checked.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "remainingPairs": [
@@ -817,43 +907,13 @@
     },
     {
       "functionId": "EXP-006",
-      "axis": "concurrency",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "cross_module",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "failure_atomicity",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
       "axis": "permissions",
       "reason": "Open: editing a posted expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
-      "axis": "physical_reads_writes",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
       "axis": "restart",
       "reason": "Open: editing a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "retry_idempotency",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "reversal",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
