@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "221a4fc7f71a51daef58ef6705b9d0c100d81967",
+  "latestCommit": "acd4754a472111764e85da6c059c41e788c6fcad",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -490,6 +490,28 @@
       "independentExpectedBehavior": "A session without accounting-view permission cannot open the accounting page or its balance-sheet report.",
       "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply all permissions except accounting.view; mount localized AccountingPage.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT005-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT005-BOUNDARY reversed tax-report range has no period activity",
+      "assertionEvidence": "Calls the tax report with from=2026-06-02 and to=2026-06-01; checks output, input, net and payable movement are zero and date bounds are retained.",
+      "independentExpectedBehavior": "A reversed range includes no journal activity and must not fabricate tax totals.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with standard account-role mappings and no journal rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT007-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT007-BOUNDARY journal list excludes entries outside a reversed date range",
+      "assertionEvidence": "Persists a balanced $25 journal dated 2026-06-01; reversed date query returns empty while unbounded query finds exactly that journal by reference.",
+      "independentExpectedBehavior": "A posted journal outside a reversed range is excluded, while the same journal remains available without date filters.",
+      "fixtureSetup": "Fresh in-memory SQLite; explicit revenue account and balanced cash/revenue journal; fixture date is before the requested range start.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -574,16 +596,8 @@
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "RPT-005",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "RPT-006",
       "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-007",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "RPT-007",
