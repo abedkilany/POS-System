@@ -175,4 +175,134 @@ void main() {
       );
     },
   );
+
+  test(
+    'AUD-T01C-W06-CUS002-SYNC customer edit persists normalized values and one update event',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-edit-customer', 'W06 Before Edit'),
+      );
+      await store.commerce.addOrUpdateCustomer(
+        Customer(
+          id: 'w06-edit-customer',
+          name: '  W06 After Edit  ',
+          phone: '555-updated',
+          address: 'W06 updated address',
+        ),
+      );
+
+      final saved = await SqliteMigrationManager.database!.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w06-edit-customer')],
+      ).getSingle();
+      expect(saved.read<String>('name'), 'W06 After Edit');
+      expect(saved.read<String>('phone'), '555-updated');
+      expect(saved.read<String>('address'), 'W06 updated address');
+      final updates = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = ? AND operation = 'update'",
+        variables: <Variable<Object>>[Variable<String>('w06-edit-customer')],
+      ).get();
+      expect(updates, hasLength(1));
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS002-CONCURRENCY concurrent edits persist one complete customer value set',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-edit-race', 'W06 Before Race'),
+      );
+      await Future.wait<void>(<Future<void>>[
+        store.commerce.addOrUpdateCustomer(
+          Customer(
+            id: 'w06-edit-race',
+            name: 'W06 Race A',
+            phone: '555-A',
+            address: 'Address A',
+          ),
+        ),
+        store.commerce.addOrUpdateCustomer(
+          Customer(
+            id: 'w06-edit-race',
+            name: 'W06 Race B',
+            phone: '555-B',
+            address: 'Address B',
+          ),
+        ),
+      ]);
+      final saved = await SqliteMigrationManager.database!.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w06-edit-race')],
+      ).getSingle();
+      final actual = <String>{
+        '${saved.read<String>('name')}|${saved.read<String>('phone')}|${saved.read<String>('address')}',
+      };
+      expect(actual, anyOf(<String>{'W06 Race A|555-A|Address A'}, <String>{'W06 Race B|555-B|Address B'}));
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS002-FAILURE_ATOMICITY failed customer update retains prior durable and cached values',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-edit-abort', 'W06 Stable Customer'),
+      );
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w06_abort_customer_update
+        BEFORE UPDATE ON customers
+        WHEN NEW.id = 'w06-edit-abort'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W06 customer update failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.addOrUpdateCustomer(
+            Customer(
+              id: 'w06-edit-abort',
+              name: 'W06 Rejected Customer Edit',
+              phone: '555-rejected',
+              address: 'Rejected address',
+            ),
+          ),
+          throwsA(anything),
+        );
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w06_abort_customer_update',
+        );
+      }
+      final saved = await database.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w06-edit-abort')],
+      ).getSingle();
+      expect(saved.read<String>('name'), 'W06 Stable Customer');
+      expect(saved.read<String>('phone'), '555-w06-edit-abort');
+      expect(saved.read<String>('address'), 'W06 test address');
+      final cached = store.commerce.customers.singleWhere(
+        (item) => item.id == 'w06-edit-abort',
+      );
+      expect(cached.name, 'W06 Stable Customer');
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS003-CONCURRENCY simultaneous customer deletes leave one tombstone and delete event',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-delete-race', 'W06 Delete Race'),
+      );
+      await Future.wait<void>(<Future<void>>[
+        store.commerce.deleteCustomer('w06-delete-race'),
+        store.commerce.deleteCustomer('w06-delete-race'),
+      ]);
+      expect(await _customerRows("WHERE id = 'w06-delete-race' AND deleted_at <> ''"), 1);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>('w06-delete-race')],
+      ).get();
+      expect(events, hasLength(1));
+    },
+  );
 }
