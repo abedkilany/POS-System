@@ -1,9 +1,8 @@
-claims 10 remaining 99 assigned 109
 {
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1d335bc3888eb87858e4b8829952ef7c8c3990f9",
+  "latestCommit": "3f31b8c83c16aba154f7671582e402979a965ccb",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -552,6 +551,28 @@ claims 10 remaining 99 assigned 109
       "independentExpectedBehavior": "Racing deletes of the same customer must converge on one tombstone and one logical delete event.",
       "fixtureSetup": "Fresh isolated SQLite/AppStore; create one customer, dispatch simultaneous deletes and query the tombstone and event by unique ID.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W06-CUS003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-PERMISSIONS view-only role cannot delete customer",
+      "assertionEvidence": "A view-only session is rejected; the live durable row remains and no delete sync event is recorded.",
+      "independentExpectedBehavior": "Deleting a customer requires manage permission and denial has no durable side effect.",
+      "fixtureSetup": "Create one customer, switch session to customers.view only, call the delete port and query the row and delete event.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W06-CUS003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-FAILURE_ATOMICITY aborted customer tombstone preserves live row and event history",
+      "assertionEvidence": "A SQLite trigger aborts the tombstone update; the durable row remains live, the in-memory record is expected to remain live, and no delete sync event is persisted.",
+      "independentExpectedBehavior": "A failed delete must leave durable and cached customer state unchanged and must not persist a delete event.",
+      "fixtureSetup": "Create one customer, install an ID-scoped BEFORE UPDATE abort trigger, invoke delete, remove trigger in finally, and inspect row/cache/events.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -570,14 +591,6 @@ claims 10 remaining 99 assigned 109
     {
       "functionId": "CUS-003",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "CUS-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CUS-003",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "CUS-003",
@@ -967,6 +980,11 @@ claims 10 remaining 99 assigned 109
       "functionId": "CUS-003",
       "area": "concurrency",
       "details": "two concurrent deleteCustomer calls may append more than one delete event or leave cache/event state inconsistent. The contract test is unexecuted."
+    },
+    {
+      "functionId": "CUS-003",
+      "area": "failure_atomicity",
+      "details": "deleteCustomer updates the cache and records a sync change before the awaited persistence call; the trigger-injected unexecuted contract also asserts the in-memory record remains live after failure."
     }
   ],
   "status": "PARTIAL_WRITTEN",
