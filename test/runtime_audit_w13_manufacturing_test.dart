@@ -1062,3 +1062,96 @@ void main() {
       1,
     );
   });
+
+  // AUD-T01C-W13-MFG-009-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-009-PERMISSIONS
+  // AUD-T01C-W13-MFG-009-FAILURE_ATOMICITY
+  test('completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 guarded raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 guarded output');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 12,
+      reason: 'Known inventory for guarded edit',
+    );
+    final bom = await _makeBom(store);
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    Future<ManufacturingOrder> edit(double quantity) =>
+        store.inventory.editCompletedManufacturingOrder(
+          orderId: completed.id,
+          expectedVersion: completed.version,
+          bomId: bom.id,
+          quantity: quantity,
+          rawMaterialsWarehouseId: raw.id,
+          rawMaterialsWarehouseName: raw.name,
+          finishedGoodsWarehouseId: finished.id,
+          finishedGoodsWarehouseName: finished.name,
+        );
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-edit-viewer',
+        fullName: 'W13 Edit Viewer',
+        username: 'w13-edit-viewer',
+        passwordHash: '',
+        roleId: 'w13-edit-viewer',
+      ),
+      currentRole: 'w13-edit-viewer',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(edit(2), throwsStateError);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    await expectLater(edit(0), throwsArgumentError);
+
+    final db = SqliteMigrationManager.database!;
+    final reversalGroup = '${completed.id}:manufacturing_edit_reverse:v${completed.version + 1}';
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_completed_edit_reversal
+      BEFORE INSERT ON stock_movements
+      WHEN NEW.movement_group_id = '$reversalGroup'
+      BEGIN SELECT RAISE(ABORT, 'W13 injected completed-edit failure'); END
+      ''');
+    try {
+      await expectLater(
+        edit(2),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected completed-edit failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_completed_edit_reversal');
+    }
+    final persisted = await db.customSelect(
+      'SELECT status, version, quantity FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(completed.id)],
+    ).getSingle();
+    expect(persisted.data['status'], 'completed');
+    expect(persisted.data['version'], completed.version);
+    expect(persisted.data['quantity'], completed.quantity);
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 9);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 1);
+  });
