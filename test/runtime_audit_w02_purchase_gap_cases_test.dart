@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
@@ -91,6 +92,31 @@ Future<int> _rowCount(String table, String where, List<Object> values) async {
     variables: values.map((value) => Variable<Object>(value)).toList(),
   ).getSingle();
   return (row.data['n'] as num).toInt();
+}
+
+Future<AppStore> _restartW02StoreFromExistingSqlite() async {
+  await support.shutdownPhase5SqliteStoreForTesting();
+  final status =
+      await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+  final db = SqliteMigrationManager.database;
+  if (!status.sqliteFoundationReady || db == null) {
+    throw StateError('W02 SQLite restart did not restore the validated store.');
+  }
+  await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+  await LocalDatabaseService.initialize();
+  final store = AppStore();
+  await store.runtime.initialize();
+  if (!await store.security.login('owner', 'OwnerPass123')) {
+    throw StateError('W02 owner session did not restore after SQLite restart.');
+  }
+  await store.security.applySessionUser(
+    activeUser: store.security.activeUser!,
+    currentRole: 'Admin',
+    permissions: Set<String>.from(AppPermission.all),
+    rememberLogin: true,
+  );
+  await store.runtime.ensureHeavyDataLoaded(failOnError: true);
+  return store;
 }
 
 Future<Purchase> _draft(AppStore store) => store.commerce.createPurchase(
@@ -617,6 +643,256 @@ void main() {
     final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
     expect(find.text(tr.text('no_purchases_yet')), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+  });
+
+  // AUD-T01C-W02-080 through AUD-T01C-W02-090.
+  test('purchase writes survive closing and reopening the SQLite app store',
+      () async {
+    final original = await _readyStore();
+    await original.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    final draft = await _draft(original);
+    final updatedDraft = await original.commerce.updatePurchaseDraft(
+      purchaseId: draft.id,
+      expectedVersion: draft.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 3,
+          unitCost: 7,
+        ),
+      ],
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final deletedDraft = await _draft(original);
+    await original.commerce.deleteDraftPurchase(deletedDraft.id);
+
+    final settledPurchase = await original.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final settlement = await original.commerce.settlePurchasePayment(
+      purchaseId: settledPurchase.id,
+      amount: 3,
+      paymentMethod: 'Bank transfer',
+      idempotencyKey: 'w02-restart-settlement',
+    );
+    final editedReceived = await original.commerce.updatePurchaseDraft(
+      purchaseId: settledPurchase.id,
+      expectedVersion: settlement.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 3,
+          unitCost: 6,
+        ),
+      ],
+      paymentStatus: 'partial',
+      paymentMethod: 'Bank transfer',
+    );
+    expect(editedReceived.paidAmount, 3);
+    expect(editedReceived.subtotal, 18);
+
+    final returnSource = await original.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await original.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final createdReturn = await original.commerce.createPurchaseReturn(
+      sourcePurchaseId: returnSource.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: returnSource.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
+      reason: 'W02 SQLite restart return',
+    );
+    expect(
+      await original.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final editedReturn = await original.commerce.editPurchaseReturn(
+      purchaseId: createdReturn.id,
+      expectedVersion: createdReturn.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: <PurchaseItem>[
+        PurchaseItem(
+          lineId: createdReturn.items.single.lineId,
+          sourceLineId: returnSource.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 2,
+          unitCost: 6,
+        ),
+      ],
+    );
+
+    final cancelledPurchase = await original.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: <PurchaseItem>[
+        const PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await original.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await original.commerce.cancelPurchase(cancelledPurchase.id,
+        reason: 'W02 SQLite restart cancellation');
+
+    final fullReturnSource = await original.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await original.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await original.commerce.returnPurchase(
+      fullReturnSource.id,
+      reason: 'W02 SQLite restart full return',
+    );
+
+    await _openW02RefundDrawer(original);
+    final cashPurchase = await original.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'partial',
+      paymentMethod: 'Cash',
+      paidAmount: 6,
+    );
+    expect(
+      await original.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final cashReturn = await original.commerce.createPurchaseReturn(
+      sourcePurchaseId: cashPurchase.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: cashPurchase.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
+      reason: 'W02 cash return restart fixture',
+    );
+    final refund = await original.commerce.refundPurchaseReturnCash(
+      purchaseReturnId: cashReturn.id,
+      amount: 6,
+      idempotencyKey: 'w02-restart-cash-refund',
+    );
+    expect(refund, 6);
+
+    final reopened = await _restartW02StoreFromExistingSqlite();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+    });
+    final restoredDraft = await reopened.commerce.reloadPurchaseFromSqlite(
+      updatedDraft.id,
+    );
+    expect(restoredDraft!.items.single.quantity, 3);
+    expect(restoredDraft.subtotal, 21);
+    final restoredDeletedDraft =
+        await reopened.commerce.reloadPurchaseFromSqlite(deletedDraft.id);
+    expect(restoredDeletedDraft!.isDeleted, isTrue);
+    final restoredSettlement =
+        await reopened.commerce.reloadPurchaseFromSqlite(settlement.id);
+    expect(restoredSettlement!.paidAmount, 3);
+    final restoredReceivedEdit =
+        await reopened.commerce.reloadPurchaseFromSqlite(editedReceived.id);
+    expect(restoredReceivedEdit!.items.single.quantity, 3);
+    expect(restoredReceivedEdit.paidAmount, 3);
+    final restoredReturn =
+        await reopened.commerce.reloadPurchaseFromSqlite(editedReturn.id);
+    expect(restoredReturn!.items.single.quantity, 2);
+    final restoredCancelled =
+        await reopened.commerce.reloadPurchaseFromSqlite(cancelledPurchase.id);
+    expect(restoredCancelled!.status, 'Cancelled');
+    final restoredFullReturn = await reopened.commerce.reloadPurchaseFromSqlite(
+      fullReturnSource.id,
+    );
+    expect(restoredFullReturn!.isReturned, isTrue);
+    final restoredCashRefund =
+        await reopened.commerce.reloadPurchaseFromSqlite(cashReturn.id);
+    expect(restoredCashRefund!.isPurchaseReturn, isTrue);
+    expect(
+      await _rowCount(
+        'cash_ledger_transactions',
+        "reference_id = ? AND transaction_type = 'supplier_refund' AND direction = 'in'",
+        <Object>[cashReturn.id],
+      ),
+      1,
+    );
   });
 
   // AUD-T01C-W02-061.
