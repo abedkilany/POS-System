@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "aee7573c1b4de334301cc07fc60876d4e65372a1",
+  "latestCommit": "1c7b618d6dc622e0b00dafdeacfaefc50937fa2f",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1388,6 +1388,39 @@
       "independentExpectedBehavior": "The persisted product and selected wholesale-tier amount remain readable after store reinitialization.",
       "fixtureSetup": "SQLite AppStore product and explicit 7 USD wholesale price row, followed by fresh AppStore initialization.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-PRICE-070",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "A selected CSV containing a known supplier and cost creates one supplier-product price with the supplied amount, LBP currency, SKU, minimum quantity, lead days and notes.",
+      "independentExpectedBehavior": "Valid supplier price CSV rows preserve the provided supplier, amount and optional metadata in the resulting product supplier-price entry.",
+      "fixtureSetup": "SQLite AppStore, known supplier and product editor CSV picker supplying one valid row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-071",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "A direct SQLite query reads the persisted cost, currency, SKU, min order, lead days and notes fields matching the imported row.",
+      "independentExpectedBehavior": "Imported supplier-price metadata is durably written to the supplier-product-price table.",
+      "fixtureSetup": "Product editor import and save followed by a direct SELECT of the matching supplier/product row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-072",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "The commerce supplier-price comparison for the saved product returns the imported 12.5 LBP amount.",
+      "independentExpectedBehavior": "A supplier price imported through catalog product editing is visible to commerce purchase comparison.",
+      "fixtureSetup": "Same imported row queried through AppStore commerce supplierPriceComparisonForProduct.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1469,23 +1502,11 @@
     },
     {
       "functionId": "PRD-025",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PRD-025",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PRD-025",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "cross_module"
     },
     {
       "functionId": "PRD-025",
