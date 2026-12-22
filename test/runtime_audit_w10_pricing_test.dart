@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +7,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/core/services/price_list_pdf_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -684,5 +687,49 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('W10-OVERRIDE-SALE • '
         '${formatUsdReferenceAmount(10, store.runtime.profile)}'), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-PRICE-062 covers quick-grid write;
+  // AUD-T01C-W10-PRICE-063 covers physical persistence;
+  // AUD-T01C-W10-PRICE-064 covers sale reuse;
+  // AUD-T01C-W10-PRICE-065 covers short-name boundary.
+  testWidgets('adding a product to quick products stores it for the sales grid',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final nameField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText?.startsWith(tr.text('product_name')) == true);
+    await tester.ensureVisible(nameField);
+    await tester.enterText(nameField, 'W10 Quick Product');
+    await tester.tap(find.text(tr.text('generate_barcode')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final quickToggle = find.widgetWithText(
+      SwitchListTile, tr.text('add_to_quick_products'));
+    await tester.ensureVisible(quickToggle);
+    await tester.tap(quickToggle);
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final product = store.catalog.products
+        .singleWhere((item) => item.name == 'W10 Quick Product');
+    final rawPages = LocalDatabaseService.getString('sale_quick_product_pages_v1');
+    final pages = jsonDecode(rawPages!) as List<dynamic>;
+    final slots = (pages.single as Map<String, dynamic>)['slots'] as List<dynamic>;
+    expect((slots.first as Map<String, dynamic>)['productId'], product.id);
+    expect((slots.first as Map<String, dynamic>)['shortName'], 'W10 Quick Produ');
+
+    await tester.pumpWidget(_saleHarness(SalesPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W10 Quick Product'), findsWidgets);
   });
 }
