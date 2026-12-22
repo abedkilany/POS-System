@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "41b6f19fedefc6bfcb9b1eb6bcb01353c7f3a850",
+  "latestCommit": "e2e7fab030394d16c6923b2cf1e4fbc746d055c2",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1162,6 +1162,28 @@
       "independentExpectedBehavior": "A user without manufacturing-manage permission cannot open manufacturing order details.",
       "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user; rendered in the localized ManufacturingPage widget test.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-012-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "selected-order print requires selection and cancellation leaves durable records untouched",
+      "assertionEvidence": "The print action is unavailable with no selected orders; after selecting an order it opens print options, and Cancel leaves order movement and sync-event counts unchanged.",
+      "independentExpectedBehavior": "Printing cannot proceed without a selection; canceling print options creates no external-output side effects or durable inventory/sync changes.",
+      "fixtureSetup": "SQLite-backed store with one completed order; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-012-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "selected-order print requires selection and cancellation leaves durable records untouched",
+      "assertionEvidence": "Reads order stock-movement and sync-event counts before and after selecting then canceling print; counts are identical.",
+      "independentExpectedBehavior": "The selected-order print prompt reads order display data but does not write business records when canceled.",
+      "fixtureSetup": "SQLite-backed store with one completed order; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1279,15 +1301,7 @@
     },
     {
       "functionId": "MFG-012",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-012",
       "axis": "permissions"
-    },
-    {
-      "functionId": "MFG-012",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "MFG-013",
