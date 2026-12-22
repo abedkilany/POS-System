@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "33c4faef7160ea8bc06f6987706f7fb7d96fee9d",
+  "latestCommit": "221a4fc7f71a51daef58ef6705b9d0c100d81967",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -479,6 +479,17 @@
       "independentExpectedBehavior": "A user without the report-view permission cannot read the operational summary through the Reports page.",
       "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply a session permission set copied from all permissions minus reports.view; mount localized ReportsPage.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT003-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT003-PERM accounting report page denies an unauthorized reader",
+      "assertionEvidence": "Renders AccountingPage after removing accounting.view from the authenticated session; asserts the localized access-denied message and absence of the balance-sheet view.",
+      "independentExpectedBehavior": "A session without accounting-view permission cannot open the accounting page or its balance-sheet report.",
+      "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply all permissions except accounting.view; mount localized AccountingPage.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -561,10 +572,6 @@
     {
       "functionId": "RPT-003",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-003",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-005",
