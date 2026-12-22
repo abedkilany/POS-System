@@ -1,0 +1,973 @@
+{
+  "workerId": "W02",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "2f7debb6fde4627587c7ee7d8783b045e32dcccb",
+  "exactAssignedPairs": [
+    {
+      "functionId": "PUR-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "PUR-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-001",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase draft rejects invalid line sets without writing a document",
+      "assertionEvidence": "Empty and unknown-product lines raise ArgumentError.",
+      "independentExpectedBehavior": "The draft creation boundary rejects an empty line set and nonexistent product.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-002",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase draft rejects invalid line sets without writing a document",
+      "assertionEvidence": "Both invalid create attempts leave purchase row count unchanged, stock zero and no journal rows.",
+      "independentExpectedBehavior": "Input rejection occurs before any purchase, inventory or ledger state is committed.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-003",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A user with purchase-view only is denied createPurchase and no additional purchase row appears.",
+      "independentExpectedBehavior": "A view-only session cannot create a purchase draft.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-004",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "Three units at 7 each yield subtotal 21 and paid amount 5 in the returned purchase and durable SQL row.",
+      "independentExpectedBehavior": "Line extension is independently calculated as 3\u00d77=21; entered payment remains 5.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-005",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "A stale expected version is rejected and the durable item count stays one.",
+      "independentExpectedBehavior": "Rejecting a stale update leaves the newer draft values intact.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-006",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent purchase creation reserves unique identities and receipts",
+      "assertionEvidence": "Two concurrent received purchases have distinct IDs and numbers, four units in stock and two purchase journals.",
+      "independentExpectedBehavior": "Two separate two-unit receipts represent four units and two distinct documents.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-007",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A purchase-view-only user cannot receive the previously stored draft; stock remains zero.",
+      "independentExpectedBehavior": "Receiving stock requires purchase management permission.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-008",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "Second cancel call leaves stock at 0 and posted journal row count unchanged.",
+      "independentExpectedBehavior": "Replaying the same cancellation must not apply a second stock or ledger reversal.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-009",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Reducing edited total below its 10 already allocated payment throws StateError and persisted quantity remains 5.",
+      "independentExpectedBehavior": "A received invoice cannot be reduced to a 6 total while 10 is already paid.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-010",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Rejected reduction leaves five-unit item, paid amount 10 and stock 5 unchanged.",
+      "independentExpectedBehavior": "Rejected edit must leave purchase, payment and stock state unchanged.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
