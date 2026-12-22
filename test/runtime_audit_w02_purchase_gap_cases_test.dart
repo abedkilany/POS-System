@@ -135,6 +135,20 @@ void main() {
       store.commerce.receivePurchase(persistedDraft.id),
       throwsStateError,
     );
+    await expectLater(
+      store.commerce.updatePurchaseDraft(
+        purchaseId: persistedDraft.id,
+        expectedVersion: persistedDraft.version,
+        supplierId: _supplierId,
+        supplierName: 'Denied edit',
+        items: _twoUnits,
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.deleteDraftPurchase(persistedDraft.id),
+      throwsStateError,
+    );
     expect(await _rowCount('purchases', '1 = 1', const []), 1);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
@@ -231,6 +245,93 @@ void main() {
       throwsStateError,
     );
     expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
+  });
+
+  test('deleting a received invoice is rejected without changing stock or row',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final db = SqliteMigrationManager.database!;
+    final before = await db.customSelect(
+      'SELECT status, deleted_at, version FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+
+    await expectLater(
+      store.commerce.deleteDraftPurchase(purchase.id),
+      throwsStateError,
+    );
+
+    final after = await db.customSelect(
+      'SELECT status, deleted_at, version FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(after.read<String>('status'), before.read<String>('status'));
+    expect(after.read<String>('deleted_at'), before.read<String>('deleted_at'));
+    expect(after.read<int>('version'), before.read<int>('version'));
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+  });
+
+  test('failed purchase cancellation rolls back ledger and physical reversal',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final db = SqliteMigrationManager.database!;
+    final beforeStatus = await db.customSelect(
+      'SELECT status, reversal_applied FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final beforeJournalCount = await _rowCount(
+      'journal_entries',
+      "reference_id = ? AND status = 'posted' AND deleted_at = ''",
+      <Object>[purchase.id],
+    );
+    await db.customStatement('''
+      CREATE TEMP TRIGGER audit_w02_cancel_failure
+      BEFORE INSERT ON journal_entries
+      BEGIN SELECT RAISE(ABORT, 'W02 injected cancellation failure'); END
+    ''');
+    try {
+      await expectLater(
+        store.commerce.cancelPurchase(purchase.id, reason: 'injected failure'),
+        throwsA(anything),
+      );
+    } finally {
+      await db.customStatement(
+        'DROP TRIGGER IF EXISTS audit_w02_cancel_failure',
+      );
+    }
+
+    final afterStatus = await db.customSelect(
+      'SELECT status, reversal_applied FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(afterStatus.read<String>('status'), beforeStatus.read<String>('status'));
+    expect(afterStatus.read<int>('reversal_applied'),
+        beforeStatus.read<int>('reversal_applied'));
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_id = ? AND status = 'posted' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      beforeJournalCount,
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
   });
 
   test('concurrent receipt of one draft posts its stock and journal once',
