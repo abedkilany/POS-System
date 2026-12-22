@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3c4dba0",
+  "latestCommit": "80e95fd",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1052,6 +1052,141 @@
       "independentExpectedBehavior": "One immutable Posted expense ID/amount/status supplied to two independent PDF builder calls.",
       "fixtureSetup": "One immutable Posted expense ID/amount/status supplied to two independent PDF builder calls.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-056",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-056] posted expense edit permission denial preserves original document and journal",
+      "assertionEvidence": "Actor denied expenses.manage attempts posted edit; assert StateError, original Posted amount/version and one original journal remain.",
+      "independentExpectedBehavior": "Post 80.00 credit expense, deny active user expenses.manage, then request edit to 95.00.",
+      "fixtureSetup": "Post 80.00 credit expense, deny active user expenses.manage, then request edit to 95.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-057",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-057] cancellation permission denial leaves posted expense and journal intact",
+      "assertionEvidence": "Actor denied both expenses.manage and expenses.cancel attempts cancellation; assert Posted status and original journal remain.",
+      "independentExpectedBehavior": "Post one 80.00 credit expense, then deny both permissions on active user before cancellation attempt.",
+      "fixtureSetup": "Post one 80.00 credit expense, then deny both permissions on active user before cancellation attempt.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-058",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-058] concurrent posted cancellations retain one inverse journal",
+      "assertionEvidence": "Two overlapping cancellation calls leave Cancelled state and exactly one posted inverse linked to the original journal.",
+      "independentExpectedBehavior": "One posted 80.00 credit expense receives two concurrent cancel requests.",
+      "fixtureSetup": "One posted 80.00 credit expense receives two concurrent cancel requests.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-059",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-059] posted cancellation publishes its local expense sync event",
+      "assertionEvidence": "After real cancellation, assert expense/cancel in the local sync stream and persisted Cancelled status.",
+      "independentExpectedBehavior": "One posted credit expense is cancelled through AppStore with a nonempty reason.",
+      "fixtureSetup": "One posted credit expense is cancelled through AppStore with a nonempty reason.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W05-060",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-060] cancelling a posted credit expense writes an equal and opposite journal",
+      "assertionEvidence": "Independently assert reversal journal debit total 80 and credit total 80 for an original 80.00 credit expense.",
+      "independentExpectedBehavior": "Original posted expense amount 80.00; expected reversal must exactly balance and negate its financial entry.",
+      "fixtureSetup": "Original posted expense amount 80.00; expected reversal must exactly balance and negate its financial entry.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-061",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-061] posted expense edit publishes the dedicated posted edit sync operation",
+      "assertionEvidence": "After actual posted edit, assert the local stream contains posted_edit for the expense and persisted version 2 amount 95.",
+      "independentExpectedBehavior": "80.00 posted credit expense edited to 95.00; inspect same-ID local sync record and persisted row.",
+      "fixtureSetup": "80.00 posted credit expense edited to 95.00; inspect same-ID local sync record and persisted row.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W05-062",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-062] failed draft edit keeps the persisted prior amount unchanged",
+      "assertionEvidence": "Trigger aborts draft UPDATE; assert stored Draft remains at its original amount 80.",
+      "independentExpectedBehavior": "Existing 80.00 Draft, attempted 95.00 update, SQLite trigger rejects update.",
+      "fixtureSetup": "Existing 80.00 Draft, attempted 95.00 update, SQLite trigger rejects update.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W05-063",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-063] failed draft deletion leaves original row active and no delete sync event",
+      "assertionEvidence": "Trigger aborts draft tombstone update; assert row remains active Draft and no delete sync event was emitted.",
+      "independentExpectedBehavior": "One draft delete blocked by deterministic SQLite BEFORE UPDATE trigger on the expense row.",
+      "fixtureSetup": "One draft delete blocked by deterministic SQLite BEFORE UPDATE trigger on the expense row.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-064",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-064] deleting a draft records its local sync operation without financial reversal",
+      "assertionEvidence": "Actual delete emits local delete operation while journal and cash ledger remain empty for the draft.",
+      "independentExpectedBehavior": "One 80.00 draft is deleted through AppStore and its sync stream and financial tables are read.",
+      "fixtureSetup": "One 80.00 draft is deleted through AppStore and its sync stream and financial tables are read.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "remainingPairs": [
@@ -1067,11 +1202,6 @@
     },
     {
       "functionId": "EXP-002",
-      "axis": "failure_atomicity",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-002",
       "axis": "permissions",
       "reason": "Open: editing a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
@@ -1082,11 +1212,6 @@
     },
     {
       "functionId": "EXP-003",
-      "axis": "failure_atomicity",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-003",
       "axis": "restart",
       "reason": "Open: deleting a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
@@ -1094,11 +1219,6 @@
       "functionId": "EXP-003",
       "axis": "reversal",
       "reason": "Open: deleting a draft expense has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-003",
-      "axis": "sync",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
@@ -1112,43 +1232,13 @@
     },
     {
       "functionId": "EXP-006",
-      "axis": "permissions",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
       "axis": "restart",
       "reason": "Open: editing a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "sync",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-007",
-      "axis": "calculation",
-      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-007",
-      "axis": "concurrency",
-      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-007",
-      "axis": "permissions",
-      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "restart",
       "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-007",
-      "axis": "sync",
-      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
