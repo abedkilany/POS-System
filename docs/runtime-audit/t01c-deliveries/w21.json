@@ -2,7 +2,7 @@
   "workerId": "W21",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e7641ed15a3262239ca29f13daac12c7b41165e2",
+  "latestCommit": "9832651eddf4df667efa25adabf7d7cd0b6a30ac",
   "exactAssignedPairs": [
     {
       "functionId": "AUX-005",
@@ -504,11 +504,11 @@
     {
       "functionId": "AUX-006",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W21-HISTORY-SIGNED-OUT-DENIAL",
+      "caseId": "AUD-T01C-W21-HISTORY-SAME-STORE-USER-SCOPE",
       "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
-      "testDeclaration": "history refuses list and reopen after the active user signs out",
-      "assertionEvidence": "The stored conversation cannot be listed or opened after session logout.",
-      "independentExpectedBehavior": "Assistant history must remain behind an authenticated-user boundary.",
+      "testDeclaration": "history rows stay isolated across users and store identities",
+      "assertionEvidence": "A second signed-in AppStore with the same store identity but a distinct user cannot list or load the first user conversation; its own new exchange does not appear in the original user listing.",
+      "independentExpectedBehavior": "Conversation history must be scoped to the currently signed-in user even when store identity is shared.",
       "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
       "relatedRiskIds": []
     },
@@ -592,11 +592,11 @@
     {
       "functionId": "AUX-046",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-PERMISSION",
+      "caseId": "AUD-T01C-W21-HISTORY-CROSS-STORE-SCOPE",
       "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
-      "testDeclaration": "history refuses list and reopen after the active user signs out",
-      "assertionEvidence": "Logout is followed by rejected history-list and history-load calls.",
-      "independentExpectedBehavior": "Conversation reload requires the active user authentication scope.",
+      "testDeclaration": "history rows stay isolated across users and store identities",
+      "assertionEvidence": "A signed-in AppStore with a distinct store identity cannot list or load a conversation created by the original store/user, while the original session can still read its own history.",
+      "independentExpectedBehavior": "Reopening a saved conversation must enforce the current store identity as part of access scope.",
       "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
       "relatedRiskIds": []
     },
@@ -661,7 +661,7 @@
       "caseId": "AUD-T01C-W21-HISTORY-DELETE-PERSIST",
       "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
       "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
-      "assertionEvidence": "Subsequent list/load queries return no rows for the deleted conversation.",
+      "assertionEvidence": "After deleteConversation, direct SQL counts zero turns for the deleted conversation, and subsequent list/load queries return no rows.",
       "independentExpectedBehavior": "Delete must be reflected by subsequent storage reads.",
       "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
       "relatedRiskIds": []
@@ -1114,10 +1114,9 @@
     }
   ],
   "potentialDefects": [
-    "The provider preference durability test routes the real SharedPreferences service through a test platform adapter backed by an isolated SQLite file; the platform-specific SharedPreferences implementation itself is outside this test.",
+    "Provider preference durability is verified through a test SharedPreferences platform adapter backed by an isolated SQLite file; production platform-specific storage behavior is outside this fixture.",
     "The retry rollback case remains NOT_RUN; source review suggests retryExchange updates the turn before touching its conversation, so injected later failure may expose partial state. No runtime failure is claimed.",
-    "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases.",
-    "Store-to-store and user-to-user history isolation beyond the signed-out denial case remains unverified."
+    "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
