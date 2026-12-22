@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c61f8406a5d14c4f315ecbaff9fef28dfe628944",
+  "latestCommit": "38ee85ed41d29a771b00fa02965062d74450f4bc",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1449,6 +1449,17 @@
       "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
       "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-AUX-074-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "foundation initialization recovers after an aborted default account seed",
+      "assertionEvidence": "a SQLite trigger aborts insertion of the first seeded account; the failed attempt leaves zero account/default-setting/payment-account rows; after removing the trigger, a repeated foundation initialization persists seeded chart, settings, and payment accounts",
+      "independentExpectedBehavior": "a failed first seed does not leave partial accounting defaults, and a subsequent successful initialization creates a complete default set",
+      "fixtureSetup": "Fresh NativeDatabase.memory preloaded with an account table and an SQLite BEFORE INSERT trigger that aborts only the first default account; call actual initializeFoundation, inspect SQL rows, remove trigger, and retry.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1476,11 +1487,6 @@
       "functionId": "ACC-022",
       "axis": "sync",
       "reason": "No behavioral snapshot assertion includes the created accounting branch; only cash/accounting tables are covered by the new sync fixture."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "failure_atomicity",
-      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "AUX-074",
