@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d982ae04c338281f80025ea317148cc128b3e343",
+  "latestCommit": "f66c682991274012479fd95b8d7156afd9e34879",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1219,6 +1219,28 @@
       "independentExpectedBehavior": "A removed transient line can be independently re-added to restore the intended purchase form contents.",
       "fixtureSetup": "Purchase dialog with a catalog-backed line; remove the line, re-add the product, then save and inspect the single persisted item and stock.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-075",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase history denies a user without view permission",
+      "assertionEvidence": "An authenticated role without purchases.view sees the purchase-record access denial and no source purchase number.",
+      "independentExpectedBehavior": "Purchase history/detail data is not visible without the purchase-view permission.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft and a logged-in role with no purchase-view permission; pump PurchasesPage and inspect access-denied text and visible purchase rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-076",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "empty purchase history handles a missing result set",
+      "assertionEvidence": "A purchase history query with zero records renders the localized empty-state label and leaves SQLite purchase count at zero.",
+      "independentExpectedBehavior": "An empty history result is handled as an empty state without a missing-record crash or fabricated row.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with supplier fixture and no purchases; pump PurchasesPage and inspect empty-state UI and durable purchase count.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1281,14 +1303,6 @@
     {
       "functionId": "PUR-012",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-013",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-013",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-014",
