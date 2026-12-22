@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "13540052a6ac57266002f296949af42d05b33a7e",
+  "latestCommit": "f28d7e4167107df473fb53095bb3b79e956b5009",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1673,6 +1673,18 @@
       "fixtureSetup": "One held cart is created through SalesPage; its actual dialog delete callback is invoked twice and persisted local storage is read after flush.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-018-0049-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0049 racing held-cart deletions preserve both removals'",
+      "assertionEvidence": "Two distinct held-cart delete callbacks are fired without awaiting either; both names disappear and persisted held-cart storage is `[]` after writes flush.",
+      "independentExpectedBehavior": "Concurrent deletion of distinct held carts must not lose either deletion or leave stale rows.",
+      "fixtureSetup": "Two held carts are created in SalesPage and both visible delete callbacks are invoked back-to-back before awaiting persistence.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1730,10 +1742,6 @@
     },
     {
       "functionId": "SAL-018",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SAL-018",
       "axis": "failure_atomicity"
     },
     {
@@ -1748,8 +1756,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 100,
-  "remainingPairCount": 17,
+  "writtenPairCount": 101,
+  "remainingPairCount": 16,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
