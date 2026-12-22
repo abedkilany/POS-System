@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cb2b157fb39922cd0ac54ff309903d6c33b20192",
+  "latestCommit": "0a523765e9e5f4ac5ccd57557337fdd543928646",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1553,6 +1553,28 @@
       "independentExpectedBehavior": "Unsupported platforms provide clear scanner-unavailable feedback instead of attempting camera access.",
       "fixtureSetup": "ProductsPage editor with the widget binding target platform overridden to Linux.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-081",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "After creating and removing supplier A price, a fresh AppStore initialization still resolves supplier B price at 4.",
+      "independentExpectedBehavior": "Unrelated supplier-price rows remain available after application store reload.",
+      "fixtureSetup": "Two supplier prices for one product, one deleted, followed by a fresh AppStore initialization.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-082",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Deleting the same supplier price a second time leaves it absent and the other supplier price still present at 4.",
+      "independentExpectedBehavior": "Repeating deletion of an already removed supplier-price row does not recreate or disturb other rows.",
+      "fixtureSetup": "SQLite product with two supplier prices; one price is deleted twice.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1682,10 +1704,6 @@
     },
     {
       "functionId": "PRD-020",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PRD-020",
       "axis": "retry_idempotency"
     },
     {
@@ -1699,10 +1717,6 @@
     {
       "functionId": "PRD-021",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "PRD-024",
