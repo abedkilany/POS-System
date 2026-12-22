@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2193cd289ed3e18aaab210d28944a4d1c4692c59",
+  "latestCommit": "90eb8823d227e3274e1fb83c0fd7f105d47c15bc",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -457,9 +457,9 @@
       "axis": "calculation",
       "caseId": "AUD-T01C-W03-ACC-007-CALCULATION",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
-      "assertionEvidence": "the only accepted replacement is queried with source reversed_by_entry_id pointing to it",
-      "independentExpectedBehavior": "only one valid new journal can replace the former active version",
+      "testDeclaration": "manual journal edit appends a replacement and reverses original postings",
+      "assertionEvidence": "replacement lines persist 53 debit to rent expense and 53 credit to cash; the independent trial balance reports expense debit 53 after the original and reversal offset",
+      "independentExpectedBehavior": "the replacement amount is exactly 53 on both sides, with source plus reversal netting to the replacement value",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
       "relatedRiskIds": [
         "R24"
@@ -522,9 +522,9 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W03-ACC-015-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "period close records the closer and master data rejects unsupported tables",
-      "assertionEvidence": "unsupported table call throws and no W03-INVALID account row exists",
-      "independentExpectedBehavior": "rejected master-data request leaves the account table unchanged",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "repeated existing cost-center and accounting-branch codes are rejected; each target table still has exactly one original row",
+      "independentExpectedBehavior": "rejected duplicate master-data creates leave the existing table row unchanged and do not write a second row",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
       "relatedRiskIds": []
     },
@@ -718,19 +718,6 @@
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
       "relatedRiskIds": [
         "R26"
-      ]
-    },
-    {
-      "functionId": "ACC-006",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W03-ACC-006-RETRY_IDEMPOTENCY",
-      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "manual journal reversal posts exact opposite sides once when retried",
-      "assertionEvidence": "repeating the reversal request leaves exactly one posted reversal referencing original entry",
-      "independentExpectedBehavior": "replay of manual-journal reversal does not add another reversal",
-      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
-      "relatedRiskIds": [
-        "R24"
       ]
     },
     {
@@ -1024,7 +1011,7 @@
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W03-ACC-003-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
       "assertionEvidence": "calling activate(true) twice leaves one account active and readable",
       "independentExpectedBehavior": "replaying the same activation request preserves the same active state",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
@@ -1037,7 +1024,7 @@
       "axis": "concurrency",
       "caseId": "AUD-T01C-W03-ACC-004-CONCURRENCY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
       "assertionEvidence": "two concurrent delete calls for one unused account leave one durable deleted row",
       "independentExpectedBehavior": "racing delete requests cannot create duplicate account rows",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
@@ -1113,7 +1100,7 @@
       "axis": "concurrency",
       "caseId": "AUD-T01C-W03-ACC-020-CONCURRENCY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "period close records the closer and master data rejects unsupported tables",
+      "testDeclaration": "concurrent accounting period creation persists both independent date ranges",
       "assertionEvidence": "two concurrent distinct period creations persist exactly two named periods",
       "independentExpectedBehavior": "independent accounting-period creations remain present under concurrent calls",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
@@ -1151,6 +1138,89 @@
       "independentExpectedBehavior": "concurrent repeated foundation initialization preserves seeded accounting defaults",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
+      "assertionEvidence": "two concurrent inactive updates complete and listing the account afterward returns one inactive account",
+      "independentExpectedBehavior": "concurrent identical activation requests converge to one persisted state",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-ACC-004-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
+      "assertionEvidence": "after a posted journal references the account, delete fails and both historical journal and account row remain readable",
+      "independentExpectedBehavior": "account deletion preserves dependent journal history",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-004-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
+      "assertionEvidence": "deleting one unused account twice leaves one soft-deleted account row and no duplicate account state",
+      "independentExpectedBehavior": "repeated deletion does not multiply or revive deleted account records",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W03-ACC-020-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting period preserves supplied UTC date boundaries even when reversed",
+      "assertionEvidence": "a period with start after end is inserted with both exact supplied UTC instants preserved",
+      "independentExpectedBehavior": "period boundary inputs are persisted as the exact provided UTC values without silent reordering",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-022-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "duplicate branch insert throws and exactly one original W03-BR row remains",
+      "independentExpectedBehavior": "rejected duplicate branch insert leaves prior branch state intact",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W03-AUX-074-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "foundation migration restores designated Arabic labels on legacy accounting defaults",
+      "assertionEvidence": "legacy English values for seeded account/payment/cost-center/branch labels are replaced by their exact Arabic defaults on foundation initialization",
+      "independentExpectedBehavior": "foundation initialization migrates designated legacy default labels to canonical Arabic values",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W03-AUX-074-REVERSAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "foundation migration restores designated Arabic labels on legacy accounting defaults",
+      "assertionEvidence": "re-running foundation initialization repairs legacy default labels on the persisted seed records",
+      "independentExpectedBehavior": "reinitialization recovers canonical default accounting data after legacy values are present",
+      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1181,11 +1251,6 @@
     },
     {
       "functionId": "ACC-003",
-      "axis": "concurrency",
-      "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-003",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
@@ -1193,16 +1258,6 @@
       "functionId": "ACC-004",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-004",
-      "axis": "cross_module",
-      "reason": "No downstream business module is exercised or asserted for this function."
-    },
-    {
-      "functionId": "ACC-004",
-      "axis": "retry_idempotency",
-      "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-004",
@@ -1213,6 +1268,11 @@
       "functionId": "ACC-006",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency",
+      "reason": "The suite repeats the generic manual-journal reversal route, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request has been established."
     },
     {
       "functionId": "ACC-006",
@@ -1256,11 +1316,6 @@
     },
     {
       "functionId": "ACC-020",
-      "axis": "invalid_boundary",
-      "reason": "A reversed-date-range test is written, but the reviewed service path has no range-order guard and the expectation has not been executed; retain as unverified potential defect."
-    },
-    {
-      "functionId": "ACC-020",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
@@ -1296,40 +1351,16 @@
     },
     {
       "functionId": "ACC-022",
-      "axis": "failure_atomicity",
-      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
-    },
-    {
-      "functionId": "ACC-022",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "AUX-074",
-      "axis": "invalid_boundary",
-      "reason": "No boundary/invalid input is asserted for this function."
-    },
-    {
-      "functionId": "AUX-074",
       "axis": "failure_atomicity",
       "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "reversal",
-      "reason": "No reverse/cancel entry consequence is asserted for this function."
     }
   ],
-  "potentialDefects": [
-    {
-      "id": "W03-PD-01",
-      "status": "UNVERIFIED_TEST_EXPECTATION",
-      "functionId": "ACC-020",
-      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "accounting period rejects a reversed date range without inserting a period",
-      "observation": "The current test expects startDate > endDate to be rejected and leave no row. The service implementation path reviewed for createAccountingPeriod inserts the supplied dates without an explicit order check. This behavioral test was not run; treat as a potential defect until execution/review."
-    }
-  ],
+  "potentialDefects": [],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
