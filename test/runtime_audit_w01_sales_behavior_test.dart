@@ -1912,3 +1912,33 @@ void main() {
     expect(await _businessSnapshot().then((snapshot) => snapshot['sales']), isEmpty);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0046 removing the last draft line stays empty after restart',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('items: 0'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    await tester.pumpWidget(_salesHost(reopened));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('items: 0'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNothing);
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 10);
+    expect(await _businessSnapshot().then((snapshot) => snapshot['sales']), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
