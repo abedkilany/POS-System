@@ -18,7 +18,7 @@ The eight branches and worktrees were created from the preparation HEAD; all eig
 | W10 | `audit/t01c/m02/w10` | 134 | partially accepted/integrated: 87 claims, 47 remaining; execution NOT_RUN |
 | W11 | `audit/t01c/m02/w11` | 86 | partial delivery pushed; 29 claims and 58 remaining in committed metadata; review found one out-of-assignment claim INV-008/physical_reads_writes, correction pending |
 | W12 | `audit/t01c/m02/w12` | 121 | partial batch accepted: 73 claims, 48 remaining |
-| W13 | `audit/t01c/m02/w13` | 102 | launched; branch pushed |
+| W13 | `audit/t01c/m02/w13` | 102 | partial batch accepted: 36 claims, 66 remaining |
 | W14 | `audit/t01c/m02/w14` | 75 | queued; branch pushed |
 | W15 | `audit/t01c/m02/w15` | 80 | queued; branch pushed |
 | W16 | `audit/t01c/m02/w16` | 107 | queued; branch pushed |
