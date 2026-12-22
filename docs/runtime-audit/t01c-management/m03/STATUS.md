@@ -18,11 +18,11 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Partial delivery accepted: 8 claims, 87 remaining |
+| W17 | 95 | 8 claims accepted; latest 8-claim Drive batch returned for ownership remapping |
 | W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
 | W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
 | W20 | 120 | Partial delivery accepted: 16 claims, 104 remaining |
-| W21 | 110 | Partial delivery accepted: 26 claims, 84 remaining |
+| W21 | 110 | Partial delivery accepted: 28 claims, 82 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
 | W24 | 108 | Dispatched in next available slot |
@@ -52,6 +52,7 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W22 remains accepted at 2/85, merged at `5aad0f0`.
 - W23 partial handoff accepted after reviewing real SQLite-backed audit-chain verification and repeat-read-only behavior. Claims: 2/61; 59 remain. Test commit `82ed5ec`; delivery commit `e9e31f6`; merged at `412b2b0` and pushed both branches.
 - W21's first handoff recorded 29/110 claims. Manager review returned the in-memory provider-settings physical-write claims and the retry test's failure-atomicity claim. The worker removed those three unsupported claims and supplied a valid 26/110 partition; static review accepted it. Test commit `4cfbc72`; corrected delivery commit `ddffde9`; merged at `5bf85d3`.
+- W21 added a concurrency retry case against the same SQLite exchange and an injected trigger failure in conversation-touch persistence. The test asserts the failed exchange remains unchanged, supporting retry concurrency and failure atomicity. Claims now 28/110; 82 remain. Test commit `3e762e0`; delivery commit `5fc2f84`; merged at `f5a3c68`.
 - W24 is active.
 
-Accepted partial delivery total: 61 exact pairs across W17–W23. M03 still has 702 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 63 exact pairs across W17–W23. M03 still has 700 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
