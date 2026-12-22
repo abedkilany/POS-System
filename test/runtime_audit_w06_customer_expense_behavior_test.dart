@@ -177,6 +177,27 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W06-CUS001-RESTART customer create survives a fresh AppStore restart',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-restart-create', 'W06 Restart Customer'),
+      );
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+
+      store = AppStore();
+      await store.runtime.initialize();
+
+      expect(await _customerRows("WHERE id = 'w06-restart-create' AND deleted_at = ''"), 1);
+      final reopened = store.commerce.customers.singleWhere(
+        (item) => item.id == 'w06-restart-create',
+      );
+      expect(reopened.name, 'W06 Restart Customer');
+      expect(reopened.phone, '555-w06-restart-create');
+    },
+  );
+
+  test(
     'AUD-T01C-W06-CUS002-SYNC customer edit persists normalized values and one update event',
     () async {
       await store.commerce.addOrUpdateCustomer(
