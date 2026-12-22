@@ -1079,27 +1079,27 @@
   "potentialDefects": [
     {
       "functionId": "SET-009",
-      "evidence": "No isolated behavior seam is available for concurrent same-device identity updates."
+      "evidence": "Concurrent rename writes are now behaviorally asserted; cross_module remains open because a device-name change has no separate external device-registration/transport harness in this package."
+    },
+    {
+      "functionId": "SET-012/SET-014/SET-015",
+      "evidence": "Profile update assigns in-memory state and records a sync mutation before awaiting the durable store write. Write-stage failure injection for store_profile_v5 is feasible but not yet covered; same-value updates append duplicate store_profile sync changes and there is no request-key replay contract."
+    },
+    {
+      "functionId": "SET-010/SET-011/SET-013/SET-018/SET-019",
+      "evidence": "Settings and shortcut preference tests currently read through new model/runtime loads over the same process storage; a fresh process/database startup boundary is not exposed by the SQLite-in-memory test fixture, so restart axes remain unclaimed."
     },
     {
       "functionId": "SET-016/SET-017",
-      "evidence": "AccountingService drawer link/unlink writes SQLite and calls its mutation listener but has no observed device-sync event or authorization parameter; the expected sync and permission behavior needs a specified application contract."
-    },
-    {
-      "functionId": "SET-010/SET-011/SET-012/SET-018/SET-019/SET-021",
-      "evidence": "Language/theme/printer/sound/shortcut UI permission, retry and concurrent behavior is not covered by the current behavior cases; hardware audio/printer execution has no deterministic injected output seam in the inspected UI/service."
-    },
-    {
-      "functionId": "SET-009/SET-014/SET-015/SET-016/SET-017",
-      "evidence": "No deterministic write-stage failure injection has been established in the available settings or accounting APIs; failure_atomicity remains unclaimed. The SET-016 link path changes updated_at on replay, so idempotency is limited to final association state."
-    },
-    {
-      "functionId": "SET-014/SET-015",
-      "evidence": "A same-value store-profile retry emits another store_profile sync change. No stable request key or deduplication contract is exposed for these setting mutations."
+      "evidence": "Link/unlink write-failure rollback is now injected and asserted. Sync remains pending: AccountingService only calls its mutation listener; the application root installs that listener to capture accounting deltas, so the owned worker test must exercise the production-equivalent listener wiring."
     },
     {
       "functionId": "SET-018",
-      "evidence": "BarcodeFeedbackService.saveSettings writes sound, vibration and volume as three sequential LocalDatabaseService.setString calls without a transaction. A write failure at the second/third key can leave a mixed preference state; no current atomic batch write API is exposed."
+      "evidence": "BarcodeFeedbackService.saveSettings writes sound, vibration and volume as three sequential LocalDatabaseService.setString calls without a transaction. A failure at the second/third key can leave a mixed preference state; no atomic batch write API is exposed."
+    },
+    {
+      "functionId": "SET-021",
+      "evidence": "The forced feedback UI path is behaviorally covered with sound disabled. Concurrency of actual audio playback and cross-module output semantics lack a deterministic injected audio/haptic result seam."
     }
   ],
   "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
