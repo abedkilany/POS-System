@@ -1002,3 +1002,63 @@ void main() {
     );
   });
 }
+
+  // AUD-T01C-W13-MFG-009-NORMAL
+  // AUD-T01C-W13-MFG-009-CALCULATION
+  // AUD-T01C-W13-MFG-009-CROSS_MODULE
+  // AUD-T01C-W13-MFG-009-SYNC
+  test('editing a completed order replaces its posted production with the requested quantity',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 edit raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 edit finished');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 20,
+      reason: 'Known starting inventory for completed-order edit',
+    );
+    final bom = await _makeBom(store, outputQuantity: 2, componentQuantity: 3);
+    final original = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 2,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: original.id,
+      actualQuantity: 2,
+    );
+    final edited = await store.inventory.editCompletedManufacturingOrder(
+      orderId: completed.id,
+      expectedVersion: completed.version,
+      bomId: bom.id,
+      quantity: 4,
+      rawMaterialsWarehouseId: raw.id,
+      rawMaterialsWarehouseName: raw.name,
+      finishedGoodsWarehouseId: finished.id,
+      finishedGoodsWarehouseName: finished.name,
+      notes: 'Revised production quantity',
+    );
+
+    // Four finished units are two recipe runs. Each run consumes three raw
+    // units, so 6 × $7 = $42 and the output unit cost is $10.50. Replacing
+    // the original two-unit posting leaves 14 raw and 4 finished units.
+    expect(edited.id, completed.id);
+    expect(edited.status, 'completed');
+    expect(edited.quantity, 4);
+    expect(edited.version, completed.version + 1);
+    expect(edited.totalMaterialCost, 42);
+    expect(edited.actualUnitCost, 10.5);
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 14);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 4);
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+        <Variable<Object>>[Variable<String>(completed.id)],
+      ),
+      1,
+    );
+  });
