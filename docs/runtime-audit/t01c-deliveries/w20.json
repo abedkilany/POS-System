@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5e563f7570cf51e915cabdec3457f657a3c8a84d",
+  "latestCommit": "840246485ab44e635be1a99bb87a6e53c5be2d9a",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1111,6 +1111,21 @@
       "independentExpectedBehavior": "A user without sync.manage cannot create a local Host-transfer request or its sync outbox change.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W20-018",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "client without sync permission preserves approved transfer for an authorized owner",
+      "assertionEvidence": [
+        "A limited Client user without sync.manage cannot activate a matching approved transfer; the Client role, prior Host pointer, approval marker and empty Host-transfer outbox remain unchanged.",
+        "After the authorized owner signs back in, that same approval can be activated once; the Client transitions to Host, consumes the marker and records one HOST_CHANGED event.",
+        "The authorized transition and one HOST_CHANGED event survive reopening the isolated SQLite database."
+      ],
+      "independentExpectedBehavior": "A permission denial must preserve a valid approval for an authorized retry, while the authorized activation performs one durable local Host transition.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1129,10 +1144,6 @@
     {
       "functionId": "SYS-019",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "permissions"
     },
     {
       "functionId": "SYS-023",
@@ -1416,8 +1427,8 @@
     "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The fake request adapter test begins with a locally persisted pending transfer and checks that 503/200 adapter responses do not rewrite local owner fields or outbox IDs.",
+    "Permission tests use isolated local users and roles; a permission-denied activation preserves its locally seeded approval until the owner retries. No external account or service authorization is inferred.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
-    "Permission tests use isolated local users and roles; no external account or service authorization is inferred.",
     "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
     "Device access tests cover local per-device lifecycle state, token rotation, suspend/resume and cursor preservation. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
