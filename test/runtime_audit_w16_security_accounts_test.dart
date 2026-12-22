@@ -30,6 +30,7 @@ void main() {
     tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
     test('AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes', () async {
+      // AUD-T01C-W16-SEC-001-INVALID: reject a repeated setup attempt.
       // AUD-T01C-W16-SEC-001-PHYSICAL: durable user rows remain unchanged.
       // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
       final identityBefore = store.runtime.identity;
@@ -48,6 +49,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
+      // AUD-T01C-W16-SEC-002-INVALID: malformed credentials cannot switch sessions.
       final activeBefore = store.security.activeUser?.id;
       expect(await store.security.login('missing_user', 'bad-password'), isFalse);
       expect(await store.security.login('owner', 'bad-password'), isFalse);
@@ -55,6 +57,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-002 remembered login persists normalized credentials', () async {
+      // AUD-T01C-W16-SEC-002-CROSS: account authentication updates session/user state.
       // AUD-T01C-W16-SEC-002-PHYSICAL: the SQLite row is read after login.
       await store.security.logout();
       expect(await store.security.login(' OWNER ', 'OwnerPass123', remember: true), isTrue);
@@ -69,6 +72,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-003 logout clears active session', () async {
+      // AUD-T01C-W16-SEC-003-CROSS: local auth and security account remain consistent.
       expect(store.security.activeUser, isNotNull);
       await store.security.logout();
       expect(store.security.activeUser, isNull);
@@ -76,6 +80,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-004 invalid and duplicate user writes are rejected atomically', () async {
+      // AUD-T01C-W16-SEC-004-INVALID: invalid/duplicate request makes no account rows.
       // AUD-T01C-W16-SEC-004-ATOMIC: both memory and SQLite remain unchanged.
       final before = store.security.users.length;
       await _authorize(store, SensitiveAction.usersManage);
@@ -98,6 +103,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-004 repeat user upsert has one durable identity', () async {
+      // AUD-T01C-W16-SEC-004-RETRY: replay is keyed to the same stable user ID.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(
         id: 'w16-idempotent-user',
@@ -181,6 +187,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
+      // AUD-T01C-W16-SEC-005-CROSS: security domain and SQLite record converge.
       // AUD-T01C-W16-SEC-005-PHYSICAL: verify through the durable SQLite store.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-edit-user', fullName: 'Before', username: 'w16_before', passwordHash: '', roleId: 'admin');
@@ -193,6 +200,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-006 deleting a user removes the database row', () async {
+      // AUD-T01C-W16-SEC-006-PHYSICAL: the target row is removed from SQLite.
       // AUD-T01C-W16-SEC-006-CROSS: cached and durable account state agree.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-delete-user', fullName: 'Delete Me', username: 'w16_delete', passwordHash: '', roleId: 'admin');
@@ -204,6 +212,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-007 and SEC-008 role permissions are normalized on create and edit', () async {
+      // AUD-T01C-W16-SEC-007-PHYSICAL: created role fields are read from SQLite.
       await _authorize(store, SensitiveAction.rolesManage);
       const role = UserRole(id: 'w16-role', name: '  Clerk ', permissions: {AppPermission.salesView, 'not.a.permission'});
       await store.security.addOrUpdateRole(role);
@@ -217,6 +226,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
+      // AUD-T01C-W16-SEC-009-INVALID: protected delete requests are rejected.
       // AUD-T01C-W16-SEC-009-PHYSICAL: rejected deletion leaves the durable row.
       // AUD-T01C-W16-SEC-009-CROSS: a role referenced by a user cannot be removed.
       await _authorize(store, SensitiveAction.rolesManage);
@@ -274,6 +284,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-010 permission reset rejects invalid targets and accepts valid reset', () async {
+      // AUD-T01C-W16-SEC-010-PERMISSIONS: reset requires the supported owner flow.
       // AUD-T01C-W16-SEC-010-PHYSICAL: the new credential works through login.
       expect(await store.security.applySupportPasswordResetToLocalUser(username: 'missing', newPassword: 'ValidPass123'), isFalse);
       expect(await store.security.applySupportPasswordResetToLocalUser(username: 'owner', newPassword: 'short'), isFalse);
@@ -283,6 +294,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-012 owner password change replaces local credential', () async {
+      // AUD-T01C-W16-SEC-012-PERMISSIONS: sensitive owner-action authorization gates mutation.
       await _authorize(store, SensitiveAction.storeOwnerCredentials);
       await expectLater(
         store.security.applyStoreOwnerCredentials(username: 'new_owner', password: '12345'),
@@ -308,6 +320,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-AUX-080 migration moves legacy tokens to secure storage once', () async {
+      // AUD-T01C-W16-AUX-080-NORMAL: valid cache values migrate and remain readable.
       // AUD-T01C-W16-AUX-080-PHYSICAL: tokens are fetched from secure storage.
       // AUD-T01C-W16-AUX-080-RETRY: a second migration keeps the same token values.
       final legacy = <String, Object?>{
@@ -335,6 +348,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-AUX-080 invalid cache JSON is preserved without secret writes', () async {
+      // AUD-T01C-W16-AUX-080-INVALID: malformed cache is preserved unchanged.
       // AUD-T01C-W16-AUX-080-ATOMIC: parse failure leaves legacy bytes intact.
       await LocalDatabaseService.setString(AccountAuthCache.key, '{malformed');
       await AccountAuthCache.migrateLegacySecrets();
