@@ -1,0 +1,4040 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "centralIntegrationBranch": "audit/test-registry-v1",
+  "status": "PREPARED_NOT_LAUNCHED",
+  "required": 3428,
+  "baselinePlanned": 999,
+  "remaining": 2429,
+  "unassigned": 0,
+  "duplicateAssignments": 0,
+  "managers": [
+    {
+      "id": "M01",
+      "branch": "audit/t01c/m01/integration",
+      "workers": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08"
+      ],
+      "assignedGaps": 863,
+      "status": "PREPARED_NOT_LAUNCHED"
+    },
+    {
+      "id": "M02",
+      "branch": "audit/t01c/m02/integration",
+      "workers": [
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16"
+      ],
+      "assignedGaps": 803,
+      "status": "PREPARED_NOT_LAUNCHED"
+    },
+    {
+      "id": "M03",
+      "branch": "audit/t01c/m03/integration",
+      "workers": [
+        "W17",
+        "W18",
+        "W19",
+        "W20",
+        "W21",
+        "W22",
+        "W23",
+        "W24"
+      ],
+      "assignedGaps": 763,
+      "status": "PREPARED_NOT_LAUNCHED"
+    }
+  ],
+  "workers": [
+    {
+      "manager": "M01",
+      "worker": "W01",
+      "scope": "Sales",
+      "selector": "SAL",
+      "functions": [
+        "SAL-001",
+        "SAL-002",
+        "SAL-003",
+        "SAL-004",
+        "SAL-005",
+        "SAL-006",
+        "SAL-007",
+        "SAL-008",
+        "SAL-009",
+        "SAL-010",
+        "SAL-011",
+        "SAL-012",
+        "SAL-013",
+        "SAL-014",
+        "SAL-015",
+        "SAL-016",
+        "SAL-017",
+        "SAL-018",
+        "SAL-019",
+        "SAL-020"
+      ],
+      "assignedGaps": 117,
+      "complexGaps": 69,
+      "branch": "audit/t01c/m01/w01",
+      "ownedNewTestPrefix": "test/runtime_audit_w01_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SAL-001": [
+          "concurrency",
+          "restart"
+        ],
+        "SAL-002": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SAL-003": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SAL-004": [
+          "invalid_boundary",
+          "permissions",
+          "restart"
+        ],
+        "SAL-005": [
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "reversal",
+          "restart"
+        ],
+        "SAL-006": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SAL-007": [
+          "permissions",
+          "restart",
+          "sync"
+        ],
+        "SAL-008": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SAL-009": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SAL-010": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SAL-011": [
+          "permissions",
+          "restart",
+          "sync"
+        ],
+        "SAL-012": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "SAL-013": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "SAL-014": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SAL-015": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "restart"
+        ],
+        "SAL-016": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "restart"
+        ],
+        "SAL-017": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "SAL-018": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SAL-019": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "SAL-020": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w01.json",
+      "scenarioIdPrefix": "AUD-T01C-W01-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W02",
+      "scope": "Purchases",
+      "selector": "PUR",
+      "functions": [
+        "PUR-001",
+        "PUR-002",
+        "PUR-003",
+        "PUR-004",
+        "PUR-005",
+        "PUR-006",
+        "PUR-007",
+        "PUR-008",
+        "PUR-009",
+        "PUR-010",
+        "PUR-011",
+        "PUR-012",
+        "PUR-013",
+        "PUR-014",
+        "PUR-015",
+        "PUR-016",
+        "PUR-017",
+        "PUR-018",
+        "PUR-019",
+        "PUR-020"
+      ],
+      "assignedGaps": 111,
+      "complexGaps": 65,
+      "branch": "audit/t01c/m01/w02",
+      "ownedNewTestPrefix": "test/runtime_audit_w02_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "PUR-001": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PUR-002": [
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "PUR-003": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "PUR-004": [
+          "concurrency"
+        ],
+        "PUR-005": [
+          "permissions"
+        ],
+        "PUR-006": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PUR-007": [
+          "permissions",
+          "restart",
+          "sync"
+        ],
+        "PUR-008": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PUR-009": [
+          "permissions",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "PUR-010": [
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "PUR-011": [
+          "permissions",
+          "restart"
+        ],
+        "PUR-012": [
+          "permissions",
+          "restart",
+          "sync"
+        ],
+        "PUR-013": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "PUR-014": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "PUR-015": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "reversal",
+          "restart"
+        ],
+        "PUR-016": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "reversal",
+          "restart"
+        ],
+        "PUR-017": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "reversal",
+          "restart"
+        ],
+        "PUR-018": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "PUR-019": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "PUR-020": [
+          "invalid_boundary",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w02.json",
+      "scenarioIdPrefix": "AUD-T01C-W02-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W03",
+      "scope": "Accounts and journals",
+      "selector": "ACC-001:007,ACC-014:016,ACC-020:022,AUX-074",
+      "functions": [
+        "ACC-001",
+        "ACC-002",
+        "ACC-003",
+        "ACC-004",
+        "ACC-005",
+        "ACC-006",
+        "ACC-007",
+        "ACC-014",
+        "ACC-015",
+        "ACC-016",
+        "ACC-020",
+        "ACC-021",
+        "ACC-022",
+        "AUX-074"
+      ],
+      "assignedGaps": 96,
+      "complexGaps": 73,
+      "branch": "audit/t01c/m01/w03",
+      "ownedNewTestPrefix": "test/runtime_audit_w03_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "ACC-001": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-002": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-003": [
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-004": [
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-005": [
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "ACC-006": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-007": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-014": [
+          "permissions",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-015": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-016": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-020": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-021": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-022": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-074": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w03.json",
+      "scenarioIdPrefix": "AUD-T01C-W03-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W04",
+      "scope": "Cash & cheques",
+      "selector": "ACC-008:013,CSH,AUX-018,AUX-071",
+      "functions": [
+        "CSH-001",
+        "CSH-002",
+        "CSH-003",
+        "CSH-004",
+        "CSH-005",
+        "CSH-006",
+        "CSH-007",
+        "CSH-008",
+        "CSH-009",
+        "CSH-010",
+        "CSH-011",
+        "CSH-012",
+        "ACC-008",
+        "ACC-009",
+        "ACC-010",
+        "ACC-011",
+        "ACC-012",
+        "ACC-013",
+        "AUX-018",
+        "AUX-071"
+      ],
+      "assignedGaps": 125,
+      "complexGaps": 91,
+      "branch": "audit/t01c/m01/w04",
+      "ownedNewTestPrefix": "test/runtime_audit_w04_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "CSH-001": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "reversal",
+          "sync"
+        ],
+        "CSH-002": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "sync"
+        ],
+        "CSH-003": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "CSH-004": [
+          "permissions",
+          "retry_idempotency",
+          "restart",
+          "sync"
+        ],
+        "CSH-005": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "CSH-006": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "CSH-007": [
+          "permissions",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "CSH-008": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "CSH-009": [
+          "permissions"
+        ],
+        "CSH-010": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "CSH-011": [
+          "invalid_boundary",
+          "permissions",
+          "calculation"
+        ],
+        "CSH-012": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "ACC-008": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-009": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-010": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "ACC-011": [
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-012": [
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-013": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "AUX-018": [
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "AUX-071": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w04.json",
+      "scenarioIdPrefix": "AUD-T01C-W04-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W05",
+      "scope": "Expenses transactions",
+      "selector": "EXP-001:011",
+      "functions": [
+        "EXP-001",
+        "EXP-002",
+        "EXP-003",
+        "EXP-004",
+        "EXP-005",
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "EXP-009",
+        "EXP-010",
+        "EXP-011"
+      ],
+      "assignedGaps": 83,
+      "complexGaps": 50,
+      "branch": "audit/t01c/m01/w05",
+      "ownedNewTestPrefix": "test/runtime_audit_w05_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "EXP-001": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "EXP-002": [
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "EXP-003": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "EXP-004": [
+          "invalid_boundary",
+          "concurrency",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "EXP-005": [
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "EXP-006": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "EXP-007": [
+          "permissions",
+          "calculation",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "EXP-008": [
+          "permissions",
+          "retry_idempotency",
+          "restart",
+          "sync"
+        ],
+        "EXP-009": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "EXP-010": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "EXP-011": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w05.json",
+      "scenarioIdPrefix": "AUD-T01C-W05-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W06",
+      "scope": "Expense catalog & customer",
+      "selector": "EXP-012:018,CUS",
+      "functions": [
+        "CUS-001",
+        "CUS-002",
+        "CUS-003",
+        "CUS-004",
+        "CUS-005",
+        "CUS-006",
+        "CUS-007",
+        "CUS-008",
+        "EXP-012",
+        "EXP-013",
+        "EXP-014",
+        "EXP-015",
+        "EXP-016",
+        "EXP-017",
+        "EXP-018"
+      ],
+      "assignedGaps": 109,
+      "complexGaps": 63,
+      "branch": "audit/t01c/m01/w06",
+      "ownedNewTestPrefix": "test/runtime_audit_w06_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "CUS-001": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "CUS-002": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "CUS-003": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "CUS-004": [
+          "invalid_boundary",
+          "calculation",
+          "concurrency",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "CUS-005": [
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "CUS-006": [
+          "permissions",
+          "calculation"
+        ],
+        "CUS-007": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "CUS-008": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "EXP-012": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-013": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-014": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-015": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-016": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-017": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "EXP-018": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w06.json",
+      "scenarioIdPrefix": "AUD-T01C-W06-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W07",
+      "scope": "Assets, reporting and persisted totals",
+      "selector": "ACC-017:019,RPT,AUX-079,AUX-083",
+      "functions": [
+        "ACC-017",
+        "ACC-018",
+        "ACC-019",
+        "RPT-001",
+        "RPT-002",
+        "RPT-003",
+        "RPT-005",
+        "RPT-006",
+        "RPT-007",
+        "RPT-008",
+        "RPT-009",
+        "RPT-010",
+        "RPT-011",
+        "RPT-012",
+        "RPT-014",
+        "RPT-015",
+        "RPT-016",
+        "RPT-017",
+        "RPT-018",
+        "RPT-019",
+        "RPT-020",
+        "RPT-021",
+        "RPT-022",
+        "RPT-023",
+        "AUX-079",
+        "AUX-083"
+      ],
+      "assignedGaps": 91,
+      "complexGaps": 52,
+      "branch": "audit/t01c/m01/w07",
+      "ownedNewTestPrefix": "test/runtime_audit_w07_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "ACC-017": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-018": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "ACC-019": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "RPT-001": [
+          "permissions"
+        ],
+        "RPT-002": [
+          "permissions"
+        ],
+        "RPT-003": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-005": [
+          "invalid_boundary"
+        ],
+        "RPT-006": [
+          "permissions"
+        ],
+        "RPT-007": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-008": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-009": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-010": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-011": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-012": [
+          "invalid_boundary",
+          "permissions",
+          "restart"
+        ],
+        "RPT-014": [
+          "permissions"
+        ],
+        "RPT-015": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-016": [
+          "invalid_boundary",
+          "permissions",
+          "calculation"
+        ],
+        "RPT-017": [
+          "permissions",
+          "retry_idempotency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "RPT-018": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "RPT-019": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes"
+        ],
+        "RPT-020": [
+          "permissions",
+          "retry_idempotency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "RPT-021": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "RPT-022": [
+          "invalid_boundary",
+          "permissions",
+          "restart"
+        ],
+        "RPT-023": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module"
+        ],
+        "AUX-079": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-083": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w07.json",
+      "scenarioIdPrefix": "AUD-T01C-W07-"
+    },
+    {
+      "manager": "M01",
+      "worker": "W08",
+      "scope": "Quotations, delivery, suppliers and document lifecycle",
+      "selector": "DLV,AUX-062,AUX-068,AUX-029,AUX-060,AUX-030,QUO,SUP",
+      "functions": [
+        "SUP-001",
+        "SUP-002",
+        "SUP-003",
+        "SUP-004",
+        "SUP-005",
+        "SUP-006",
+        "QUO-001",
+        "QUO-002",
+        "QUO-003",
+        "QUO-004",
+        "QUO-005",
+        "QUO-006",
+        "DLV-001",
+        "DLV-002",
+        "DLV-003",
+        "DLV-004",
+        "AUX-029",
+        "AUX-030",
+        "AUX-060",
+        "AUX-062",
+        "AUX-068"
+      ],
+      "assignedGaps": 131,
+      "complexGaps": 86,
+      "branch": "audit/t01c/m01/w08",
+      "ownedNewTestPrefix": "test/runtime_audit_w08_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SUP-001": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SUP-002": [
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SUP-003": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "SUP-004": [
+          "calculation",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "SUP-005": [
+          "permissions",
+          "calculation"
+        ],
+        "SUP-006": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "QUO-001": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "QUO-002": [
+          "calculation",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "QUO-003": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "QUO-004": [
+          "normal",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "QUO-005": [
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "restart"
+        ],
+        "QUO-006": [
+          "normal",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "restart"
+        ],
+        "DLV-001": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "DLV-002": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "DLV-003": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "DLV-004": [
+          "normal",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "AUX-029": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-030": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-060": [
+          "normal",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-062": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-068": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w08.json",
+      "scenarioIdPrefix": "AUD-T01C-W08-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W09",
+      "scope": "Catalog master data",
+      "selector": "PRD-001:012,PRD-026:027",
+      "functions": [
+        "PRD-001",
+        "PRD-002",
+        "PRD-003",
+        "PRD-004",
+        "PRD-005",
+        "PRD-006",
+        "PRD-007",
+        "PRD-008",
+        "PRD-009",
+        "PRD-010",
+        "PRD-011",
+        "PRD-012",
+        "PRD-026",
+        "PRD-027"
+      ],
+      "assignedGaps": 98,
+      "complexGaps": 70,
+      "branch": "audit/t01c/m02/w09",
+      "ownedNewTestPrefix": "test/runtime_audit_w09_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "PRD-001": [
+          "invalid_boundary",
+          "calculation",
+          "concurrency"
+        ],
+        "PRD-002": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "PRD-003": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "PRD-004": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-005": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-006": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-007": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-008": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-009": [
+          "normal",
+          "permissions",
+          "physical_reads_writes",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-010": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-011": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-012": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "PRD-026": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-027": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w09.json",
+      "scenarioIdPrefix": "AUD-T01C-W09-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W10",
+      "scope": "Prices and barcode",
+      "selector": "PRD-013:025,BAR",
+      "functions": [
+        "PRD-013",
+        "PRD-014",
+        "PRD-015",
+        "PRD-016",
+        "PRD-017",
+        "PRD-018",
+        "PRD-019",
+        "PRD-020",
+        "PRD-021",
+        "PRD-022",
+        "PRD-023",
+        "PRD-024",
+        "PRD-025",
+        "BAR-001",
+        "BAR-002",
+        "BAR-003",
+        "BAR-004",
+        "BAR-005"
+      ],
+      "assignedGaps": 134,
+      "complexGaps": 77,
+      "branch": "audit/t01c/m02/w10",
+      "ownedNewTestPrefix": "test/runtime_audit_w10_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "PRD-013": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "PRD-014": [
+          "calculation",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-015": [
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-016": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-017": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-018": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "restart"
+        ],
+        "PRD-019": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "concurrency",
+          "restart"
+        ],
+        "PRD-020": [
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-021": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "PRD-022": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "PRD-023": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "PRD-024": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "PRD-025": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "BAR-001": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "BAR-002": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "BAR-003": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "BAR-004": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "BAR-005": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w10.json",
+      "scenarioIdPrefix": "AUD-T01C-W10-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W11",
+      "scope": "Stock & expiry",
+      "selector": "INV-001:011,INV-033:034,AUX-015,AUX-063",
+      "functions": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008",
+        "INV-009",
+        "INV-010",
+        "INV-011",
+        "INV-033",
+        "INV-034",
+        "AUX-015",
+        "AUX-063"
+      ],
+      "assignedGaps": 86,
+      "complexGaps": 63,
+      "branch": "audit/t01c/m02/w11",
+      "ownedNewTestPrefix": "test/runtime_audit_w11_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "INV-001": [
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-002": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-003": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-004": [
+          "restart"
+        ],
+        "INV-005": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "INV-006": [
+          "retry_idempotency",
+          "concurrency",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "INV-007": [
+          "invalid_boundary",
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-008": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "INV-009": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-010": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-011": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-033": [
+          "invalid_boundary",
+          "physical_reads_writes"
+        ],
+        "INV-034": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "AUX-015": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "AUX-063": [
+          "concurrency",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w11.json",
+      "scenarioIdPrefix": "AUD-T01C-W11-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W12",
+      "scope": "Counts, transfers and traceability",
+      "selector": "INV-012:032,AUX-064,AUX-072",
+      "functions": [
+        "INV-012",
+        "INV-013",
+        "INV-014",
+        "INV-015",
+        "INV-016",
+        "INV-017",
+        "INV-018",
+        "INV-019",
+        "INV-020",
+        "INV-021",
+        "INV-022",
+        "INV-023",
+        "INV-024",
+        "INV-025",
+        "INV-026",
+        "INV-027",
+        "INV-028",
+        "INV-029",
+        "INV-030",
+        "INV-031",
+        "INV-032",
+        "AUX-064",
+        "AUX-072"
+      ],
+      "assignedGaps": 121,
+      "complexGaps": 68,
+      "branch": "audit/t01c/m02/w12",
+      "ownedNewTestPrefix": "test/runtime_audit_w12_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "INV-012": [
+          "permissions",
+          "failure_atomicity",
+          "restart"
+        ],
+        "INV-013": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "failure_atomicity",
+          "restart"
+        ],
+        "INV-014": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "INV-015": [
+          "restart"
+        ],
+        "INV-016": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "INV-017": [
+          "permissions",
+          "retry_idempotency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "INV-018": [
+          "permissions",
+          "cross_module",
+          "concurrency",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "INV-019": [
+          "permissions",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "INV-020": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "INV-021": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "INV-022": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "INV-023": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "cross_module"
+        ],
+        "INV-024": [
+          "invalid_boundary",
+          "permissions",
+          "calculation"
+        ],
+        "INV-025": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "INV-026": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "INV-027": [
+          "invalid_boundary",
+          "calculation",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "INV-028": [
+          "invalid_boundary",
+          "permissions",
+          "calculation"
+        ],
+        "INV-029": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "cross_module"
+        ],
+        "INV-030": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "reversal",
+          "restart"
+        ],
+        "INV-031": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "reversal",
+          "restart"
+        ],
+        "INV-032": [
+          "permissions",
+          "calculation",
+          "reversal",
+          "restart"
+        ],
+        "AUX-064": [
+          "normal",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "AUX-072": [
+          "invalid_boundary",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w12.json",
+      "scenarioIdPrefix": "AUD-T01C-W12-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W13",
+      "scope": "Manufacturing & costing",
+      "selector": "MFG,AUX-073,AUX-081",
+      "functions": [
+        "MFG-001",
+        "MFG-002",
+        "MFG-003",
+        "MFG-004",
+        "MFG-005",
+        "MFG-006",
+        "MFG-007",
+        "MFG-008",
+        "MFG-009",
+        "MFG-010",
+        "MFG-011",
+        "MFG-012",
+        "MFG-013",
+        "MFG-014",
+        "MFG-015",
+        "AUX-073",
+        "AUX-081"
+      ],
+      "assignedGaps": 102,
+      "complexGaps": 63,
+      "branch": "audit/t01c/m02/w13",
+      "ownedNewTestPrefix": "test/runtime_audit_w13_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "MFG-001": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "restart",
+          "sync"
+        ],
+        "MFG-002": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "MFG-003": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "MFG-004": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "MFG-005": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "MFG-006": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "MFG-007": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "MFG-008": [
+          "permissions",
+          "restart"
+        ],
+        "MFG-009": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ],
+        "MFG-010": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "MFG-011": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "MFG-012": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "MFG-013": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "MFG-014": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "MFG-015": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "AUX-073": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-081": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart",
+          "sync"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w13.json",
+      "scenarioIdPrefix": "AUD-T01C-W13-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W14",
+      "scope": "Store configuration & currencies",
+      "selector": "SET-001:008,SET-020,SET-022",
+      "functions": [
+        "SET-001",
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "SET-005",
+        "SET-006",
+        "SET-007",
+        "SET-008",
+        "SET-020",
+        "SET-022"
+      ],
+      "assignedGaps": 75,
+      "complexGaps": 57,
+      "branch": "audit/t01c/m02/w14",
+      "ownedNewTestPrefix": "test/runtime_audit_w14_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SET-001": [
+          "invalid_boundary",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-002": [
+          "invalid_boundary",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-003": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-004": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-005": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-006": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-007": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-008": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-020": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-022": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w14.json",
+      "scenarioIdPrefix": "AUD-T01C-W14-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W15",
+      "scope": "Device settings & operational policy",
+      "selector": "SET-009:019,SET-021",
+      "functions": [
+        "SET-009",
+        "SET-010",
+        "SET-011",
+        "SET-012",
+        "SET-013",
+        "SET-014",
+        "SET-015",
+        "SET-016",
+        "SET-017",
+        "SET-018",
+        "SET-019",
+        "SET-021"
+      ],
+      "assignedGaps": 80,
+      "complexGaps": 61,
+      "branch": "audit/t01c/m02/w15",
+      "ownedNewTestPrefix": "test/runtime_audit_w15_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SET-009": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-010": [
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-011": [
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-012": [
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-013": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-014": [
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-015": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-016": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-017": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SET-018": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-019": [
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SET-021": [
+          "normal",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w15.json",
+      "scenarioIdPrefix": "AUD-T01C-W15-"
+    },
+    {
+      "manager": "M02",
+      "worker": "W16",
+      "scope": "Security & account",
+      "selector": "SEC,AUX-008,AUX-061,AUX-080",
+      "functions": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-003",
+        "SEC-004",
+        "SEC-005",
+        "SEC-006",
+        "SEC-007",
+        "SEC-008",
+        "SEC-009",
+        "SEC-010",
+        "SEC-011",
+        "SEC-012",
+        "SEC-013",
+        "SEC-014",
+        "AUX-008",
+        "AUX-061",
+        "AUX-080"
+      ],
+      "assignedGaps": 107,
+      "complexGaps": 72,
+      "branch": "audit/t01c/m02/w16",
+      "ownedNewTestPrefix": "test/runtime_audit_w16_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SEC-001": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SEC-002": [
+          "invalid_boundary",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity"
+        ],
+        "SEC-003": [
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity"
+        ],
+        "SEC-004": [
+          "invalid_boundary",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SEC-005": [
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SEC-006": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SEC-007": [
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SEC-008": [
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SEC-009": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SEC-010": [
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SEC-011": [
+          "permissions",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "SEC-012": [
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "SEC-013": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SEC-014": [
+          "normal",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-008": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "AUX-061": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-080": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w16.json",
+      "scenarioIdPrefix": "AUD-T01C-W16-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W17",
+      "scope": "Backup operations and scheduling",
+      "selector": "SYS-027:033,SYS-041:042,AUX-012,AUX-026:027",
+      "functions": [
+        "SYS-027",
+        "SYS-028",
+        "SYS-029",
+        "SYS-030",
+        "SYS-031",
+        "SYS-032",
+        "SYS-033",
+        "SYS-041",
+        "SYS-042",
+        "AUX-012",
+        "AUX-026",
+        "AUX-027"
+      ],
+      "assignedGaps": 95,
+      "complexGaps": 53,
+      "branch": "audit/t01c/m03/w17",
+      "ownedNewTestPrefix": "test/runtime_audit_w17_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SYS-027": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-028": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-029": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-030": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-031": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-032": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-033": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "SYS-041": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-042": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-012": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-026": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-027": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w17.json",
+      "scenarioIdPrefix": "AUD-T01C-W17-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W18",
+      "scope": "Database tools and initialization",
+      "selector": "SYS-009:012,SYS-034:039,AUX-003:004,AUX-010,AUX-058",
+      "functions": [
+        "SYS-009",
+        "SYS-010",
+        "SYS-011",
+        "SYS-012",
+        "SYS-034",
+        "SYS-035",
+        "SYS-036",
+        "SYS-037",
+        "SYS-038",
+        "SYS-039",
+        "AUX-003",
+        "AUX-004",
+        "AUX-010",
+        "AUX-058"
+      ],
+      "assignedGaps": 94,
+      "complexGaps": 46,
+      "branch": "audit/t01c/m03/w18",
+      "ownedNewTestPrefix": "test/runtime_audit_w18_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SYS-009": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "SYS-010": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "SYS-011": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-012": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-034": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "SYS-035": [
+          "invalid_boundary",
+          "permissions"
+        ],
+        "SYS-036": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-037": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-038": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-039": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-003": [
+          "permissions"
+        ],
+        "AUX-004": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-010": [
+          "invalid_boundary",
+          "concurrency",
+          "failure_atomicity"
+        ],
+        "AUX-058": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w18.json",
+      "scenarioIdPrefix": "AUD-T01C-W18-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W19",
+      "scope": "Sync pairing, transport and configuration",
+      "selector": "SYS-013:017,SYS-021:022,SYS-040,SYS-043,AUX-011,AUX-024:025,AUX-057,AUX-067,AUX-069",
+      "functions": [
+        "SYS-013",
+        "SYS-014",
+        "SYS-015",
+        "SYS-016",
+        "SYS-017",
+        "SYS-021",
+        "SYS-022",
+        "SYS-040",
+        "SYS-043",
+        "AUX-011",
+        "AUX-024",
+        "AUX-025",
+        "AUX-057",
+        "AUX-067",
+        "AUX-069"
+      ],
+      "assignedGaps": 90,
+      "complexGaps": 54,
+      "branch": "audit/t01c/m03/w19",
+      "ownedNewTestPrefix": "test/runtime_audit_w19_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SYS-013": [
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-014": [
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "SYS-015": [
+          "concurrency"
+        ],
+        "SYS-016": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "SYS-017": [
+          "concurrency",
+          "restart"
+        ],
+        "SYS-021": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "SYS-022": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "SYS-040": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-043": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-011": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-024": [
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-025": [
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-057": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "AUX-067": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "sync"
+        ],
+        "AUX-069": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w19.json",
+      "scenarioIdPrefix": "AUD-T01C-W19-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W20",
+      "scope": "Host transfer and device lifecycle",
+      "selector": "SYS-018:020,SYS-023:026,SYS-044,AUX-075:078",
+      "functions": [
+        "SYS-018",
+        "SYS-019",
+        "SYS-020",
+        "SYS-023",
+        "SYS-024",
+        "SYS-025",
+        "SYS-026",
+        "SYS-044",
+        "AUX-075",
+        "AUX-076",
+        "AUX-077",
+        "AUX-078"
+      ],
+      "assignedGaps": 120,
+      "complexGaps": 72,
+      "branch": "audit/t01c/m03/w20",
+      "ownedNewTestPrefix": "test/runtime_audit_w20_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SYS-018": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-019": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-020": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-023": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-024": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-025": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-026": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-044": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-075": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-076": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-077": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-078": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w20.json",
+      "scenarioIdPrefix": "AUD-T01C-W20-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W21",
+      "scope": "Assistant conversations",
+      "selector": "AUX-005:007,AUX-019:020,AUX-045:054",
+      "functions": [
+        "AUX-005",
+        "AUX-006",
+        "AUX-007",
+        "AUX-019",
+        "AUX-020",
+        "AUX-045",
+        "AUX-046",
+        "AUX-047",
+        "AUX-048",
+        "AUX-049",
+        "AUX-050",
+        "AUX-051",
+        "AUX-052",
+        "AUX-053",
+        "AUX-054"
+      ],
+      "assignedGaps": 110,
+      "complexGaps": 64,
+      "branch": "audit/t01c/m03/w21",
+      "ownedNewTestPrefix": "test/runtime_audit_w21_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "AUX-005": [
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-006": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-007": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "restart"
+        ],
+        "AUX-019": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-020": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity"
+        ],
+        "AUX-045": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-046": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-047": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-048": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-049": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-050": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "restart"
+        ],
+        "AUX-051": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "restart"
+        ],
+        "AUX-052": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-053": [
+          "invalid_boundary",
+          "permissions",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-054": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w21.json",
+      "scenarioIdPrefix": "AUD-T01C-W21-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W22",
+      "scope": "Updating and subscriber admin",
+      "selector": "AUX-002,AUX-009,AUX-021:023,AUX-028,AUX-031:035,AUX-056",
+      "functions": [
+        "AUX-002",
+        "AUX-009",
+        "AUX-021",
+        "AUX-022",
+        "AUX-023",
+        "AUX-028",
+        "AUX-031",
+        "AUX-032",
+        "AUX-033",
+        "AUX-034",
+        "AUX-035",
+        "AUX-056"
+      ],
+      "assignedGaps": 85,
+      "complexGaps": 40,
+      "branch": "audit/t01c/m03/w22",
+      "ownedNewTestPrefix": "test/runtime_audit_w22_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "AUX-002": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-009": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-021": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "AUX-022": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "AUX-023": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ],
+        "AUX-028": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes"
+        ],
+        "AUX-031": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-032": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-033": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-034": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-035": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-056": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "restart"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w22.json",
+      "scenarioIdPrefix": "AUD-T01C-W22-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W23",
+      "scope": "Diagnostics and startup observability",
+      "selector": "AUX-001,AUX-017,AUX-036:044,AUX-055",
+      "functions": [
+        "AUX-001",
+        "AUX-017",
+        "AUX-036",
+        "AUX-037",
+        "AUX-038",
+        "AUX-039",
+        "AUX-040",
+        "AUX-041",
+        "AUX-042",
+        "AUX-043",
+        "AUX-044",
+        "AUX-055"
+      ],
+      "assignedGaps": 61,
+      "complexGaps": 27,
+      "branch": "audit/t01c/m03/w23",
+      "ownedNewTestPrefix": "test/runtime_audit_w23_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "AUX-001": [
+          "normal",
+          "permissions"
+        ],
+        "AUX-017": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-036": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes"
+        ],
+        "AUX-037": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "AUX-038": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-039": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-040": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-041": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-042": [
+          "permissions",
+          "calculation",
+          "retry_idempotency"
+        ],
+        "AUX-043": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes"
+        ],
+        "AUX-044": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "restart"
+        ],
+        "AUX-055": [
+          "invalid_boundary",
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w23.json",
+      "scenarioIdPrefix": "AUD-T01C-W23-"
+    },
+    {
+      "manager": "M03",
+      "worker": "W24",
+      "scope": "Recovery, restore and sync queue",
+      "selector": "AUX-059,AUX-065:066,AUX-082,SYS-001:008,AUX-013:014,AUX-016,AUX-070",
+      "functions": [
+        "SYS-001",
+        "SYS-002",
+        "SYS-003",
+        "SYS-005",
+        "SYS-006",
+        "SYS-007",
+        "SYS-008",
+        "AUX-013",
+        "AUX-014",
+        "AUX-016",
+        "AUX-059",
+        "AUX-065",
+        "AUX-066",
+        "AUX-070",
+        "AUX-082"
+      ],
+      "assignedGaps": 108,
+      "complexGaps": 58,
+      "branch": "audit/t01c/m03/w24",
+      "ownedNewTestPrefix": "test/runtime_audit_w24_",
+      "status": "PREPARED_NOT_LAUNCHED",
+      "assignedAxesByFunction": {
+        "SYS-001": [
+          "permissions",
+          "concurrency",
+          "restart"
+        ],
+        "SYS-002": [
+          "permissions",
+          "calculation",
+          "concurrency",
+          "restart"
+        ],
+        "SYS-003": [
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "SYS-005": [
+          "permissions",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal"
+        ],
+        "SYS-006": [
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-007": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "SYS-008": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "reversal",
+          "restart"
+        ],
+        "AUX-013": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-014": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "AUX-016": [
+          "normal",
+          "invalid_boundary",
+          "permissions",
+          "calculation",
+          "physical_reads_writes",
+          "cross_module"
+        ],
+        "AUX-059": [
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency"
+        ],
+        "AUX-065": [
+          "invalid_boundary",
+          "physical_reads_writes",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-066": [
+          "normal",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart"
+        ],
+        "AUX-070": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ],
+        "AUX-082": [
+          "normal",
+          "invalid_boundary",
+          "physical_reads_writes",
+          "cross_module",
+          "retry_idempotency",
+          "concurrency",
+          "failure_atomicity",
+          "restart",
+          "sync"
+        ]
+      },
+      "deliveryPath": "docs/runtime-audit/t01c-deliveries/w24.json",
+      "scenarioIdPrefix": "AUD-T01C-W24-"
+    }
+  ]
+}
