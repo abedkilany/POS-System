@@ -9,6 +9,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
+import 'package:ventio/features/cash/cash_page.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
@@ -404,6 +405,99 @@ void main() {
     expect(find.text(tr.text('save')), findsNothing);
     expect(store.commerce.purchases, hasLength(1));
     expect(await _rowCount('purchases', '1 = 1', const []), 1);
+  });
+
+  // AUD-T01C-W02-067.
+  testWidgets('cash page disables supplier return refund without payment grant',
+      (tester) async {
+    final store = await _readyStore();
+    await _openW02RefundDrawer(store);
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: source.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: source.items.single.lineId,
+          productId: _productId,
+          productName: source.items.single.productName,
+          quantity: 1,
+          unitCost: source.items.single.unitCost,
+        ),
+      ],
+      reason: 'W02 return refund permission fixture',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-cash-view-role',
+        name: 'W02 cash view without supplier payment',
+        permissions: <String>{AppPermission.cashBoxView, AppPermission.cashBoxManage},
+      ),
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-cash-viewer',
+        fullName: 'W02 cash viewer',
+        username: 'audit_w02_cash_viewer',
+        passwordHash: '',
+        roleId: 'audit-w02-cash-view-role',
+      ),
+      password: 'AuditW02Cash123',
+    );
+    expect(await store.security.login('audit_w02_cash_viewer', 'AuditW02Cash123'),
+        isTrue);
+    final cashRowsBefore =
+        await _rowCount('cash_ledger_transactions', '1 = 1', const []);
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: CashPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final refundButton = find.widgetWithText(
+      OutlinedButton,
+      'Purchase return refund',
+    );
+    expect(refundButton, findsOneWidget);
+    expect(tester.widget<OutlinedButton>(refundButton).onPressed, isNull);
+    expect(
+      await _rowCount('cash_ledger_transactions', '1 = 1', const []),
+      cashRowsBefore,
+    );
   });
 
   // AUD-T01C-W02-061.
