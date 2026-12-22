@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f23907d",
+  "latestCommit": "bcbdf3f",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1648,6 +1648,17 @@
     },
     {
       "functionId": "INV-030",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV030-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
       "axis": "reversal",
       "caseId": "AUD-T01C-W12-INV030-REVERSAL",
       "testPath": "test/runtime_audit_w12_traceability_test.dart",
@@ -1703,6 +1714,17 @@
     },
     {
       "functionId": "INV-031",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV031-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
       "axis": "reversal",
       "caseId": "AUD-T01C-W12-INV031-REVERSAL",
       "testPath": "test/runtime_audit_w12_traceability_test.dart",
@@ -1736,6 +1758,17 @@
     },
     {
       "functionId": "INV-032",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV032-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-032",
       "axis": "reversal",
       "caseId": "AUD-T01C-W12-INV032-REVERSAL",
       "testPath": "test/runtime_audit_w12_traceability_test.dart",
@@ -1760,20 +1793,8 @@
       "axis": "reversal"
     },
     {
-      "functionId": "INV-030",
-      "axis": "restart"
-    },
-    {
       "functionId": "INV-031",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "restart"
-    },
-    {
-      "functionId": "INV-032",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [],
