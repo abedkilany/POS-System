@@ -6,6 +6,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -88,6 +89,8 @@ Future<Map<String, List<Map<String, Object?>>>> _businessSnapshot() async {
     'inventory_batch_balances',
     'journal_entries',
     'journal_lines',
+    'payment_vouchers',
+    'payment_allocations',
     'account_transactions',
     'sync_queue',
   ]) {
@@ -192,6 +195,17 @@ void main() {
     expect(edited.version, sale.version + 1);
     expect(edited.total, 20);
     expect(await store.inventory.totalStockFromSqlite(_productId), 8);
+    final originalReversal = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reversed_entry_id IN (
+        SELECT id FROM journal_entries
+        WHERE reference_type = 'sale' AND reference_id = ?
+      ) AND status = 'posted' AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(sale.id)],
+    ).getSingle();
+    expect(originalReversal.read<int>('n'), 1);
     await store.accounting.refreshFromSqlite();
     expect(store.accounting.accountBalance('customer', _customerId), 20);
 
@@ -452,5 +466,364 @@ void main() {
     expect(find.byType(TextFormField), findsNothing);
     expect(find.textContaining('items: 0'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('AUD-T01C-W01-0011 restricted role cannot mutate a posted sale or return',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-read-only',
+        fullName: 'W01 read only',
+        username: 'w01-read-only',
+        passwordHash: '',
+        roleId: 'w01-no-permissions',
+      ),
+      currentRole: 'w01-no-permissions',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    final beforeDeniedActions = await _businessSnapshot();
+
+    await expectLater(store.commerce.cancelSale(sale.id), throwsStateError);
+    await expectLater(
+      store.commerce.returnSale(
+        sale.id,
+        returnedQuantities: const <String, double>{_productId: 1},
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.editPostedSale(
+        saleId: sale.id,
+        expectedVersion: sale.version,
+        customerName: sale.customerName,
+        customerId: sale.customerId,
+        items: const <SaleItem>[
+          SaleItem(productId: _productId, productName: 'Coffee', quantity: 1, unitPrice: 10),
+        ],
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.cancelSaleReturn(
+        creditNoteId: note.id,
+        expectedVersion: note.version,
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.editSaleReturn(
+        creditNoteId: note.id,
+        expectedVersion: note.version,
+        returnedQuantities: const <String, double>{_productId: 2},
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.settleSalePayment(
+        saleId: sale.id,
+        amount: 1,
+        idempotencyKey: 'w01-denied-receipt',
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.refundSaleCash(
+        saleId: sale.id,
+        amount: 1,
+        idempotencyKey: 'w01-denied-refund',
+      ),
+      throwsStateError,
+    );
+
+    expect(await _businessSnapshot(), beforeDeniedActions);
+  });
+
+  test('AUD-T01C-W01-0012 simultaneous sales preserve total stock and balanced journals',
+      () async {
+    final store = await _openSalesFixture();
+    Future<Sale> competingSale(String customer) => store.commerce.createSale(
+          customerName: customer,
+          customerId: 'w01-concurrent-customer',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: _productId,
+              productName: 'Coffee',
+              quantity: 4,
+              unitPrice: 10,
+            ),
+          ],
+        );
+
+    final sales = await Future.wait(<Future<Sale>>[
+      competingSale('W01 lane A'),
+      competingSale('W01 lane B'),
+    ]);
+    // Two concurrent four-unit sales consume eight of ten received units.
+    expect(sales.map((sale) => sale.total).toList(), <double>[40, 40]);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final rows = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT je.reference_id, SUM(jl.debit) AS debits, SUM(jl.credit) AS credits
+      FROM journal_entries je
+      JOIN journal_lines jl ON jl.entry_id = je.id
+      WHERE je.reference_type = 'sale' AND je.status = 'posted' AND je.deleted_at = ''
+      GROUP BY je.reference_id
+      ''',
+    ).get();
+    expect(rows, hasLength(2));
+    for (final row in rows) {
+      expect((row.data['debits'] as num).toDouble(), 56);
+      expect((row.data['credits'] as num).toDouble(), 56);
+    }
+  });
+
+  test('AUD-T01C-W01-0013 concurrent posted-sale edits accept one version',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    Future<bool> editTo(double quantity) async {
+      try {
+        await store.commerce.editPostedSale(
+          saleId: sale.id,
+          expectedVersion: sale.version,
+          customerName: sale.customerName,
+          customerId: sale.customerId,
+          items: <SaleItem>[
+            SaleItem(
+              productId: _productId,
+              productName: 'Coffee',
+              quantity: quantity,
+              unitPrice: 10,
+            ),
+          ],
+        );
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    final winners = await Future.wait(<Future<bool>>[editTo(2), editTo(1)]);
+    expect(winners.where((winner) => winner).length, 1);
+    final persisted = store.commerce.sales.singleWhere((item) => item.id == sale.id);
+    expect(persisted.version, sale.version + 1);
+    expect(persisted.total, anyOf(10, 20));
+    expect(await store.inventory.totalStockFromSqlite(_productId),
+        persisted.items.single.quantity == 1 ? 9 : 8);
+  });
+
+  test('AUD-T01C-W01-0014 concurrent identical returns never exceed sold units',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    Future<bool> returnTwo() async {
+      try {
+        await store.commerce.returnSale(
+          sale.id,
+          returnedQuantities: const <String, double>{_productId: 2},
+        );
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait(<Future<bool>>[returnTwo(), returnTwo()]);
+    expect(outcomes.where((accepted) => accepted).length, 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 8);
+    await store.accounting.refreshFromSqlite();
+    expect(store.accounting.accountBalance('customer', _customerId), 10);
+  });
+
+  test('AUD-T01C-W01-0015 concurrent receipt retries with one key persist once',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    Future<void> receive() => store.commerce.settleSalePayment(
+          saleId: sale.id,
+          amount: 10,
+          idempotencyKey: 'w01-concurrent-receipt',
+        );
+    await Future.wait(<Future<void>>[receive(), receive()]);
+
+    final db = SqliteMigrationManager.database!;
+    final vouchers = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM payment_vouchers WHERE idempotency_key = 'w01-concurrent-receipt' AND deleted_at = ''",
+    ).getSingle();
+    final allocations = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM payment_allocations WHERE reference_type = 'sale' AND reference_id = ? AND status = 'active' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(sale.id)],
+    ).getSingle();
+    expect(vouchers.read<int>('n'), 1);
+    expect(allocations.read<int>('n'), 1);
+    final persisted = store.commerce.sales.singleWhere((item) => item.id == sale.id);
+    expect(persisted.balanceDue, 20);
+  });
+
+  test('AUD-T01C-W01-0016 concurrent sale cancellation restores stock once',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    Future<void> cancel() async {
+      try {
+        await store.commerce.cancelSale(sale.id);
+      } catch (_) {
+        // A concurrent loser may observe the already-cancelled version.
+      }
+    }
+    await Future.wait(<Future<void>>[cancel(), cancel()]);
+
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    final reversals = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reversed_entry_id IN (
+        SELECT id FROM journal_entries WHERE reference_type = 'sale' AND reference_id = ?
+      ) AND status = 'posted' AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(sale.id)],
+    ).getSingle();
+    expect(reversals.read<int>('n'), 1);
+  });
+
+  test('AUD-T01C-W01-0017 concurrent return cancellations apply one reversal',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    Future<void> cancel() async {
+      try {
+        await store.commerce.cancelSaleReturn(
+          creditNoteId: note.id,
+          expectedVersion: note.version,
+        );
+      } catch (_) {
+        // A concurrent loser may observe the already-cancelled version.
+      }
+    }
+    await Future.wait(<Future<void>>[cancel(), cancel()]);
+
+    expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+    final reversals = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reversed_entry_id IN (
+        SELECT id FROM journal_entries
+        WHERE reference_type = 'sale_return' AND reference_id = ?
+      ) AND status = 'posted' AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(note.id)],
+    ).getSingle();
+    expect(reversals.read<int>('n'), 1);
+  });
+
+  test('AUD-T01C-W01-0018 failed sale reversal rolls stock and journal back',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final db = SqliteMigrationManager.database!;
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_sale_cancel
+      BEFORE UPDATE ON journal_entries
+      WHEN NEW.reference_type = 'sale' AND NEW.reference_id = '${sale.id}'
+        AND NEW.status = 'reversed'
+      BEGIN SELECT RAISE(ABORT, 'injected sale reversal failure'); END
+    ''');
+    try {
+      await expectLater(store.commerce.cancelSale(sale.id), throwsA(anything));
+      expect(await _businessSnapshot(), before);
+      expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_sale_cancel');
+    }
+    await store.commerce.cancelSale(sale.id);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  test('AUD-T01C-W01-0019 failed credit-note reversal leaves returned stock intact',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final db = SqliteMigrationManager.database!;
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_return_cancel
+      BEFORE UPDATE ON journal_entries
+      WHEN NEW.reference_type = 'sale_return' AND NEW.reference_id = '${note.id}'
+        AND NEW.status = 'reversed'
+      BEGIN SELECT RAISE(ABORT, 'injected return reversal failure'); END
+    ''');
+    try {
+      await expectLater(
+        store.commerce.cancelSaleReturn(
+          creditNoteId: note.id,
+          expectedVersion: note.version,
+        ),
+        throwsA(anything),
+      );
+      expect(await _businessSnapshot(), before);
+      expect(await store.inventory.totalStockFromSqlite(_productId), 8);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_return_cancel');
+    }
+    final cancelled = await store.commerce.cancelSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+    );
+    expect(cancelled.status.toLowerCase(), 'cancelled');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+  });
+
+  test('AUD-T01C-W01-0020 failed receipt allocation rolls the settlement back',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final db = SqliteMigrationManager.database!;
+    const key = 'w01-fail-receipt-then-retry';
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_receipt_allocation
+      BEFORE INSERT ON payment_allocations
+      WHEN NEW.reference_type = 'sale' AND NEW.reference_id = '${sale.id}'
+      BEGIN SELECT RAISE(ABORT, 'injected receipt allocation failure'); END
+    ''');
+    try {
+      await expectLater(
+        store.commerce.settleSalePayment(
+          saleId: sale.id,
+          amount: 10,
+          idempotencyKey: key,
+        ),
+        throwsA(anything),
+      );
+      expect(await _businessSnapshot(), before);
+      expect(store.commerce.sales.singleWhere((item) => item.id == sale.id).balanceDue,
+          30);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_receipt_allocation');
+    }
+    final settled = await store.commerce.settleSalePayment(
+      saleId: sale.id,
+      amount: 10,
+      idempotencyKey: key,
+    );
+    expect(settled.balanceDue, 20);
   });
 }
