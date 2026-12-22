@@ -162,6 +162,53 @@ void main() {
       expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-update-retry').title, 'Rent revised');
     });
 
+    test('[AUD-T01C-W05-025] posted credit edit persists revised value and matching expense journal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-posted', amount: 80));
+      await store.commerce.postExpense('w05-edit-posted', paidInCash: false);
+      final edited = await store.commerce.editPostedExpense(expenseId: 'w05-edit-posted', expectedVersion: 1, amount: 95);
+      expect(edited.amount, 95); expect(edited.version, 2);
+      expect(await _rows('expenses', "id='w05-edit-posted' AND expense_status='Posted' AND version=2 AND amount=95"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-posted:expense_edit:v2' AND status='posted'"), 1);
+      expect(await _rows('journal_entries', "reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-edit-posted') AND status='posted'"), 1);
+      final debit = await SqliteMigrationManager.database!.customSelect("SELECT SUM(jl.debit) total FROM journal_lines jl JOIN journal_entries je ON je.id=jl.entry_id WHERE je.reference_id='w05-edit-posted:expense_edit:v2' AND je.status='posted' AND je.deleted_at='' ").getSingle();
+      expect((debit.data['total'] as num).toDouble(), 95);
+    });
+
+    test('[AUD-T01C-W05-026] posted edit retry with stale version cannot change the committed amount', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-version', amount: 80));
+      await store.commerce.postExpense('w05-edit-version', paidInCash: false);
+      await store.commerce.editPostedExpense(expenseId: 'w05-edit-version', expectedVersion: 1, amount: 95);
+      await expectLater(store.commerce.editPostedExpense(expenseId: 'w05-edit-version', expectedVersion: 1, amount: 96), throwsStateError);
+      expect(await _rows('expenses', "id='w05-edit-version' AND expense_status='Posted' AND version=2 AND amount=95"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-version:expense_edit:v2' AND status='posted'"), 1);
+    });
+
+    test('[AUD-T01C-W05-027] concurrent posted edits with one expected version commit exactly one revision', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-race', amount: 80));
+      await store.commerce.postExpense('w05-edit-race', paidInCash: false);
+      Future<bool> edit(double amount) async {
+        try { await store.commerce.editPostedExpense(expenseId: 'w05-edit-race', expectedVersion: 1, amount: amount); return true; }
+        on StateError { return false; }
+      }
+      final results = await Future.wait(<Future<bool>>[edit(95), edit(96)]);
+      expect(results.where((ok) => ok).length, 1);
+      expect(await _rows('expenses', "id='w05-edit-race' AND expense_status='Posted' AND version=2"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id LIKE 'w05-edit-race:expense_edit:v%' AND status='posted'"), 1);
+      final amount = await SqliteMigrationManager.database!.customSelect("SELECT amount FROM expenses WHERE id='w05-edit-race'").getSingle();
+      expect(<double>[95, 96], contains((amount.data['amount'] as num).toDouble()));
+    });
+
+    test('[AUD-T01C-W05-028] failed posted edit rolls back old accounting and expense state', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-fail', amount: 80));
+      await store.commerce.postExpense('w05-edit-fail', paidInCash: false);
+      await SqliteMigrationManager.database!.customStatement('''CREATE TRIGGER w05_abort_posted_edit BEFORE UPDATE ON expenses
+        WHEN OLD.id='w05-edit-fail' BEGIN SELECT RAISE(ABORT, 'W05 injected edit failure'); END;''');
+      await expectLater(store.commerce.editPostedExpense(expenseId: 'w05-edit-fail', expectedVersion: 1, amount: 95), throwsA(anything));
+      expect(await _rows('expenses', "id='w05-edit-fail' AND expense_status='Posted' AND version=1 AND amount=80"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-fail' AND status='posted'"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-fail:expense_edit:v2'"), 0);
+    });
+
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-repeat'));
       await store.commerce.postExpense('w05-cancel-repeat', paidInCash: false);
