@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/store_profile.dart';
@@ -680,6 +681,104 @@ void main() {
       expect(frozen.defaultSaleInvoiceCurrency, 'LBP');
       expect(store.runtime.profile.legalName, 'Later Legal Name');
       expect(store.runtime.profile.branches, isEmpty);
+    },
+  );
+
+
+  test(
+    'AUD-T01C-W14-SET-001-I-01 setup identity replaces foreign device id and repairs token',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final localDeviceId = store.runtime.identity.deviceId;
+      await store.runtime.updateIdentityDuringSetup(
+        store.runtime.identity.copyWith(
+          storeId: 'audit-w14-identity-boundary',
+          deviceId: 'foreign-device-id',
+          deviceToken: '   ',
+        ),
+      );
+
+      expect(store.runtime.identity.storeId, 'audit-w14-identity-boundary');
+      expect(store.runtime.identity.deviceId, localDeviceId);
+      expect(store.runtime.identity.deviceToken, isNotEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-001-RI-01 AUD-T01C-W14-SET-001-S-01 replaying setup identity keeps the same effective identity',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final requested = store.runtime.identity.copyWith(
+        storeId: 'audit-w14-replayed-identity',
+        branchId: 'main',
+        deviceToken: 'audit-w14-stable-token',
+      );
+
+      await store.runtime.updateIdentityDuringSetup(requested);
+      await store.runtime.updateIdentityDuringSetup(requested);
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(store.runtime.identity.storeId, 'audit-w14-replayed-identity');
+      expect(store.runtime.identity.branchId, 'main');
+      expect(store.runtime.identity.deviceToken, 'audit-w14-stable-token');
+      expect(store.sync.changes.where((item) => item.entityType == 'app_identity'),
+          isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-001-C-01 concurrent setup identities persist one complete identity',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final initial = store.runtime.identity;
+      final identityA = initial.copyWith(
+        storeId: 'audit-w14-store-a', branchId: 'branch-a',
+        deviceToken: 'audit-w14-token-a');
+      final identityB = initial.copyWith(
+        storeId: 'audit-w14-store-b', branchId: 'branch-b',
+        deviceToken: 'audit-w14-token-b');
+
+      await Future.wait<void>(<Future<void>>[
+        store.runtime.updateIdentityDuringSetup(identityA),
+        store.runtime.updateIdentityDuringSetup(identityB),
+      ]);
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      final identity = store.runtime.identity;
+      expect(
+        (identity.storeId == 'audit-w14-store-a' &&
+                identity.branchId == 'branch-a' &&
+                identity.deviceToken == 'audit-w14-token-a') ||
+            (identity.storeId == 'audit-w14-store-b' &&
+                identity.branchId == 'branch-b' &&
+                identity.deviceToken == 'audit-w14-token-b'),
+        isTrue,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-001-FA-01 unsafe setup role transition leaves host identity intact',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.runtime.updateIdentityDuringSetup(
+        store.runtime.identity.copyWith(deviceRole: DeviceRole.host),
+      );
+      final hostIdentity = store.runtime.identity;
+      await expectLater(
+        store.runtime.updateIdentityDuringSetup(
+          hostIdentity.copyWith(
+            deviceRole: DeviceRole.client,
+            syncMode: SyncMode.directConnected,
+            activeSyncTransport: 'direct',
+          ),
+        ),
+        throwsStateError,
+      );
+      expect(store.runtime.identity.deviceRole, DeviceRole.host);
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.identity.deviceRole, DeviceRole.host);
+      expect(store.runtime.identity.storeId, hostIdentity.storeId);
     },
   );
 
