@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:ventio/core/services/cash_operation_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/journal_entry.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -273,6 +276,62 @@ void main() {
           chunks.map((chunk) => chunk['collection']).toList(growable: false);
       expect(exportedCollections, isNot(contains('costCenters')));
       expect(exportedCollections, isNot(contains('accountingBranches')));
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
+
+  test(
+    'same-company client receives host cost center and accounting branch',
+    () async {
+      final host = await support.readyPhase5SqliteStore();
+      await AccountingService.createSimpleMasterData(
+        table: 'cost_centers',
+        code: 'W03-CLIENT-CC',
+        name: 'W03 client cost center',
+      );
+      await AccountingService.createSimpleMasterData(
+        table: 'accounting_branches',
+        code: 'W03-CLIENT-BR',
+        name: 'W03 client branch',
+      );
+      final hostDeviceId = host.runtime.identity.deviceId;
+      final chunks = await host.sync.exportSnapshotChunks(kind: 'full_store');
+      final hostSnapshotJson = jsonEncode(<String, Object?>{
+        'snapshotChunks': chunks,
+      });
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final client = await support.readyPhase5SqliteStore();
+      await client.security.recoverOnlineStoreOwnerIdentity(
+        storeId: 'ST-PHASE5',
+        branchId: 'BR-PHASE5',
+        storeName: 'Phase 5 Store',
+        username: 'owner',
+        password: 'OwnerPass123',
+        hostDeviceId: hostDeviceId,
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.localOnly,
+      );
+      await client.sync.importSnapshotJson(hostSnapshotJson);
+
+      final collections =
+          chunks.map((chunk) => chunk['collection']).toList(growable: false);
+      expect(collections, contains('costCenters'));
+      expect(collections, contains('accountingBranches'));
+      final clientDatabase = SqliteMigrationManager.database!;
+      final clientRows = await clientDatabase.customSelect(
+        '''
+        SELECT 'cost_center' AS kind, code, name FROM cost_centers
+        WHERE code = 'W03-CLIENT-CC'
+        UNION ALL
+        SELECT 'branch' AS kind, code, name FROM accounting_branches
+        WHERE code = 'W03-CLIENT-BR'
+        ORDER BY kind
+        ''',
+      ).get();
+      expect(clientRows, hasLength(2));
+      expect(clientRows.first.data['code'], 'W03-CLIENT-BR');
+      expect(clientRows.last.data['code'], 'W03-CLIENT-CC');
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
