@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -843,6 +845,98 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Your store'), findsOneWidget);
       expect(find.text('Unknown'), findsWidgets);
+    });
+
+    testWidgets('AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update', (tester) async {
+      // AUD-T01C-W16-SEC-012-CROSS: a remote success updates the matching local owner.
+      // AUD-T01C-W16-SEC-012-PERMISSION-DENIAL: wrong current password makes no remote request.
+      tester.view.physicalSize = const Size(1280, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(server.close);
+      var requestCount = 0;
+      Map<String, dynamic>? receivedBody;
+      server.listen((request) async {
+        requestCount += 1;
+        expect(request.uri.path, '/api/account/change-password');
+        expect(request.headers.value(HttpHeaders.authorizationHeader), 'Bearer w16-account-token');
+        receivedBody = jsonDecode(await utf8.decoder.bind(request).join()) as Map<String, dynamic>;
+        request.response
+          ..statusCode = HttpStatus.ok
+          ..headers.contentType = ContentType.json
+          ..write(jsonEncode({
+            'ok': true,
+            'message': 'Password updated',
+            'accountType': 'store_owner',
+            'storeId': 'ST-PHASE5',
+            'branchId': 'BR-PHASE5',
+            'username': 'owner',
+            'accountToken': 'w16-rotated-token',
+            'refreshToken': 'w16-new-refresh',
+          }));
+        await request.response.close();
+      });
+      await VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'http://127.0.0.1:${server.port}',
+      ).save();
+      await AccountAuthCache.save(const AccountAuthCache(
+        mode: 'account',
+        accountId: 'w16-account',
+        storeId: 'ST-PHASE5',
+        branchId: 'BR-PHASE5',
+        subscriptionStatus: 'active',
+        username: 'owner',
+        loginName: 'owner@w16',
+        accountType: 'store_owner',
+        accountToken: 'w16-account-token',
+        refreshToken: 'w16-refresh',
+      ));
+      final cache = AccountAuthCache.load()!;
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: StoreAccountDashboardPage(
+          store: store,
+          cache: cache,
+          hasStoreIdentity: true,
+          hasLocalStoreData: true,
+          canRecoverStoreData: false,
+          onRecoverStoreIdentity: () {},
+          onRecoverStoreData: () async {},
+          onLogout: () async {},
+          onLocaleChanged: (_) {},
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Account Settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Change password'));
+      await tester.pumpAndSettle();
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'WrongOwnerPassword');
+      await tester.enterText(fields.at(1), 'OwnerChanged987');
+      await tester.enterText(fields.at(2), 'OwnerChanged987');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+      await tester.pumpAndSettle();
+      expect(requestCount, 0);
+
+      await tester.enterText(fields.at(0), 'OwnerPass123');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+      await tester.pumpAndSettle();
+      expect(requestCount, 1);
+      expect(receivedBody?['currentPassword'], 'OwnerPass123');
+      expect(receivedBody?['newPassword'], 'OwnerChanged987');
+      expect(await store.security.login('owner', 'OwnerPass123'), isFalse);
+      expect(await store.security.login('owner', 'OwnerChanged987'), isTrue);
     });
   });
 }
