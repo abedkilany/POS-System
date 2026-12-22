@@ -50,16 +50,20 @@ void main() {
       summary: 'replay fixture event',
       storeId: 'ST-W23-A',
     );
-    final before = await AuditLogger.counts();
+    final before = (await AuditLogger.fetch())
+        .map((record) => record.toJson())
+        .toList(growable: false);
 
     final first = await AuditLogger.verifyIntegrity();
     final second = await AuditLogger.verifyIntegrity();
-    final after = await AuditLogger.counts();
+    final after = (await AuditLogger.fetch())
+        .map((record) => record.toJson())
+        .toList(growable: false);
 
     expect(first.ok, isTrue);
     expect(second.ok, isTrue);
     expect(first.checkedRows, 1);
     expect(second.checkedRows, 1);
-    expect(after['auditLogs'], before['auditLogs']);
+    expect(after, before);
   });
 }
