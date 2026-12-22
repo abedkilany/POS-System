@@ -924,7 +924,8 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-004, AUD-T01C-W02-005, and AUD-T01C-W02-029.
+  // AUD-T01C-W02-004, AUD-T01C-W02-005, AUD-T01C-W02-029,
+  // and AUD-T01C-W02-079.
   test('draft edit uses version compare and persists replacement line values',
       () async {
     final store = await _readyStore();
@@ -993,6 +994,19 @@ void main() {
     expect(afterReplay.items.single.quantity, 3);
     expect(afterReplay.items.single.unitCost, 7);
     expect(afterReplay.paidAmount, 5);
+    final reverted = await store.commerce.updatePurchaseDraft(
+      purchaseId: draft.id,
+      expectedVersion: afterReplay.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      paymentStatus: 'paid',
+      paymentMethod: 'Cash',
+      paidAmount: 0,
+    );
+    expect(reverted.supplierId, _supplierId);
+    expect(reverted.subtotal, 12);
+    expect(reverted.items.single.quantity, 2);
     final editEvents = await SqliteMigrationManager.database!.customSelect(
       "SELECT COUNT(*) AS total FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'update'",
       variables: <Variable<Object>>[Variable<String>(draft.id)],
@@ -1000,7 +1014,7 @@ void main() {
     expect(editEvents.read<int>('total'), greaterThanOrEqualTo(1));
   });
 
-  // AUD-T01C-W02-050.
+  // AUD-T01C-W02-050 and AUD-T01C-W02-077.
   test('concurrent draft editors cannot both commit the same version',
       () async {
     final store = await _readyStore();
@@ -1653,7 +1667,7 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-009 and AUD-T01C-W02-010.
+  // AUD-T01C-W02-009, AUD-T01C-W02-010, and AUD-T01C-W02-078.
   test('received purchase edit retains payment and blocks underfunded reduction',
       () async {
     final store = await _readyStore();
@@ -1690,6 +1704,27 @@ void main() {
     expect(changed.isReceived, isTrue);
     expect(changed.paidAmount, 10);
     expect(changed.balanceDue, 20);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 5);
+    await expectLater(
+      store.commerce.updatePurchaseDraft(
+        purchaseId: purchase.id,
+        expectedVersion: purchase.version,
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 5,
+            unitCost: 6,
+          ),
+        ],
+      ),
+      throwsStateError,
+    );
+    final afterReplay = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(afterReplay!.version, changed.version);
+    expect(afterReplay.items.single.quantity, 5);
     expect(await store.inventory.totalStockFromSqlite(_productId), 5);
 
     await expectLater(
