@@ -44,3 +44,4 @@
 - W02 checkpoint advanced to metadata commit `c7cd7a1` (test commit `404573a`): 56 claims / 55 remaining. It adds cancel-payable reversal, failed return-edit atomicity, zero-quantity line edit, settlement sync, and view-only print/duplicate permission cases. Partial/unaccepted.
 - W02 claim review at 56/111 confirms direct PUR-010 denial, PUR-012 refund permission/sync, PUR-014 print permission and PUR-019 duplicate permission evidence. No new mapping defect found in this batch; broader semantic review remains pending.
 - W02 advanced to delivery commit `b5a217d` (test commit `bad992e`): 58/111, 53 remaining; added draft-delete replay/sync and draft-edit sync assertions. Partial/unaccepted.
+- W03 checkpoint advanced to `abd6111`: 78/96, 18 remaining. Its cross-module evidence now exercises CashOperationService deposits against both a seeded account role and a newly created ledger account, with exported snapshot coverage. Review pending.
