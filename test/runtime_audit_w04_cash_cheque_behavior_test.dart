@@ -217,6 +217,35 @@ void main() {
       expect(count.read<int>('n'), 1);
     });
 
+    test('concurrent opening balance retries keep one journal reference', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 opening race', type: 'cash_drawer', code: 'w04-opening-race', accountId: 'acc_cash');
+      final locationId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-OPENING-RACE'").getSingle()).read<String>('id');
+      Future<bool> postOpening() async {
+        try {
+          await AccountingService.recordOpeningCashLocationBalance(
+            cashLocationId: locationId, amount: 18.50);
+          return true;
+        } on StateError {
+          return false;
+        }
+      }
+      await Future.wait(<Future<bool>>[postOpening(), postOpening()]);
+      final rows = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type='opening_balance' AND reference_id=?",
+        variables: <Variable<Object>>[Variable<String>('opening-balance-$locationId')]).getSingle();
+      final location = await db.customSelect('SELECT current_balance FROM cash_locations WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle();
+      expect(rows.read<int>('n'), 1);
+      expect(location.read<double>('current_balance'), 18.50);
+    });
+
     test('cash transfer atomically moves value once across two cash locations', () async {
       final db = await _db();
       addTearDown(() async {
@@ -427,6 +456,8 @@ void main() {
       await AccountingService.recordOpeningCashLocationBalance(
         cashLocationId: locationId, amount: 25.35,
         storeId: 'store-1', branchId: 'main', notes: 'counted opening cash');
+      await expectLater(AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: locationId, amount: 25.35), throwsStateError);
       expect((await db.customSelect('SELECT current_balance FROM cash_locations WHERE id=?',
         variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<double>('current_balance'), 25.35);
       final journal = await db.customSelect("""
