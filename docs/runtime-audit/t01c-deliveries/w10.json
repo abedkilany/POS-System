@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f7ffbd58bdb1a6497be8ed38966acaa01d89ca56",
+  "latestCommit": "3ff30a2de7716c405508f99ccc4ae3a051290c80",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1718,6 +1718,17 @@
       "independentExpectedBehavior": "Concurrent CSV imports for separate suppliers do not lose either imported row.",
       "fixtureSetup": "Product form with two known suppliers and a queued FilePicker stub completing two CSV selections independently.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-BARCODE-021",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings reject a missing required date",
+      "assertionEvidence": "Submitting empty dates leaves the dialog open and does not write production or expiry date preferences.",
+      "independentExpectedBehavior": "Rejected print settings do not persist a partial configuration.",
+      "fixtureSetup": "Barcode print dialog with empty date fields and initially empty SharedPreferences date keys.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1748,10 +1759,6 @@
     {
       "functionId": "BAR-002",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "BAR-002",
