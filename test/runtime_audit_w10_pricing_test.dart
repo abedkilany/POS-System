@@ -7,6 +7,7 @@ import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier_product_price.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/data/app_store.dart';
@@ -380,6 +381,37 @@ void main() {
     expect(restored.currentInventoryUnitCost, closeTo(7, 0.000001));
     await reloaded.runtime.prepareForShutdown();
     reloaded.dispose();
+  });
+
+  // AUD-T01C-W10-PRICE-052/053 cover missing-product and read-permission boundaries.
+  test('supplier purchase price comparison is scoped to product and requires view permission', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-purchase-comparison', code: 'W10-PURCHASE-COMPARE',
+      stock: 0, price: 10));
+    await store.commerce.createPurchase(
+      supplierId: 'w10-supplier-a', supplierName: 'W10 Supplier A',
+      paymentMethod: 'Credit', paymentStatus: 'credit',
+      items: const [PurchaseItem(productId: 'w10-purchase-comparison',
+        productName: 'W10 Purchase Compare', quantity: 2, unitCost: 8)]);
+    await store.commerce.createPurchase(
+      supplierId: 'w10-supplier-b', supplierName: 'W10 Supplier B',
+      paymentMethod: 'Credit', paymentStatus: 'credit',
+      items: const [PurchaseItem(productId: 'w10-purchase-comparison',
+        productName: 'W10 Purchase Compare', quantity: 4, unitCost: 3)]);
+
+    expect(store.commerce.purchasePriceHistoryForProduct('w10-missing-product'),
+        isEmpty);
+    expect(store.commerce.supplierPriceComparisonForProduct(
+      'w10-purchase-comparison').map((item) => item.unitCost), [3, 8]);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-purchase-viewer',
+        fullName: 'W10 purchase viewer', username: 'w10-purchase-viewer',
+        passwordHash: '', roleId: 'w10-purchase-no-role'),
+      currentRole: 'w10-purchase-no-role', permissions: <String>{},
+      rememberLogin: false);
+    expect(() => store.commerce.purchasePriceHistoryForProduct(
+      'w10-purchase-comparison'), throwsStateError);
   });
 
   // AUD-T01C-W10-PRICE-009 covers independent arithmetic; AUD-T01C-W10-PRICE-010 covers SQLite state.
