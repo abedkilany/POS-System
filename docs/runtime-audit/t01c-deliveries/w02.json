@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c1f855e0c8556bd7b4425f6a79d090467107c20f",
+  "latestCommit": "7482402f4c996166631c1f8edbfc840c357a99da",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1461,6 +1461,83 @@
       "independentExpectedBehavior": "Clear-cart confirmation is required only when transient cart lines exist; empty-cart clear is a no-op.",
       "fixtureSetup": "PurchaseWorkstationPage after confirming removal of its only cart line; invoke clear again and inspect dialog and durable purchase count.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-102",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF handles a source with no lines",
+      "assertionEvidence": "Building a PDF for an empty-line draft with missing supplier identity returns valid PDF bytes and creates no purchase row.",
+      "independentExpectedBehavior": "A missing-line source is handled without a crash or fabricated persistent purchase.",
+      "fixtureSetup": "SQLite-backed AppStore plus an independent zero-line Purchase model; call PurchasePdfService.buildPurchasePdf and inspect PDF signature and unchanged SQLite purchase state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-101",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "Two sequential and two overlapping PDF builds return valid documents while purchase row and single item row counts remain unchanged.",
+      "independentExpectedBehavior": "PDF rendering produces output bytes without mutating or duplicating persisted purchase data.",
+      "fixtureSetup": "SQLite-backed AppStore with one two-unit purchase draft; render repeated and concurrent PDFs, inspect byte signatures and durable purchase/item counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-104",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "PDF byte digests differ when only the supplied StoreProfile business name differs, showing profile content is included in the rendered document.",
+      "independentExpectedBehavior": "Purchase invoice PDF output incorporates the supplied store-profile identity alongside the purchase document.",
+      "fixtureSetup": "SQLite-backed AppStore and one draft; render with two otherwise identical profile copies bearing different names and compare output digests.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-101",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "A repeated build for the same source returns a valid PDF and leaves the one purchase and one item row unchanged.",
+      "independentExpectedBehavior": "Retrying PDF generation does not duplicate the underlying purchase or its items.",
+      "fixtureSetup": "SQLite-backed AppStore with one purchase draft; build the invoice PDF twice and inspect returned signatures and durable purchase/item counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-101",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "Two overlapping builds for one purchase both return valid PDF byte streams and do not change durable purchase/item row counts.",
+      "independentExpectedBehavior": "Overlapping render requests for one invoice can complete without corrupting the source purchase or duplicating its records.",
+      "fixtureSetup": "SQLite-backed AppStore with one purchase draft; execute two PDF builds concurrently and inspect each output signature plus persisted row counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-103",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "empty purchase history handles a missing result set",
+      "assertionEvidence": "With no source purchase rows, the page shows an empty history state and no duplicate action is available.",
+      "independentExpectedBehavior": "Duplicate-template creation requires an existing source purchase.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with zero purchase rows; pump PurchasesPage and inspect empty history and absence of duplicate action.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-104",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "The saved duplicate has a new purchase number while copying source supplier, warehouse, product identity, quantity and independently equal subtotal.",
+      "independentExpectedBehavior": "A duplicate template carries the original supplier, warehouse and catalog product context into a separate purchase draft.",
+      "fixtureSetup": "SQLite-backed AppStore with source draft; duplicate through PurchasesPage, save, then inspect copied supplier, warehouse, product and amount fields.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1474,29 +1551,9 @@
     },
     {
       "functionId": "PUR-014",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-014",
       "axis": "calculation"
     },
     {
-      "functionId": "PUR-014",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PUR-014",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-014",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PUR-014",
-      "axis": "concurrency"
-    },
-    {
       "functionId": "PUR-015",
       "axis": "permissions"
     },
@@ -1531,14 +1588,6 @@
     {
       "functionId": "PUR-018",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-019",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-019",
-      "axis": "cross_module"
     }
   ],
   "potentialDefects": [],
