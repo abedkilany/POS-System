@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "9ff670c0ac2f4b9ce959d17da4c5b326d04efccc",
+  "latestObservedRemoteHead": "2af01cdd11e81a84b0a30ed5b82c02110ba32046",
   "currentPhase": "T01c-in-progress",
   "items": [
     {
@@ -561,5 +561,11 @@
       "execution": "NOT_RUN"
     }
   ],
-  "excluded": []
+  "excluded": [],
+  "coverageSummary": {
+    "required": 3428,
+    "plannedNotRun": 999,
+    "remainingGaps": 2429,
+    "sourceContractOnlyAuthored": 148
+  }
 }

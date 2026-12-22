@@ -429,3 +429,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 
 - Added `AUD-BACKUP-IMPORT-ATOMIC`, which seeds SQLite product/customer records, submits malformed backup JSON, requires the parse failure, and independently rereads both records to verify neither changed.
 - Linked it to SYS-002 invalid-boundary and failure-atomicity rows; the invalid-boundary row already had a behavioral case and now has an additional specific assertion. Planned rows are now 1,005; actionable REQUIRED gaps are 2,429. The new case remains `NOT_RUN`.
+
+## 2026-12-22 — Matrix and checkpoint recount correction
+
+- Recomputed counts directly from all 4,596 matrix rows. The correct current totals are 999 REQUIRED rows planned and 2,429 gaps (29.14% planned coverage). A previous checkpoint summary was six planned rows too high; corrected checkpoint and queue summaries to the matrix count.
+- Rewrote `COVERAGE_MATRIX.md` with current coverage percentages for all 12 approved axes and 18 function groups.
+- Extended the static validator to recompute planned rows and require `planned + gaps = 3,428`.

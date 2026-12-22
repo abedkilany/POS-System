@@ -78,6 +78,18 @@ required_gap_keys = {
     if row["applicability"] == "REQUIRED" and row["coverageStatus"] != "PLANNED_NOT_RUN"
 }
 gaps = list(csv.DictReader((AUDIT / "T01C_GAPS.csv").open(encoding="utf-8")))
+required_planned_rows = sum(
+    row["applicability"] == "REQUIRED" and row["coverageStatus"] == "PLANNED_NOT_RUN"
+    for row in matrix_rows
+)
+require(
+    required_planned_rows == review["t01cGapList"]["behavioralOrAuthoredPlannedRows"],
+    "planned behavioral coverage recount mismatch",
+)
+require(
+    required_planned_rows + len(gaps) == 3428,
+    "required planned coverage plus actionable gaps mismatch",
+)
 require(len(gaps) == len(required_gap_keys), "T01c actionable gap coverage")
 gap_keys = [(row["function_id"], row["axis"]) for row in gaps]
 require(len(gap_keys) == len(set(gap_keys)), "duplicate T01c gap rows")
@@ -90,4 +102,4 @@ require(
     ),
     "phase status",
 )
-print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored={len(authored)} source_contract_only={len(authored_source_only)} risk_ids=67 duplicate_ids=0 unsupported_coverage=0 dangling_references=0 t01c_gaps={len(gaps)} execution=NOT_RUN")
+print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored={len(authored)} source_contract_only={len(authored_source_only)} risk_ids=67 duplicate_ids=0 unsupported_coverage=0 dangling_references=0 planned={required_planned_rows} t01c_gaps={len(gaps)} execution=NOT_RUN")
