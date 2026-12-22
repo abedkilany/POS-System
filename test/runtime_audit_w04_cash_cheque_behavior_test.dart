@@ -295,6 +295,53 @@ void main() {
       expect(legs.every((r) => r.read<double>('amount') == 30), isTrue);
     });
 
+    test('cash transfer balances and ledger survive SQLite reopen', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-transfer-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      for (final row in <List<Object>>[
+        <Object>['w04-from-restart', 'W04-FROM-RESTART', 100.0],
+        <Object>['w04-to-restart', 'W04-TO-RESTART', 20.0],
+      ]) {
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id,code,name,type,account_id,current_balance,created_at,updated_at,store_id,branch_id)
+          VALUES (?,?,?,'cash_drawer','acc_cash',?,?,?,'store-1','main')
+          ''', variables: <Variable<Object>>[
+          Variable<String>(row[0] as String), Variable<String>(row[1] as String),
+          Variable<String>('location ${row[1]}'), Variable<double>(row[2] as double),
+          const Variable<String>(_now), const Variable<String>(_now),
+        ]);
+      }
+      final transferId = await AccountingService.createCashTransfer(
+        authorization: TestBusinessSessionContext(),
+        fromLocationId: 'w04-from-restart', toLocationId: 'w04-to-restart',
+        amount: 14, idempotencyKey: 'w04-restart-transfer', notifyChange: false);
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final from = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-from-restart'").getSingle()).read<double>('current_balance');
+      final to = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-to-restart'").getSingle()).read<double>('current_balance');
+      final transfer = await db.customSelect('SELECT id,amount,status FROM cash_transfers WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(transferId)]).getSingle();
+      expect(from, 86);
+      expect(to, 34);
+      expect(transfer.read<double>('amount'), 14);
+      expect(transfer.read<String>('status'), 'posted');
+      final legs = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_id=?',
+        variables: <Variable<Object>>[Variable<String>(transferId)]).getSingle();
+      expect(legs.read<int>('n'), 2);
+    });
+
     test('cash transfer rejects an unauthorised and unfunded request without partial writes', () async {
       final db = await _db();
       addTearDown(() async {
