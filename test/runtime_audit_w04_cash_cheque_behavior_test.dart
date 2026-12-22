@@ -324,6 +324,50 @@ void main() {
       expect((await ledger.list(cashDrawerSessionId: 'w04-shift', direction: 'in')).single.id, 'w04-in');
     });
 
+    test('concurrent drawer open and close requests each commit one shift transition', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 concurrent drawer', type: 'cash_drawer', code: 'w04-race-drawer',
+        accountId: 'acc_cash', storeId: 'store-1', branchId: 'main');
+      final locationId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-RACE-DRAWER'").getSingle()).read<String>('id');
+      final auth = TestBusinessSessionContext();
+      Future<bool> openOnce() async {
+        try {
+          await AccountingService.openCashDrawer(authorization: auth,
+            drawerNo: 'W04-RACE', openingBalance: 40, cashLocationId: locationId);
+          return true;
+        } on StateError {
+          return false;
+        }
+      }
+      final opens = await Future.wait(<Future<bool>>[openOnce(), openOnce()]);
+      expect(opens.where((opened) => opened).length, 1);
+      final sessionId = (await db.customSelect(
+        "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<String>('id');
+      Future<bool> closeOnce() async {
+        try {
+          await AccountingService.closeCashDrawer(authorization: auth,
+            sessionId: sessionId, countedCash: 40);
+          return true;
+        } on StateError {
+          return false;
+        }
+      }
+      final closes = await Future.wait(<Future<bool>>[closeOnce(), closeOnce()]);
+      expect(closes.where((closed) => closed).length, 1);
+      final rows = await db.customSelect(
+        "SELECT status FROM cash_drawer_sessions WHERE cash_location_id=?",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).get();
+      expect(rows, hasLength(1));
+      expect(rows.single.read<String>('status'), 'closed');
+    });
+
     test('drawer open replay and negative close preserve one open session', () async {
       final db = await _db();
       addTearDown(() async {
