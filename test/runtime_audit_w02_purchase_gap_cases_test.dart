@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/purchase_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
@@ -1069,5 +1070,22 @@ void main() {
       ),
       1,
     );
+  });
+
+  // AUD-T01C-W02-044.
+  test('purchase invoice print service returns a PDF document', () async {
+    final store = await _readyStore();
+    final purchase = await _draft(store);
+
+    final bytes = await PurchasePdfService.buildPurchasePdf(
+      purchase: purchase,
+      profile: store.runtime.profile,
+      locale: const Locale('en'),
+    );
+
+    expect(bytes.length, greaterThan(1000));
+    expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
+    expect(purchase.items.single.productName, 'W02 fixture product');
+    expect(purchase.subtotal, 12);
   });
 }
