@@ -20,3 +20,4 @@
 - Static metadata check found W02 and W03 partial delivery case IDs unique and referenced declarations present in their test files; semantic review remains pending and partial scopes are not accepted.
 - W02 checkpoint advanced to branch head `a595e0a`: 30 claims / 81 remaining. Another uncommitted batch is being developed; no W02 engineering review has yet been marked accepted.
 - W01 corrected its checkpoint at metadata commit `bb5dc12` (test commit `26f4508`): 40 claims / 77 remaining. Structural recheck now confirms unique case IDs, literal test declarations, and `NOT_RUN`; this only clears the previously raised metadata defect and is not full semantic acceptance.
+- W02 checkpoint is now pushed at `f00d251`: 32 claims / 79 remaining. New widget behavior checks transient purchase cart clearing without changing purchase rows or physical stock. Partial and not accepted.
