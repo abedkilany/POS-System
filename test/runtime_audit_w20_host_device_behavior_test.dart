@@ -17,6 +17,9 @@ import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/user_role.dart';
 
 const _secureStorageChannel =
     MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
@@ -269,6 +272,85 @@ void main() {
             .map((change) => change.id)
             .toSet(),
         beforeChangeIds,
+      );
+    });
+
+    test('client without sync permission cannot create or persist a host-transfer request',
+        () async {
+      // AUD-T01C-W20-017: user permission denial is mutation-free after reopen.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      expect(
+        await clientStore.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'AdminPass123',
+        ),
+        isTrue,
+      );
+      final limitedPermissions = Set<String>.from(AppPermission.all)
+        ..remove(AppPermission.syncManage);
+      await clientStore.security.addOrUpdateRole(
+        UserRole(
+          id: 'w20-no-sync-manage',
+          name: 'W20 no sync permission',
+          permissions: limitedPermissions,
+        ),
+      );
+      expect(
+        await clientStore.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'AdminPass123',
+        ),
+        isTrue,
+      );
+      await clientStore.security.addOrUpdateUser(
+        const AppUser(
+          id: 'w20-limited-user',
+          fullName: 'W20 Limited User',
+          username: 'w20-limited',
+          passwordHash: '',
+          roleId: 'w20-no-sync-manage',
+        ),
+        password: 'LimitedPass123',
+      );
+      expect(
+        await clientStore.security.login('w20-limited', 'LimitedPass123'),
+        isTrue,
+      );
+      expect(clientStore.security.hasPermission(AppPermission.syncManage),
+          isFalse);
+      final changesBeforeRequest = clientStore.sync.changes.length;
+
+      await expectLater(
+        clientStore.sync.requestHostTransfer(reason: 'not authorized'),
+        throwsA(isA<StateError>()),
+      );
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        isNull,
+      );
+      expect(clientStore.sync.changes.length, changesBeforeRequest);
+      expect(
+        clientStore.sync.changes.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
+      );
+
+      final reopened = await fixture.reopen();
+      expect(reopened.security.hasPermission(AppPermission.syncManage), isFalse);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      expect(
+        LocalDatabaseService.getString('host_transfer_request_v1'),
+        isNull,
+      );
+      expect(reopened.sync.changes.length, changesBeforeRequest);
+      expect(
+        reopened.sync.changes.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
       );
     });
 
