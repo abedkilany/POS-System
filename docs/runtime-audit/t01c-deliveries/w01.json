@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "831697465c615564914c8bf929f4f5e73c5fbca3",
+  "latestCommit": "7fa6334fce6a6428fbe4a6b20a40ffd570e49ca1",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1433,13 +1433,33 @@
       "fixtureSetup": "Two held carts persisted and reopened from SQLite; a new active draft line is added before opening held-cart deletion controls.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-002-0021-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0021 hold, restore, and clear cart honor empty and restricted boundaries'",
+      "assertionEvidence": "Attempting to hold an empty cart opens no hold dialog and creates no held-cart entry.",
+      "independentExpectedBehavior": "An empty draft cannot be held; the held-cart count remains zero.",
+      "fixtureSetup": "Fresh SQLite AppStore; actual sales workflow and/or persisted invoice is passed through the user-facing SalesPage/PDF export interaction.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-019-0033-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data'",
+      "assertionEvidence": "The sale invoice and store profile are rendered into a PDF passed to the printing share platform channel with the invoice filename.",
+      "independentExpectedBehavior": "Invoice sharing carries sales document data and store profile into the PDF export service while leaving ledger state untouched.",
+      "fixtureSetup": "Fresh SQLite AppStore; actual sales workflow and/or persisted invoice is passed through the user-facing SalesPage/PDF export interaction.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SAL-002",
-      "axis": "invalid_boundary"
-    },
     {
       "functionId": "SAL-002",
       "axis": "cross_module"
@@ -1554,10 +1574,6 @@
     },
     {
       "functionId": "SAL-019",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SAL-019",
       "axis": "retry_idempotency"
     },
     {
@@ -1588,8 +1604,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 80,
-  "remainingPairCount": 37,
+  "writtenPairCount": 82,
+  "remainingPairCount": 35,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
