@@ -299,6 +299,15 @@ void main() {
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-reverse:expense_edit:v2' AND status='posted'"), 1);
     });
 
+    test('[AUD-T01C-W05-050] editing a draft stores its requested amount without financial posting', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-draft-calculation', amount: 80));
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-draft-calculation', amount: 91.25));
+      final row = await SqliteMigrationManager.database!.customSelect("SELECT amount,expense_status FROM expenses WHERE id='w05-draft-calculation'").getSingle();
+      expect((row.data['amount'] as num).toDouble(), 91.25);
+      expect(row.data['expense_status'], 'Draft');
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-draft-calculation'"), 0);
+    });
+
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-repeat'));
       await store.commerce.postExpense('w05-cancel-repeat', paidInCash: false);
