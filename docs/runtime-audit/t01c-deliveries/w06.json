@@ -2,7 +2,7 @@
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1f8f4ce35fd3d3ff99861588abccf650921d300a",
+  "latestCommit": "115159234c11921517d86f8529badf74c8d6e8a2",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -584,13 +584,31 @@
       "independentExpectedBehavior": "A successfully created customer must remain durable and load into a new application store instance after restart.",
       "fixtureSetup": "Create one customer in the Phase 5 SQLite fixture, prepare the store for shutdown, dispose it, initialize a fresh AppStore without resetting SQLite, and query both SQLite and the hydrated collection.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W06-CUS002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS002-PERMISSIONS view-only role cannot edit customer",
+      "assertionEvidence": "A session with customers.view only is rejected; original durable fields and cached name remain unchanged.",
+      "independentExpectedBehavior": "Editing customer master data requires customers.manage; denial preserves durable and in-memory state.",
+      "fixtureSetup": "Create a customer, apply a view-only session, call the public update operation with changed fields, then query SQLite and AppStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W06-CUS003-REVERSAL",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-REVERSAL restoring a tombstoned customer reactivates same identity",
+      "assertionEvidence": "After soft deletion, updating the same ID clears the tombstone and updates the sole durable identity.",
+      "independentExpectedBehavior": "Restoring an existing customer must reactivate its original identity rather than leave it deleted or create a duplicate row.",
+      "fixtureSetup": "Create one customer, soft-delete it through the commerce port, then update the same ID and inspect durable row count/status and cache.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "CUS-002",
-      "axis": "permissions"
-    },
     {
       "functionId": "CUS-002",
       "axis": "restart"
@@ -598,10 +616,6 @@
     {
       "functionId": "CUS-003",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "CUS-003",
-      "axis": "reversal"
     },
     {
       "functionId": "CUS-003",
