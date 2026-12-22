@@ -976,4 +976,34 @@ void main() {
       expect(restored.referenceUtc.toUtc(), fixture.sale.date.toUtc());
     },
   );
+
+  test(
+    'AUD-T01C-W07-RPT017-ATOMIC failed metrics rebuild retains the previous report rows',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      await BusinessSqliteStore.refreshDailyMetrics(fixture.database);
+      final before = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, sales_profit, sales_count FROM daily_metrics ORDER BY metric_date',
+      ).get();
+      await fixture.database.customStatement('''
+        CREATE TRIGGER w07_fail_report_metrics
+        BEFORE INSERT ON daily_metrics
+        BEGIN SELECT RAISE(ABORT, 'w07 injected report metrics failure'); END
+      ''');
+
+      await expectLater(
+        BusinessSqliteStore.refreshDailyMetrics(fixture.database),
+        throwsA(isA<Object>()),
+      );
+      final after = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, sales_profit, sales_count FROM daily_metrics ORDER BY metric_date',
+      ).get();
+      expect(after, hasLength(before.length));
+      expect(after.single.data['metric_date'], before.single.data['metric_date']);
+      expect(after.single.data['sales_total'], before.single.data['sales_total']);
+      expect(after.single.data['sales_profit'], before.single.data['sales_profit']);
+      expect(after.single.data['sales_count'], before.single.data['sales_count']);
+    },
+  );
 }
