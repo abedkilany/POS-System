@@ -322,7 +322,7 @@ All 600 legacy declaration bodies were statically located and inventoried with e
 - Rechecked function/risk references; structural validation reports zero dangling references.
 - Preserved and inventoried all 374 authored T01c scenarios. All 67 risks have at least one authored scenario link.
 - Identified two byte-identical duplicate declaration pairs (LEG-436/438 and LEG-437/439).
-- Produced 2160 REQUIRED function-axis coverage gaps in `T01C_GAPS.csv`; 1,268 required slots have planned test cases, all NOT_RUN.
+- Initial count was 2,160 REQUIRED function-axis coverage gaps in `T01C_GAPS.csv`; this was superseded by the coverage classification correction below, which established the current count of 2,456. At that initial point, 1,268 required slots had planned test cases, all NOT_RUN.
 - T01c is marked READY_FOR_EXECUTION; no test, build, analyzer, app, or Actions workflow was run.
 
 
