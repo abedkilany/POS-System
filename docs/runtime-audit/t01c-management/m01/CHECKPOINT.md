@@ -168,3 +168,5 @@
 - W07 advanced to 73/91 (18 remaining), adding report empty-state boundaries and chart-of-accounts invalid-code/used-account protection; test `4c243b97c189971d5f724a84ac9404a377d3f017`, delivery `f115fa5`, `NOT_RUN`.
 - W08 advanced to 29/131 (102 remaining), adding supplier create/delete restart and same-ID delete/restore contracts; test `549c0b22ed23b618a062ebe708f90029671172af`, delivery `a1844130acc9d026a68e35cbb8470371bc40d609`, `NOT_RUN`.
 - Latest W06/W07/W08 static checks show exact partitions, unique IDs and no missing declaration strings. Structural total: 615/863 before semantic acceptance.
+- W08 advanced to 36/131 (95 remaining), adding QUO-003 deletion boundary/permission/retry/concurrency/failure/restart/sync contracts; test `45be1fa1de2e3785df1414798ccfc34d79d108d2`, delivery `ee9d6f16175fb53c02b3f313c348eef1813e7411`, `NOT_RUN`.
+- Structural total across W01–W08 is 622/863 before acceptance.
