@@ -967,6 +967,36 @@ void main() {
   );
 
   test(
+    'failed period insert leaves no partial accounting-period row',
+    () async {
+      await database.customStatement('''
+        CREATE TRIGGER w03_reject_period_insert
+        BEFORE INSERT ON accounting_periods
+        WHEN NEW.name = 'W03 failure injection'
+        BEGIN
+          SELECT RAISE(ABORT, 'W03 intentional period insert rejection');
+        END;
+      ''');
+      await expectLater(
+        AccountingService.createAccountingPeriod(
+          name: 'W03 failure injection',
+          startDate: DateTime.utc(2037, 8, 10),
+          endDate: DateTime.utc(2037, 8, 20),
+        ),
+        throwsA(anything),
+      );
+      expect(
+        await _count(
+          database,
+          'accounting_periods',
+          where: "WHERE name = 'W03 failure injection'",
+        ),
+        0,
+      );
+    },
+  );
+
+  test(
     'closed period blocks reversal without changing the original journal',
     () async {
       final now = DateTime.now().toUtc();
