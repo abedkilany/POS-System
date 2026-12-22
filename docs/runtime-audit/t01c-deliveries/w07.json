@@ -1,0 +1,828 @@
+{
+  "workerId": "W07",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "528823ce6726a00fc8f248e134588353bb2444fd",
+  "exactAssignedPairs": [
+    {
+      "functionId": "ACC-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "sync"
+    },
+    {
+      "functionId": "RPT-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "ACC-017",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC017",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "assertionEvidence": "Queries active fixed_assets and posted journal lines linked by reference_id.",
+      "independentExpectedBehavior": "A $125.50 purchase creates one active asset with balanced $125.50 acquisition posting.",
+      "fixtureSetup": "Fresh in-memory SQLite; fixed-equipment asset account, cash payment account, date, store and branch.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-ACC017",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "assertionEvidence": "Compares stored asset value and GL debit/credit to fixture value 125.50.",
+      "independentExpectedBehavior": "The asset and journal both represent the independently specified $125.50 purchase.",
+      "fixtureSetup": "Same successful acquisition fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-ACC017",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "assertionEvidence": "Queries fixed_assets, journal_entries and journal_lines after the call.",
+      "independentExpectedBehavior": "The asset and posted journal rows persist with their acquisition reference.",
+      "fixtureSetup": "Same successful acquisition fixture; direct SQLite reads.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-ACC017",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal",
+      "assertionEvidence": "Matches fixed asset account debit and cash credit in the persisted journal.",
+      "independentExpectedBehavior": "Fixed-asset subledger and GL acquisition amounts reconcile.",
+      "fixtureSetup": "Same successful acquisition fixture with explicit detail asset and cash accounts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC017",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017 nonpositive purchase is rejected without persistence",
+      "assertionEvidence": "Expects ArgumentError for zero purchase value, then queries asset and journal counts.",
+      "independentExpectedBehavior": "A zero-value purchase is rejected without creating asset or journal rows.",
+      "fixtureSetup": "Fresh in-memory SQLite; valid asset account; purchase value zero.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC018",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018 concurrent depreciation caps each month at remaining cost",
+      "assertionEvidence": "Checks three persisted periods and aggregate balanced depreciation journal lines.",
+      "independentExpectedBehavior": "A $100 three-month asset depreciates through three periods and its schedule balances to $100.",
+      "fixtureSetup": "Fresh SQLite; $100 asset, 3-month life, acquired Jan 1, cutoff Mar 15, fixed store/branch.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-ACC018",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018 concurrent depreciation caps each month at remaining cost",
+      "assertionEvidence": "Reads depreciation rows and linked posted journal totals directly from SQLite.",
+      "independentExpectedBehavior": "Three schedule rows persist and depreciation GL debits/credits each total $100.",
+      "fixtureSetup": "Same $100 / 3-month fixture; queries require posted, nondeleted rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC018-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018 depreciation journal and schedule fail atomically",
+      "assertionEvidence": "SQLite trigger aborts the schedule insert; after the error checks zero schedule and depreciation journal rows.",
+      "independentExpectedBehavior": "The journal insertion rolls back when its paired schedule row fails.",
+      "fixtureSetup": "Fresh database, one valid asset, deterministic BEFORE INSERT failure trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC019",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019 future and zero-life assets receive no depreciation",
+      "assertionEvidence": "Calls all-assets operation before acquisition month with future and zero-life assets; checks zero result and no rows.",
+      "independentExpectedBehavior": "No elapsed month or no positive life yields no depreciation periods.",
+      "fixtureSetup": "Fresh SQLite; future-dated $60 asset and $60 zero-life asset; cutoff Dec 31 2025.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-ACC019",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019 future and zero-life assets receive no depreciation",
+      "assertionEvidence": "Counts schedule rows after all-assets operation.",
+      "independentExpectedBehavior": "No ineligible depreciation periods are persisted.",
+      "fixtureSetup": "Same future/zero-life fixtures; direct SQLite query.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC019-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019 all-asset failure leaves no partial depreciation rows",
+      "assertionEvidence": "Injects schedule insert abort, catches failure, checks schedule and depreciation-journal counts.",
+      "independentExpectedBehavior": "The failed first schedule transaction leaves no journal or schedule partial rows.",
+      "fixtureSetup": "Fresh SQLite; two valid assets; trigger aborts the first schedule insert.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "ACC-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "sync"
+    },
+    {
+      "functionId": "RPT-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "IN_PROGRESS",
+  "execution": "NOT_RUN"
+}
