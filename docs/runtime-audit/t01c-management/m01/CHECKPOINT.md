@@ -173,3 +173,6 @@
 - W06 reached 20/109 (89 remaining): CUS004 receipt reversal contract and CUS006 balance projection with independent debit-minus-credit expected total; test `622cf8c407302315ec322d6b664667ff052dc7f5`, delivery `29d949593b0ab015f7c9b707dc34daf0198a8fd8`, `NOT_RUN`.
 - W07 reached 76/91 (15 remaining), adding open-drawer/report snapshot reopen and repeated dashboard request checks; test `4ef6b2d2162439389c7f11a173bf5cd03b980545`, delivery `55aa143`, `NOT_RUN`.
 - Static check confirms W06/W07/W08 have exact pair partitions, unique IDs and all declarations mapped. Structural total: 627/863 before acceptance.
+- W07 reached 78/91 (13 remaining), adding empty-location cash balance and file-backed cash-transfer audit reopen contracts; test `dea95567f9e702eb6534159247b7cc47449f77a1`, delivery `4a1f1ba`, `NOT_RUN`.
+- W08 reached 48/131 (83 remaining), adding DLV-002/003 lifecycle boundary, permission, concurrency, failure, restart and sync contracts; test `1db157d25a0f1b4e897831468e8e137958b73101`, delivery `c49584ff7a16f16921f65c5385b2029b604be21b`, `NOT_RUN`.
+- Static declaration/unique-ID checks pass for W06, W07 and W08 at these counts. Structural total is 641/863 before acceptance.
