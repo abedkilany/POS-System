@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ddbb214ca8e08623233d51fb6a3a91d7cac32edb",
+  "latestCommit": "bc4cfc906a5c8f0b0b9c51d3454feae766114a00",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1437,6 +1437,83 @@
       "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access selected-order printing.",
       "fixtureSetup": "SQLite-backed AppStore and seeded manufacturing data; delete path is checked against a missing ID or a temporary SQLite trigger.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-005-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "A trigger aborts insertion of the started-order row; after the exception the database contains zero orders for the recipe, and a clean retry then succeeds.",
+      "independentExpectedBehavior": "A failed start transaction leaves no durable draft order or partial create state.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-MFG-005-REVERSAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Queries zero stock movements for the newly started in-progress order; starting a draft posts no stock to reverse.",
+      "independentExpectedBehavior": "An unposted start operation has no inventory movement effect; the reversal boundary is explicitly empty until completion.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Repeats the identical edit against the same order ID and verifies one durable manufacturing-order row with unchanged saved recipe/quantity fields.",
+      "independentExpectedBehavior": "Replaying an identical open-order edit updates the same entity rather than duplicating the order record.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Two simultaneous updates race on one order; the final SQLite row must be one complete coherent request tuple and exactly one active order row remains.",
+      "independentExpectedBehavior": "Concurrent open-order edits cannot persist a mixed recipe/quantity/notes tuple or duplicate the order row.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-AUX-073-RESTART",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Reconstructs AppStore after foundation normalization and re-queries SQLite product costs, verifying the retained active cost remains $5.",
+      "independentExpectedBehavior": "Normalized active product cost and retained tombstones survive foundation reinitialization and application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed fixture with normalized cost snapshots or zero-cost batch repair and reversal; a new AppStore loads the same database after reinitialization.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-AUX-081-RESTART",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Reconstructs AppStore after reversal and checks reversed order status, restored raw/output balances, and repaired batch cost.",
+      "independentExpectedBehavior": "Zero-cost repair and reversal effects survive application-store reconstruction without losing corrected batch valuation.",
+      "fixtureSetup": "SQLite-backed fixture with normalized cost snapshots or zero-cost batch repair and reversal; a new AppStore loads the same database after reinitialization.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-002-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Repeats an identical same-ID edit with stale caller metadata and checks the replay still resolves current product metadata/cost and leaves exactly one recipe entity.",
+      "independentExpectedBehavior": "A retry of the same edit to the same BOM does not duplicate the BOM and persists the catalog-derived $5 unit estimate.",
+      "fixtureSetup": "SQLite-backed store; BOM updated to five raw units at seeded $4 cost and four output units; replay uses identical business values with deliberately untrusted component metadata.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1445,36 +1522,8 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "MFG-002",
-      "axis": "retry_idempotency"
-    },
-    {
       "functionId": "MFG-005",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "MFG-005",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "MFG-005",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "MFG-006",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "MFG-006",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [
