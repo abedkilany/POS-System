@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "6ea981b9edf15865e30a5eb6956f72160503baf2",
+  "latestCommit": "4318ad0582fcbaf9584d5a1f0e8b25078e1b1860",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -953,6 +953,17 @@
       "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
       "assertionEvidence": "After deleting the key, LocalDatabaseService reset closes the database; after reopen getString remains null and SQL confirms zero settings rows.",
       "independentExpectedBehavior": "A committed database key deletion must remain in effect across close and reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_concurrency_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row. Two complete, conflicting customer versions are concurrently submitted through LocalDatabaseService.setString to that isolated file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-CONCURRENT-EDIT",
+      "testDeclaration": "concurrent typed row edits leave one complete committed version",
+      "assertionEvidence": "After both writes complete, SQL reads exactly one row for the id; its name/address pair equals either complete submitted version, never a mixed pair, and PRAGMA integrity_check reports ok.",
+      "independentExpectedBehavior": "Concurrent row edits must leave a structurally valid database with one complete committed row version and no torn fields or duplicate ids."
     }
   ],
   "remainingPairs": [
@@ -979,10 +990,6 @@
     {
       "functionId": "SYS-011",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-011",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-012",
@@ -1142,7 +1149,8 @@
     "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
     "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
     "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted.",
-    "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted."
+    "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Concurrent typed-row edit behavior is authored against an isolated file but remains unexecuted; winning version ordering is deliberately unspecified."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
