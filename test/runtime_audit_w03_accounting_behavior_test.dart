@@ -99,6 +99,30 @@ void main() {
             .then((rows) => rows.where((row) => row.id == created.id).length),
         1,
       );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2037, 4, 1),
+          referenceType: 'w03_created_account_post',
+          referenceId: created.id,
+          description: 'W03 created account is postable',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(accountId: created.id, debit: 12, credit: 0),
+            const JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 12),
+          ],
+        ),
+      );
+      final createdAccountPosting = await database.customSelect(
+        '''
+        SELECT account_id, debit, credit FROM journal_lines jl
+        JOIN journal_entries je ON je.id = jl.entry_id
+        WHERE je.reference_type = 'w03_created_account_post'
+          AND je.reference_id = ? AND je.status = 'posted'
+        ''',
+        variables: <Variable<Object>>[Variable<String>(created.id)],
+      ).get();
+      expect(createdAccountPosting, hasLength(2));
+      expect(createdAccountPosting.first.data['account_id'], created.id);
+      expect((createdAccountPosting.first.data['debit'] as num).toDouble(), 12);
     },
   );
 
@@ -177,6 +201,48 @@ void main() {
   );
 
   test(
+    'concurrent edits of one account persist one complete requested value set',
+    () async {
+      final account = await AccountingService.createAccount(
+        code: 'W03-EDIT-RACE',
+        name: 'W03 race original',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      final results = await Future.wait<bool>(<Future<bool>>[
+        AccountingService.updateAccount(
+          accountId: account.id,
+          code: 'W03-EDIT-RACE-A',
+          name: 'W03 race writer A',
+          type: 'expense',
+          normalBalance: 'debit',
+          currency: 'usd',
+        ).then((_) => true, onError: (_) => false),
+        AccountingService.updateAccount(
+          accountId: account.id,
+          code: 'W03-EDIT-RACE-B',
+          name: 'W03 race writer B',
+          type: 'expense',
+          normalBalance: 'debit',
+          currency: 'eur',
+        ).then((_) => true, onError: (_) => false),
+      ]);
+      expect(results, everyElement(isTrue));
+      final saved = (await AccountingService.listAccounts(activeOnly: false))
+          .singleWhere((row) => row.id == account.id);
+      expect(
+        (saved.code == 'W03-EDIT-RACE-A' &&
+                saved.name == 'W03 race writer A' &&
+                saved.currency == 'USD') ||
+            (saved.code == 'W03-EDIT-RACE-B' &&
+                saved.name == 'W03 race writer B' &&
+                saved.currency == 'EUR'),
+        isTrue,
+      );
+    },
+  );
+
+  test(
     'deactivating a ledger account prevents a cross-module journal post without side effects',
     () async {
       final account = await AccountingService.createAccount(
@@ -248,6 +314,10 @@ void main() {
         accountId: account.id,
         active: true,
       );
+      await AccountingService.setAccountActive(
+        accountId: account.id,
+        active: true,
+      );
       expect(
         (await AccountingService.listAccounts()).any((row) => row.id == account.id),
         isTrue,
@@ -285,6 +355,43 @@ void main() {
           database,
           'accounts',
           where: "WHERE id = '${account.id}' AND deleted_at = ''",
+        ),
+        1,
+      );
+      final unused = await AccountingService.createAccount(
+        code: 'W03-DELETE-RETRY',
+        name: 'W03 unused account',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      await AccountingService.deleteAccount(unused.id);
+      await expectLater(
+        AccountingService.deleteAccount(unused.id),
+        throwsA(anything),
+      );
+      expect(
+        await _count(
+          database,
+          'accounts',
+          where: "WHERE id = '${unused.id}' AND deleted_at <> ''",
+        ),
+        1,
+      );
+      final racingDelete = await AccountingService.createAccount(
+        code: 'W03-DELETE-RACE',
+        name: 'W03 concurrent deletion',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      await Future.wait<void>(<Future<void>>[
+        AccountingService.deleteAccount(racingDelete.id),
+        AccountingService.deleteAccount(racingDelete.id),
+      ]);
+      expect(
+        await _count(
+          database,
+          'accounts',
+          where: "WHERE id = '${racingDelete.id}' AND deleted_at <> ''",
         ),
         1,
       );
@@ -413,6 +520,55 @@ void main() {
   );
 
   test(
+    'concurrent manual journal posts each commit one balanced entry',
+    () async {
+      Future<void> post(String reference, double amount) =>
+          AccountingService.createManualJournalEntry(
+            entryDate: DateTime.utc(2037, 5, 17),
+            description: 'W03 concurrent $reference',
+            lines: <JournalLineDraft>[
+              JournalLineDraft(
+                accountId: 'acc_rent_expense',
+                debit: amount,
+                credit: 0,
+              ),
+              JournalLineDraft(
+                accountId: 'acc_cash',
+                debit: 0,
+                credit: amount,
+              ),
+            ],
+          );
+
+      await Future.wait<void>(<Future<void>>[
+        post('A', 32),
+        post('B', 46),
+      ]);
+      final rows = await database.customSelect(
+        '''
+        SELECT je.description, jl.account_id, jl.debit, jl.credit
+        FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'manual_journal'
+          AND je.description IN ('W03 concurrent A', 'W03 concurrent B')
+          AND je.status = 'posted' AND je.deleted_at = ''
+        ORDER BY je.description, jl.line_no
+        ''',
+      ).get();
+      expect(rows, hasLength(4));
+      final totalDebit = rows.fold<double>(
+        0,
+        (sum, row) => sum + (row.data['debit'] as num).toDouble(),
+      );
+      final totalCredit = rows.fold<double>(
+        0,
+        (sum, row) => sum + (row.data['credit'] as num).toDouble(),
+      );
+      expect(totalDebit, 78);
+      expect(totalCredit, 78);
+    },
+  );
+
+  test(
     'manual journal edit appends a replacement and reverses original postings',
     () async {
       await AccountingService.createManualJournalEntry(
@@ -460,6 +616,14 @@ void main() {
       expect((replacementLines.first.data['debit'] as num).toDouble(), 53);
       expect(replacementLines.last.data['account_id'], 'acc_cash');
       expect((replacementLines.last.data['credit'] as num).toDouble(), 53);
+      final trialBalance = await AccountingService.trialBalanceReport(
+        from: DateTime.utc(2037, 6, 6),
+        to: DateTime.utc(2037, 6, 10),
+      );
+      final expenseBalance = trialBalance.singleWhere(
+        (row) => row.accountId == 'acc_rent_expense',
+      );
+      expect(expenseBalance.debit, 53);
 
       await expectLater(
         AccountingService.editManualJournalEntry(
@@ -478,6 +642,51 @@ void main() {
           database,
           'journal_entries',
           where: "WHERE description = 'Stale original must not edit again'",
+        ),
+        0,
+      );
+    },
+  );
+
+  test(
+    'manual journal edit rejects an unbalanced replacement and preserves the active source',
+    () async {
+      await AccountingService.createManualJournalEntry(
+        entryDate: DateTime.utc(2037, 6, 19),
+        description: 'W03 unbalanced edit source',
+        lines: const <JournalLineDraft>[
+          JournalLineDraft(accountId: 'acc_rent_expense', debit: 33, credit: 0),
+          JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 33),
+        ],
+      );
+      final source = await database.customSelect(
+        "SELECT id FROM journal_entries "
+        "WHERE description = 'W03 unbalanced edit source' AND deleted_at = ''",
+      ).getSingle();
+      final sourceId = source.data['id'].toString();
+      await expectLater(
+        AccountingService.editManualJournalEntry(
+          activeEntryId: sourceId,
+          entryDate: DateTime.utc(2037, 6, 20),
+          description: 'W03 rejected unbalanced replacement',
+          lines: const <JournalLineDraft>[
+            JournalLineDraft(accountId: 'acc_rent_expense', debit: 40, credit: 0),
+            JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 39),
+          ],
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+      final sourceState = await database.customSelect(
+        'SELECT status, reversed_by_entry_id FROM journal_entries WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sourceId)],
+      ).getSingle();
+      expect(sourceState.data['status'], 'posted');
+      expect(sourceState.data['reversed_by_entry_id'], '');
+      expect(
+        await _count(
+          database,
+          'journal_entries',
+          where: "WHERE description = 'W03 rejected unbalanced replacement'",
         ),
         0,
       );
@@ -575,6 +784,27 @@ void main() {
       ).getSingle();
       expect(closed.data['status'], 'closed');
       expect(closed.data['closed_by'], 'W03-reviewer');
+      await Future.wait<void>(<Future<void>>[
+        AccountingService.createAccountingPeriod(
+          name: 'W03 concurrent period A',
+          startDate: DateTime.utc(2037, 8, 1),
+          endDate: DateTime.utc(2037, 8, 31),
+        ),
+        AccountingService.createAccountingPeriod(
+          name: 'W03 concurrent period B',
+          startDate: DateTime.utc(2037, 9, 1),
+          endDate: DateTime.utc(2037, 9, 30),
+        ),
+      ]);
+      expect(
+        await _count(
+          database,
+          'accounting_periods',
+          where: "WHERE name IN ('W03 concurrent period A', "
+              "'W03 concurrent period B')",
+        ),
+        2,
+      );
 
       await expectLater(
         AccountingService.createSimpleMasterData(
@@ -717,6 +947,46 @@ void main() {
         1,
       );
 
+      Future<bool> createMaster(String table, String code, String name) async {
+        try {
+          await AccountingService.createSimpleMasterData(
+            table: table,
+            code: code,
+            name: name,
+          );
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      final centerRace = await Future.wait<bool>(<Future<bool>>[
+        createMaster('cost_centers', 'W03-RACE-CC', 'Concurrent center A'),
+        createMaster('cost_centers', 'W03-RACE-CC', 'Concurrent center B'),
+      ]);
+      final branchRace = await Future.wait<bool>(<Future<bool>>[
+        createMaster('accounting_branches', 'W03-RACE-BR', 'Concurrent branch A'),
+        createMaster('accounting_branches', 'W03-RACE-BR', 'Concurrent branch B'),
+      ]);
+      expect(centerRace.where((created) => created), hasLength(1));
+      expect(branchRace.where((created) => created), hasLength(1));
+      expect(
+        await _count(
+          database,
+          'cost_centers',
+          where: "WHERE code = 'W03-RACE-CC'",
+        ),
+        1,
+      );
+      expect(
+        await _count(
+          database,
+          'accounting_branches',
+          where: "WHERE code = 'W03-RACE-BR'",
+        ),
+        1,
+      );
+
       await expectLater(
         AccountingService.createSimpleMasterData(
           table: 'cost_centers',
@@ -770,6 +1040,25 @@ void main() {
         "SELECT value FROM accounting_settings WHERE key = 'default_vat_rate_percent'",
       ).getSingle();
       expect(double.parse(setting.data['value'].toString()), 100);
+      await Future.wait<void>(<Future<void>>[
+        AccountingService.updateDefaultVatRatePercent(
+          13,
+          authorization: allowed,
+        ),
+        AccountingService.updateDefaultVatRatePercent(
+          22,
+          authorization: allowed,
+        ),
+      ]);
+      expect(await AccountingService.readDefaultVatRatePercent(), anyOf(13, 22));
+      expect(
+        await _count(
+          database,
+          'accounting_settings',
+          where: "WHERE key = 'default_vat_rate_percent'",
+        ),
+        1,
+      );
     },
   );
 
@@ -854,6 +1143,10 @@ void main() {
       expect(roleMapBefore, isNotEmpty);
 
       await database.initializeFoundation();
+      await Future.wait<void>(<Future<void>>[
+        database.initializeFoundation(),
+        database.initializeFoundation(),
+      ]);
 
       expect(await _count(database, 'accounts'), accountsBefore);
       expect(await AccountingService.readAccountRoleMap(), roleMapBefore);
