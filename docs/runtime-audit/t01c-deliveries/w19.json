@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5035838d24e550093652b2d6def91c255d6c38e8",
+  "latestCommit": "ef35c7d051ae41d981eef1d1e1b94587b040bf88",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -276,6 +276,17 @@
       "independentExpectedBehavior": "A session without sync.manage cannot persist a Direct sync transport change; rejection occurs before identity or Direct settings mutation.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore with a restricted in-process user session and preexisting local Direct settings. No UI, transport, or external service is launched.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W19-DIRECT-CONFIG-CROSS-MODULE",
+      "testPath": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+      "testDeclaration": "sync manager saves Direct transport and bootstrap settings together",
+      "assertionEvidence": "With sync.manage permission, persist the Direct transport through AppStore.sync.updateAppIdentityLocalOnly and then save DirectSyncSettings. Assert the app identity reflects active Direct transport while the separate Direct settings record stores API URL, Host peer ID, and provisional setup state; query persisted local settings from SQLite.",
+      "independentExpectedBehavior": "Authorized Direct configuration updates both the device sync identity and transport bootstrap configuration consistently in the same isolated store.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore running only local application state; no network, plan check, listener, or external service is invoked.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -305,7 +316,6 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-040.cross_module",
     "SYS-040.concurrency",
     "SYS-040.sync",
     "SYS-043.invalid_boundary",
@@ -361,7 +371,8 @@
     "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
     "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write.",
     "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup.",
-    "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised."
+    "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised.",
+    "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
