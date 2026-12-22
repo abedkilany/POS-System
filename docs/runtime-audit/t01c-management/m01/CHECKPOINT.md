@@ -16,3 +16,5 @@
 - W02 latest reported checkpoint: branch head `524e76a` contains 13 claims; the worker reports a later unpushed draft at 22 claims / 89 remaining. Do not integrate until a durable, reviewed, manifest-consistent delivery is pushed.
 - W02 checkpoint pushed to branch head `9fa8e35`: 24 claims / 87 remaining (delivery says `NOT_RUN`). Partial and not accepted; worker continues.
 - W03 later checkpoint pushed through `2513b3d`: 50 claims / 46 remaining; includes a file-backed close/reopen persistence scenario. Partial and not accepted; no runtime execution.
+- Engineering review of W01 partial metadata found a blocking structural issue: duplicate `caseId` values across claims and placeholder `testDeclaration` strings that do not match literal test declarations. Returned to W01 for correction; no acceptance or merge.
+- Static metadata check found W02 and W03 partial delivery case IDs unique and referenced declarations present in their test files; semantic review remains pending and partial scopes are not accepted.
