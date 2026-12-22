@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "16a896f0d3075db96d23458670212b216a6cc6a1",
+  "latestCommit": "ad2d0dae97f84fc8d4c6928a18217e97b3298169",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -397,6 +397,18 @@
       "independentExpectedBehavior": "The local LAN settings state and the pairing contract returned to its caller describe the same generated Host pairing attempt and lifetime.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore and a fake local startHost boundary. The adapter and settings state are real app behavior; no socket or peer is created.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W19-DIRECT-CLAIM-CONCURRENT",
+      "testPath": "test/runtime_audit_w19_direct_pairing_claim_behavior_test.dart",
+      "testDeclaration": "concurrent same-store Direct claims converge on one local pairing state",
+      "assertionEvidence": "Start two claimPairingCode calls before releasing either response from an injected MockClient, return identical synthetic same-store claim payloads, and assert both local results, the final client identity and provisional Direct settings, and exactly one SQLite settings row with the expected Host ID.",
+      "independentExpectedBehavior": "Concurrent same-store Direct claim completions leave the client in a coherent provisional pairing state and do not create duplicate Direct settings records.",
+      "fixtureSetup": "Temporary SQLite-backed client AppStore with a generated local Direct device identity and an in-process MockClient barrier returning two synthetic identical responses. No DNS, socket, remote pairing service, peer, or production data is used.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -406,7 +418,6 @@
     "SYS-013.concurrency",
     "SYS-013.failure_atomicity",
     "SYS-013.restart",
-    "SYS-014.concurrency",
     "SYS-015.concurrency",
     "SYS-016.permissions",
     "SYS-016.physical_reads_writes",
@@ -481,7 +492,8 @@
     "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted.",
     "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created.",
     "LAN connection checks cover injected authorization/conflict failures only; no real host reachability, peer pairing, successful connectivity, or external service behavior is tested.",
-    "LAN pairing contract/local-state consistency is checked for the application-generated contract and persisted settings only; no peer receives or validates the code."
+    "LAN pairing contract/local-state consistency is checked for the application-generated contract and persisted settings only; no peer receives or validates the code.",
+    "SYS-014.concurrency is covered only for two local calls receiving identical synthetic same-store responses; divergent responses, ambiguous timeouts, remote one-time-code consumption, peer acceptance, and snapshot transfer remain untested and unclaimed."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
