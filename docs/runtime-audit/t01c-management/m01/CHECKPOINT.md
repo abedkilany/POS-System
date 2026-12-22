@@ -69,3 +69,4 @@
 - W01 corrected print-case metadata at `f66c010`: 87/117, 30 remaining; removed one out-of-scope and one duplicate pair. Structural recheck passes, so prior 88 count is superseded.
 - W02 checkpoint `4f63ad5`: 70/111, 41 remaining.
 - W03 continuation checkpoint `d1fa143`: 90/96, 6 remaining. Added empty-session permission behavior and injected seed failure/recovery. It also records two replay probes as distinct requests, three master-data sync pairs not supported by current full-store export, and AUX-074 reversal as remaining; review continues.
+- W02 checkpoint `aa0dd50` (test `f66c682`): 72/111, 39 remaining. Added purchase-history empty state and no-purchase-view access denial. Partial/unaccepted.
