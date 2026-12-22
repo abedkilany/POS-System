@@ -2,7 +2,7 @@
   "workerId": "W21",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4cfbc7280ef6f3dc2bd3a35a52cb1ab5b34da9a6",
+  "latestCommit": "3e762e01ec567ebdac91ab6a2c0832664a95ed88",
   "exactAssignedPairs": [
     {
       "functionId": "AUX-005",
@@ -731,6 +731,28 @@
       "independentExpectedBehavior": "Repeating removal must preserve the same final state and other providers.",
       "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-CONCURRENT",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent retries target the same persisted exchange row",
+      "assertionEvidence": "Two retryExchange calls run concurrently for one failed exchange; the stored exchange ID is shared and the direct SQLite query observes one row, original prompt and pending status.",
+      "independentExpectedBehavior": "Concurrent retries of the same failed exchange must not add duplicate user-turn rows.",
+      "fixture": "AppStore uses deterministic local test identity and history data is in a separate file-backed temporary SQLite database; provider calls are not made.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-ROLLBACK",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "retry restores failed exchange state when conversation touch fails",
+      "assertionEvidence": "A real SQLite trigger aborts the conversation timestamp update after retryExchange begins; after the operation throws, direct SQL assertions require the exchange to retain its original failed status and message.",
+      "independentExpectedBehavior": "An injected later persistence failure during retry must not leave an exchange partially changed to pending.",
+      "fixture": "AppStore uses deterministic local test identity and history data is in a separate file-backed temporary SQLite database; a test-only SQLite trigger injects the write failure.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -928,10 +950,6 @@
     },
     {
       "functionId": "AUX-049",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-049",
       "axis": "restart"
     },
     {
@@ -1063,17 +1081,13 @@
       "axis": "physical_reads_writes"
     },
     {
-      "functionId": "AUX-049",
-      "axis": "failure_atomicity"
-    },
-    {
       "functionId": "AUX-054",
       "axis": "physical_reads_writes"
     }
   ],
   "potentialDefects": [
     "Provider preference and consent service tests use mocked/in-memory preferences, so physical persistence is not claimed for AUX-019 or AUX-054.",
-    "The failed exchange/retry lifecycle is covered, but no injected partial persistence failure is exercised; AUX-049 failure atomicity remains open.",
+    "The failure-injection case specifies rollback of a partial retry write, but remains NOT_RUN. Source review suggests retryExchange updates the turn before touching its conversation, so a later injected failure could expose partial state; no runtime failure is claimed.",
     "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases.",
     "Store-to-store and user-to-user history isolation beyond the signed-out denial case remains unverified."
   ],
