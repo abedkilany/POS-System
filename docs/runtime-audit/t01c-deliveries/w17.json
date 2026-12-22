@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ecfc5dcb4d09416cdd7a3822a3f928ad8928d33e",
+  "latestCommit": "883986bdaef64d0dd60ffaa3d1267448aee82352",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -550,6 +550,28 @@
       "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
       "assertionEvidence": "Invoke disconnect twice and assert the final settings and secure-token absence remain the same valid disconnected state.",
       "independentExpectedBehavior": "Repeating local disconnect is safe and does not restore credentials or erase unrelated client/folder/schedule settings."
+    },
+    {
+      "functionId": "SYS-030",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Use readyPhase5SqliteStore for an isolated local SQLite/secure-storage fixture and run top-level http calls inside runWithClient with a MockClient. No real OAuth request is sent.",
+      "relatedRiskIds": [],
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W17-DRIVE-CONNECT-NO-CLIENT",
+      "testDeclaration": "Drive authorization rejects a blank client ID before HTTP dispatch",
+      "assertionEvidence": "Pass a settings value with a whitespace-only Client ID, expect the documented StateError, and assert the intercepted mock HTTP client receives zero requests.",
+      "independentExpectedBehavior": "A missing Client ID must be rejected locally before starting the OAuth device flow."
+    },
+    {
+      "functionId": "SYS-030",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Use readyPhase5SqliteStore for an isolated local SQLite/secure-storage fixture and run top-level http calls inside runWithClient with a MockClient. No real OAuth request is sent.",
+      "relatedRiskIds": [],
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W17-DRIVE-OAUTH-START-ERROR",
+      "testDeclaration": "OAuth start failure leaves local authorization state unchanged",
+      "assertionEvidence": "A MockClient returns a synthetic 400 response; the service surfaces the local error, the captured request has the expected OAuth endpoint/path and client/scope fields but no client secret, and reload shows saved configuration intact with no tokens or expiry added.",
+      "independentExpectedBehavior": "When the authorization-start boundary returns a failure, the application must not persist partial authorization credentials or mutate unrelated local settings. The synthetic response does not establish any real provider behavior."
     }
   ],
   "remainingPairs": [
@@ -623,10 +645,6 @@
     },
     {
       "functionId": "SYS-030",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-030",
       "axis": "permissions"
     },
     {
@@ -640,10 +658,6 @@
     {
       "functionId": "SYS-030",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-030",
@@ -875,8 +889,8 @@
     }
   ],
   "potentialDefects": [
-    "The assigned Drive OAuth, account/network completion, remote upload/list/download, import-picker UI, exact automatic scheduling due window, retries/concurrency/failure recovery and restart paths remain open; no external/provider outcome was tested.",
-    "No runtime result is available because execution is prohibited."
+    "Drive credential import picker behavior and malformed/empty picked-file handling remain untested; OAuth/network results, remote backup operations, automatic Drive due timing, retry/concurrency/restart behavior remain open.",
+    "No real OAuth or Drive request was performed and no outside service result is inferred. No runtime result is available because execution is prohibited."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
