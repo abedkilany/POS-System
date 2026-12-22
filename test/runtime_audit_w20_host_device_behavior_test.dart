@@ -1489,6 +1489,67 @@ void main() {
       );
     });
 
+    test('replaying permanent deletion without a token preserves target and peer records',
+        () async {
+      // AUD-T01C-W20-021: deletion replay is idempotent and owner-scoped.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      await SyncDeviceAccessStore.markWipePending(
+        'device-A',
+        deviceToken: 'token-A-delete',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        'device-B',
+        deviceToken: 'token-B-pending',
+      );
+
+      await SyncDeviceAccessStore.markDeleted(
+        'device-A',
+        deviceToken: 'token-A-delete',
+      );
+      await SyncDeviceAccessStore.markDeleted('device-A');
+      await SyncDeviceAccessStore.markDeleted(' device-A ');
+
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isFalse);
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-A',
+          'token-A-delete',
+        ),
+        isTrue,
+      );
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches(
+          'device-B',
+          'token-B-pending',
+        ),
+        isTrue,
+      );
+
+      await fixture.reopen();
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isFalse);
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-A',
+          'token-A-delete',
+        ),
+        isTrue,
+      );
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches(
+          'device-B',
+          'token-B-pending',
+        ),
+        isTrue,
+      );
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
