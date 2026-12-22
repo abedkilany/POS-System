@@ -156,3 +156,6 @@
 - W07 advances to 55/91 (36 remaining) with concurrent report/dashboard rebuild, empty-store boundaries, sales/margin reconciliation, file-backed summary restart, cache persistence, and GL comparisons. Latest test `d80094794e24879a17fdf2f7f0f464557a81df43`; delivery `18c8581`; `NOT_RUN`.
 - W08 first supplier batch is 9/131 (122 remaining), exact/static map and `NOT_RUN`; test `2081bdfbe954425b13711afaff97fb42d4c50890`, delivery `6e56fabd14174e96794e15845a5e6d43450c7a5c`.
 - Latest structural total across W01–W08 is 576/863 (W01 114, W02 110, W03 96, W04 97, W05 78, W06 17, W07 55, W08 9), before semantic acceptance. Only W03 is merged and accepted so far; W05’s partial publish was auto-review rejected and no W04/W05 partial branch has been merged.
+- W07 reached 58/91 (33 remaining), adding MainShell dashboard permission blocking and AUX-079/AUX-083 permission cases. Test `b4b4741f2f3e26a1cf037c4d94f68ac6a4c3093c`, delivery `6e82952`, `NOT_RUN`.
+- W08 reached 18/131 (113 remaining) after supplier edit/delete concurrency, failure, permission, tombstone, sync, and restart contracts. Test `5b2bcdd0d98253b01ce00bce9d3a910983665584`, delivery `a4a63b782d73d16af279977a7e924a40bb2da638`, `NOT_RUN`.
+- Current structural total is 588/863 before acceptance. Pair partitions and exact declarations are being rechecked on each durable checkpoint.
