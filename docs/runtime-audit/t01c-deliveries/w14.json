@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2356d069ad2672b3520a552bf1260c11a1edf36a",
+  "latestCommit": "bec1d24d78ebf8dfb361fcfa32377708791375f3",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -558,6 +558,171 @@
       "independentExpectedBehavior": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
       "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-001-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store identity is stable after reload",
+      "assertionEvidence": "The initialized store and device ids are nonempty and exactly unchanged after the SQLite reload.",
+      "independentExpectedBehavior": "The initialized store and device ids are nonempty and exactly unchanged after the SQLite reload.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-007-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "currency, defaults, and FX history persist",
+      "assertionEvidence": "The configured dated USD/LBP rate is loaded by date after SQLite reload.",
+      "independentExpectedBehavior": "The configured dated USD/LBP rate is loaded by date after SQLite reload.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-022-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "currency, defaults, and FX history persist",
+      "assertionEvidence": "Base and default product, invoice, and payment currencies are compared after SQLite reload.",
+      "independentExpectedBehavior": "Base and default product, invoice, and payment currencies are compared after SQLite reload.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-003-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains the new branch list and code.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains the new branch list and code.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-004-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains legal name.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains legal name.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-005-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains logo filename and data.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains logo filename and data.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-008-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains the new invoice prefix.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains the new invoice prefix.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-022-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains currency and default-currency settings.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains currency and default-currency settings.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-003-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines both branch and country fields.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines both branch and country fields.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-004-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the legal-name field.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the legal-name field.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-005-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the logo metadata field.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the logo metadata field.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-007-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the configured dated FX row is present only when its whole snapshot wins.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the configured dated FX row is present only when its whole snapshot wins.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-008-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; numbering prefix follows the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; numbering prefix follows the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-020-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; branch records follow the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; branch records follow the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-022-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; sale invoice default follows the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; sale invoice default follows the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -579,10 +744,6 @@
     },
     {
       "functionId": "SET-001",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-001",
       "axis": "sync"
     },
     {
@@ -611,15 +772,7 @@
     },
     {
       "functionId": "SET-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-003",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-003",
-      "axis": "sync"
     },
     {
       "functionId": "SET-004",
@@ -635,15 +788,7 @@
     },
     {
       "functionId": "SET-004",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-004",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-004",
-      "axis": "sync"
     },
     {
       "functionId": "SET-005",
@@ -659,15 +804,7 @@
     },
     {
       "functionId": "SET-005",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-005",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "sync"
     },
     {
       "functionId": "SET-006",
@@ -687,15 +824,7 @@
     },
     {
       "functionId": "SET-007",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-007",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "restart"
     },
     {
       "functionId": "SET-008",
@@ -711,15 +840,7 @@
     },
     {
       "functionId": "SET-008",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-008",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-008",
-      "axis": "sync"
     },
     {
       "functionId": "SET-020",
@@ -732,10 +853,6 @@
     {
       "functionId": "SET-020",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "concurrency"
     },
     {
       "functionId": "SET-020",
@@ -755,25 +872,13 @@
     },
     {
       "functionId": "SET-022",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-022",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "sync"
     }
   ],
   "potentialDefects": [
-    "Retry/idempotency, failure-injection atomicity, synchronization conflict resolution, and additional per-function concurrency cases remain untested; no behavior was observed at runtime because test execution was prohibited."
+    "Retry/idempotency and failure-injection atomicity remain untested. No runtime behavior was observed because execution was prohibited."
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "2356d069ad2672b3520a552bf1260c11a1edf36a"
+  "latestTestCommit": "bec1d24d78ebf8dfb361fcfa32377708791375f3"
 }
