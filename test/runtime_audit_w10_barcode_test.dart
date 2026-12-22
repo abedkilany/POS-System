@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/features/barcode/barcode_labels_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _localized(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: Scaffold(body: child),
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets('confirmed missing-barcode generation changes only eligible products and stores a valid check digit',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-barcode-existing', code: 'W10-BAR-A', stock: 0, price: 3)
+      .copyWith(barcode: '1234567890128'));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-barcode-missing', code: 'W10-BAR-B', stock: 0, price: 4));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-barcode-deleted', code: 'W10-BAR-D', stock: 0, price: 5)
+      .copyWith(deletedAt: DateTime.utc(2025)));
+
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(
+        tester.element(find.byType(BarcodeLabelsPage)));
+    await tester.tap(find.text(tr.text('generate_missing_barcodes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('confirm')));
+    await tester.pumpAndSettle();
+
+    final generated = store.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-missing').barcode;
+    expect(generated, matches(RegExp(r'^\d{13}$')));
+    var weightedBodySum = 0;
+    for (var index = 0; index < 12; index++) {
+      weightedBodySum += int.parse(generated[index]) * (index.isEven ? 1 : 3);
+    }
+    expect(int.parse(generated[12]), (10 - weightedBodySum % 10) % 10);
+    expect(store.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-existing').barcode,
+        '1234567890128');
+    expect(store.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-deleted').barcode, '');
+    final stored = await SqliteMigrationManager.database!.customSelect(
+      "SELECT barcode FROM products WHERE id = 'w10-barcode-missing'").getSingle();
+    expect(stored.data['barcode'], generated);
+  });
+
+  testWidgets('barcode generation control is disabled without product management permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-barcode-denied', code: 'W10-BAR-DENIED', stock: 0));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-barcode-viewer',
+        fullName: 'W10 barcode viewer', username: 'w10-barcode-viewer',
+        passwordHash: '', roleId: 'w10-barcode-no-role'),
+      currentRole: 'w10-barcode-no-role', permissions: <String>{},
+      rememberLogin: false);
+
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(
+        tester.element(find.byType(BarcodeLabelsPage)));
+    final generate = tester.widget<OutlinedButton>(
+      find.widgetWithText(
+          OutlinedButton, tr.text('generate_missing_barcodes')));
+    expect(generate.onPressed, isNull);
+    expect(store.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-denied').barcode, '');
+  });
+}
