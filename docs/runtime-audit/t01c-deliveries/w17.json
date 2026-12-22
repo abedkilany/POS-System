@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "883986bdaef64d0dd60ffaa3d1267448aee82352",
+  "latestCommit": "491cc696b902b0e6e84d8a52842ba9172fb866af",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -572,6 +572,61 @@
       "testDeclaration": "OAuth start failure leaves local authorization state unchanged",
       "assertionEvidence": "A MockClient returns a synthetic 400 response; the service surfaces the local error, the captured request has the expected OAuth endpoint/path and client/scope fields but no client secret, and reload shows saved configuration intact with no tokens or expiry added.",
       "independentExpectedBehavior": "When the authorization-start boundary returns a failure, the application must not persist partial authorization credentials or mutate unrelated local settings. The synthetic response does not establish any real provider behavior."
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W17-DRIVE-BACKUP-HOST-GATE",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "testDeclaration": "Drive backup refuses a client before making a Drive request",
+      "assertionEvidence": "Change the isolated identity to Client, invoke createBackupNow, assert its Host-only StateError and zero calls to the HTTP fake.",
+      "independentExpectedBehavior": "A Client cannot start the Drive backup flow and must be rejected before any remote request or backup work.",
+      "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-BACKUP-UPLOAD-REQUEST",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "testDeclaration": "Drive backup upload failure is surfaced without recording success",
+      "assertionEvidence": "With valid local fixture authorization, capture the application-generated multipart POST to the Drive upload URL and assert bearer header, multipart content type, and nonempty request body. The fake then returns a synthetic error.",
+      "independentExpectedBehavior": "At the external boundary, the application prepares and dispatches the expected authenticated multipart upload request; the test does not assert remote acceptance or persistence.",
+      "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed. Seed a valid future access-token expiry and an isolated Host store/recovery key.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W17-DRIVE-BACKUP-UPLOAD-FAILURE",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "testDeclaration": "Drive backup upload failure is surfaced without recording success",
+      "assertionEvidence": "Inject a synthetic HTTP 500 at the multipart upload request; assert the app surfaces the synthetic error and does not write google_drive_backup_last_success_v1.",
+      "independentExpectedBehavior": "A failed upload attempt must not be recorded locally as a completed backup. This makes no claim about any real Drive service.",
+      "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed. Earlier folder lookup/create requests are fulfilled only by deterministic fake responses; the upload response is a synthetic failure.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W17-DRIVE-DOWNLOAD-BOUNDARY",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "testDeclaration": "Drive download requires local authorization and maps a mock 404",
+      "assertionEvidence": "An unauthorized settings fixture throws before dispatch; an authorized fixture with one fake HTTP 404 maps the fake response message into an application StateError.",
+      "independentExpectedBehavior": "Local authorization is required before download. A failed response from the injected fake yields no byte result and is surfaced as an application error.",
+      "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed. Use a fixed GoogleDriveBackupFile and a future expiry for the authorized settings fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-DOWNLOAD-REQUEST",
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "testDeclaration": "Drive download requires local authorization and maps a mock 404",
+      "assertionEvidence": "Capture the single authorized GET and assert application-requested file ID, alt=media query, and bearer token; unauthorized invocation generated no request.",
+      "independentExpectedBehavior": "The application emits an authenticated media GET only after local authorization is present. The fake 404 does not establish external file state.",
+      "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed. No successful download response is supplied.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -693,14 +748,6 @@
     },
     {
       "functionId": "SYS-032",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-032",
       "axis": "cross_module"
     },
     {
@@ -713,10 +760,6 @@
     },
     {
       "functionId": "SYS-032",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-032",
       "axis": "restart"
     },
     {
@@ -725,15 +768,7 @@
     },
     {
       "functionId": "SYS-033",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-033",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-033",
@@ -889,8 +924,8 @@
     }
   ],
   "potentialDefects": [
-    "Drive credential import picker behavior and malformed/empty picked-file handling remain untested; OAuth/network results, remote backup operations, automatic Drive due timing, retry/concurrency/restart behavior remain open.",
-    "No real OAuth or Drive request was performed and no outside service result is inferred. No runtime result is available because execution is prohibited."
+    "Drive credential import-picker file behavior, remote success paths, automatic Drive due timing, upload/download retry/concurrency/restart and true external side effects remain open; fake HTTP responses are used only to check the application boundary.",
+    "No real OAuth/Google Drive request was made and no outside service outcome is inferred. Tests were not run."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
