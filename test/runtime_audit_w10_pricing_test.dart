@@ -553,6 +553,33 @@ void main() {
     expect(String.fromCharCodes(bytes.take(8)), startsWith('%PDF-'));
   });
 
+  // AUD-T01C-W10-PRICE-079 covers concurrent independent price-list PDF requests.
+  test('concurrent price list PDF builds return separate documents for their inputs', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final firstProduct = support.phase5Product(
+      id: 'w10-pdf-concurrent-a', code: 'W10-PDF-A',
+      name: 'W10 Concurrent A', stock: 0, price: 10);
+    final secondProduct = support.phase5Product(
+      id: 'w10-pdf-concurrent-b', code: 'W10-PDF-B',
+      name: 'W10 Concurrent B', stock: 0, price: 20);
+    final documents = await Future.wait(<Future<List<int>>>[
+      PriceListPdfService.build(
+        products: <Product>[firstProduct], profile: store.runtime.profile,
+        title: 'W10 Retail A', fields: const <String>['name', 'price'],
+        valueResolver: (item, field) => field == 'price' ? 'USD 10.00' : item.name),
+      PriceListPdfService.build(
+        products: <Product>[secondProduct], profile: store.runtime.profile,
+        title: 'W10 Wholesale B', fields: const <String>['name', 'price'],
+        valueResolver: (item, field) => field == 'price' ? 'USD 20.00' : item.name),
+    ]);
+    expect(documents, hasLength(2));
+    for (final bytes in documents) {
+      expect(bytes, isNotEmpty);
+      expect(String.fromCharCodes(bytes.take(8)), startsWith('%PDF-'));
+    }
+    expect(base64Encode(documents.first), isNot(base64Encode(documents.last)));
+  });
+
   // AUD-T01C-W10-PRICE-059 covers maximum field selection boundary.
   testWidgets('price list field selection stops at eight fields', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
