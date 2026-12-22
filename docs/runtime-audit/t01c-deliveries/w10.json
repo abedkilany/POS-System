@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e0904c6648e7d7434870fe28bf7217fac425818d",
+  "latestCommit": "f900212757bb1bea7842322cb225ceaa26967b40",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -904,6 +904,39 @@
       "independentExpectedBehavior": "History read observes persisted rows and does not mutate them.",
       "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-029",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "A negative-cost update throws before changing supplier-a cost/history; subsequent assertions retain cost 3 and empty history.",
+      "independentExpectedBehavior": "Rejected supplier cost edits leave prior data and history untouched.",
+      "fixtureSetup": "SQLite AppStore product with supplier-a cost 3 and supplier-b cost 4.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W10-PRICE-030",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Queries sync_events for supplier-a and asserts create and update events exist in order.",
+      "independentExpectedBehavior": "Supplier price create/update changes create durable sync events.",
+      "fixtureSetup": "SQLite AppStore supplier-a created at cost 3 and updated to 3.5 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W10-PRICE-031",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "The same sync event query includes a delete operation after supplier-a deletion.",
+      "independentExpectedBehavior": "Supplier price deletion creates a durable delete sync event.",
+      "fixtureSetup": "SQLite AppStore supplier-a create/update followed by deletion.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1029,15 +1062,7 @@
     },
     {
       "functionId": "PRD-020",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-020",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-020",
-      "axis": "sync"
     },
     {
       "functionId": "PRD-021",
@@ -1054,10 +1079,6 @@
     {
       "functionId": "PRD-021",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "sync"
     },
     {
       "functionId": "PRD-022",
