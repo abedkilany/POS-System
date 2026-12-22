@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "602c26a3bc71ba76eb56f43eb9c6ab659da6e345",
+  "latestCommit": "d293021e5d78a756b0f1c0356c90debc85c2a9a0",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1586,6 +1586,28 @@
       "independentExpectedBehavior": "Rejected named price-list writes do not partially replace existing tier values or append history.",
       "fixtureSetup": "SQLite product with retail 20 USD and wholesale 15 USD before attempts to write invalid default and wholesale values.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-084",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product editor actions are unavailable without product management permission",
+      "assertionEvidence": "A user with no permissions sees disabled Add product and Edit actions, so no quick-product assignment can be initiated.",
+      "independentExpectedBehavior": "Users without product management permission cannot change catalog properties that assign products to the sales quick grid.",
+      "fixtureSetup": "Existing product in ProductsPage under a session with an empty permission set.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-085",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product editor actions are unavailable without product management permission",
+      "assertionEvidence": "The same no-permission session cannot open Add or Edit product controls, so supplier-price CSV import in the editor is inaccessible.",
+      "independentExpectedBehavior": "Users without product management permission cannot access supplier-price CSV import through product editing.",
+      "fixtureSetup": "Existing product in ProductsPage under a session with an empty permission set.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1730,16 +1752,8 @@
       "axis": "concurrency"
     },
     {
-      "functionId": "PRD-024",
-      "axis": "permissions"
-    },
-    {
       "functionId": "PRD-025",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "permissions"
     },
     {
       "functionId": "BAR-004",
