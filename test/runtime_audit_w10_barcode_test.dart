@@ -24,7 +24,8 @@ Widget _localized(Widget child) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  // AUD-T01C-W10-BARCODE-001/002 cover eligible/deleted rows; AUD-T01C-W10-BARCODE-004
+  // AUD-T01C-W10-BARCODE-001 covers eligible rows; AUD-T01C-W10-BARCODE-002
+  // covers deleted rows; AUD-T01C-W10-BARCODE-004
   // independently checks the EAN-13 check digit; AUD-T01C-W10-BARCODE-005 checks SQLite.
   testWidgets('confirmed missing-barcode generation changes only eligible products and stores a valid check digit',
       (tester) async {
