@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f651cdeafb64554e7bf3f1c268a61705274e02e3",
+  "latestCommit": "7bf2dca6359ab9ec3e433591ffb47aa04137d181",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1140,6 +1140,21 @@
       "independentExpectedBehavior": "Concurrent permanent-delete transitions for distinct devices must retain both device records and their own tokens without cross-assignment.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W20-020",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "concurrent client transfer requests keep one owner and retain both reason events",
+      "assertionEvidence": [
+        "Two concurrent request calls leave one pending request attributed to the current Client, store, branch and Host, with no approval marker.",
+        "Both request sync changes remain present and preserve their respective reason and requesting-device attribution.",
+        "The coherent pending request and both reason events survive file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Concurrent same-client transfer requests must remain owned by that Client and preserve each local request event without changing Host approval state.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1150,10 +1165,6 @@
     {
       "functionId": "SYS-018",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-018",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-019",
@@ -1439,7 +1450,7 @@
     "The fake request adapter test begins with a locally persisted pending transfer and checks that 503/200 adapter responses do not rewrite local owner fields or outbox IDs.",
     "Permission tests use isolated local users and roles; a permission-denied activation preserves its locally seeded approval until the owner retries. No external account or service authorization is inferred.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
-    "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
+    "Concurrent request, activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
     "Device access tests cover local per-device lifecycle state, token rotation, suspend/resume and cursor preservation. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
