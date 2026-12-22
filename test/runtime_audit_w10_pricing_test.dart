@@ -108,8 +108,9 @@ void main() {
   // AUD-T01C-W10-PRICE-013 covers override storage; AUD-T01C-W10-PRICE-014 covers replay;
   // AUD-T01C-W10-PRICE-015 covers deactivation; AUD-T01C-W10-PRICE-016 covers repeated removal.
   // AUD-T01C-W10-PRICE-032 covers boundaries; AUD-T01C-W10-PRICE-033 covers concurrent edits;
-  // AUD-T01C-W10-PRICE-034/035 cover fresh-store reads; AUD-T01C-W10-PRICE-041 covers concurrent removals;
-  // AUD-T01C-W10-PRICE-042 covers a missing deletion target; PRICE-044 checks
+  // AUD-T01C-W10-PRICE-034 covers fresh-store reads; AUD-T01C-W10-PRICE-035 covers reload persistence;
+  // AUD-T01C-W10-PRICE-041 covers concurrent removals; AUD-T01C-W10-PRICE-042 covers a missing deletion target;
+  // AUD-T01C-W10-PRICE-044 checks
   // that this no-op does not mutate the existing override.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
@@ -163,7 +164,7 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-032 tests currency override input boundaries;
-  // PRICE-043 checks failure atomicity for rejected values.
+  // AUD-T01C-W10-PRICE-043 checks failure atomicity for rejected values.
   test('invalid currency override amounts do not replace a valid override', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
