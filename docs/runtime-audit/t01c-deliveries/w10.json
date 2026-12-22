@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "dbfbffe7ed788607b5ad9bb4d621e95853033656",
+  "latestCommit": "a4aac4625370d74777a7e1fe42fd91cceb1ab04b",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1050,17 +1050,6 @@
     },
     {
       "functionId": "PRD-017",
-      "axis": "permissions",
-      "caseId": "AUD-T01C-W10-PRICE-036",
-      "testPath": "test/runtime_audit_w10_pricing_test.dart",
-      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
-      "assertionEvidence": "No-permission session rejects removal and existing EUR override remains active.",
-      "independentExpectedBehavior": "Unauthorized override removal is blocked.",
-      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "PRD-017",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W10-PRICE-041",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
@@ -1089,6 +1078,83 @@
       "testDeclaration": "currency override update and removal preserve the base tier",
       "assertionEvidence": "Removal request for a missing key leaves the actual EUR override active.",
       "independentExpectedBehavior": "Missing delete target does not partially deactivate an unrelated override.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-051",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "No-productsEdit session rejects removal and existing EUR override remains active.",
+      "independentExpectedBehavior": "Unauthorized override removal is blocked.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-045",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "Products history view displays persisted price edits",
+      "assertionEvidence": "ProductsPage opens the product history dialog and displays the persisted retail 10 to 11 USD edit.",
+      "independentExpectedBehavior": "A price mutation recorded by catalog storage is available to the history view.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-046",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price history applies bounded result limits without changing history",
+      "assertionEvidence": "Fresh AppStore initialization reads the same price history count after sequential edits.",
+      "independentExpectedBehavior": "Persisted history remains visible after a new store instance initializes.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-047",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price history applies bounded result limits without changing history",
+      "assertionEvidence": "Two concurrent history reads each return the same count as the established history fixture.",
+      "independentExpectedBehavior": "Concurrent read-only history requests return consistent rows when no write occurs.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-048",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "cost snapshot reads inventory batch quantity and unit cost from SQLite",
+      "assertionEvidence": "Snapshot lookup for an unknown warehouse ID reports zero quantity and echoes the requested ID.",
+      "independentExpectedBehavior": "Unknown warehouse has no inventory quantity and is reported without misattributing another warehouse.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-049",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "cost snapshot reads inventory batch quantity and unit cost from SQLite",
+      "assertionEvidence": "Queries stocked and empty warehouse snapshots concurrently and verifies 4 vs 0 units.",
+      "independentExpectedBehavior": "Concurrent warehouse snapshots remain isolated by warehouse key.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-050",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "cost snapshot reads inventory batch quantity and unit cost from SQLite",
+      "assertionEvidence": "Fresh AppStore reads the same stocked warehouse quantity and unit cost.",
+      "independentExpectedBehavior": "Inventory-backed cost projection persists across fresh store initialization.",
       "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
       "relatedRiskIds": []
     }
@@ -1127,32 +1193,8 @@
       "axis": "permissions"
     },
     {
-      "functionId": "PRD-018",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PRD-018",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-018",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PRD-019",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "PRD-019",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-019",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-019",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-020",
