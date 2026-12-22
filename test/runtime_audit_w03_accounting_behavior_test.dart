@@ -251,49 +251,62 @@ void main() {
         type: 'expense',
         normalBalance: 'debit',
       );
-      await Future.wait<void>(<Future<void>>[
-        AccountingService.setAccountActive(
-          accountId: account.id,
-          active: false,
-        ),
-        AccountingService.setAccountActive(
-          accountId: account.id,
-          active: false,
-        ),
+      Future<bool> deactivate() async {
+        try {
+          await AccountingService.setAccountActive(
+            accountId: account.id,
+            active: false,
+          );
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      Future<bool> post() async {
+        try {
+          await AccountingService.createPostedEntry(
+            JournalEntryDraft(
+              entryDate: DateTime.utc(2037, 4, 6),
+              referenceType: 'w03_inactive_account_attempt',
+              referenceId: account.id,
+              description: 'Concurrent deactivation posting fixture',
+              lines: <JournalLineDraft>[
+                JournalLineDraft(accountId: account.id, debit: 19, credit: 0),
+                const JournalLineDraft(
+                  accountId: 'acc_cash',
+                  debit: 0,
+                  credit: 19,
+                ),
+              ],
+            ),
+          );
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      final outcomes = await Future.wait<bool>(<Future<bool>>[
+        deactivate(),
+        post(),
       ]);
-      await expectLater(
-        AccountingService.createPostedEntry(
-          JournalEntryDraft(
-            entryDate: DateTime.utc(2037, 4, 6),
-            referenceType: 'w03_inactive_account_attempt',
-            referenceId: account.id,
-            description: 'Must reject inactive account',
-            lines: <JournalLineDraft>[
-              JournalLineDraft(accountId: account.id, debit: 19, credit: 0),
-              const JournalLineDraft(
-                accountId: 'acc_cash',
-                debit: 0,
-                credit: 19,
-              ),
-            ],
-          ),
-        ),
-        throwsA(isA<StateError>()),
+      final saved = (await AccountingService.listAccounts(activeOnly: false))
+          .singleWhere((row) => row.id == account.id);
+      final postedCount = await _count(
+        database,
+        'journal_entries',
+        where: "WHERE reference_type = 'w03_inactive_account_attempt' "
+            "AND status = 'posted' AND deleted_at = ''",
       );
-      expect(
-        await _count(
-          database,
-          'journal_entries',
-          where: "WHERE reference_type = 'w03_inactive_account_attempt'",
-        ),
-        0,
-      );
-      expect(
-        (await AccountingService.listAccounts(activeOnly: false))
-            .singleWhere((row) => row.id == account.id)
-            .isActive,
-        isFalse,
-      );
+      if (outcomes.first) {
+        expect(saved.isActive, isFalse);
+        expect(postedCount, 0);
+      } else {
+        expect(outcomes.last, isTrue);
+        expect(saved.isActive, isTrue);
+        expect(postedCount, 1);
+      }
     },
   );
 
@@ -401,6 +414,79 @@ void main() {
         ),
         1,
       );
+    },
+  );
+
+  test(
+    'account deletion racing with a journal post leaves no posted row on a deleted account',
+    () async {
+      final account = await AccountingService.createAccount(
+        code: 'W03-DELETE-POST-RACE',
+        name: 'W03 deletion-posting race',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      Future<bool> delete() async {
+        try {
+          await AccountingService.deleteAccount(account.id);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      Future<bool> post() async {
+        try {
+          await AccountingService.createPostedEntry(
+            JournalEntryDraft(
+              entryDate: DateTime.utc(2037, 4, 7),
+              referenceType: 'w03_delete_post_race',
+              referenceId: account.id,
+              description: 'W03 delete/post race',
+              lines: <JournalLineDraft>[
+                JournalLineDraft(accountId: account.id, debit: 21, credit: 0),
+                const JournalLineDraft(
+                  accountId: 'acc_cash',
+                  debit: 0,
+                  credit: 21,
+                ),
+              ],
+            ),
+          );
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      final results = await Future.wait<bool>(<Future<bool>>[delete(), post()]);
+      final deleted = await _count(
+        database,
+        'accounts',
+        where: "WHERE id = '${account.id}' AND deleted_at <> ''",
+      );
+      final posted = await _count(
+        database,
+        'journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id',
+        where: "WHERE je.reference_type = 'w03_delete_post_race' "
+            "AND jl.account_id = '${account.id}' "
+            "AND je.status = 'posted' AND je.deleted_at = ''",
+      );
+      final accountState = await database.customSelect(
+        'SELECT deleted_at FROM accounts WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(account.id)],
+      ).getSingle();
+      expect(results.any((result) => result), isTrue);
+      if (deleted == 1) {
+        expect(results.first, isTrue);
+        expect(results.last, isFalse);
+        expect(posted, 0);
+        expect(accountState.data['deleted_at'], isNotEmpty);
+      } else {
+        expect(results.last, isTrue);
+        expect(accountState.data['deleted_at'], '');
+        expect(posted, 1);
+      }
     },
   );
 
