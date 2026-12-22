@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4bf5d66b08b520b84987ddee82f37753ab82f443",
+  "latestCommit": "37a8b8e08195b214d6ac598211d1f56672586521",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -634,6 +634,17 @@
       "testDeclaration": "zero checkpoint attempts still closes and leaves WAL state recoverable",
       "assertionEvidence": "Shutdown with maxAttempts set to zero clears the manager and closes the connection; after reopen the latest committed value is readable and PRAGMA integrity_check reports ok.",
       "independentExpectedBehavior": "At the zero-attempt boundary, shutdown must still close safely and preserve SQLite committed state for normal recovery on the next open."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_local_sql_cross_module_behavior_test.dart",
+      "fixture": "One fresh temporary directory and one isolated file-backed VentioDriftDatabase. LocalDatabaseService writes a deterministic scalar; DatabaseSqlEditorService reads the settings table; the database is closed and reopened before both app and SQL reads are repeated.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-LOCAL-STORE-SQL-EDITOR",
+      "testDeclaration": "application scalar writes are visible through SQL after reopen",
+      "assertionEvidence": "The value written via LocalDatabaseService appears in a read-only SQL editor query; after LocalDatabaseService reset closes the first connection and a fresh file-backed DB is attached, LocalDatabaseService.getString and a second SQL query both return the exact expected value.",
+      "independentExpectedBehavior": "The application scalar store and database SQL view must share the same committed SQLite state across a clean close and reopen."
     }
   ],
   "remainingPairs": [
@@ -752,10 +763,6 @@
     {
       "functionId": "SYS-035",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-036",
-      "axis": "cross_module"
     },
     {
       "functionId": "SYS-037",
@@ -929,7 +936,8 @@
     "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
     "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
     "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
-    "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted."
+    "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
+    "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
