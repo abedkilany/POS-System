@@ -1,0 +1,948 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W03",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "7eaa8c617694537e7e890bb2d5cea407a5c8322e",
+  "exactAssignedPairs": [
+    {
+      "functionId": "ACC-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "ACC-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W03-ACC-001-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account creation validates before writing and normalizes accepted data",
+      "assertionEvidence": "empty code and invalid type raise ArgumentError; no bad row is inserted",
+      "independentExpectedBehavior": "invalid drafts are rejected and accepted fields are trimmed/case-normalized",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-001-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account creation validates before writing and normalizes accepted data",
+      "assertionEvidence": "query by returned id finds exact code/name/type/balance/currency/description",
+      "independentExpectedBehavior": "a successfully returned account is stored with the requested normalized fields",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-004-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "assertionEvidence": "delete after a posted line throws; row remains non-deleted and active",
+      "independentExpectedBehavior": "account history prevents destructive deletion",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-005-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account role change rejects grouping accounts and survives foundation reinitialization",
+      "assertionEvidence": "non-postable parent role assignment throws and previously resolved role remains unchanged",
+      "independentExpectedBehavior": "a rejected role update does not alter the existing account-role mapping",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-006-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
+      "assertionEvidence": "manual journal count is unchanged after rejected unbalanced draft",
+      "independentExpectedBehavior": "rejection leaves no journal entry behind",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W03-ACC-007-CALCULATION",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
+      "assertionEvidence": "the only accepted replacement is queried with source reversed_by_entry_id pointing to it",
+      "independentExpectedBehavior": "only one valid new journal can replace the former active version",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-007-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
+      "assertionEvidence": "second use of the original active entry id is rejected and creates no requested stale description",
+      "independentExpectedBehavior": "replaying an edit against a superseded source cannot create another version",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
+      "assertionEvidence": "two concurrent replacements from one active id yield one accepted id and exactly one replacement family row",
+      "independentExpectedBehavior": "the active-entry guard permits a single winner",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-007-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
+      "assertionEvidence": "losing concurrent edit creates no replacement row",
+      "independentExpectedBehavior": "failed competing edit leaves no partial journal version",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W03-ACC-007-REVERSAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "two edits racing from the same posted journal cannot both replace it",
+      "assertionEvidence": "original entry status becomes reversed and reversed_by_entry_id names replacement",
+      "independentExpectedBehavior": "the prior journal is preserved as reversed when replacement is accepted",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-015-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "period close records the closer and master data rejects unsupported tables",
+      "assertionEvidence": "unsupported table call throws and no W03-INVALID account row exists",
+      "independentExpectedBehavior": "rejected master-data request leaves the account table unchanged",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-015-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "period close records the closer and master data rejects unsupported tables",
+      "assertionEvidence": "cost-center and branch rows are read back with normalized codes, supplied names, active status",
+      "independentExpectedBehavior": "both master-data operations persist their requested records",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W03-ACC-016-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "default VAT setting enforces permissions, clamps boundaries and persists repeat updates",
+      "assertionEvidence": "-4 reads back as zero and 125 reads back as 100",
+      "independentExpectedBehavior": "out-of-range VAT requests are bounded to the supported interval",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W03-ACC-016-PERMISSIONS",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "default VAT setting enforces permissions, clamps boundaries and persists repeat updates",
+      "assertionEvidence": "empty permission set throws before changing the previously read default",
+      "independentExpectedBehavior": "only an accounting-manage context may change the default VAT setting",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-016-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "default VAT setting enforces permissions, clamps boundaries and persists repeat updates",
+      "assertionEvidence": "setting the same 125 rate twice leaves one key whose value is 100",
+      "independentExpectedBehavior": "repeating the same default-rate update has the same persisted outcome",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-016-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "default VAT setting enforces permissions, clamps boundaries and persists repeat updates",
+      "assertionEvidence": "denied request leaves previously read VAT default unchanged",
+      "independentExpectedBehavior": "permission rejection performs no partial setting mutation",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-021-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "duplicate W03-CC creation throws and row count remains one",
+      "independentExpectedBehavior": "duplicate master-data code does not create a second row",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-021-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "cost_centers query returns W03-CC with expected name and active flag",
+      "independentExpectedBehavior": "created cost center is durably readable",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-022-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "accounting_branches query returns W03-BR with expected name and active flag",
+      "independentExpectedBehavior": "created accounting branch is durably readable",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-AUX-074-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "assertionEvidence": "account and role map counts/contents read before and after foundation reinitialization are equal",
+      "independentExpectedBehavior": "initialization preserves seeded chart and role records without duplicates",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "ACC-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
