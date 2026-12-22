@@ -146,6 +146,7 @@ void main() {
   // AUD-T01C-W13-AUX-081-RETRY_IDEMPOTENCY
   // AUD-T01C-W13-AUX-081-REVERSAL
   // AUD-T01C-W13-AUX-081-SYNC
+  // AUD-T01C-W13-AUX-081-RESTART
   test('zero-cost input repair rolls back on failure, repairs once, and reverses stock once',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -336,6 +337,20 @@ void main() {
     expect(reversed.status, 'reversed');
     expect(await store.inventory.totalStockFromSqlite(rawId), 0.5);
     expect(await store.inventory.totalStockFromSqlite(finishedId), 0);
+    expect(
+      (await db.customSelect(
+        'SELECT unit_cost FROM inventory_batches WHERE id = ?',
+        variables: const <Variable<Object>>[Variable<String>(batchId)],
+      ).getSingle()).data['unit_cost'],
+      2,
+    );
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id).status, 'reversed');
+    expect(await restarted.inventory.totalStockFromSqlite(rawId), 0.5);
+    expect(await restarted.inventory.totalStockFromSqlite(finishedId), 0);
     expect(
       (await db.customSelect(
         'SELECT unit_cost FROM inventory_batches WHERE id = ?',

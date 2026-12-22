@@ -303,6 +303,7 @@ void main() {
 
   // AUD-T01C-W13-MFG-002-CALCULATION
   // AUD-T01C-W13-MFG-002-RESTART
+  // AUD-T01C-W13-MFG-002-RETRY_IDEMPOTENCY
   // AUD-T01C-W13-MFG-002-SYNC
   test('editing a recipe recalculates a new component cost from the current catalog row',
       () async {
@@ -355,6 +356,30 @@ void main() {
     expect(reloadedBom.name, 'W13 revised recipe');
     expect(reloadedBom.components.single.productId, 'w13-edited-raw');
     expect(reloadedBom.unitCost, 5);
+    await restarted.security.applySessionUser(
+      activeUser: const AppUser(id: 'w13-restart-admin', fullName: 'W13 Admin', username: 'w13-restart-admin', passwordHash: '', roleId: 'Admin'),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final replay = await restarted.inventory.updateBillOfMaterials(
+      id: bom.id,
+      name: 'W13 revised recipe',
+      outputProductId: _outputId,
+      outputQuantity: 4,
+      components: const <BillOfMaterialsLine>[
+        BillOfMaterialsLine(
+          productId: 'w13-edited-raw',
+          productName: 'retry metadata',
+          quantity: 5,
+          unitCost: 999,
+        ),
+      ],
+    );
+    expect(replay.id, bom.id);
+    expect(restarted.inventory.billsOfMaterials.where((item) => item.id == bom.id), hasLength(1));
+    expect(replay.components.single.productName, 'Edited raw material');
+    expect(replay.unitCost, 5);
     expect(
       await _rowCount(
         'sync_events',
@@ -557,6 +582,8 @@ void main() {
   // AUD-T01C-W13-MFG-005-PERMISSIONS
   // AUD-T01C-W13-MFG-005-SYNC
   // AUD-T01C-W13-MFG-005-RESTART
+  // AUD-T01C-W13-MFG-005-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-005-REVERSAL
   // staged orders preserve valid warehouse references and reject bad quantities.
   test('manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order',
       () async {
@@ -598,6 +625,32 @@ void main() {
       permissions: Set<String>.from(AppPermission.all),
       rememberLogin: false,
     );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_order_start
+      BEFORE INSERT ON manufacturing_orders
+      WHEN NEW.bom_id = '${bom.id}' AND NEW.status = 'in_progress'
+      BEGIN SELECT RAISE(ABORT, 'W13 injected order-start failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.startManufacturingOrder(
+          bomId: bom.id,
+          quantity: 4,
+          rawMaterialsWarehouseId: raw.id,
+          finishedGoodsWarehouseId: finished.id,
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected order-start failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_order_start');
+    }
+    expect(await _rowCount(
+      'manufacturing_orders',
+      'bom_id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+    ), 0);
     final order = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
       quantity: 4,
@@ -610,6 +663,11 @@ void main() {
     expect(order.rawMaterialsWarehouseId, raw.id);
     expect(order.finishedGoodsWarehouseId, finished.id);
     expect(order.notes, 'staged order');
+    expect(await _rowCount(
+      'stock_movements',
+      'reference_id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+    ), 0);
     final restarted = AppStore();
     await restarted.runtime.initialize(hydrateHeavyData: false);
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
@@ -641,6 +699,8 @@ void main() {
   // AUD-T01C-W13-MFG-006-CROSS_MODULE
   // AUD-T01C-W13-MFG-006-SYNC check edits to an open order only.
   // AUD-T01C-W13-MFG-006-RESTART
+  // AUD-T01C-W13-MFG-006-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-006-CONCURRENCY
   test('open order edit updates its recipe, warehouses and saved quantity atomically',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -733,6 +793,64 @@ void main() {
     expect(reloadedOrder.bomId, otherBom.id);
     expect(reloadedOrder.quantity, 5);
     expect(reloadedOrder.notes, 'changed work order');
+    await restarted.security.applySessionUser(
+      activeUser: const AppUser(id: 'w13-restart-admin', fullName: 'W13 Admin', username: 'w13-restart-admin', passwordHash: '', roleId: 'Admin'),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final retry = await restarted.inventory.updateManufacturingOrder(
+      id: order.id,
+      bomId: otherBom.id,
+      quantity: 5,
+      rawMaterialsWarehouseId: raw.id,
+      rawMaterialsWarehouseName: raw.name,
+      finishedGoodsWarehouseId: finished.id,
+      finishedGoodsWarehouseName: finished.name,
+      notes: 'changed work order',
+    );
+    expect(retry.id, order.id);
+    expect(restarted.inventory.manufacturingOrders.where((item) => item.id == order.id), hasLength(1));
+    expect(retry.quantity, 5);
+    expect(retry.bomId, otherBom.id);
+    await Future.wait(<Future<ManufacturingOrder>>[
+      restarted.inventory.updateManufacturingOrder(
+        id: order.id,
+        bomId: bom.id,
+        quantity: 6,
+        rawMaterialsWarehouseId: raw.id,
+        rawMaterialsWarehouseName: raw.name,
+        finishedGoodsWarehouseId: finished.id,
+        finishedGoodsWarehouseName: finished.name,
+        notes: 'concurrent edit A',
+      ),
+      restarted.inventory.updateManufacturingOrder(
+        id: order.id,
+        bomId: otherBom.id,
+        quantity: 7,
+        rawMaterialsWarehouseId: raw.id,
+        rawMaterialsWarehouseName: raw.name,
+        finishedGoodsWarehouseId: finished.id,
+        finishedGoodsWarehouseName: finished.name,
+        notes: 'concurrent edit B',
+      ),
+    ]);
+    final concurrentPersisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT bom_id, quantity, notes FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    final coherentState = (concurrentPersisted.data['bom_id'] == bom.id &&
+            concurrentPersisted.data['quantity'] == 6 &&
+            concurrentPersisted.data['notes'] == 'concurrent edit A') ||
+        (concurrentPersisted.data['bom_id'] == otherBom.id &&
+            concurrentPersisted.data['quantity'] == 7 &&
+            concurrentPersisted.data['notes'] == 'concurrent edit B');
+    expect(coherentState, isTrue);
+    expect(await _rowCount(
+      'manufacturing_orders',
+      'id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+    ), 1);
     expect(
       await _rowCount(
         'sync_events',
