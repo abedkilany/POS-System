@@ -1,7 +1,11 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/purchases/purchase_workstation_page.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/app_user.dart';
@@ -55,6 +59,61 @@ Future<Purchase> _draft(AppStore store) => store.commerce.createPurchase(
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // AUD-T01C-W02-032 and AUD-T01C-W02-033.
+  testWidgets('purchase workstation clear cart removes only transient lines',
+      (tester) async {
+    final store = await _readyStore();
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchaseWorkstationPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    await tester.tap(find.text('W02 fixture product').first);
+    await tester.pumpAndSettle();
+    final quantityField = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    ).at(0);
+    final costField = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    ).at(1);
+    await tester.enterText(quantityField, '3');
+    await tester.enterText(costField, '6');
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byIcon(Icons.add),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsNWidgets(2));
+
+    final clearLabel = AppLocalizations.of(
+      tester.element(find.byType(PurchaseWorkstationPage)),
+    ).text('clear_cart');
+    await tester.tap(find.byTooltip(clearLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, clearLabel));
+    await tester.pumpAndSettle();
+
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
 
   // AUD-T01C-W02-001 and AUD-T01C-W02-002.
   test('purchase draft rejects invalid line sets without writing a document',
