@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "bad992e244da066fdc1861e00c2cc84adf5eec83",
+  "latestCommit": "2ab344f83f9295b8ce01dc9263ab99f8648278a8",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1087,6 +1087,17 @@
       "independentExpectedBehavior": "A committed draft edit is recorded for synchronization.",
       "fixtureSetup": "SQLite-backed isolated AppStore with a one-line draft; apply one valid versioned edit, reject stale replay, then inspect sync events and durable purchase state.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-063",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "The SQLite sync log contains exactly one purchase/edit_return event for the edited return after rejected edit and stale replay attempts.",
+      "independentExpectedBehavior": "A committed posted-return edit is durably synchronized once; rejected updates add no event.",
+      "fixtureSetup": "SQLite-backed AppStore with a received source purchase and linked return; authorize and edit the posted return, then attempt rejected empty and stale edits and inspect durable sync events, return rows, source and inventory.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1137,10 +1148,6 @@
     {
       "functionId": "PUR-008",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "sync"
     },
     {
       "functionId": "PUR-009",
