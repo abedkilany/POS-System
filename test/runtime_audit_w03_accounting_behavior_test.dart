@@ -298,7 +298,7 @@ void main() {
   );
 
   test(
-    'account activation is persisted and deleting a posted account is refused',
+    'concurrent account activation preserves posted-history deletion protection',
     () async {
       final account = await AccountingService.createAccount(
         code: 'W03-HISTORY',
@@ -777,9 +777,19 @@ void main() {
         createdBy: 'W03',
       );
       final period = await database.customSelect(
-        "SELECT id FROM accounting_periods WHERE name = 'W03-period'",
+        "SELECT id, start_date, end_date, status FROM accounting_periods "
+        "WHERE name = 'W03-period'",
       ).getSingle();
       final periodId = period.data['id'].toString();
+      expect(period.data['status'], 'open');
+      expect(
+        DateTime.parse(period.data['start_date'].toString()).toUtc(),
+        DateTime.utc(2037, 7, 1),
+      );
+      expect(
+        DateTime.parse(period.data['end_date'].toString()).toUtc(),
+        DateTime.utc(2037, 7, 31),
+      );
       await AccountingService.closeAccountingPeriod(
         periodId: periodId,
         closedBy: 'W03-reviewer',
@@ -790,27 +800,6 @@ void main() {
       ).getSingle();
       expect(closed.data['status'], 'closed');
       expect(closed.data['closed_by'], 'W03-reviewer');
-      await Future.wait<void>(<Future<void>>[
-        AccountingService.createAccountingPeriod(
-          name: 'W03 concurrent period A',
-          startDate: DateTime.utc(2037, 8, 1),
-          endDate: DateTime.utc(2037, 8, 31),
-        ),
-        AccountingService.createAccountingPeriod(
-          name: 'W03 concurrent period B',
-          startDate: DateTime.utc(2037, 9, 1),
-          endDate: DateTime.utc(2037, 9, 30),
-        ),
-      ]);
-      expect(
-        await _count(
-          database,
-          'accounting_periods',
-          where: "WHERE name IN ('W03 concurrent period A', "
-              "'W03 concurrent period B')",
-        ),
-        2,
-      );
 
       await expectLater(
         AccountingService.createSimpleMasterData(
@@ -827,6 +816,40 @@ void main() {
           where: "WHERE code = 'W03-INVALID'",
         ),
         0,
+      );
+    },
+  );
+
+  test(
+    'concurrent accounting period creation persists both independent date ranges',
+    () async {
+      await Future.wait<void>(<Future<void>>[
+        AccountingService.createAccountingPeriod(
+          name: 'W03 concurrent period A',
+          startDate: DateTime.utc(2037, 8, 1),
+          endDate: DateTime.utc(2037, 8, 31),
+        ),
+        AccountingService.createAccountingPeriod(
+          name: 'W03 concurrent period B',
+          startDate: DateTime.utc(2037, 9, 1),
+          endDate: DateTime.utc(2037, 9, 30),
+        ),
+      ]);
+      final periods = await database.customSelect(
+        "SELECT name, start_date, end_date FROM accounting_periods "
+        "WHERE name IN ('W03 concurrent period A', 'W03 concurrent period B') "
+        'ORDER BY name',
+      ).get();
+      expect(periods, hasLength(2));
+      expect(periods.first.data['name'], 'W03 concurrent period A');
+      expect(
+        DateTime.parse(periods.first.data['start_date'].toString()).toUtc(),
+        DateTime.utc(2037, 8, 1),
+      );
+      expect(periods.last.data['name'], 'W03 concurrent period B');
+      expect(
+        DateTime.parse(periods.last.data['end_date'].toString()).toUtc(),
+        DateTime.utc(2037, 9, 30),
       );
     },
   );
@@ -1372,6 +1395,12 @@ void main() {
           ),
           1,
         );
+        final originalAfterRestart = await database.customSelect(
+          'SELECT status, reversed_by_entry_id FROM journal_entries WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(journal.data['id'].toString())],
+        ).getSingle();
+        expect(originalAfterRestart.data['status'], 'reversed');
+        expect(originalAfterRestart.data['reversed_by_entry_id'], replacementId);
         expect(
           await _count(
             database,
