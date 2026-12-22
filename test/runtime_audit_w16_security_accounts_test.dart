@@ -147,6 +147,39 @@ void main() {
       );
     });
 
+    test('AUD-T01C-W16-SEC-004 failed durable create leaves no in-memory user', () async {
+      // AUD-T01C-W16-SEC-004-FAILURE: inject a physical SQLite write failure.
+      await _authorize(store, SensitiveAction.usersManage);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_user_insert
+        BEFORE INSERT ON app_users
+        WHEN NEW.id = 'w16-fail-user'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 user persistence failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.addOrUpdateUser(
+            const AppUser(
+              id: 'w16-fail-user',
+              fullName: 'Failure Case',
+              username: 'w16_failure_case',
+              passwordHash: '',
+              roleId: 'admin',
+            ),
+            password: 'FailurePass123',
+          ),
+          throwsA(anything),
+        );
+        expect(store.security.users.any((item) => item.id == 'w16-fail-user'), isFalse);
+        expect((await BusinessSqliteStore.readUsers(database)).any((item) => item.id == 'w16-fail-user'), isFalse);
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_insert');
+      }
+    });
+
     test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
       // AUD-T01C-W16-SEC-005-PHYSICAL: verify through the durable SQLite store.
       await _authorize(store, SensitiveAction.usersManage);
