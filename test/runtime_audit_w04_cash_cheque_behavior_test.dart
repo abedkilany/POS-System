@@ -343,6 +343,11 @@ void main() {
         transaction: transaction, profile: StoreProfile.defaults);
       expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
       expect(bytes.length, greaterThan(500));
+      final sparse = await CashReceiptPdfService.buildReceiptPdf(
+        transaction: CashLedgerTransaction(id: 'w04-empty-receipt', type: '',
+          direction: '', amount: 0, cashLocationId: ''),
+        profile: StoreProfile.defaults);
+      expect(sparse.take(4).toList(), <int>[37, 80, 68, 70]);
     });
 
     test('closed shift report returns persisted count, variance and drawer identity', () async {
@@ -456,6 +461,24 @@ void main() {
       expect(count.read<int>('n'), 0);
     });
 
+    test('cash history clamps zero page size and returns one matching movement', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final ledger = CashLedgerService(db);
+      await ledger.append(id: 'w04-history-one', type: 'receipt', direction: 'in', amount: 4,
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        referenceType: 'receipt_voucher', referenceId: 'rv-w04-history',
+        occurredAt: DateTime.utc(2026, 8, 19, 12, 5));
+      final page = await ledger.list(cashLocationId: 'w04-drawer', limit: 0);
+      expect(page, hasLength(1));
+      expect(page.single.id, 'w04-history-one');
+      expect(await ledger.count(cashLocationId: 'w04-drawer'), 1);
+    });
+
     test('cash history reports independently summed in, out and net totals', () async {
       final db = await _db();
       addTearDown(() async {
@@ -476,6 +499,44 @@ void main() {
       expect(summary.cashOut, 12);
       expect(summary.net, 18);
       expect((await ledger.list(cashDrawerSessionId: 'w04-shift', direction: 'in')).single.id, 'w04-in');
+    });
+
+    test('drawer opening funding posts linked cash transfer from vault', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 funded drawer', type: 'cash_drawer', code: 'w04-funded-drawer', accountId: 'acc_cash');
+      await AccountingService.createCashLocation(
+        name: 'W04 funding vault', type: 'main_vault', code: 'w04-funding-vault', accountId: 'acc_cash');
+      final drawer = (await db.customSelect("SELECT id FROM cash_locations WHERE code='W04-FUNDED-DRAWER'").getSingle()).read<String>('id');
+      final vault = (await db.customSelect("SELECT id FROM cash_locations WHERE code='W04-FUNDING-VAULT'").getSingle()).read<String>('id');
+      await db.customUpdate('UPDATE cash_locations SET current_balance=200 WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(vault)]);
+      await AccountingService.openCashDrawer(
+        authorization: TestBusinessSessionContext(), drawerNo: 'W04-FUNDED',
+        openingBalance: 75, cashLocationId: drawer, fundingLocationId: vault,
+        storeId: 'store-1', branchId: 'main');
+      final balances = await db.customSelect(
+        'SELECT id,current_balance FROM cash_locations WHERE id IN (?,?)',
+        variables: <Variable<Object>>[Variable<String>(drawer),Variable<String>(vault)]).get();
+      final byId = <String,double>{for (final row in balances) row.read<String>('id'): row.read<double>('current_balance')};
+      expect(byId[drawer], 75);
+      expect(byId[vault], 125);
+      final transfer = await db.customSelect(
+        "SELECT id,amount FROM cash_transfers WHERE from_location_id=? AND to_location_id=?",
+        variables: <Variable<Object>>[Variable<String>(vault),Variable<String>(drawer)]).getSingle();
+      expect(transfer.read<double>('amount'), 75);
+      final session = await db.customSelect(
+        "SELECT id,opening_balance,status FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(drawer)]).getSingle();
+      expect(session.read<double>('opening_balance'), 75);
+      final legs = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_type='cash_transfer' AND reference_id=?",
+        variables: <Variable<Object>>[Variable<String>(transfer.read<String>('id'))]).getSingle();
+      expect(legs.read<int>('n'), 2);
     });
 
     test('concurrent drawer open and close requests each commit one shift transition', () async {
@@ -710,6 +771,7 @@ void main() {
         WHERE reference_id IN (SELECT id FROM cash_operations WHERE idempotency_key LIKE 'w04-reopen-%')
         """).getSingle();
       expect(ledger.read<int>('n'), 3);
+      expect(await CashLedgerService(db).list(cashDrawerSessionId: 'w04-shift'), hasLength(3));
     });
 
     test('cheque status survives closing and reopening the SQLite database', () async {
@@ -820,6 +882,38 @@ void main() {
       expect(bounced.read<String>('status'), 'bounced');
       expect(bounced.read<String>('notes'), contains('Bounced: NSF'));
       expect(bounced.read<String>('notes').split('Bounced: NSF').length - 1, 1);
+    });
+
+    test('cash expense reversal restores posted state and appends inverse ledger', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db, balance: 100);
+      final operation = await CashOperationService(db,
+        authorization: TestBusinessSessionContext()).expense(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 10,
+        idempotencyKey: 'w04-expense-to-reverse');
+      final reversed = await CashReversalService(db).reverseReference(
+        referenceType: 'expense', referenceId: operation.id, reason: 'cancel test expense');
+      expect(reversed, 1);
+      final op = await db.customSelect('SELECT status,reversal_reason FROM cash_operations WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(operation.id)]).getSingle();
+      expect(op.read<String>('status'), 'reversed');
+      expect(op.read<String>('reversal_reason'), 'cancel test expense');
+      final movements = await db.customSelect(
+        "SELECT direction,amount,reversal_of_id FROM cash_ledger_transactions WHERE reference_id=? AND deleted_at='' ORDER BY reversal_of_id",
+        variables: <Variable<Object>>[Variable<String>(operation.id)]).get();
+      expect(movements, hasLength(2));
+      expect(movements.map((r) => r.read<String>('direction')).toSet(), <String>{'in','out'});
+      expect(movements.every((r) => r.read<double>('amount') == 10), isTrue);
+      final journal = await db.customSelect(
+        "SELECT status FROM journal_entries WHERE reference_type='expense' AND reference_id=? AND deleted_at=''",
+        variables: <Variable<Object>>[Variable<String>(operation.id)]).get();
+      expect(journal.map((r) => r.read<String>('status')).toSet(), containsAll(<String>{'posted','reversed'}));
+      expect(await _balance(db), 100);
     });
 
     test('concurrent reversal requests append one opposite cash movement', () async {
