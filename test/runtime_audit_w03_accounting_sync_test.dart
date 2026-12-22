@@ -335,4 +335,55 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test(
+    'different-company client cannot import foreign accounting master data',
+    () async {
+      final host = await support.readyPhase5SqliteStore();
+      await AccountingService.createSimpleMasterData(
+        table: 'cost_centers',
+        code: 'W03-FOREIGN-CC',
+        name: 'W03 foreign cost center',
+      );
+      await AccountingService.createSimpleMasterData(
+        table: 'accounting_branches',
+        code: 'W03-FOREIGN-BR',
+        name: 'W03 foreign branch',
+      );
+      final hostDeviceId = host.runtime.identity.deviceId;
+      final chunks = await host.sync.exportSnapshotChunks(kind: 'full_store');
+      final hostSnapshotJson = jsonEncode(<String, Object?>{
+        'snapshotChunks': chunks,
+      });
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final otherCompanyClient = await support.readyPhase5SqliteStore();
+      await otherCompanyClient.security.recoverOnlineStoreOwnerIdentity(
+        storeId: 'ST-OTHER01',
+        branchId: 'BR-OTHER01',
+        storeName: 'Other Company',
+        username: 'owner',
+        password: 'OwnerPass123',
+        hostDeviceId: hostDeviceId,
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.localOnly,
+      );
+      await expectLater(
+        otherCompanyClient.sync.importSnapshotJson(hostSnapshotJson),
+        throwsA(isA<StateError>()),
+      );
+      expect(otherCompanyClient.runtime.identity.storeId, 'ST-OTHER01');
+      expect(otherCompanyClient.runtime.identity.branchId, 'BR-OTHER01');
+      final clientDatabase = SqliteMigrationManager.database!;
+      final foreignRows = await clientDatabase.customSelect(
+        '''
+        SELECT code FROM cost_centers WHERE code = 'W03-FOREIGN-CC'
+        UNION ALL
+        SELECT code FROM accounting_branches WHERE code = 'W03-FOREIGN-BR'
+        ''',
+      ).get();
+      expect(foreignRows, isEmpty);
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
 }
