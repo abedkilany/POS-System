@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "491cc696b902b0e6e84d8a52842ba9172fb866af",
+  "latestCommit": "b24ac95c6ece7b6e6765bb5adb7bc283a3e7c606",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -627,6 +627,72 @@
       "independentExpectedBehavior": "The application emits an authenticated media GET only after local authorization is present. The fake 404 does not establish external file state.",
       "fixtureSetup": "Use the phase-5 SQLite-backed test AppStore and wrap top-level HTTP with runWithClient(MockClient). All apparent Google endpoints are intercepted in-process; no network is performed. No successful download response is supplied.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-DRIVE-CREDENTIAL-IMPORT",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "credential import saves installed JSON fields locally",
+      "assertionEvidence": "Through SettingsPage, provide an intercepted installed-format JSON file; assert the picker requested JSON bytes, then independently load settings and inspect the local client-ID preference and secure client-secret value. Both imported fields are trimmed; no OAuth operation is started.",
+      "independentExpectedBehavior": "A valid installed credential section imports its trimmed client ID and client secret into local settings while leaving access and refresh tokens empty.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture; FilePicker.platform is replaced with a local fixture returning in-memory JSON bytes. No Google request is made.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-CREDENTIAL-IMPORT",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "credential import saves installed JSON fields locally",
+      "assertionEvidence": "After the real settings import action, independently read the client ID from LocalDatabaseService and the client secret from the mocked secure-storage channel, and assert the expected persisted values.",
+      "independentExpectedBehavior": "Successful import writes the client ID to local preferences and the secret to secure storage.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture with an in-process secure-storage method-channel fake and a FilePicker fake. No external service is contacted.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W17-DRIVE-CREDENTIAL-MALFORMED",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "malformed credentials file leaves existing settings unchanged",
+      "assertionEvidence": "Import malformed JSON through the real settings action and reload client ID, secret, folder ID, and authorization state to compare with the independently seeded local values.",
+      "independentExpectedBehavior": "A malformed credentials payload is rejected before any settings are saved; existing fields and unauthenticated state remain unchanged.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture, pre-seeded local settings, and in-memory FilePicker payload. No OAuth or network operation is started.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W17-DRIVE-CREDENTIAL-MALFORMED",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "malformed credentials file leaves existing settings unchanged",
+      "assertionEvidence": "After parser failure, reload and assert the preexisting client ID, secure client secret, and folder ID remain intact and authorization remains false.",
+      "independentExpectedBehavior": "Malformed input does not partially replace any preexisting credential or folder setting.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture with a local fake FilePicker and preexisting settings. No external service is contacted.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-DRIVE-COPY-LINK",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "copy Drive folder link emits the exact configured URL",
+      "assertionEvidence": "Tap the real settings UI action and capture Clipboard.setData at the platform channel; compare the exact text against the URL independently formed from the seeded folder ID.",
+      "independentExpectedBehavior": "The copy action emits https://drive.google.com/drive/folders/drive-folder-w17 for the configured folder ID.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture, seeded local authorized settings, and intercepted platform clipboard channel. No Drive request is made.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-COPY-LINK",
+      "testPath": "test/runtime_audit_w17_drive_ui_test.dart",
+      "testDeclaration": "copy Drive folder link emits the exact configured URL",
+      "assertionEvidence": "Capture the platform Clipboard.setData call and assert its text field is the expected complete folder URL. This verifies the app-issued clipboard write boundary only.",
+      "independentExpectedBehavior": "The app sends the exact configured folder URL to the local platform clipboard API.",
+      "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture, seeded local authorized settings, and intercepted platform clipboard channel; no external service is contacted.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -776,19 +842,7 @@
     },
     {
       "functionId": "SYS-041",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-041",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-041",
@@ -800,15 +854,7 @@
     },
     {
       "functionId": "SYS-041",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-041",
       "axis": "restart"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "normal"
     },
     {
       "functionId": "SYS-042",
@@ -817,10 +863,6 @@
     {
       "functionId": "SYS-042",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-042",
@@ -924,8 +966,8 @@
     }
   ],
   "potentialDefects": [
-    "Drive credential import-picker file behavior, remote success paths, automatic Drive due timing, upload/download retry/concurrency/restart and true external side effects remain open; fake HTTP responses are used only to check the application boundary.",
-    "No real OAuth/Google Drive request was made and no outside service outcome is inferred. Tests were not run."
+    "No real OAuth/Google Drive request was made and no outside service outcome is inferred. Tests were not run.",
+    "Drive credential import malformed-payload behavior and folder-link clipboard output are covered through local UI/channel fakes; OAuth/provider completion and real Drive side effects remain untested. Automatic Drive due timing, upload/download retry/concurrency/restart also remain open. Execution was not run."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
