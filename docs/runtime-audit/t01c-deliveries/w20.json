@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "edd74e38daeedf81d5a24e0896070643ce12b988",
+  "latestCommit": "e090dec477b59bd4f48aa5b79119b97ab9b8f844",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -961,6 +961,45 @@
       "independentExpectedBehavior": "Concurrent local approvals must preserve target attribution and a coherent current approval/request marker without losing an approval event.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-012",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN Host rejects suspended and removed devices while preserving exact wipe-token ownership",
+      "assertionEvidence": [
+        "A paired device marked suspended receives HTTP 403 with action=suspended; the same status holds after database reopen."
+      ],
+      "independentExpectedBehavior": "The local LAN Host refuses sync requests from its suspended device without accepting sync work.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-012",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN Host rejects suspended and removed devices while preserving exact wipe-token ownership",
+      "assertionEvidence": [
+        "A device marked wipe-pending with its current token receives HTTP 410 with action=wipe_local_data; the same response holds after database reopen."
+      ],
+      "independentExpectedBehavior": "The local LAN Host surfaces its pending wipe command only to the addressed device with its matching token.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-012",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN Host rejects suspended and removed devices while preserving exact wipe-token ownership",
+      "assertionEvidence": [
+        "The deleted device receives its local wipe response; a different active paired device still receives HTTP 200, both before and after file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Local Host removal blocks the selected device while preserving sync admission for an unrelated active paired device.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1057,10 +1096,6 @@
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "SYS-024",
-      "axis": "sync"
-    },
-    {
       "functionId": "SYS-025",
       "axis": "permissions"
     },
@@ -1077,10 +1112,6 @@
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "SYS-025",
-      "axis": "sync"
-    },
-    {
       "functionId": "SYS-026",
       "axis": "permissions"
     },
@@ -1095,10 +1126,6 @@
     {
       "functionId": "SYS-026",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-026",
-      "axis": "sync"
     },
     {
       "functionId": "SYS-044",
@@ -1311,7 +1338,7 @@
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
     "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
-    "Device access tests cover local per-device lifecycle state, token rotation and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
+    "Device access tests cover local per-device lifecycle state and token rotation. The LAN request test binds only an ephemeral local Host listener and verifies local admission/wipe responses; it does not claim external peer or service success.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
