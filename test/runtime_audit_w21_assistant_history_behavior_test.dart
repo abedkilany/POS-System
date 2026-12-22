@@ -106,13 +106,16 @@ class _SqlitePreferencesStore extends SharedPreferencesStorePlatform {
   }
 }
 
-Map<String, String> _identitySeed() {
+Map<String, String> _identitySeed({
+  String storeId = 'ST-W21-ISOLATED',
+  String deviceId = 'DV-W21-ISOLATED',
+}) {
   final now = DateTime.utc(2026, 1, 1).toIso8601String();
   return <String, String>{
     'app_identity_v1': jsonEncode(<String, Object?>{
-      'storeId': 'ST-W21-ISOLATED',
+      'storeId': storeId,
       'branchId': 'BR-W21-ISOLATED',
-      'deviceId': 'DV-W21-ISOLATED',
+      'deviceId': deviceId,
       'deviceName': 'W21 Test Host',
       'platform': 'windows',
       'deviceRole': 'host',
@@ -438,6 +441,13 @@ void main() {
         store,
         conversationId: pending.conversationId,
       );
+      final orphanTurns = await db.customSelect(
+        'SELECT COUNT(*) AS turnCount FROM assistant_chat_turns WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(pending.conversationId),
+        ],
+      ).getSingle();
+      expect(orphanTurns.data['turnCount'], 0);
       expect(await history.listConversations(store), isEmpty);
       expect(
         await history.loadConversation(
@@ -446,6 +456,87 @@ void main() {
         ),
         isEmpty,
       );
+    });
+
+    test('history rows stay isolated across users and store identities', () async {
+      final original = await history.beginExchange(
+        store,
+        userContent: 'Original store and user prompt.',
+      );
+      await history.completeExchange(
+        store,
+        exchangeId: original.exchangeId,
+        assistantContent: 'Original answer.',
+        reports: const <AssistantJsonMap>[],
+      );
+
+      Future<AppStore> createOtherSession({
+        required String storeId,
+        required String deviceId,
+        required String username,
+      }) async {
+        LocalDatabaseService.clearInMemoryStoreForTesting();
+        LocalDatabaseService.useInMemoryStoreForTesting(
+          _identitySeed(storeId: storeId, deviceId: deviceId),
+        );
+        final other = AppStore();
+        await other.runtime.initialize();
+        await other.security.completeInitialAdminSetup(
+          fullName: 'W21 Scoped User',
+          username: username,
+          password: 'W21OtherPass123',
+        );
+        expect(await other.security.login(username, 'W21OtherPass123'), isTrue);
+        return other;
+      }
+
+      final sameStoreOtherUser = await createOtherSession(
+        storeId: 'ST-W21-ISOLATED',
+        deviceId: 'DV-W21-OTHER-USER',
+        username: 'w21-other-user',
+      );
+      try {
+        expect(await history.listConversations(sameStoreOtherUser), isEmpty);
+        expect(
+          await history.loadConversation(
+            sameStoreOtherUser,
+            conversationId: original.conversationId,
+          ),
+          isEmpty,
+        );
+        final otherUserExchange = await history.beginExchange(
+          sameStoreOtherUser,
+          userContent: 'Other user prompt.',
+        );
+        await history.completeExchange(
+          sameStoreOtherUser,
+          exchangeId: otherUserExchange.exchangeId,
+          assistantContent: 'Other user answer.',
+          reports: const <AssistantJsonMap>[],
+        );
+        expect(await history.listConversations(store), hasLength(1));
+      } finally {
+        sameStoreOtherUser.dispose();
+      }
+
+      final differentStore = await createOtherSession(
+        storeId: 'ST-W21-OTHER',
+        deviceId: 'DV-W21-OTHER-STORE',
+        username: 'w21-other-store-user',
+      );
+      try {
+        expect(await history.listConversations(differentStore), isEmpty);
+        expect(
+          await history.loadConversation(
+            differentStore,
+            conversationId: original.conversationId,
+          ),
+          isEmpty,
+        );
+        expect(await history.listConversations(store), hasLength(1));
+      } finally {
+        differentStore.dispose();
+      }
     });
 
     test('provider preferences and consent are saved independently per provider',
