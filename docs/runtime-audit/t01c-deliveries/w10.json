@@ -1953,6 +1953,26 @@
       "status": "UNVERIFIED",
       "functionId": "BAR-002",
       "description": "BarcodeLabelsPage print action appears gated only by selection count, without an explicit product-view permission check; authored no-permission test expects the action disabled and was not run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-014",
+      "description": "Price-list/wholesale writes appear to persist local rows without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-015",
+      "description": "Bulk price adjustment appears to persist changed prices/history without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-016",
+      "description": "Currency override create/update appears to persist locally without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-017",
+      "description": "Currency override removal appears to deactivate locally without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
     }
   ],
   "status": "PARTIAL",
