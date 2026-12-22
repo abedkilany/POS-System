@@ -385,13 +385,30 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('Restore (1)'), findsOneWidget);
 
+    // An active draft cannot be overwritten by a held draft.
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
     await tester.tap(find.textContaining('Restore (1)'));
     await tester.pumpAndSettle();
     expect(find.text('W01 lunch order'), findsOneWidget);
     await tester.tap(find.text('W01 lunch order'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    await tester.tap(find.text(tr.text('close')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W01 lunch order'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(find.textContaining('10.00'), findsWidgets);
+    expect(find.textContaining('Restore (1)'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -825,5 +842,57 @@ void main() {
       idempotencyKey: key,
     );
     expect(settled.balanceDue, 20);
+  });
+
+  testWidgets('AUD-T01C-W01-0021 clear cart is absent when empty and denied without sales access',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    var tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.widgetWithText(TextButton, tr.text('clear_cart')), findsNothing);
+
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 restricted cart');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-no-sell',
+        fullName: 'W01 no sell',
+        username: 'w01-no-sell',
+        passwordHash: '',
+        roleId: 'w01-no-sell-role',
+      ),
+      currentRole: 'w01-no-sell-role',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    final clearButton = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, tr.text('clear_cart')),
+    );
+    expect(clearButton.onPressed, isNull);
+    expect(
+      tester.widget<TextButton>(find.widgetWithText(TextButton, tr.text('hold')))
+          .onPressed,
+      isNull,
+    );
+    final restoreButton = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, 'Restore (1)'),
+    );
+    expect(restoreButton.onPressed, isNull);
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
