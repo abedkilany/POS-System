@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0ec127ffc53e2c661c539df9d6505597a5152092",
+  "latestCommit": "8f42cedb3c3b43bcd8ba15f39c5e9f3135d1bfdd",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1553,6 +1553,18 @@
       "fixtureSetup": "Fresh SQLite AppStore with posted sale or return; printing/sharing platform returns a user-cancelled result and the full business snapshot is compared before and after.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-004-0044-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0044 cleared draft remains empty after SQLite restart'",
+      "assertionEvidence": "After clear confirmation and SQLite restart, the sale cart is empty, no sale row exists, and warehouse stock remains 10 units.",
+      "independentExpectedBehavior": "Clearing an unposted draft leaves no posted sale, inventory movement or non-empty active cart after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; one product is added to draft cart, clear action is confirmed, then SQLite is closed and reopened before SalesPage mount.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1583,10 +1595,6 @@
     {
       "functionId": "SAL-003",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-004",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-013",
@@ -1668,8 +1676,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 90,
-  "remainingPairCount": 27,
+  "writtenPairCount": 91,
+  "remainingPairCount": 26,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
