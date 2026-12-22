@@ -92,6 +92,19 @@ void main() {
                 as Map<String, dynamic>)['deletedAt'],
         isNotNull,
       );
+      final activeAfterReopen = await BusinessSqliteStore.queryCustomers(
+        db,
+        limit: 10,
+      );
+      expect(
+        activeAfterReopen.items.map((item) => item.id).toList(),
+        <String>[retainedId],
+      );
+      final deletedSqlAfterReopen = await db.customSelect(
+        'SELECT deleted_at FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(deletedId)],
+      ).getSingle();
+      expect(deletedSqlAfterReopen.data['deleted_at'], isNotEmpty);
 
       await LocalDatabaseService.setString(
         BusinessSqliteStore.customersKey,
