@@ -1735,3 +1735,119 @@ void main() {
     expect(String.fromCharCodes(documents.single.take(5)), '%PDF-');
     expect(await _businessSnapshot(), before);
   });
+
+  test('AUD-T01C-W01-0041 cancelled invoice sharing leaves sale unchanged',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final before = await _businessSnapshot();
+    var shareCalls = 0;
+    const channel = MethodChannel('net.nfet.printing');
+    final messenger = TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'sharePdf') shareCalls += 1;
+      return 0;
+    });
+    try {
+      await InvoicePdfService.shareInvoice(
+        sale: sale,
+        profile: store.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+    expect(shareCalls, 1);
+    expect(await _businessSnapshot(), before);
+  });
+
+  test('AUD-T01C-W01-0042 cancelled sale invoice print leaves ledger unchanged',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final before = await _businessSnapshot();
+    var printCalls = 0;
+    const channel = MethodChannel('net.nfet.printing');
+    final messenger = TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger;
+    const codec = StandardMethodCodec();
+    Future<void> completeJob(int job) async {
+      final completer = Completer<ByteData?>();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        codec.encodeMethodCall(MethodCall('onCompleted', <String, Object?>{
+          'job': job,
+          'completed': false,
+        })),
+        completer.complete,
+      );
+      await completer.future;
+    }
+
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'printPdf') return null;
+      printCalls += 1;
+      await completeJob((call.arguments as Map)['job'] as int);
+      return 1;
+    });
+    try {
+      await InvoicePdfService.printInvoice(
+        context: null,
+        sale: sale,
+        profile: store.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+    expect(printCalls, 1);
+    expect(await _businessSnapshot(), before);
+  });
+
+  test('AUD-T01C-W01-0043 cancelled credit-note print leaves return unchanged',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final before = await _businessSnapshot();
+    var printCalls = 0;
+    const channel = MethodChannel('net.nfet.printing');
+    final messenger = TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger;
+    const codec = StandardMethodCodec();
+    Future<void> completeJob(int job) async {
+      final completer = Completer<ByteData?>();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        codec.encodeMethodCall(MethodCall('onCompleted', <String, Object?>{
+          'job': job,
+          'completed': false,
+        })),
+        completer.complete,
+      );
+      await completer.future;
+    }
+
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'printPdf') return null;
+      printCalls += 1;
+      await completeJob((call.arguments as Map)['job'] as int);
+      return 1;
+    });
+    try {
+      await InvoicePdfService.printSaleReturn(
+        context: null,
+        creditNote: note,
+        profile: store.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+    expect(printCalls, 1);
+    expect(await _businessSnapshot(), before);
+  });
