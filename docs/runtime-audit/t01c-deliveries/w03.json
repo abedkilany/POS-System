@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1fa98091e02a5af20ad01e72a6328944bccca88a",
+  "latestCommit": "b858da278e0c1d6c00a647f8369457df4b1e3ebf",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1460,23 +1460,46 @@
       "independentExpectedBehavior": "a failed first seed does not leave partial accounting defaults, and a subsequent successful initialization creates a complete default set",
       "fixtureSetup": "Fresh NativeDatabase.memory preloaded with an account table and an SQLite BEFORE INSERT trigger that aborts only the first default account; call actual initializeFoundation, inspect SQL rows, remove trigger, and retry.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "ACC-006",
       "axis": "retry_idempotency",
-      "reason": "The public createManualJournalEntry workflow has no replay/idempotency token. A new behavioral probe repeats the same payload and expects two distinct posted rows, showing retry is not idempotent; it therefore cannot close this safety gap."
-    },
-    {
-      "functionId": "ACC-015",
-      "axis": "sync",
-      "reason": "Created cost-center and branch rows are persisted locally, but a behavioral full_store export probe contains neither master-data collection. The snapshot catalog and create workflow expose no sync/import path for these rows, so the required sync behavior remains unsupported."
+      "caseId": "AUD-T01C-W03-ACC-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "repeated manual-journal click opens only one post request dialog",
+      "assertionEvidence": "the active manual-journal control callback is dispatched twice and the expected contract asserts one AlertDialog remains available for confirmation",
+      "independentExpectedBehavior": "a repeated click from the same active form state must not create parallel independently confirmable posting requests",
+      "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-020",
       "axis": "retry_idempotency",
-      "reason": "The public createAccountingPeriod workflow has no replay/idempotency token. A new behavioral probe repeats the same name/date request and expects two distinct open rows, showing retry is not idempotent; it therefore cannot close this safety gap."
+      "caseId": "AUD-T01C-W03-ACC-020-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "repeated period-create click opens only one create request dialog",
+      "assertionEvidence": "the active period-create control callback is dispatched twice and the expected contract asserts one AlertDialog remains available for confirmation",
+      "independentExpectedBehavior": "a repeated click from the same active form state must not create parallel independently confirmable period-creation requests",
+      "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W03-AUX-074-REVERSAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "foundation initialization recovers after an aborted default account seed",
+      "assertionEvidence": "a SQLite trigger aborts the first seeded-account insert; the failed attempt leaves zero default account/settings/payment-account rows; after removing the trigger a retry seeds defaults successfully",
+      "independentExpectedBehavior": "failed foundation default seeding is recovered safely by retrying initialization, with no partial accounting defaults retained",
+      "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "ACC-015",
+      "axis": "sync",
+      "reason": "Created cost-center and branch rows are persisted locally, but a behavioral full_store export probe contains neither master-data collection. The snapshot catalog and create workflow expose no sync/import path for these rows, so the required sync behavior remains unsupported."
     },
     {
       "functionId": "ACC-021",
@@ -1487,14 +1510,20 @@
       "functionId": "ACC-022",
       "axis": "sync",
       "reason": "The created branch is present in SQLite, but a behavioral full_store export probe contains no accountingBranches collection. No public sync/import path for this master-data table is available, so this pair remains unclosed."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "reversal",
-      "reason": "Initialization can be retried after a seeded-account insert failure and recover the defaults, but that is recovery, not reversal or compensation of a successful accounting initialization. No public operation reverses seeded default state."
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency",
+      "description": "Potential duplicate manual journal after rapid repeated UI callback dispatch: the manual-journal dialog submit path has no visible in-flight request identity or guard. The new contract test asserts one confirmation dialog; execution is NOT_RUN, so whether the callback sequence opens parallel dialogs remains unverified."
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "retry_idempotency",
+      "description": "Potential duplicate accounting period after rapid repeated UI callback dispatch: the period-create dialog path has no visible in-flight request identity or guard. The new contract test asserts one confirmation dialog; execution is NOT_RUN, so whether the callback sequence opens parallel dialogs remains unverified."
+    }
+  ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
