@@ -354,6 +354,70 @@ void main() {
       );
     });
 
+    test('concurrent client transfer requests keep one owner and retain both reason events',
+        () async {
+      // AUD-T01C-W20-020: concurrent request ownership and event history.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      const reasons = <String>{'owner rotation A', 'owner rotation B'};
+
+      await Future.wait<void>(<Future<void>>[
+        clientStore.sync.requestHostTransfer(reason: 'owner rotation A'),
+        clientStore.sync.requestHostTransfer(reason: 'owner rotation B'),
+      ]);
+
+      final raw =
+          LocalDatabaseService.getString('host_transfer_request_v1')!;
+      final request = jsonDecode(raw) as Map<String, dynamic>;
+      expect(request['requestingDeviceId'], clientStore.sync.deviceId);
+      expect(request['storeId'], 'ST-W20TEST');
+      expect(request['branchId'], 'BR-W20TEST');
+      expect(request['hostDeviceId'], 'W20-HOST');
+      expect(request['status'], 'pending');
+      expect(reasons, contains(request['reason']));
+      expect(clientStore.runtime.identity.deviceRole, DeviceRole.client);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      final requestChanges = clientStore.sync.changes
+          .where((change) =>
+              change.entityType == 'host_transfer' &&
+              change.operation == 'request')
+          .toList();
+      expect(requestChanges.length, 2);
+      expect(
+        requestChanges.map((change) => change.payload['reason']).toSet(),
+        reasons,
+      );
+      expect(
+        requestChanges.every(
+          (change) => change.entityId == clientStore.sync.deviceId,
+        ),
+        isTrue,
+      );
+
+      final reopened = await fixture.reopen();
+      final persisted = jsonDecode(
+        LocalDatabaseService.getString('host_transfer_request_v1')!,
+      ) as Map<String, dynamic>;
+      expect(persisted['requestingDeviceId'], clientStore.sync.deviceId);
+      expect(persisted['storeId'], 'ST-W20TEST');
+      expect(persisted['branchId'], 'BR-W20TEST');
+      expect(persisted['hostDeviceId'], 'W20-HOST');
+      expect(persisted['status'], 'pending');
+      expect(reasons, contains(persisted['reason']));
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      final persistedReasons = reopened.sync.changes
+          .where((change) =>
+              change.entityType == 'host_transfer' &&
+              change.operation == 'request')
+          .map((change) => change.payload['reason'])
+          .toSet();
+      expect(persistedReasons, reasons);
+    });
+
     test('host transfer rejects host requests and empty or self approval targets',
         () async {
       // AUD-T01C-W20-002 covers the invalid role and target boundaries.
