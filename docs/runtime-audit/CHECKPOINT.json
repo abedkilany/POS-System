@@ -3,8 +3,8 @@
   "checkpoint": "T01C-IN-PROGRESS",
   "updatedAt": "2026-12-22",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "bbbe3cd6979ee601a81d1f114d9bc57e05331410",
-  "workCommit": "bbbe3cd6979ee601a81d1f114d9bc57e05331410",
+  "latestObservedRemoteHead": "9ff670c0ac2f4b9ce959d17da4c5b326d04efccc",
+  "workCommit": "9ff670c0ac2f4b9ce959d17da4c5b326d04efccc",
   "phase": "T01c-in-progress",
   "nextTask": "Continue behavioral test implementation by functional batch; next batch: inventory count/transfer/waste workflows and mapped REQUIRED rows. All authored cases remain NOT_RUN.",
   "completedBatches": [
@@ -34,7 +34,8 @@
     "T01C-RPT-CASHFLOW-AND-DRAWER-READS",
     "T01C-RPT-CASH-BANK-CALCULATION",
     "T01C-STATIC-REFERENCE-AND-CLAIM-GUARDS",
-    "T01C-SEC-ROLE-AND-USER-PERSISTENCE"
+    "T01C-SEC-ROLE-AND-USER-PERSISTENCE",
+    "T01C-BACKUP-IMPORT-ATOMICITY"
   ],
   "baseline": {
     "functions": 383,
@@ -65,16 +66,16 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=378 source_contract_only=148 risk_ids=67 duplicate_ids=0 unsupported_coverage=0 dangling_references=0 t01c_gaps=2430 execution=NOT_RUN",
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=379 source_contract_only=148 risk_ids=67 duplicate_ids=0 unsupported_coverage=0 dangling_references=0 t01c_gaps=2429 execution=NOT_RUN",
   "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01C-SEC-ROLE-AND-USER-PERSISTENCE",
-    "newTests": 0,
-    "improvedTests": 2,
-    "newScenarios": 0,
-    "coveragePlannedRows": 1004,
-    "t01cGapRows": 2430,
+    "id": "T01C-BACKUP-IMPORT-ATOMICITY",
+    "newTests": 1,
+    "improvedTests": 0,
+    "newScenarios": 1,
+    "coveragePlannedRows": 1005,
+    "t01cGapRows": 2429,
     "partialUnknowns": 298,
     "execution": "NOT_RUN"
   },
@@ -102,13 +103,13 @@
       "danglingReferences": 0
     },
     "authoredScenarios": {
-      "preserved": 378,
+      "preserved": 379,
       "riskIdsCovered": 67,
       "execution": "NOT_RUN",
       "sourceContractOnly": 148
     },
-    "coverageGaps": 2430,
-    "behavioralOrAuthoredPlannedRows": 1004,
+    "coverageGaps": 2429,
+    "behavioralOrAuthoredPlannedRows": 1005,
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383

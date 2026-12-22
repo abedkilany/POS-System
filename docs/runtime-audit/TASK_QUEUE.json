@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "bbbe3cd6979ee601a81d1f114d9bc57e05331410",
+  "latestObservedRemoteHead": "9ff670c0ac2f4b9ce959d17da4c5b326d04efccc",
   "currentPhase": "T01c-in-progress",
   "items": [
     {
@@ -546,6 +546,18 @@
       "newScenarios": 0,
       "coverageRowsPlanned": 2,
       "remainingGapRowsAfterBatch": 2430,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-BACKUP-IMPORT-ATOMICITY",
+      "phase": "T01c",
+      "group": "SYS",
+      "status": "AUTHORED_NOT_RUN",
+      "newTests": 1,
+      "improvedTests": 0,
+      "newScenarios": 1,
+      "coverageRowsPlanned": 2,
+      "remainingGapRowsAfterBatch": 2429,
       "execution": "NOT_RUN"
     }
   ],

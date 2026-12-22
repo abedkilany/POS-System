@@ -31076,7 +31076,7 @@
   ],
   "mappingNote": "Direct function links are only asserted where selectors and assertions name the indexed route/domain. Supporting-only cases retain no F-ID link. Remaining behavioral candidates are explicitly left open for semantic disposition.",
   "authoredAuditScenarios": {
-    "count": 378,
+    "count": 379,
     "reviewedForInventory": true,
     "allExecution": "NOT_RUN",
     "riskIdsCovered": [
@@ -31148,7 +31148,7 @@
       "R66",
       "R67"
     ],
-    "functionLinked": 378,
+    "functionLinked": 379,
     "unlinkedBeforeThisBatch": 33,
     "cases": [
       {
@@ -36347,12 +36347,26 @@
         "review": "PENDING",
         "classification": "BEHAVIORAL",
         "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
+      },
+      {
+        "caseId": "AUD-BACKUP-IMPORT-ATOMIC",
+        "path": "test/runtime_audit_backup_import_atomicity_test.dart",
+        "selector": "malformed backup import is rejected without changing saved business data",
+        "functionIds": [
+          "SYS-002"
+        ],
+        "riskIds": [],
+        "scope": "Behavioral isolated SQLite AppStore case creates persisted product and customer records, supplies malformed JSON to backup import, requires a FormatException, then re-reads both entities through BusinessSqliteStore and asserts their names remain unchanged.",
+        "execution": "NOT_RUN",
+        "review": "PENDING",
+        "classification": "BEHAVIORAL",
+        "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
       }
     ],
     "sourceContractOnlyCount": 148,
     "coverageClaimTypeCounts": {
       "SOURCE_CONTRACT_ONLY": 148,
-      "OTHER_AUTHORED_SCENARIO": 230
+      "OTHER_AUTHORED_SCENARIO": 231
     }
   },
   "riskCoverage": {
@@ -76431,11 +76445,13 @@
         "applicability": "REQUIRED",
         "caseIds": [
           "LEG-164",
-          "LEG-338"
+          "LEG-338",
+          "AUD-BACKUP-IMPORT-ATOMIC"
         ],
         "behavioralOrAuthoredCaseIds": [
           "LEG-164",
-          "LEG-338"
+          "LEG-338",
+          "AUD-BACKUP-IMPORT-ATOMIC"
         ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
@@ -76533,11 +76549,15 @@
         "functionId": "SYS-002",
         "axis": "failure_atomicity",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-BACKUP-IMPORT-ATOMIC"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-BACKUP-IMPORT-ATOMIC"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "SYS-002",
@@ -93689,7 +93709,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2430,
+    "gapCount": 2429,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -108224,16 +108244,6 @@
       },
       {
         "functionId": "SYS-002",
-        "axis": "failure_atomicity",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "SYS-002",
         "axis": "restart",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -115403,8 +115413,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2430,
-    "behavioralOrAuthoredPlannedRows": 998,
+    "coverageRows": 2429,
+    "behavioralOrAuthoredPlannedRows": 999,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

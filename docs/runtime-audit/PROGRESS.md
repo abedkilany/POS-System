@@ -419,3 +419,13 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Improved the existing user-edit and role-edit SQLite scenarios to re-read each edited record through `BusinessSqliteStore` and assert persisted normalized identity, active state, and permission values.
 - Linked these independent persistence assertions to SEC-005 and SEC-008 physical-read/write rows. Planned behavioral rows are now 1,004; actionable REQUIRED gaps are 2,430.
 - No new tests or scenarios were added. Existing cases remain `NOT_RUN`.
+
+## 2026-12-22 — Backup import parse-failure atomicity
+
+- Added `AUD-BACKUP-IMPORT-ATOMIC`, which seeds SQLite product/customer records, submits malformed backup JSON, requires the parse failure, and independently rereads both records to verify neither changed.
+- Linked to SYS-002 invalid-boundary and failure-atomicity axes. Planned behavioral rows are now 1,006; actionable REQUIRED gaps are 2,428. The new case is `NOT_RUN`.
+
+## 2026-12-22 — Backup import parse-failure atomicity
+
+- Added `AUD-BACKUP-IMPORT-ATOMIC`, which seeds SQLite product/customer records, submits malformed backup JSON, requires the parse failure, and independently rereads both records to verify neither changed.
+- Linked it to SYS-002 invalid-boundary and failure-atomicity rows; the invalid-boundary row already had a behavioral case and now has an additional specific assertion. Planned rows are now 1,005; actionable REQUIRED gaps are 2,429. The new case remains `NOT_RUN`.

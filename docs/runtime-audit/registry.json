@@ -28933,6 +28933,19 @@
       "sourceCommit": "ea383ddc0227e5662a1759b35f50dca9ed2c9aa7",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-BACKUP-IMPORT-ATOMIC",
+      "path": "test/runtime_audit_backup_import_atomicity_test.dart",
+      "selector": "malformed backup import is rejected without changing saved business data",
+      "functionIds": [
+        "SYS-002"
+      ],
+      "riskIds": [],
+      "scope": "Behavioral isolated SQLite AppStore case creates persisted product and customer records, supplies malformed JSON to backup import, requires a FormatException, then re-reads both entities through BusinessSqliteStore and asserts their names remain unchanged.",
+      "sourceCommit": "9ff670c0ac2f4b9ce959d17da4c5b326d04efccc",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01a",
