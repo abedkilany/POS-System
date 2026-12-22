@@ -21,7 +21,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
 | W18 | 94 | Partial delivery accepted: 36 claims, 58 remaining |
 | W19 | 90 | Partial delivery accepted: 22 claims, 68 remaining |
-| W20 | 120 | Partial delivery accepted: 46 claims, 74 remaining |
+| W20 | 120 | Partial delivery accepted: 47 claims, 73 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -99,7 +99,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W20 added concurrent LAN wipe ACKs for two devices, verifying duplicate acknowledgements preserve each device’s pending record, do not mark either deleted, and remain stable after reopen/replay. Accepted SYS-025.concurrency. Claims now 43/120; 77 remain. Test commit `553fccb`; delivery commit `09b7991`. No client wipe or external completion is claimed.
 - W20 added repeated resume for device A while device B stays suspended, and verified each seeded peer ACK cursor is preserved after reopen. Accepted SYS-024.cross_module/retry_idempotency. Claims now 45/120; 75 remain. Test commit `cbe0797`; delivery commit `994f522`. Peer cursors are local fixture values; no remote synchronization is claimed.
 - W20 added pending Client transfer request preservation across mocked 503 and 200 adapter responses and database reopen. Request ownership fields and outbox IDs remain unchanged. Accepted SYS-018.failure_atomicity. Claims now 46/120; 74 remain. Test commit `ecdf893`; delivery commit `b913d42`. No external acceptance is claimed.
+- W20 added a local Client user without `sync.manage`; the request is denied before any transfer request/outbox mutation, and the denial persists after reopen. Accepted SYS-018.permissions. Claims now 47/120; 73 remain. Test commit `5e563f7`; delivery commit `07ba3ce`.
 - W20 added simultaneous activation of one locally approved client plus replay rejection. Exactly one Host transition and one `HOST_CHANGED` event are asserted through file reopen. Accepted SYS-020.concurrency/retry_idempotency. Claims now 31/120; 89 remain. Test commit `8b75706`; delivery commit `3eaa2f2`. This covers local state only; remote propagation is not claimed.
 - W20 added device A wipe-token rotation and deletion while preserving device B’s independent pending token/state, rejecting stale and cross-device tokens, and verifying persistence after reopen. Accepted SYS-025.physical_reads_writes/restart and SYS-026.invalid_boundary/physical_reads_writes. Claims now 35/120; 85 remain. Test commit `e3539c3`; delivery commit `8d5ebbf`. Coverage is local token/state only.
 
-Accepted partial delivery total: 230 exact pairs across all eight workers. M03 still has 533 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 231 exact pairs across all eight workers. M03 still has 532 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
