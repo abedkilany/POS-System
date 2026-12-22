@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2924d65858e6b2ad745a0df8f7d6db470dd292fd",
+  "latestCommit": "d3165343185169775cde3fdae376c7a3a814e15a",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1385,6 +1385,42 @@
       "fixtureSetup": "Fresh SQLite AppStore with a posted sale, then a restricted session with empty permissions is applied before mounting SalesPage.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-014-0010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line'",
+      "assertionEvidence": "A quick-grid slot selects the Coffee catalog product, and the saved tile resolves back to that product in the sale workflow.",
+      "independentExpectedBehavior": "The configured quick tile references the selected catalog product and adds its product code to the cart.",
+      "fixtureSetup": "Fresh SQLite AppStore and SalesPage; product Coffee has a persisted opening stock of 10; the user drives the quick-tile and cart quantity widgets.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-015-0010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line'",
+      "assertionEvidence": "The quick-tile add and subsequent cart actions leave persisted warehouse stock at 10 units.",
+      "independentExpectedBehavior": "Adding a product to the draft sale cart does not decrement persisted warehouse inventory before posting.",
+      "fixtureSetup": "Fresh SQLite AppStore and SalesPage; product Coffee has a persisted opening stock of 10; the user drives the quick-tile and cart quantity widgets.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-016-0010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line'",
+      "assertionEvidence": "Entering quantity zero is normalized to one unit and the visible line total returns to $10.",
+      "independentExpectedBehavior": "A non-decimal product cart line cannot remain at zero quantity; the minimum is one whole unit.",
+      "fixtureSetup": "Fresh SQLite AppStore and SalesPage; product Coffee has a persisted opening stock of 10; the user drives the quick-tile and cart quantity widgets.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1442,10 +1478,6 @@
     },
     {
       "functionId": "SAL-014",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SAL-014",
       "axis": "concurrency"
     },
     {
@@ -1458,15 +1490,7 @@
     },
     {
       "functionId": "SAL-015",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SAL-015",
       "axis": "restart"
-    },
-    {
-      "functionId": "SAL-016",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SAL-016",
@@ -1556,8 +1580,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 76,
-  "remainingPairCount": 41,
+  "writtenPairCount": 79,
+  "remainingPairCount": 38,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
