@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f24c7619c329d59839d6d344b270b93340200e7e",
+  "latestCommit": "287a0c92792b6101387859fbd50b2be770652b2b",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -364,6 +364,17 @@
       "independentExpectedBehavior": "The clear action removes targeted sync trace entries without deleting unrelated diagnostic records.",
       "fixtureSetup": "Process-local SyncDiagnosticsLog ValueNotifier with independently seeded sync and Direct WebRTC lines; no persisted storage or external process is involved.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-RETRY",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing retry replaces no local code until start boundary succeeds",
+      "assertionEvidence": "Configure a fake local startHost boundary to fail once. After the first adapter call, assert the existing code and expiry remain unchanged. Retry, then assert one SQLite settings row contains the returned new code and exact expiry, and the adapter requested the boundary twice.",
+      "independentExpectedBehavior": "A failed local start attempt does not partially rotate pairing state; a subsequent successful local attempt stores one complete new pairing configuration without duplicate settings rows.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore and fake startHost boundary that throws once then returns locally; no socket or network is opened.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -383,7 +394,6 @@
     "SYS-017.concurrency",
     "SYS-017.restart",
     "SYS-021.cross_module",
-    "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
     "SYS-022.physical_reads_writes",
     "SYS-022.cross_module",
@@ -448,7 +458,8 @@
     "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange.",
     "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit.",
     "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart.",
-    "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted."
+    "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted.",
+    "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
