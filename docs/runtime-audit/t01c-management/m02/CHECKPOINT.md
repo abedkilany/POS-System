@@ -24,7 +24,7 @@
 | W16 | Security and accounts | 107 | 0 | 107 | Dispatched; worker delivery not yet integrated |
 | **Total** |  | **803** | **512** | **291** |  |
 
-All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134; W14 and W15 are active, and W16 has been dispatched as capacity became available. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
+All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. Current worker-authored progress outside the manager integration is W14 57/75 and W15 11/80; these counts are pending manager review and are not included in the 512 integrated total. W16 has been dispatched and is active. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
 
 ## Current documented blockers
 
@@ -36,7 +36,7 @@ All eight worker branches/worktrees were created from the preparation HEAD and p
 
 ## Review and execution rules
 
-1. Continue W14/W15/W16 to the full assigned partition where behavior can be specified; record true blockers with source evidence.
+1. Continue W14/W15/W16 to the full assigned partition where behavior can be specified; latest worker checkpoints show W14 57/75 and W15 11/80, with the rest still in progress. Record true blockers with source evidence.
 2. Review exact manifest partition, unique source-visible case IDs, direct behavior assertions, independently derived expected outcomes, test-only changes, and accurate NOT_RUN status for each handoff.
 3. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
 4. Do not run tests, analyzer, build, app, or GitHub Actions. Do not mark PASS without execution.
