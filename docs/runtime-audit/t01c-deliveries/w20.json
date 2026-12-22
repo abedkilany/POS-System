@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3ed192b192ce1d86bcb39758d3a69fc7a9e88330",
+  "latestCommit": "3f5ff760a7630ae18afb2f5f6ea27927094a74a4",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -693,6 +693,137 @@
         "The HOST_CHANGED change is pending locally; no service response is expected or claimed."
       ],
       "independentExpectedBehavior": "Host activation queues the role change locally without establishing remote propagation."
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W20-005",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "foreign approval cannot transfer this client identity or consume its approval marker",
+      "assertionEvidence": [
+        "Activation with an approval marker for a different client throws before changing this client from Client role or changing its Host pointer.",
+        "The foreign approval marker remains available, no HOST_CHANGED local sync change is created, and the client identity remains unchanged after file-backed reopen."
+      ],
+      "independentExpectedBehavior": "A client must not consume another device\u2019s transfer approval or partially mutate its Host identity.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Wipe-pending transitions clear suspension for each target device independently."
+      ],
+      "independentExpectedBehavior": "Suspending a device and then marking it wipe-pending affects the addressed device only.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Per-device suspended, wipe-pending, and token values are read from the configured isolated SQLite-backed local store."
+      ],
+      "independentExpectedBehavior": "Device lifecycle state is persisted under local keys and read back from the same isolated store.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Device A deletion and device B wipe-pending state survive closing and reopening the isolated database."
+      ],
+      "independentExpectedBehavior": "Local device lifecycle state survives app-store reinitialization.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Marking either device wipe-pending stores its own pending status and token."
+      ],
+      "independentExpectedBehavior": "A delete request records wipe-pending state for the addressed device.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Device A\u2019s wipe token does not match device B or vice versa."
+      ],
+      "independentExpectedBehavior": "A token for one device cannot authorize the wipe-pending state of another device.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Repeating markWipePending for normalized device A keeps one target state and the same matching token."
+      ],
+      "independentExpectedBehavior": "Repeating a wipe-pending transition for the same device preserves its local status and token.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Marking device A deleted clears only its wipe-pending state while device B remains wipe-pending."
+      ],
+      "independentExpectedBehavior": "Permanent local deletion marks only the selected device as deleted.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "The deletion transition clears the selected device\u2019s wipe-pending state while preserving the other device\u2019s wipe status and token."
+      ],
+      "independentExpectedBehavior": "Permanent device deletion reconciles deletion and wipe-pending state for the same device without altering another device record.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-006",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+      "assertionEvidence": [
+        "Deleted status and token for device A and wipe-pending status and token for device B survive file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Per-device permanent-delete and pending-wipe state persists after restart.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -749,10 +880,6 @@
       "axis": "concurrency"
     },
     {
-      "functionId": "SYS-020",
-      "axis": "failure_atomicity"
-    },
-    {
       "functionId": "SYS-023",
       "axis": "normal"
     },
@@ -794,19 +921,11 @@
     },
     {
       "functionId": "SYS-024",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-024",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "SYS-024",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-024",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-024",
@@ -826,19 +945,7 @@
     },
     {
       "functionId": "SYS-024",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-024",
       "axis": "sync"
-    },
-    {
-      "functionId": "SYS-025",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-025",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SYS-025",
@@ -851,10 +958,6 @@
     {
       "functionId": "SYS-025",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-025",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-025",
@@ -874,10 +977,6 @@
     },
     {
       "functionId": "SYS-026",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-026",
       "axis": "invalid_boundary"
     },
     {
@@ -890,10 +989,6 @@
     },
     {
       "functionId": "SYS-026",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-026",
       "axis": "retry_idempotency"
     },
     {
@@ -903,10 +998,6 @@
     {
       "functionId": "SYS-026",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-026",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-026",
@@ -1117,9 +1208,10 @@
   "status": "PARTIAL_REVIEWED",
   "execution": "NOT_RUN",
   "notes": [
-    "Tests and delivery claims were reviewed statically only; execution remains NOT_RUN under task restrictions.",
-    "Every test owns a unique temporary database file; fixture teardown calls prepareForShutdown and dispose for each tracked AppStore, then checkpoints/closes SQLite, resets LocalDatabaseService, clears secure-storage state and removes the temporary directory.",
-    "Restart claims represent AppStore prepareForShutdown/dispose followed by graceful database close/reopen and a new AppStore initialization against the same persistent file within the isolated test process; no external service response or remote host approval is inferred.",
-    "No claim is made for Direct/LAN service outcomes, deletion UI confirmation, or automatic LAN revocation reset. Route-level SYS-024/025/026 and AUX-075–078 obligations remain unclaimed."
+    "Tests were authored and statically reviewed only; no tests, analyzer, build, app or Actions were executed.",
+    "Each test uses a unique temporary SQLite database, mocked SharedPreferences and mocked secure storage. AppStores are prepared and disposed before database shutdown/reopen.",
+    "The Host-transfer tests exercise local AppStore behavior only; no Direct or LAN control-plane result is inferred.",
+    "Device access tests cover local per-device lifecycle state and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
+    "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
