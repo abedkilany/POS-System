@@ -18,7 +18,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Partial delivery accepted: 17 claims, 78 remaining |
+| W17 | 95 | Partial delivery accepted: 22 claims, 73 remaining |
 | W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
 | W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
 | W20 | 120 | Partial delivery accepted: 16 claims, 104 remaining |
@@ -50,6 +50,7 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W17 added concurrent creation rejection, invalid-key failure behavior, Host/Client auto-backup gating, and same-day due-check idempotency. The latest two add `AUX-026.invalid_boundary` and `AUX-026.retry_idempotency`; W17 now has 8/95 claims and 87 remaining. Latest test commit `e6b1e56`; delivery commit `5380994`; follow-up merged at `7bd628f`.
 - W17 Drive-local settings tests were reviewed; disconnect evidence was remapped from `SYS-030` to `SYS-031` and unsupported `SYS-029.cross_module` removed. Claims now 15/95, 80 remain. Test commit `ecfc5dc`; corrected delivery commit `b25439d`; merged at `1c735ff`.
 - W17 added local OAuth precondition and synthetic HTTP-400 failure tests for `SYS-030`; no real OAuth/Drive call or remote success is claimed. Claims now 17/95, 78 remain. Test commit `883986b`; delivery commit `b269d17`; merged at `d980192`.
+- W17 added MockClient boundaries for host-only Drive backup, multipart upload failure, and authenticated download 404 mapping. Accepted app request/error handling only; no provider success claim. Claims now 22/95, 73 remain. Test commit `491cc69`; delivery commit `8a16733`; merged at `813af4b`.
 - W20 added unique temporary SQLite files per case, actual close/reopen for persistence claims, and complete tracked AppStore teardown. Static review accepted the 16/120 exact-pair claims; 104 remain. Test commit `3ed192b`; final delivery commit `6a63e06`; merged at `6b09809` and both branches pushed.
 - W22 remains accepted at 2/85, merged at `5aad0f0`.
 - W23 partial handoff accepted after reviewing real SQLite-backed audit-chain verification and repeat-read-only behavior. Claims: 2/61; 59 remain. Test commit `82ed5ec`; delivery commit `e9e31f6`; merged at `412b2b0` and pushed both branches.
@@ -59,4 +60,4 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W24 partial handoff accepted after reviewing isolated file-backed backup/restore/reset behavior, actual close/reopen durability, authorized and denied sensitive actions, and target-scoped sync queue recovery. Claims: 27/108; 81 remain. Test commit `13176b2`; delivery commit `d54acf0`; merged at `bc2af76` and pushed both branches.
 - W24 is active.
 
-Accepted partial delivery total: 103 exact pairs across all eight workers. M03 still has 660 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 104 exact pairs across all eight workers. M03 still has 659 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
