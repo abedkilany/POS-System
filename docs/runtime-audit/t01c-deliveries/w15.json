@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "PENDING_TEST_COMMIT",
+  "latestCommit": "20131c1",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -434,17 +434,6 @@
       "assertionEvidence": "barcode feedback volume above its upper bound is clamped",
       "independentExpectedBehavior": "Observed volume is 1.0.",
       "fixtureSetup": "default barcode settings; copy with volume 1.5",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-018",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W15-006",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-006",
-      "assertionEvidence": "barcode sound, vibration and volume settings round-trip through the preference store",
-      "independentExpectedBehavior": "Reloaded values match all three explicit inputs.",
-      "fixtureSetup": "save explicit sound=false, vibration=true, volume=0.37 then load from service",
       "relatedRiskIds": []
     },
     {
