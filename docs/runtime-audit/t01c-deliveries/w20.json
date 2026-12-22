@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "840246485ab44e635be1a99bb87a6e53c5be2d9a",
+  "latestCommit": "f651cdeafb64554e7bf3f1c268a61705274e02e3",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1126,6 +1126,20 @@
       "independentExpectedBehavior": "A permission denial must preserve a valid approval for an authorized retry, while the authorized activation performs one durable local Host transition.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W20-019",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "concurrent permanent deletions retain each device and its own token",
+      "assertionEvidence": [
+        "Concurrent permanent-delete transitions for devices A and B clear each prior wipe-pending flag, set both deleted flags, and retain each device\u2019s own deletion token.",
+        "Cross-device token matches remain false and both deleted records and tokens persist after file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Concurrent permanent-delete transitions for distinct devices must retain both device records and their own tokens without cross-assignment.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1212,10 +1226,6 @@
     {
       "functionId": "SYS-026",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-026",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-044",
