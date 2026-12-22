@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4da1cf04270a96ee7fcfc173efd06c0c74b0cf3e",
+  "latestCommit": "604e7232c2d24e57e8ca3020806ecbc43de9d378",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -111,6 +111,61 @@
       "fixtureSetup": "Create a temporary directory and file-backed NativeDatabase at settings.sqlite, initialize the Ventio schema, attach it through LocalDatabaseService.useSqliteDatabaseForTesting, save a fixed DirectSyncSettings fixture, query local_key_values, reset/close the service, reopen the same file with a new database object, then reload settings. Teardown resets the service and removes the temporary directory.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-ROUNDTRIP",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "Direct sync configuration persists and reloads its complete local state",
+      "assertionEvidence": "Save complete Direct settings, reopen the same local SQLite file through a fresh database handle, then assert API URL, peer ID, setup/auto-sync state, ICE policy/pool, normalized STUN/TURN records, and isConfigured.",
+      "independentExpectedBehavior": "A complete saved Direct configuration is recoverable with its expected peer, transport, and ICE configuration and remains configured after local database reopen.",
+      "fixtureSetup": "Temporary isolated SQLite file and LocalDatabaseService test attachment; no live Direct endpoint is contacted.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-ROUNDTRIP",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "Direct sync configuration persists and reloads its complete local state",
+      "assertionEvidence": "Reset LocalDatabaseService after persistence, construct a new VentioDriftDatabase against the same temporary SQLite path, and verify the complete configuration fields after loading.",
+      "independentExpectedBehavior": "Configuration survives service/database-handle restart because its serialized state is present in the same local database file.",
+      "fixtureSetup": "Temporary isolated SQLite file reopened within the test; no app or external service is launched.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-ROUNDTRIP",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "Direct sync configuration persists and reloads its complete local state",
+      "assertionEvidence": "Call save twice with the same settings, then query local_key_values and assert one row for DirectSyncSettings.storageKey and verify the saved peer ID.",
+      "independentExpectedBehavior": "Repeating the same configuration save leaves one current serialized setting value rather than producing duplicate setting rows.",
+      "fixtureSetup": "Temporary isolated SQLite database and local DirectSyncSettings only; no transport request is performed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-MALFORMED",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "invalid stored Direct configuration fails closed to an unpaired state",
+      "assertionEvidence": "Seed the Direct settings key with malformed JSON, call the production loader, and assert empty peer ID, setupComplete=false, hasBootstrapConfiguration=false, and isConfigured=false.",
+      "independentExpectedBehavior": "Malformed persisted Direct configuration loads as unpaired and unusable rather than exposing a partial peer configuration.",
+      "fixtureSetup": "LocalDatabaseService in-memory test store seeded with malformed JSON; no endpoint access or AppStore sync is invoked.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-MALFORMED",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "invalid stored Direct configuration fails closed to an unpaired state",
+      "assertionEvidence": "Capture testingRawValue for the malformed settings key before load and assert the exact raw value is unchanged afterward.",
+      "independentExpectedBehavior": "A failed parse does not partially replace or silently rewrite the malformed stored setting.",
+      "fixtureSetup": "LocalDatabaseService in-memory test store with one malformed JSON value; no other settings writes occur in the case.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -149,14 +204,9 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-040.normal",
-    "SYS-040.invalid_boundary",
     "SYS-040.permissions",
     "SYS-040.cross_module",
-    "SYS-040.retry_idempotency",
     "SYS-040.concurrency",
-    "SYS-040.failure_atomicity",
-    "SYS-040.restart",
     "SYS-040.sync",
     "SYS-043.invalid_boundary",
     "SYS-043.permissions",
@@ -206,7 +256,8 @@
   ],
   "potentialDefects": [
     "No runtime observations were made because execution is prohibited.",
-    "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct."
+    "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
+    "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
