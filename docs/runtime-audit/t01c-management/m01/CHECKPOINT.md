@@ -61,3 +61,4 @@
 - W01 checkpoint `4e11e6a` (test `8316974`): 80/117, 37 remaining. Added held-cart delete with an independent active draft preserved, mapped to SAL-018 invalid boundary. Partial/unaccepted.
 - W01 checkpoint `7f7ed29` (test `7fa6334`): 82/117, 35 remaining. Added empty-cart hold boundary and generated PDF content through the share channel. Partial/unaccepted; review pending.
 - W02 checkpoint `03b7209` (test `f36c029`): 63/111, 48 remaining. Added a separate cash-page supplier-refund permission path with a cash-box-only user and unchanged cash rows. Partial/unaccepted.
+- W01 checkpoint `3b93e9a` (test `cb1a88c`): 83/117, 34 remaining. Added PDF share after SQLite reopen with invoice filename/signature evidence; partial/unaccepted.
