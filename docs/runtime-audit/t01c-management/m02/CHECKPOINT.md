@@ -18,7 +18,7 @@
 | W10 | Prices and barcode | 134 | 91 | 43 | Active; incremental batches continue |
 | W11 | Stock and expiry | 86 | 52 | 34 | Partial batch integrated; queued to resume |
 | W12 | Counts, transfers and traceability | 121 | 87 | 34 | Active; incremental batches continue |
-| W13 | Manufacturing and costing | 102 | 51 | 51 | Active; incremental batches continue |
+| W13 | Manufacturing and costing | 102 | 58 | 44 | Active; incremental batches continue |
 | W14 | Store configuration and currencies | 75 | 0 | 75 | Queued |
 | W15 | Device settings and operational policy | 80 | 0 | 80 | Queued |
 | W16 | Security and accounts | 107 | 0 | 107 | Queued |
