@@ -347,3 +347,8 @@ The 298 scoped partial unknown-cell dispositions were retained as resolved under
 ## Function-level applicability summary correction
 
 All 383 functions have the normal applicability axis marked REQUIRED in the canonical obligations ledger. The registry's function-level summary still showed the stale initial value PENDING, despite all 4,596 axis slots being adjudicated. It now records function applicability as REQUIRED and review status as ADJUDICATED. The static validator now checks this summary against the closed T01a state. No execution result is implied.
+
+
+## Task queue reconciliation
+
+Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts. It now reflects T01a/T01b static closure, 600 reviewed legacy declarations, 331 individually dispositioned unknown cells, and 2,456 T01c coverage gaps. T01c execution remains outside this repair task.
