@@ -1,12 +1,15 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/features/maintenance/product_cost_repair_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/product_costing.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/stock_movement.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -17,6 +20,28 @@ Future<int> _count(String table, String where, List<Variable<Object>> vars) asyn
     variables: vars,
   ).getSingle();
   return (row.data['n'] as num).toInt();
+}
+
+Future<T> _afterSqliteRestart<T>(
+  AppStore previous,
+  Future<T> Function(AppStore reopened) verify,
+) async {
+  await previous.runtime.prepareForShutdown();
+  await LocalDatabaseService.resetForTesting();
+  await SqliteMigrationManager.initializeFreshSqlite();
+  await LocalDatabaseService.useSqliteDatabaseForTesting(
+    SqliteMigrationManager.database!,
+  );
+  await LocalDatabaseService.initialize();
+  final reopened = AppStore();
+  try {
+    await reopened.runtime.initialize();
+    await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+    return await verify(reopened);
+  } finally {
+    await reopened.runtime.prepareForShutdown();
+    reopened.dispose();
+  }
 }
 
 void main() {
@@ -125,6 +150,12 @@ void main() {
     ).get();
     expect(reversals, hasLength(1));
     expect(reversals.single.read<double>('quantity'), 2);
+    final reopenedStock = await _afterSqliteRestart(
+      store,
+      (reopened) async =>
+          reopened.inventory.totalStockFromSqlite('w11-waste-product'),
+    );
+    expect(reopenedStock, 7);
   });
 
   test('AUD-T01C-W11-INV006-POLICY: waste rejects unauthorized and boundary inputs',
@@ -285,6 +316,32 @@ void main() {
     ).getSingle();
     expect(statusSyncEvent.read<String>('operation'), 'status');
     expect(statusSyncEvent.read<String>('payload_json'), contains('blocked'));
+    await store.inventory.setSaleWarehouseId(warehouse.id);
+    await expectLater(
+      store.commerce.createSale(
+        customerName: 'W11 blocked batch sale',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'w11-batch-product',
+            productName: 'W11 batch product',
+            quantity: 1,
+            unitPrice: 10,
+          ),
+        ],
+      ),
+      throwsA(anything),
+    );
+    expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 5);
+    expect(
+      await _count(
+        'stock_movements',
+        "product_id = ? AND movement_type = 'sale' AND deleted_at = ''",
+        const <Variable<Object>>[Variable<String>('w11-batch-product')],
+      ),
+      0,
+    );
     await expectLater(
       store.inventory.setExpiryBatchStatus(batchId, 'expired'),
       throwsA(isA<Exception>()),
@@ -326,6 +383,18 @@ void main() {
       ),
       1,
     );
+    final restartedBatchState = await _afterSqliteRestart(store, (reopened) async {
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status FROM inventory_batches WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(batchId)],
+      ).getSingle();
+      return (
+        await reopened.inventory.totalStockFromSqlite('w11-batch-product'),
+        row.read<String>('status'),
+      );
+    });
+    expect(restartedBatchState.$1, 5);
+    expect(restartedBatchState.$2, 'active');
   });
 
   test('AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic',
@@ -358,6 +427,59 @@ void main() {
       variables: <Variable<Object>>[Variable<String>(created.single.id)],
     ).getSingle();
     expect(syncEvent.read<String>('operation'), 'create');
+    await _afterSqliteRestart(store, (reopened) async {
+      expect(
+        reopened.inventory.warehouses
+            .where((warehouse) => warehouse.id == created.single.id),
+        hasLength(1),
+      );
+      return null;
+    });
+  });
+
+  test('AUD-T01C-W11-INV004-RESTART: manual stock correction survives SQLite reopen',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-restart-adjustment-product',
+        code: 'W11-RESTART-ADJ',
+        stock: 0,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W11 restart adjustment warehouse',
+      code: 'W11-RST',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w11-restart-adjustment-product',
+      warehouseId: warehouse.id,
+      quantityDelta: 6,
+      reason: 'restart proof opening count',
+      operationReferenceId: 'AUD-T01C-W11-INV004-RESTART',
+    );
+
+    final reopenedState = await _afterSqliteRestart(store, (reopened) async {
+      final movement = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT quantity, warehouse_id FROM stock_movements
+        WHERE movement_group_id = ? AND deleted_at = ''
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>('AUD-T01C-W11-INV004-RESTART'),
+        ],
+      ).getSingle();
+      return (
+        await reopened.inventory.totalStockFromSqlite(
+          'w11-restart-adjustment-product',
+        ),
+        movement.read<double>('quantity'),
+        movement.read<String>('warehouse_id'),
+      );
+    });
+    expect(reopenedState.$1, 6);
+    expect(reopenedState.$2, 6);
+    expect(reopenedState.$3, warehouse.id);
   });
 
   test('AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock',
@@ -414,6 +536,11 @@ void main() {
     ).getSingle();
     expect(saleMovement.read<String>('warehouse_id'), warehouse.id);
     expect(saleMovement.read<double>('quantity'), -1);
+    final persistedWarehouse = await _afterSqliteRestart(
+      store,
+      (reopened) async => reopened.inventory.saleWarehouseId,
+    );
+    expect(persistedWarehouse, warehouse.id);
   });
 
   test('AUD-T01C-W11-INV002-PERMISSION: sale warehouse setting requires settings access',
@@ -464,6 +591,11 @@ void main() {
           .method,
       InventoryCostingMethod.fifo,
     );
+    final reopenedMethod = await _afterSqliteRestart(
+      store,
+      (reopened) async => reopened.inventory.inventoryCostingMethod,
+    );
+    expect(reopenedMethod, InventoryCostingMethod.fifo);
   });
 
   test('AUD-T01C-W11-INV003-PERMISSION: costing transition rejects unprivileged user',
@@ -606,6 +738,130 @@ void main() {
       variables: const <Variable<Object>>[Variable<String>(operationId)],
     ).getSingle();
     expect((syncedMovementCount.data['n'] as num).toInt(), 3);
+    final afterRestart = await _afterSqliteRestart(
+      store,
+      (reopened) async => (
+        await reopened.inventory.totalStockFromSqlite(productId),
+        await reopened.inventory.manualStockAdjustmentVersion(operationId),
+      ),
+    );
+    expect(afterRestart.$1, stockAfterWinner);
+    expect(afterRestart.$2, 2);
+  });
+
+  test('AUD-T01C-W11-INV009-ADJUST-RACE: batch stock cannot be overdrawn concurrently',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-expiry-race-product',
+        code: 'W11-EXP-RACE',
+        stock: 0,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W11 expiry race warehouse',
+      code: 'W11-EXR',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w11-expiry-race-product',
+      warehouseId: warehouse.id,
+      quantityDelta: 5,
+      reason: 'expiry race opening batch',
+      operationReferenceId: 'AUD-T01C-W11-INV009-OPEN',
+    );
+    final batch = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT id FROM inventory_batches
+      WHERE source_id = 'AUD-T01C-W11-INV009-OPEN' AND deleted_at = ''
+      LIMIT 1
+      ''',
+    ).getSingle();
+    final batchId = batch.read<String>('id');
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-expiry-viewer',
+        fullName: 'W11 Expiry Viewer',
+        username: 'w11-expiry-viewer',
+        passwordHash: '',
+        roleId: 'w11-expiry-viewer-role',
+      ),
+      currentRole: 'w11-expiry-viewer-role',
+      permissions: const <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.adjustExpiryBatchStock(
+        productId: 'w11-expiry-race-product',
+        warehouseId: warehouse.id,
+        batchId: batchId,
+        quantityDelta: -4,
+        reason: 'denied expired disposal',
+      ),
+      throwsStateError,
+    );
+    expect(await store.inventory.totalStockFromSqlite('w11-expiry-race-product'), 5);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-expiry-manager',
+        fullName: 'W11 Expiry Manager',
+        username: 'w11-expiry-manager',
+        passwordHash: '',
+        roleId: 'w11-expiry-manager-role',
+      ),
+      currentRole: 'w11-expiry-manager-role',
+      permissions: const <String>{AppPermission.inventoryCorrectionsManage},
+      rememberLogin: false,
+    );
+    Future<bool> disposeFour() async {
+      try {
+        await store.inventory.adjustExpiryBatchStock(
+          productId: 'w11-expiry-race-product',
+          warehouseId: warehouse.id,
+          batchId: batchId,
+          quantityDelta: -4,
+          reason: 'competing expired disposal',
+          adjustmentCategory: 'expired',
+        );
+        return true;
+      } on Object {
+        return false;
+      }
+    }
+
+    final results = await Future.wait(<Future<bool>>[disposeFour(), disposeFour()]);
+    expect(results.where((succeeded) => succeeded), hasLength(1));
+    expect(await store.inventory.totalStockFromSqlite('w11-expiry-race-product'), 1);
+    expect(
+      await _count(
+        'stock_movements',
+        "product_id = ? AND batch_id = ? AND movement_type = 'inventory_loss' AND deleted_at = ''",
+        <Variable<Object>>[
+          const Variable<String>('w11-expiry-race-product'),
+          Variable<String>(batchId),
+        ],
+      ),
+      1,
+    );
+    final syncEvents = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(DISTINCT e.entity_id) AS n
+      FROM sync_events e
+      JOIN stock_movements m ON m.id = e.entity_id
+      WHERE e.entity_type = 'stock_movement'
+        AND m.batch_id = ? AND m.movement_type = 'inventory_loss'
+        AND m.deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    expect((syncEvents.data['n'] as num).toInt(), 1);
+    final reopenedStock = await _afterSqliteRestart(
+      store,
+      (reopened) async =>
+          reopened.inventory.totalStockFromSqlite('w11-expiry-race-product'),
+    );
+    expect(reopenedStock, 1);
   });
 
   test('AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost',
@@ -675,5 +931,140 @@ void main() {
     final second = await ProductCostRepairService(store).repair();
     expect(second.repairedBatches, 0);
     expect(second.postedRevaluations, 0);
+    final persistedAfterRestart = await _afterSqliteRestart(store, (reopened) async {
+      final cost = await SqliteMigrationManager.database!.customSelect(
+        "SELECT average_cost FROM product_costs WHERE product_id = ? AND deleted_at = ''",
+        variables: const <Variable<Object>>[
+          Variable<String>('w11-cost-repair-product'),
+        ],
+      ).getSingle();
+      return (
+        reopened.catalog.products
+            .singleWhere((product) => product.id == 'w11-cost-repair-product')
+            .usdCost,
+        cost.read<double>('average_cost'),
+      );
+    });
+    expect(persistedAfterRestart.$1, 4);
+    expect(persistedAfterRestart.$2, 4);
+  });
+
+  test('AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final db = SqliteMigrationManager.database!;
+    final now = DateTime.utc(2026, 6, 12, 9);
+    final movement = StockMovement(
+      id: 'w11-auto-correction-review',
+      productId: 'w11-review-product',
+      productName: 'W11 review fixture',
+      type: 'auto_correction',
+      quantity: -1,
+      date: now,
+      storeId: store.runtime.identity.storeId,
+      branchId: store.runtime.identity.branchId,
+      deviceId: store.runtime.identity.deviceId,
+    );
+    await BusinessSqliteStore.upsertEntityPayloads(
+      db,
+      'stock_movements_v1',
+      <Map<String, dynamic>>[movement.toJson()],
+    );
+    await store.runtime.refreshAfterDatabaseChange('stock_movements_v1');
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-correction-viewer',
+        fullName: 'W11 Correction Viewer',
+        username: 'w11-correction-viewer',
+        passwordHash: '',
+        roleId: 'w11-correction-viewer-role',
+      ),
+      currentRole: 'w11-correction-viewer-role',
+      permissions: const <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.reviewAutoCorrection(movement.id, note: 'not allowed'),
+      throwsStateError,
+    );
+    final afterDenied = await db.customSelect(
+      'SELECT reviewed_at, version FROM stock_movements WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(movement.id)],
+    ).getSingle();
+    expect((afterDenied.data['reviewed_at']?.toString() ?? '').trim(), isEmpty);
+    expect(afterDenied.read<int>('version'), 1);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-correction-manager',
+        fullName: 'W11 Correction Manager',
+        username: 'w11-correction-manager',
+        passwordHash: '',
+        roleId: 'w11-correction-manager-role',
+      ),
+      currentRole: 'w11-correction-manager-role',
+      permissions: const <String>{AppPermission.inventoryCorrectionsManage},
+      rememberLogin: false,
+    );
+    final notCorrection = movement.copyWith(
+      id: 'w11-not-correction-review',
+      type: 'sale',
+    );
+    await BusinessSqliteStore.upsertEntityPayloads(
+      db,
+      'stock_movements_v1',
+      <Map<String, dynamic>>[notCorrection.toJson()],
+    );
+    await store.runtime.refreshAfterDatabaseChange('stock_movements_v1');
+    await expectLater(
+      store.inventory.reviewAutoCorrection(notCorrection.id),
+      throwsStateError,
+    );
+    final wrongType = await db.customSelect(
+      'SELECT reviewed_at, version FROM stock_movements WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(notCorrection.id)],
+    ).getSingle();
+    expect((wrongType.data['reviewed_at']?.toString() ?? '').trim(), isEmpty);
+    expect(wrongType.read<int>('version'), 1);
+
+    await Future.wait(<Future<void>>[
+      store.inventory.reviewAutoCorrection(movement.id, note: 'verified count'),
+      store.inventory.reviewAutoCorrection(movement.id, note: 'duplicate review'),
+    ]);
+    final reviewed = await db.customSelect(
+      '''
+      SELECT reviewed_at, reviewed_by, review_note, version, sync_status
+      FROM stock_movements WHERE id = ?
+      ''',
+      variables: <Variable<Object>>[Variable<String>(movement.id)],
+    ).getSingle();
+    expect(reviewed.data['reviewed_at'], isNotNull);
+    expect(reviewed.read<String>('reviewed_by'), 'W11 Correction Manager');
+    expect(reviewed.read<String>('review_note'), 'verified count');
+    expect(reviewed.read<int>('version'), 2);
+    expect(reviewed.read<String>('sync_status'), 'pending');
+    await store.inventory.reviewAutoCorrection(movement.id, note: 'later replay');
+    final afterReplay = await db.customSelect(
+      'SELECT review_note, version FROM stock_movements WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(movement.id)],
+    ).getSingle();
+    expect(afterReplay.read<String>('review_note'), 'verified count');
+    expect(afterReplay.read<int>('version'), 2);
+    expect(
+      await _count(
+        'sync_events',
+        "entity_type = 'stock_movement' AND entity_id = ? AND operation = 'review'",
+        <Variable<Object>>[Variable<String>(movement.id)],
+      ),
+      1,
+    );
+    final reviewedAfterRestart = await _afterSqliteRestart(
+      store,
+      (reopened) async => reopened.inventory.stockMovements
+          .singleWhere((item) => item.id == movement.id),
+    );
+    expect(reviewedAfterRestart.isReviewed, isTrue);
+    expect(reviewedAfterRestart.reviewNote, 'verified count');
   });
 }
