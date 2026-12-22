@@ -842,6 +842,7 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-008-PERMISSIONS
+  // AUD-T01C-W13-MFG-010-CALCULATION
   // AUD-T01C-W13-MFG-010-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-010-PERMISSIONS
   // AUD-T01C-W13-MFG-010-CONCURRENCY
@@ -1007,6 +1008,7 @@ void main() {
   // AUD-T01C-W13-MFG-009-CALCULATION
   // AUD-T01C-W13-MFG-009-CROSS_MODULE
   // AUD-T01C-W13-MFG-009-PHYSICAL_READS_WRITES
+  // AUD-T01C-W13-MFG-009-RESTART
   // AUD-T01C-W13-MFG-009-SYNC
   test('editing a completed order replaces its posted production with the requested quantity',
       () async {
@@ -1062,6 +1064,14 @@ void main() {
     expect(persistedEdit.data['quantity'], 4);
     expect(persistedEdit.data['total_material_cost'], 42);
     expect(persistedEdit.data['actual_unit_cost'], 10.5);
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedEdit = restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == completed.id);
+    expect(reloadedEdit.version, edited.version);
+    expect(reloadedEdit.quantity, 4);
+    expect(reloadedEdit.actualUnitCost, 10.5);
     expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 14);
     expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 4);
     expect(
@@ -1233,6 +1243,7 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-010-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-010-RESTART
   // AUD-T01C-W13-MFG-010-SYNC
   test('completion database failure rolls back inventory and retry posts one durable completion event',
       () async {
@@ -1303,4 +1314,13 @@ void main() {
       ),
       1,
     );
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedCompletion = restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id);
+    expect(reloadedCompletion.status, 'completed');
+    expect(reloadedCompletion.actualUnitCost, 10.5);
+    expect(await restarted.inventory.stockForWarehouse(_rawId, raw.id), 7);
+    expect(await restarted.inventory.stockForWarehouse(_outputId, finished.id), 2);
   });
