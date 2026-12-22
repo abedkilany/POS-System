@@ -1943,7 +1943,8 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-009, AUD-T01C-W02-010, and AUD-T01C-W02-078.
+  // AUD-T01C-W02-009, AUD-T01C-W02-010, AUD-T01C-W02-078,
+  // and AUD-T01C-W02-091.
   test('received purchase edit retains payment and blocks underfunded reduction',
       () async {
     final store = await _readyStore();
@@ -2024,6 +2025,83 @@ void main() {
     expect(persisted!.items.single.quantity, 5);
     expect(persisted.paidAmount, 10);
     expect(await store.inventory.totalStockFromSqlite(_productId), 5);
+    final restoredQuantity = await store.commerce.updatePurchaseDraft(
+      purchaseId: purchase.id,
+      expectedVersion: persisted.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 4,
+          unitCost: 6,
+        ),
+      ],
+      paymentStatus: 'partial',
+      paymentMethod: 'Bank transfer',
+    );
+    expect(restoredQuantity.items.single.quantity, 4);
+    expect(restoredQuantity.paidAmount, 10);
+    expect(restoredQuantity.balanceDue, 14);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 4);
+  });
+
+  // AUD-T01C-W02-094.
+  test('concurrent received purchase edits accept one versioned replacement',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 4,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    Future<Object> edit(double quantity) async {
+      try {
+        return await store.commerce.updatePurchaseDraft(
+          purchaseId: purchase.id,
+          expectedVersion: purchase.version,
+          supplierId: _supplierId,
+          supplierName: 'W02 supplier',
+          items: <PurchaseItem>[
+            PurchaseItem(
+              productId: _productId,
+              productName: 'W02 fixture product',
+              quantity: quantity,
+              unitCost: 6,
+            ),
+          ],
+          paymentStatus: 'credit',
+          paymentMethod: 'Credit',
+        );
+      } catch (error) {
+        return error;
+      }
+    }
+
+    final outcomes = await Future.wait<Object>(<Future<Object>>[
+      edit(5),
+      edit(6),
+    ]);
+    expect(outcomes.whereType<Purchase>(), hasLength(1));
+    expect(outcomes.whereType<StateError>(), hasLength(1));
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(persisted!.version, purchase.version + 1);
+    expect(<double>{5, 6}, contains(persisted.items.single.quantity));
+    expect(
+      await store.inventory.totalStockFromSqlite(_productId),
+      persisted.items.single.quantity,
+    );
   });
 
   // AUD-T01C-W02-058.
