@@ -664,4 +664,89 @@ void main() {
       expect(report.total, 0);
     },
   );
+
+  test(
+    'AUD-T01C-W07-RPT016-CALC approved count report shows independent variance value',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'w07-count-product',
+        code: 'W07-COUNT',
+        name: 'W07 count product',
+        stock: 0,
+        cost: 4,
+      ));
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'W07 count warehouse',
+        code: 'W07-CW',
+      );
+      await store.inventory.adjustStock(
+        productId: 'w07-count-product',
+        warehouseId: warehouse.id,
+        quantityDelta: 5,
+        reason: 'W07 report oracle seed',
+      );
+      final session = await store.inventory.createInventoryCountSession(
+        notes: 'W07 independent count report oracle',
+        warehouseId: warehouse.id,
+        warehouseName: warehouse.name,
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: 'w07-count-product',
+        countedQty: 6,
+      );
+      await store.inventory.approveInventoryCount(session.id);
+
+      final rows = await AccountingService.inventoryCountVarianceReport();
+      final result = rows.singleWhere((row) => row.productId == 'w07-count-product');
+      // One extra item at the independently fixed $4 carrying cost is $4 variance.
+      expect(result.systemQuantity, 5);
+      expect(result.countedQuantity, 6);
+      expect(result.differenceQuantity, 1);
+      expect(result.unitCost, 4);
+      expect(result.differenceValue, 4);
+      expect(result.journalEntryId, isNotEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT016-BOUNDARY inventory count report omits an unchanged count line',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'w07-count-unchanged',
+        code: 'W07-SAME',
+        name: 'W07 unchanged product',
+        stock: 0,
+        cost: 7,
+      ));
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'W07 unchanged warehouse',
+        code: 'W07-SW',
+      );
+      await store.inventory.adjustStock(
+        productId: 'w07-count-unchanged',
+        warehouseId: warehouse.id,
+        quantityDelta: 5,
+        reason: 'W07 unchanged count report seed',
+      );
+      final session = await store.inventory.createInventoryCountSession(
+        notes: 'W07 unchanged count boundary',
+        warehouseId: warehouse.id,
+        warehouseName: warehouse.name,
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: 'w07-count-unchanged',
+        countedQty: 5,
+      );
+      await store.inventory.approveInventoryCount(session.id);
+
+      final rows = await AccountingService.inventoryCountVarianceReport();
+      expect(rows.where((row) => row.productId == 'w07-count-unchanged'), isEmpty);
+    },
+  );
 }
