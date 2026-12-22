@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e33d7baca63fa333ce4badcf2f22085417ac9e23",
+  "latestCommit": "51ae33310fd9c650ded1055771dc435eb82cf958",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1630,6 +1630,17 @@
       "independentExpectedBehavior": "Users without product management permission cannot access the product editor barcode-copy action.",
       "fixtureSetup": "ProductsPage with a no-permission AppUser session.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-087",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product cost snapshot requires product view permission",
+      "assertionEvidence": "A cost snapshot request for a stocked product and warehouse is expected to throw under an empty-permission session.",
+      "independentExpectedBehavior": "Users without product view permission cannot read inventory valuation and purchase-cost snapshot data.",
+      "fixtureSetup": "SQLite product, nonempty warehouse inventory and a session with an empty permission set.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1742,10 +1753,6 @@
       "axis": "sync"
     },
     {
-      "functionId": "PRD-019",
-      "axis": "permissions"
-    },
-    {
       "functionId": "PRD-020",
       "axis": "retry_idempotency"
     },
@@ -1789,6 +1796,11 @@
       "status": "UNVERIFIED",
       "functionId": "PRD-018",
       "description": "Product price history reads and the ProductsPage history action appear to lack an explicit products-view permission check; authored no-permission test expects the action to be unavailable and was not run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-019",
+      "description": "productCostSnapshotForProduct appears to resolve inventory quantity/cost without an explicit products-view permission guard; authored no-permission test expects denial and was not run."
     }
   ],
   "status": "PARTIAL",
