@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f13eb335a3b0cd0d33796d85356b360326ce8d3a",
+  "latestCommit": "04987b6703792adc0d61c8be28ecb8ac817eeb89",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1465,6 +1465,17 @@
       "independentExpectedBehavior": "Saving an imported supplier price records its creation for synchronization exactly once.",
       "fixtureSetup": "Product editor saves a CSV-imported supplier/product price followed by querying sync_events for its ID.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-012",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
+      "assertionEvidence": "Decrementing a selected row from quantity one removes it from selection and reduces printable count to zero.",
+      "independentExpectedBehavior": "A label target with zero requested copies is not counted as a selected print row.",
+      "fixtureSetup": "SQLite product with a barcode, selected in BarcodeLabelsPage, then quantity field set to one and minus tapped.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1631,10 +1642,6 @@
     {
       "functionId": "BAR-003",
       "axis": "sync"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "BAR-004",
