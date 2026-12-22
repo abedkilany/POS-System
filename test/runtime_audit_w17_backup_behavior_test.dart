@@ -111,4 +111,66 @@ void main() {
     );
     expect(await root.list(recursive: true).toList(), isEmpty);
   });
+
+  test('local backup rejects concurrent creation without a second artifact',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-race-');
+    addTearDown(() => root.delete(recursive: true));
+    final settings = LocalAutoBackupSettings(
+      enabled: true,
+      locationPath: root.path,
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+
+    final first = LocalAutoBackupService.createBackupNow(
+      store,
+      settings: settings,
+    );
+    await expectLater(
+      LocalAutoBackupService.createBackupNow(store, settings: settings),
+      throwsA(isA<StateError>()),
+    );
+    await first;
+
+    final artifacts = await Directory(
+      '${root.path}${Platform.pathSeparator}Backup now',
+    ).list().toList();
+    expect(artifacts, hasLength(1));
+    expect(artifacts.single, isA<File>());
+  });
+
+  test('local backup with an invalid recovery key leaves no backup artifact',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-failure-');
+    addTearDown(() => root.delete(recursive: true));
+    await store.runtime.updateIdentity(
+      store.runtime.identity.copyWith(recoveryKey: 'short'),
+    );
+
+    await expectLater(
+      LocalAutoBackupService.createBackupNow(
+        store,
+        settings: LocalAutoBackupSettings(
+          enabled: true,
+          locationPath: root.path,
+          dailyCount: 7,
+          weeklyCount: 4,
+          monthlyCount: 3,
+        ),
+      ),
+      throwsA(isA<StateError>()),
+    );
+
+    final manualDirectory = Directory(
+      '${root.path}${Platform.pathSeparator}Backup now',
+    );
+    expect(await manualDirectory.exists(), isTrue);
+    expect(await manualDirectory.list().toList(), isEmpty);
+    expect(LocalAutoBackupService.lastSuccessAt(), isNull);
+    expect(store.runtime.identity.recoveryKey, 'short');
+  });
 }
