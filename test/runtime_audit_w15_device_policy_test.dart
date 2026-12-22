@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
@@ -11,6 +12,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/print_settings.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/models/sale_item.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -114,7 +116,7 @@ void main() {
   });
 
   test('AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values',
-    // Pair case IDs: AUD-T01C-W15-019, AUD-T01C-W15-048, AUD-T01C-W15-049, AUD-T01C-W15-050, AUD-T01C-W15-052, AUD-T01C-W15-053, AUD-T01C-W15-054
+    // Pair case IDs: AUD-T01C-W15-019, AUD-T01C-W15-048, AUD-T01C-W15-049, AUD-T01C-W15-050, AUD-T01C-W15-053, AUD-T01C-W15-054
     () async {
     await store.security.applySessionUser(activeUser: store.security.activeUser!, currentRole: 'Cashier', permissions: <String>{AppPermission.settingsView}, rememberLogin: true);
     final defaults = SaleShortcutSettings.defaults();
@@ -335,5 +337,87 @@ void main() {
     await tester.pumpAndSettle();
     expect(BarcodeFeedbackService.loadSettings().soundEnabled, isFalse);
     expect(BarcodeFeedbackService.loadSettings().volume, 0.42);
+  });
+
+  testWidgets('AUD-T01C-W15-014 keyboard shortcut UI rejects a duplicate key and restores defaults',
+    // Pair case IDs: AUD-T01C-W15-066, AUD-T01C-W15-067, AUD-T01C-W15-068
+    (tester) async {
+    await store.security.applySessionUser(activeUser: store.security.activeUser!, currentRole: 'Cashier', permissions: <String>{AppPermission.settingsView}, rememberLogin: true);
+    await SaleShortcutSettings.defaults().save();
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+      supportedLocales: const [Locale('en'), Locale('ar'), Locale('fr')],
+      home: Scaffold(body: SettingsPage(store: store, themeMode: ThemeMode.light, onLocaleChanged: (_) {}, onThemeModeChanged: (_) {})),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keyboard shortcuts'));
+    await tester.pumpAndSettle();
+
+    final searchAction = find.text('Search product').last;
+    final searchDropdown = find.ancestor(of: searchAction, matching: find.byType(DropdownButtonFormField<String>));
+    expect(searchDropdown, findsOneWidget);
+    await tester.tap(searchDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('F1').last);
+    await tester.pumpAndSettle();
+    expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F2');
+
+    await tester.tap(find.text('Restore defaults'));
+    await tester.pumpAndSettle();
+    expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F2');
+  });
+
+  testWidgets('AUD-T01C-W15-015 shortcut edit and reset change the sales search key',
+    // Pair case IDs: AUD-T01C-W15-069, AUD-T01C-W15-070
+    (tester) async {
+    await store.catalog.addOrUpdateProduct(support.phase5Product(id: 'w15-shortcut-product', code: 'W15-SHORT', stock: 1, price: 10, cost: 4));
+    await SaleShortcutSettings.defaults().copyWithSaleActionKey(SaleShortcutAction.searchProduct, 'F6').save();
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    Future<void> showSalesPage() async {
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+        supportedLocales: const [Locale('en'), Locale('ar'), Locale('fr')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle();
+    }
+    Future<void> pressSearchKey(LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(key);
+      await tester.sendKeyUpEvent(key);
+      await tester.pumpAndSettle();
+    }
+    final searchField = find.byWidgetPredicate((widget) => widget is TextField && widget.focusNode?.debugLabel == 'sale_product_search');
+
+    await showSalesPage();
+    await pressSearchKey(LogicalKeyboardKey.f6);
+    expect(searchField, findsOneWidget);
+    await pressSearchKey(LogicalKeyboardKey.escape);
+    expect(searchField, findsNothing);
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+      supportedLocales: const [Locale('en'), Locale('ar'), Locale('fr')],
+      home: Scaffold(body: SettingsPage(store: store, themeMode: ThemeMode.light, onLocaleChanged: (_) {}, onThemeModeChanged: (_) {})),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keyboard shortcuts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restore defaults'));
+    await tester.pumpAndSettle();
+    expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F2');
+
+    await showSalesPage();
+    await pressSearchKey(LogicalKeyboardKey.f2);
+    expect(searchField, findsOneWidget);
   });
 }
