@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b24ac95c6ece7b6e6765bb5adb7bc283a3e7c606",
+  "latestCommit": "f81d35fcb83861cfdc66326b2c3c3fbf7e7e1806",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -693,16 +693,23 @@
       "independentExpectedBehavior": "The app sends the exact configured folder URL to the local platform clipboard API.",
       "fixtureSetup": "Isolated AppStore/SQLite phase-5 fixture, seeded local authorized settings, and intercepted platform clipboard channel; no external service is contacted.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-LOCAL-SETTINGS-PERSIST",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup settings clamp retention and persist across service reload",
+      "assertionEvidence": "After saving settings, independently read back the persisted enabled flag, trimmed location, and each clamped retention value from LocalDatabaseService keys; also reload through LocalAutoBackupService and check the corresponding fields.",
+      "independentExpectedBehavior": "Local backup configuration writes enabled=true, the trimmed isolated destination, and retention bounds of daily=1, weekly=52, monthly=1 to local settings storage.",
+      "fixtureSetup": "Fresh isolated SQLite-backed Host AppStore from the phase-5 fixture; uses a unique local destination string and does not create backup files.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "SYS-027",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-027",
@@ -967,7 +974,8 @@
   ],
   "potentialDefects": [
     "No real OAuth/Google Drive request was made and no outside service outcome is inferred. Tests were not run.",
-    "Drive credential import malformed-payload behavior and folder-link clipboard output are covered through local UI/channel fakes; OAuth/provider completion and real Drive side effects remain untested. Automatic Drive due timing, upload/download retry/concurrency/restart also remain open. Execution was not run."
+    "Drive credential import malformed-payload behavior and folder-link clipboard output are covered through local UI/channel fakes; OAuth/provider completion and real Drive side effects remain untested. Automatic Drive due timing, upload/download retry/concurrency/restart also remain open. Execution was not run.",
+    "Additional local configuration assertions confirm persisted backup settings; remaining scheduler restart and external provider outcomes are still untested."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
