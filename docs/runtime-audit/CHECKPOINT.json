@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-T01B-STATIC-CLOSED-T01C-READY",
-  "updatedAt": "2026-01-08",
+  "checkpoint": "T01C-IN-PROGRESS",
+  "updatedAt": "2026-12-22",
   "branch": "audit/test-registry-v1",
   "latestObservedRemoteHead": "27310a4832116282ec66c2fc48f1c1905416d6e3",
   "workCommit": "27310a4832116282ec66c2fc48f1c1905416d6e3",
-  "phase": "T01c-ready",
-  "nextTask": "T01a and T01b are closed statically. T01c is ready for execution with 2,456 actionable REQUIRED coverage gaps. No runtime correctness or test pass is claimed.",
+  "phase": "T01c-in-progress",
+  "nextTask": "Continue behavioral test implementation by functional batch; next batch: inventory count/transfer/waste workflows and mapped REQUIRED rows. All authored cases remain NOT_RUN.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -23,7 +23,8 @@
     "INV-source-review-complete",
     "MFG-source-review-complete",
     "RPT-source-review-complete",
-    "SYS-source-review-complete"
+    "SYS-source-review-complete",
+    "T01C-MFG-RECIPE-COST-ESTIMATE"
   ],
   "baseline": {
     "functions": 383,
@@ -54,24 +55,23 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=374 source_contract_only=148 risk_ids=67 t01c_gaps=2456 execution=NOT_RUN",
-  "changedApplicationOrTests": false,
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=375 source_contract_only=148 risk_ids=67 t01c_gaps=2455 execution=NOT_RUN",
+  "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01B-COVERAGE-AUDIT-REPAIRS",
-    "sourceContractOnlyAuthoredCases": 148,
-    "affectedCoverageRows": 392,
-    "requiredRowsMovedToGaps": 296,
-    "coveragePlannedRows": 972,
-    "t01cGapRows": 2456,
+    "id": "T01C-MFG-RECIPE-COST-ESTIMATE",
+    "newTests": 1,
+    "improvedTests": 0,
+    "newScenarios": 1,
+    "coveragePlannedRows": 973,
+    "t01cGapRows": 2455,
     "partialUnknowns": 298,
-    "functionApplicabilitySummary": "REQUIRED/ADJUDICATED for 383 functions",
     "execution": "NOT_RUN"
   },
   "currentProgress": {
     "T01a": "CLOSED_STATIC",
     "T01b": "CLOSED_STATIC",
-    "T01c": "READY_FOR_EXECUTION",
+    "T01c": "IN_PROGRESS",
     "applicability": {
       "REQUIRED": 3428,
       "N/A": 1168,
@@ -92,17 +92,17 @@
       "danglingReferences": 0
     },
     "authoredScenarios": {
-      "preserved": 374,
+      "preserved": 375,
       "riskIdsCovered": 67,
       "execution": "NOT_RUN",
       "sourceContractOnly": 148
     },
-    "coverageGaps": 2456,
-    "behavioralOrAuthoredPlannedRows": 972,
+    "coverageGaps": 2455,
+    "behavioralOrAuthoredPlannedRows": 973,
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383
     },
-    "taskQueue": "T01a/T01b closed static; T01c ready"
+    "taskQueue": "T01a/T01b closed static; T01c in progress"
   }
 }

@@ -35,7 +35,12 @@ require(all(case.get("mappingReview") in {"MAPPED_SCOPE_REVIEWED", "SUPPORTING_O
 require(all(set(case["functionIds"]) <= {f["id"] for f in registry["functions"]} for case in cases), "dangling function reference")
 require(all(set(case["riskIds"]) <= {r["id"] for r in registry["risks"]} for case in cases), "dangling risk reference")
 require(all(case["execution"] == "NOT_RUN" for case in cases), "unexpected execution claim")
-require(len(authored) == 374 and len(review["authoredAuditScenarios"]["cases"]) == 374, "authored scenario census")
+review_authored = review["authoredAuditScenarios"]["cases"]
+require(len(authored) == len(review_authored) == review["authoredAuditScenarios"]["count"], "authored scenario census")
+require(
+    {case["id"] for case in authored} == {case["caseId"] for case in review_authored},
+    "authored scenario registry/review mismatch",
+)
 require(review["riskCoverageCount"] == 67 and all(review["riskCoverage"].get(f"R{i:02d}") for i in range(1, 68)), "risk coverage index")
 require(len(review["coverageMatrix"]["rows"]) == 4596, "coverage matrix slot count")
 authored_source_only = {
@@ -52,5 +57,11 @@ gaps = list(csv.DictReader((AUDIT / "T01C_GAPS.csv").open(encoding="utf-8")))
 require(len(gaps) == len(required_gap_keys), "T01c actionable gap coverage")
 require({(row["function_id"], row["axis"]) for row in gaps} == required_gap_keys, "T01c gap key mismatch")
 require(len(gaps) == review["t01cGapList"]["gapCount"], "T01c gap export count")
-require(registry["phaseStatus"] == {"T01a": "CLOSED_STATIC", "T01b": "CLOSED_STATIC", "T01c": "READY_FOR_EXECUTION"}, "phase status")
-print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=374 source_contract_only={len(authored_source_only)} risk_ids=67 t01c_gaps={len(gaps)} execution=NOT_RUN")
+require(
+    registry["phaseStatus"] in (
+        {"T01a": "CLOSED_STATIC", "T01b": "CLOSED_STATIC", "T01c": "READY_FOR_EXECUTION"},
+        {"T01a": "CLOSED_STATIC", "T01b": "CLOSED_STATIC", "T01c": "IN_PROGRESS"},
+    ),
+    "phase status",
+)
+print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored={len(authored)} source_contract_only={len(authored_source_only)} risk_ids=67 t01c_gaps={len(gaps)} execution=NOT_RUN")

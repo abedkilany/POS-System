@@ -79,3 +79,7 @@ The owner approved the six policies supplied in the 2026-01-08 execution directi
 - No legacy test is assigned an R-ID without a direct risk-specific assertion. The preserved AUD scenarios provide direct risk links for all 67 R-IDs; all 374 remain NOT_RUN.
 - The resulting 4,596-slot matrix separates 1,268 planned-but-NOT_RUN cases from 2,160 gaps. Each gap is an actionable REQUIRED function/axis row in `T01C_GAPS.csv`.
 - Independent static audit and the reusable `tool/validate_t01_closure.py` audit passed. This establishes registry review closure only, not runtime correctness or PASS.
+
+## T01c implementation decision — scenario census and behavioral evidence
+
+The T01c static validator now derives the authored scenario count from registry and review records and checks exact ID parity, so each completed batch can add scenarios without hard-coded census edits. A scenario contributes planned coverage only when it links an applicable REQUIRED matrix row with behavioral assertions; `SOURCE_CONTRACT_ONLY` cases remain excluded. All authored outcomes remain `NOT_RUN` until executed in a later authorized phase.

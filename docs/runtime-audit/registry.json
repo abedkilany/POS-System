@@ -28880,6 +28880,19 @@
       "scope": "SQLite-backed sync queue case exercises explicit all-rejected with empty ACK, omitted legacy ACK fallback, and mixed accepted/rejected ACK states. It does not exercise a live LAN/Direct relay, host-client process pair, or restart.",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-MFG-ESTIMATE-COST",
+      "path": "test/runtime_audit_manufacturing_cost_estimate_test.dart",
+      "selector": "recipe cost estimate uses the component fallback cost and output quantity",
+      "functionIds": [
+        "MFG-004"
+      ],
+      "riskIds": [],
+      "scope": "Behavioral SQLite AppStore service case with an isolated profile: an unbatched component has a known catalog fallback cost, and assertions independently check resolved name, unchanged quantity, line cost, output-normalized unit cost, and input snapshot immutability. Does not cover warehouse-specific allocation or production UI.",
+      "sourceCommit": "f9efb0bf035fef044091a8625e258bfa91e6523f",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01a",
@@ -28893,7 +28906,7 @@
   "phaseStatus": {
     "T01a": "CLOSED_STATIC",
     "T01b": "CLOSED_STATIC",
-    "T01c": "READY_FOR_EXECUTION"
+    "T01c": "IN_PROGRESS"
   },
   "closureAudit": {
     "type": "independent static closure audit",

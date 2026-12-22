@@ -352,3 +352,10 @@ All 383 functions have the normal applicability axis marked REQUIRED in the cano
 ## Task queue reconciliation
 
 Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts. It now reflects T01a/T01b static closure, 600 reviewed legacy declarations, 331 individually dispositioned unknown cells, and 2,456 T01c coverage gaps. T01c execution remains outside this repair task.
+
+## 2026-12-22 — T01c implementation started: manufacturing recipe cost estimate
+
+- Added `AUD-MFG-ESTIMATE-COST` in `test/runtime_audit_manufacturing_cost_estimate_test.dart`. The isolated SQLite AppStore scenario asserts component name resolution, quantity preservation, fallback cost, exact line cost and output-normalized unit cost, and confirms the input draft remains unchanged.
+- Linked the behavioral scenario to MFG-004 calculation in the coverage matrix. Planned behavioral rows increased from 972 to 973; actionable REQUIRED gaps decreased from 2,456 to 2,455.
+- All scenarios remain `NOT_RUN`. No Flutter/Dart tests, analyzer, build, app, or Actions were run. The static validator passed after updating its scenario census to derive from the registry and enforce registry/review ID parity.
+- Next independent batch: INV inventory count, transfer, waste/loss, and batch trace workflows.
