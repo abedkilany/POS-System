@@ -305,4 +305,193 @@ void main() {
       isNull,
     );
   });
+
+  test('Drive backup upload failure is surfaced without recording success',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final settings = GoogleDriveBackupSettings(
+      enabled: true,
+      clientId: 'fixture-client-id',
+      clientSecret: 'fixture-client-secret',
+      folderId: 'fixture-root-folder',
+      refreshToken: 'fixture-refresh-token',
+      accessToken: 'fixture-access-token',
+      accessTokenExpiresAt: DateTime.now().add(const Duration(hours: 1)),
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+    await GoogleDriveBackupService.saveSettings(settings);
+    final requests = <http.Request>[];
+
+    await runWithClient(
+      () async {
+        await expectLater(
+          GoogleDriveBackupService.createBackupNow(store, settings: settings),
+          throwsA(isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'synthetic upload failure',
+          )),
+        );
+      },
+      () => MockClient((request) async {
+        requests.add(request);
+        if (request.method == 'GET' &&
+            request.url.path == '/drive/v3/files/fixture-root-folder') {
+          return http.Response(
+            '{"id":"fixture-root-folder","mimeType":"application/vnd.google-apps.folder","trashed":false}',
+            200,
+          );
+        }
+        if (request.method == 'GET' &&
+            request.url.path == '/drive/v3/files') {
+          return http.Response('{"files":[]}', 200);
+        }
+        if (request.method == 'POST' &&
+            request.url.path == '/drive/v3/files') {
+          return http.Response('{"id":"fixture-manual-folder"}', 200);
+        }
+        if (request.method == 'POST' &&
+            request.url.path == '/upload/drive/v3/files') {
+          return http.Response(
+            '{"error":{"message":"synthetic upload failure"}}',
+            500,
+          );
+        }
+        return http.Response('{"error":"unexpected fixture request"}', 500);
+      }),
+    );
+
+    final upload = requests.last;
+    expect(upload.method, 'POST');
+    expect(upload.url.host, 'www.googleapis.com');
+    expect(upload.url.path, '/upload/drive/v3/files');
+    expect(upload.headers['Authorization'], 'Bearer fixture-access-token');
+    expect(upload.headers['Content-Type'], contains('multipart/related'));
+    expect(upload.bodyBytes, isNotEmpty);
+    expect(
+      LocalDatabaseService.getString('google_drive_backup_last_success_v1'),
+      isNull,
+    );
+  });
+
+  test('Drive download requires local authorization and maps a mock 404',
+      () async {
+    await support.readyPhase5SqliteStore();
+    final requests = <http.Request>[];
+    const unauthorized = GoogleDriveBackupSettings(
+      enabled: true,
+      clientId: 'fixture-client-id',
+      clientSecret: 'fixture-client-secret',
+      folderId: 'fixture-folder-id',
+      refreshToken: '',
+      accessToken: '',
+      accessTokenExpiresAt: null,
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+    final authorized = GoogleDriveBackupSettings(
+      enabled: true,
+      clientId: 'fixture-client-id',
+      clientSecret: 'fixture-client-secret',
+      folderId: 'fixture-folder-id',
+      refreshToken: '',
+      accessToken: 'fixture-access-token',
+      accessTokenExpiresAt: DateTime.now().add(const Duration(hours: 1)),
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+    const file = GoogleDriveBackupFile(
+      id: 'fixture-drive-file-id',
+      name: 'fixture-backup.vtb',
+      category: 'Daily',
+    );
+
+    await runWithClient(
+      () async {
+        await expectLater(
+          GoogleDriveBackupService.downloadBackupFile(
+            file,
+            settings: unauthorized,
+          ),
+          throwsA(isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'Google Drive is not authorized yet.',
+          )),
+        );
+        await expectLater(
+          GoogleDriveBackupService.downloadBackupFile(
+            file,
+            settings: authorized,
+          ),
+          throwsA(isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'synthetic file not found',
+          )),
+        );
+      },
+      () => MockClient((request) async {
+        requests.add(request);
+        return http.Response(
+          '{"error":{"message":"synthetic file not found"}}',
+          404,
+        );
+      }),
+    );
+
+    expect(requests, hasLength(1));
+    expect(requests.single.method, 'GET');
+    expect(requests.single.url.host, 'www.googleapis.com');
+    expect(requests.single.url.path,
+        '/drive/v3/files/fixture-drive-file-id');
+    expect(requests.single.url.queryParameters['alt'], 'media');
+    expect(requests.single.headers['Authorization'],
+        'Bearer fixture-access-token');
+  });
+
+  test('Drive backup refuses a client before making a Drive request',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.runtime.updateIdentity(store.runtime.identity.copyWith(
+      deviceRole: DeviceRole.client,
+      hostDeviceId: 'DV-W17-HOST',
+    ));
+    var requestCount = 0;
+    final settings = GoogleDriveBackupSettings(
+      enabled: true,
+      clientId: 'fixture-client-id',
+      clientSecret: 'fixture-client-secret',
+      folderId: 'fixture-folder-id',
+      refreshToken: 'fixture-refresh-token',
+      accessToken: 'fixture-access-token',
+      accessTokenExpiresAt: DateTime.now().add(const Duration(hours: 1)),
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+
+    await runWithClient(
+      () async {
+        await expectLater(
+          GoogleDriveBackupService.createBackupNow(store, settings: settings),
+          throwsA(isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'Google Drive backup is only available on the Host device.',
+          )),
+        );
+      },
+      () => MockClient((request) async {
+        requestCount += 1;
+        return http.Response('{}', 200);
+      }),
+    );
+
+    expect(requestCount, 0);
+  });
 }
