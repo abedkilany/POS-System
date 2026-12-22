@@ -74,6 +74,7 @@ void main() {
   // AUD-T01C-W10-BARCODE-001 covers eligible rows; AUD-T01C-W10-BARCODE-002
   // covers deleted rows; AUD-T01C-W10-BARCODE-004
   // independently checks the EAN-13 check digit; AUD-T01C-W10-BARCODE-005 checks SQLite.
+  // AUD-T01C-W10-BARCODE-029 covers replay; AUD-T01C-W10-BARCODE-030 covers reload.
   testWidgets('confirmed missing-barcode generation changes only eligible products and stores a valid check digit',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -115,6 +116,20 @@ void main() {
     final stored = await SqliteMigrationManager.database!.customSelect(
       "SELECT barcode FROM products WHERE id = 'w10-barcode-missing'").getSingle();
     expect(stored.data['barcode'], generated);
+    await tester.tap(find.text(tr.text('generate_missing_barcodes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('confirm')));
+    await tester.pumpAndSettle();
+    expect(store.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-missing').barcode,
+      generated);
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect(reloaded.catalog.products
+        .singleWhere((item) => item.id == 'w10-barcode-missing').barcode,
+      generated);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-BARCODE-003 covers the denied-session control.
