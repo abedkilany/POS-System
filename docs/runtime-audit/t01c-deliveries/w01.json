@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "fd871c1e48532d1da2cb397cbc545bddbf45e98c",
+  "latestCommit": "2924d65858e6b2ad745a0df8f7d6db470dd292fd",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1373,6 +1373,18 @@
       "fixtureSetup": "A persisted sale is viewed in the invoice-history widget after applying a restricted session with no permissions.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-012-0037-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0037 invoice history is denied without sales view permission'",
+      "assertionEvidence": "A session with no sales permissions sees the access-denied sales scaffold and no recent-invoices action despite an existing posted sale.",
+      "independentExpectedBehavior": "A user without sales.view cannot read the persisted sales invoice history.",
+      "fixtureSetup": "Fresh SQLite AppStore with a posted sale, then a restricted session with empty permissions is applied before mounting SalesPage.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1411,10 +1423,6 @@
     {
       "functionId": "SAL-004",
       "axis": "restart"
-    },
-    {
-      "functionId": "SAL-012",
-      "axis": "permissions"
     },
     {
       "functionId": "SAL-013",
@@ -1548,8 +1556,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 75,
-  "remainingPairCount": 42,
+  "writtenPairCount": 76,
+  "remainingPairCount": 41,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
