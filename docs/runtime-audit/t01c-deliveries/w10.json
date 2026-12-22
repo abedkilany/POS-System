@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "adb2b924b52671d173216811fc23d03e6005d477",
+  "latestCommit": "f0cccf6b6f16f28a13b308a9635092faafb29c0c",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1696,6 +1696,17 @@
       "independentExpectedBehavior": "Retrying a supplier-price create does not create a duplicate logical supplier/product price record.",
       "fixtureSetup": "Two initial supplier-price records followed by replaying supplier A create with the same row ID and payload.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-091",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent supplier price deletions remove both independent rows",
+      "assertionEvidence": "Two supplier-price rows for one product are deleted in parallel and both lookups return absent after completion.",
+      "independentExpectedBehavior": "Concurrent deletion requests for separate supplier-price rows both complete without retaining a stale active row.",
+      "fixtureSetup": "SQLite product with two separate supplier-price records before parallel delete calls.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1798,10 +1809,6 @@
     {
       "functionId": "PRD-017",
       "axis": "sync"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "concurrency"
     },
     {
       "functionId": "PRD-024",
