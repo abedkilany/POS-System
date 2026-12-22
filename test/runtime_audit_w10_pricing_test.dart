@@ -4,10 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
+import 'package:ventio/core/services/price_list_pdf_service.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/product.dart';
 import 'package:ventio/models/supplier_product_price.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/data/app_store.dart';
@@ -340,6 +342,101 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('Retail: 10.0 → 11.0 USD'), findsOneWidget);
     expect(find.text('Manual change'), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-PRICE-054/055/056 cover preview, empty selection, and tier read-through;
+  // AUD-T01C-W10-PRICE-057 covers the eight-field boundary.
+  testWidgets('price list preview requires a field and reads selected tier values',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-price-list-preview', code: 'W10-PRICE-LIST',
+      name: 'W10 Price List', stock: 0, price: 10));
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-price-list-preview', priceListId: 'wholesale',
+      amount: 7, currencyCode: 'USD');
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('price_list')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Choose up to 8 fields (0/8)'), findsOneWidget);
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Name'));
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Wholesale'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W10 Price List'), findsOneWidget);
+    expect(find.textContaining('USD 7.00'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  });
+
+  // AUD-T01C-W10-PRICE-058 covers price-list PDF artifact generation.
+  test('price list PDF builder returns a document for a selected product field', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w10-price-pdf', code: 'W10-PRICE-PDF',
+      name: 'W10 Price PDF', stock: 0, price: 10);
+    final bytes = await PriceListPdfService.build(
+      products: <Product>[product], profile: store.runtime.profile,
+      title: 'Price List - Retail', fields: const <String>['price'],
+      valueResolver: (item, field) => field == 'price' ? 'USD 10.00' : '',
+    );
+    expect(bytes, isNotEmpty);
+    expect(String.fromCharCodes(bytes.take(8)), startsWith('%PDF-'));
+  });
+
+  // AUD-T01C-W10-PRICE-059 covers maximum field selection boundary.
+  testWidgets('price list field selection stops at eight fields', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-price-limit', code: 'W10-PRICE-LIMIT', name: 'W10 Price Limit'));
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('price_list')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    for (var index = 0; index < 9; index++) {
+      final target = find.byType(CheckboxListTile).at(index);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Choose up to 8 fields (8/8)'), findsOneWidget);
+    expect(find.text('Maximum 8 fields reached'), findsOneWidget);
+    expect(tester.widget<CheckboxListTile>(
+      find.byType(CheckboxListTile).at(8)).value, isFalse);
+  });
+
+  // AUD-T01C-W10-PRICE-060 covers price-list page permission gate.
+  testWidgets('price list action is unavailable to a user without product view permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-price-list-viewer',
+        fullName: 'W10 price list viewer', username: 'w10-price-list-viewer',
+        passwordHash: '', roleId: 'w10-price-list-no-role'),
+      currentRole: 'w10-price-list-no-role', permissions: <String>{},
+      rememberLogin: false);
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    expect(find.text(tr.text('price_list')), findsNothing);
   });
 
   // AUD-T01C-W10-PRICE-022 covers inventory-to-catalog cost projection;
