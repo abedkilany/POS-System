@@ -344,8 +344,8 @@ void main() {
     expect(find.text('Manual change'), findsOneWidget);
   });
 
-  // AUD-T01C-W10-PRICE-054/055/056 cover preview, empty selection, and tier read-through;
-  // AUD-T01C-W10-PRICE-057 covers the eight-field boundary.
+  // AUD-T01C-W10-PRICE-054 covers preview; AUD-T01C-W10-PRICE-055 empty selection;
+  // AUD-T01C-W10-PRICE-056 tier read-through; AUD-T01C-W10-PRICE-057 eight-field limit; AUD-T01C-W10-PRICE-061 SQLite read-through.
   testWidgets('price list preview requires a field and reads selected tier values',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
