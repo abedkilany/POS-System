@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "18c7d6d",
+  "latestCommit": "681d2cb",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -492,9 +492,64 @@
   ],
   "claims": [
     {
+      "functionId": "AUX-064",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-AUX-064-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that two concurrent invocations converge on one completed marker and preserve journal entry count.",
+      "independentExpectedBehavior": "For the isolated fixture, two concurrent invocations converge on one completed marker and preserve journal entry count.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-AUX-064-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-023 marker write failure is atomic and the migration can retry",
+      "assertionEvidence": "In `AUD-T01C-W12-023 marker write failure is atomic and the migration can retry`, the test asserts that an injected marker write failure leaves no marker and retry completes after the trigger is removed.",
+      "independentExpectedBehavior": "For the isolated fixture, an injected marker write failure leaves no marker and retry completes after the trigger is removed.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W12-AUX-064-NORMAL",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that the zero-balance migration records completion without creating a journal entry.",
+      "independentExpectedBehavior": "For the isolated fixture, the zero-balance migration records completion without creating a journal entry.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-AUX-064-RESTART",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that after reopening the database, the completed marker remains and a subsequent call is a no-op.",
+      "independentExpectedBehavior": "For the isolated fixture, after reopening the database, the completed marker remains and a subsequent call is a no-op.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-AUX-064-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-023 marker write failure is atomic and the migration can retry",
+      "assertionEvidence": "In `AUD-T01C-W12-023 marker write failure is atomic and the migration can retry`, the test asserts that a repeated invocation leaves one completed marker and no duplicate journal entries.",
+      "independentExpectedBehavior": "For the isolated fixture, a repeated invocation leaves one completed marker and no duplicate journal entries.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "AUX-072",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W12-AUX072-CONCURRENCY",
+      "caseId": "AUD-T01C-W12-AUX-072-CONCURRENCY",
       "testPath": "test/runtime_audit_w12_migrations_test.dart",
       "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
       "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that simultaneous backfill calls preserve one adjustment and the independently derived warehouse quantity.",
@@ -505,7 +560,7 @@
     {
       "functionId": "AUX-072",
       "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W12-AUX072-FAILURE_ATOMICITY",
+      "caseId": "AUD-T01C-W12-AUX-072-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w12_migrations_test.dart",
       "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
       "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that an injected adjustment-table failure rolls back the warehouse row and leaves the marker unset.",
@@ -516,7 +571,7 @@
     {
       "functionId": "AUX-072",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W12-AUX072-INVALID_BOUNDARY",
+      "caseId": "AUD-T01C-W12-AUX-072-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w12_migrations_test.dart",
       "testDeclaration": "AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker",
       "assertionEvidence": "The test `AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker` asserts that without the retired stock column, backfill records a done marker and creates no inventory rows.",
@@ -527,7 +582,7 @@
     {
       "functionId": "AUX-072",
       "axis": "restart",
-      "caseId": "AUD-T01C-W12-AUX072-RESTART",
+      "caseId": "AUD-T01C-W12-AUX-072-RESTART",
       "testPath": "test/runtime_audit_w12_migrations_test.dart",
       "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
       "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that after reopening the file-backed SQLite database, the nine-unit warehouse balance and single adjustment remain.",
@@ -538,7 +593,7 @@
     {
       "functionId": "AUX-072",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W12-AUX072-RETRY_IDEMPOTENCY",
+      "caseId": "AUD-T01C-W12-AUX-072-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w12_migrations_test.dart",
       "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
       "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that concurrent and subsequent retries leave one migration adjustment and one reconciliation row.",
@@ -1351,26 +1406,6 @@
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "AUX-064",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-064",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-064",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-064",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-064",
-      "axis": "retry_idempotency"
-    },
     {
       "functionId": "AUX-064",
       "axis": "reversal"
