@@ -2146,3 +2146,38 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0052 concurrent quick-grid saves persist one tile',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Coffee').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.enterText(find.byType(TextField).last, 'W01 concurrent');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final saveAction = tester
+        .widget<FilledButton>(find.widgetWithText(FilledButton, tr.text('save')))
+        .onPressed!;
+    saveAction();
+    saveAction();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await LocalDatabaseService.flushPendingWrites();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W01 concurrent'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    expect(tester.takeException(), isNull);
+  });
