@@ -28920,6 +28920,19 @@
       "sourceCommit": "f025d160324258a7c5b5c4df0fb098b4e6e7110c",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-ADJUST-EDIT-BEHAVIOR",
+      "path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "selector": "posted adjustment edit replaces stock effect and preserves reversal",
+      "functionIds": [
+        "INV-005"
+      ],
+      "riskIds": [],
+      "scope": "Behavioral SQLite AppStore case creates a posted +5 adjustment, rejects a zero-delta edit without changing stock/version, replaces the active effect with +2 at the expected version, and rejects a stale edit. It checks exact original, linked -5 reversal, replacement movement, final quantity 2, and version 2.",
+      "sourceCommit": "ea383ddc0227e5662a1759b35f50dca9ed2c9aa7",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01a",

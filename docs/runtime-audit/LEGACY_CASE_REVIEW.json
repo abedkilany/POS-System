@@ -31076,7 +31076,7 @@
   ],
   "mappingNote": "Direct function links are only asserted where selectors and assertions name the indexed route/domain. Supporting-only cases retain no F-ID link. Remaining behavioral candidates are explicitly left open for semantic disposition.",
   "authoredAuditScenarios": {
-    "count": 377,
+    "count": 378,
     "reviewedForInventory": true,
     "allExecution": "NOT_RUN",
     "riskIdsCovered": [
@@ -31148,7 +31148,7 @@
       "R66",
       "R67"
     ],
-    "functionLinked": 377,
+    "functionLinked": 378,
     "unlinkedBeforeThisBatch": 33,
     "cases": [
       {
@@ -36333,12 +36333,26 @@
         "review": "PENDING",
         "classification": "BEHAVIORAL",
         "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
+      },
+      {
+        "caseId": "AUD-INV-ADJUST-EDIT-BEHAVIOR",
+        "path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+        "selector": "posted adjustment edit replaces stock effect and preserves reversal",
+        "functionIds": [
+          "INV-005"
+        ],
+        "riskIds": [],
+        "scope": "Behavioral SQLite AppStore case creates a posted +5 adjustment, rejects a zero-delta edit without changing stock/version, replaces the active effect with +2 at the expected version, and rejects a stale edit. It checks exact original, linked -5 reversal, replacement movement, final quantity 2, and version 2.",
+        "execution": "NOT_RUN",
+        "review": "PENDING",
+        "classification": "BEHAVIORAL",
+        "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
       }
     ],
     "sourceContractOnlyCount": 148,
     "coverageClaimTypeCounts": {
       "SOURCE_CONTRACT_ONLY": 148,
-      "OTHER_AUTHORED_SCENARIO": 229
+      "OTHER_AUTHORED_SCENARIO": 230
     }
   },
   "riskCoverage": {
@@ -66302,11 +66316,15 @@
         "functionId": "INV-005",
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-005",
@@ -66322,11 +66340,15 @@
         "functionId": "INV-005",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-005",
@@ -66386,21 +66408,29 @@
         "functionId": "INV-005",
         "axis": "failure_atomicity",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-005",
         "axis": "reversal",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-ADJUST-EDIT-BEHAVIOR"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-005",
@@ -93635,7 +93665,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2440,
+    "gapCount": 2436,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -105164,27 +105194,7 @@
       },
       {
         "functionId": "INV-005",
-        "axis": "invalid_boundary",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-005",
         "axis": "permissions",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-005",
-        "axis": "calculation",
         "applicability": "REQUIRED",
         "caseIds": [],
         "behavioralOrAuthoredCaseIds": [],
@@ -105205,26 +105215,6 @@
       {
         "functionId": "INV-005",
         "axis": "concurrency",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-005",
-        "axis": "failure_atomicity",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-005",
-        "axis": "reversal",
         "applicability": "REQUIRED",
         "caseIds": [],
         "behavioralOrAuthoredCaseIds": [],
@@ -115449,8 +115439,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2440,
-    "behavioralOrAuthoredPlannedRows": 988,
+    "coverageRows": 2436,
+    "behavioralOrAuthoredPlannedRows": 992,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

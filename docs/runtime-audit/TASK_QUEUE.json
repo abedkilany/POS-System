@@ -480,6 +480,18 @@
       "coverageRowsPlanned": 6,
       "remainingGapRowsAfterBatch": 2440,
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-INV-ADJUSTMENT-EDIT",
+      "phase": "T01c",
+      "group": "INV",
+      "status": "AUTHORED_NOT_RUN",
+      "newTests": 1,
+      "improvedTests": 0,
+      "newScenarios": 1,
+      "coverageRowsPlanned": 4,
+      "remainingGapRowsAfterBatch": 2436,
+      "execution": "NOT_RUN"
     }
   ],
   "excluded": []

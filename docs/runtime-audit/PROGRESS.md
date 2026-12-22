@@ -391,3 +391,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Added `AUD-INV-WASTE-REV` to reverse a two-unit, $12 waste event. It asserts restored stock, a linked +2 reversal movement, exact inverse debit/credit lines, and rejection of a second reversal with no additional mutation.
 - Linked behavioral assertions to INV-007 normal, calculation, physical read/write, cross-module, retry/idempotency, and reversal axes. Planned behavioral rows are now 994; actionable REQUIRED gaps are 2,440.
 - New reversal case remains `NOT_RUN`; structural validation only.
+
+## 2026-12-22 — Posted inventory adjustment edit
+
+- Added `AUD-INV-ADJUST-EDIT`: a posted +5 stock adjustment is edited to +2, with zero-delta and stale-version requests rejected.
+- Assertions check unchanged state after both rejected edits, exact final SQLite quantity/version, and the original movement plus linked reversal and replacement movement.
+- Linked it to INV-005 invalid-boundary, calculation, failure-atomicity, and reversal axes. Planned behavioral rows are now 998; actionable REQUIRED gaps are 2,436. Execution remains `NOT_RUN`.
