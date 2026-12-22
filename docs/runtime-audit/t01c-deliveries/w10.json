@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "44ad6a9ccfc1e5b8a1c5bcd8db8959e8fd343287",
+  "latestCommit": "54d59412d8c4a06a1b9212a79c4c48aa92eb9fbf",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -772,6 +772,50 @@
       "independentExpectedBehavior": "Generated barcode is persisted with the product row.",
       "fixtureSetup": "SQLite AppStore plus confirmed BarcodeLabelsPage generation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-017",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent disjoint tier writes survive a fresh AppStore reload",
+      "assertionEvidence": "Starts a base unit write and three named list writes concurrently and checks the case unit price alongside each list value.",
+      "independentExpectedBehavior": "Concurrent updates to distinct unit/list price keys retain each supplied value.",
+      "fixtureSetup": "SQLite AppStore product with four distinct product-price keys written in one Future.wait.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-018",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent disjoint tier writes survive a fresh AppStore reload",
+      "assertionEvidence": "A new AppStore instance initializes on the existing SQLite database and reads the case-unit base price as 120.",
+      "independentExpectedBehavior": "A committed unit-specific default price remains readable after a fresh AppStore initialization.",
+      "fixtureSetup": "SQLite AppStore product with unitId case price set to 120 USD before creating a new store instance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-019",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "sale reads an active currency override and returns to base price when it is removed",
+      "assertionEvidence": "After choosing retail, SalesPage adds the product to its cart with the active USD override amount of 20.",
+      "independentExpectedBehavior": "Sales uses the active currency override when its currency is the configured invoice currency.",
+      "fixtureSetup": "SQLite AppStore retail tier at 10 USD with an active USD override at 20, then SalesPage.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-020",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "sale reads an active currency override and returns to base price when it is removed",
+      "assertionEvidence": "After removing the override and toggling tiers to reprice, SalesPage shows the underlying retail amount of 10.",
+      "independentExpectedBehavior": "Removing the override makes a subsequent sales reprice use the unchanged retail base tier.",
+      "fixtureSetup": "SQLite AppStore retail tier at 10 USD, active USD override at 20, then removal and SalesPage repricing.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -781,15 +825,7 @@
     },
     {
       "functionId": "PRD-013",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-013",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-013",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-014",
@@ -829,10 +865,6 @@
     },
     {
       "functionId": "PRD-016",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PRD-016",
       "axis": "concurrency"
     },
     {
@@ -854,10 +886,6 @@
     {
       "functionId": "PRD-017",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "cross_module"
     },
     {
       "functionId": "PRD-017",
