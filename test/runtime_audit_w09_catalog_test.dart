@@ -29,6 +29,7 @@ void main() {
 
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // T01c claim cases: AUD-T01C-W09-001-PRD001-invalid-boundary (PRD-001.invalid_boundary)
   test('AUD-T01C-W09-001 rejects negative opening stock and preserves the catalog',
       () async {
     final candidate = support.phase5Product(
@@ -48,6 +49,7 @@ void main() {
     expect((rows.data['n'] as num).toInt(), 0);
   });
 
+  // T01c claim cases: AUD-T01C-W09-002-PRD001-calculation (PRD-001.calculation)
   test('AUD-T01C-W09-002 opening stock is the requested physical quantity',
       () async {
     final product = support.phase5Product(
@@ -66,6 +68,7 @@ void main() {
     expect(store.catalog.productById(product.id)!.stock, closeTo(3.25, 0.000001));
   });
 
+  // T01c claim cases: AUD-T01C-W09-015-PRD001-concurrency (PRD-001.concurrency)
   test('AUD-T01C-W09-015 concurrent product creates retain both distinct IDs',
       () async {
     final first = support.phase5Product(
@@ -94,6 +97,7 @@ void main() {
     expect((row.data['n'] as num).toInt(), 2);
   });
 
+  // T01c claim cases: AUD-T01C-W09-003-PRD002-permissions (PRD-002.permissions)
   test('AUD-T01C-W09-003 product edit is denied before changing saved values',
       () async {
     final product = support.phase5Product(
@@ -127,6 +131,7 @@ void main() {
     expect((rows.data['price'] as num).toDouble(), 10);
   });
 
+  // T01c claim cases: AUD-T01C-W09-016-PRD002-concurrency (PRD-002.concurrency)
   test('AUD-T01C-W09-016 concurrent product edits retain each independent update',
       () async {
     final first = support.phase5Product(
@@ -161,6 +166,7 @@ void main() {
     expect(amountById['w09-concurrent-edit-b'], 17);
   });
 
+  // T01c claim cases: AUD-T01C-W09-004-PRD003-invalid-boundary (PRD-003.invalid_boundary), AUD-T01C-W09-004-PRD003-physical-reads-writes (PRD-003.physical_reads_writes)
   test('AUD-T01C-W09-004 product deletion rejects referenced products atomically',
       () async {
     final product = support.phase5Product(
@@ -187,6 +193,7 @@ void main() {
     expect(rows.data['deleted_at'], '');
   });
 
+  // T01c claim cases: AUD-T01C-W09-005-PRD003-permissions (PRD-003.permissions)
   test('AUD-T01C-W09-005 product deletion requires a delete permission',
       () async {
     final product = support.phase5Product(
@@ -212,6 +219,7 @@ void main() {
     expect(store.catalog.productById(product.id)!.isDeleted, isFalse);
   });
 
+  // T01c claim cases: AUD-T01C-W09-006-PRD004-invalid-boundary (PRD-004.invalid_boundary), AUD-T01C-W09-006-PRD007-invalid-boundary (PRD-007.invalid_boundary), AUD-T01C-W09-006-PRD010-invalid-boundary (PRD-010.invalid_boundary)
   test('AUD-T01C-W09-006 catalog create normalizes names and rejects duplicates',
       () async {
     final category = CatalogItem(
@@ -265,6 +273,7 @@ void main() {
     );
   });
 
+  // T01c claim cases: AUD-T01C-W09-007-PRD004-sync (PRD-004.sync), AUD-T01C-W09-007-PRD007-physical-reads-writes (PRD-007.physical_reads_writes), AUD-T01C-W09-007-PRD007-sync (PRD-007.sync), AUD-T01C-W09-007-PRD010-physical-reads-writes (PRD-010.physical_reads_writes), AUD-T01C-W09-007-PRD010-sync (PRD-010.sync)
   test('AUD-T01C-W09-007 catalog create persists category brand and unit rows',
       () async {
     await store.catalog.addOrUpdateCategory(
@@ -293,6 +302,7 @@ void main() {
     expect(await _syncEventCount('unit', 'w09-persist-unit', 'create'), 1);
   });
 
+  // T01c claim cases: AUD-T01C-W09-010-PRD004-permissions (PRD-004.permissions), AUD-T01C-W09-010-PRD005-permissions (PRD-005.permissions), AUD-T01C-W09-010-PRD006-permissions (PRD-006.permissions), AUD-T01C-W09-010-PRD007-permissions (PRD-007.permissions), AUD-T01C-W09-010-PRD008-permissions (PRD-008.permissions), AUD-T01C-W09-010-PRD010-permissions (PRD-010.permissions), AUD-T01C-W09-010-PRD011-permissions (PRD-011.permissions), AUD-T01C-W09-010-PRD012-permissions (PRD-012.permissions)
   test('AUD-T01C-W09-010 catalog writes require catalog management permission',
       () async {
     final category =
@@ -370,6 +380,7 @@ void main() {
         isFalse);
   });
 
+  // T01c claim cases: AUD-T01C-W09-011-PRD004-concurrency (PRD-004.concurrency), AUD-T01C-W09-011-PRD007-concurrency (PRD-007.concurrency), AUD-T01C-W09-011-PRD010-concurrency (PRD-010.concurrency)
   test('AUD-T01C-W09-011 concurrent duplicate catalog creates leave one item',
       () async {
     Future<bool> attempt(Future<void> Function() operation) async {
@@ -423,6 +434,7 @@ void main() {
     );
   });
 
+  // T01c claim cases: AUD-T01C-W09-012-PRD002-retry-idempotency (PRD-002.retry_idempotency)
   test('AUD-T01C-W09-012 repeating product edits keeps one durable product row',
       () async {
     final product = support.phase5Product(
@@ -444,6 +456,7 @@ void main() {
     expect((row.data['price'] as num).toDouble(), 15);
   });
 
+  // T01c claim cases: AUD-T01C-W09-013-PRD003-retry-idempotency (PRD-003.retry_idempotency)
   test('AUD-T01C-W09-013 repeated product deletion remains a single tombstone',
       () async {
     final product = support.phase5Product(
@@ -462,6 +475,7 @@ void main() {
     expect(row.data['deleted_at'], isNotEmpty);
   });
 
+  // T01c claim cases: AUD-T01C-W09-014-PRD005-retry-idempotency (PRD-005.retry_idempotency), AUD-T01C-W09-014-PRD008-retry-idempotency (PRD-008.retry_idempotency), AUD-T01C-W09-014-PRD011-retry-idempotency (PRD-011.retry_idempotency)
   test('AUD-T01C-W09-014 replaying catalog rename preserves linked values',
       () async {
     final category =
@@ -502,6 +516,7 @@ void main() {
     expect((rows.data['n'] as num).toInt(), 1);
   });
 
+  // T01c claim cases: AUD-T01C-W09-019-PRD004-restart (PRD-004.restart), AUD-T01C-W09-019-PRD005-restart (PRD-005.restart), AUD-T01C-W09-019-PRD006-restart (PRD-006.restart), AUD-T01C-W09-019-PRD007-restart (PRD-007.restart), AUD-T01C-W09-019-PRD008-restart (PRD-008.restart), AUD-T01C-W09-019-PRD010-restart (PRD-010.restart), AUD-T01C-W09-019-PRD011-restart (PRD-011.restart), AUD-T01C-W09-019-PRD012-restart (PRD-012.restart)
   test('AUD-T01C-W09-019 catalog changes survive AppStore recreation', () async {
     final oldCategory =
         CatalogItem(id: 'w09-restart-old-category', nameEn: 'Restart old', nameAr: '');
@@ -571,6 +586,47 @@ void main() {
     }
   });
 
+  test('AUD-T01C-W09-020 product edit and deletion survive AppStore recreation',
+      () async {
+    final edited = support.phase5Product(
+      id: 'w09-restart-edited-product',
+      code: 'W09-RESTART-EDITED',
+      stock: 0,
+      price: 9,
+    );
+    final deleted = support.phase5Product(
+      id: 'w09-restart-deleted-product',
+      code: 'W09-RESTART-DELETED',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(edited);
+    await store.catalog.addOrUpdateProduct(deleted);
+    await store.catalog.addOrUpdateProduct(edited.copyWith(price: 21));
+    await store.catalog.deleteProduct(deleted.id);
+    await store.runtime.prepareForShutdown();
+
+    final restarted = AppStore();
+    try {
+      await restarted.runtime.initialize();
+      await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+
+      expect(restarted.catalog.productById(edited.id)!.price, 21);
+      expect(restarted.catalog.productById(deleted.id)!.isDeleted, isTrue);
+      final rows = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id, deleted_at FROM products WHERE id IN "
+        "('w09-restart-edited-product', 'w09-restart-deleted-product')",
+      ).get();
+      expect(rows, hasLength(2));
+      final deletedRow = rows.singleWhere(
+        (row) => row.data['id'] == deleted.id,
+      );
+      expect(deletedRow.data['deleted_at'], isNotEmpty);
+    } finally {
+      restarted.dispose();
+    }
+  });
+
+  // T01c claim cases: AUD-T01C-W09-008-PRD005-physical-reads-writes (PRD-005.physical_reads_writes), AUD-T01C-W09-008-PRD005-sync (PRD-005.sync), AUD-T01C-W09-008-PRD008-physical-reads-writes (PRD-008.physical_reads_writes), AUD-T01C-W09-008-PRD008-sync (PRD-008.sync), AUD-T01C-W09-008-PRD011-physical-reads-writes (PRD-011.physical_reads_writes), AUD-T01C-W09-008-PRD011-sync (PRD-011.sync)
   test('AUD-T01C-W09-008 catalog rename propagates by type and persists',
       () async {
     final category =
@@ -620,6 +676,7 @@ void main() {
     expect(await _syncEventCount('unit', unit.id, 'update'), 1);
   });
 
+  // T01c claim cases: AUD-T01C-W09-009-PRD006-invalid-boundary (PRD-006.invalid_boundary), AUD-T01C-W09-009-PRD006-physical-reads-writes (PRD-006.physical_reads_writes), AUD-T01C-W09-009-PRD006-sync (PRD-006.sync), AUD-T01C-W09-009-PRD012-physical-reads-writes (PRD-012.physical_reads_writes), AUD-T01C-W09-009-PRD012-sync (PRD-012.sync)
   test('AUD-T01C-W09-009 replacing a used category and unit updates product refs',
       () async {
     final oldCategory =

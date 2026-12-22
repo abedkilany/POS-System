@@ -49,6 +49,7 @@ void main() {
   });
 
   testWidgets(
+  // T01c claim cases: AUD-T01C-W09-018-PRD026-normal (PRD-026.normal), AUD-T01C-W09-018-PRD026-invalid-boundary (PRD-026.invalid_boundary), AUD-T01C-W09-018-PRD026-calculation (PRD-026.calculation), AUD-T01C-W09-018-PRD026-physical-reads-writes (PRD-026.physical_reads_writes), AUD-T01C-W09-018-PRD026-cross-module (PRD-026.cross_module), AUD-T01C-W09-018-PRD027-normal (PRD-027.normal), AUD-T01C-W09-018-PRD027-physical-reads-writes (PRD-027.physical_reads_writes)
     'AUD-T01C-W09-018 sale-unit create validates conversion and saves its price',
     (tester) async {
       tester.view.physicalSize = const Size(1400, 1200);
