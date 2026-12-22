@@ -131,7 +131,7 @@ Future<Purchase> _draft(AppStore store) => store.commerce.createPurchase(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  // AUD-T01C-W02-032 and AUD-T01C-W02-033.
+  // AUD-T01C-W02-032, AUD-T01C-W02-033, and AUD-T01C-W02-098.
   testWidgets('purchase workstation clear cart removes only transient lines',
       (tester) async {
     final store = await _readyStore();
@@ -184,10 +184,15 @@ void main() {
     expect(find.text('W02 fixture product'), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    // AUD-T01C-W02-098: clearing an already empty cart is a safe no-op.
+    await tester.tap(find.byTooltip(clearLabel));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   // AUD-T01C-W02-034 through AUD-T01C-W02-040, AUD-T01C-W02-057,
-  // AUD-T01C-W02-068 through AUD-T01C-W02-074.
+  // AUD-T01C-W02-068 through AUD-T01C-W02-074, AUD-T01C-W02-097,
+  // and AUD-T01C-W02-100.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
@@ -220,6 +225,8 @@ void main() {
     final tr = AppLocalizations.of(pageContext);
     await tester.tap(find.text(tr.text('new_purchase')).first);
     await tester.pumpAndSettle();
+    // AUD-T01C-W02-097: no line-removal target exists before selection.
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
 
     final supplierField = find.byWidgetPredicate(
       (widget) =>
@@ -304,6 +311,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('W02 fixture product'), findsNothing);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    // AUD-T01C-W02-100.
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
 
     await addLine('2', '6');
     await tester.tap(find.text(tr.text('save')).last);
@@ -912,6 +921,24 @@ void main() {
       variables: <Variable<Object>>[Variable<String>(draft.id)],
     ).getSingle();
     expect(deleteEvents.read<int>('total'), 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
+  // AUD-T01C-W02-096.
+  test('concurrent draft deletions preserve a single deleted purchase row',
+      () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+    await Future.wait<void>(<Future<void>>[
+      store.commerce.deleteDraftPurchase(draft.id),
+      store.commerce.deleteDraftPurchase(draft.id),
+    ]);
+    final row = await SqliteMigrationManager.database!.customSelect(
+      'SELECT deleted_at FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).getSingle();
+    expect(row.read<String>('deleted_at'), isNotEmpty);
+    expect(await _rowCount('purchases', 'id = ?', <Object>[draft.id]), 1);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
@@ -1667,6 +1694,41 @@ void main() {
     expect(events, hasLength(1));
     expect(events.map((event) => event.read<String>('operation')),
         contains('return'));
+  });
+
+  // AUD-T01C-W02-095.
+  test('concurrent full returns reverse payable and stock once', () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await Future.wait<void>(<Future<void>>[
+      store.commerce.returnPurchase(purchase.id, reason: 'concurrent return A'),
+      store.commerce.returnPurchase(purchase.id, reason: 'concurrent return B'),
+    ]);
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(persisted!.isReturned, isTrue);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await _rowCount(
+        'account_transactions',
+        "account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
+        <Object>[_supplierId, purchase.id],
+      ),
+      1,
+    );
   });
 
   // AUD-T01C-W02-025.
