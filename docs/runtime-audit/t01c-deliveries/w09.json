@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4a8c85053d9f86d56314fdccbaa95e8da680964d",
+  "latestCommit": "71467dfce6ebd03eab764eabf59082567e910e28",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1555,7 +1555,7 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W09-038-PRD027-failure-atomicity",
       "scenarioId": "AUD-T01C-W09-038",
-      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
       "testDeclaration": "sale-unit removal SQLite failure preserves row",
       "assertionEvidence": "A SQLite abort trigger on sale-unit deletion leaves the stored sale-unit row present after the attempted product update.",
       "independentExpectedBehavior": "A SQLite abort trigger on sale-unit deletion leaves the stored sale-unit row present after the attempted product update.",
