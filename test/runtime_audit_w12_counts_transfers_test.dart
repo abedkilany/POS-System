@@ -523,6 +523,18 @@ void main() {
     final trace = await store.inventory.traceBatch(batchRow.data['batch_id'] as String);
     expect(trace['rootBatchId'], batchRow.data['batch_id']);
     expect((trace['references'] as Map<String, dynamic>)['warehouseTransfer'], contains(order.id));
+    // AUD-T01C-W12-INV022-RESTART
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      await restarted.inventory.recentTransferOrders(),
+      contains(predicate<WarehouseTransferOrder>((row) => row.id == order.id)),
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-007 transfer rejects invalid documents and rolls all lines back',
@@ -1169,4 +1181,75 @@ void main() {
     await restarted.runtime.prepareForShutdown();
     restarted.dispose();
   });
+
+  test('AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically',
+      () async {
+    // AUD-T01C-W12-INV019-PERMISSIONS
+    // AUD-T01C-W12-INV019-FAILURE_ATOMICITY
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-single-transfer', code: 'W12-ST', stock: 0),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 single source',
+      code: 'W12-STS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 single destination',
+      code: 'W12-STD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-single-transfer',
+      warehouseId: source.id,
+      quantityDelta: 3,
+      reason: 'single transfer opening balance',
+    );
+
+    await _denyInventoryOperations(store);
+    await expectLater(
+      store.inventory.transferStock(
+        productId: 'w12-single-transfer',
+        fromWarehouseId: source.id,
+        toWarehouseId: destination.id,
+        quantity: 1,
+      ),
+      throwsStateError,
+    );
+    expect(await _warehouseQuantity(store, 'w12-single-transfer', source.id), 3);
+    expect(await _warehouseQuantity(store, 'w12-single-transfer', destination.id), 0);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-single-transfer-manager',
+        fullName: 'W12 Single Transfer Manager',
+        username: 'w12-single-transfer-manager',
+        passwordHash: '',
+        roleId: 'w12-single-transfer-manager',
+      ),
+      currentRole: 'W12 Single Transfer Manager',
+      permissions: <String>{AppPermission.inventoryWarehousesManage},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.transferStock(
+        productId: 'w12-single-transfer',
+        fromWarehouseId: source.id,
+        toWarehouseId: destination.id,
+        quantity: -0.01,
+      ),
+      throwsArgumentError,
+    );
+    expect(await _warehouseQuantity(store, 'w12-single-transfer', source.id), 3);
+    expect(await _warehouseQuantity(store, 'w12-single-transfer', destination.id), 0);
+    expect(
+      await _countRows(
+        'stock_movements',
+        "product_id = ? AND movement_type IN ('transfer_in', 'transfer_out') AND deleted_at = ''",
+        <Variable<Object>>[Variable<String>('w12-single-transfer')],
+      ),
+      0,
+    );
+  });
+
 }

@@ -274,6 +274,7 @@ void main() {
   testWidgets('AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated',
       (tester) async {
     // AUD-T01C-W12-INV030-PERMISSIONS
+    // AUD-T01C-W12-INV022-PERMISSIONS
     // AUD-T01C-W12-INV030-INVALID_BOUNDARY
     // AUD-T01C-W12-INV030-CALCULATION
     // AUD-T01C-W12-INV030-PHYSICAL_READS_WRITES
