@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -13,6 +14,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/account/store_account_dashboard_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -429,6 +431,63 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
+    });
+
+    test('AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart', () async {
+      // AUD-T01C-W16-AUX-061-RESTART: initialize a new store from persisted incomplete bootstrap state.
+      // AUD-T01C-W16-AUX-061-PHYSICAL: startup clears saved session flags but preserves user data.
+      // AUD-T01C-W16-AUX-061-INVALID: completed bootstrap keeps the remembered login.
+      expect(store.security.rememberLogin, isTrue);
+      final clientIdentity = store.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'w16-host-device',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(clientIdentity.toJson()),
+      );
+      await const DirectSyncSettings(
+        apiBaseUrl: 'https://w16.example.invalid',
+        peerDeviceId: 'w16-host-device',
+        setupComplete: false,
+      ).save();
+
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.runtime.identity.isClient, isTrue);
+        expect(restarted.security.activeUser, isNull);
+        expect(restarted.security.rememberLogin, isFalse);
+        expect(
+          (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+              .any((item) => item.username == 'owner'),
+          isTrue,
+        );
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
+
+      await LocalDatabaseService.setString('remember_login_v1', 'true');
+      await LocalDatabaseService.setString(
+        'active_user_v1',
+        store.security.storeOwnerUser!.id,
+      );
+      await const DirectSyncSettings(
+        apiBaseUrl: 'https://w16.example.invalid',
+        peerDeviceId: 'w16-host-device',
+        setupComplete: true,
+      ).save();
+      final completedRestart = AppStore();
+      try {
+        await completedRestart.runtime.initialize();
+        expect(completedRestart.security.activeUser?.id, store.security.storeOwnerUser!.id);
+      } finally {
+        await completedRestart.runtime.prepareForShutdown();
+        completedRestart.dispose();
+      }
     });
 
     testWidgets('AUD-T01C-W16-AUX-008 account dashboard shows cached identity and disables unsafe recovery', (tester) async {
