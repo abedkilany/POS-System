@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cb4116eac988125ac214e575025e06428a0cd3d1",
+  "latestCommit": "09ffce177157c483bad166f03b1245b688e2e897",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -888,29 +888,64 @@
       "independentExpectedBehavior": "A posted sale snapshot retains the sale invoice currency default that was active when the sale was created.",
       "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-001-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "setup identity replaces foreign device id and repairs token",
+      "assertionEvidence": "Setup ignores the requested foreign device id in favor of this local device id and materializes a nonempty token for a blank token input.",
+      "independentExpectedBehavior": "Setup ignores the requested foreign device id in favor of this local device id and materializes a nonempty token for a blank token input.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-001-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying setup identity keeps the same effective identity",
+      "assertionEvidence": "Applying the same identity request twice then reloading preserves exactly the requested store id, branch id, and token; no duplicate app_identity sync records are produced by the setup-only operation.",
+      "independentExpectedBehavior": "Applying the same identity request twice then reloading preserves exactly the requested store id, branch id, and token; no duplicate app_identity sync records are produced by the setup-only operation.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-001-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent setup identities persist one complete identity",
+      "assertionEvidence": "Concurrent setup requests must reload as one of two complete store/branch/token tuples, never a hybrid.",
+      "independentExpectedBehavior": "Concurrent setup requests must reload as one of two complete store/branch/token tuples, never a hybrid.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-001-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "unsafe setup role transition leaves host identity intact",
+      "assertionEvidence": "A disallowed Host-to-Client transition throws and neither in-memory nor reloaded identity changes from Host.",
+      "independentExpectedBehavior": "A disallowed Host-to-Client transition throws and neither in-memory nor reloaded identity changes from Host.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-001-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying setup identity keeps the same effective identity",
+      "assertionEvidence": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
+      "independentExpectedBehavior": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SET-001",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-001",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-001",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-001",
-      "axis": "sync"
-    },
     {
       "functionId": "SET-002",
       "axis": "retry_idempotency"
@@ -989,5 +1024,5 @@
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "cb4116eac988125ac214e575025e06428a0cd3d1"
+  "latestTestCommit": "09ffce177157c483bad166f03b1245b688e2e897"
 }
