@@ -530,4 +530,44 @@ void main() {
     expect(scanned, 'W10-SCANNED');
     expect(completedScans, 1);
   });
+
+  // AUD-T01C-W10-BARCODE-027 covers scanner-to-product-editor integration.
+  testWidgets('scanned barcode populates the product editor field',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final previousPlatform = debugDefaultTargetPlatformOverride;
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = previousPlatform);
+    final previousScannerPlatform = MobileScannerPlatform.instance;
+    final scannerPlatform = _W10ScannerPlatform();
+    MobileScannerPlatform.instance = scannerPlatform;
+    addTearDown(() {
+      MobileScannerPlatform.instance = previousScannerPlatform;
+      MobileScannerController.resetPlatformSessionOwner();
+    });
+    final store = await support.readyPhase5SqliteStore();
+    await LocalDatabaseService.setString(
+      'barcode_feedback_sound_enabled_v1', 'false');
+    await LocalDatabaseService.setString(
+      'barcode_feedback_vibration_enabled_v1', 'false');
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('scan_with_camera')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    scannerPlatform.captures.add(const BarcodeCapture(barcodes: <Barcode>[
+      Barcode(rawValue: '  W10-EDITOR-SCAN  '),
+    ]));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final barcodeField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText == tr.text('barcode'));
+    expect(tester.widget<TextFormField>(barcodeField).controller!.text,
+        'W10-EDITOR-SCAN');
+  });
 }
