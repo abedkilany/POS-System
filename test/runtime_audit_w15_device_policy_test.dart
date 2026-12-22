@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -50,6 +51,7 @@ void main() {
     final oldProfile = store.runtime.profile;
     await expectLater(store.runtime.updateDeviceName('Denied device'), throwsA(anything));
     await expectLater(store.runtime.updateStoreProfile(oldProfile.copyWith(allowNegativeStock: !oldProfile.allowNegativeStock)), throwsA(anything));
+    await expectLater(store.runtime.updateStoreProfile(oldProfile.copyWith(allowNegativeCashBalance: !oldProfile.allowNegativeCashBalance)), throwsA(anything));
     expect(store.runtime.identity.deviceName, oldName);
     expect(store.runtime.profile.allowNegativeStock, oldProfile.allowNegativeStock);
   });
@@ -111,5 +113,65 @@ void main() {
     expect(BarcodeFeedbackService.loadSettings().soundEnabled, isFalse);
     expect(BarcodeFeedbackService.loadSettings().vibrationEnabled, isTrue);
     expect(BarcodeFeedbackService.loadSettings().volume, 0.37);
+  });
+
+  test('AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload', () async {
+    await AccountingService.createCashLocation(name: 'Front drawer', type: 'cash_drawer', code: 'W15-FRONT', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
+    await AccountingService.createCashLocation(name: 'Backup drawer', type: 'cash_drawer', code: 'W15-BACKUP', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
+    final front = (await SqliteMigrationManager.database!.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-FRONT'").getSingle()).data['id'].toString();
+    final backup = (await SqliteMigrationManager.database!.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-BACKUP'").getSingle()).data['id'].toString();
+
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: front, deviceId: ' device-w15 ', branchId: ' branch-w15 ');
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: 'device-w15', branchId: 'branch-w15');
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: 'device-w15', branchId: 'branch-w15');
+    final first = await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(front)]).getSingle();
+    final second = await SqliteMigrationManager.database!.customSelect('SELECT device_id, branch_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle();
+    expect(first.data['device_id'], '');
+    expect(second.data['device_id'], 'device-w15');
+    expect(second.data['branch_id'], 'branch-w15');
+    expect((await SqliteMigrationManager.database!.customSelect("SELECT COUNT(*) AS n FROM cash_locations WHERE device_id = 'device-w15'").getSingle()).data['n'], 1);
+    await store.runtime.reloadAllAfterDatabaseChange();
+    expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], 'device-w15');
+
+    await expectLater(AccountingService.linkCashDrawerToDevice(cashLocationId: '', deviceId: 'device-w15'), throwsA(isA<ArgumentError>()));
+    await expectLater(AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: ''), throwsA(isA<ArgumentError>()));
+    final stillLinked = await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle();
+    expect(stillLinked.data['device_id'], 'device-w15');
+
+    await AccountingService.unlinkCashDrawerFromDevice(deviceId: '');
+    expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], 'device-w15');
+    await AccountingService.unlinkCashDrawerFromDevice(deviceId: ' device-w15 ');
+    await store.runtime.reloadAllAfterDatabaseChange();
+    final afterUnlink = await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle();
+    expect(afterUnlink.data['device_id'], '');
+    await AccountingService.unlinkCashDrawerFromDevice(deviceId: 'device-w15');
+    expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], '');
+  });
+
+  test('AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook', () async {
+    await store.sync.ensureLoaded();
+    await AccountingService.createCashLocation(name: 'Policy drawer', type: 'cash_drawer', code: 'W15-CASH', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
+    final drawerId = (await SqliteMigrationManager.database!.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-CASH'").getSingle()).data['id'].toString();
+    await AccountingService.recordOpeningCashLocationBalance(cashLocationId: drawerId, amount: 10, storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
+
+    await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: false));
+    final firstSync = store.sync.changes.lastWhere((c) => c.entityType == 'store_profile');
+    expect(firstSync.payload['allowNegativeCashBalance'], isFalse);
+    await store.runtime.reloadAllAfterDatabaseChange();
+    expect(AccountingService.allowNegativeCashBalance, isFalse);
+    await expectLater(AccountingService.ensureCashOutflowAllowed(cashLocationId: drawerId, amount: 25), throwsStateError);
+
+    await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: true));
+    await store.runtime.reloadAllAfterDatabaseChange();
+    expect(AccountingService.allowNegativeCashBalance, isTrue);
+    await AccountingService.ensureCashOutflowAllowed(cashLocationId: drawerId, amount: 25);
+
+    await Future.wait([
+      store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: false)),
+      store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: true)),
+    ]);
+    final finalPolicy = store.runtime.profile.allowNegativeCashBalance;
+    await store.runtime.reloadAllAfterDatabaseChange();
+    expect(store.runtime.profile.allowNegativeCashBalance, finalPolicy);
   });
 }
