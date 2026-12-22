@@ -22,3 +22,4 @@
 - W01 corrected its checkpoint at metadata commit `bb5dc12` (test commit `26f4508`): 40 claims / 77 remaining. Structural recheck now confirms unique case IDs, literal test declarations, and `NOT_RUN`; this only clears the previously raised metadata defect and is not full semantic acceptance.
 - W02 checkpoint is now pushed at `f00d251`: 32 claims / 79 remaining. New widget behavior checks transient purchase cart clearing without changing purchase rows or physical stock. Partial and not accepted.
 - W03 checkpoint advanced to `3a6abc5`: 63 claims / 33 remaining, `NOT_RUN`; it now includes concurrent account/journal/VAT/period cases. Partial and pending manager semantic review.
+- W01 advanced to checkpoint `00a35bc` (test commit `7479f0a`): 45 claims / 72 remaining. Metadata remains structurally valid by the worker report; this is partial and not accepted.
