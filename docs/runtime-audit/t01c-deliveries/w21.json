@@ -2,7 +2,7 @@
   "workerId": "W21",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "9832651eddf4df667efa25adabf7d7cd0b6a30ac",
+  "latestCommit": "20aa6b3d4c9e7050984248ea00b9f1396418c0ee",
   "exactAssignedPairs": [
     {
       "functionId": "AUX-005",
@@ -797,6 +797,138 @@
       "independentExpectedBehavior": "Provider-scoped consent must survive storage restart and remain revocable in the fresh session.",
       "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; AppStore is recreated using the same deterministic local identity; no provider request occurs.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-RESULT",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "Excel and PDF export methods each generate the requested output artifact through the assistant report export service.",
+      "independentExpectedBehavior": "A valid assistant report turn is converted to the requested export format.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-EMPTY-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "empty report and picker cancellation produce no output file",
+      "assertionEvidence": "An empty report is rejected before file selection; picker cancellation for nonempty report data raises StateError and creates no output file.",
+      "independentExpectedBehavior": "Empty report data and a cancelled destination must not be reported as a successful export.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-FILES",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The export service writes actual XLSX/PDF bytes to chosen temporary filesystem paths and the test reads those artifacts back.",
+      "independentExpectedBehavior": "Assistant report export must write the generated artifact bytes to the selected app-owned path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-BOUNDARY",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The test traverses AssistantReportExportService, SqlResultExportService for XLSX, the FilePicker save boundary and the filesystem writer.",
+      "independentExpectedBehavior": "The assistant report output route must carry report values through the export service to the selected output path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-VALID",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The XLSX output worksheet contains expected report name, period, section, field and values from the deterministic report fixture.",
+      "independentExpectedBehavior": "A valid Excel export must contain the report data and supplied labels in the worksheet.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-EMPTY-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "empty report and picker cancellation produce no output file",
+      "assertionEvidence": "Empty report content is rejected without invoking saveFile; cancellation throws and creates no file.",
+      "independentExpectedBehavior": "The export must reject empty rows and must not create output on cancelled selection.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-FILE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The chosen temp XLSX file exists after export and its ZIP worksheet XML is read and checked for exact fixture data.",
+      "independentExpectedBehavior": "Excel export must persist an inspectable workbook at the selected path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-PIPELINE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "Actual assistant export formatting and SQL XLSX encoding run before the fake picker returns a temp path; application code writes the bytes.",
+      "independentExpectedBehavior": "Report values must flow across the assistant export and local download layers into the selected file.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-VALID",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "The report export call completes using deterministic report data and the test inspects the created PDF signature.",
+      "independentExpectedBehavior": "A valid assistant report turn must produce a PDF document.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "empty report and picker cancellation produce no output file",
+      "assertionEvidence": "The shared boundary test covers cancellation for report output and asserts no file is created.",
+      "independentExpectedBehavior": "A cancelled export must not create a PDF output or claim success.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-FILE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "The selected temp PDF file exists, has more than 1000 bytes and starts with the PDF signature.",
+      "independentExpectedBehavior": "PDF export must persist generated PDF bytes at the selected path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-PIPELINE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "AssistantReportExportService builds PDF bytes, crosses the file-picker selection boundary and writes them through the native download stub to the filesystem.",
+      "independentExpectedBehavior": "The assistant PDF route must deliver locally generated bytes to the selected output path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -830,27 +962,11 @@
     },
     {
       "functionId": "AUX-007",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-007",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-007",
       "axis": "permissions"
     },
     {
       "functionId": "AUX-007",
       "axis": "calculation"
-    },
-    {
-      "functionId": "AUX-007",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-007",
-      "axis": "cross_module"
     },
     {
       "functionId": "AUX-007",
@@ -994,27 +1110,11 @@
     },
     {
       "functionId": "AUX-050",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-050",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-050",
       "axis": "permissions"
     },
     {
       "functionId": "AUX-050",
       "axis": "calculation"
-    },
-    {
-      "functionId": "AUX-050",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-050",
-      "axis": "cross_module"
     },
     {
       "functionId": "AUX-050",
@@ -1022,27 +1122,11 @@
     },
     {
       "functionId": "AUX-051",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-051",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-051",
       "axis": "permissions"
     },
     {
       "functionId": "AUX-051",
       "axis": "calculation"
-    },
-    {
-      "functionId": "AUX-051",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-051",
-      "axis": "cross_module"
     },
     {
       "functionId": "AUX-051",
@@ -1116,7 +1200,8 @@
   "potentialDefects": [
     "Provider preference durability is verified through a test SharedPreferences platform adapter backed by an isolated SQLite file; production platform-specific storage behavior is outside this fixture.",
     "The retry rollback case remains NOT_RUN; source review suggests retryExchange updates the turn before touching its conversation, so injected later failure may expose partial state. No runtime failure is claimed.",
-    "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases."
+    "The export tests replace the native file-picker UI with a deterministic selected/cancelled path and do not claim that an operating-system save dialog itself succeeds.",
+    "PDF generation depends on the bundled/fallback font path; output bytes and bundled font validity remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
