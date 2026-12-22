@@ -193,7 +193,8 @@ void main() {
       productId: 'w10-denied-price', supplierId: 'supplier-a')!.cost, 2);
   });
 
-  // AUD-T01C-W10-PRICE-021 covers invalid history limit boundary and SQLite read.
+  // AUD-T01C-W10-PRICE-021 covers invalid limit boundary; PRICE-028 covers
+  // SQLite history reads and no-write behavior.
   test('price history applies bounded result limits without changing history', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
