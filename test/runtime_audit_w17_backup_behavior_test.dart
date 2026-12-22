@@ -1,0 +1,114 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_auto_backup_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('local backup settings clamp retention and persist across service reload',
+      () async {
+    await support.readyPhase5SqliteStore();
+
+    await LocalAutoBackupService.saveSettings(const LocalAutoBackupSettings(
+      enabled: true,
+      locationPath: '  isolated-backup-root  ',
+      dailyCount: 0,
+      weeklyCount: 999,
+      monthlyCount: -4,
+    ));
+
+    final reloaded = await LocalAutoBackupService.loadSettings();
+    expect(reloaded.enabled, isTrue);
+    expect(reloaded.locationPath, 'isolated-backup-root');
+    expect(reloaded.dailyCount, 1);
+    expect(reloaded.weeklyCount, 52);
+    expect(reloaded.monthlyCount, 1);
+    expect(LocalDatabaseService.getString('local_auto_backup_enabled_v1'),
+        'true');
+  });
+
+  test('manual backup writes an encrypted local archive without changing data',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w17-backup-product',
+        code: 'W17-BACKUP',
+        name: 'Backup fixture item',
+        stock: 4,
+        price: 12,
+        cost: 7,
+      ),
+    );
+    final before = await store.recovery.exportBackupJson();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-backup-');
+    addTearDown(() => root.delete(recursive: true));
+
+    final file = await LocalAutoBackupService.createBackupNow(
+      store,
+      settings: LocalAutoBackupSettings(
+        enabled: false,
+        locationPath: root.path,
+        dailyCount: 7,
+        weeklyCount: 4,
+        monthlyCount: 3,
+      ),
+    );
+
+    expect(await file.exists(), isTrue);
+    expect(file.parent.path, '${root.path}${Platform.pathSeparator}Backup now');
+    final archive = ZipDecoder().decodeBytes(await file.readAsBytes());
+    final manifestFile = archive.findFile('manifest.json');
+    final backupFile = archive.findFile('backup.json');
+    expect(manifestFile, isNotNull);
+    expect(backupFile, isNotNull);
+    final manifest = jsonDecode(utf8.decode(manifestFile!.content as List<int>))
+        as Map<String, dynamic>;
+    expect(manifest['type'], 'local-auto-backup');
+    expect(manifest['reason'], 'manual');
+    expect(manifest['encrypted'], isTrue);
+    final encrypted = utf8.decode(backupFile!.content as List<int>);
+    expect(encrypted, isNot(contains('Phase 5 Store')));
+    expect(
+      (jsonDecode(store.recovery.decryptBackupJson(
+        encrypted,
+        store.runtime.identity.recoveryKey,
+      )) as Map<String, dynamic>)['products'],
+      (jsonDecode(before) as Map<String, dynamic>)['products'],
+    );
+    expect(store.catalog.products.single.name, 'Backup fixture item');
+  });
+
+  test('local backup refuses a client before writing any artifact', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-client-');
+    addTearDown(() => root.delete(recursive: true));
+    final clientIdentity = store.runtime.identity.copyWith(
+      deviceRole: DeviceRole.client,
+      hostDeviceId: 'DV-HOST',
+    );
+    await store.runtime.updateIdentity(clientIdentity);
+
+    await expectLater(
+      LocalAutoBackupService.createBackupNow(
+        store,
+        settings: LocalAutoBackupSettings(
+          enabled: true,
+          locationPath: root.path,
+          dailyCount: 7,
+          weeklyCount: 4,
+          monthlyCount: 3,
+        ),
+      ),
+      throwsA(isA<StateError>()),
+    );
+    expect(await root.list(recursive: true).toList(), isEmpty);
+  });
+}

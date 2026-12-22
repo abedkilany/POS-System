@@ -1,0 +1,820 @@
+{
+  "workerId": "W17",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "16b8bb2754db7dc8a1b7a4e970822d1a63d56501",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SYS-027",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SYS-027",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-LOCAL-SETTINGS-PERSIST",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup settings clamp retention and persist across service reload",
+      "assertionEvidence": "Saves enabled/location/count configuration through LocalAutoBackupService, reloads through the service, and independently checks normalized values and stored enabled flag.",
+      "independentExpectedBehavior": "The requested enabled/location state persists; daily and monthly retention are bounded to one and weekly retention to 52.",
+      "fixtureSetup": "readyPhase5SqliteStore creates an isolated fresh SQLite-backed Host fixture; no backup artifact is written.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W17-LOCAL-SETTINGS-PERSIST",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup settings clamp retention and persist across service reload",
+      "assertionEvidence": "Submits out-of-range daily, weekly, and monthly retention values and checks each clamped persisted value.",
+      "independentExpectedBehavior": "Daily is clamped to 1, weekly to 52, and monthly to 1.",
+      "fixtureSetup": "readyPhase5SqliteStore with fresh local SQLite and scalar preference state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "manual backup writes an encrypted local archive without changing data",
+      "assertionEvidence": "Invokes createBackupNow with an isolated temporary directory; decodes the resulting archive, checks its manual/encrypted manifest, decrypts the payload with the fixture store recovery key, and checks business data remains present.",
+      "independentExpectedBehavior": "A manual invocation creates a readable VTB archive with an encrypted backup payload while retaining the original product data.",
+      "fixtureSetup": "Fresh SQLite-backed Host store, one fixture product, and temporary local filesystem directory removed by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "manual backup writes an encrypted local archive without changing data",
+      "assertionEvidence": "Checks the archive exists at the isolated destination and that its decrypted product snapshot equals the pre-backup product snapshot.",
+      "independentExpectedBehavior": "The archive is physically written, contains the expected business snapshot, and leaves active business data intact.",
+      "fixtureSetup": "Fresh SQLite-backed Host store, one fixture product, and a temporary filesystem root.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W17-CLIENT-BACKUP-DENIED",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup refuses a client before writing any artifact",
+      "assertionEvidence": "Changes the isolated store identity to Client, invokes manual backup, expects StateError, and verifies the isolated destination remains empty.",
+      "independentExpectedBehavior": "A Client device cannot create a local backup artifact and must be denied before filesystem writes.",
+      "fixtureSetup": "Fresh SQLite-backed Host fixture transitioned to a Client identity and a temporary filesystem directory.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SYS-027",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [
+    "The assigned UI and Drive workflows, automatic schedule triggers, retry/concurrency/failure recovery, credential safety, link/download boundaries, and restart behavior are not exercised by this partial delivery. No defect has been observed because execution is NOT_RUN."
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
