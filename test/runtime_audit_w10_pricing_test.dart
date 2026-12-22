@@ -88,7 +88,7 @@ void main() {
       'w10-invalid-price')).length, beforeHistory.length);
   });
 
-  // AUD-T01C-W10-PRICE-037/038 cover currency rounding for default and named tiers.
+  // AUD-T01C-W10-PRICE-037 covers default rounding; AUD-T01C-W10-PRICE-038 covers named-tier rounding.
   test('default and named price tiers round to configured currency precision', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -105,10 +105,11 @@ void main() {
         .baseAmount, 8.12);
   });
 
-  // AUD-T01C-W10-PRICE-013/014/015/016 cover override storage, replay,
-  // deactivation, and repeated removal; AUD-T01C-W10-PRICE-032/033 cover boundaries
-  // and concurrent edits; AUD-T01C-W10-PRICE-034/035 cover reloads; AUD-T01C-W10-PRICE-041/042 cover concurrent
-  // removals and a missing deletion target.
+  // AUD-T01C-W10-PRICE-013 covers override storage; AUD-T01C-W10-PRICE-014 covers replay;
+  // AUD-T01C-W10-PRICE-015 covers deactivation; AUD-T01C-W10-PRICE-016 covers repeated removal.
+  // AUD-T01C-W10-PRICE-032 covers boundaries; AUD-T01C-W10-PRICE-033 covers concurrent edits;
+  // AUD-T01C-W10-PRICE-034/035 cover fresh-store reads; AUD-T01C-W10-PRICE-041 covers concurrent removals;
+  // AUD-T01C-W10-PRICE-042 covers a missing deletion target.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
