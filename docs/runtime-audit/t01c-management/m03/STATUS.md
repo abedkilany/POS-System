@@ -19,7 +19,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
+| W18 | 94 | Partial delivery accepted: 13 claims, 81 remaining |
 | W19 | 90 | Partial delivery accepted: 6 claims, 84 remaining |
 | W20 | 120 | Partial delivery accepted: 26 claims, 94 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
@@ -69,5 +69,6 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W21 added attachment validation for UTF-8/BOM/empty/unsupported/oversized input and failed-exchange retry boundaries including unknown IDs, user/store scope and close/reopen persistence. Returned once to add test-scoped save/restore of global `FilePicker.platform`; fix accepted. Six pairs accepted: AUX-020 normal/invalid_boundary and AUX-049 normal/invalid_boundary/permissions/restart. Claims now 50/110; 60 remain. Test batch `fa7869b`, cleanup fix `8b6a8ea`, latest delivery commit `6f4f9b3`; fake picker bytes are not claimed as physical file I/O.
 - W20 added a foreign-approval activation failure case that preserves client identity/outbox on reopen, plus per-device suspend/wipe/delete and token isolation across owners and reopen. Accepted SYS-020.failure_atomicity; SYS-024.normal/physical_reads_writes/restart; SYS-025.normal/invalid_boundary/retry_idempotency; SYS-026.normal/cross_module/restart. Claims now 26/120; 94 remain. Test commit `3f5ff76`; delivery commit `bf73caf`. Assertions cover local device access state only; no remote revocation or wipe success is claimed.
 - W19 strengthened Direct settings persistence by checking one stored row after repeated save, complete state after file reopen, and malformed JSON failure-closed behavior without changing raw stored data. Accepted SYS-040.normal/restart/retry_idempotency/invalid_boundary/failure_atomicity. Claims now 6/90; 84 remain. Test commit `604e723`; delivery commit `9b1c9d7`. No transport or peer conflict claim is made.
+- W18 added fail-closed corrupt SQLite startup with concurrent retry initialization, plus graceful AppStore shutdown followed by file reopen and persisted-value verification. Accepted AUX-010.invalid_boundary/concurrency/failure_atomicity and AUX-058.normal/physical_reads_writes/restart/cross_module. Claims now 13/94; 81 remain. Test commit `2c58d99`; delivery commit `4977a81`. Corrupt-startup atomicity does not claim injected partial migration rollback.
 
-Accepted partial delivery total: 164 exact pairs across all eight workers. M03 still has 599 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 171 exact pairs across all eight workers. M03 still has 592 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
