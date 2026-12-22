@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "82435d4460ac3290329c635750615f1be8c8f8cb",
+  "latestCommit": "94a16a9961de6465979fcd4781eaa587af651c77",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -535,6 +535,28 @@
       "testDeclaration": "busy shutdown checkpoint closes safely and preserves committed WAL data",
       "assertionEvidence": "A separate open reader holds a transaction during shutdown; the manager clears its database and records a checkpoint StateError. After releasing the reader, a fresh connection reads the committed value and PRAGMA integrity_check returns ok.",
       "independentExpectedBehavior": "A failed bounded WAL checkpoint must still close the managed database safely without losing committed data or corrupting the reopened SQLite file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart",
+      "fixture": "Fresh temporary directory with a file-backed SQLite fixture table and two independent rows; SQL editor service is attached to that fixture only.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-DENIES-DDL",
+      "testDeclaration": "write mode still blocks schema destruction and leaves table readable",
+      "assertionEvidence": "DROP TABLE is rejected with ArgumentError even when allowWrites is true; a subsequent query reads the pre-existing row value from the same table.",
+      "independentExpectedBehavior": "Enabling data-write mode must not grant schema-destruction authority; rejected DDL must leave the target table and its data available."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart",
+      "fixture": "Fresh temporary directory with a file-backed SQLite fixture table containing a target row and an unrelated row; SQL editor is attached to that isolated database.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-REVERSAL",
+      "testDeclaration": "a corrective SQL write reverses its prior row edit durably",
+      "assertionEvidence": "An allowed UPDATE changes the target value, a second allowed UPDATE restores the original value, the unrelated row remains unchanged, and a fresh connection after close/reopen reads the original value.",
+      "independentExpectedBehavior": "An operator can reverse a committed SQL row edit with a corrective write while preserving unrelated rows and the restored state across reopen."
     }
   ],
   "remainingPairs": [
@@ -676,15 +698,7 @@
     },
     {
       "functionId": "SYS-036",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-036",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-036",
-      "axis": "reversal"
     },
     {
       "functionId": "SYS-037",
@@ -862,7 +876,8 @@
   "potentialDefects": [
     "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
     "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
-    "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted."
+    "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
+    "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
