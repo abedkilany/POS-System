@@ -3,8 +3,8 @@
   "checkpoint": "T01A-T01B-STATIC-CLOSED-T01C-READY",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "f95b34db3509044bdcfe0f7eec5856ef0573e1af",
-  "workCommit": "f95b34db3509044bdcfe0f7eec5856ef0573e1af",
+  "latestObservedRemoteHead": "6478a90f7db0aff6ba1ea2619e4c6ba0f7762e46",
+  "workCommit": "6478a90f7db0aff6ba1ea2619e4c6ba0f7762e46",
   "phase": "T01b",
   "nextTask": "No T01a/T01b work remains. T01c has 2,160 actionable REQUIRED coverage gaps and is outside the current scope.",
   "completedBatches": [
@@ -58,13 +58,14 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01B-COVERAGE-AND-PARTIAL-DISPOSITION-CORRECTION",
+    "id": "T01B-COVERAGE-AUDIT-REPAIRS",
     "sourceContractOnlyAuthoredCases": 148,
     "affectedCoverageRows": 392,
     "requiredRowsMovedToGaps": 296,
     "coveragePlannedRows": 972,
     "t01cGapRows": 2456,
     "partialUnknowns": 298,
+    "functionApplicabilitySummary": "REQUIRED/ADJUDICATED for 383 functions",
     "execution": "NOT_RUN"
   },
   "currentProgress": {
@@ -97,6 +98,10 @@
       "sourceContractOnly": 148
     },
     "coverageGaps": 2456,
-    "behavioralOrAuthoredPlannedRows": 972
+    "behavioralOrAuthoredPlannedRows": 972,
+    "functionApplicabilitySummary": {
+      "REQUIRED": 383,
+      "ADJUDICATED": 383
+    }
   }
 }
