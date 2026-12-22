@@ -1952,3 +1952,56 @@ void main() {
     expect(await _businessSnapshot().then((snapshot) => snapshot['sales']), isEmpty);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0047 restored held cart posts sale inventory and ledger effects',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 cross-module hold');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W01 cross-module hold'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('continue_payment')),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(ChoiceChip, tr.text('payment_card')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('confirm_payment')),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(store.commerce.sales, hasLength(1));
+    final posted = store.commerce.sales.single;
+    expect(posted.total, 10);
+    expect(posted.items.single.productId, _productId);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 9);
+    final journal = await _saleJournal('sale', posted.id);
+    expect(journal, hasLength(4));
+    final debit = journal.fold<double>(
+      0,
+      (sum, line) => sum + (line['debit'] as num).toDouble(),
+    );
+    final credit = journal.fold<double>(
+      0,
+      (sum, line) => sum + (line['credit'] as num).toDouble(),
+    );
+    expect(debit, 14);
+    expect(credit, 14);
+    expect(tester.takeException(), isNull);
+  });
