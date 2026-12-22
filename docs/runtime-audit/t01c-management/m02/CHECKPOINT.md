@@ -14,9 +14,9 @@ The eight branches and worktrees were created from the preparation HEAD:
 
 | Worker | Branch | Assignment gaps | State |
 | --- | --- | ---: | --- |
-| W09 | `audit/t01c/m02/w09` | 98 | partial test batch pushed; delivery pending |
-| W10 | `audit/t01c/m02/w10` | 134 | partial batch pushed; pair-count reconciliation pending |
-| W11 | `audit/t01c/m02/w11` | 86 | partial delivery pushed; 4 claims, 82 remaining; expanding |
+| W09 | `audit/t01c/m02/w09` | 98 | partial delivery pushed; 43 claims, 55 remaining; not accepted |
+| W10 | `audit/t01c/m02/w10` | 134 | partial delivery pushed; 25 claims, 109 remaining; not accepted |
+| W11 | `audit/t01c/m02/w11` | 86 | partial delivery pushed; 4 claims, 82 remaining in last committed metadata; substantial test expansion in progress |
 | W12 | `audit/t01c/m02/w12` | 121 | queued |
 | W13 | `audit/t01c/m02/w13` | 102 | queued |
 | W14 | `audit/t01c/m02/w14` | 75 | queued |
