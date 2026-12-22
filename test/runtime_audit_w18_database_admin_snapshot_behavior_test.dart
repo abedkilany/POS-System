@@ -37,11 +37,13 @@ void main() {
     try {
       var db = VentioDriftDatabase(NativeDatabase(file));
       await db.initializeFoundation();
-      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
-      await LocalDatabaseService.setString(
+      await BusinessSqliteStore.upsertEntityPayload(
+        db,
         BusinessSqliteStore.customersKey,
-        jsonEncode(<Map<String, Object?>>[customer]),
+        Map<String, dynamic>.from(customer),
+        sortIndex: 0,
       );
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
 
       var adminEntries = await LocalDatabaseService.adminEntries();
       final firstRows = jsonDecode(adminEntries[BusinessSqliteStore.customersKey]!)
