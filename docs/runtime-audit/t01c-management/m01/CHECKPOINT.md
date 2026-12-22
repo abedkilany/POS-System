@@ -51,3 +51,5 @@
 - W02 checkpoint advanced to delivery `7dd7db2` (test `ad8c02c`): 60/111, 51 remaining. Added a concurrent purchase-cancel case with stock reversal and original/reversal journal assertions. Partial/unaccepted.
 - W01 checkpoint `9f262f0`: 75/117 claims, 42 remaining. Removed four adjacent-axis claims and added direct SAL-019 share permission evidence; structural check passes.
 - W03 reports correction at test `9df3e6e` / metadata `df02b7b` for ACC-004 declaration/evidence; current count remains 78/96, 18 remaining. Manager structural recheck is pending after that update.
+- Latest static recheck: W01 76/117 (41 remaining), W02 61/111 (50 remaining), W03 78/96 (18 remaining). All three have unique case IDs, exact assigned/claimed/remaining partitions, literal declarations and `execution=NOT_RUN`.
+- W01 checkpoint `105f1ee` adds a direct restricted invoice-history access case for SAL-012 permissions. W03 metadata `c3206fd` corrected the three stale declaration references; structural check is clear.
