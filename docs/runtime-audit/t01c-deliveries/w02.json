@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "63713f14c6e74831d1c3264d74e01750ff5d7daf",
+  "latestCommit": "c1f855e0c8556bd7b4425f6a79d090467107c20f",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1406,20 +1406,67 @@
       "independentExpectedBehavior": "A received purchase cannot accept two concurrent inventory-affecting edits from one version.",
       "fixtureSetup": "SQLite-backed AppStore with a four-unit received credit purchase; issue two public quantity edits concurrently against one expected version and inspect durable version, item quantity and stock.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-096",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft deletions preserve a single deleted purchase row",
+      "assertionEvidence": "Two concurrent deleteDraftPurchase calls leave one durable purchase identity in the deleted state, no stock, and no duplicate live purchase.",
+      "independentExpectedBehavior": "Concurrent deletion does not create duplicate purchase records or inventory effects.",
+      "fixtureSetup": "SQLite-backed AppStore with one unreceived draft; issue two public delete calls concurrently and inspect the durable row and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-095",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent full returns reverse payable and stock once",
+      "assertionEvidence": "Two concurrent full return calls result in returned source state, zero stock, and exactly one supplier purchaseReturn transaction.",
+      "independentExpectedBehavior": "A full return of one two-unit receipt reverses its $12 payable and two stock units once despite overlapping requests.",
+      "fixtureSetup": "SQLite-backed AppStore with a two-unit received credit purchase; authorize purchase reverse and issue two full-return calls concurrently, then inspect stock, source and supplier ledger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-097",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The purchase dialog exposes no line-delete action before any line is selected and again after its sole line is removed.",
+      "independentExpectedBehavior": "Removing a purchase line requires an existing selected line; empty form state has no removable item.",
+      "fixtureSetup": "PurchasesPage with unsaved dialog; inspect line deletion controls before adding a line and after removing the only line.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-100",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After removing an edited line and adding one two-unit/$6 line, saved draft subtotal is $12 rather than a duplicated $24; SQLite contains one item.",
+      "independentExpectedBehavior": "Removing a draft line removes its contribution; the remaining one line independently totals 2×$6=$12.",
+      "fixtureSetup": "SQLite-backed purchase dialog; edit then remove a transient row, re-add one two-unit/$6 line, save and inspect subtotal and item count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-098",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "Tapping clear on an already empty workstation cart opens no confirmation dialog.",
+      "independentExpectedBehavior": "Clear-cart confirmation is required only when transient cart lines exist; empty-cart clear is a no-op.",
+      "fixtureSetup": "PurchaseWorkstationPage after confirming removal of its only cart line; invoke clear again and inspect dialog and durable purchase count.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "PUR-001",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PUR-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-010",
-      "axis": "concurrency"
     },
     {
       "functionId": "PUR-011",
@@ -1467,15 +1514,7 @@
     },
     {
       "functionId": "PUR-017",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-017",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "calculation"
     },
     {
       "functionId": "PUR-017",
@@ -1484,10 +1523,6 @@
     {
       "functionId": "PUR-017",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-018",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-018",
