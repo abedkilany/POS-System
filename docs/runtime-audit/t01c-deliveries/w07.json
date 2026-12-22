@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d80094794e24879a17fdf2f7f0f464557a81df43",
+  "latestCommit": "b4b4741f2f3e26a1cf037c4d94f68ac6a4c3093c",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -974,6 +974,39 @@
       "independentExpectedBehavior": "Persisted June 30 sale totals of $20/$12/count 1 remain available after database reopen.",
       "fixtureSetup": "Temporary file-backed SQLite; Sale model with two units at $10/$4 cost; report read model built before close and read after reopen.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT020-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT020-PERM dashboard access is hidden without dashboard permission",
+      "assertionEvidence": "Mounts MainShell with dashboard.view removed and asserts the DashboardPage keyed route is not created and no widget exception occurs.",
+      "independentExpectedBehavior": "A session without dashboard-view permission cannot enter the dashboard that provides the metrics/charts report.",
+      "fixtureSetup": "Authenticated Phase 5 SQLite AppStore, all permissions except dashboard.view, localized MainShell widget.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-AUX079-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-PERM dashboard refresh page is unavailable without dashboard permission",
+      "assertionEvidence": "Mounts MainShell under an authenticated session lacking dashboard.view and asserts the DashboardPage route is absent.",
+      "independentExpectedBehavior": "The dashboard refresh/cache behavior cannot be entered by a session denied dashboard access.",
+      "fixtureSetup": "Authenticated Phase 5 SQLite AppStore; remove dashboard.view and render MainShell.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-AUX083-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-PERM persisted report summary is not exposed without report permission",
+      "assertionEvidence": "Renders ReportsPage without reports.view and asserts localized access denial with no exception, so persisted report summary is not surfaced.",
+      "independentExpectedBehavior": "A user denied report-view access cannot read the persisted operational summary through the Reports page.",
+      "fixtureSetup": "Authenticated Phase 5 SQLite AppStore; remove reports.view and render localized ReportsPage.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1079,10 +1112,6 @@
     },
     {
       "functionId": "RPT-020",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-020",
       "axis": "failure_atomicity"
     },
     {
@@ -1107,19 +1136,11 @@
     },
     {
       "functionId": "AUX-079",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-079",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "AUX-079",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "permissions"
     }
   ],
   "potentialDefects": [],
