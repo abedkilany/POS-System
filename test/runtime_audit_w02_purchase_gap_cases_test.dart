@@ -398,8 +398,10 @@ void main() {
     await tester.tap(find.textContaining(purchase.purchaseNo).first);
     await tester.pumpAndSettle();
     expect(find.text(tr.text('print_invoice')), findsNothing);
-    expect(find.text(tr.text('duplicate_purchase')), findsNothing);
-    expect(find.text(tr.text('duplicate_purchase_draft')), findsNothing);
+    expect(find.text(tr.text('duplicate_purchase')), findsOneWidget);
+    await tester.tap(find.text(tr.text('duplicate_purchase')).last);
+    await tester.pumpAndSettle();
+    expect(find.text(tr.text('save')), findsNothing);
     expect(store.commerce.purchases, hasLength(1));
     expect(await _rowCount('purchases', '1 = 1', const []), 1);
   });
