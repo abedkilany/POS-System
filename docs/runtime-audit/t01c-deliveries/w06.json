@@ -1,0 +1,935 @@
+{
+  "workerId": "W06",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "31844de1ce4f80d21bdea0af8678313dfef28322",
+  "exactAssignedPairs": [
+    {
+      "functionId": "CUS-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "CUS-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W06-CUS001-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-INVALID_BOUNDARY blank customer name writes no row",
+      "assertionEvidence": "A whitespace-only name is rejected; neither the durable customers table nor the AppStore customer collection contains the attempted ID.",
+      "independentExpectedBehavior": "A customer without a nonblank name is invalid and must not create durable or in-memory customer state.",
+      "fixtureSetup": "Fresh isolated Phase 5 SQLite/AppStore fixture; direct addOrUpdateCustomer call; count/query by unique customer ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W06-CUS001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-PERMISSIONS customer creation requires manage permission",
+      "assertionEvidence": "A session granted customers.view without customers.manage gets StateError from addOrUpdateCustomer; no customer row or cached customer is created.",
+      "independentExpectedBehavior": "A view-only customer role cannot create customer master data; denied requests have no durable or cached side effects.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore fixture; apply a session with only customers.view; direct public customer create operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W06-CUS001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-CONCURRENCY same-name customer creates keep one durable identity",
+      "assertionEvidence": "Two simultaneous create calls for the same normalized name have exactly one successful result and one active persisted row.",
+      "independentExpectedBehavior": "The uniqueness rule permits one active customer for a normalized name even when concurrent requests race.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore fixture; two Future calls with distinct IDs and the same name, followed by SQL recount.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W06-CUS001-SYNC",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-SYNC customer create writes one sync event and payload",
+      "assertionEvidence": "Exactly one durable customer/create event contains the customer name and corresponds to one active customer row.",
+      "independentExpectedBehavior": "Creating a customer persists one sync record describing the created customer and keeps the customer row available.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore fixture; create one uniquely identified customer; query sync_events and customers by ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W06-CUS003-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-PHYSICAL_READS_WRITES delete persists a customer tombstone",
+      "assertionEvidence": "A live customer row is soft-deleted and a durable customer/delete event is present after deleteCustomer.",
+      "independentExpectedBehavior": "Deleting a customer records a durable tombstone instead of erasing its identity, with a matching delete event.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore fixture; create a customer, invoke deleteCustomer, inspect customer and sync_events rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W06-CUS001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-FAILURE_ATOMICITY injected customer insert failure leaves durable state unchanged",
+      "assertionEvidence": "A trigger aborts the customer insert; after failure, no customer row, in-memory customer, or sync event for the ID is expected.",
+      "independentExpectedBehavior": "An aborted customer save must not leave a partial row, cached object, or sync event.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore fixture with a one-ID BEFORE INSERT abort trigger; remove trigger in finally and inspect persisted/cached state.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "CUS-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CUS-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CUS-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CUS-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CUS-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-018",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "functionId": "CUS-001",
+      "area": "failure_atomicity",
+      "details": "Source flow mutates the in-memory customer list and sync queue before asynchronous persistence; injected failure may leave cache state changed. The contract test is unexecuted."
+    }
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
