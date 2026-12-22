@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -403,6 +405,32 @@ void main() {
       expect(row.read<String>('party_type'), 'customer');
       expect(row.read<String>('party_id'), 'cust-1');
       expect(row.read<double>('amount'), 12.35);
+      expect(row.read<String>('status'), 'pending');
+    });
+
+    test('cheque status survives closing and reopening the SQLite database', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-cheque-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      await AccountingService.createCheque(
+        chequeNo: 'W04-RESTART', direction: 'received', partyType: 'customer',
+        partyId: 'cust-restart', partyName: 'Restart Customer', bankName: 'Bank',
+        dueDate: DateTime.utc(2026, 9, 1), amount: 31.40);
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final row = await db.customSelect(
+        "SELECT party_id,amount,status FROM cheques WHERE cheque_no='W04-RESTART'").getSingle();
+      expect(row.read<String>('party_id'), 'cust-restart');
+      expect(row.read<double>('amount'), 31.40);
       expect(row.read<String>('status'), 'pending');
     });
 
