@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "71e2f506ba40063c203cf1d28629e1a9a07640af",
+  "latestCommit": "4a8c85053d9f86d56314fdccbaa95e8da680964d",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1429,74 +1429,158 @@
       "independentExpectedBehavior": "After the sale-unit removal is saved, the product\u2019s effective sale-unit list no longer exposes the removed unit to sales.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with deterministic product and sale-unit identifiers; product state is checked through the store and SQLite.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "PRD-002",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-028-PRD002-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-028",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "product edit SQLite failure preserves stored values",
+      "assertionEvidence": "With an SQLite BEFORE INSERT abort trigger on the target product, the attempted price change throws and the durable price remains 10.",
+      "independentExpectedBehavior": "With an SQLite BEFORE INSERT abort trigger on the target product, the attempted price change throws and the durable price remains 10.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-003",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-029-PRD003-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-029",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "product delete SQLite failure preserves active row",
+      "assertionEvidence": "With an SQLite BEFORE INSERT abort trigger on the target product, deletion throws and the durable row remains active.",
+      "independentExpectedBehavior": "With an SQLite BEFORE INSERT abort trigger on the target product, deletion throws and the durable row remains active.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-004",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-030-PRD004-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-030",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "category create SQLite failure leaves no row",
+      "assertionEvidence": "A SQLite abort trigger for the new category prevents a durable category row from being created.",
+      "independentExpectedBehavior": "A SQLite abort trigger for the new category prevents a durable category row from being created.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-005",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-031-PRD005-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-031",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "category edit SQLite failure preserves prior name",
+      "assertionEvidence": "A SQLite abort trigger on category persistence leaves the previous durable category name unchanged.",
+      "independentExpectedBehavior": "A SQLite abort trigger on category persistence leaves the previous durable category name unchanged.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-006",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-032-PRD006-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-032",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "category replacement SQLite failure changes no rows",
+      "assertionEvidence": "A SQLite abort trigger on the category tombstone prevents partial persistence of the category replacement and product reference.",
+      "independentExpectedBehavior": "A SQLite abort trigger on the category tombstone prevents partial persistence of the category replacement and product reference.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-007",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-033-PRD007-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-033",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "brand create SQLite failure leaves no row",
+      "assertionEvidence": "A SQLite abort trigger for the new brand prevents a durable brand row from being created.",
+      "independentExpectedBehavior": "A SQLite abort trigger for the new brand prevents a durable brand row from being created.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-008",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
-      "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-034-PRD008-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-034",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "brand edit SQLite failure preserves prior name",
+      "assertionEvidence": "A SQLite abort trigger on brand persistence leaves the previous durable brand name unchanged.",
+      "independentExpectedBehavior": "A SQLite abort trigger on brand persistence leaves the previous durable brand name unchanged.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-010",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-035-PRD010-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-035",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "unit create SQLite failure leaves no row",
+      "assertionEvidence": "A SQLite abort trigger for the new unit prevents a durable unit row from being created.",
+      "independentExpectedBehavior": "A SQLite abort trigger for the new unit prevents a durable unit row from being created.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-011",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-036-PRD011-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-036",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "unit edit SQLite failure preserves prior name",
+      "assertionEvidence": "A SQLite abort trigger on unit persistence leaves the previous durable unit name unchanged.",
+      "independentExpectedBehavior": "A SQLite abort trigger on unit persistence leaves the previous durable unit name unchanged.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
-      "functionId": "PRD-027",
-      "axis": "invalid_boundary",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "functionId": "PRD-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W09-037-PRD009-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-037",
+      "testPath": "test/runtime_audit_w09_persistence_failure_test.dart",
+      "testDeclaration": "unit replacement SQLite failure changes no rows",
+      "assertionEvidence": "A SQLite abort trigger on the old unit tombstone prevents partial persistence of unit replacement and product reference updates.",
+      "independentExpectedBehavior": "A SQLite abort trigger on the old unit tombstone prevents partial persistence of unit replacement and product reference updates.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "PRD-027",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
+      "caseId": "AUD-T01C-W09-038-PRD027-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-038",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit removal SQLite failure preserves row",
+      "assertionEvidence": "A SQLite abort trigger on sale-unit deletion leaves the stored sale-unit row present after the attempted product update.",
+      "independentExpectedBehavior": "A SQLite abort trigger on sale-unit deletion leaves the stored sale-unit row present after the attempted product update.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-039-PRD027-invalid-boundary",
+      "scenarioId": "AUD-T01C-W09-039",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "absent sale unit has no removable form action",
+      "assertionEvidence": "When a product has no extra sale units, the product editor shows the empty state and exposes no remove action.",
+      "independentExpectedBehavior": "When a product has no extra sale units, the product editor shows the empty state and exposes no remove action.",
+      "fixtureSetup": "Phase 5 isolated SQLite test database. A test-only BEFORE INSERT/DELETE trigger raises ABORT for one deterministic row; no production database or application code is touched.",
+      "relatedRiskIds": []
     }
   ],
+  "remainingPairs": [],
   "potentialDefects": [
-    "PRD-009 scope remains unresolved for brand replace/delete; the assignment includes a rejected brand operation because the traced handler supports category/unit while the registry description retains brand replacement/deletion."
+    "PRD-009 brand replace/delete remains outside the traced category/unit handler scope; the category/unit operation is covered, but no brand mutation route was found.",
+    "SQLite trigger-based failure atomicity cases are written but unexecuted; rollback/cache consistency cannot be recorded as PASS under the no-test-execution constraint."
   ],
   "historicalPartialUnknownDispositions": [],
-  "status": "PARTIAL_REVIEW_REQUIRED",
+  "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
   "execution": "NOT_RUN"
 }
