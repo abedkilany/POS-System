@@ -223,6 +223,48 @@ void main() {
       expect(updatePayload['username'], 'w16_after');
     });
 
+    test('AUD-T01C-W16-SEC-005 concurrent edits leave one matching account', () async {
+      // AUD-T01C-W16-SEC-005-CONCURRENCY: competing edits must keep one ID and DB/cache agreement.
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(id: 'w16-concurrent-edit', fullName: 'Initial', username: 'w16_concurrent_edit', passwordHash: '', roleId: 'admin');
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      await Future.wait([
+        store.security.addOrUpdateUser(user.copyWith(fullName: 'Concurrent A')),
+        store.security.addOrUpdateUser(user.copyWith(fullName: 'Concurrent B')),
+      ]);
+      final cached = store.security.users.where((item) => item.id == user.id).single;
+      final persisted = (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+          .where((item) => item.id == user.id).single;
+      expect(cached.fullName, anyOf('Concurrent A', 'Concurrent B'));
+      expect(persisted.fullName, cached.fullName);
+    });
+
+    test('AUD-T01C-W16-SEC-005 failed durable edit preserves prior cache and row', () async {
+      // AUD-T01C-W16-SEC-005-FAILURE: inject a SQLite user-row write abort.
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(id: 'w16-failed-edit', fullName: 'Before', username: 'w16_failed_edit', passwordHash: '', roleId: 'admin');
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_user_edit
+        BEFORE INSERT ON app_users
+        WHEN NEW.id = 'w16-failed-edit'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 user edit failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.addOrUpdateUser(user.copyWith(fullName: 'After')),
+          throwsA(anything),
+        );
+        expect(store.security.users.singleWhere((item) => item.id == user.id).fullName, 'Before');
+        expect((await BusinessSqliteStore.readUsers(database)).singleWhere((item) => item.id == user.id).fullName, 'Before');
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_user_edit');
+      }
+    });
+
     test('AUD-T01C-W16-SEC-006 deleting a user removes the database row', () async {
       // AUD-T01C-W16-SEC-006-PHYSICAL: the target row is removed from SQLite.
       // AUD-T01C-W16-SEC-006-CROSS: cached and durable account state agree.
@@ -264,8 +306,6 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-007 and SEC-008 role permissions are normalized on create and edit', () async {
-      // AUD-T01C-W16-SEC-007-RETRY: replay create/edit does not duplicate the stable ID.
-      // AUD-T01C-W16-SEC-008-RETRY: repeat the identical role edit safely.
       // AUD-T01C-W16-SEC-007-PHYSICAL: created role fields are read from SQLite.
       // AUD-T01C-W16-SEC-007-SYNC: role changes create durable pending events.
       // AUD-T01C-W16-SEC-008-SYNC: repeated role edit writes the latest payload.
@@ -297,6 +337,60 @@ void main() {
       for (final updatePayload in updatePayloads) {
         expect(updatePayload['name'], 'Senior Clerk');
         expect(updatePayload['permissions'], contains(AppPermission.salesCreate));
+      }
+    });
+
+    test('AUD-T01C-W16-SEC-008 failed durable role edit preserves prior role state', () async {
+      // AUD-T01C-W16-SEC-008-FAILURE: inject a SQLite user_roles write abort.
+      await _authorize(store, SensitiveAction.rolesManage);
+      const role = UserRole(id: 'w16-failed-role-edit', name: 'Before', permissions: {AppPermission.salesView});
+      await store.security.addOrUpdateRole(role);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_role_edit
+        BEFORE INSERT ON user_roles
+        WHEN NEW.id = 'w16-failed-role-edit'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 role edit failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.addOrUpdateRole(role.copyWith(name: 'After', permissions: {AppPermission.salesCreate})),
+          throwsA(anything),
+        );
+        expect(store.security.roleById(role.id)!.name, 'Before');
+        expect((await BusinessSqliteStore.readRoles(database)).singleWhere((item) => item.id == role.id).name, 'Before');
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_edit');
+      }
+    });
+
+    test('AUD-T01C-W16-SEC-007 failed durable role create leaves no role', () async {
+      // AUD-T01C-W16-SEC-007-FAILURE: reject the physical role insert.
+      await _authorize(store, SensitiveAction.rolesManage);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_role_create
+        BEFORE INSERT ON user_roles
+        WHEN NEW.id = 'w16-failed-role-create'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 role create failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.addOrUpdateRole(const UserRole(
+            id: 'w16-failed-role-create',
+            name: 'Failure Role',
+            permissions: {AppPermission.salesView},
+          )),
+          throwsA(anything),
+        );
+        expect(store.security.roleById('w16-failed-role-create'), isNull);
+        expect((await BusinessSqliteStore.readRoles(database)).any((item) => item.id == 'w16-failed-role-create'), isFalse);
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_role_create');
       }
     });
 
