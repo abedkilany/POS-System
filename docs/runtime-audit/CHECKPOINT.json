@@ -27,7 +27,8 @@
     "T01C-MFG-RECIPE-COST-ESTIMATE",
     "T01C-INV-COUNT-APPROVAL-CALCULATION",
     "T01C-INV-WASTE-JOURNAL",
-    "T01C-INV-TRANSFER-QUANTITY-CALCULATION"
+    "T01C-INV-TRANSFER-QUANTITY-CALCULATION",
+    "T01C-INV-WASTE-NEGATIVE-PERMISSION"
   ],
   "baseline": {
     "functions": 383,
@@ -58,16 +59,16 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=376 source_contract_only=148 risk_ids=67 t01c_gaps=2449 execution=NOT_RUN",
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=376 source_contract_only=148 risk_ids=67 t01c_gaps=2446 execution=NOT_RUN",
   "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01C-INV-TRANSFER-QUANTITY-CALCULATION",
-    "newTests": 0,
-    "improvedTests": 1,
+    "id": "T01C-INV-WASTE-NEGATIVE-PERMISSION",
+    "newTests": 2,
+    "improvedTests": 0,
     "newScenarios": 0,
-    "coveragePlannedRows": 979,
-    "t01cGapRows": 2449,
+    "coveragePlannedRows": 982,
+    "t01cGapRows": 2446,
     "partialUnknowns": 298,
     "execution": "NOT_RUN"
   },
@@ -100,8 +101,8 @@
       "execution": "NOT_RUN",
       "sourceContractOnly": 148
     },
-    "coverageGaps": 2449,
-    "behavioralOrAuthoredPlannedRows": 979,
+    "coverageGaps": 2446,
+    "behavioralOrAuthoredPlannedRows": 982,
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383

@@ -36314,7 +36314,7 @@
           "INV-006"
         ],
         "riskIds": [],
-        "scope": "Behavioral isolated SQLite AppStore workflow creates ten units at $5, records three expired units as waste, and independently asserts seven remaining units, the persisted signed movement and reason/category, and exact $15 debit to inventory-expiry expense with $15 credit to merchandise inventory.",
+        "scope": "Behavioral isolated SQLite AppStore scenarios record an expired waste quantity of three from ten units at $5 cost, then reject unauthorized and zero-quantity waste requests without side effects. Assertions cover seven remaining units, persisted signed movement and category, balanced $15 inventory-expiry/merchandise journal lines, and unchanged stock plus zero movement/journal rows after rejected operations.",
         "execution": "NOT_RUN",
         "review": "PENDING",
         "classification": "BEHAVIORAL",
@@ -66430,24 +66430,31 @@
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
         "caseIds": [
-          "LEG-029"
+          "LEG-029",
+          "AUD-INV-WASTE-POST"
         ],
-        "behavioralOrAuthoredCaseIds": [],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-POST"
+        ],
         "sourceContractCaseIds": [
           "LEG-029"
         ],
         "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-006",
         "axis": "permissions",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-WASTE-POST"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-POST"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-006",
@@ -66521,11 +66528,15 @@
         "functionId": "INV-006",
         "axis": "failure_atomicity",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-WASTE-POST"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-POST"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-006",
@@ -93589,7 +93600,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2449,
+    "gapCount": 2446,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -105208,30 +105219,6 @@
       },
       {
         "functionId": "INV-006",
-        "axis": "invalid_boundary",
-        "applicability": "REQUIRED",
-        "caseIds": [
-          "LEG-029"
-        ],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [
-          "LEG-029"
-        ],
-        "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
-      },
-      {
-        "functionId": "INV-006",
-        "axis": "permissions",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-006",
         "axis": "retry_idempotency",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -105243,16 +105230,6 @@
       {
         "functionId": "INV-006",
         "axis": "concurrency",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-006",
-        "axis": "failure_atomicity",
         "applicability": "REQUIRED",
         "caseIds": [],
         "behavioralOrAuthoredCaseIds": [],
@@ -115509,8 +115486,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2449,
-    "behavioralOrAuthoredPlannedRows": 979,
+    "coverageRows": 2446,
+    "behavioralOrAuthoredPlannedRows": 982,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

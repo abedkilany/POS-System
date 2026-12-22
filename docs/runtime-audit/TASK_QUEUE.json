@@ -438,11 +438,11 @@
       "phase": "T01c",
       "group": "INV",
       "status": "AUTHORED_NOT_RUN",
-      "newTests": 1,
+      "newTests": 2,
       "improvedTests": 0,
       "newScenarios": 1,
-      "coverageRowsPlanned": 4,
-      "remainingGapRowsAfterBatch": 2450,
+      "coverageRowsPlanned": 7,
+      "remainingGapRowsAfterBatch": 2446,
       "execution": "NOT_RUN"
     },
     {
@@ -455,6 +455,18 @@
       "newScenarios": 0,
       "coverageRowsPlanned": 1,
       "remainingGapRowsAfterBatch": 2449,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-INV-WASTE-NEGATIVE-PERMISSION",
+      "phase": "T01c",
+      "group": "INV",
+      "status": "AUTHORED_NOT_RUN",
+      "newTests": 2,
+      "improvedTests": 0,
+      "newScenarios": 0,
+      "coverageRowsPlanned": 3,
+      "remainingGapRowsAfterBatch": 2446,
       "execution": "NOT_RUN"
     }
   ],

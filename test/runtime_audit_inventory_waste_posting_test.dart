@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -87,5 +89,86 @@ void main() {
         (inventoryAccount, 0.0, 15.0),
       ]),
     );
+  });
+
+  test('waste rejects unauthorized and zero-quantity requests without effects',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    const productId = 'audit-waste-rejection-product';
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: productId,
+        code: 'AUD-WASTE-REJ',
+        name: 'Packaged rice',
+        stock: 0,
+        cost: 4,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'Waste rejection warehouse',
+      code: 'AUD-WASTE-REJ',
+    );
+    await store.inventory.adjustStock(
+      productId: productId,
+      warehouseId: warehouse.id,
+      quantityDelta: 10,
+      reason: 'independent rejection fixture',
+    );
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'audit-waste-viewer',
+        fullName: 'Waste viewer',
+        username: 'audit-waste-viewer',
+        passwordHash: '',
+        roleId: 'audit-waste-no-role',
+      ),
+      currentRole: 'audit-waste-no-role',
+      permissions: const <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.recordWasteLoss(
+        productId: productId,
+        warehouseId: warehouse.id,
+        quantity: 3,
+        reason: 'unauthorized loss',
+      ),
+      throwsStateError,
+    );
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'audit-waste-manager',
+        fullName: 'Waste manager',
+        username: 'audit-waste-manager',
+        passwordHash: '',
+        roleId: 'audit-waste-manager-role',
+      ),
+      currentRole: 'audit-waste-manager-role',
+      permissions: const <String>{AppPermission.inventoryWasteManage},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.recordWasteLoss(
+        productId: productId,
+        warehouseId: warehouse.id,
+        quantity: 0,
+        reason: 'zero quantity',
+      ),
+      throwsArgumentError,
+    );
+
+    expect(await store.inventory.totalStockFromSqlite(productId), 10);
+    final db = SqliteMigrationManager.database!;
+    final movementCount = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM stock_movements WHERE product_id = ? AND movement_type = 'waste'",
+      variables: const <Variable<Object>>[Variable<String>(productId)],
+    ).getSingle();
+    expect((movementCount.data['n'] as num).toInt(), 0);
+    final journalCount = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type = 'inventory_waste'",
+    ).getSingle();
+    expect((journalCount.data['n'] as num).toInt(), 0);
   });
 }

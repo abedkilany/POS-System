@@ -28903,7 +28903,7 @@
         "INV-006"
       ],
       "riskIds": [],
-      "scope": "Behavioral isolated SQLite AppStore workflow creates ten units at $5, records three expired units as waste, and independently asserts seven remaining units, the persisted signed movement and reason/category, and exact $15 debit to inventory-expiry expense with $15 credit to merchandise inventory.",
+      "scope": "Behavioral isolated SQLite AppStore scenarios record an expired waste quantity of three from ten units at $5 cost, then reject unauthorized and zero-quantity waste requests without side effects. Assertions cover seven remaining units, persisted signed movement and category, balanced $15 inventory-expiry/merchandise journal lines, and unchanged stock plus zero movement/journal rows after rejected operations.",
       "sourceCommit": "a9bda6a6abba0356c0da789e0364ecb921dd954c",
       "review": "PENDING",
       "execution": "NOT_RUN"

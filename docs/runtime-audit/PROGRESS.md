@@ -379,3 +379,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Strengthened the existing multi-product AppStore/SQLite transfer case with independent per-product quantity assertions (3 and 7), in addition to the expected aggregate of 10 and source/destination stock results.
 - Linked that behavioral case to INV-018 calculation. Planned behavioral rows are now 979; actionable REQUIRED gaps are 2,449.
 - No test runner or analyzer was run. All tests remain `NOT_RUN`.
+
+## 2026-12-22 — Inventory waste rejection boundaries
+
+- Added a second isolated case in `AUD-INV-WASTE-POST` that denies an unauthorized user and rejects zero quantity; it asserts stock stays at ten and no waste movement or journal is persisted.
+- Mapped the independent rejection assertions to INV-006 invalid-boundary, permissions, and failure-atomicity axes. Planned behavioral rows are now 982; actionable REQUIRED gaps are 2,446.
+- Both waste cases remain `NOT_RUN`; this batch used only static validation.
