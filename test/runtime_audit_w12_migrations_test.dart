@@ -133,7 +133,6 @@ void main() {
     expect(restored?.quantity, 4);
     expect(await _rowCount(db, 'inventory_migration_adjustments'), 1);
   });
-}
 
   test('AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker',
       () async {
