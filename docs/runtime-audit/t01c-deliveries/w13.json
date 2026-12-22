@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7cc9f19eb91e6a46e98f8441cec405fcba93a597",
+  "latestCommit": "b717d0e6913cb967d492804c094d4da8e6f28f3d",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1217,6 +1217,39 @@
       "independentExpectedBehavior": "A successful completion retry emits one durable update event; the failed rolled-back attempt emits none.",
       "fixtureSetup": "SQLite-backed store; recipe with two output units per run and three raw units per run; known starting raw stock; injected temporary trigger for the failure case.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-009-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Creates a fresh AppStore projection against the same authoritative SQLite database, reloads heavy data, then asserts edited version, quantity, and unit cost are restored.",
+      "independentExpectedBehavior": "A completed-order edit survives reconstruction of the application store and reload of its persisted SQLite projection.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-010-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "Asserts four output units consume six raw units at the independently seeded $7 each: $42 total and $10.50 per output unit.",
+      "independentExpectedBehavior": "The two-run recipe cost is 6 \u00d7 $7 = $42; dividing across four output units yields $10.50 each.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-010-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion database failure rolls back inventory and retry posts one durable completion event",
+      "assertionEvidence": "Reconstructs AppStore, reloads heavy data, and checks completed status, $10.50 unit cost, and 7 raw / 2 finished units remain visible.",
+      "independentExpectedBehavior": "A successfully completed manufacturing order and its stock effects survive application-store reconstruction and persisted-data reload.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1286,18 +1319,6 @@
     },
     {
       "functionId": "MFG-008",
-      "axis": "restart"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "restart"
-    },
-    {
-      "functionId": "MFG-010",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "MFG-010",
       "axis": "restart"
     },
     {
