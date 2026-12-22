@@ -623,4 +623,64 @@ void main() {
     },
   );
 
+
+  test(
+    'AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 AUD-T01C-W14-SET-022-X-02 posted sales freeze store configuration used at posting',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const branch = OrganizationBranch(
+        id: 'audit-w14-snapshot-branch', name: 'Snapshot branch', code: 'SNAP',
+        address: 'Snapshot Road', phone: '555-101');
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(
+          legalName: 'Snapshot Legal Name',
+          tradeName: 'Snapshot Trade Name',
+          logoDataBase64: 'c25hcHNob3QtbG9nbw==',
+          logoFileName: 'snapshot.png',
+          branches: const <OrganizationBranch>[branch],
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'FROZEN-',
+          ),
+          defaultSaleInvoiceCurrency: 'LBP',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-w14-snapshot-product', code: 'AUD-W14-SNAPSHOT',
+        stock: 1, price: 10, cost: 4));
+      final sale = await store.commerce.createSale(
+        customerName: 'Snapshot customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        invoiceCurrency: 'LBP',
+        paymentCurrency: 'LBP',
+        items: const <SaleItem>[
+          SaleItem(productId: 'audit-w14-snapshot-product',
+              productName: 'Snapshot item', quantity: 1, unitPrice: 10),
+        ],
+      );
+
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(
+          legalName: 'Later Legal Name',
+          tradeName: 'Later Trade Name',
+          logoFileName: 'later.png',
+          branches: const <OrganizationBranch>[],
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'LATER-',
+          ),
+          defaultSaleInvoiceCurrency: 'USD',
+        ),
+      );
+      final frozen = sale.postedSnapshot!.frozenStoreProfile;
+      expect(frozen.legalName, 'Snapshot Legal Name');
+      expect(frozen.tradeName, 'Snapshot Trade Name');
+      expect(frozen.logoFileName, 'snapshot.png');
+      expect(frozen.branches.single.code, 'SNAP');
+      expect(frozen.documentNumbering.invoicePrefix, 'FROZEN-');
+      expect(frozen.defaultSaleInvoiceCurrency, 'LBP');
+      expect(store.runtime.profile.legalName, 'Later Legal Name');
+      expect(store.runtime.profile.branches, isEmpty);
+    },
+  );
+
 }
