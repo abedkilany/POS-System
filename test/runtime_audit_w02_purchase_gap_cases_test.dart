@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -19,6 +20,46 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 
 const _productId = 'audit-w02-gap-product';
 const _supplierId = 'audit-w02-gap-supplier';
+const _refundDrawerCode = 'AUD-W02-RETURN-REFUND';
+
+Future<void> _openW02RefundDrawer(AppStore store) async {
+  await AccountingService.createCashLocation(
+    name: 'W02 purchase return refund drawer',
+    type: 'cash_drawer',
+    code: _refundDrawerCode,
+    isDefault: true,
+    storeId: store.runtime.identity.storeId,
+    branchId: store.runtime.identity.branchId,
+    deviceId: store.sync.deviceId,
+    createdBy: 'W02 audit owner',
+  );
+  final row = await SqliteMigrationManager.database!.customSelect(
+    "SELECT id FROM cash_locations WHERE code = ? AND deleted_at = '' LIMIT 1",
+    variables: const <Variable<Object>>[
+      Variable<String>(_refundDrawerCode),
+    ],
+  ).getSingle();
+  final drawerId = row.read<String>('id');
+  await AccountingService.recordOpeningCashLocationBalance(
+    cashLocationId: drawerId,
+    amount: 100,
+    storeId: store.runtime.identity.storeId,
+    branchId: store.runtime.identity.branchId,
+    createdBy: 'W02 audit owner',
+    notes: 'Disposable W02 refund fixture',
+  );
+  await AccountingService.openCashDrawer(
+    authorization: store,
+    drawerNo: _refundDrawerCode,
+    openingBalance: 100,
+    cashLocationId: drawerId,
+    openedBy: 'W02 audit owner',
+    openedByUserId: store.security.activeUser!.id,
+    storeId: store.runtime.identity.storeId,
+    branchId: store.runtime.identity.branchId,
+    deviceId: store.sync.deviceId,
+  );
+}
 
 Future<AppStore> _readyStore() async {
   final store = await support.readyPhase5SqliteStore();
@@ -352,6 +393,7 @@ void main() {
 
   // AUD-T01C-W02-003, AUD-T01C-W02-014, AUD-T01C-W02-017,
   // AUD-T01C-W02-018, AUD-T01C-W02-021, AUD-T01C-W02-027,
+  // AUD-T01C-W02-051,
   // and AUD-T01C-W02-045.
   test('purchase management permission is enforced before draft persistence',
       () async {
@@ -515,6 +557,14 @@ void main() {
       ),
       throwsStateError,
     );
+    await expectLater(
+      store.commerce.refundPurchaseReturnCash(
+        purchaseReturnId: returnBeforeRestrictedLogin.id,
+        amount: 6,
+        idempotencyKey: 'audit-w02-denied-return-refund',
+      ),
+      throwsStateError,
+    );
     expect(await settlementEvidence(), financeBeforeDeniedSettlement);
     expect(await _rowCount('purchases', '1 = 1', const []), 4);
     expect(await store.inventory.totalStockFromSqlite(_productId), 3);
@@ -629,6 +679,65 @@ void main() {
     expect(afterReplay.items.single.quantity, 3);
     expect(afterReplay.items.single.unitCost, 7);
     expect(afterReplay.paidAmount, 5);
+  });
+
+  // AUD-T01C-W02-050.
+  test('concurrent draft editors cannot both commit the same version',
+      () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+
+    Future<Object> attemptEdit({
+      required String supplierId,
+      required String supplierName,
+      required double quantity,
+      required double unitCost,
+    }) async {
+      try {
+        return await store.commerce.updatePurchaseDraft(
+          purchaseId: draft.id,
+          expectedVersion: draft.version,
+          supplierId: supplierId,
+          supplierName: supplierName,
+          items: <PurchaseItem>[
+            PurchaseItem(
+              productId: _productId,
+              productName: 'W02 fixture product',
+              quantity: quantity,
+              unitCost: unitCost,
+            ),
+          ],
+        );
+      } catch (error) {
+        return error;
+      }
+    }
+
+    final outcomes = await Future.wait(<Future<Object>>[
+      attemptEdit(
+        supplierId: 'audit-w02-concurrent-a',
+        supplierName: 'Concurrent A',
+        quantity: 3,
+        unitCost: 7,
+      ),
+      attemptEdit(
+        supplierId: 'audit-w02-concurrent-b',
+        supplierName: 'Concurrent B',
+        quantity: 4,
+        unitCost: 8,
+      ),
+    ]);
+
+    expect(outcomes.whereType<Purchase>(), hasLength(1));
+    expect(outcomes.whereType<StateError>(), hasLength(1));
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(draft.id);
+    expect(persisted!.version, draft.version + 1);
+    expect(
+      <String>{'audit-w02-concurrent-a', 'audit-w02-concurrent-b'},
+      contains(persisted.supplierId),
+    );
+    expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
   // AUD-T01C-W02-012, AUD-T01C-W02-015, and AUD-T01C-W02-016.
@@ -818,7 +927,7 @@ void main() {
       cancellationJournalCount,
     );
     final events = await SqliteMigrationManager.database!.customSelect(
-      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ?",
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'return'",
       variables: <Variable<Object>>[Variable<String>(purchase.id)],
     ).get();
     expect(events.map((event) => event.read<String>('operation')),
@@ -1200,5 +1309,80 @@ void main() {
     expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
     expect(purchase.items.single.productName, 'W02 fixture product');
     expect(purchase.subtotal, 12);
+  });
+
+  // AUD-T01C-W02-052 through AUD-T01C-W02-054.
+  test('purchase return cash refund settles the supplier refund entitlement',
+      () async {
+    final store = await _readyStore();
+    await _openW02RefundDrawer(store);
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final returned = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: purchase.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: purchase.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
+      reason: 'W02 cash refund fixture',
+    );
+    expect(await store.commerce.refundablePurchaseReturnCashAmount(returned.id),
+        6);
+
+    final first = await store.commerce.refundPurchaseReturnCash(
+      purchaseReturnId: returned.id,
+      amount: 6,
+      idempotencyKey: 'audit-w02-return-refund',
+      date: DateTime.utc(2026, 7, 4),
+    );
+    final replay = await store.commerce.refundPurchaseReturnCash(
+      purchaseReturnId: returned.id,
+      amount: 6,
+      idempotencyKey: 'audit-w02-return-refund',
+      date: DateTime.utc(2026, 7, 4),
+    );
+
+    expect(first, 6);
+    expect(replay, 6);
+    final cashRows = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT amount, sync_status FROM cash_ledger_transactions
+      WHERE type = 'supplier_refund' AND direction = 'in'
+        AND reference_type = 'purchase_return_refund'
+        AND reference_id LIKE ? AND reversal_of_id = '' AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>('${returned.id}:%'),
+      ],
+    ).get();
+    expect(cashRows, hasLength(1));
+    expect(cashRows.single.read<double>('amount'), 6);
+    expect(cashRows.single.read<String>('sync_status'), 'pending');
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_type = 'purchase_return_refund' AND reference_id LIKE ? AND status = 'posted' AND deleted_at = ''",
+        <Object>['${returned.id}:%'],
+      ),
+      1,
+    );
   });
 }
