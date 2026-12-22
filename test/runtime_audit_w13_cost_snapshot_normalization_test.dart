@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -139,6 +140,11 @@ void main() {
       ),
       1,
     );
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    final reloadedCosts = await LocalDatabaseService.getProductCostsFromSqlite();
+    expect(reloadedCosts, isNotNull);
+    expect(reloadedCosts!.singleWhere((cost) => cost.productId == 'w13-cost-product').averageCost, 5);
   });
 
   // AUD-T01C-W13-AUX-073-FAILURE_ATOMICITY
