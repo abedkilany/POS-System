@@ -143,3 +143,6 @@
 - Latest known total structural claims across W01–W07: 480/863 (W01 114, W02 110, W03 96, W04 64, W05 58, W06 17, W07 21), before semantic non-acceptance. W08 remains unlaunched while worker slots are full.
 - W05 advanced to 65/83 (18 remaining) with unique claim IDs and exact literal test declarations. Added file-backed/fresh-AppStore reopen coverage for draft create/edit/delete, bulk posting, posted edit, cancellation, and credit settlement. All remain `NOT_RUN`.
 - Revised structural total across W01–W07 is 487/863 before semantic acceptance (W01 114, W02 110, W03 96, W04 64, W05 65, W06 17, W07 21).
+- W04 published snapshot-export contracts for cash location, shift, payment account, cash operations, transfer, reversal ledger and journal payloads. Delivery `36de518951051945b3986822d91be45d02fe2925`, test `b6872a4a2ed57f283e1fc5e50a19748403eb3c58`: 83/125, 42 remaining, exact partition, `NOT_RUN`.
+- W07 published real AppStore reporting/dashboard snapshot retry checks over purchase and sale fixtures. Delivery `7a4e350`, test `d0cf0ad0a4fb10b702338e205887bca1a2ce4cdb`: 23/91, 68 remaining, `NOT_RUN`.
+- Structural total across W01–W07 is now 508/863 before semantic acceptance (W01 114, W02 110, W03 96, W04 83, W05 65, W06 17, W07 23). W08 remains queued pending a free worker slot.
