@@ -19,9 +19,9 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 36 claims, 58 remaining |
-| W19 | 90 | Partial delivery accepted: 22 claims, 68 remaining |
-| W20 | 120 | Partial delivery accepted: 47 claims, 73 remaining |
+| W18 | 94 | Partial delivery accepted: 38 claims, 56 remaining |
+| W19 | 90 | Partial delivery accepted: 24 claims, 66 remaining |
+| W20 | 120 | Partial delivery accepted: 48 claims, 72 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -103,4 +103,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W20 added simultaneous activation of one locally approved client plus replay rejection. Exactly one Host transition and one `HOST_CHANGED` event are asserted through file reopen. Accepted SYS-020.concurrency/retry_idempotency. Claims now 31/120; 89 remain. Test commit `8b75706`; delivery commit `3eaa2f2`. This covers local state only; remote propagation is not claimed.
 - W20 added device A wipe-token rotation and deletion while preserving device B’s independent pending token/state, rejecting stale and cross-device tokens, and verifying persistence after reopen. Accepted SYS-025.physical_reads_writes/restart and SYS-026.invalid_boundary/physical_reads_writes. Claims now 35/120; 85 remain. Test commit `e3539c3`; delivery commit `8d5ebbf`. Coverage is local token/state only.
 
-Accepted partial delivery total: 231 exact pairs across all eight workers. M03 still has 532 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+- W18 added typed row reversal and restart checks after temporary edits; original values and SQLite integrity remain correct after reopen. Accepted SYS-011.reversal/restart. Test `3350f9b`; delivery `865e355`.
+- W19 added sync trace clearing behavior: trace lines are removed, unrelated Direct WebRTC diagnostics remain, and empty/repeated clears are safe. Accepted SYS-043.invalid_boundary/failure_atomicity. Test `f24c761`; delivery `7c457b5`.
+- W20 added a Client permission-denial path for a matching local Host approval; denial leaves the marker/outbox unchanged, then an authorized owner activates once and persists one Host transition after reopen. Accepted SYS-020.permissions. Test `8402464`; delivery `5d6c5f2`.
+
+Accepted partial delivery total: 236 exact pairs across all eight workers. M03 still has 527 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
