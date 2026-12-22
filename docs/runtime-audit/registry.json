@@ -28894,6 +28894,19 @@
       "sourceCommit": "f9efb0bf035fef044091a8625e258bfa91e6523f",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-WASTE-POST",
+      "path": "test/runtime_audit_inventory_waste_posting_test.dart",
+      "selector": "expired stock waste reduces inventory and posts exact expense value",
+      "functionIds": [
+        "INV-006"
+      ],
+      "riskIds": [],
+      "scope": "Behavioral isolated SQLite AppStore workflow creates ten units at $5, records three expired units as waste, and independently asserts seven remaining units, the persisted signed movement and reason/category, and exact $15 debit to inventory-expiry expense with $15 credit to merchandise inventory.",
+      "sourceCommit": "a9bda6a6abba0356c0da789e0364ecb921dd954c",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01a",

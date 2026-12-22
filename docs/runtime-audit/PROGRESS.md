@@ -366,3 +366,10 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Linked its existing exact signed variance and carrying-value assertions to INV-015 calculation. Planned behavioral rows are now 974; actionable REQUIRED gaps are 2,454.
 - No new scenario was created in this batch. Test status remains `NOT_RUN`; no test runner, analyzer, build, app, or Actions were run.
 - Next batch: INV transfer and waste/loss workflows.
+
+## 2026-12-22 — Inventory waste posting behavior
+
+- Added `AUD-INV-WASTE-POST`, a disposable SQLite AppStore scenario for a ten-unit, $5-cost product with three expired units recorded as waste.
+- Independent assertions cover seven remaining units, the persisted negative waste movement and classification, and balanced $15 inventory-expiry/merchandise journal lines. It is linked to INV-006 normal, calculation, physical read/write, and cross-module axes.
+- Planned behavioral rows are now 978; actionable REQUIRED gaps are 2,450. The scenario remains `NOT_RUN`; static validation only.
+- Next batch: warehouse transfer and remaining inventory lifecycle gaps.
