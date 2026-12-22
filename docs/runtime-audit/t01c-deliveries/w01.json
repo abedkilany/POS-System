@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "26f4508ec3b45c32c911b357bd0e6e6f1bf5465a",
+  "latestCommit": "7479f0a9ba91285dea86f016e9bd62de27c0eb03",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -953,6 +953,66 @@
       "fixtureSetup": "Fresh SQLite AppStore; coffee product with 10 received units at $4 cost/$10 sale price; empty permission set for restricted-session scenarios.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-SAL-008-0022-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0022 editing a sale return rebuilds quantity and ledger delta'",
+      "assertionEvidence": "The edited note returns two of the three sold units, stock becomes 9, and customer receivable is $10.",
+      "independentExpectedBehavior": "Three sold units less two returned leaves one payable unit at $10 and one physical unit out of initial 10.",
+      "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-008-0022-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0022 editing a sale return rebuilds quantity and ledger delta'",
+      "assertionEvidence": "An edit requesting four returns against a three-unit sale throws ArgumentError and leaves all captured business tables unchanged.",
+      "independentExpectedBehavior": "Return quantity may not exceed the original three sold units.",
+      "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-SAL-008-0022-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0022 editing a sale return rebuilds quantity and ledger delta'",
+      "assertionEvidence": "After the first edit advances the note version, retry using the old expected version throws StateError and snapshot is unchanged.",
+      "independentExpectedBehavior": "Stale edit retry cannot apply a second credit-note update.",
+      "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-008-0023-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0023 concurrent sale-return edits accept one note version'",
+      "assertionEvidence": "Two concurrent edits using the same note version produce exactly one winner and one version increment; final stock matches winning quantity.",
+      "independentExpectedBehavior": "Only one edit can consume the current credit-note version.",
+      "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W01-SAL-008-0024-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0024 failed sale-return edit rolls back before retry'",
+      "assertionEvidence": "Injected journal insertion abort leaves the business snapshot unchanged and stock 8; after removing the trigger, retry edits successfully and stock becomes 9.",
+      "independentExpectedBehavior": "A failed sale-return edit must roll back stock, note, and journal changes together.",
+      "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1023,26 +1083,6 @@
     {
       "functionId": "SAL-007",
       "axis": "sync"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SAL-008",
@@ -1268,8 +1308,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 40,
-  "remainingPairCount": 77,
+  "writtenPairCount": 45,
+  "remainingPairCount": 72,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
