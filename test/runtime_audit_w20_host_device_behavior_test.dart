@@ -266,6 +266,99 @@ void main() {
       expect(reloaded.runtime.identity.hostDeviceId, isEmpty);
     });
 
+    test('foreign approval cannot transfer this client identity or consume its approval marker',
+        () async {
+      // AUD-T01C-W20-005: activation ownership guard leaves local state intact.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final client = fixture.store;
+      final before = client.runtime.identity;
+      await LocalDatabaseService.setString(
+        'host_transfer_approved_device_v1',
+        'W20-OTHER-CLIENT',
+      );
+
+      await expectLater(
+        client.sync.activateApprovedHostTransfer(),
+        throwsA(isA<StateError>()),
+      );
+
+      expect(client.runtime.identity.deviceId, before.deviceId);
+      expect(client.runtime.identity.deviceRole, DeviceRole.client);
+      expect(client.runtime.identity.hostDeviceId, 'W20-HOST');
+      expect(client.sync.pendingChanges.where(
+        (change) => change.entityType == 'host_transfer' &&
+            change.operation == 'HOST_CHANGED',
+      ), isEmpty);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        'W20-OTHER-CLIENT',
+      );
+      final reopened = await fixture.reopen();
+      expect(reopened.runtime.identity.deviceId, before.deviceId);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      expect(reopened.runtime.identity.hostDeviceId, 'W20-HOST');
+    });
+
+    test('device lifecycle flags and wipe tokens remain isolated across owners and reopen',
+        () async {
+      // AUD-T01C-W20-006: per-device state transitions, retries, and durability.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+
+      await SyncDeviceAccessStore.suspend(' device-A ');
+      await SyncDeviceAccessStore.suspend('device-B');
+      await SyncDeviceAccessStore.markWipePending(
+        'device-A',
+        deviceToken: 'token-A',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        'device-B',
+        deviceToken: 'token-B',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        ' device-A ',
+        deviceToken: ' token-A ',
+      );
+
+      expect(SyncDeviceAccessStore.isSuspended('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isSuspended('device-B'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches('device-A', 'token-A'),
+        isTrue,
+      );
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches('device-A', 'token-B'),
+        isFalse,
+      );
+
+      await SyncDeviceAccessStore.markDeleted(
+        'device-A',
+        deviceToken: 'token-A',
+      );
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches('device-B', 'token-B'),
+        isTrue,
+      );
+
+      final reopened = await fixture.reopen();
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.deletedTokenMatches('device-A', 'token-A'),
+          isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches('device-B', 'token-B'),
+        isTrue,
+      );
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
