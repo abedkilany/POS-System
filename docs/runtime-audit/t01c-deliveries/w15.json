@@ -1,0 +1,756 @@
+{
+  "workerId": "W15",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "PENDING_TEST_COMMIT",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SET-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "physical_reads_writes"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SET-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W15-001",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-001",
+      "assertionEvidence": "rejects blank and over-60-character device names without replacing the prior identity name",
+      "independentExpectedBehavior": "The name stays equal to the known normalized value after each rejected write.",
+      "fixtureSetup": "phase5 SQLite AppStore; set a known non-empty name, then submit both invalid boundaries",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-002",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-002",
+      "assertionEvidence": "denies identity rename when the active session has no settings permission",
+      "independentExpectedBehavior": "The operation throws and the device name remains byte-for-byte the previous value.",
+      "fixtureSetup": "phase5 SQLite AppStore; reapply the active user as a permission-empty cashier",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-001",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-001",
+      "assertionEvidence": "repeating the same normalized device name is a no-op",
+      "independentExpectedBehavior": "The repeated update adds no second identity change.",
+      "fixtureSetup": "phase5 SQLite AppStore; count identity sync changes before and after a same-name update",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-001",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-001",
+      "assertionEvidence": "invalid name writes leave the previously saved identity intact",
+      "independentExpectedBehavior": "Both rejected writes preserve the prior name.",
+      "fixtureSetup": "phase5 SQLite AppStore; establish normalized device name, then issue blank/too-long values",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-001",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-001",
+      "assertionEvidence": "normalized device name survives reload after persistence",
+      "independentExpectedBehavior": "Reloaded identity returns the normalized name.",
+      "fixtureSetup": "phase5 SQLite AppStore; update name and call reloadAllAfterDatabaseChange",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W15-001",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-001",
+      "assertionEvidence": "successful device rename emits one app_identity sync change with the normalized payload",
+      "independentExpectedBehavior": "Exactly one change is added and its payload contains the normalized device name.",
+      "fixtureSetup": "phase5 SQLite AppStore with sync loaded; count changes before a distinct rename",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-005",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-005",
+      "assertionEvidence": "two concurrent negative-stock policy writes settle to a setting that survives reload",
+      "independentExpectedBehavior": "The profile value after reload equals the final in-memory value observed after both operations complete.",
+      "fixtureSetup": "phase5 SQLite AppStore; concurrently write false and true policy values, then reload",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-002",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-002",
+      "assertionEvidence": "unauthorized policy change leaves the profile policy unchanged",
+      "independentExpectedBehavior": "The rejected write leaves the original allowNegativeStock value unchanged.",
+      "fixtureSetup": "phase5 SQLite AppStore; switch session to a user with no granted permissions and attempt policy toggle",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-004",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-004",
+      "assertionEvidence": "policy changes persist and determine admission of later sales after store reload",
+      "independentExpectedBehavior": "After reload allow=true accepts a 2-unit sale and creates an independent 2-unit deficit; allow=false rejects next sale without increasing deficit.",
+      "fixtureSetup": "phase5 SQLite AppStore; set policy true, reload, sell beyond zero; then set false and try another sale",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W15-006",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006",
+      "assertionEvidence": "barcode feedback volume above its upper bound is clamped",
+      "independentExpectedBehavior": "Observed volume is 1.0.",
+      "fixtureSetup": "default barcode settings; copy with volume 1.5",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-006",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006",
+      "assertionEvidence": "barcode sound, vibration and volume settings round-trip through the preference store",
+      "independentExpectedBehavior": "Reloaded values match all three explicit inputs.",
+      "fixtureSetup": "save explicit sound=false, vibration=true, volume=0.37 then load from service",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-006",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006",
+      "assertionEvidence": "resetting shortcuts persists default key assignment for subsequent loads",
+      "independentExpectedBehavior": "Loaded search key is F2, the declared default.",
+      "fixtureSetup": "save changed search key F6, save defaults, then load settings",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SET-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "physical_reads_writes"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "functionId": "SET-009",
+      "evidence": "No behavioral test hook was found here for parallel same-device identity writes; concurrency semantics need a source-backed contract before claiming that axis."
+    },
+    {
+      "functionId": "SET-014",
+      "evidence": "The store-profile update records sync writes even when the boolean value is unchanged, so retry idempotency cannot be asserted as a no-op; failure-injection seam for persistence is not exposed by the inspected API."
+    },
+    {
+      "functionId": "SET-010/SET-011/SET-012/SET-015/SET-016/SET-017/SET-021",
+      "evidence": "These UI/device side-effect operations have no isolated behavior seam in this batch; preference persistence, role-denial and printer/sound/hardware effects remain unproven."
+    }
+  ],
+  "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
+  "execution": "NOT_RUN"
+}
