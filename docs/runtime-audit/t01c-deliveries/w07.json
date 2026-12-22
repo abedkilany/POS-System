@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0b083186ce1b0022d3eb8ea10195ec9c523b3a52",
+  "latestCommit": "715d47756d336dd1d0d10c0c44167c0556cb9133",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -831,6 +831,72 @@
       "independentExpectedBehavior": "A user without the accounting-view permission cannot access the accounting report printing.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-AUX079-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+      "assertionEvidence": "Creates a received purchase and paid-by-credit sale through AppStore; compares dashboard $20/$12 totals with the independently queried income statement net profit of $12.",
+      "independentExpectedBehavior": "Two units sold for $20 with $8 known cost produce $12 gross/net profit, consistent across dashboard and ledger report.",
+      "fixtureSetup": "Phase 5 SQLite AppStore, five purchased units at $4 and two sold units at $10; same sale date used for dashboard and income statement window.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-AUX079-PHYSICAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-PHYSICAL dashboard cache contains SQLite-backed totals",
+      "assertionEvidence": "Builds dashboard from persisted sale data, reloads serialized cache through loadCachedSummary, and asserts sales, profit, and invoice count.",
+      "independentExpectedBehavior": "Dashboard totals are durably cached with the values produced by the SQLite sales and cost records.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with a $20 sale, $8 cost, and one invoice; load persisted dashboard cache by store ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-AUX079-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-RESTART dashboard startup loader restores cached totals",
+      "assertionEvidence": "Builds cache through one service instance and uses a new DashboardSnapshotService instance to reload the persisted cache and verify totals.",
+      "independentExpectedBehavior": "A new service startup path restores persisted dashboard sales/profit totals for the same store.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with $20 sale and $12 margin; first service writes cache, second service loads by store ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-AUX083-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CROSS embedded report totals reconcile sales and purchasing",
+      "assertionEvidence": "Reads SQLite embedded report after a five-unit received purchase and two-unit sale; checks $20 sales, $20 purchases and $12 independently reconciled income statement result.",
+      "independentExpectedBehavior": "Persisted operational totals reflect purchase and sale documents while ledger profit is sales $20 minus known COGS $8.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; purchase five units at $4 and sell two at $10; report and accounting statement use same date window.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-AUX083-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-RETRY rebuilding a populated summary does not add totals twice",
+      "assertionEvidence": "Invokes the persisted report-summary builder twice and checks both results remain $20 sales and $20 purchases.",
+      "independentExpectedBehavior": "Re-reading/rebuilding an already populated daily summary must not double previously committed totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with five-unit purchase and two-unit sale on the test date.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-AUX083-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-ATOMIC failed cold rebuild restores previous persisted metrics",
+      "assertionEvidence": "Injects a daily_metrics insert failure during refresh and verifies the pre-existing metrics date, sales, and purchase amounts survive.",
+      "independentExpectedBehavior": "A failed embedded summary rebuild rolls back its delete and retains the last committed report read-model rows.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with existing sale/purchase daily totals; trigger aborts a refresh insertion transaction.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -976,14 +1042,6 @@
     },
     {
       "functionId": "AUX-079",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-079",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-079",
       "axis": "retry_idempotency"
     },
     {
@@ -993,10 +1051,6 @@
     {
       "functionId": "AUX-079",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-079",
-      "axis": "restart"
     },
     {
       "functionId": "AUX-083",
@@ -1012,19 +1066,7 @@
     },
     {
       "functionId": "AUX-083",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-083",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-083",
