@@ -96,7 +96,7 @@ void main() {
     expect(saved.logoMimeType, 'image/png');
   });
 
-  test('AUD-T01C-W14-SET-006-R-01 currency, defaults, and FX history persist',
+  test('AUD-T01C-W14-SET-006-R-01 AUD-T01C-W14-SET-007-R-01 AUD-T01C-W14-SET-022-R-01 currency, defaults, and FX history persist',
       () async {
     final store = await support.readyPhase5SqliteStore();
     final effectiveAt = DateTime.utc(2026, 6, 1);
@@ -426,5 +426,119 @@ void main() {
           isA ? initial.baseCurrency : initial.name);
     },
   );
+
+
+  test(
+    'AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.sync.ensureLoaded();
+      const branch = OrganizationBranch(
+        id: 'audit-w14-sync-all-branch', name: 'South Annex', code: 'S-02',
+        address: 'Hill Road', phone: '555-222');
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(
+          branches: const <OrganizationBranch>[branch],
+          legalName: 'W14 Sync Legal',
+          logoFileName: 'sync-logo.png',
+          logoMimeType: 'image/png',
+          logoDataBase64: 'c3luYy1sb2dv',
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'SYNC-I-',
+            quotePrefix: 'SYNC-Q-',
+            purchasePrefix: 'SYNC-P-',
+            deliveryNotePrefix: 'SYNC-D-',
+            returnPrefix: 'SYNC-R-',
+          ),
+          baseCurrency: 'USD',
+          defaultProductCurrency: 'USD',
+          defaultSaleInvoiceCurrency: 'LBP',
+          defaultSalePaymentCurrency: 'USD',
+        ),
+      );
+
+      final change = store.sync.changes.lastWhere(
+        (item) => item.entityType == 'store_profile' && item.entityId == 'store',
+      );
+      expect((change.payload['branches'] as List).single['code'], 'S-02');
+      expect(change.payload['legalName'], 'W14 Sync Legal');
+      expect(change.payload['logoFileName'], 'sync-logo.png');
+      expect(change.payload['logoDataBase64'], 'c3luYy1sb2dv');
+      expect((change.payload['documentNumbering'] as Map)['invoicePrefix'],
+          'SYNC-I-');
+      expect(change.payload['baseCurrency'], 'USD');
+      expect(change.payload['defaultSaleInvoiceCurrency'], 'LBP');
+      expect(change.payload['defaultSalePaymentCurrency'], 'USD');
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final initial = store.runtime.profile;
+      const branch = OrganizationBranch(
+        id: 'audit-w14-concurrent-branch', name: 'East', code: 'E-02',
+        address: 'East Road', phone: '555-222');
+      final profileA = initial.copyWith(
+        country: 'W14 winner A',
+        legalName: 'Concurrent Legal A',
+        logoFileName: 'concurrent-a.png',
+        branches: const <OrganizationBranch>[branch],
+        exchangeRates: <CurrencyExchangeRate>[
+          CurrencyExchangeRate(
+            id: 'audit-w14-concurrent-fx', fromCurrency: 'USD',
+            toCurrency: 'LBP', rate: 92000,
+            effectiveAt: DateTime.utc(2026, 1, 1)),
+        ],
+        documentNumbering: const DocumentNumberingSettings(
+          invoicePrefix: 'CON-A-',
+        ),
+        defaultSaleInvoiceCurrency: 'LBP',
+      );
+      final profileB = initial.copyWith(country: 'W14 winner B');
+
+      await Future.wait<void>(<Future<void>>[
+        store.runtime.updateStoreProfile(profileA),
+        store.runtime.updateStoreProfile(profileB),
+      ]);
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      final saved = store.runtime.profile;
+      if (saved.country == 'W14 winner A') {
+        expect(saved.legalName, 'Concurrent Legal A');
+        expect(saved.logoFileName, 'concurrent-a.png');
+        expect(saved.branches.single.id, 'audit-w14-concurrent-branch');
+        expect(saved.exchangeRateForDate('USD', 'LBP',
+            effectiveAt: DateTime.utc(2026, 1, 2))?.rate, 92000);
+        expect(saved.documentNumbering.invoicePrefix, 'CON-A-');
+        expect(saved.defaultSaleInvoiceCurrency, 'LBP');
+      } else {
+        expect(saved.country, 'W14 winner B');
+        expect(saved.legalName, initial.legalName);
+        expect(saved.logoFileName, initial.logoFileName);
+        expect(saved.branches, initial.branches);
+        expect(saved.exchangeRates, initial.exchangeRates);
+        expect(saved.documentNumbering.invoicePrefix,
+            initial.documentNumbering.invoicePrefix);
+        expect(saved.defaultSaleInvoiceCurrency,
+            initial.defaultSaleInvoiceCurrency);
+      }
+    },
+  );
+
+  test('AUD-T01C-W14-SET-001-R-01 store identity is stable after reload',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final storeId = store.runtime.identity.storeId;
+    final deviceId = store.runtime.identity.deviceId;
+    expect(storeId, isNotEmpty);
+    expect(deviceId, isNotEmpty);
+
+    await store.runtime.reloadAllAfterDatabaseChange();
+
+    expect(store.runtime.identity.storeId, storeId);
+    expect(store.runtime.identity.deviceId, deviceId);
+  });
 
 }
