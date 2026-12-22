@@ -2181,3 +2181,31 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0053 stale inactive quick product cannot enter cart',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    final product = store.catalog.productById(_productId)!;
+    await store.catalog.addOrUpdateProduct(product.copyWith(isActive: false));
+    await LocalDatabaseService.setString(
+      'sale_quick_product_pages_v1',
+      '[{"name":"W01 stale","slots":[{"productId":"w01-coffee","shortName":"W01 stale"}]}]',
+    );
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text('W01 stale'), findsNothing);
+    expect(find.textContaining('items: 0'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Coffee'), findsNothing);
+    expect(find.text('W01 stale'), findsNothing);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    expect(tester.takeException(), isNull);
+  });
