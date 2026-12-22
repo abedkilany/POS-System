@@ -233,16 +233,31 @@ void main() {
           address: '',
         ),
       );
-      final backup = await store.recovery.exportBackupJson();
+      final exported = jsonDecode(await store.recovery.exportBackupJson())
+          as Map<String, dynamic>;
+      final identityBeforeImport = store.runtime.identity;
+      exported['storeId'] = 'ST-FOREIGN01';
+      exported['branchId'] = 'BR-FOREIGN01';
+      expect(exported['appIdentity'], isA<Map>());
+      final foreignIdentity =
+          Map<String, dynamic>.from(exported['appIdentity'] as Map)
+            ..['storeId'] = 'ST-FOREIGN01'
+            ..['branchId'] = 'BR-FOREIGN01'
+            ..['deviceId'] = 'W24-FOREIGN-DEVICE';
+      exported['appIdentity'] = foreignIdentity;
+      final backup = jsonEncode(exported);
       await store.catalog.addOrUpdateProduct(_w24Product(name: 'Live value'));
       await _authorize(store, SensitiveAction.backupRestore);
 
       await store.recovery.importBackupJson(
         backup,
-        selectedSectionIds: <String>{'products'},
+        selectedSectionIds: <String>{'products', 'appIdentity'},
       );
 
       expect(store.catalog.products.single.name, 'Backup value');
+      expect(store.runtime.identity.storeId, identityBeforeImport.storeId);
+      expect(store.runtime.identity.branchId, identityBeforeImport.branchId);
+      expect(store.runtime.identity.deviceId, identityBeforeImport.deviceId);
       expect(
         store.commerce.customers
             .singleWhere((customer) => customer.id == 'w24-customer')
@@ -251,6 +266,9 @@ void main() {
       );
       final reopened = await fixture.reopen();
       expect(reopened.catalog.products.single.name, 'Backup value');
+      expect(reopened.runtime.identity.storeId, identityBeforeImport.storeId);
+      expect(reopened.runtime.identity.branchId, identityBeforeImport.branchId);
+      expect(reopened.runtime.identity.deviceId, identityBeforeImport.deviceId);
       expect(
         reopened.commerce.customers
             .singleWhere((customer) => customer.id == 'w24-customer')
