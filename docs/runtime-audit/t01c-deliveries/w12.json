@@ -1,0 +1,1194 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W12",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "f04d6ae",
+  "exactAssignedPairs": [
+    {
+      "functionId": "INV-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "INV-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV012-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+      "assertionEvidence": "A denied session create throws and leaves zero active count rows for the warehouse.",
+      "independentExpectedBehavior": "A user without count-management permission cannot create a count session.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV012-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+      "assertionEvidence": "The denied create is followed by a direct active-row count of zero; the later permitted create persists its session.",
+      "independentExpectedBehavior": "A rejected create must not leave a durable count row.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV013-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "Negative counted quantity and an absent product both throw, and SQLite still shows the target line uncounted.",
+      "independentExpectedBehavior": "Count quantity must be nonnegative and the product must belong to the session.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV013-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "An empty-permission user is denied the line update; a fresh store read shows the line is still uncounted.",
+      "independentExpectedBehavior": "A user without count permission cannot mutate the line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "The test reads the persisted count payload after invalid and denied writes and checks the target counted state.",
+      "independentExpectedBehavior": "Only a valid permitted write may change the persisted count line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV014-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "After reset, a BusinessSqliteStore read returns the line with null counted quantity.",
+      "independentExpectedBehavior": "Reset must clear the durable counted value.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV014-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "Two reset requests complete and leave the line uncounted with null counted quantity.",
+      "independentExpectedBehavior": "Repeating a reset is harmless.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV014-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "Concurrent reset requests both finish and the persisted line is uncounted.",
+      "independentExpectedBehavior": "Concurrent duplicate resets converge on the reset state.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV014-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "The reset session remains open and has a fully cleared line.",
+      "independentExpectedBehavior": "A reset must leave the count session internally consistent.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV018-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "Four units leave the source and arrive at the destination; the incoming batch trace contains this transfer order reference.",
+      "independentExpectedBehavior": "The transfer order, balances, movements, and trace must identify the same four units and order.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV018-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "The order is pending sync and the movement group has persisted transfer-in and transfer-out records.",
+      "independentExpectedBehavior": "A created warehouse transfer remains represented in the pending sync state with paired stock records.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV018-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-008 transfer order validates permissions and unique lines",
+      "assertionEvidence": "A no-permission user is denied order creation; source and destination quantities remain unchanged.",
+      "independentExpectedBehavior": "Transfer-order creation requires warehouse-management permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV016-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "Reversing an open unapproved count throws and does not create reversal movements.",
+      "independentExpectedBehavior": "Only an approved count can be reversed.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV016-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "A user without count permission is denied reversal and stock remains at the approved quantity.",
+      "independentExpectedBehavior": "Count reversal requires count-management permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV016-CALCULATION",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "Reversal restores the balance from five to the explicitly recorded pre-count quantity of eight.",
+      "independentExpectedBehavior": "Reversal must restore the prior quantity of eight.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV016-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The second reversal call leaves exactly one reversal movement.",
+      "independentExpectedBehavior": "Repeating reversal must not apply the quantity twice.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV016-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The denied reversal leaves balance five and creates no reversal movement.",
+      "independentExpectedBehavior": "A rejected reversal must not partially restore stock.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV016-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The persisted event log contains count-session sync events after successful reversal.",
+      "independentExpectedBehavior": "The reversal state change must be represented in the durable sync event log.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W12-INV020-NORMAL",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The accepted edit increments the order version and replaces its quantity with five.",
+      "independentExpectedBehavior": "A valid edit stores a five-unit transfer.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV020-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "An edit containing zero quantity throws ArgumentError.",
+      "independentExpectedBehavior": "A transfer edit cannot contain a zero-quantity line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV020-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "A no-permission user is denied editing and balances remain seven and five.",
+      "independentExpectedBehavior": "A denied transfer edit cannot change the order or stock.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV020-CALCULATION",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Twelve source units with a revised five-unit dispatch yield source seven and destination five.",
+      "independentExpectedBehavior": "The revised balances are 12 minus 5 and 5.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV020-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "A direct SQLite read returns the updated transfer row and version.",
+      "independentExpectedBehavior": "The edit must update the persisted transfer, not only memory.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV020-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The order line and source/destination balances agree on five transferred units.",
+      "independentExpectedBehavior": "Transfer document edits and inventory movements must stay consistent.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV020-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Retrying with the previous version is rejected and leaves the accepted edit intact.",
+      "independentExpectedBehavior": "A stale retry cannot apply the transfer edit twice.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV020-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Invalid and denied edits leave the accepted version and both stock balances intact.",
+      "independentExpectedBehavior": "A failed edit must roll back document and inventory changes together.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV020-REVERSAL",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The prior transfer movement group has persisted reversal rows before the replacement version.",
+      "independentExpectedBehavior": "Editing a posted transfer reverses the prior operational effect.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV020-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Exactly one posted_edit sync event is persisted for the edited order id.",
+      "independentExpectedBehavior": "A committed transfer edit produces a durable sync event.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV020-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-011 transfer edit optimistic race accepts one version only",
+      "assertionEvidence": "Two edits using the same version produce one success, one failure, and a single version increment.",
+      "independentExpectedBehavior": "Only one edit may commit against the same order version.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV020-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-011 transfer edit optimistic race accepts one version only",
+      "assertionEvidence": "A newly initialized AppStore reloads the edited version and the winner quantity from SQLite.",
+      "independentExpectedBehavior": "A committed transfer revision survives AppStore recreation.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "INV-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
