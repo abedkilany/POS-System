@@ -78,6 +78,47 @@ void main() {
       expect(store.security.activeUser, isNull);
     });
 
+    test('AUD-T01C-W16-SEC-002 concurrent and repeated logins keep one account', () async {
+      // AUD-T01C-W16-SEC-002-RETRY: repeated successful sign-in retains one user identity.
+      // AUD-T01C-W16-SEC-002-CONCURRENCY: competing successful logins target one account.
+      await store.security.logout();
+      expect(await store.security.login('owner', 'OwnerPass123', remember: true), isTrue);
+      expect(await store.security.login(' OWNER ', 'OwnerPass123', remember: true), isTrue);
+      await store.security.logout();
+      final outcomes = await Future.wait([
+        store.security.login('owner', 'OwnerPass123', remember: true),
+        store.security.login(' OWNER ', 'OwnerPass123', remember: true),
+      ]);
+      expect(outcomes, everyElement(isTrue));
+      expect(store.security.users.where((item) => item.username == 'owner'), hasLength(1));
+      expect((await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!)).where((item) => item.username == 'owner'), hasLength(1));
+    });
+
+    test('AUD-T01C-W16-SEC-002 failed durable login save does not leave a session', () async {
+      // AUD-T01C-W16-SEC-002-FAILURE: SQLite user-write abort must fail closed.
+      await store.security.logout();
+      final owner = store.security.storeOwnerUser!;
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_login_write
+        BEFORE INSERT ON app_users
+        WHEN NEW.id = '${owner.id}'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 login persistence failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.login('owner', 'OwnerPass123', remember: true),
+          throwsA(anything),
+        );
+        expect(store.security.activeUser, isNull);
+        expect((await BusinessSqliteStore.readUsers(database)).singleWhere((item) => item.id == owner.id).lastLoginAt, owner.lastLoginAt);
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w16_reject_login_write');
+      }
+    });
+
     test('AUD-T01C-W16-SEC-003 logout clears active session', () async {
       // AUD-T01C-W16-SEC-003-CROSS: local auth and security account remain consistent.
       // AUD-T01C-W16-SEC-003-RETRY: a repeated logout is harmless before new login.
