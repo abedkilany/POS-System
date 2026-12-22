@@ -1175,7 +1175,8 @@ void main() {
   });
 
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
-  // AUD-T01C-W02-023, AUD-T01C-W02-030, and AUD-T01C-W02-049.
+  // AUD-T01C-W02-023, AUD-T01C-W02-030, AUD-T01C-W02-049,
+  // and AUD-T01C-W02-063.
   test('editing a posted purchase return reposts its changed quantity',
       () async {
     final store = await _readyStore();
@@ -1270,6 +1271,11 @@ void main() {
     expect(returnAfterRejectedEdit!.items.single.quantity, 3);
     expect(returnAfterRejectedEdit.subtotal, 18);
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final returnEditEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS total FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'edit_return'",
+      variables: <Variable<Object>>[Variable<String>(edited.id)],
+    ).getSingle();
+    expect(returnEditEvents.read<int>('total'), 1);
     expect(
       await store.security.authorizeSensitiveAction(
         action: SensitiveAction.purchaseReverse,
