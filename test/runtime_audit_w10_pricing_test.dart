@@ -239,10 +239,8 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
   });
 
-  // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012/023/024 cover
-  // override and supplier price permissions; AUD-T01C-W10-PRICE-036 covers denied bulk adjustment.
-  // cover denied override, supplier
-  // price update, and supplier price removal actions.
+  // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012 covers override;
+  // AUD-T01C-W10-PRICE-023 and AUD-T01C-W10-PRICE-024 cover supplier edit/delete; AUD-T01C-W10-PRICE-036 covers bulk denial.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -393,7 +391,7 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-007 covers concurrent list writes; AUD-T01C-W10-PRICE-017 covers unit writes;
-  // AUD-T01C-W10-PRICE-008/018/040 cover fresh-store list, unit, and bulk persistence.
+  // AUD-T01C-W10-PRICE-008, AUD-T01C-W10-PRICE-018, and AUD-T01C-W10-PRICE-040 cover fresh-store list, unit, and bulk persistence.
   test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
