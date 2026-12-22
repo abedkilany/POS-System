@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c37ba07",
+  "latestCommit": "eb7448a",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -714,12 +714,12 @@
     {
       "functionId": "SET-019",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W15-052",
+      "caseId": "AUD-T01C-W15-068",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
-      "assertionEvidence": "settings-view-only user can persist local shortcut defaults without settings.manage",
-      "independentExpectedBehavior": "shortcut defaults save and load under view-only permissions",
-      "fixtureSetup": "permission-restricted session saves changed and default shortcut settings.",
+      "testDeclaration": "AUD-T01C-W15-014 keyboard shortcut UI rejects a duplicate key and restores defaults",
+      "assertionEvidence": "a settings.view-only cashier can invoke Restore defaults from the shortcut settings card",
+      "independentExpectedBehavior": "reset returns the searchProduct shortcut to F2 without settings.manage",
+      "fixtureSetup": "pump SettingsPage as cashier with settings.view only; navigate to Keyboard shortcuts and activate Restore defaults",
       "relatedRiskIds": []
     },
     {
@@ -831,6 +831,50 @@
       "independentExpectedBehavior": "the test action is reachable with settings.view even without cashBoxManage",
       "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W15-066",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-014 keyboard shortcut UI rejects a duplicate key and restores defaults",
+      "assertionEvidence": "selecting F1 for Search product is rejected because F1 is already assigned to Focus barcode; the saved Search product key remains F2",
+      "independentExpectedBehavior": "one physical key cannot activate two sale actions, and rejected reassignment leaves the original F2 mapping",
+      "fixtureSetup": "settings.view-only cashier, default shortcut bindings, SettingsPage keyboard-shortcut dropdown; select a key already owned by another action",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-067",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-014 keyboard shortcut UI rejects a duplicate key and restores defaults",
+      "assertionEvidence": "view-only cashier can reach shortcut controls and can activate the restore-defaults control",
+      "independentExpectedBehavior": "personal keyboard shortcut preferences are accessible to a settings.view user without settings.manage",
+      "fixtureSetup": "pump SettingsPage using active session with settings.view and no settings.manage permission",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-069",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-015 shortcut edit and reset change the sales search key",
+      "assertionEvidence": "saving F6 for Search product makes F6 open the sale product search field in SalesPage",
+      "independentExpectedBehavior": "the sale workflow consumes the saved keyboard shortcut from local preference storage",
+      "fixtureSetup": "save custom searchProduct binding, mount SalesPage, send matching key event, observe the uniquely labeled sale search TextField",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-070",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-015 shortcut edit and reset change the sales search key",
+      "assertionEvidence": "after restoring defaults in SettingsPage, F2 opens the sale product search field in SalesPage",
+      "independentExpectedBehavior": "the reset default is consumed by the sales workflow after settings update",
+      "fixtureSetup": "restore defaults from shortcut settings, then mount SalesPage and send F2; observe sale search field",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -880,19 +924,7 @@
     },
     {
       "functionId": "SET-013",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-013",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-013",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-013",
-      "axis": "permissions"
     },
     {
       "functionId": "SET-013",
@@ -949,10 +981,6 @@
     {
       "functionId": "SET-018",
       "axis": "restart"
-    },
-    {
-      "functionId": "SET-019",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-019",
