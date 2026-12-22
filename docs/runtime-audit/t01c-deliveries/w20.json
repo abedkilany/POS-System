@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "924bc12efb6db18e180ec605721f598ef12ba4ec",
+  "latestCommit": "8b757068509441ff0dca7d0b5cf7e5de8704ca65",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -866,6 +866,34 @@
       "independentExpectedBehavior": "A rejected non-owner approval attempt leaves the client identity unchanged across app-store reinitialization.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W20-009",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "concurrent Host-transfer activation and replay produce one local role change",
+      "assertionEvidence": [
+        "Two simultaneous calls with the same approved target yield exactly one successful activation, one Host identity and one HOST_CHANGED sync change.",
+        "The device ID and cleared prior Host pointer match the expected post-transfer identity."
+      ],
+      "independentExpectedBehavior": "Concurrent activation attempts for one approved client must not create multiple local Host transitions.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W20-009",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "concurrent Host-transfer activation and replay produce one local role change",
+      "assertionEvidence": [
+        "A replay after activation is rejected and does not increase the sync-change count or HOST_CHANGED count.",
+        "The Host role, device ID, Host pointer and single HOST_CHANGED event survive file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Replaying a consumed host-transfer activation must not repeat its local role-change side effects.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -900,14 +928,6 @@
     {
       "functionId": "SYS-020",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-023",
@@ -1243,6 +1263,7 @@
     "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
+    "Concurrent activation coverage exercises only the local approved-transfer state transition; no peer propagation or external service acceptance is asserted.",
     "Device access tests cover local per-device lifecycle state and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
