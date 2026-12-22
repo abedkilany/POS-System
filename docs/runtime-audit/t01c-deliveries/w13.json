@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W13",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "2c47f4ed7567e701f433059efbcb18f44ae3cde2",
+  "exactAssignedPairs": [
+    {
+      "functionId": "MFG-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "MFG-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-001-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Queries exactly one durable bill_of_materials create event for the recipe ID.",
+      "independentExpectedBehavior": "A successful BOM create emits one durable create event for that exact ID.",
+      "fixtureSetup": "Admin session; seeded products and created BOM.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-MFG-004-NORMAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Asserts current catalog component name and a 10.5 USD unit estimate.",
+      "independentExpectedBehavior": "Three inputs at 7 USD each cost 21 USD; two outputs carry 10.5 USD each.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with raw material at 7 USD, a finished good, and a two-output recipe using three raw units.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-004-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Zero-output snapshot estimate is asserted as zero.",
+      "independentExpectedBehavior": "Zero finished units have zero per-unit cost.",
+      "fixtureSetup": "Valid recipe copied with output quantity 0.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-004-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Read-only session obtains the same cost estimate.",
+      "independentExpectedBehavior": "A cost estimate is a read and does not require manufacturing write permission.",
+      "fixtureSetup": "Persisted recipe and empty-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-004-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Persisted BOM row count before and after estimate remains unchanged.",
+      "independentExpectedBehavior": "Estimation reads costing information without creating/changing BOM rows.",
+      "fixtureSetup": "One saved BOM; one estimate call.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-004-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Incoming stale component values are resolved from the catalog row.",
+      "independentExpectedBehavior": "Recipe cost uses the current product name and reference cost from catalog.",
+      "fixtureSetup": "Catalog component cost 7; incoming line has deliberately wrong metadata.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied create throws before persisted row appears.",
+      "independentExpectedBehavior": "A no-permission user cannot create a BOM.",
+      "fixtureSetup": "Seeded products and read-only user.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied update throws and the old BOM snapshot remains.",
+      "independentExpectedBehavior": "A no-permission user cannot edit a BOM.",
+      "fixtureSetup": "Persisted BOM; empty-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Zero output and zero component quantities throw; previous BOM JSON stays equal.",
+      "independentExpectedBehavior": "Invalid non-positive recipe quantities do not change saved recipe data.",
+      "fixtureSetup": "Persisted recipe with positive output/component quantities.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied delete throws while deleted_at is empty.",
+      "independentExpectedBehavior": "A no-permission user cannot delete a BOM.",
+      "fixtureSetup": "Persisted BOM; empty-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "two concurrent recipe writes persist separately and recalculate components from products",
+      "assertionEvidence": "Two simultaneous create calls retain distinct IDs and both SQLite rows.",
+      "independentExpectedBehavior": "Concurrent independent recipe creates preserve both requested records.",
+      "fixtureSetup": "Two different recipe names and component records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-002-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Edited component cost is 4; five units cost 20 and four outputs cost 5 each.",
+      "independentExpectedBehavior": "The revised recipe costs 5 USD per output unit from five inputs at 4 USD.",
+      "fixtureSetup": "Alternate raw product cost 4; recipe component quantity 5/output quantity 4.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-002-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Exactly one BOM update event is read after edit.",
+      "independentExpectedBehavior": "A committed recipe edit emits one update event.",
+      "fixtureSetup": "One existing BOM with valid component replacement.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent recipe edits preserve both independent component snapshots",
+      "assertionEvidence": "Two simultaneous edits preserve both BOM IDs and distinct component rows.",
+      "independentExpectedBehavior": "Concurrent edits of independent recipes retain each distinct component snapshot.",
+      "fixtureSetup": "Two existing recipes; each updated with a different catalog component.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "a recipe line write failure rolls back both the recipe and its prior component rows",
+      "assertionEvidence": "Trigger-aborted component insert leaves original BOM JSON and original component row.",
+      "independentExpectedBehavior": "A failed component write leaves the recipe unchanged.",
+      "fixtureSetup": "Temporary SQLite trigger rejects replacement component write.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Concurrent deletes plus replay produce one tombstone and one event.",
+      "independentExpectedBehavior": "Replayed recipe deletion does not add another tombstone or event.",
+      "fixtureSetup": "One persisted recipe and repeated delete calls.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Two simultaneous deletes end with one durable tombstone/event.",
+      "independentExpectedBehavior": "Concurrent delete requests resolve to one durable outcome.",
+      "fixtureSetup": "One recipe; simultaneous duplicate delete requests.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-003-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Queries one bill_of_materials delete event for the recipe ID.",
+      "independentExpectedBehavior": "Recipe deletion emits one durable sync event.",
+      "fixtureSetup": "One saved recipe, deletion repeated.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-005-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Quantity zero throws before a manufacturing order is persisted.",
+      "independentExpectedBehavior": "A manufacturing order cannot start with zero output quantity.",
+      "fixtureSetup": "Valid BOM/warehouses; zero quantity request.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-005-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Read-only user is denied; Admin starts valid order.",
+      "independentExpectedBehavior": "Starting an order requires manufacturing management permission.",
+      "fixtureSetup": "BOM and warehouses; viewer session then Admin session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-005-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Exactly one manufacturing_order create event is present.",
+      "independentExpectedBehavior": "A committed order start emits a single create event.",
+      "fixtureSetup": "Valid start request with both warehouses.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-006-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Quantity zero throws and original open order remains quantity 2.",
+      "independentExpectedBehavior": "An open order cannot be edited to non-positive quantity.",
+      "fixtureSetup": "Open order at quantity 2; edit quantity 0.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-006-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Viewer update throws before changing order.",
+      "independentExpectedBehavior": "Editing an order requires manufacturing management permission.",
+      "fixtureSetup": "Open staged order and empty-permission user.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-006-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "SQLite row contains updated BOM ID, quantity, and notes.",
+      "independentExpectedBehavior": "A successful open-order edit persists its revised fields.",
+      "fixtureSetup": "Existing staged order updated to second BOM and quantity 5.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-006-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Order is changed to a distinct valid BOM and test asserts its BOM ID.",
+      "independentExpectedBehavior": "An open order can be associated with a different valid recipe.",
+      "fixtureSetup": "Two BOMs for the same output product; order switches to second BOM.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-006-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "One update sync event is queried for the order.",
+      "independentExpectedBehavior": "A committed order edit emits one durable update event.",
+      "fixtureSetup": "One successful staged-order edit.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-006-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "a rejected open-order update preserves both the cached and durable order",
+      "assertionEvidence": "Injected update abort is followed by cached and persisted quantity assertions at 2.",
+      "independentExpectedBehavior": "A failed authoritative order write should preserve cached and durable values.",
+      "fixtureSetup": "Open order and trigger rejecting quantity 7 update; execution NOT_RUN.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-007-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Viewer delete is rejected before the open order is tombstoned.",
+      "independentExpectedBehavior": "Order deletion requires manufacturing management permission.",
+      "fixtureSetup": "Open order and no-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-007-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Repeated deletes leave a single tombstone and delete event.",
+      "independentExpectedBehavior": "Replaying open-order deletion is idempotent.",
+      "fixtureSetup": "Open order; concurrent requests and one replay.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Concurrent duplicate deletes are checked for exactly one event.",
+      "independentExpectedBehavior": "Concurrent deletes cannot duplicate a tombstone or delete event.",
+      "fixtureSetup": "One open order and two simultaneous delete calls.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-007-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Trigger-aborted tombstone upsert leaves the order active; retry succeeds after trigger removal.",
+      "independentExpectedBehavior": "A failed delete preserves the order and allows later retry.",
+      "fixtureSetup": "Open order and temporary aborting SQLite trigger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-007-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "One delete event is counted; posted order still has empty deleted_at.",
+      "independentExpectedBehavior": "Open-order deletion syncs once; completed order remains retained.",
+      "fixtureSetup": "One open order and one completed order.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-008-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "No-permission finish throws; authorized completion then succeeds.",
+      "independentExpectedBehavior": "Order completion requires manufacturing management permission.",
+      "fixtureSetup": "Open order; viewer then Admin session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "Whitespace-only reversal reason is rejected.",
+      "independentExpectedBehavior": "A reversal request requires a nonblank reason.",
+      "fixtureSetup": "Completed order and blank reason.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-010-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "Read-only user reversal throws before Admin reversal.",
+      "independentExpectedBehavior": "Reversal requires manufacturing management permission.",
+      "fixtureSetup": "Completed order; empty-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-010-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "Two same-order reversal calls run concurrently; query checks exactly two reversal movements.",
+      "independentExpectedBehavior": "Concurrent reversal calls cannot double-restore raw or output quantities.",
+      "fixtureSetup": "Completed order with two original movements.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "AUX-073",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "permissions"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "status": "UNVERIFIED",
+      "functionId": "MFG-006",
+      "description": "A temporary SQLite abort during updateManufacturingOrder may leave the cached order changed because the method mutates its in-memory order before the durable transaction; authored atomicity test is unexecuted."
+    }
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
