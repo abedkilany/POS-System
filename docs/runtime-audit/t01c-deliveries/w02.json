@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "72e623d8cbe82a7e9ddf8dfad41e8d7fafc8f4e1",
+  "latestCommit": "404573aad5ae6290a6406fb9c517b55942214b00",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -490,7 +490,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "draft edit uses version compare and persists replacement line values",
       "assertionEvidence": "Three units at 7 each yield subtotal 21 and paid amount 5 in the returned purchase and durable SQL row.",
-      "independentExpectedBehavior": "Line extension is independently calculated as 3\u00d77=21; entered payment remains 5.",
+      "independentExpectedBehavior": "Line extension is independently calculated as 3×7=21; entered payment remains 5.",
       "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
       "relatedRiskIds": []
     },
@@ -655,7 +655,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "editing a posted purchase return reposts its changed quantity",
       "assertionEvidence": "Three returned units at unit cost 6 have subtotal 18.",
-      "independentExpectedBehavior": "Return subtotal is independently 3\u00d76=18.",
+      "independentExpectedBehavior": "Return subtotal is independently 3×6=18.",
       "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
       "relatedRiskIds": []
     },
@@ -820,7 +820,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase dialog adds edits and removes draft lines",
       "assertionEvidence": "Two units at cost 6 persist with a total of 12.",
-      "independentExpectedBehavior": "Line total is independently 2\u00d76=12.",
+      "independentExpectedBehavior": "Line total is independently 2×6=12.",
       "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
       "relatedRiskIds": []
     },
@@ -853,7 +853,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase dialog adds edits and removes draft lines",
       "assertionEvidence": "Three units at cost 7 display an independently expected line total of 21.",
-      "independentExpectedBehavior": "Edited line total is independently 3\u00d77=21.",
+      "independentExpectedBehavior": "Edited line total is independently 3×7=21.",
       "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
       "relatedRiskIds": []
     },
@@ -941,7 +941,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "full purchase return reverses payable, stock, and replay once",
       "assertionEvidence": "For two received units at 6 each, the supplier purchaseReturn transaction posts debit 12 and credit 0.",
-      "independentExpectedBehavior": "The full purchase return reverses the $12 payable for an independently known 2\u00d76 purchase.",
+      "independentExpectedBehavior": "The full purchase return reverses the $12 payable for an independently known 2×6 purchase.",
       "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
       "relatedRiskIds": []
     },
@@ -1007,7 +1007,7 @@
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
       "assertionEvidence": "Two units at cost 6 create one supplier cancel debit of 12 and credit 0.",
-      "independentExpectedBehavior": "Cancellation supplier-ledger adjustment is independently 2\u00d76=12.",
+      "independentExpectedBehavior": "Cancellation supplier-ledger adjustment is independently 2×6=12.",
       "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
       "relatedRiskIds": []
     },
@@ -1042,6 +1042,28 @@
       "assertionEvidence": "SQLite sync_events contains a purchase/payment_cache_update event after settlement replay.",
       "independentExpectedBehavior": "Settled purchase cache changes are recorded for synchronization.",
       "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-059",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "A logged-in purchase-view-only user opens the purchase detail and has no print invoice action.",
+      "independentExpectedBehavior": "Purchase viewing alone does not grant invoice printing.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-060",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The same view-only user has no duplicate action and the durable purchase count remains one.",
+      "independentExpectedBehavior": "Purchase viewing alone does not grant permission to duplicate a purchase into a new draft.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
       "relatedRiskIds": []
     }
   ],
@@ -1148,10 +1170,6 @@
     },
     {
       "functionId": "PUR-014",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-014",
       "axis": "calculation"
     },
     {
@@ -1249,10 +1267,6 @@
     {
       "functionId": "PUR-019",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-019",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-019",
