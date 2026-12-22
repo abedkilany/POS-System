@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -16,6 +17,94 @@ import 'package:ventio/features/assistant/assistant_provider_settings_service.da
 
 const MethodChannel _secureStorageChannel =
     MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+
+class _SqlitePreferencesStore extends SharedPreferencesStorePlatform {
+  _SqlitePreferencesStore(this._database);
+
+  final VentioDriftDatabase _database;
+  static const String _table = 'w21_shared_preferences_fixture';
+
+  static Future<_SqlitePreferencesStore> attach(
+    VentioDriftDatabase database,
+  ) async {
+    await database.customStatement('''
+      CREATE TABLE IF NOT EXISTS $_table (
+        key TEXT PRIMARY KEY NOT NULL,
+        value_json TEXT NOT NULL
+      )
+    ''');
+    return _SqlitePreferencesStore(database);
+  }
+
+  @override
+  Future<Map<String, Object>> getAll() => getAllWithParameters(
+        GetAllParameters(
+          filter: PreferencesFilter(prefix: 'flutter.'),
+        ),
+      );
+
+  @override
+  Future<Map<String, Object>> getAllWithParameters(
+    GetAllParameters parameters,
+  ) async {
+    final rows = await _database.customSelect(
+      'SELECT key, value_json FROM $_table',
+    ).get();
+    final filter = parameters.filter;
+    final values = <String, Object>{};
+    for (final row in rows) {
+      final key = row.read<String>('key');
+      if (!key.startsWith(filter.prefix) ||
+          (filter.allowList != null && !filter.allowList!.contains(key))) {
+        continue;
+      }
+      values[key] = jsonDecode(row.read<String>('value_json')) as Object;
+    }
+    return values;
+  }
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    await _database.customStatement(
+      'INSERT OR REPLACE INTO $_table (key, value_json) VALUES (?, ?)',
+      variables: <Variable<Object>>[
+        Variable<String>(key),
+        Variable<String>(jsonEncode(value)),
+      ],
+    );
+    return true;
+  }
+
+  @override
+  Future<bool> remove(String key) async {
+    await _database.customStatement(
+      'DELETE FROM $_table WHERE key = ?',
+      variables: <Variable<Object>>[Variable<String>(key)],
+    );
+    return true;
+  }
+
+  @override
+  Future<bool> clear() => clearWithParameters(
+        ClearParameters(filter: PreferencesFilter(prefix: 'flutter.')),
+      );
+
+  @override
+  Future<bool> clearWithParameters(ClearParameters parameters) async {
+    final filter = parameters.filter;
+    final rows = await _database.customSelect(
+      'SELECT key FROM $_table',
+    ).get();
+    for (final row in rows) {
+      final key = row.read<String>('key');
+      if (key.startsWith(filter.prefix) &&
+          (filter.allowList == null || filter.allowList!.contains(key))) {
+        await remove(key);
+      }
+    }
+    return true;
+  }
+}
 
 Map<String, String> _identitySeed() {
   final now = DateTime.utc(2026, 1, 1).toIso8601String();
@@ -84,6 +173,8 @@ void main() {
       db = VentioDriftDatabase(NativeDatabase(File('${directory.path}/chat.sqlite')));
       await db.initializeFoundation();
       SqliteMigrationManager.useDatabaseForTesting(db);
+      SharedPreferencesStorePlatform.instance =
+          await _SqlitePreferencesStore.attach(db);
 
       store = AppStore();
       await store.runtime.initialize();
@@ -431,6 +522,47 @@ void main() {
         ),
         isFalse,
       );
+
+      store.dispose();
+      await SqliteMigrationManager.shutdown(maxAttempts: 1);
+      SharedPreferences.setMockInitialValues(const <String, Object>{});
+      db = VentioDriftDatabase(
+        NativeDatabase(File('${directory.path}/chat.sqlite')),
+      );
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      SharedPreferencesStorePlatform.instance =
+          await _SqlitePreferencesStore.attach(db);
+      store = AppStore();
+      await store.runtime.initialize();
+      expect(await store.security.login('w21-admin', 'W21TestPass123'), isTrue);
+
+      expect(
+        await AssistantProviderSettingsService.readPreferredProvider(store: store),
+        AssistantProvider.gemini,
+      );
+      expect(
+        await AssistantProviderSettingsService.readSelectedModel(
+          store: store,
+          provider: AssistantProvider.gemini,
+        ),
+        'gemini-test-model',
+      );
+      expect(
+        await AssistantProviderSettingsService.readThinkingLevel(
+          store: store,
+          provider: AssistantProvider.gemini,
+        ),
+        AssistantThinkingLevel.balanced,
+      );
+      expect(
+        await AssistantProviderSettingsService.hasBusinessDataConsent(
+          store: store,
+          provider: AssistantProvider.gemini,
+        ),
+        isTrue,
+      );
+
       await AssistantProviderSettingsService.setBusinessDataConsent(
         store: store,
         provider: AssistantProvider.gemini,
