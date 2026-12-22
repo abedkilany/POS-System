@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f28d7e4167107df473fb53095bb3b79e956b5009",
+  "latestCommit": "3b09acae8d24cd7fb4056a3711289c7641b0df5d",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1685,6 +1685,18 @@
       "fixtureSetup": "Two held carts are created in SalesPage and both visible delete callbacks are invoked back-to-back before awaiting persistence.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-003-0050-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0050 concurrent held-cart restore consumes one cart once'",
+      "assertionEvidence": "The same held-cart restore callback is invoked twice without awaiting either; the cart contains one Coffee line at quantity one, the held row is consumed once, and stock remains 10.",
+      "independentExpectedBehavior": "Two simultaneous restore requests for one held cart cannot duplicate its line or consume inventory before sale posting.",
+      "fixtureSetup": "One held cart is persisted through SalesPage; its actual ListTile restore callback is invoked twice back-to-back with a fresh active cart.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1699,10 +1711,6 @@
     {
       "functionId": "SAL-002",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-003",
-      "axis": "concurrency"
     },
     {
       "functionId": "SAL-003",
@@ -1756,8 +1764,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 101,
-  "remainingPairCount": 16,
+  "writtenPairCount": 102,
+  "remainingPairCount": 15,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
