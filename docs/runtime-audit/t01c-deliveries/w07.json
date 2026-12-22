@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8bf00e0b7c08c50de2fb4f6dd87b981808206f4f",
+  "latestCommit": "0b083186ce1b0022d3eb8ea10195ec9c523b3a52",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -644,6 +644,193 @@
       "independentExpectedBehavior": "A failed report read-model rebuild cannot delete the previously committed daily totals.",
       "fixtureSetup": "Phase 5 SQLite AppStore with persisted sale and purchase; snapshot current metrics; deterministic BEFORE INSERT abort trigger on daily_metrics; refresh invoked through BusinessSqliteStore.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT001-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT001-PERM trial balance is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the trial balance.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT002-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT002-PERM income statement is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the income statement.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT006-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT006-PERM general ledger is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the general ledger.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT007-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT007-PERM journal report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the journal report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT008-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT008-PERM customer aging is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the customer aging.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT009-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT009-PERM supplier aging is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the supplier aging.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT010-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT010-PERM cash movement report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the cash movement report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT011-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT011-PERM drawer variance report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the drawer variance report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT012-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT012-PERM transfer audit report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the transfer audit report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT014-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT014-PERM manufacturing cost report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the manufacturing cost report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT015-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT015-PERM manufacturing waste report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the manufacturing waste report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT021-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT021-PERM cash balance report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the cash balance report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT022-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT022-PERM open cash drawer report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the open cash drawer report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT023-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT023-PERM chart of accounts is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the chart of accounts.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT016-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT016-PERM inventory count report is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the inventory count report.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT018-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT018-PERM operational summary printing is gated by report permission",
+      "assertionEvidence": "Mounts the real ReportsPage under an authenticated session with reports.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the report-view permission cannot access the operational summary printing.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except reports.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT019-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT019-PERM accounting report printing is gated by accounting view permission",
+      "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+      "independentExpectedBehavior": "A user without the accounting-view permission cannot access the accounting report printing.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -704,72 +891,24 @@
       "axis": "sync"
     },
     {
-      "functionId": "RPT-001",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-006",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-007",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-008",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-009",
-      "axis": "permissions"
-    },
-    {
       "functionId": "RPT-010",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-010",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-011",
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "RPT-011",
-      "axis": "permissions"
-    },
-    {
       "functionId": "RPT-012",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-012",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-012",
       "axis": "restart"
     },
     {
-      "functionId": "RPT-014",
-      "axis": "permissions"
-    },
-    {
       "functionId": "RPT-015",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-015",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-016",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-017",
@@ -781,19 +920,11 @@
     },
     {
       "functionId": "RPT-018",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-018",
       "axis": "physical_reads_writes"
     },
     {
       "functionId": "RPT-019",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-019",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-019",
@@ -816,16 +947,8 @@
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "RPT-021",
-      "axis": "permissions"
-    },
-    {
       "functionId": "RPT-022",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-022",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-022",
@@ -834,10 +957,6 @@
     {
       "functionId": "RPT-023",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-023",
-      "axis": "permissions"
     },
     {
       "functionId": "RPT-023",
