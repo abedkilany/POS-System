@@ -19,9 +19,9 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 38 claims, 56 remaining |
-| W19 | 90 | Partial delivery accepted: 24 claims, 66 remaining |
-| W20 | 120 | Partial delivery accepted: 48 claims, 72 remaining |
+| W18 | 94 | Partial delivery accepted: 42 claims, 52 remaining |
+| W19 | 90 | Partial delivery accepted: 25 claims, 65 remaining |
+| W20 | 120 | Partial delivery accepted: 49 claims, 71 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -91,6 +91,7 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 added an unknown-table SQL query boundary; a later valid read returns the intact fixture row and SQLite integrity remains valid. Accepted SYS-009.invalid_boundary. Claims now 25/94; 69 remain. Test commit `16683ad`; delivery commit `8ed908a`.
 - W18 fixed the typed admin snapshot fixture to seed an actual customer row through `BusinessSqliteStore.upsertEntityPayload`, then verify SQL and admin snapshots before/after reopen plus integrity. Accepted SYS-034.normal/physical_reads_writes. Claims now 27/94; 67 remain. Test commit `08bf5cc`; fixture correction `8fea424`; manifest correction `4088f4f`.
 - W18 added a typed row edit case with an SQLite trigger that rejects one write and verifies the original row remains unchanged; after removing the trigger, repeating the full edit persists one row across reopen. Accepted SYS-011.normal/physical_reads_writes/retry_idempotency/failure_atomicity. Claims now 31/94; 63 remain. Test commit `244c6e9`; delivery commit `f17d684`.
+- W18 added typed customer add behavior: duplicate same-list writes retain one row, a SQLite trigger rejects a later row in a batch without changing the earlier row, and reopened admin state plus integrity remain correct. Accepted SYS-037.normal/physical_reads_writes/retry_idempotency/failure_atomicity. Claims now 42/94; 52 remain. Test commit `00b6631`; delivery commit `1aeb55a`.
 - W18 added a typed customer soft-delete and restore case. Repeating omission preserves the delete timestamp, admin records retain the removed row after reopen, and reinclusion restores it to active queries. Accepted SYS-012.normal/physical_reads_writes/retry_idempotency/reversal. Claims now 35/94; 59 remain. Test commit `4ba4bc4`; delivery commit `9ca37b3`.
 - W18 added malformed and wrong-shaped typed-row delete payloads; both are rejected while both seeded customers remain active in SQL and application queries. Accepted SYS-012.invalid_boundary. Claims now 36/94; 58 remain. Test commit `0b8e83b`; delivery commit `33d9e0b`.
 - W20 added simultaneous local approval of two distinct clients, checking that the approval marker and request payload agree on one current target, both attributed events remain, and both survive reopen. Accepted SYS-019.concurrency. Claims now 36/120; 84 remain. Test commit `edd74e3`; delivery commit `0ff89b2`. Coverage is local state and does not claim remote propagation.
@@ -106,5 +107,6 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 added typed row reversal and restart checks after temporary edits; original values and SQLite integrity remain correct after reopen. Accepted SYS-011.reversal/restart. Test `3350f9b`; delivery `865e355`.
 - W19 added sync trace clearing behavior: trace lines are removed, unrelated Direct WebRTC diagnostics remain, and empty/repeated clears are safe. Accepted SYS-043.invalid_boundary/failure_atomicity. Test `f24c761`; delivery `7c457b5`.
 - W20 added a Client permission-denial path for a matching local Host approval; denial leaves the marker/outbox unchanged, then an authorized owner activates once and persists one Host transition after reopen. Accepted SYS-020.permissions. Test `8402464`; delivery `5d6c5f2`.
+- W20 added concurrent permanent deletion of two wipe-pending devices, checking per-device tokens, cleared pending flags, and durable state after reopen. Accepted SYS-026.concurrency. Test `f651cde`; delivery `be892d7`.
 
-Accepted partial delivery total: 236 exact pairs across all eight workers. M03 still has 527 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 242 exact pairs across all eight workers. M03 still has 521 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
