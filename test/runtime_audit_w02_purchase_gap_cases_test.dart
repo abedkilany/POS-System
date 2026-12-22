@@ -332,7 +332,7 @@ void main() {
     expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
-  // AUD-T01C-W02-041 through AUD-T01C-W02-043.
+  // AUD-T01C-W02-041 through AUD-T01C-W02-043 and AUD-T01C-W02-104.
   testWidgets('duplicate purchase creates a separate editable draft',
       (tester) async {
     final store = await _readyStore();
@@ -378,6 +378,8 @@ void main() {
     );
     expect(duplicate.isDraft, isTrue);
     expect(duplicate.purchaseNo, isNot(source.purchaseNo));
+    expect(duplicate.supplierId, source.supplierId);
+    expect(duplicate.warehouseId, source.warehouseId);
     expect(duplicate.items.single.productId, source.items.single.productId);
     expect(duplicate.items.single.quantity, source.items.single.quantity);
     expect(duplicate.subtotal, source.subtotal);
@@ -651,7 +653,77 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
     expect(find.text(tr.text('no_purchases_yet')), findsOneWidget);
+    // AUD-T01C-W02-103: no template can be duplicated without a source.
+    expect(find.text(tr.text('duplicate_purchase')), findsNothing);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+  });
+
+  // AUD-T01C-W02-101.
+  test('purchase PDF retries and overlapping builds leave business rows intact',
+      () async {
+    final store = await _readyStore();
+    final purchase = await _draft(store);
+    final profileA = store.runtime.profile.copyWith(name: 'W02 PDF profile A');
+    final profileB = store.runtime.profile.copyWith(name: 'W02 PDF profile B');
+    Future<int> digest(List<int> bytes) => Future<int>.value(
+          bytes.fold<int>(0, (value, byte) => (value * 31 + byte) & 0x7fffffff),
+        );
+
+    final beforeRows = await _rowCount('purchases', '1 = 1', const []);
+    final first = await PurchasePdfService.buildPurchasePdf(
+      purchase: purchase,
+      profile: profileA,
+      locale: const Locale('en'),
+    );
+    final retry = await PurchasePdfService.buildPurchasePdf(
+      purchase: purchase,
+      profile: profileA,
+      locale: const Locale('en'),
+    );
+    final concurrent = await Future.wait(<Future<List<int>>>[
+      PurchasePdfService.buildPurchasePdf(
+        purchase: purchase,
+        profile: profileA,
+        locale: const Locale('en'),
+      ),
+      PurchasePdfService.buildPurchasePdf(
+        purchase: purchase,
+        profile: profileB,
+        locale: const Locale('en'),
+      ),
+    ]);
+
+    for (final bytes in <List<int>>[first, retry, ...concurrent]) {
+      expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(bytes.length, greaterThan(1000));
+    }
+    expect(await digest(concurrent[0]), isNot(await digest(concurrent[1])));
+    expect(await _rowCount('purchases', '1 = 1', const []), beforeRows);
+    expect(await _rowCount('purchase_items', 'purchase_id = ?', <Object>[purchase.id]), 1);
+  });
+
+  // AUD-T01C-W02-102.
+  test('purchase PDF handles a source with no lines', () async {
+    final store = await _readyStore();
+    final emptyPurchase = Purchase(
+      id: 'audit-w02-empty-pdf',
+      purchaseNo: 'PO-W02-EMPTY',
+      supplierId: 'audit-w02-no-supplier',
+      supplierName: '',
+      date: DateTime.utc(2026, 7, 4),
+      status: 'Draft',
+      items: const <PurchaseItem>[],
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final bytes = await PurchasePdfService.buildPurchasePdf(
+      purchase: emptyPurchase,
+      profile: store.runtime.profile,
+      locale: const Locale('en'),
+    );
+    expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
+    expect(bytes.length, greaterThan(1000));
+    expect(await _rowCount('purchases', 'id = ?', <Object>[emptyPurchase.id]), 0);
   });
 
   // AUD-T01C-W02-080 through AUD-T01C-W02-090.
