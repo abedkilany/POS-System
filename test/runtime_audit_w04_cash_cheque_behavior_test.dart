@@ -632,6 +632,9 @@ void main() {
         "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
         variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<String>('id');
       await expectLater(AccountingService.closeCashDrawer(
+        authorization: TestBusinessSessionContext(permissions: <String>{}),
+        sessionId: sessionId, countedCash: 50), throwsStateError);
+      await expectLater(AccountingService.closeCashDrawer(
         authorization: auth, sessionId: sessionId, countedCash: -0.01), throwsArgumentError);
       final open = await db.customSelect(
         'SELECT status,counted_cash FROM cash_drawer_sessions WHERE id=?',
@@ -1155,12 +1158,68 @@ void main() {
       expect(results.fold<int>(0, (sum, n) => sum + n), 1);
     });
 
-    test('cash materialization rerun preserves stable transaction count', () async {
+    test('materialized legacy cash history can be reversed without moving live balance', () async {
       final db = await _db();
       addTearDown(() async {
         await db.close();
         SqliteMigrationManager.resetForTesting();
       });
+      await _seedDrawer(db, balance: 100);
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES ('w04-legacy-reversal','account_transaction',?,?,'','dev-1','synced','store-1','main',
+          1,'dev-1',1,'customer','customer-1','Customer',?,'paymentReceived','',
+          'RC-W04-REVERSAL',0,11,'USD','Cash','historical cash')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now),Variable<String>(_now),Variable<String>(_now),
+      ]);
+      await PaymentVoucherService(db).backfillLegacyCashLedger();
+      final result = await CashReversalService(db).reverseReference(
+        referenceType: 'legacy_account_transaction',
+        referenceId: 'w04-legacy-reversal', reason: 'correct legacy history');
+      final rows = await db.customSelect(
+        "SELECT direction,amount,reversal_of_id FROM cash_ledger_transactions WHERE reference_type IN ('legacy_account_transaction','legacy_account_transaction_reversal') AND reference_id='w04-legacy-reversal' ORDER BY reversal_of_id").get();
+      expect(result, 1);
+      expect(rows, hasLength(2));
+      expect(rows.map((row) => row.read<String>('direction')).toSet(), <String>{'in','out'});
+      expect(rows.every((row) => row.read<double>('amount') == 11), isTrue);
+      expect(await _balance(db), 100);
+    });
+
+    test('cash history backfill failure leaves no orphan ledger row', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES ('w04-orphan-legacy','account_transaction',?,?,'','dev-1','synced','store-1','main',
+          1,'dev-1',1,'customer','cust-orphan','Customer',?,'paymentReceived','',
+          'RC-W04-ORPHAN',0,5,'USD','Cash','legacy without cash drawer')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now),Variable<String>(_now),Variable<String>(_now),
+      ]);
+      await expectLater(PaymentVoucherService(db).backfillLegacyCashLedger(),
+        throwsA(isA<Exception>()));
+      final ledger = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_id='w04-orphan-legacy'").getSingle();
+      expect(ledger.read<int>('n'), 0);
+      expect(await CashLedgerService(db).list(search: 'RC-W04-ORPHAN'), isEmpty);
+    });
+
+    test('cash materialization rerun preserves stable transaction count', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-materialization-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
       await _seedDrawer(db);
       await db.customInsert('''
         INSERT INTO account_transactions
@@ -1180,7 +1239,16 @@ void main() {
         service.backfillLegacyCashLedger(),
       ]);
       final once = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
-      await service.backfillLegacyCashLedger();
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      await PaymentVoucherService(db).backfillLegacyCashLedger();
       final twice = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
       expect(once.read<int>('n'), 1);
       expect(twice.read<int>('n'), 1);
@@ -1268,6 +1336,18 @@ void main() {
       expect(second.vouchersCreated, 0);
       expect(second.ledgerRowsCreated, 0);
       expect(location.read<double>('current_balance'), 321);
+      final reversed = await CashReversalService(db).reverseReference(
+        referenceType: 'receipt_voucher',
+        referenceId: 'legacy_receipt_w04-legacy-receipt',
+        reason: 'reverse migrated legacy receipt');
+      expect(reversed, 1);
+      final voucher = await db.customSelect(
+        "SELECT status FROM receipt_vouchers WHERE id='legacy_receipt_w04-legacy-receipt'").getSingle();
+      expect(voucher.read<String>('status'), 'reversed');
+      final movements = await db.customSelect(
+        "SELECT direction,reversal_of_id FROM cash_ledger_transactions WHERE reference_type IN ('receipt_voucher','receipt_voucher_reversal') AND reference_id='legacy_receipt_w04-legacy-receipt' AND deleted_at=''").get();
+      expect(movements, hasLength(2));
+      expect(movements.where((row) => row.read<String>('reversal_of_id').isNotEmpty), hasLength(1));
     });
 
     test('concurrent payment account creation retries keep one account record', () async {
