@@ -3,7 +3,7 @@
   "workerId": "W08",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5b2bcdd0d98253b01ce00bce9d3a910983665584",
+  "latestCommit": "79291224b9cc2abeee2e882ea77713b3168c5d5c",
   "exactAssignedPairs": [
     {
       "functionId": "SUP-001",
@@ -728,6 +728,94 @@
       "independentExpectedBehavior": "A failed delete must retain the original supplier and omit a deletion event.",
       "fixtureSetup": "Create supplier, install ID-scoped BEFORE UPDATE trigger on deleted_at change, call delete, remove trigger, inspect SQL/cache/events.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-QUO001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO001-PERMISSIONS quotation creation requires quotation manage permission",
+      "assertionEvidence": "A sales-view-only session is rejected, no quote is present in memory or SQLite, and stock remains 5.",
+      "independentExpectedBehavior": "Quotation creation requires quotations.manage and denial cannot persist a document or alter inventory.",
+      "fixtureSetup": "Ready an AppStore and stock fixture, apply a session with sales.view only, call public quote creation and inspect rows/stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-QUO001-SYNC",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO001-SYNC quotation creation persists one document and one sync event",
+      "assertionEvidence": "One Draft quote row with independently computed total $18 and one create sync payload with customer name are persisted; stock remains 5.",
+      "independentExpectedBehavior": "A quotation draft is durable and synchronized once, but does not affect inventory.",
+      "fixtureSetup": "Create quote with two $10 units and $2 discount; query sale_quotations/sync_events and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-QUO001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO001-CONCURRENCY concurrent quotation numbers remain unique",
+      "assertionEvidence": "Two concurrent valid quotation creates leave two distinct IDs and document numbers and two persisted documents; stock stays 5.",
+      "independentExpectedBehavior": "Concurrent quote creation must not collide identity or public document number and must not post inventory.",
+      "fixtureSetup": "Dispatch two quote creates concurrently on a fresh seeded store; inspect IDs, document numbers, row count, stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-QUO001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO001-FAILURE_ATOMICITY aborted quotation insert leaves no cached or durable document",
+      "assertionEvidence": "A trigger-aborted SQL insert leaves no quote row, cached quote, or persisted sync event.",
+      "independentExpectedBehavior": "A failed quotation save must not leave a partial quotation or sync event.",
+      "fixtureSetup": "Install BEFORE INSERT abort trigger on sale_quotations; call public create; drop trigger and inspect SQLite/cache/events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W08-QUO002-CALCULATION",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO002-CALCULATION conversion keeps independent quote discount total and sale value",
+      "assertionEvidence": "Two units at $10 give $20 subtotal; $2 discount yields $18 quote and sale, one unit quantity consumption yields stock 5→3, and the sale links back.",
+      "independentExpectedBehavior": "Converting a quote preserves its independently calculated discounted value and consumes exactly quoted quantity.",
+      "fixtureSetup": "Seed 5 units, create quote for 2 at $10 with $2 discount, convert on credit, query quote/sale/stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-DLV001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV001-PERMISSIONS delivery note creation requires delivery manage permission",
+      "assertionEvidence": "A sales-view-only role is denied note creation; no note row appears and stock remains at its post-sale balance.",
+      "independentExpectedBehavior": "Creating delivery documents requires delivery_notes.manage and cannot duplicate stock effects.",
+      "fixtureSetup": "Create sale, apply restricted AppUser, call note creation, query delivery notes and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-DLV001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV001-CONCURRENCY parallel note creation produces one delivery document",
+      "assertionEvidence": "Two concurrent note calls for one sale converge to one note ID and one active SQL row; stock remains unchanged.",
+      "independentExpectedBehavior": "One sale must have at most one active delivery note under parallel creation.",
+      "fixtureSetup": "Create one sale, concurrently call note creation twice, inspect returned IDs, active rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-DLV001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV001-FAILURE_ATOMICITY aborted note insert leaves no durable note",
+      "assertionEvidence": "A trigger-aborted note insert leaves zero delivery rows, no cached note, and no additional stock movement.",
+      "independentExpectedBehavior": "Failed delivery note persistence must not leave partial note state or repeat a sale stock effect.",
+      "fixtureSetup": "Create sale, install delivery_notes insert abort trigger, call note creation, remove trigger, query row/cache/stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -801,31 +889,11 @@
     },
     {
       "functionId": "QUO-001",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "QUO-001",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "QUO-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "QUO-001",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "QUO-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "QUO-001",
-      "axis": "sync"
-    },
-    {
-      "functionId": "QUO-002",
-      "axis": "calculation"
     },
     {
       "functionId": "QUO-002",
@@ -930,18 +998,6 @@
     {
       "functionId": "QUO-006",
       "axis": "restart"
-    },
-    {
-      "functionId": "DLV-001",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "DLV-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "DLV-001",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "DLV-001",
@@ -1199,6 +1255,21 @@
       "functionId": "SUP-003",
       "area": "failure_atomicity",
       "details": "Supplier delete mutates cache and records a sync event before persistence; the trigger-injected test asserts failed deletion leaves the previous live record and no event."
+    },
+    {
+      "functionId": "QUO-001",
+      "area": "failure_atomicity",
+      "details": "Quotation collection and sync change are created in memory before awaited persistence; the unexecuted SQL-trigger contract checks for missing rollback of cache state."
+    },
+    {
+      "functionId": "DLV-001",
+      "area": "concurrency",
+      "details": "Delivery note creation checks an in-memory lookup before persistence without a declared SQL uniqueness constraint in the flow; parallel calls may create duplicate notes."
+    },
+    {
+      "functionId": "DLV-001",
+      "area": "failure_atomicity",
+      "details": "Delivery note cache and sync change are updated before awaited persistence; the unexecuted trigger contract checks for partial state after failure."
     }
   ],
   "status": "PARTIAL_WRITTEN",
