@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -708,6 +709,116 @@ void main() {
         ),
         isTrue,
       );
+    });
+
+    test('LAN Host rejects suspended and removed devices while preserving exact wipe-token ownership',
+        () async {
+      // AUD-T01C-W20-012: local Host enforcement of per-device lifecycle state.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final host = fixture.store;
+      const deviceTokens = <String, String>{
+        'device-deleted': 'token-deleted-current',
+        'device-suspended': 'token-suspended-current',
+        'device-wipe': 'token-wipe-current',
+        'device-active': 'token-active-current',
+      };
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'W20-local-test-secret',
+        pairedDevices: deviceTokens,
+      ).save();
+      await SyncDeviceAccessStore.markDeleted(
+        'device-deleted',
+        deviceToken: deviceTokens['device-deleted']!,
+      );
+      await SyncDeviceAccessStore.suspend('device-suspended');
+      await SyncDeviceAccessStore.markWipePending(
+        'device-wipe',
+        deviceToken: deviceTokens['device-wipe']!,
+      );
+
+      final reservation =
+          await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = reservation.port;
+      await reservation.close();
+      var service = LanSyncService(host);
+      await service.startHost(port: port);
+      final client = HttpClient();
+      addTearDown(() async {
+        client.close(force: true);
+        await service.stopHost();
+      });
+
+      Future<(int, Map<String, dynamic>)> pullAs(
+        String deviceId,
+        String token,
+      ) async {
+        final request = await client.getUrl(
+          Uri.parse('http://127.0.0.1:$port/changes/pull'),
+        );
+        request.headers.set('x-device-id', deviceId);
+        request.headers.set('x-device-token', token);
+        final response = await request.close();
+        final body = await utf8.decoder.bind(response).join();
+        return (
+          response.statusCode,
+          jsonDecode(body) as Map<String, dynamic>,
+        );
+      }
+
+      Future<void> expectBlockedStates() async {
+        final deleted = await pullAs(
+          'device-deleted',
+          deviceTokens['device-deleted']!,
+        );
+        expect(deleted.$1, HttpStatus.gone);
+        expect(deleted.$2['action'], 'wipe_local_data');
+        expect(deleted.$2['wipeRequired'], isTrue);
+
+        final deletedWithStaleToken = await pullAs(
+          'device-deleted',
+          'token-deleted-stale',
+        );
+        expect(deletedWithStaleToken.$1, HttpStatus.unauthorized);
+        expect(deletedWithStaleToken.$2['wipeRequired'], isNot(true));
+
+        final suspended = await pullAs(
+          'device-suspended',
+          deviceTokens['device-suspended']!,
+        );
+        expect(suspended.$1, HttpStatus.forbidden);
+        expect(suspended.$2['action'], 'suspended');
+
+        final wipePending = await pullAs(
+          'device-wipe',
+          deviceTokens['device-wipe']!,
+        );
+        expect(wipePending.$1, HttpStatus.gone);
+        expect(wipePending.$2['action'], 'wipe_local_data');
+
+        final active = await pullAs(
+          'device-active',
+          deviceTokens['device-active']!,
+        );
+        expect(active.$1, HttpStatus.ok);
+      }
+
+      final changeCount = host.sync.changes.length;
+      await expectBlockedStates();
+      expect(host.sync.changes.length, changeCount);
+
+      await service.stopHost();
+      final reopened = await fixture.reopen();
+      service = LanSyncService(reopened);
+      await service.startHost(port: port);
+      await expectBlockedStates();
+      expect(reopened.sync.changes.length, changeCount);
     });
 
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
