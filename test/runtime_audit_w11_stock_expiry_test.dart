@@ -99,6 +99,7 @@ void main() {
   });
 
   // Assigned case IDs: AUD-T01C-W11-INV-033-PHYSICAL_READS_WRITES
+  // Assigned case IDs: AUD-T01C-W11-INV-006-REVERSAL
   // Assigned case IDs: AUD-T01C-W11-INV-007-FAILURE_ATOMICITY
   // Assigned case IDs: AUD-T01C-W11-INV-007-INVALID_BOUNDARY
   // Assigned case IDs: AUD-T01C-W11-INV-007-PERMISSIONS
@@ -219,6 +220,71 @@ void main() {
           reopened.inventory.totalStockFromSqlite('w11-waste-product'),
     );
     expect(reopenedStock, 7);
+  });
+
+  // Assigned case IDs: AUD-T01C-W11-INV-006-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-006-SYNC
+  test('AUD-T01C-W11-INV006-WASTE-RACE: separate waste actions post independently',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-waste-race-product',
+        code: 'W11-WASTE-RACE',
+        stock: 0,
+        cost: 3,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W11 waste race warehouse',
+      code: 'W11-WR',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w11-waste-race-product',
+      warehouseId: warehouse.id,
+      quantityDelta: 7,
+      reason: 'concurrent waste opening stock',
+      operationReferenceId: 'AUD-T01C-W11-INV006-RACE-OPEN',
+    );
+    await Future.wait(<Future<void>>[
+      store.inventory.recordWasteLoss(
+        productId: 'w11-waste-race-product',
+        warehouseId: warehouse.id,
+        quantity: 1,
+        reason: 'first independently recorded damage',
+      ),
+      store.inventory.recordWasteLoss(
+        productId: 'w11-waste-race-product',
+        warehouseId: warehouse.id,
+        quantity: 1,
+        reason: 'second independently recorded damage',
+      ),
+    ]);
+    expect(await store.inventory.totalStockFromSqlite('w11-waste-race-product'), 5);
+    expect(
+      await _count(
+        'stock_movements',
+        "product_id = ? AND movement_type = 'waste' AND deleted_at = ''",
+        const <Variable<Object>>[
+          Variable<String>('w11-waste-race-product'),
+        ],
+      ),
+      2,
+    );
+    final persistedEvents = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(DISTINCT e.entity_id) AS n
+      FROM sync_events e
+      JOIN stock_movements m ON m.id = e.entity_id
+      WHERE e.entity_type = 'stock_movement'
+        AND m.product_id = ? AND m.movement_type = 'waste'
+        AND m.deleted_at = ''
+      ''',
+      variables: const <Variable<Object>>[
+        Variable<String>('w11-waste-race-product'),
+      ],
+    ).getSingle();
+    expect((persistedEvents.data['n'] as num).toInt(), 2);
   });
 
   test('AUD-T01C-W11-INV006-POLICY: waste rejects unauthorized and boundary inputs',
