@@ -119,4 +119,4 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 added concurrent typed customer edits through the database service. The resulting single row matches one complete submitted name/address pair and SQLite integrity remains valid. Accepted SYS-011.concurrency. Test `4318ad0`; delivery `f192d54`.
 - W19 added concurrent Direct claims against a deterministic local same-Store response; both calls converge on one coherent client identity and one persisted settings row. Accepted SYS-014.concurrency. Test `ad2d0da`; delivery `348f972`. No remote acceptance or peer behavior is claimed.
 
-Accepted partial delivery total: 259 exact pairs across all eight workers. M03 still has 504 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 260 exact pairs across all eight workers. M03 still has 503 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
