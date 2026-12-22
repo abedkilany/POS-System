@@ -3,8 +3,8 @@
   "checkpoint": "T01A-T01B-STATIC-CLOSED-T01C-READY",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "a592defcf8354c438666325c7755496025bb8170",
-  "workCommit": "a592defcf8354c438666325c7755496025bb8170",
+  "latestObservedRemoteHead": "6a526549550a01087848c37fdce525f051d666b6",
+  "workCommit": "6a526549550a01087848c37fdce525f051d666b6",
   "phase": "T01b",
   "nextTask": "No T01a/T01b work remains. T01c has 2,160 actionable REQUIRED coverage gaps and is outside the current scope.",
   "completedBatches": [
@@ -58,16 +58,12 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01B-INDEPENDENT-CLOSURE-AUDIT",
-    "legacyCasesReviewed": 600,
-    "legacyCasesUnreviewed": 0,
-    "legacyCasesClassified": 600,
-    "legacyCasesUnclassified": 0,
-    "unsupportedMappings": 0,
-    "danglingReferences": 0,
-    "authoredAuditScenarios": 374,
-    "authoredRiskIdsCovered": 67,
-    "t01cGapRows": 2160,
+    "id": "T01B-SOURCE-CONTRACT-COVERAGE-CORRECTION",
+    "sourceContractOnlyAuthoredCases": 148,
+    "affectedCoverageRows": 392,
+    "requiredRowsMovedToGaps": 296,
+    "coveragePlannedRows": 972,
+    "t01cGapRows": 2456,
     "execution": "NOT_RUN"
   },
   "currentProgress": {
@@ -96,8 +92,10 @@
     "authoredScenarios": {
       "preserved": 374,
       "riskIdsCovered": 67,
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "sourceContractOnly": 148
     },
-    "coverageGaps": 2160
+    "coverageGaps": 2456,
+    "behavioralOrAuthoredPlannedRows": 972
   }
 }
