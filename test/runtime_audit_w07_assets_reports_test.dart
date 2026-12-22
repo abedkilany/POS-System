@@ -954,4 +954,26 @@ void main() {
       expect(persistedAfter['dashboardRevision'], persisted['dashboardRevision']);
     },
   );
+
+  test(
+    'AUD-T01C-W07-RPT020-RESTART startup cache reload restores persisted dashboard totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      await dashboard.buildState(
+        fixture.store,
+        now: fixture.sale.date,
+      );
+      final restored = await dashboard.loadCachedSummary(
+        storeId: fixture.store.runtime.identity.storeId,
+      );
+
+      expect(restored, isNotNull);
+      expect(restored!.dashboardRevision, fixture.store.runtime.dashboardRevision);
+      expect(restored.summary['todaySalesTotal'], 20);
+      expect(restored.summary['todayProfitTotal'], 12);
+      expect(restored.referenceUtc.toUtc(), fixture.sale.date.toUtc());
+    },
+  );
 }
