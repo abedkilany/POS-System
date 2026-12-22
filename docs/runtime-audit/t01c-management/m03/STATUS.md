@@ -19,9 +19,9 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 42 claims, 52 remaining |
-| W19 | 90 | Partial delivery accepted: 25 claims, 65 remaining |
-| W20 | 120 | Partial delivery accepted: 49 claims, 71 remaining |
+| W18 | 94 | Partial delivery accepted: 47 claims, 47 remaining |
+| W19 | 90 | Partial delivery accepted: 26 claims, 64 remaining |
+| W20 | 120 | Partial delivery accepted: 50 claims, 70 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -109,4 +109,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W20 added a Client permission-denial path for a matching local Host approval; denial leaves the marker/outbox unchanged, then an authorized owner activates once and persists one Host transition after reopen. Accepted SYS-020.permissions. Test `8402464`; delivery `5d6c5f2`.
 - W20 added concurrent permanent deletion of two wipe-pending devices, checking per-device tokens, cleared pending flags, and durable state after reopen. Accepted SYS-026.concurrency. Test `f651cde`; delivery `be892d7`.
 
-Accepted partial delivery total: 242 exact pairs across all eight workers. M03 still has 521 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+- W18 added raw JSON scalar editing through `LocalDatabaseService`, direct SQL reads, repeat-write row uniqueness and persistence after file reopen. Accepted SYS-038.normal/physical_reads_writes/cross_module/retry_idempotency/restart. Test commit `2c90fd4`; delivery commit `1f784c2`.
+- W19 added LAN connection error mapping through a fake service boundary: synthetic 401 and 409 responses map to the matching app error codes and preserve forwarded endpoint/token fields. Accepted SYS-016.invalid_boundary. Test commit `4f1caf5`; delivery commit `f93d666`. No host reachability or service success is claimed.
+- W20 added concurrent same-client transfer requests: both reason-tagged events remain attributed to the Client and the coherent pending request survives reopen. Accepted SYS-018.concurrency. Test `7bf2dca`; delivery `b934d3f`. No Direct acceptance is claimed.
+
+Accepted partial delivery total: 249 exact pairs across all eight workers. M03 still has 514 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
