@@ -473,6 +473,37 @@ void main() {
       expect(readiness.ready, readiness.checks.values.every((value) => value));
     });
 
+    test('failed recovery verification does not mark the restore drill as recent',
+        () async {
+      // AUD-T01C-W24-014: invalid local archive remains an unsuccessful drill.
+      final fixture = await _readyW24Store();
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      final backupPath =
+          '${fixture.directory.path}${Platform.pathSeparator}backups';
+      await LocalAutoBackupService.saveSettings(
+        LocalAutoBackupSettings(
+          enabled: true,
+          locationPath: backupPath,
+          dailyCount: 2,
+          weeklyCount: 2,
+          monthlyCount: 2,
+        ),
+      );
+      final directory = Directory(backupPath);
+      await directory.create(recursive: true);
+      final corrupted = File(
+        '${directory.path}${Platform.pathSeparator}broken.vtb',
+      );
+      await corrupted.writeAsBytes(<int>[0x00, 0x01, 0x02, 0x03]);
+
+      final result = await DisasterRecoveryService(store).verifyLatestBackup();
+      expect(result.ok, isFalse);
+      expect(result.path, corrupted.path);
+      final readiness = await DisasterRecoveryService(store).assessReadiness();
+      expect(readiness.checks['recentRestoreDrill'], isFalse);
+    });
+
     test('stale sync queue recovery is target-scoped and repeat calls do not alter fresh rows',
         () async {
       // AUD-T01C-W24-008: deterministic stale/fresh/other-target boundary.
@@ -535,6 +566,49 @@ void main() {
         isFalse,
       );
       expect(queue[0].updatedAt, recoveredUpdatedAt);
+    });
+
+    test('concurrent failed-queue retries recover only the Host row once and persist',
+        () async {
+      // AUD-T01C-W24-015: concurrent recovery is target-scoped and replay-safe.
+      final fixture = await _readyW24Store(
+        role: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      await store.catalog.addOrUpdateProduct(_w24Product());
+      final change = store.sync.pendingChanges
+          .singleWhere((item) => item.entityId == 'w24-product');
+      final hostQueue = store.sync.queue
+          .singleWhere((item) => item.changeId == change.id);
+      await store.sync.markSyncQueueItemFailed(hostQueue.id, 'W24 test offline');
+      final failedBeforeRetry = store.sync.queue
+          .singleWhere((item) => item.id == hostQueue.id);
+      expect(failedBeforeRetry.status, 'failed');
+      expect(failedBeforeRetry.attempts, greaterThan(0));
+      expect(failedBeforeRetry.nextRetryAt, isNotNull);
+
+      await Future.wait(<Future<void>>[
+        store.sync.retryFailed(target: 'host'),
+        store.sync.retryFailed(target: 'host'),
+      ]);
+
+      final recovered =
+          store.sync.queue.singleWhere((item) => item.id == hostQueue.id);
+      expect(recovered.status, 'pending');
+      expect(recovered.attempts, failedBeforeRetry.attempts);
+      expect(recovered.nextRetryAt, isNull);
+      await store.sync.retryFailed(target: 'host');
+      expect(
+        store.sync.queue.singleWhere((item) => item.id == hostQueue.id).status,
+        'pending',
+      );
+      final reopened = await fixture.reopen();
+      final persisted =
+          reopened.sync.queue.singleWhere((item) => item.id == hostQueue.id);
+      expect(persisted.status, 'pending');
+      expect(persisted.attempts, failedBeforeRetry.attempts);
     });
 
     test('Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently',
