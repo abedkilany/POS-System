@@ -283,7 +283,9 @@ void main() {
   // AUD-T01C-W10-PRICE-070 covers supplier-price CSV import;
   // AUD-T01C-W10-PRICE-071 checks the saved SQLite row;
   // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse;
-  // AUD-T01C-W10-PRICE-073 checks invalid-row rejection.
+  // AUD-T01C-W10-PRICE-073 checks invalid-row rejection;
+  // AUD-T01C-W10-PRICE-074 checks re-import idempotency;
+  // AUD-T01C-W10-PRICE-075 checks reload persistence.
   testWidgets('supplier price CSV import preserves amount metadata and reaches purchase comparison',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -320,6 +322,9 @@ void main() {
     await tester.tap(csvButton);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(tr.text('csv_import_completed')), findsOneWidget);
+    await tester.tap(csvButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('csv_import_completed')), findsOneWidget);
     await tester.ensureVisible(find.text(tr.text('save')));
     await tester.tap(find.text(tr.text('save')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -348,6 +353,14 @@ void main() {
     expect(comparison, hasLength(1));
     expect(comparison.single.unitCost, 12.5);
     expect(comparison.single.currency, 'LBP');
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect(reloaded.commerce.supplierPriceComparisonForProduct(product.id),
+        hasLength(1));
+    expect(reloaded.commerce.supplierPriceComparisonForProduct(product.id)
+        .single.unitCost, 12.5);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012 covers override;
