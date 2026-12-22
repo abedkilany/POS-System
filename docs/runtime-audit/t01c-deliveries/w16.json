@@ -3,7 +3,7 @@
   "workerId": "W16",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d3fc11f9612156b77ea6d1af86f11c60269f3565",
+  "latestCommit": "74311b00e28b38724abce867b7e8560192b80dae",
   "exactAssignedPairs": [
     {
       "functionId": "SEC-001",
@@ -470,6 +470,39 @@
     },
     {
       "functionId": "SEC-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-SEC-002-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent and repeated logins keep one account",
+      "assertionEvidence": "Repeat login twice and query one unique matching user row.",
+      "independentExpectedBehavior": "Retrying a valid login must not duplicate the authenticated account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-SEC-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent and repeated logins keep one account",
+      "assertionEvidence": "Two concurrent successful logins both resolve to the same single account.",
+      "independentExpectedBehavior": "Concurrent authentication attempts for one valid account must not produce duplicate user identities.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-002-FAILURE",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "failed durable login save does not leave a session",
+      "assertionEvidence": "Inject SQLite abort during login user save; expect exception, no active session, unchanged durable login metadata.",
+      "independentExpectedBehavior": "A failed durable login write must fail closed and not leave a session that was not saved.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-002",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W16-SEC-002-CROSS",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -531,6 +564,28 @@
       "testDeclaration": "failed durable create leaves no in-memory user",
       "assertionEvidence": "A SQLite trigger aborts the target insert; assert exception and target absent in cache and DB.",
       "independentExpectedBehavior": "A failed durable account write must not leave a memory-only account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-SEC-005-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent edits leave one matching account",
+      "assertionEvidence": "Competing writes for one stable account ID leave one cached row and a matching SQLite row.",
+      "independentExpectedBehavior": "Concurrent updates must preserve one account identity and keep its durable and in-memory values consistent.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-005-FAILURE",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "failed durable edit preserves prior cache and row",
+      "assertionEvidence": "A SQLite abort during edit must leave both cached and durable fields at their old value.",
+      "independentExpectedBehavior": "A failed account edit must not leave a partially changed in-memory or durable user.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -619,6 +674,50 @@
       "testDeclaration": "role permissions are normalized on create and edit",
       "assertionEvidence": "Read pending role update and verify the persisted update payload.",
       "independentExpectedBehavior": "Role writes must enqueue a durable pending sync payload for the role ID.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-SEC-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent same-ID role writes leave one matching role",
+      "assertionEvidence": "Concurrent creates for one role ID leave one cached and durable row.",
+      "independentExpectedBehavior": "Concurrent creation of a stable role ID must not duplicate the role record.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-SEC-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent same-ID role writes leave one matching role",
+      "assertionEvidence": "Concurrent updates leave one role and the persisted name/permissions equal the final cached role.",
+      "independentExpectedBehavior": "Concurrent role updates must leave one consistent final role across cache and SQLite.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-007-FAILURE",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "failed durable role create leaves no role",
+      "assertionEvidence": "SQLite abort during role insert leaves no role in memory or durable roles.",
+      "independentExpectedBehavior": "A failed role creation must not leave a partially created role.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-008-FAILURE",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "failed durable role edit preserves prior role state",
+      "assertionEvidence": "SQLite abort during role edit leaves old role name in memory and durable storage.",
+      "independentExpectedBehavior": "A failed role edit must preserve the prior role values in both representations.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -789,6 +888,17 @@
     },
     {
       "functionId": "AUX-080",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-AUX-080-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "migration moves legacy tokens to secure storage once",
+      "assertionEvidence": "Two parallel migrations and a later replay preserve the three exact token values.",
+      "independentExpectedBehavior": "Concurrent migration attempts must preserve the secret values and not corrupt the cache.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W16-AUX-080-RETRY",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -817,18 +927,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "SEC-002",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SEC-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SEC-002",
-      "axis": "failure_atomicity"
-    },
-    {
       "functionId": "SEC-003",
       "axis": "concurrency"
     },
@@ -850,14 +948,6 @@
     },
     {
       "functionId": "SEC-005",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SEC-005",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SEC-005",
       "axis": "restart"
     },
     {
@@ -882,27 +972,11 @@
     },
     {
       "functionId": "SEC-007",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SEC-007",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SEC-007",
       "axis": "restart"
     },
     {
       "functionId": "SEC-008",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SEC-008",
@@ -1082,10 +1156,6 @@
     },
     {
       "functionId": "AUX-080",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-080",
       "axis": "failure_atomicity"
     },
     {
@@ -1112,17 +1182,6 @@
     },
     {
       "status": "UNVERIFIED",
-      "functionId": "SEC-002",
-      "remainingAxes": [
-        "retry_idempotency",
-        "concurrency",
-        "failure_atomicity"
-      ],
-      "description": "Invalid login is covered; replay, controlled concurrency, storage failure and rate-limit timing lack a deterministic auth clock/fault seam.",
-      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:70-217"
-    },
-    {
-      "status": "UNVERIFIED",
       "functionId": "SEC-003",
       "remainingAxes": [
         "concurrency",
@@ -1146,11 +1205,9 @@
       "functionId": "SEC-005",
       "remainingAxes": [
         "retry_idempotency",
-        "concurrency",
-        "failure_atomicity",
         "restart"
       ],
-      "description": "Owner remote profile/password synchronization, remote/local partial failure, retry, concurrent updates, restart and outbox effects are unverified.",
+      "description": "Owner remote profile/password synchronization and restart remain unverified. The local concurrency and injected-failure regression tests are authored but NOT_RUN.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:117-183"
     },
     {
@@ -1170,11 +1227,9 @@
       "functionId": "SEC-007",
       "remainingAxes": [
         "retry_idempotency",
-        "concurrency",
-        "failure_atomicity",
         "restart"
       ],
-      "description": "Role physical persistence and one update outbox payload are covered; exact replay event cardinality, concurrent edit, injected rollback and restart are not asserted.",
+      "description": "Role create/edit and pending payload are covered. Concurrency and SQLite create-failure regressions are authored but NOT_RUN; exact retry event cardinality and restart remain unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
     },
     {
@@ -1182,11 +1237,9 @@
       "functionId": "SEC-008",
       "remainingAxes": [
         "retry_idempotency",
-        "concurrency",
-        "failure_atomicity",
         "restart"
       ],
-      "description": "Role edit physical/sync payload behavior is exercised with repeated calls, but exact replay event cardinality, concurrent conflict, persistence failure and restart remain unverified.",
+      "description": "Role edit and pending payload are covered. Concurrency and SQLite edit-failure regressions are authored but NOT_RUN; exact replay event cardinality and restart remain unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
     },
     {
@@ -1300,12 +1353,11 @@
       "status": "UNVERIFIED",
       "functionId": "AUX-080",
       "remainingAxes": [
-        "concurrency",
         "failure_atomicity",
         "reversal",
         "restart"
       ],
-      "description": "Concurrent migration, interruption during secure writes, injected secure-storage failure, reversal and process restart are unverified.",
+      "description": "Concurrent migration is covered by a written test but NOT_RUN. Interruption during secure writes, injected secure-storage failure, reversal and process restart are unverified.",
       "sourceEvidence": "lib/core/services/account_auth_service.dart:246-273"
     }
   ],
