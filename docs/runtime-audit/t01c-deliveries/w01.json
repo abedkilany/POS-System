@@ -1649,6 +1649,18 @@
       "fixtureSetup": "Fresh SQLite AppStore; Coffee is held and restored through SalesPage, then the restored draft is posted through the real payment workflow as a card sale.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-SAL-019-0033-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data'",
+      "assertionEvidence": "Two repeated share requests for the same posted invoice both produce valid PDF payloads, while the complete persisted business snapshot remains unchanged.",
+      "independentExpectedBehavior": "Repeating invoice export may repeat the external share but must not duplicate or mutate sale, stock, ledger or payment records.",
+      "fixtureSetup": "Fresh SQLite AppStore with one posted sale; two concurrent share calls are sent through a mocked printing platform.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1721,10 +1733,6 @@
       "axis": "calculation"
     },
     {
-      "functionId": "SAL-019",
-      "axis": "retry_idempotency"
-    },
-    {
       "functionId": "SAL-020",
       "axis": "calculation"
     }
@@ -1732,8 +1740,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 98,
-  "remainingPairCount": 19,
+  "writtenPairCount": 99,
+  "remainingPairCount": 18,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
