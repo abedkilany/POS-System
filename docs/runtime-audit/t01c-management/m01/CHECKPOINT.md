@@ -76,3 +76,4 @@
 - W01 checkpoint `22d7abb` (test `b8f5824`): 93/117, 24 remaining. Added product add/quantity change draft-only persistence across restart with no sale row and unchanged stock. Partial/unaccepted.
 - W02 checkpoint `0c960da` (test `2756397`): 75/111, 36 remaining. Added concurrent draft edit, edit-back replacement, and received-purchase stale retry rejection. Partial/unaccepted.
 - W01 checkpoint `d8444c5` (test `2eaf4d8`): 95/117, 22 remaining. Added remove-cart-line restart boundary with no posted sale and unchanged stock. Partial/unaccepted.
+- Ownership review found W03 had added its permission widget scenario into existing shared `test/runtime_audit_accounting_chart_widget_test.dart`, outside the worker-owned prefix and without architect allocation. Returned to move it into a new W03-owned test file and restore the shared test exactly to preparation before acceptance.
