@@ -2,17 +2,59 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/barcode_label_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/barcode/barcode_labels_page.dart';
+import 'package:ventio/features/barcode/barcode_scanner_page.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/data/app_store.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _W10ScannerPlatform extends MobileScannerPlatform {
+  final captures = StreamController<BarcodeCapture?>.broadcast();
+
+  @override
+  Stream<BarcodeCapture?> get barcodesStream => captures.stream;
+
+  @override
+  Stream<TorchState> get torchStateStream => Stream<TorchState>.value(TorchState.off);
+
+  @override
+  Stream<double> get zoomScaleStateStream => Stream<double>.value(1);
+
+  @override
+  Widget buildCameraView() => const ColoredBox(color: Colors.black);
+
+  @override
+  Future<MobileScannerViewAttributes> start(StartOptions startOptions) async =>
+      const MobileScannerViewAttributes(
+        cameraDirection: CameraFacing.back,
+        currentTorchMode: TorchState.off,
+        size: Size(640, 480),
+        numberOfCameras: 1,
+      );
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> pause() async {}
+
+  @override
+  Future<void> toggleTorch() async {}
+
+  @override
+  Future<void> dispose() async {
+    await captures.close();
+  }
+}
 
 Widget _localized(Widget child) => MaterialApp(
       locale: const Locale('en'),
@@ -38,7 +80,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final store = await support.readyPhase5SqliteStore();
+    await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-barcode-existing', code: 'W10-BAR-A', stock: 0, price: 3)
       .copyWith(barcode: '1234567890128'));
@@ -444,5 +486,49 @@ void main() {
     expect(String.fromCharCodes(single.take(8)), startsWith('%PDF-'));
     expect(String.fromCharCodes(triple.take(8)), startsWith('%PDF-'));
     expect(triple.length, greaterThan(single.length));
+  });
+
+  // AUD-T01C-W10-BARCODE-026 covers trimmed scanner detection;
+  // AUD-T01C-W10-BARCODE-027 covers empty-value filtering and one-shot handling.
+  testWidgets('barcode scanner returns the first trimmed nonempty detection once',
+      (tester) async {
+    final previousPlatform = debugDefaultTargetPlatformOverride;
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = previousPlatform);
+    final previousScannerPlatform = MobileScannerPlatform.instance;
+    final scannerPlatform = _W10ScannerPlatform();
+    MobileScannerPlatform.instance = scannerPlatform;
+    addTearDown(() {
+      MobileScannerPlatform.instance = previousScannerPlatform;
+      MobileScannerController.resetPlatformSessionOwner();
+    });
+    await support.readyPhase5SqliteStore();
+    await LocalDatabaseService.setString(
+      'barcode_feedback_sound_enabled_v1', 'false');
+    await LocalDatabaseService.setString(
+      'barcode_feedback_vibration_enabled_v1', 'false');
+    String? scanned;
+    var completedScans = 0;
+    await tester.pumpWidget(_localized(Builder(builder: (context) =>
+      TextButton(
+        onPressed: () {
+          Navigator.of(context).push<String>(MaterialPageRoute(
+            builder: (_) => const BarcodeScannerPage())).then((value) {
+              scanned = value;
+              completedScans += 1;
+            });
+        },
+        child: const Text('Open scanner'),
+      ))));
+    await tester.tap(find.text('Open scanner'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    scannerPlatform.captures.add(const BarcodeCapture(barcodes: <Barcode>[
+      Barcode(rawValue: '   '),
+      Barcode(rawValue: '  W10-SCANNED  '),
+      Barcode(rawValue: 'W10-LATER'),
+    ]));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(scanned, 'W10-SCANNED');
+    expect(completedScans, 1);
   });
 }
