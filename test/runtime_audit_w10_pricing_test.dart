@@ -88,8 +88,26 @@ void main() {
       'w10-invalid-price')).length, beforeHistory.length);
   });
 
-  // AUD-T01C-W10-PRICE-013 covers override storage; AUD-T01C-W10-PRICE-014 covers update/replay;
-  // AUD-T01C-W10-PRICE-015 covers durable deactivation; AUD-T01C-W10-PRICE-016 covers repeated removal.
+  // AUD-T01C-W10-PRICE-037/038 cover currency rounding for default and named tiers.
+  test('default and named price tiers round to configured currency precision', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-rounding', code: 'W10-ROUND', stock: 0, price: 1.24));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-rounding', unitId: 'base', amount: 1.237,
+      currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-rounding', priceListId: 'wholesale', amount: 8.123,
+      currencyCode: 'USD');
+    expect(store.catalog.defaultProductPriceFor('w10-rounding')!.baseAmount,
+        1.24);
+    expect(store.catalog.productPriceFor('w10-rounding', 'wholesale')!
+        .baseAmount, 8.12);
+  });
+
+  // AUD-T01C-W10-PRICE-013/014/015/016 cover override storage, replay,
+  // deactivation, and repeated removal; AUD-T01C-W10-PRICE-032/033 cover concurrent edits;
+  // AUD-T01C-W10-PRICE-034/035 cover fresh-store override reads and inactive persistence.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -100,16 +118,25 @@ void main() {
     final first = store.catalog.productPriceOverrideFor(retail, 'EUR')!;
     await store.catalog.setProductPriceOverride(
       productPriceId: retail.id, currencyCode: ' EUR ', amount: 8.5);
+    await Future.wait(<Future<void>>[
+      store.catalog.setProductPriceOverride(
+        productPriceId: retail.id, currencyCode: 'EUR', amount: 8.5),
+      store.catalog.setProductPriceOverride(
+        productPriceId: retail.id, currencyCode: 'GBP', amount: 7.5),
+    ]);
     final updated = store.catalog.productPriceOverrideFor(retail, 'eur')!;
     expect(updated.id, first.id);
     expect(updated.amount, 8.5);
-    expect(store.catalog.productPriceOverrideFor(retail, 'GBP'), isNull);
+    expect(store.catalog.productPriceOverrideFor(retail, 'GBP')!.amount, 7.5);
     final persistedOverride = await SqliteMigrationManager.database!.customSelect(
       "SELECT amount, is_active FROM product_price_overrides "
       "WHERE product_price_id = '${retail.id}' AND currency_code = 'EUR'").getSingle();
     expect(persistedOverride.data['amount'], 8.5);
     expect(persistedOverride.data['is_active'], 1);
-    await store.catalog.removeProductPriceOverride(retail.id, 'eur');
+    await Future.wait(<Future<void>>[
+      store.catalog.removeProductPriceOverride(retail.id, 'eur'),
+      store.catalog.removeProductPriceOverride(retail.id, 'gbp'),
+    ]);
     await store.catalog.removeProductPriceOverride(retail.id, 'eur');
     expect(store.catalog.productPriceOverrideFor(retail, 'EUR')!.isActive, isFalse);
     expect(store.catalog.defaultProductPriceFor('w10-override')!.baseAmount, 10);
@@ -118,6 +145,36 @@ void main() {
       "WHERE product_price_id = '${retail.id}' AND currency_code = 'EUR'").getSingle();
     expect(persistedRemoved.data['amount'], 8.5);
     expect(persistedRemoved.data['is_active'], 0);
+    await store.catalog.removeProductPriceOverride('w10-missing-price-id', 'EUR');
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect(reloaded.catalog.productPriceOverrideFor(
+      reloaded.catalog.defaultProductPriceFor('w10-override')!, 'EUR')!.isActive,
+        isFalse);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
+  });
+
+  // AUD-T01C-W10-PRICE-032 tests currency override input boundaries.
+  test('invalid currency override amounts do not replace a valid override', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-invalid-override', code: 'W10-INVALID-OVERRIDE',
+      stock: 0, price: 10));
+    final price = store.catalog.defaultProductPriceFor('w10-invalid-override')!;
+    await store.catalog.setProductPriceOverride(
+      productPriceId: price.id, currencyCode: 'EUR', amount: 5);
+    for (final amount in <double>[-1, double.nan, double.infinity]) {
+      await expectLater(store.catalog.setProductPriceOverride(
+        productPriceId: price.id, currencyCode: 'EUR', amount: amount),
+        throwsArgumentError);
+    }
+    expect(store.catalog.productPriceOverrideFor(price, 'EUR')!.amount, 5);
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      "SELECT amount FROM product_price_overrides "
+      "WHERE product_price_id = '${price.id}' AND currency_code = 'EUR'")
+      .getSingle();
+    expect(persisted.data['amount'], 5);
   });
 
   // AUD-T01C-W10-PRICE-025 covers persistence; AUD-T01C-W10-PRICE-026 covers concurrent writes;
@@ -176,7 +233,8 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
   });
 
-  // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012, AUD-T01C-W10-PRICE-023, AUD-T01C-W10-PRICE-024
+  // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012/023/024 cover
+  // override and supplier price permissions; AUD-T01C-W10-PRICE-036 covers denied bulk adjustment.
   // cover denied override, supplier
   // price update, and supplier price removal actions.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
@@ -184,6 +242,8 @@ void main() {
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-denied-price', code: 'W10-DENIED', stock: 0, price: 6));
     final price = store.catalog.defaultProductPriceFor('w10-denied-price')!;
+    await store.catalog.setProductPriceOverride(
+      productPriceId: price.id, currencyCode: 'EUR', amount: 7);
     final supplierPrice = SupplierProductPrice(id: 'w10-denied-supplier-price',
       productId: 'w10-denied-price', supplierId: 'supplier-a', cost: 2);
     await store.commerce.addOrUpdateSupplierProductPrice(supplierPrice);
@@ -203,9 +263,14 @@ void main() {
       supplierPrice.copyWith(cost: 3)), throwsStateError);
     await expectLater(store.commerce.deleteSupplierProductPrice(
       supplierPrice.id), throwsStateError);
+    await expectLater(store.catalog.removeProductPriceOverride(price.id, 'EUR'),
+      throwsStateError);
+    await expectLater(store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-denied-price'], priceListId: 'retail',
+      percentage: 10, increase: true), throwsStateError);
     expect(store.catalog.defaultProductPriceFor('w10-denied-price')!.baseAmount,
         6);
-    expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
+    expect(store.catalog.productPriceOverrideFor(price, 'EUR')!.isActive, isTrue);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-denied-price', supplierId: 'supplier-a')!.cost, 2);
   });
@@ -296,8 +361,33 @@ void main() {
       entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
   });
 
+  // AUD-T01C-W10-PRICE-039 checks simultaneous distinct bulk targets.
+  test('concurrent bulk price adjustments retain independent product outcomes', () async {
+    final store = await support.readyPhase5SqliteStore();
+    for (final item in <(String, double)>[
+      ('w10-bulk-concurrent-a', 10), ('w10-bulk-concurrent-b', 20),
+    ]) {
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: item.$1, code: item.$1, stock: 0, price: item.$2));
+      await store.catalog.setDefaultProductBasePrice(productId: item.$1,
+        unitId: 'base', amount: item.$2, currencyCode: 'USD');
+    }
+    await Future.wait([
+      store.catalog.bulkAdjustProductPrices(
+        productIds: const ['w10-bulk-concurrent-a'], priceListId: 'retail',
+        percentage: 10, increase: true),
+      store.catalog.bulkAdjustProductPrices(
+        productIds: const ['w10-bulk-concurrent-b'], priceListId: 'retail',
+        percentage: 25, increase: false),
+    ]);
+    expect(store.catalog.productPriceFor('w10-bulk-concurrent-a', 'retail')!
+        .baseAmount, 11);
+    expect(store.catalog.productPriceFor('w10-bulk-concurrent-b', 'retail')!
+        .baseAmount, 15);
+  });
+
   // AUD-T01C-W10-PRICE-007 covers concurrent list writes; AUD-T01C-W10-PRICE-017 covers unit writes;
-  // AUD-T01C-W10-PRICE-008 and AUD-T01C-W10-PRICE-018 cover fresh-store reload.
+  // AUD-T01C-W10-PRICE-008/018/040 cover fresh-store list, unit, and bulk persistence.
   test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -312,6 +402,9 @@ void main() {
       store.catalog.setProductBasePriceForList(productId: 'w10-reload',
         priceListId: 'wholesale_bulk', amount: 12, currencyCode: 'USD'),
     ]);
+    await store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-reload'], priceListId: 'wholesale_bulk',
+      percentage: 10, increase: true);
 
     final restarted = AppStore();
     await restarted.runtime.initialize();
@@ -320,7 +413,7 @@ void main() {
     expect(restarted.catalog.productPriceFor('w10-reload', 'wholesale')!.baseAmount,
         15);
     expect(restarted.catalog.productPriceFor('w10-reload', 'wholesale_bulk')!
-        .baseAmount, 12);
+        .baseAmount, 13.2);
     expect(restarted.catalog.productPriceFor('w10-reload', 'retail',
         unitId: 'case')!.baseAmount, 120);
     await restarted.runtime.prepareForShutdown();
