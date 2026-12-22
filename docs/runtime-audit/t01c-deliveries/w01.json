@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7479f0a9ba91285dea86f016e9bd62de27c0eb03",
+  "latestCommit": "f9f825f01bb2387f489fb763db6bfcc18334741e",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1013,6 +1013,78 @@
       "fixtureSetup": "Fresh SQLite AppStore; three-unit $10 sale of a product received at $4 cost; sale return note prepared before the edit.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-017-0010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount'",
+      "assertionEvidence": "Removing the only draft line leaves persisted warehouse quantity at 10.",
+      "independentExpectedBehavior": "Removing an unposted cart line has no inventory movement.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-013-0025-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "With no salesPrint permission, the invoice details print button exists with a null callback.",
+      "independentExpectedBehavior": "An actor without sales-print access cannot invoke invoice printing.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-SAL-013-0025-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "The expanded persisted invoice details show a $30 invoice and the $10 line amount.",
+      "independentExpectedBehavior": "Three units × $10 produce a $30 invoice.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-013-0025-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "Invoice history query displays sale and item data from the SQLite-backed records.",
+      "independentExpectedBehavior": "Persisted invoice number, product line, and amounts remain readable through the history route.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-020-0025-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "The return credit-note expansion does not expose a print button without salesPrint permission.",
+      "independentExpectedBehavior": "An actor without sales-print access cannot print a return note.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-SAL-020-0025-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "The return credit-note details display the one-unit $10 return amount.",
+      "independentExpectedBehavior": "One returned unit × $10 produces a $10 credit note.",
+      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1134,18 +1206,6 @@
     },
     {
       "functionId": "SAL-013",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-013",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "SAL-013",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SAL-013",
       "axis": "cross_module"
     },
     {
@@ -1211,10 +1271,6 @@
     {
       "functionId": "SAL-017",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-017",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SAL-017",
@@ -1287,14 +1343,6 @@
     {
       "functionId": "SAL-020",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-020",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-020",
-      "axis": "calculation"
     },
     {
       "functionId": "SAL-020",
@@ -1308,8 +1356,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 45,
-  "remainingPairCount": 72,
+  "writtenPairCount": 51,
+  "remainingPairCount": 66,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
