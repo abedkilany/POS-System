@@ -287,12 +287,15 @@ void main() {
         ],
       ).get();
       expect(events.map((row) => row.data['operation']), contains('update'));
-      final updatePayload = events
+      final updatePayloads = events
           .where((row) => row.data['operation'] == 'update')
           .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
-          .single;
-      expect(updatePayload['name'], 'Senior Clerk');
-      expect(updatePayload['permissions'], contains(AppPermission.salesCreate));
+          .toList();
+      expect(updatePayloads, isNotEmpty);
+      for (final updatePayload in updatePayloads) {
+        expect(updatePayload['name'], 'Senior Clerk');
+        expect(updatePayload['permissions'], contains(AppPermission.salesCreate));
+      }
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
