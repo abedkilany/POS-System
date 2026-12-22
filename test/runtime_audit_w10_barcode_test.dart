@@ -75,7 +75,7 @@ void main() {
   // covers deleted rows; AUD-T01C-W10-BARCODE-004
   // independently checks the EAN-13 check digit; AUD-T01C-W10-BARCODE-005 checks SQLite.
   // AUD-T01C-W10-BARCODE-029 covers replay; AUD-T01C-W10-BARCODE-030 covers reload;
-  // AUD-T01C-W10-BARCODE-032 covers sales lookup.
+  // AUD-T01C-W10-BARCODE-032 covers sales lookup; AUD-T01C-W10-BARCODE-034 checks sync.
   testWidgets('confirmed missing-barcode generation changes only eligible products and stores a valid check digit',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -117,6 +117,10 @@ void main() {
     final stored = await SqliteMigrationManager.database!.customSelect(
       "SELECT barcode FROM products WHERE id = 'w10-barcode-missing'").getSingle();
     expect(stored.data['barcode'], generated);
+    expect(store.sync.changes.any((change) =>
+      change.entityType == 'product' &&
+      change.entityId == 'w10-barcode-missing' &&
+      change.operation == 'update'), isTrue);
     final saleMatch = await LocalDatabaseService
         .findSaleBarcodeProductFromSqlite(generated);
     expect((saleMatch!['product'] as Map<String, dynamic>)['id'],
