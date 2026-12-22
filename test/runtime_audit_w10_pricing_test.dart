@@ -238,7 +238,9 @@ void main() {
   // AUD-T01C-W10-PRICE-027 covers a missing delete; AUD-T01C-W10-PRICE-029 covers failed validation atomicity;
   // AUD-T01C-W10-PRICE-030 covers supplier write sync; AUD-T01C-W10-PRICE-031
   // covers supplier deletion sync; AUD-T01C-W10-PRICE-081 covers reload;
-  // AUD-T01C-W10-PRICE-082 covers repeated deletion.
+  // AUD-T01C-W10-PRICE-082 covers repeated deletion;
+  // AUD-T01C-W10-PRICE-088 covers missing-delete atomicity;
+  // AUD-T01C-W10-PRICE-089 covers persisted deletion after reload.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -298,6 +300,8 @@ void main() {
     await reloaded.runtime.initialize();
     expect(reloaded.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+    expect(reloaded.commerce.supplierProductPriceFor(
+      productId: 'w10-supplier-product', supplierId: 'supplier-a'), isNull);
     await reloaded.runtime.prepareForShutdown();
     reloaded.dispose();
   });
