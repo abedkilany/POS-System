@@ -161,7 +161,7 @@ void main() {
   });
 
   // AUD-T01C-W02-034 through AUD-T01C-W02-040, AUD-T01C-W02-057,
-  // AUD-T01C-W02-068 and AUD-T01C-W02-069.
+  // AUD-T01C-W02-068 through AUD-T01C-W02-074.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
