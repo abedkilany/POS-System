@@ -1,0 +1,694 @@
+{
+  "workerId": "W14",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "4ebc1464f28a54ab52d240c2473b4c97578759a6",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SET-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SET-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-002-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "profile fields survive a SQLite reload",
+      "assertionEvidence": "Each changed identity/legal profile field is compared with an independently fixed expected string after updateStoreProfile and reloadAllAfterDatabaseChange.",
+      "independentExpectedBehavior": "Each changed identity/legal profile field is compared with an independently fixed expected string after updateStoreProfile and reloadAllAfterDatabaseChange.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-003-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "branch configuration persists by identity",
+      "assertionEvidence": "Branch count, stable id, name, code, address, and phone are compared after a SQLite reload.",
+      "independentExpectedBehavior": "Branch count, stable id, name, code, address, and phone are compared after a SQLite reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-004-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "legal details and SET-005 branding persist",
+      "assertionEvidence": "Legal identifiers and branding payload/file metadata are each compared after a SQLite reload.",
+      "independentExpectedBehavior": "Legal identifiers and branding payload/file metadata are each compared after a SQLite reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-005-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "legal details and SET-005 branding persist",
+      "assertionEvidence": "Logo bytes, file name, MIME type and associated profile fields are read back after reload.",
+      "independentExpectedBehavior": "Logo bytes, file name, MIME type and associated profile fields are read back after reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-006-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "currency, defaults, and FX history persist",
+      "assertionEvidence": "Base/display currency, currency base flag, three default currency selections, and dated exchange-rate lookup are asserted after reload.",
+      "independentExpectedBehavior": "Base/display currency, currency base flag, three default currency selections, and dated exchange-rate lookup are asserted after reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-006-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "rate edits are represented in store sync payload",
+      "assertionEvidence": "The actual store_profile sync change is selected and its update operation, fixed rate value, and serialized exchange-rate row are asserted.",
+      "independentExpectedBehavior": "The actual store_profile sync change is selected and its update operation, fixed rate value, and serialized exchange-rate row are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-007-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "rate edits are represented in store sync payload",
+      "assertionEvidence": "The configured USD to LBP rate is asserted in the emitted store_profile payload.",
+      "independentExpectedBehavior": "The configured USD to LBP rate is asserted in the emitted store_profile payload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-008-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "numbering defaults survive persistence",
+      "assertionEvidence": "All five configured document prefixes are compared with fixed expected strings after reload.",
+      "independentExpectedBehavior": "All five configured document prefixes are compared with fixed expected strings after reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-020-R-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "branch creation syncs and reloads once",
+      "assertionEvidence": "Branch id is read back after reload.",
+      "independentExpectedBehavior": "Branch id is read back after reload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-020-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "branch creation syncs and reloads once",
+      "assertionEvidence": "Exactly one matching store_profile change and serialized branch code are asserted.",
+      "independentExpectedBehavior": "Exactly one matching store_profile change and serialized branch code are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-022-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission denies currency/default changes",
+      "assertionEvidence": "A session with no permissions receives StateError; profile currency/default fields remain unchanged and no store_profile sync row is emitted.",
+      "independentExpectedBehavior": "A session with no permissions receives StateError; profile currency/default fields remain unchanged and no store_profile sync row is emitted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SET-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "sync"
+    }
+  ],
+  "potentialDefects": [
+    "Invalid-boundary, retry/idempotency, concurrency, and failure-atomicity behavior remain untested for these profile operations; no runtime behavior was observed because execution was prohibited."
+  ],
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "execution": "NOT_RUN"
+}
