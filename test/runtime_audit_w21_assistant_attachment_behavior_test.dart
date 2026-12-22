@@ -51,6 +51,16 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('assistant attachment validation', () {
+    late FilePicker originalPlatform;
+
+    setUp(() {
+      originalPlatform = FilePicker.platform;
+    });
+
+    tearDown(() {
+      FilePicker.platform = originalPlatform;
+    });
+
     test('accepts supported UTF-8 text and strips BOM and surrounding whitespace',
         () async {
       final bytes = <int>[
