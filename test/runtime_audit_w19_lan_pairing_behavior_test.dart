@@ -14,15 +14,22 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
 class _LocalLanStartBoundary extends LanSyncService {
-  _LocalLanStartBoundary(super.store, {this.failStart = false});
+  _LocalLanStartBoundary(
+    super.store, {
+    this.failStart = false,
+    this.failFirstStart = false,
+  });
 
   final bool failStart;
+  final bool failFirstStart;
   final List<int> requestedPorts = <int>[];
 
   @override
   Future<void> startHost({int port = 8787}) async {
     requestedPorts.add(port);
-    if (failStart) throw StateError('fixture start failure');
+    if (failStart || (failFirstStart && requestedPorts.length == 1)) {
+      throw StateError('fixture start failure');
+    }
   }
 }
 
@@ -250,5 +257,50 @@ void main() {
         unorderedEquals(<String>['DV-W19-HOST', 'DV-W19-CLIENT-1']));
     expect(after.hostRegistry['DV-W19-CLIENT-1']?.deviceToken,
         'client-token-1');
+  });
+
+  test('LAN pairing retry replaces no local code until start boundary succeeds',
+      () async {
+    final fixture = await _storeWithRole(DeviceRole.host);
+    final store = fixture.store;
+    _disposeFixture(store, fixture.directory);
+    final priorExpiry = DateTime.now().add(const Duration(minutes: 4));
+    await _hostSettings(
+      secret: 'prior-local-code',
+      expiry: priorExpiry,
+    ).save();
+    final boundary = _LocalLanStartBoundary(store, failFirstStart: true);
+    final adapter = LanSyncTransportAdapter(
+      service: boundary,
+      settings: _hostSettings(),
+    );
+
+    final firstAttempt = await adapter.createPairingCode();
+
+    expect(firstAttempt.ok, isFalse);
+    expect(firstAttempt.code, isEmpty);
+    expect(LanSyncSettings.load().secret, 'prior-local-code');
+    expect(LanSyncSettings.load().pairingCodeExpiresAt, priorExpiry);
+
+    final retry = await adapter.createPairingCode();
+
+    final saved = LanSyncSettings.load();
+    expect(retry.ok, isTrue);
+    expect(retry.code, matches(RegExp(r'^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$')));
+    expect(retry.expiresAt, isNotNull);
+    expect(saved.secret, retry.code);
+    expect(saved.pairingCodeExpiresAt, retry.expiresAt);
+    expect(boundary.requestedPorts, <int>[18787, 18787]);
+    final rows = await fixture.db.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(LanSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(rows, hasLength(1));
+    final stored = jsonDecode(rows.single.read<String>('value'))
+        as Map<String, dynamic>;
+    expect(stored['secret'], retry.code);
+    expect(stored['pairingCodeExpiresAt'], retry.expiresAt!.toIso8601String());
   });
 }
