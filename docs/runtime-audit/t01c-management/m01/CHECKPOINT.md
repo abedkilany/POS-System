@@ -63,3 +63,4 @@
 - W02 checkpoint `03b7209` (test `f36c029`): 63/111, 48 remaining. Added a separate cash-page supplier-refund permission path with a cash-box-only user and unchanged cash rows. Partial/unaccepted.
 - W01 checkpoint `3b93e9a` (test `cb1a88c`): 83/117, 34 remaining. Added PDF share after SQLite reopen with invoice filename/signature evidence; partial/unaccepted.
 - W03 checkpoint `4668c55` (test `c61f840`): 89/96, 7 remaining. Added direct empty-permission service/UI denials across ledger accounts, journals, periods, cost centers and branches. Remaining scope focuses on sync and foundation recovery/replay; partial/unaccepted.
+- Structural recheck after W03 permission work: W01 83/117 (34 remaining), W02 63/111 (48 remaining), W03 89/96 (7 remaining). Unique claim IDs, exact partitions, literal declarations and `NOT_RUN` remain valid for all three.
