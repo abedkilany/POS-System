@@ -508,367 +508,367 @@
     {
       "functionId": "EXP-001",
       "axis": "invalid_boundary",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "failure_atomicity",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-001",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: creating a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "cross_module",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "failure_atomicity",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "failure_atomicity",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "reversal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-004",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: posting an expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "reversal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "physical_reads_writes",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "cross_module",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "failure_atomicity",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "reversal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: editing a posted expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-007",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "normal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for normal; there is no normal-path assertion covering the operation result and its persisted business outcome. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "invalid_boundary",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "physical_reads_writes",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "cross_module",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "failure_atomicity",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "reversal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "restart",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
       "axis": "sync",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: refunding expense cash has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "invalid_boundary",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "physical_reads_writes",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "cross_module",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an expense statement has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "normal",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for normal; there is no normal-path assertion covering the operation result and its persisted business outcome. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "invalid_boundary",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "permissions",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "calculation",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "physical_reads_writes",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "cross_module",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "retry_idempotency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
       "axis": "concurrency",
-      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+      "reason": "Open: printing an individual expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     }
   ],
   "potentialDefects": [],
