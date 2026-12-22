@@ -1023,6 +1023,47 @@ void main() {
       expect(reopened.sync.changes.length, changesBefore);
     });
 
+    test('resuming one device preserves its ACK cursor and leaves another device suspended',
+        () async {
+      // AUD-T01C-W20-015: resume is target-scoped and cursor-preserving.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      await SyncDeviceStateStore.recordPeerSyncResult(
+        deviceId: 'device-A',
+        transport: 'lan',
+        ackSequence: 41,
+      );
+      await SyncDeviceStateStore.recordPeerSyncResult(
+        deviceId: 'device-B',
+        transport: 'lan',
+        ackSequence: 73,
+      );
+      await SyncDeviceAccessStore.suspend('device-A');
+      await SyncDeviceAccessStore.suspend('device-B');
+      await SyncDeviceAccessStore.resume('device-A');
+      await SyncDeviceAccessStore.resume(' device-A ');
+
+      expect(SyncDeviceAccessStore.isSuspended('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isSuspended('device-B'), isTrue);
+      final peerStates = <String, HostPeerSyncState>{
+        for (final state in SyncDeviceStateStore.loadPeerStates())
+          state.deviceId: state,
+      };
+      expect(peerStates['device-A']?.lastAckSequence, 41);
+      expect(peerStates['device-B']?.lastAckSequence, 73);
+
+      final reopened = await fixture.reopen();
+      expect(SyncDeviceAccessStore.isSuspended('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isSuspended('device-B'), isTrue);
+      final reopenedPeerStates = <String, HostPeerSyncState>{
+        for (final state in SyncDeviceStateStore.loadPeerStates())
+          state.deviceId: state,
+      };
+      expect(reopenedPeerStates['device-A']?.lastAckSequence, 41);
+      expect(reopenedPeerStates['device-B']?.lastAckSequence, 73);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
