@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d218108a419e77a60c8cbeb00d7043615c460905",
+  "latestCommit": "4bdfc13d3f345c9d4a68be4dd45165c5f6f34b77",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -563,6 +563,136 @@
         "A host request fails with StateError; empty and self approval targets fail with ArgumentError; no approved-device value is written."
       ],
       "independentExpectedBehavior": "Host transfer cannot be requested from an already-host identity, and a host cannot approve an empty or self device ID."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "A distinct client ID is stored as approved; local request state has approved_pending_activation and the current Host remains Host."
+      ],
+      "independentExpectedBehavior": "A permitted Host approval accepts a different client as target and does not change Host role before target activation."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "The approved target key and pending request payload are read back from the isolated local database."
+      ],
+      "independentExpectedBehavior": "Approval state is durably stored locally."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "A pending host_transfer change with operation approve and the target device ID is present."
+      ],
+      "independentExpectedBehavior": "The local approval is recorded through the sync change boundary."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "The host transfer approval creates a pending sync change. No remote response is asserted."
+      ],
+      "independentExpectedBehavior": "The approval is queued locally for synchronization; remote delivery and acceptance remain untested."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "Activation without an approved-device precondition throws StateError."
+      ],
+      "independentExpectedBehavior": "A client with no local approval cannot activate Host transfer."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "After seeding the target device as approved, the client transitions to Host and clears hostDeviceId."
+      ],
+      "independentExpectedBehavior": "An approved client activates the local Host role and removes the prior Host pointer."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "The identity JSON records Host and an empty hostDeviceId; the approved target key is cleared."
+      ],
+      "independentExpectedBehavior": "Activation persists the role transition and consumes the local approval marker."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "A HOST_CHANGED pending sync change contains the new host device ID."
+      ],
+      "independentExpectedBehavior": "Activation communicates the role change through the local sync change boundary."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "A newly initialized AppStore reads Host role and empty hostDeviceId from the same isolated database."
+      ],
+      "independentExpectedBehavior": "The activated Host identity survives app-store reinitialization."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Fresh in-memory SharedPreferences plus a fresh isolated SQLite database; local AppStore identities use a test-only active owner account. The activation scenario seeds only the already-approved local precondition. No LAN peer or Direct control-plane endpoint is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "The HOST_CHANGED change is pending locally; no service response is expected or claimed."
+      ],
+      "independentExpectedBehavior": "Host activation queues the role change locally without establishing remote propagation."
     }
   ],
   "remainingPairs": [
@@ -588,19 +718,7 @@
     },
     {
       "functionId": "SYS-019",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-019",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-019",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-019",
-      "axis": "cross_module"
     },
     {
       "functionId": "SYS-019",
@@ -619,28 +737,8 @@
       "axis": "restart"
     },
     {
-      "functionId": "SYS-019",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "SYS-020",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "cross_module"
     },
     {
       "functionId": "SYS-020",
@@ -653,14 +751,6 @@
     {
       "functionId": "SYS-020",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-020",
-      "axis": "sync"
     },
     {
       "functionId": "SYS-023",
