@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "9df3e6ed3c0d50a2e73008d793da3b41fdacd777",
+  "latestCommit": "c61f8406a5d14c4f315ecbaff9fef28dfe628944",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1328,53 +1328,134 @@
       "independentExpectedBehavior": "foundation-seeded accounting roles are consumed by the cash module across the accounting/cash boundary",
       "fixtureSetup": "SQLite AppStore from test support; create default and explicit-account cash locations; call the actual CashOperationService.deposit; export and decode cash_accounting snapshot.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "ACC-001",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-001-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the New account control is present with a null callback for a session without accountingManage; no creation dialog can be opened.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-002",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the existing account row has no trailing edit menu for a session without accountingManage.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-003",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the existing account row has no trailing activation/deactivation menu for a session without accountingManage.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-004",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-004-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the existing account row has no trailing delete menu for a session without accountingManage.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-006",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-006",
-      "axis": "retry_idempotency",
-      "reason": "The suite repeats generic manual-journal reversal, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request is established."
+      "caseId": "AUD-T01C-W03-ACC-006-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the manual journal control is present with a null callback for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-007",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-007-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the posted manual journal row has no Edit manual journal action for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-014",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-014-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the existing open period has no Close action for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-015",
       "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+      "caseId": "AUD-T01C-W03-ACC-015-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "both accounting master-data creation entry points (cost center and branch) are disabled for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W03-ACC-020-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the Create period control has a null callback for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W03-ACC-021-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the Create cost center control has a null callback for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W03-ACC-022-PERMISSIONS",
+      "testPath": "test/runtime_audit_accounting_chart_widget_test.dart",
+      "testDeclaration": "accounting controls stay unavailable to a user without accounting permission",
+      "assertionEvidence": "the Create branch control has a null callback for the permissionless session.",
+      "independentExpectedBehavior": "A session without accountingManage can review accounting data but cannot invoke this mutation workflow.",
+      "fixtureSetup": "SQLite AppStore from phase5 test support; create a real ledger account, manual journal and open period, apply a session user with an empty permission set, then interact with AccountingPage controls and inspect enabled state/visibility.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency",
+      "reason": "The suite repeats generic manual-journal reversal, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request is established."
     },
     {
       "functionId": "ACC-015",
@@ -1383,28 +1464,13 @@
     },
     {
       "functionId": "ACC-020",
-      "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-020",
       "axis": "retry_idempotency",
       "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-021",
-      "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-021",
       "axis": "sync",
       "reason": "No behavioral snapshot assertion includes the created cost center; only cash/accounting tables are covered by the new sync fixture."
-    },
-    {
-      "functionId": "ACC-022",
-      "axis": "permissions",
-      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-022",
