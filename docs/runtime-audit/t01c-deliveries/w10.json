@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "a4aac4625370d74777a7e1fe42fd91cceb1ab04b",
+  "latestCommit": "7df26ad2f127b40d11035209ba12f10baf2a148c",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1157,6 +1157,72 @@
       "independentExpectedBehavior": "Inventory-backed cost projection persists across fresh store initialization.",
       "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-BARCODE-006",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor generates and saves a unique valid barcode",
+      "assertionEvidence": "ProductsPage opens the editor, generates a barcode, saves the product, and finds the same code on the saved product.",
+      "independentExpectedBehavior": "Generating then saving a new product retains the generated unique barcode.",
+      "fixtureSetup": "SQLite AppStore with one existing product barcode and a newly created product editor form.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W10-BARCODE-007",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor generates and saves a unique valid barcode",
+      "assertionEvidence": "Test computes weighted sum of the first 12 digits and checks the 13th digit against EAN-13 rule.",
+      "independentExpectedBehavior": "Final barcode digit equals independently computed EAN-13 check digit.",
+      "fixtureSetup": "Generated code from real ProductsPage editor.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-BARCODE-008",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor generates and saves a unique valid barcode",
+      "assertionEvidence": "Direct SELECT from products confirms generated code was written to SQLite.",
+      "independentExpectedBehavior": "Saved product barcode is durable in the products row.",
+      "fixtureSetup": "SQLite AppStore with product editor-generated barcode.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-BARCODE-009",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor entry is disabled without product management permission",
+      "assertionEvidence": "Widget assertion checks add-product action has no callback under a session with no permissions.",
+      "independentExpectedBehavior": "Session without product-management permission cannot open the product editor.",
+      "fixtureSetup": "ProductsPage on SQLite AppStore with a no-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-BARCODE-010",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
+      "assertionEvidence": "Selecting product changes print count to one and enables the print action.",
+      "independentExpectedBehavior": "Selected label target contributes one selected print row.",
+      "fixtureSetup": "BarcodeLabelsPage with one persisted product barcode.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-011",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
+      "assertionEvidence": "Entering quantity 1000 results in bounded controller value 999 and leaves selection count one.",
+      "independentExpectedBehavior": "Label quantity is bounded at 999.",
+      "fixtureSetup": "BarcodeLabelsPage selected product with quantity editor.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1358,14 +1424,6 @@
     },
     {
       "functionId": "BAR-002",
-      "axis": "normal"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "BAR-002",
       "axis": "permissions"
     },
     {
@@ -1422,23 +1480,7 @@
     },
     {
       "functionId": "BAR-004",
-      "axis": "normal"
-    },
-    {
-      "functionId": "BAR-004",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "BAR-004",
