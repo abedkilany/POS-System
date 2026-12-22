@@ -82,3 +82,5 @@
 - W01 checkpoint `c4f367f` (test `eb232ad`): 96/117, 21 remaining. Added deleted held-cart persistence across a second SQLite reopen; partial/unaccepted.
 - W02 checkpoint `74c91db` (tests `c1f855e`): 92/111, 19 remaining. Added racing draft deletion/full return plus empty-line remove and empty workstation clear boundaries. Partial/unaccepted.
 - W03 reports a host→client full-store sync contract test for cost-center/branch data, expected to support the three Decision 06 sync claims; checkpoint/structural review pending.
+- W03 checkpoint `e5b4a39` (test `1e46371`) accounts for all 96/96 assigned pairs with 0 remaining. Structural check passes, `execution=NOT_RUN`, and changes are limited to the W03 delivery plus worker-owned new test files. Manager semantic review of the host→client sync contract remains pending.
+- W01 checkpoint `4f8dcf3` (test `1c06344`): 98/117, 19 remaining. Added hold→restore→sale workflow with independently stated $10 revenue, stock 10→9, and balanced $14 journal sides. Partial/unaccepted.
