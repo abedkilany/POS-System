@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "668c852fda76ee21f49c67315d6b3d526ba96901",
+  "latestCommit": "8d0f8c419534a2e788b5d8093c68868d9bd201c3",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -354,68 +354,327 @@
     {
       "functionId": "INV-007",
       "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W11-INV007-REVERSE-ATOMIC",
+      "caseId": "AUD-T01C-W11-INV-007-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
       "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
-      "assertionEvidence": "After a successful reversal, a second reversal throws StateError; the persisted stock remains 7 and exactly one reversal row points to the original movement.",
+      "assertionEvidence": "After reversal, a second reversal throws StateError; persisted stock stays 7 and one reversal row references the original.",
       "independentExpectedBehavior": "A rejected duplicate reversal must not change stock or add a second reversal record.",
-      "fixtureSetup": "Fresh SQLite store; product opened with seven units, then two units disposed and reversal invoked twice.",
+      "fixtureSetup": "Fresh SQLite harness; seven units opened, two discarded, then original waste movement reversed twice.",
       "relatedRiskIds": []
     },
     {
       "functionId": "INV-008",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W11-INV008-STATUS-BOUNDARY",
+      "caseId": "AUD-T01C-W11-INV-008-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
       "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
-      "assertionEvidence": "Setting status to unsupported value expired throws; SQL reread confirms persisted status remains blocked.",
-      "independentExpectedBehavior": "A batch status outside the supported set must be rejected without changing the stored status.",
-      "fixtureSetup": "Fresh SQLite store; create five-unit opening adjustment, fetch its persisted batch, set status blocked, then submit unsupported status.",
+      "assertionEvidence": "Unsupported status expired throws; rereading inventory_batches shows status remains blocked.",
+      "independentExpectedBehavior": "A status outside the accepted batch states must be rejected without changing persisted state.",
+      "fixtureSetup": "Create a five-unit batch; set it blocked and attempt unsupported status.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-008-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "A session with no permissions cannot set batch status; SQLite reread remains active.",
+      "independentExpectedBehavior": "An unprivileged session cannot mutate batch status.",
+      "fixtureSetup": "Fresh SQLite harness; create batch and switch to a user with an empty permission set.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W11-INV-008-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Read persisted inventory_batches status/version after setting blocked; status is blocked and version increases by one.",
+      "independentExpectedBehavior": "A successful status change is reflected in the authoritative batch row.",
+      "fixtureSetup": "Fresh SQLite harness; manager session sets a generated opening batch blocked.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV-008-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Unsupported status rejection leaves prior persisted status blocked.",
+      "independentExpectedBehavior": "A failed status request does not partially mutate the batch.",
+      "fixtureSetup": "After persisting blocked status, request unsupported expired status.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-008-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "The latest sync_events row for entity_type inventory_batch carries operation status and payload containing blocked.",
+      "independentExpectedBehavior": "A committed batch status change is represented in the persisted sync event stream.",
+      "fixtureSetup": "Manager sets an existing batch blocked, then query sync_events by entity and batch ID.",
       "relatedRiskIds": []
     },
     {
       "functionId": "INV-010",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W11-INV010-REVERSE-REPLAY",
+      "caseId": "AUD-T01C-W11-INV-010-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
       "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
-      "assertionEvidence": "The first reversal restores stock from 3 to 5; replay throws StateError, stock stays 5, and one reversal row exists.",
-      "independentExpectedBehavior": "Replaying an already completed expiry-adjustment reversal must not restore stock twice or persist a second reversal.",
-      "fixtureSetup": "Fresh SQLite store; create five-unit opening batch, decrease it by two, then reverse the persisted movement twice.",
+      "assertionEvidence": "First reversal restores stock from 3 to 5; repeat throws, stock stays 5, and exactly one reversal row exists.",
+      "independentExpectedBehavior": "Replaying an already completed reversal must not restore stock twice or persist another reversal.",
+      "fixtureSetup": "Open a five-unit batch, adjust down by two, and reverse that movement twice.",
       "relatedRiskIds": []
     },
     {
       "functionId": "INV-010",
       "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W11-INV010-REVERSE-ATOMIC",
+      "caseId": "AUD-T01C-W11-INV-010-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
       "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
-      "assertionEvidence": "After duplicate reversal is rejected, both persisted stock and reversal-row count remain unchanged.",
-      "independentExpectedBehavior": "A failed second reversal leaves the successful first reversal and its stock effect intact with no added rows.",
-      "fixtureSetup": "Same batch setup and completed reversal as the retry claim.",
+      "assertionEvidence": "After duplicate reversal is rejected, stock stays at 5 and the row count for the original remains one.",
+      "independentExpectedBehavior": "A failed second reversal leaves the first committed effect intact and appends no additional reversal.",
+      "fixtureSetup": "Same persisted expiry batch adjustment and first reversal as replay case.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W11-INV-010-CALCULATION",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Persisted total stock is 3 after removing two of five and returns to 5 after reversing the signed movement.",
+      "independentExpectedBehavior": "The inventory balance equals the independently seeded opening quantity plus the signed adjustment.",
+      "fixtureSetup": "Five-unit opening batch; apply negative two; reverse that movement.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic",
+      "assertionEvidence": "Two overlapping creates for the same case-insensitive name result in one named warehouse with one stable ID.",
+      "independentExpectedBehavior": "Only one warehouse with the unique name may be committed from two competing create requests.",
+      "fixtureSetup": "Fresh SQLite AppStore; call createWarehouse twice before awaiting either result.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV-001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic",
+      "assertionEvidence": "The duplicate request throws and the in-memory warehouse collection contains exactly one created row.",
+      "independentExpectedBehavior": "A rejected duplicate request must not leave a second partial warehouse.",
+      "fixtureSetup": "Same concurrent duplicate-name create pair.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-001-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic",
+      "assertionEvidence": "The created warehouse has a persisted sync_events row with entity_type warehouse and operation create.",
+      "independentExpectedBehavior": "A successful warehouse creation is represented in the local sync event log.",
+      "fixtureSetup": "Fresh AppStore; concurrently create a unique warehouse name and query its sync event.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W11-INV-002-NORMAL",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock",
+      "assertionEvidence": "Configured warehouse is returned as saleWarehouseId and subsequent sale.warehouseId matches it.",
+      "independentExpectedBehavior": "A sale without an explicit warehouse uses the configured sale warehouse.",
+      "fixtureSetup": "Seed four units in a newly created warehouse, configure it, then create a credit sale.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-PERMISSION: sale warehouse setting requires settings access",
+      "assertionEvidence": "An empty-permission session receives StateError and saleWarehouseId remains equal to the value read before request.",
+      "independentExpectedBehavior": "Changing the sale warehouse requires settings permission and a denied change leaves the setting unchanged.",
+      "fixtureSetup": "Fresh SQLite AppStore; set session user permissions to empty and attempt a different warehouse ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W11-INV-002-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock",
+      "assertionEvidence": "The persisted sale movement carries selected warehouse ID and quantity -1; total stock moves from 4 to 3.",
+      "independentExpectedBehavior": "The selected warehouse is stored on the sale movement and one sold unit is removed there.",
+      "fixtureSetup": "Seed four units in selected warehouse and post one sale item there.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W11-INV-002-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock",
+      "assertionEvidence": "A settings selection determines the warehouse used by the commerce sale; sale record and stock movement both identify it.",
+      "independentExpectedBehavior": "The inventory setting is honored by the sales workflow and its stock posting.",
+      "fixtureSetup": "Set sale warehouse to an actual warehouse and post a one-unit credit sale.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W11-INV-002-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock",
+      "assertionEvidence": "Writing the same selected warehouse twice leaves saleWarehouseId at the same ID before sale posting.",
+      "independentExpectedBehavior": "Repeating the same setting value preserves the selected warehouse configuration.",
+      "fixtureSetup": "Set the sale warehouse to the same existing warehouse twice.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV002-PERMISSION: sale warehouse setting requires settings access",
+      "assertionEvidence": "Denied settings mutation throws and the getter still returns its pre-request value.",
+      "independentExpectedBehavior": "A failed unauthorized configuration change must leave the previous setting intact.",
+      "fixtureSetup": "Read current setting, use unprivileged session, attempt update.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV003-COSTING: concurrent costing transitions retain one head",
+      "assertionEvidence": "Two concurrent requests for FIFO leave FIFO as current method with exactly one history record having effectiveTo null.",
+      "independentExpectedBehavior": "Concurrent transitions must not leave multiple active costing-method history heads.",
+      "fixtureSetup": "Fresh SQLite AppStore; issue two overlapping requests for FIFO costing method.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV003-PERMISSION: costing transition rejects unprivileged user",
+      "assertionEvidence": "Unprivileged transition throws; current method and history length stay at their before-request values.",
+      "independentExpectedBehavior": "A user without product edit permission cannot change costing method or append history.",
+      "fixtureSetup": "Fresh AppStore, read method/history, switch session user to empty permissions, request FIFO.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-005-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV005-EDIT: permission and version race protect adjustment",
+      "assertionEvidence": "Unprivileged edit throws; SQLite stock remains 5 and manual adjustment version remains 1.",
+      "independentExpectedBehavior": "An unprivileged adjustment edit must leave the posted stock and version unchanged.",
+      "fixtureSetup": "Create five-unit posted adjustment then use empty-permission user to edit it.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W11-INV-005-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV005-EDIT: permission and version race protect adjustment",
+      "assertionEvidence": "A stale-version replay throws; stock equals the successful winner result, version remains 2, and movement count stays 3.",
+      "independentExpectedBehavior": "Replaying an old adjustment edit request cannot apply a second stock change.",
+      "fixtureSetup": "After one successful version-1 edit, replay another version-1 request.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-005-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV005-EDIT: permission and version race protect adjustment",
+      "assertionEvidence": "Two concurrent edits with expectedVersion 1 produce exactly one winner; active adjustment version is 2 and stock is either winner quantity 2 or 3.",
+      "independentExpectedBehavior": "Competing edits against the same version must allow only one replacement to commit.",
+      "fixtureSetup": "Create five-unit adjustment and launch two different corrected quantities with the same expected version.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-005-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV005-EDIT: permission and version race protect adjustment",
+      "assertionEvidence": "After one winning edit, all three persisted movement rows in its group have matching stock_movement sync events.",
+      "independentExpectedBehavior": "The original, reversal, and replacement movements for a successful edit are represented in sync history.",
+      "fixtureSetup": "Run one version-guarded edit successfully then query stock movement events by group.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W11-AUX-015-NORMAL",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "Repair changes one purchase batch and returns unresolvedBatches 0.",
+      "independentExpectedBehavior": "A repair can rebuild a deliberately incorrect purchase-backed batch from its source purchase line.",
+      "fixtureSetup": "Receive five units at unit cost 4, corrupt only the batch cost to 9, then run ProductCostRepairService.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W11-AUX-015-CALCULATION",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "Repaired batch unit_cost and product_cost average_cost are 4; physical inventory valuation is 20 for five units.",
+      "independentExpectedBehavior": "Five units independently documented at 4 each have carrying value 20 and average unit cost 4.",
+      "fixtureSetup": "Purchase five units at 4, mutate batch cost to 9, repair, and reread batch/product cost rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W11-AUX-015-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "Database rereads show inventory_batches.unit_cost=4 and product_costs.average_cost=4 after repair.",
+      "independentExpectedBehavior": "Repair writes source-backed cost values into authoritative batch and aggregate product cost rows.",
+      "fixtureSetup": "Same purchase-backed corrupted batch fixture as normal repair case.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W11-AUX-015-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "Repair reports one posted revaluation and physical valuation 20 with GL-to-physical difference no greater than five cents.",
+      "independentExpectedBehavior": "Correcting a physical batch value must post its financial revaluation and leave inventory GL aligned to physical value.",
+      "fixtureSetup": "Corrupt the persisted cost of five purchase units and repair from purchase-line evidence.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W11-AUX-015-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "A second repair reports zero repaired batches and zero posted revaluations.",
+      "independentExpectedBehavior": "Repeating repair after values match their source must not post duplicate revaluations.",
+      "fixtureSetup": "Run service again immediately after the first repair of the same batch.",
       "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "INV-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-001",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "INV-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "INV-001",
-      "axis": "sync"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "normal"
     },
     {
       "functionId": "INV-002",
@@ -423,27 +682,7 @@
     },
     {
       "functionId": "INV-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-002",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-002",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "INV-002",
@@ -452,14 +691,6 @@
     {
       "functionId": "INV-002",
       "axis": "sync"
-    },
-    {
-      "functionId": "INV-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-003",
-      "axis": "concurrency"
     },
     {
       "functionId": "INV-003",
@@ -479,23 +710,7 @@
     },
     {
       "functionId": "INV-005",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-005",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-005",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-005",
       "axis": "restart"
-    },
-    {
-      "functionId": "INV-005",
-      "axis": "sync"
     },
     {
       "functionId": "INV-006",
@@ -536,10 +751,6 @@
     {
       "functionId": "INV-007",
       "axis": "sync"
-    },
-    {
-      "functionId": "INV-008",
-      "axis": "permissions"
     },
     {
       "functionId": "INV-008",
@@ -555,19 +766,11 @@
     },
     {
       "functionId": "INV-008",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "INV-008",
       "axis": "reversal"
     },
     {
       "functionId": "INV-008",
       "axis": "restart"
-    },
-    {
-      "functionId": "INV-008",
-      "axis": "sync"
     },
     {
       "functionId": "INV-009",
@@ -600,10 +803,6 @@
     {
       "functionId": "INV-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "INV-010",
-      "axis": "calculation"
     },
     {
       "functionId": "INV-010",
@@ -667,31 +866,11 @@
     },
     {
       "functionId": "AUX-015",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-015",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "AUX-015",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "AUX-015",
