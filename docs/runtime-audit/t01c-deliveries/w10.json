@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b4cbabe259187b0b1a1cf8ccaaa65738eb59b2d1",
+  "latestCommit": "adb2b924b52671d173216811fc23d03e6005d477",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1685,6 +1685,17 @@
       "independentExpectedBehavior": "Remembered barcode label options remain available after application store restart.",
       "fixtureSetup": "SharedPreferences seeded with date and price options, persisted product in SQLite, and fresh AppStore initialization before opening print settings.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-090",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Replaying the same supplier-price create with the same ID leaves one nondeleted supplier/product row and does not add a price-history step.",
+      "independentExpectedBehavior": "Retrying a supplier-price create does not create a duplicate logical supplier/product price record.",
+      "fixtureSetup": "Two initial supplier-price records followed by replaying supplier A create with the same row ID and payload.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1787,10 +1798,6 @@
     {
       "functionId": "PRD-017",
       "axis": "sync"
-    },
-    {
-      "functionId": "PRD-020",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "PRD-021",
