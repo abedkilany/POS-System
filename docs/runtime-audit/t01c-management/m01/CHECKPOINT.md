@@ -122,3 +122,5 @@
 - W01 completed its current worker session at 114/117 claims, 3 calculation pairs remaining (SAL013/019/020); delivery is exact, `NOT_RUN`, and its remote branch is at test `c690369` / delivery `9f65f04`. Manager semantic review pending.
 - W04 remote checkpoint advanced via GitHub API: test `9a37acf45c7627201da46b0dbb492f938efac6e0`, delivery `b0b02c4693792af94b4b68ec4e1f6e576861ea56`; current count 42/125, 83 remaining.
 - W07 Assets & Reports (91) launched on its isolated branch/worktree with GPT-6 Luna High as a new slot opened.
+- W04 API checkpoint advanced to delivery `055a1f375ba23342f036ec8d2e45cb2afd529b54` (test `5728b6bdbd14d1e1fe5c8ee99d4ba1f728dcdff9`): 46/125 claims, 79 remaining; adds migration replay/failure and cheque number race potential defect, `NOT_RUN`.
+- W06 direct-manager batch advanced to 10/109 claims, 99 remaining; GitHub test commit `1d335bc3888eb87858e4b8829952ef7c8c3990f9`, delivery `af5547c521f46a41f87636f4b9cfe423749609bc`. Added customer edit sync/concurrency/failure and concurrent delete contracts; static checks pass, `NOT_RUN`.
