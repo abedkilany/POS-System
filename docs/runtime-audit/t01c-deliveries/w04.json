@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e5f800c61b7db89fd307d5ef808db4f3746d0c9d",
+  "latestCommit": "cfdcecf0a0b675c7722a99f7ca7f423dc97b89fc",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -825,6 +825,17 @@
       "independentExpectedBehavior": "A repeated direct $5 cash expense with the same key should be applied once.",
       "fixtureSetup": "Fresh in-memory SQLite with $80 open drawer; invoke expense twice using one idempotency key and query balance/rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent reversal requests append one opposite cash movement",
+      "assertionEvidence": "Two concurrent reverse requests return a summed result of one; SQL shows one original and one row linked by reversal_of_id.",
+      "independentExpectedBehavior": "A repeated concurrent request to reverse one cash reference should append a single opposite cash movement.",
+      "fixtureSetup": "Fresh in-memory SQLite with open drawer; post one $6 deposit then concurrently call CashReversalService.reverseReference twice and query ledger rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -939,10 +950,6 @@
     {
       "functionId": "CSH-007",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-007",
-      "axis": "concurrency"
     },
     {
       "functionId": "CSH-007",
