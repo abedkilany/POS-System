@@ -9,6 +9,10 @@ import 'package:ventio/core/services/cash_operation_service.dart';
 import 'package:ventio/core/services/cash_ledger_service.dart';
 import 'package:ventio/core/services/cash_phase7_migration_service.dart';
 import 'package:ventio/core/services/cash_reversal_service.dart';
+import 'package:ventio/core/services/cash_receipt_pdf_service.dart';
+import 'package:ventio/core/services/cash_shift_report_pdf_service.dart';
+import 'package:ventio/models/cash_ledger_transaction.dart';
+import 'package:ventio/models/store_profile.dart';
 import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -53,6 +57,7 @@ Future<double> _balance(VentioDriftDatabase db) async =>
         .read<double>('current_balance');
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   group('W04 cash and cheque behavioral closure', () {
     test('cash deposit retry is one balanced cash and journal movement', () async {
       final db = await _db();
@@ -293,6 +298,79 @@ void main() {
       expect(legs, hasLength(2));
       expect(legs.map((r) => r.read<String>('direction')).toSet(), <String>{'in','out'});
       expect(legs.every((r) => r.read<double>('amount') == 30), isTrue);
+    });
+
+    test('shift report PDF summary and detail outputs follow requested mode', () async {
+      final session = CashShiftReportSession(
+        id: 'w04-pdf-shift', drawerNo: 'W04-PDF', cashLocationId: 'w04-drawer',
+        cashLocationName: 'W04 PDF drawer', openedAt: DateTime.utc(2026, 8, 19, 12),
+        closedAt: DateTime.utc(2026, 8, 19, 13), openingBalance: 50,
+        expectedCash: 58, countedCash: 58, difference: 0, notes: '',
+        openedBy: 'Cashier', closedBy: 'Manager', branchId: 'main');
+      final movements = <CashLedgerTransaction>[
+        CashLedgerTransaction(id: 'w04-pdf-in', type: 'receipt', direction: 'in',
+          amount: 12, cashLocationId: 'w04-drawer', referenceNumber: 'RC-PDF',
+          partyName: 'Customer', createdBy: 'Cashier',
+          occurredAt: DateTime.utc(2026, 8, 19, 12, 30)),
+        CashLedgerTransaction(id: 'w04-pdf-out', type: 'expense', direction: 'out',
+          amount: 4, cashLocationId: 'w04-drawer', referenceNumber: 'EX-PDF',
+          partyName: 'Office', createdBy: 'Cashier',
+          occurredAt: DateTime.utc(2026, 8, 19, 12, 40)),
+      ];
+      final summary = await CashShiftReportPdfService.buildShiftPdf(
+        session: session, movements: movements, detailed: false,
+        profile: StoreProfile.defaults);
+      final detail = await CashShiftReportPdfService.buildShiftPdf(
+        session: session, movements: movements, detailed: true,
+        profile: StoreProfile.defaults);
+      expect(summary.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(detail.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(detail.length, greaterThan(summary.length));
+      final emptyDetail = await CashShiftReportPdfService.buildShiftPdf(
+        session: session, movements: const <CashLedgerTransaction>[], detailed: true,
+        profile: StoreProfile.defaults);
+      expect(emptyDetail.take(4).toList(), <int>[37, 80, 68, 70]);
+    });
+
+    test('cash receipt PDF is produced for the selected ledger transaction', () async {
+      final transaction = CashLedgerTransaction(
+        id: 'w04-pdf-receipt', type: 'receipt', direction: 'in', amount: 27.50,
+        cashLocationId: 'w04-drawer', referenceType: 'receipt_voucher',
+        referenceId: 'rv-w04-pdf', referenceNumber: 'RC-W04-PDF',
+        partyType: 'customer', partyId: 'customer-pdf', partyName: 'PDF customer',
+        occurredAt: DateTime.utc(2026, 8, 19, 12, 45));
+      final bytes = await CashReceiptPdfService.buildReceiptPdf(
+        transaction: transaction, profile: StoreProfile.defaults);
+      expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(bytes.length, greaterThan(500));
+    });
+
+    test('closed shift report returns persisted count, variance and drawer identity', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 report drawer', type: 'cash_drawer', code: 'w04-report-drawer', accountId: 'acc_cash');
+      final locationId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-REPORT-DRAWER'").getSingle()).read<String>('id');
+      final auth = TestBusinessSessionContext();
+      await AccountingService.openCashDrawer(authorization: auth,
+        drawerNo: 'W04-REPORT', openingBalance: 60, cashLocationId: locationId);
+      final sessionId = (await db.customSelect(
+        "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<String>('id');
+      await AccountingService.closeCashDrawer(
+        authorization: auth, sessionId: sessionId, countedCash: 57);
+      final report = await AccountingService.listClosedCashDrawerSessions(limit: 0);
+      final session = report.singleWhere((item) => item.id == sessionId);
+      expect(session.drawerNo, 'W04-REPORT');
+      expect(session.cashLocationName, 'W04 report drawer');
+      expect(session.openingBalance, 60);
+      expect(session.expectedCash, 60);
+      expect(session.countedCash, 57);
+      expect(session.difference, -3);
     });
 
     test('cash transfer balances and ledger survive SQLite reopen', () async {
@@ -660,6 +738,40 @@ void main() {
       expect(row.read<String>('status'), 'pending');
     });
 
+    test('cleared and bounced cheque states survive SQLite reopen', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-cheque-state-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      await AccountingService.createCheque(chequeNo: 'W04-CLEAR-RESTART', direction: 'issued',
+        partyType: 'supplier', partyId: 'supplier-1', partyName: 'Supplier', bankName: 'Bank',
+        dueDate: DateTime.utc(2026, 9, 1), amount: 10);
+      await AccountingService.createCheque(chequeNo: 'W04-BOUNCE-RESTART', direction: 'received',
+        partyType: 'customer', partyId: 'customer-1', partyName: 'Customer', bankName: 'Bank',
+        dueDate: DateTime.utc(2026, 9, 1), amount: 12);
+      final clearId = (await db.customSelect("SELECT id FROM cheques WHERE cheque_no='W04-CLEAR-RESTART'").getSingle()).read<String>('id');
+      final bounceId = (await db.customSelect("SELECT id FROM cheques WHERE cheque_no='W04-BOUNCE-RESTART'").getSingle()).read<String>('id');
+      await AccountingService.settleCheque(chequeId: clearId);
+      await AccountingService.bounceCheque(chequeId: bounceId, reason: 'NSF');
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final cleared = await db.customSelect('SELECT status FROM cheques WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(clearId)]).getSingle();
+      final bounced = await db.customSelect('SELECT status,notes FROM cheques WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(bounceId)]).getSingle();
+      expect(cleared.read<String>('status'), 'cleared');
+      expect(bounced.read<String>('status'), 'bounced');
+      expect(bounced.read<String>('notes'), contains('Bounced: NSF'));
+    });
+
     test('concurrent cheque create retries do not duplicate the cheque number', () async {
       final db = await _db();
       addTearDown(() async {
@@ -839,6 +951,24 @@ void main() {
       expect(second.vouchersCreated, 0);
       expect(second.ledgerRowsCreated, 0);
       expect(location.read<double>('current_balance'), 321);
+    });
+
+    test('concurrent payment account creation retries keep one account record', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      Future<void> create() => AccountingService.createPaymentAccount(
+        name: 'W04 retry card', type: 'card', accountId: 'acc_cash',
+        isDefault: true, storeId: 'store-1', branchId: 'main');
+      await Future.wait(<Future<void>>[create(), create()]);
+      final rows = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM payment_accounts WHERE name='W04 retry card'").getSingle();
+      final defaults = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM payment_accounts WHERE type='card' AND is_default=1 AND deleted_at='' ").getSingle();
+      expect(rows.read<int>('n'), 1);
+      expect(defaults.read<int>('n'), 1);
     });
 
     test('cash phase seven report records migration of an empty database', () async {
