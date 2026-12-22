@@ -2,7 +2,7 @@
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "115159234c11921517d86f8529badf74c8d6e8a2",
+  "latestCommit": "62ec21bb3379b8c94b18f713e877b17c3a5e6451",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -606,17 +606,31 @@
       "independentExpectedBehavior": "Restoring an existing customer must reactivate its original identity rather than leave it deleted or create a duplicate row.",
       "fixtureSetup": "Create one customer, soft-delete it through the commerce port, then update the same ID and inspect durable row count/status and cache.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "CUS-002",
-      "axis": "restart"
+      "axis": "restart",
+      "caseId": "AUD-T01C-W06-CUS002-RESTART",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS002-RESTART edited customer fields survive a fresh AppStore restart",
+      "assertionEvidence": "After a successful customer edit, a newly initialized AppStore reads the updated name, phone, and address from the same SQLite store.",
+      "independentExpectedBehavior": "A committed edit must survive application restart and hydrate the updated customer fields.",
+      "fixtureSetup": "Create and edit one customer, prepare/dispose the first AppStore, initialize a second AppStore without resetting SQLite, then inspect the database row and hydrated collection.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "CUS-003",
-      "axis": "invalid_boundary"
-    },
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W06-CUS003-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-INVALID_BOUNDARY deleting unknown customer is a durable no-op",
+      "assertionEvidence": "Deleting a never-created ID leaves zero customer rows, no sync event, and no in-memory record.",
+      "independentExpectedBehavior": "Deleting an unknown customer ID must not manufacture a tombstone or transport event.",
+      "fixtureSetup": "Fresh SQLite/AppStore fixture; call the public customer delete operation with a unique absent ID and inspect row, sync event, and cache.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
     {
       "functionId": "CUS-003",
       "axis": "restart"
