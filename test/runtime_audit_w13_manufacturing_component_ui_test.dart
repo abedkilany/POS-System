@@ -109,6 +109,7 @@ void main() {
   // AUD-T01C-W13-MFG-015-PERMISSIONS
   // AUD-T01C-W13-MFG-013-PERMISSIONS
   // AUD-T01C-W13-MFG-012-PERMISSIONS
+  // AUD-T01C-W13-MFG-011-PERMISSIONS
   testWidgets('users without manufacturing permission cannot enter component editing',
       (tester) async {
     final store = await support.readyPhase5SqliteStore();
@@ -311,4 +312,72 @@ void main() {
       ).getSingle()).data['n'],
       syncCount.data['n'],
     );
+  });
+
+  // AUD-T01C-W13-MFG-013-INVALID_BOUNDARY
+  testWidgets('order details remain readable after the linked recipe is unavailable',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-missing-link-raw',
+      code: 'W13-MISSING-RAW',
+      name: 'W13 missing-link raw',
+      stock: 0,
+      cost: 5,
+    ));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-missing-link-output',
+      code: 'W13-MISSING-OUTPUT',
+      name: 'W13 missing-link output',
+      stock: 0,
+      cost: 0,
+    ));
+    final raw = await store.inventory.createWarehouse(name: 'W13 missing-link raw warehouse');
+    final finished = await store.inventory.createWarehouse(name: 'W13 missing-link finished warehouse');
+    await store.inventory.adjustStock(
+      productId: 'w13-missing-link-raw',
+      warehouseId: raw.id,
+      quantityDelta: 5,
+      reason: 'Known inventory before deleting linked recipe',
+    );
+    final bom = await store.inventory.createBillOfMaterials(
+      name: 'W13 soon missing recipe',
+      outputProductId: 'w13-missing-link-output',
+      outputQuantity: 1,
+      components: const [
+        BillOfMaterialsLine(
+          productId: 'w13-missing-link-raw',
+          productName: '',
+          quantity: 1,
+          unitCost: 0,
+        ),
+      ],
+    );
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final order = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    await store.inventory.deleteBillOfMaterials(bom.id);
+
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Manufacturing orders'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(order.orderNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Manufacturing order details'), findsOneWidget);
+    expect(find.text('W13 missing-link output'), findsOneWidget);
+    expect(find.text('W13 missing-link raw warehouse'), findsOneWidget);
+    expect(find.text('W13 missing-link finished warehouse'), findsOneWidget);
+    expect(find.text('Recipe components'), findsNothing);
   });
