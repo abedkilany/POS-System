@@ -1,9 +1,15 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/features/reports/reports_page.dart';
+import 'package:ventio/models/user_role.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'phase5_manufacturing_transfer_test.dart' as support;
 
 Future<VentioDriftDatabase> _openW07Database() async {
   final database = VentioDriftDatabase(NativeDatabase.memory());
@@ -56,7 +62,7 @@ void main() {
   tearDown(SqliteMigrationManager.resetForTesting);
 
   test(
-    'AUD-T01C-W07-ACC017 acquisition writes the asset and balanced journal',
+    'AUD-T01C-W07-ACC017-NORMAL acquisition writes the asset and balanced journal',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -107,7 +113,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W07-ACC017 nonpositive purchase is rejected without persistence',
+    'AUD-T01C-W07-ACC017-BOUNDARY nonpositive purchase is rejected without persistence',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -133,7 +139,85 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W07-ACC018 concurrent depreciation caps each month at remaining cost',
+    'AUD-T01C-W07-ACC017-CALC stores the independently specified purchase amount',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetId = await _w07CreateAsset(
+        database,
+        code: 'W07-FA-017-CALC',
+        value: 125.50,
+        lifeMonths: 5,
+      );
+      final row = await database.customSelect(
+        'SELECT purchase_value FROM fixed_assets WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(assetId)],
+      ).getSingle();
+      expect((row.data['purchase_value'] as num).toDouble(), 125.50);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC017-PHYSICAL persists an acquisition record and posted journal',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetId = await _w07CreateAsset(
+        database,
+        code: 'W07-FA-017-PHYS',
+      );
+      final rows = await database.customSelect(
+        '''SELECT
+             (SELECT COUNT(*) FROM fixed_assets WHERE id = ?) AS asset_rows,
+             (SELECT COUNT(*) FROM journal_entries WHERE reference_type = 'fixed_asset'
+               AND reference_id = ? AND status = 'posted' AND deleted_at = '') AS journal_rows''',
+        variables: <Variable<Object>>[
+          Variable<String>(assetId),
+          Variable<String>(assetId),
+        ],
+      ).getSingle();
+      expect(rows.data['asset_rows'], 1);
+      expect(rows.data['journal_rows'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC017-CROSS reconciles asset account and payment account',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetAccountId = await _w07AssetAccount();
+      await AccountingService.createFixedAsset(
+        code: 'W07-FA-017-CROSS',
+        name: 'W07 cross-ledger asset',
+        category: 'equipment',
+        acquisitionDate: DateTime.utc(2026, 1, 1),
+        purchaseValue: 125.50,
+        assetAccountId: assetAccountId,
+        paymentAccountId: 'acc_cash',
+      );
+      final accountRows = await database.customSelect(
+        '''SELECT jl.account_id, SUM(jl.debit) AS debits, SUM(jl.credit) AS credits
+           FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id
+           WHERE je.reference_type = 'fixed_asset' AND je.reference_no = 'W07-FA-017-CROSS'
+             AND je.status = 'posted' AND je.deleted_at = ''
+           GROUP BY jl.account_id''',
+      ).get();
+      final assetPosting = accountRows.singleWhere(
+        (row) => row.data['account_id'] == assetAccountId,
+      );
+      final paymentPosting = accountRows.singleWhere(
+        (row) => row.data['account_id'] == 'acc_cash',
+      );
+      expect((assetPosting.data['debits'] as num).toDouble(), 125.50);
+      expect((assetPosting.data['credits'] as num).toDouble(), 0);
+      expect((paymentPosting.data['debits'] as num).toDouble(), 0);
+      expect((paymentPosting.data['credits'] as num).toDouble(), 125.50);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC018-NORMAL concurrent depreciation caps each month at remaining cost',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -197,7 +281,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W07-ACC019 future and zero-life assets receive no depreciation',
+    'AUD-T01C-W07-ACC019-BOUNDARY future and zero-life assets receive no depreciation',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -229,7 +313,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W07-ACC018 depreciation journal and schedule fail atomically',
+    'AUD-T01C-W07-ACC018-ATOMIC depreciation journal and schedule fail atomically',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -263,7 +347,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W07-ACC019 all-asset failure leaves no partial depreciation rows',
+    'AUD-T01C-W07-ACC019-ATOMIC all-asset failure leaves no partial depreciation rows',
     () async {
       final database = await _openW07Database();
       addTearDown(database.close);
@@ -289,6 +373,42 @@ void main() {
       ).getSingle();
       expect(persisted.data['schedules'], 0);
       expect(persisted.data['journals'], 0);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT017-PERM reports page denies a session without report permission',
+    (tester) async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final store = await support.readyPhase5SqliteStore();
+      final currentUser = store.security.activeUser!;
+      final limitedPermissions = Set<String>.from(AppPermission.all)
+        ..remove(AppPermission.reportsView);
+      await store.security.applySessionUser(
+        activeUser: currentUser,
+        currentRole: 'w07-limited-report-reader',
+        permissions: limitedPermissions,
+        rememberLogin: false,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: ReportsPage(store: store),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
+      expect(find.text(tr.text('no_access_reports')), findsOneWidget);
+      expect(find.text(tr.text('daily_sales_report')), findsNothing);
+      expect(tester.takeException(), isNull);
     },
   );
 }
