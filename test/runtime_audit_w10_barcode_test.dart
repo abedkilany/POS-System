@@ -221,7 +221,8 @@ void main() {
   });
 
   // AUD-T01C-W10-BARCODE-009 covers denied product-editor access;
-  // AUD-T01C-W10-BARCODE-018 covers denied barcode-copy access through the editor.
+  // AUD-T01C-W10-BARCODE-018 covers denied barcode-copy access through the editor;
+  // AUD-T01C-W10-BARCODE-033 covers denied scanner access through the editor.
   testWidgets('product editor entry is disabled without product management permission',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
