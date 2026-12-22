@@ -1575,3 +1575,36 @@ void main() {
     expect(find.text(tr.text('recent_invoices')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  test('AUD-T01C-W01-0038 invoice PDF sharing works from a reopened sale',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    final persistedSale = reopened.commerce.sales.singleWhere(
+      (candidate) => candidate.id == sale.id,
+    );
+    final sharedFiles = <Map<String, Object?>>[];
+    const channel = MethodChannel('net.nfet.printing');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'sharePdf') return null;
+      sharedFiles.add(Map<String, Object?>.from(call.arguments as Map));
+      return 1;
+    });
+    try {
+      await InvoicePdfService.shareInvoice(
+        sale: persistedSale,
+        profile: reopened.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    }
+    expect(sharedFiles, hasLength(1));
+    expect(sharedFiles.single['name'], '${sale.invoiceNo}.pdf');
+    final bytes = sharedFiles.single['doc'] as List<int>;
+    expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+  });
