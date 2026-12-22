@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "a8e964e",
+  "latestCommit": "40b0cb8",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -487,53 +487,283 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W05-011",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-011] draft rejects whitespace title, missing category and nonpositive amount without overwriting a valid row",
+      "assertionEvidence": "Each invalid draft replacement is rejected and the existing SQLite row remains Draft with its prior amount/title/category.",
+      "independentExpectedBehavior": "An existing 80.00 draft, then blank title/category and zero/negative amount update attempts.",
+      "fixtureSetup": "An existing 80.00 draft, then blank title/category and zero/negative amount update attempts.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-015",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-015] expense create permission denial leaves no draft row or sync operation",
+      "assertionEvidence": "Use an actor explicitly denied expenses.manage; assert create throws, there is no expense row, and no expense sync event.",
+      "independentExpectedBehavior": "Initialized admin fixture; override active actor with expenses.manage denied before attempting a unique draft create.",
+      "fixtureSetup": "Initialized admin fixture; override active actor with expenses.manage denied before attempting a unique draft create.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W05-010",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-010] create and edit draft persists user fields without posting financial records",
+      "assertionEvidence": "Create 80 and update to 93.40; assert the independently supplied exact amount is persisted as 93.4 and no journal exists.",
+      "independentExpectedBehavior": "Isolated AppStore/SQLite draft: requested amount is 93.40, directly read from the expenses row.",
+      "fixtureSetup": "Isolated AppStore/SQLite draft: requested amount is 93.40, directly read from the expenses row.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-016",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-016] simultaneous create requests for one expense ID leave one persisted draft",
+      "assertionEvidence": "Two overlapping create calls for one ID end with exactly one persisted Draft row of amount 80 and no journal.",
+      "independentExpectedBehavior": "Both concurrent requests carry the same fixed 80.00 expense ID and payload.",
+      "fixtureSetup": "Both concurrent requests carry the same fixed 80.00 expense ID and payload.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W05-023",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-023] failed draft persistence leaves no SQLite row",
+      "assertionEvidence": "A trigger aborts SQLite expense insertion; after the failed create, assert no persisted expense row exists.",
+      "independentExpectedBehavior": "One deterministic `BEFORE INSERT` trigger aborts the store write for ID w05-create-fail.",
+      "fixtureSetup": "One deterministic `BEFORE INSERT` trigger aborts the store write for ID w05-create-fail.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-010",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-010] create and edit draft persists user fields without posting financial records",
+      "assertionEvidence": "The local sync stream contains create and update operations for the same draft entity after real create/edit calls.",
+      "independentExpectedBehavior": "One isolated store draft created then updated under the same ID; inspect actual local sync change stream.",
+      "fixtureSetup": "One isolated store draft created then updated under the same ID; inspect actual local sync change stream.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W05-024",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-024] repeating the same draft update retains the intended values and one expense row",
+      "assertionEvidence": "After repeated update to 91.25, assert one persisted Draft row carries exactly 91.25 and the revised title.",
+      "independentExpectedBehavior": "Existing draft updated twice with the same explicit 91.25 amount and `Rent revised` title.",
+      "fixtureSetup": "Existing draft updated twice with the same explicit 91.25 amount and `Rent revised` title.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-024",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-024] repeating the same draft update retains the intended values and one expense row",
+      "assertionEvidence": "Same update is dispatched twice; assert one expense primary-key row and final amount/title match the request.",
+      "independentExpectedBehavior": "Single existing draft receives an identical repeated update request.",
+      "fixtureSetup": "Single existing draft receives an identical repeated update request.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-016",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-016] simultaneous create requests for one expense ID leave one persisted draft",
+      "assertionEvidence": "Concurrent same-ID upserts finish with one persisted draft row and no financial rows.",
+      "independentExpectedBehavior": "Two overlapping calls through AppStore using one identical 80.00 expense ID/payload.",
+      "fixtureSetup": "Two overlapping calls through AppStore using one identical 80.00 expense ID/payload.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-010",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-010] create and edit draft persists user fields without posting financial records",
+      "assertionEvidence": "The same actual edit emits an update operation in the local expense sync stream.",
+      "independentExpectedBehavior": "Create then edit a draft under one entity ID and inspect its actual sync operations.",
+      "fixtureSetup": "Create then edit a draft under one entity ID and inspect its actual sync operations.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-017",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-017] simultaneous draft deletes leave one tombstone and no posted finance",
+      "assertionEvidence": "Two overlapping delete calls leave one SQLite tombstone for the same ID and no journal.",
+      "independentExpectedBehavior": "One draft ID submitted to actual delete operation twice in a Future.wait.",
+      "fixtureSetup": "One draft ID submitted to actual delete operation twice in a Future.wait.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-017",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-017] simultaneous draft deletes leave one tombstone and no posted finance",
+      "assertionEvidence": "Concurrent deletes preserve a single deleted expense row and no financial side effects.",
+      "independentExpectedBehavior": "Same isolated draft targeted by two simultaneous delete calls.",
+      "fixtureSetup": "Same isolated draft targeted by two simultaneous delete calls.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-022",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-022] posting an expense records the post operation in the local sync stream",
+      "assertionEvidence": "After actual credit post, assert an expense/post change for the ID and one posted accounting journal.",
+      "independentExpectedBehavior": "Create one 24.00 draft and post it on credit in the isolated AppStore fixture.",
+      "fixtureSetup": "Create one 24.00 draft and post it on credit in the isolated AppStore fixture.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-020",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-020] bulk post permission denial leaves all batch rows absent",
+      "assertionEvidence": "An actor denied expenses.manage attempts a two-expense bulk create/post; assert exception and zero expense/journal rows.",
+      "independentExpectedBehavior": "Two fixed draft IDs submitted as one batch after the active actor is explicitly denied expenses.manage.",
+      "fixtureSetup": "Two fixed draft IDs submitted as one batch after the active actor is explicitly denied expenses.manage.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W05-018",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-018] bulk expense posting independently totals two credit expenses and persists one journal per expense",
+      "assertionEvidence": "For independent fixture values 12 and 18, sum posted expense debits and assert exactly 30 with one journal per expense.",
+      "independentExpectedBehavior": "Two credit expense inputs 12.00 and 18.00; expected expense total 30.00.",
+      "fixtureSetup": "Two credit expense inputs 12.00 and 18.00; expected expense total 30.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-019",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-019] retrying bulk post does not add duplicate journals",
+      "assertionEvidence": "After first bulk post, exact batch retry is rejected; assert two original posted journal rows remain, with no extra entries.",
+      "independentExpectedBehavior": "Two expenses at 12.00 and 18.00 are bulk posted, then the same batch and IDs are retried.",
+      "fixtureSetup": "Two expenses at 12.00 and 18.00 are bulk posted, then the same batch and IDs are retried.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W05-021",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-021] cancelling a bulk-posted credit expense writes the inverse while retaining both entries",
+      "assertionEvidence": "Cancel a bulk-posted credit expense; assert Cancelled state and original plus inverse posted entries remain.",
+      "independentExpectedBehavior": "One 24.00 credit expense posted through the bulk route and then cancelled through the supported cancellation workflow.",
+      "fixtureSetup": "One 24.00 credit expense posted through the bulk route and then cancelled through the supported cancellation workflow.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W05-018",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-018] bulk expense posting independently totals two credit expenses and persists one journal per expense",
+      "assertionEvidence": "After actual batch post, assert exactly two local expense/post sync records, one for each unique batch ID.",
+      "independentExpectedBehavior": "Two fixed expense IDs posted in one bulk request; inspect local expense sync stream.",
+      "fixtureSetup": "Two fixed expense IDs posted in one bulk request; inspect local expense sync stream.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "remainingPairs": [
     {
       "functionId": "EXP-001",
-      "axis": "calculation",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "concurrency",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "failure_atomicity",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "invalid_boundary",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "permissions",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
       "axis": "restart",
       "reason": "Open: creating a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-001",
-      "axis": "sync",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-002",
-      "axis": "calculation",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-002",
-      "axis": "concurrency",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-002",
@@ -556,21 +786,6 @@
       "reason": "Open: editing a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
-      "functionId": "EXP-002",
-      "axis": "retry_idempotency",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-002",
-      "axis": "sync",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-003",
-      "axis": "concurrency",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
       "functionId": "EXP-003",
       "axis": "failure_atomicity",
       "reason": "Open: deleting a draft expense has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
@@ -579,11 +794,6 @@
       "functionId": "EXP-003",
       "axis": "restart",
       "reason": "Open: deleting a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-003",
-      "axis": "retry_idempotency",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
@@ -596,44 +806,14 @@
       "reason": "Open: deleting a draft expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
-      "functionId": "EXP-004",
-      "axis": "sync",
-      "reason": "Open: posting an expense has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-005",
-      "axis": "calculation",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
       "functionId": "EXP-005",
       "axis": "concurrency",
       "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-005",
-      "axis": "permissions",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-005",
       "axis": "restart",
       "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-005",
-      "axis": "retry_idempotency",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-005",
-      "axis": "reversal",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-005",
-      "axis": "sync",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for sync; the operation\u2019s local sync record is not checked through queue/replay or remote apply with resulting persisted state verified. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-006",
