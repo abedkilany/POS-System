@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "38ee85ed41d29a771b00fa02965062d74450f4bc",
+  "latestCommit": "1c1a098441c202cd991617384b8575d9e2afebe8",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1466,32 +1466,32 @@
     {
       "functionId": "ACC-006",
       "axis": "retry_idempotency",
-      "reason": "The suite repeats generic manual-journal reversal, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request is established."
+      "reason": "The public createManualJournalEntry workflow has no replay/idempotency token. A new behavioral probe repeats the same payload and expects two distinct posted rows, showing retry is not idempotent; it therefore cannot close this safety gap."
     },
     {
       "functionId": "ACC-015",
       "axis": "sync",
-      "reason": "The sync test covers cash_accounting snapshot collections, but no behavior assertion includes the created cost center/accounting branch in a sync snapshot."
+      "reason": "Created cost-center and branch rows are persisted locally, but a behavioral full_store export probe contains neither master-data collection. The snapshot catalog and create workflow expose no sync/import path for these rows, so the required sync behavior remains unsupported."
     },
     {
       "functionId": "ACC-020",
       "axis": "retry_idempotency",
-      "reason": "No repeated request/replay assertion targets this exact function."
+      "reason": "The public createAccountingPeriod workflow has no replay/idempotency token. A new behavioral probe repeats the same name/date request and expects two distinct open rows, showing retry is not idempotent; it therefore cannot close this safety gap."
     },
     {
       "functionId": "ACC-021",
       "axis": "sync",
-      "reason": "No behavioral snapshot assertion includes the created cost center; only cash/accounting tables are covered by the new sync fixture."
+      "reason": "The created cost center is present in SQLite, but a behavioral full_store export probe contains no costCenters collection. No public sync/import path for this master-data table is available, so this pair remains unclosed."
     },
     {
       "functionId": "ACC-022",
       "axis": "sync",
-      "reason": "No behavioral snapshot assertion includes the created accounting branch; only cash/accounting tables are covered by the new sync fixture."
+      "reason": "The created branch is present in SQLite, but a behavioral full_store export probe contains no accountingBranches collection. No public sync/import path for this master-data table is available, so this pair remains unclosed."
     },
     {
       "functionId": "AUX-074",
       "axis": "reversal",
-      "reason": "Default-label repair/reinitialization is recovery, not a demonstrated reversal/compensation path for a business operation."
+      "reason": "Initialization can be retried after a seeded-account insert failure and recover the defaults, but that is recovery, not reversal or compensation of a successful accounting initialization. No public operation reverses seeded default state."
     }
   ],
   "potentialDefects": [],
