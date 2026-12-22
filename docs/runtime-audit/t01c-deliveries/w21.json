@@ -689,17 +689,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "AUX-049",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W21-HISTORY-RETRY-FAILURE-PRESERVE",
-      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
-      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
-      "assertionEvidence": "Failure status is observable with original prompt; retry completion updates status/content on that same row.",
-      "independentExpectedBehavior": "Failure and subsequent retry preserve the original question and update one exchange coherently.",
-      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "AUX-019",
       "axis": "normal",
       "caseId": "AUD-T01C-W21-SETTINGS-PROVIDER",
@@ -722,17 +711,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "AUX-019",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W21-SETTINGS-PROVIDER-STORAGE",
-      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
-      "testDeclaration": "provider preferences and consent are saved independently per provider",
-      "assertionEvidence": "Service save/read operations use local preferences; OpenAI model remains unset after saving Gemini model.",
-      "independentExpectedBehavior": "Provider settings must use provider-specific local preference keys.",
-      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "AUX-053",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W21-SETTINGS-KEY-INVALID",
@@ -751,17 +729,6 @@
       "testDeclaration": "API key removal rejects blank keys and clears only the selected provider",
       "assertionEvidence": "Deleting the OpenAI key twice leaves it absent while the Gemini key remains unchanged.",
       "independentExpectedBehavior": "Repeating removal must preserve the same final state and other providers.",
-      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "AUX-054",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W21-SETTINGS-CONSENT-STORAGE",
-      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
-      "testDeclaration": "provider preferences and consent are saved independently per provider",
-      "assertionEvidence": "Grant/revoke calls are read back; Gemini grant does not enable OpenAI consent.",
-      "independentExpectedBehavior": "Consent changes must be stored and isolated by provider, and revocation clears the grant.",
       "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
       "relatedRiskIds": []
     }
@@ -1090,9 +1057,23 @@
     {
       "functionId": "AUX-054",
       "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes"
     }
   ],
   "potentialDefects": [
+    "Provider preference and consent service tests use mocked/in-memory preferences, so physical persistence is not claimed for AUX-019 or AUX-054.",
+    "The failed exchange/retry lifecycle is covered, but no injected partial persistence failure is exercised; AUX-049 failure atomicity remains open.",
     "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases.",
     "Store-to-store and user-to-user history isolation beyond the signed-out denial case remains unverified."
   ],
