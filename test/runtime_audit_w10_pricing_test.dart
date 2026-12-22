@@ -713,6 +713,26 @@ void main() {
     reloaded.dispose();
   });
 
+  // AUD-T01C-W10-PRICE-087 checks cost snapshot authorization.
+  test('product cost snapshot requires product view permission', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w10-cost-no-permission', code: 'W10-COST-DENIED', stock: 0, cost: 7);
+    await store.catalog.addOrUpdateProduct(product);
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W10 Restricted Cost');
+    await store.inventory.adjustStock(productId: product.id,
+      warehouseId: warehouse.id, quantityDelta: 2, reason: 'seed restricted cost');
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-cost-reader',
+        fullName: 'W10 cost reader', username: 'w10-cost-reader',
+        passwordHash: '', roleId: 'w10-cost-no-role'),
+      currentRole: 'w10-cost-no-role', permissions: <String>{},
+      rememberLogin: false);
+    await expectLater(store.catalog.productCostSnapshotForProduct(
+      product, warehouseId: warehouse.id), throwsStateError);
+  });
+
   // AUD-T01C-W10-PRICE-052 covers missing-product boundaries; AUD-T01C-W10-PRICE-053 covers
   // read-permission boundaries.
   test('supplier purchase price comparison is scoped to product and requires view permission', () async {
