@@ -249,5 +249,15 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), 'legacy-refresh-token');
       expect(AccountAuthCache.load()?.accountToken, 'legacy-account-token');
     });
+
+    test('AUD-T01C-W16-AUX-080 invalid cache JSON is preserved without secret writes', () async {
+      // AUD-T01C-W16-AUX-080-ATOMIC: parse failure leaves legacy bytes intact.
+      await LocalDatabaseService.setString(AccountAuthCache.key, '{malformed');
+      await AccountAuthCache.migrateLegacySecrets();
+      expect(LocalDatabaseService.getString(AccountAuthCache.key), '{malformed');
+      expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), isNull);
+      expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
+      expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
+    });
   });
 }
