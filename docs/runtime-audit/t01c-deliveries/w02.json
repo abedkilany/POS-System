@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0fdc8e607bf537b3c2e2b944ea83f138b6b1e102",
+  "latestCommit": "f36c02950f1801449908a751d196adc4d2479417",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1131,6 +1131,17 @@
       "independentExpectedBehavior": "Only $12 total is payable on the two-unit $6 invoice; concurrent $8 requests cannot collectively exceed that entitlement.",
       "fixtureSetup": "SQLite-backed isolated AppStore with a two-unit received credit purchase; settle two distinct-key $8 bank-transfer payments concurrently, then inspect persisted purchase balance and payment voucher count.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-067",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cash page disables supplier return refund without payment grant",
+      "assertionEvidence": "A logged-in cashier with cash-box management but no supplier-payment permission sees the purchase return refund action disabled; cash ledger row count does not change.",
+      "independentExpectedBehavior": "Cash-box access alone does not authorize posting a supplier cash refund.",
+      "fixtureSetup": "SQLite-backed AppStore with an open cash drawer and linked purchase/return fixture; persist a custom cash-box-only role/user and open CashPage as that user, then inspect refund action and durable cash rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1185,10 +1196,6 @@
     {
       "functionId": "PUR-010",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-011",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-011",
