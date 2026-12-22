@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -2332,4 +2333,42 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('Restore (1)'), findsOneWidget);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  testWidgets('AUD-T01C-W01-0057 racing hold requests store one active cart',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final holdAction = tester
+        .widget<TextButton>(find.widgetWithText(TextButton, tr.text('hold')))
+        .onPressed!;
+    holdAction();
+    holdAction();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byType(AlertDialog), findsNWidgets(2));
+    final nameFields = find.byType(TextField);
+    expect(nameFields, findsNWidgets(2));
+    await tester.enterText(nameFields.first, 'W01 concurrent hold A');
+    await tester.enterText(nameFields.last, 'W01 concurrent hold B');
+    final holdButtons = find.widgetWithText(FilledButton, tr.text('hold'));
+    expect(holdButtons, findsNWidgets(2));
+    await tester.tap(holdButtons.last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await LocalDatabaseService.flushPendingWrites();
+    final stored = jsonDecode(
+      (await LocalDatabaseService.getString('sale_held_carts_v1')) ?? '[]',
+    ) as List<dynamic>;
+    expect(stored, hasLength(1));
+    expect((stored.single as Map<String, dynamic>)['items'], hasLength(1));
+    expect(find.textContaining('items: 0'), findsOneWidget);
   });
