@@ -1035,4 +1035,33 @@ void main() {
     expect(slots.where((slot) =>
         (slot as Map<String, dynamic>)['productId'] == product.id), hasLength(1));
   });
+
+  // AUD-T01C-W10-PRICE-084 checks quick-grid management authorization;
+  // AUD-T01C-W10-PRICE-085 checks supplier CSV import authorization.
+  testWidgets('product editor actions are unavailable without product management permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-no-edit-permission', code: 'W10-NO-EDIT',
+      name: 'W10 Restricted Product', stock: 0, price: 5));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-no-product-management',
+        fullName: 'W10 read only', username: 'w10-read-only',
+        passwordHash: '', roleId: 'w10-no-product-management-role'),
+      currentRole: 'w10-no-product-management-role', permissions: <String>{},
+      rememberLogin: false);
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    final add = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, tr.text('add_product')));
+    expect(add.onPressed, isNull);
+    final edit = tester.widget<IconButton>(
+      find.byTooltip(tr.text('edit')).first);
+    expect(edit.onPressed, isNull);
+  });
 }
