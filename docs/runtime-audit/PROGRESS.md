@@ -408,3 +408,8 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 
 - Reused `AUD-RPT-CASH-BANK` for RPT-010 calculation. Its SQLite journal fixture independently expects $30 inflow, $8 outflow, and $22 closing cash.
 - Planned behavioral rows are now 1,002; actionable REQUIRED gaps are 2,432. No test was added or run.
+
+## 2026-12-22 — Static closure guard expansion
+
+- Extended `tool/validate_t01_closure.py` to reject duplicate IDs/rows, dangling matrix case references, and planned behavioral coverage without a behavioral case; it already rejects source-contract-only behavioral claims.
+- Static result: `duplicate_ids=0`, `unsupported_coverage=0`, `dangling_references=0`, with 2,432 actionable gaps remaining. No test execution was performed.

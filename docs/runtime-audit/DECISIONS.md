@@ -83,3 +83,7 @@ The owner approved the six policies supplied in the 2026-01-08 execution directi
 ## T01c implementation decision — scenario census and behavioral evidence
 
 The T01c static validator now derives the authored scenario count from registry and review records and checks exact ID parity, so each completed batch can add scenarios without hard-coded census edits. A scenario contributes planned coverage only when it links an applicable REQUIRED matrix row with behavioral assertions; `SOURCE_CONTRACT_ONLY` cases remain excluded. All authored outcomes remain `NOT_RUN` until executed in a later authorized phase.
+
+## T01c validator guard expansion — 2026-12-22
+
+The read-only closure validator now checks duplicate function/risk/case IDs, duplicate coverage and gap keys, every case reference used by the matrix, unsupported `PLANNED_NOT_RUN` behavioral claims, and exact registry/review authored-ID parity. Source-contract-only cases remain prohibited from behavioral rows. This validates the corresponding static closure conditions; it does not establish runtime behavior or test execution.

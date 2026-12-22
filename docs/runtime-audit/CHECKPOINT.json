@@ -3,8 +3,8 @@
   "checkpoint": "T01C-IN-PROGRESS",
   "updatedAt": "2026-12-22",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "0662fb29becfe6b3e2527d595c46de52756e6b53",
-  "workCommit": "0662fb29becfe6b3e2527d595c46de52756e6b53",
+  "latestObservedRemoteHead": "b8ecae87cf31472f7261e247716351eed4048d93",
+  "workCommit": "b8ecae87cf31472f7261e247716351eed4048d93",
   "phase": "T01c-in-progress",
   "nextTask": "Continue behavioral test implementation by functional batch; next batch: inventory count/transfer/waste workflows and mapped REQUIRED rows. All authored cases remain NOT_RUN.",
   "completedBatches": [
@@ -32,7 +32,8 @@
     "T01C-INV-WASTE-REVERSAL",
     "T01C-INV-ADJUSTMENT-EDIT",
     "T01C-RPT-CASHFLOW-AND-DRAWER-READS",
-    "T01C-RPT-CASH-BANK-CALCULATION"
+    "T01C-RPT-CASH-BANK-CALCULATION",
+    "T01C-STATIC-REFERENCE-AND-CLAIM-GUARDS"
   ],
   "baseline": {
     "functions": 383,
@@ -63,18 +64,22 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=378 source_contract_only=148 risk_ids=67 t01c_gaps=2432 execution=NOT_RUN",
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=378 source_contract_only=148 risk_ids=67 duplicate_ids=0 unsupported_coverage=0 dangling_references=0 t01c_gaps=2432 execution=NOT_RUN",
   "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01C-RPT-CASH-BANK-CALCULATION",
+    "id": "T01C-STATIC-REFERENCE-AND-CLAIM-GUARDS",
     "newTests": 0,
     "improvedTests": 0,
     "newScenarios": 0,
-    "reusedBehavioralScenarios": 1,
     "coveragePlannedRows": 1002,
     "t01cGapRows": 2432,
-    "partialUnknowns": 298,
+    "staticChecksAdded": [
+      "duplicate IDs",
+      "matrix and gap row uniqueness",
+      "dangling coverage case references",
+      "unsupported planned behavioral claims"
+    ],
     "execution": "NOT_RUN"
   },
   "currentProgress": {
