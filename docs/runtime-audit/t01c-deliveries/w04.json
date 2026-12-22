@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7940a52018c8960cc083e7382a9bcc8977a6bcb8",
+  "latestCommit": "de481e7fd53e9d383e151859e549a841e48a2e44",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -508,14 +508,113 @@
   ],
   "claims": [
     {
-      "functionId": "CSH-003",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W04-CSH-003-RETRY_IDEMPOTENCY",
+      "functionId": "ACC-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-008-CROSS_MODULE",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-      "testDeclaration": "cash deposit retry is one balanced cash and journal movement",
-      "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
-      "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
-      "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The stored cash location links to the preexisting accounting account acc_cash.",
+      "independentExpectedBehavior": "Cash location metadata should retain its linked accounting control account.",
+      "fixtureSetup": "Fresh in-memory SQLite foundation; create location referencing acc_cash and query account_id.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-008-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A whitespace-only cash-location name throws ArgumentError; the valid location is then queryable by normalized code.",
+      "independentExpectedBehavior": "Cash location creation rejects an empty name and accepts a nonempty name.",
+      "fixtureSetup": "Fresh in-memory SQLite; call createCashLocation with blank name then a valid name and query normalized code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-008-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "SQL reads the created location with account acc_cash, default flag 1 and initial balance 0.",
+      "independentExpectedBehavior": "A successfully created cash location persists its linked account and starts with a zero balance.",
+      "fixtureSetup": "Fresh in-memory SQLite; create cash location with acc_cash and isDefault true, then query the row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-ACC-009-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "Opening amount 25.35 persists as balance 25.35 and journal debit and credit totals each equal 25.35.",
+      "independentExpectedBehavior": "The supplied $25.35 opening cash is represented by equal debit and credit totals and increases this new location from zero to $25.35.",
+      "fixtureSetup": "Fresh in-memory SQLite; create location then record 25.35 opening amount; read location balance and journal lines.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-009-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "Opening-balance journal posts equal values to the location accounting account and owner-capital account.",
+      "independentExpectedBehavior": "Recognizing initial cash requires a debit to the cash location account and a credit to opening equity.",
+      "fixtureSetup": "Fresh in-memory SQLite foundation with account roles; create cash location and post opening balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-009-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "An opening amount of zero throws ArgumentError before any opening posting.",
+      "independentExpectedBehavior": "Opening balance must be strictly greater than zero.",
+      "fixtureSetup": "Fresh in-memory SQLite with a valid zero-balance cash location; attempt zero opening then post positive opening.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-009-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The location balance and the two opening-balance journal lines are read from SQLite after service completion.",
+      "independentExpectedBehavior": "The opening cash operation should write both the new balance and its journal entry durably.",
+      "fixtureSetup": "Fresh in-memory SQLite; create a new cash location, post an opening balance, and query both affected tables.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A SQL read of the created payment account returns account_id acc_cash and default flag 1.",
+      "independentExpectedBehavior": "Successful payment-account creation persists the account link and requested default selection.",
+      "fixtureSetup": "Fresh in-memory SQLite; create one default payment account linked to acc_cash and read it back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-ACC-011-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "The independently specified input 12.345 is asserted to persist as 12.35.",
+      "independentExpectedBehavior": "Two-decimal currency storage rounds 12.345 to 12.35.",
+      "fixtureSetup": "In-memory SQLite foundation; create one cheque and query its persisted amount.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-011-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "The stored cheque links customer party type and cust-1 while preserving bank and due-date context in the same persisted entity.",
+      "independentExpectedBehavior": "Creating a customer cheque should preserve the customer identity on the cheque record.",
+      "fixtureSetup": "In-memory SQLite foundation; create one received cheque and read its persisted party fields.",
       "relatedRiskIds": []
     },
     {
@@ -541,28 +640,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "ACC-011",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W04-ACC-011-CROSS_MODULE",
-      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
-      "assertionEvidence": "The stored cheque links customer party type and cust-1 while preserving bank and due-date context in the same persisted entity.",
-      "independentExpectedBehavior": "Creating a customer cheque should preserve the customer identity on the cheque record.",
-      "fixtureSetup": "In-memory SQLite foundation; create one received cheque and read its persisted party fields.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "ACC-011",
-      "axis": "calculation",
-      "caseId": "AUD-T01C-W04-ACC-011-CALCULATION",
-      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
-      "assertionEvidence": "The independently specified input 12.345 is asserted to persist as 12.35.",
-      "independentExpectedBehavior": "Two-decimal currency storage rounds 12.345 to 12.35.",
-      "fixtureSetup": "In-memory SQLite foundation; create one cheque and query its persisted amount.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "ACC-012",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
@@ -583,28 +660,133 @@
       "independentExpectedBehavior": "A pending cheque can become bounced once with its reason; later settle requests leave it unchanged.",
       "fixtureSetup": "In-memory SQLite foundation; create received cheque, bounce it, attempt settle, and query persisted status/notes.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-AUX-018-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven report records migration of an empty database",
+      "assertionEvidence": "The migration report returns zero legacy receipts, zero legacy payments and zero created ledger rows without errors.",
+      "independentExpectedBehavior": "An empty legacy dataset has zero payment rows to migrate and therefore zero new ledger movements.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with no legacy payments; run CashPhase7MigrationService and inspect its report.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-CSH-001-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "Opening cash is set to 100.00; the end count of 93.00 is independently compared with 100.00 and difference -7.00 is asserted.",
+      "independentExpectedBehavior": "Expected cash 100 minus counted cash 93 yields a shortage of 7, represented as counted-minus-expected difference -7.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash drawer and one open shift; query persisted expected/count/difference values.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-CSH-001-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "A shortage close writes a cash_reconciliation journal entry for the exact session ID.",
+      "independentExpectedBehavior": "A physical drawer shortage should be posted to the accounting journal under the same shift reference.",
+      "fixtureSetup": "Fresh in-memory SQLite; open a shift at 100 and close at 93; query linked reconciliation journal rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-001-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "An opening balance of -0.01 throws ArgumentError before a session is created.",
+      "independentExpectedBehavior": "Cash drawer opening must reject negative physical cash counts.",
+      "fixtureSetup": "Fresh in-memory SQLite; create one cash location, call open with negative then positive cash, and query session state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-CSH-001-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "The new shift is found in SQLite and then persisted closed with expected cash, counted cash and difference fields; one reconciliation journal is linked to it.",
+      "independentExpectedBehavior": "Opening creates durable shift state; closing persists final count and a linked shortage adjustment.",
+      "fixtureSetup": "Fresh in-memory SQLite with cash location linked to acc_cash; open then close and query session and journal tables.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-CSH-002-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "Persisted expected cash 100, counted cash 93 and difference -7 are asserted independently.",
+      "independentExpectedBehavior": "The close variance is counted cash minus expected cash, so 93 - 100 = -7.",
+      "fixtureSetup": "Fresh in-memory SQLite; open at 100 then close at 93 and inspect persisted shift totals.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-CSH-002-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "The persisted session status becomes closed and stores expected, counted and difference fields; the shortage journal is present.",
+      "independentExpectedBehavior": "Closing an open session must durably record the close and corresponding accounting variance.",
+      "fixtureSetup": "Fresh in-memory SQLite; open then close one cash drawer session and inspect its row and journal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "A context with no permissions receives StateError; drawer balance stays 100 and cash_operations remains empty.",
+      "independentExpectedBehavior": "A caller without cash management permission cannot create a deposit or mutate cash state.",
+      "fixtureSetup": "Fresh SQLite fixture with open shift; invoke CashOperationService.deposit with empty authorization permission set and inspect writes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash deposit retry is one balanced cash and journal movement",
+      "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
+      "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
+      "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-004-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash withdrawal replay with the same key removes cash once",
+      "assertionEvidence": "Both withdrawal calls return one operation ID; balance falls from 100 to 92 and exactly one keyed operation exists.",
+      "independentExpectedBehavior": "Replaying an identical $8 withdrawal with the same idempotency key should reduce cash only once.",
+      "fixtureSetup": "Fresh in-memory SQLite with $100 open drawer; invoke withdrawal twice with identical key and query balance/operation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "direct cash expense retry is one expense and one balance change",
+      "assertionEvidence": "Repeated expense returns the original operation ID; balance becomes 75 from 80 and only one keyed operation persists.",
+      "independentExpectedBehavior": "A repeated direct $5 cash expense with the same key should be applied once.",
+      "fixtureSetup": "Fresh in-memory SQLite with $80 open drawer; invoke expense twice using one idempotency key and query balance/rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "CSH-001",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "CSH-001",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-001",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "CSH-001",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "CSH-001",
-      "axis": "cross_module"
     },
     {
       "functionId": "CSH-001",
@@ -652,10 +834,6 @@
     },
     {
       "functionId": "CSH-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-003",
       "axis": "concurrency"
     },
     {
@@ -673,10 +851,6 @@
     {
       "functionId": "CSH-004",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-004",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "CSH-004",
@@ -709,10 +883,6 @@
     {
       "functionId": "CSH-006",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-006",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "CSH-006",
@@ -836,10 +1006,6 @@
     },
     {
       "functionId": "ACC-008",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "ACC-008",
       "axis": "permissions"
     },
     {
@@ -864,15 +1030,7 @@
     },
     {
       "functionId": "ACC-009",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "ACC-009",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-009",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "ACC-009",
@@ -905,10 +1063,6 @@
     {
       "functionId": "ACC-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "ACC-010",
@@ -1017,10 +1171,6 @@
     {
       "functionId": "AUX-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "calculation"
     },
     {
       "functionId": "AUX-018",
