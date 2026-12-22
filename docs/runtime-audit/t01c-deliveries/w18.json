@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3350f9b54a26cd6bb01e83d42d911a7e029e42d6",
+  "latestCommit": "00b6631e716888e52c70acf8a29b58647bd018f9",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -799,6 +799,50 @@
       "testDeclaration": "corrective row edit survives close and does not restore intermediate data",
       "assertionEvidence": "After the corrected row is committed, LocalDatabaseService reset closes SQLite; a new connection reads the original name/address and integrity_check reports ok.",
       "independentExpectedBehavior": "The final edited database row must survive a clean close and reopen without restoring the superseded intermediate edit."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-ROW",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "A new customer submitted through LocalDatabaseService appears as one typed row with the expected id/name in the admin snapshot after reopen.",
+      "independentExpectedBehavior": "Adding a database admin record must persist the new row and make it visible in the reopened admin data view."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-PHYSICAL",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "The accepted id is counted directly in the file-backed customers table; after reopen, adminEntries reads the accepted row from SQLite and integrity_check reports ok.",
+      "independentExpectedBehavior": "The newly added row must be written to physical SQLite storage and remain readable after a fresh connection."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-RETRY",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "The identical full-list payload is submitted twice and SQL confirms exactly one row exists for the accepted id.",
+      "independentExpectedBehavior": "Repeating the same add payload must not create duplicate customer rows."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-ROLLBACK",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "A trigger rejects the second row after a preceding update in the same typed payload batch; the operation errors, SQL shows the original row name and no rejected id, and the admin snapshot after reopen still contains only the original accepted row.",
+      "independentExpectedBehavior": "A failed multi-row add must roll back earlier statements in the same batch rather than leave partial row changes."
     }
   ],
   "remainingPairs": [
@@ -864,10 +908,6 @@
     },
     {
       "functionId": "SYS-037",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-037",
       "axis": "invalid_boundary"
     },
     {
@@ -876,23 +916,11 @@
     },
     {
       "functionId": "SYS-037",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-037",
       "axis": "cross_module"
     },
     {
       "functionId": "SYS-037",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-037",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-037",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-037",
@@ -1041,7 +1069,8 @@
     "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
     "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
     "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
-    "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted."
+    "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
+    "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
