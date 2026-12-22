@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "553fccb5e82c4165b22b87f470f09fb00af208a6",
+  "latestCommit": "cbe079755a85afe2bccae70a27ab67637f4d0358",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1055,6 +1055,33 @@
       "independentExpectedBehavior": "Concurrent wipe acknowledgements must remain scoped to their device and confirm receipt without racing into permanent deletion or altering other device records.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-015",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "resuming one device preserves its ACK cursor and leaves another device suspended",
+      "assertionEvidence": [
+        "After device A resumes, its stored peer ACK sequence remains 41 while the unrelated suspended device B retains sequence 73."
+      ],
+      "independentExpectedBehavior": "A device access suspension transition must not reset sync peer cursor state for that device or affect another peer.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W20-015",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "resuming one device preserves its ACK cursor and leaves another device suspended",
+      "assertionEvidence": [
+        "Calling resume for normalized device A twice leaves A resumed, B suspended and both stored ACK sequences unchanged.",
+        "The same access states and peer ACK sequences remain after file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Repeated resume of one target is idempotent and preserves the target and other devices\u2019 acknowledged sync progress.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1133,14 +1160,6 @@
     {
       "functionId": "SYS-024",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-024",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-024",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-024",
@@ -1377,7 +1396,7 @@
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
     "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
-    "Device access tests cover local per-device lifecycle state and token rotation. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
+    "Device access tests cover local per-device lifecycle state, token rotation, suspend/resume and cursor preservation. LAN request/ack tests use only ephemeral local Host listeners and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
