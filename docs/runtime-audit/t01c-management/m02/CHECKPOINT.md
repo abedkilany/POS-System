@@ -24,7 +24,7 @@
 | W16 | Security and accounts | 107 | 0 | 107 | Dispatched; worker delivery not yet integrated |
 | **Total** |  | **803** | **627** | **176** |  |
 
-All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. W14 was reviewed and integrated at 65/75; its 10 remaining retry/idempotency pairs have no stable request token or documented replay contract. W15 was reviewed and integrated at 50/80; 30 pairs remain in its delivery JSON. W16 is active (latest worker delivery draft: 32/107, not yet reviewed/integrated). W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
+All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. W14 was reviewed and integrated at 65/75; its 10 remaining retry/idempotency pairs have no stable request token or documented replay contract. W15 was reviewed and integrated at 50/80; 30 pairs remain in its delivery JSON. W16 is active; latest pushed worker checkpoint `f27cd22` has 43/107 authored claims and 64 remaining pairs, pending manager review/integration. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.
 
 ## Current documented blockers
 
@@ -38,7 +38,7 @@ All eight worker branches/worktrees were created from the preparation HEAD and p
 
 ## Review and execution rules
 
-1. Continue W16 to its full assigned partition where behavior can be specified; W14 is integrated at 65/75 with 10 documented replay-contract blockers, and W15 at 50/80 with 30 documented blockers. Record true blockers with source evidence.
+1. Continue W16 from its latest pushed 43/107 authored claims to the full assigned partition where behavior can be specified; W14 is integrated at 65/75 with 10 documented replay-contract blockers, and W15 at 50/80 with 30 documented blockers. Record true blockers with source evidence.
 2. Review exact manifest partition, unique source-visible case IDs, direct behavior assertions, independently derived expected outcomes, test-only changes, and accurate NOT_RUN status for each handoff.
 3. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
 4. Do not run tests, analyzer, build, app, or GitHub Actions. Do not mark PASS without execution.
