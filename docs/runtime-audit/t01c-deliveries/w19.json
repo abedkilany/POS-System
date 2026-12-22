@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ef35c7d051ae41d981eef1d1e1b94587b040bf88",
+  "latestCommit": "909c048d452184b087588206616db4e0679380d4",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -287,6 +287,17 @@
       "independentExpectedBehavior": "Authorized Direct configuration updates both the device sync identity and transport bootstrap configuration consistently in the same isolated store.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore running only local application state; no network, plan check, listener, or external service is invoked.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W19-DIRECT-SETTINGS-CONCURRENT-SAVE",
+      "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
+      "testDeclaration": "concurrent Direct settings saves persist one complete configuration",
+      "assertionEvidence": "Run two distinct DirectSyncSettings.save calls concurrently against one temporary SQLite file, query the local_key_values row directly, and assert exactly one row remains with a complete value matching either whole input. Reload through the application loader and assert all fields match that exact persisted row.",
+      "independentExpectedBehavior": "Concurrent saves to one Direct settings key leave one parseable, internally consistent configuration corresponding to one complete submitted value, without mixing fields or duplicating rows.",
+      "fixtureSetup": "Temporary isolated SQLite database, direct service settings saves, and independent SQL row read; no AppStore transport, network, or external service is involved.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -316,7 +327,6 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-040.concurrency",
     "SYS-040.sync",
     "SYS-043.invalid_boundary",
     "SYS-043.permissions",
@@ -372,7 +382,8 @@
     "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write.",
     "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup.",
     "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised.",
-    "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service."
+    "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service.",
+    "Concurrent Direct settings save coverage checks local same-key serialization and the final persisted value only; it does not establish how simultaneous UI drafts are resolved or which writer wins."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
