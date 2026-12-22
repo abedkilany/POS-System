@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "196121c692b30f65d5c864ce4c371ae7813ea51c",
+  "latestCommit": "8ee6aaf4949b5670bb4540bc1f1d4052851dfa13",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1721,6 +1721,18 @@
       "fixtureSetup": "Fresh SQLite AppStore and SalesPage; user configures one quick tile, then both save callbacks run before persistence flush and page remount.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-015-0053-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0053 stale inactive quick product cannot enter cart'",
+      "assertionEvidence": "A stale quick-grid slot referencing an inactive product is not shown and the editor cannot select Coffee from the inactive catalog; no cart line is created and stock remains 10.",
+      "independentExpectedBehavior": "An inactive catalog item cannot be added to a sale draft from a stale quick-grid reference.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is marked inactive while a persisted quick-grid slot still references its product ID, then SalesPage is mounted.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1747,10 +1759,6 @@
     {
       "functionId": "SAL-014",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-015",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SAL-016",
@@ -1780,8 +1788,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 104,
-  "remainingPairCount": 13,
+  "writtenPairCount": 105,
+  "remainingPairCount": 12,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
