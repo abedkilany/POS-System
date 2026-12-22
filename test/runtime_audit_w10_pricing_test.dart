@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,10 +16,39 @@ import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/product.dart';
 import 'package:ventio/models/supplier_product_price.dart';
+import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/data/app_store.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _W10CsvPicker extends FilePicker {
+  _W10CsvPicker(this.csv);
+
+  final String csv;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = true,
+    int compressionQuality = 30,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) async => FilePickerResult(<PlatformFile>[
+        PlatformFile(
+          name: 'w10_supplier_prices.csv',
+          size: utf8.encode(csv).length,
+          bytes: Uint8List.fromList(utf8.encode(csv)),
+        ),
+      ]);
+}
 
 Widget _saleHarness(Widget child) => MaterialApp(
       locale: const Locale('en'),
@@ -247,6 +278,71 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-a'), isNull);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+  });
+
+  // AUD-T01C-W10-PRICE-070 covers supplier-price CSV import;
+  // AUD-T01C-W10-PRICE-071 checks the saved SQLite row;
+  // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse.
+  testWidgets('supplier price CSV import preserves amount metadata and reaches purchase comparison',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.commerce.addOrUpdateSupplier(Supplier(
+      id: 'w10-csv-supplier', name: 'W10 CSV Supplier', phone: '',
+      address: '', notes: ''));
+    final priorPicker = FilePicker.platform;
+    FilePicker.platform = _W10CsvPicker(
+      'supplier,cost,currency,sku,min,lead,note\n'
+      'W10 CSV Supplier,12.5,LBP,SKU-W10,2,5,keep cool');
+    addTearDown(() => FilePicker.platform = priorPicker);
+
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final nameField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText?.startsWith(tr.text('product_name')) == true);
+    await tester.ensureVisible(nameField);
+    await tester.enterText(nameField, 'W10 CSV Product');
+    await tester.tap(find.text(tr.text('generate_barcode')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final csvButton = find.text(tr.text('csv'));
+    await tester.ensureVisible(csvButton);
+    await tester.tap(csvButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('csv_import_completed')), findsOneWidget);
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final product = store.catalog.products
+        .singleWhere((item) => item.name == 'W10 CSV Product');
+    final price = store.commerce.supplierProductPriceFor(
+      productId: product.id, supplierId: 'w10-csv-supplier')!;
+    expect(price.cost, 12.5);
+    expect(price.currency, 'LBP');
+    expect(price.supplierSku, 'SKU-W10');
+    expect(price.minOrderQty, 2);
+    expect(price.leadTimeDays, 5);
+    expect(price.notes, 'keep cool');
+    final stored = await SqliteMigrationManager.database!.customSelect(
+      "SELECT cost, currency, supplier_sku, min_order_qty, lead_time_days, notes "
+      "FROM supplier_product_prices WHERE product_id = '${product.id}' "
+      "AND supplier_id = 'w10-csv-supplier'").getSingle();
+    expect(stored.data['cost'], 12.5);
+    expect(stored.data['currency'], 'LBP');
+    expect(stored.data['supplier_sku'], 'SKU-W10');
+    expect(stored.data['min_order_qty'], 2);
+    expect(stored.data['lead_time_days'], 5);
+    expect(stored.data['notes'], 'keep cool');
+    final comparison = store.commerce.supplierPriceComparisonForProduct(product.id);
+    expect(comparison.single.unitCost, 12.5);
+    expect(comparison.single.currency, 'LBP');
   });
 
   // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012 covers override;
