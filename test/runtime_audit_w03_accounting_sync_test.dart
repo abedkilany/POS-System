@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart';
+import 'package:ventio/core/services/cash_operation_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -52,6 +54,58 @@ void main() {
         8.25,
         authorization: TestBusinessSessionContext(),
       );
+      await AccountingService.createCashLocation(
+        name: 'W03 default-role cash vault',
+        type: 'main_vault',
+        code: 'W03-DEFAULT-CASH',
+      );
+      final crossModuleAccount = await AccountingService.createAccount(
+        code: 'W03-CASH-CHART',
+        name: 'W03 account used by cash module',
+        type: 'asset',
+        normalBalance: 'debit',
+        parentId: 'acc_cash',
+      );
+      await AccountingService.createCashLocation(
+        name: 'W03 chart-linked cash vault',
+        type: 'main_vault',
+        code: 'W03-CHART-CASH',
+        accountId: crossModuleAccount.id,
+      );
+      final database = SqliteMigrationManager.database!;
+      final cashLocation = await database.customSelect(
+        "SELECT id, account_id FROM cash_locations "
+        "WHERE code = 'W03-DEFAULT-CASH'",
+      ).getSingle();
+      final cashAccount = await database.customSelect(
+        'SELECT parent_id FROM accounts WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(cashLocation.data['account_id'].toString()),
+        ],
+      ).getSingle();
+      expect(cashAccount.data['parent_id'], 'acc_cash');
+      final chartLinkedLocation = await database.customSelect(
+        "SELECT id, account_id FROM cash_locations WHERE code = 'W03-CHART-CASH'",
+      ).getSingle();
+      expect(chartLinkedLocation.data['account_id'], crossModuleAccount.id);
+      final cashOperation = await CashOperationService(
+        database,
+        authorization: TestBusinessSessionContext(),
+      ).deposit(
+        cashLocationId: cashLocation.data['id'].toString(),
+        counterpartAccountId: 'acc_owner_capital',
+        amount: 17,
+        idempotencyKey: 'W03-default-cash-role-probe',
+      );
+      final chartLinkedCashOperation = await CashOperationService(
+        database,
+        authorization: TestBusinessSessionContext(),
+      ).deposit(
+        cashLocationId: chartLinkedLocation.data['id'].toString(),
+        counterpartAccountId: 'acc_owner_capital',
+        amount: 8,
+        idempotencyKey: 'W03-chart-account-cash-probe',
+      );
       await AccountingService.createManualJournalEntry(
         entryDate: DateTime.utc(2037, 10, 2),
         description: 'W03 snapshot manual journal',
@@ -60,7 +114,6 @@ void main() {
           JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 26),
         ],
       );
-      final database = SqliteMigrationManager.database!;
       final sourceJournal = await database.customSelect(
         "SELECT id FROM journal_entries "
         "WHERE description = 'W03 snapshot manual journal' AND deleted_at = ''",
@@ -99,6 +152,7 @@ void main() {
           'accountingPeriods',
           'journalEntries',
           'journalLines',
+          'cashOperations',
         ]),
       );
       List<Map<String, dynamic>> rows(String key) =>
@@ -162,6 +216,23 @@ void main() {
               row['status'] == 'closed',
         ),
         isTrue,
+      );
+      expect(
+        rows('cashOperations').any((row) => row['id'] == cashOperation.id),
+        isTrue,
+      );
+      expect(
+        rows('cashOperations').any(
+          (row) => row['id'] == chartLinkedCashOperation.id,
+        ),
+        isTrue,
+      );
+      final linkedCashRow = rows('cashOperations').singleWhere(
+        (row) => row['id'] == chartLinkedCashOperation.id,
+      );
+      expect(
+        linkedCashRow['cash_location_id'],
+        chartLinkedLocation.data['id'],
       );
     },
     timeout: const Timeout(Duration(minutes: 3)),
