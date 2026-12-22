@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "987296352c88532ee8a7dbde51328293f77cbdef",
+  "latestCommit": "32f549e448aa6addf6b4245491a91eec7de238e4",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1626,16 +1626,23 @@
       "independentExpectedBehavior": "A cleared transient workstation cart remains empty across AppStore restart and never becomes a received purchase.",
       "fixtureSetup": "SQLite-backed AppStore and PurchaseWorkstationPage; add and clear one cart line, reopen the existing SQLite store into a fresh AppStore and inspect cart, purchases and stock.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-121",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cash page purchase return refund survives AppStore restart",
+      "assertionEvidence": "The CashPage refund workflow posts one linked supplier_refund/in cash-ledger row, and the same row remains after shutting down SQLite and reopening a fresh AppStore.",
+      "independentExpectedBehavior": "A supplier cash refund completed through the cash page remains durable across app/database restart.",
+      "fixtureSetup": "SQLite-backed AppStore with open cash drawer, source purchase and one-unit linked return; use CashPage refund dialog, close and reopen the validated database with a fresh AppStore, then re-query linked cash rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "PUR-001",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PUR-011",
-      "axis": "restart"
     },
     {
       "functionId": "PUR-014",
