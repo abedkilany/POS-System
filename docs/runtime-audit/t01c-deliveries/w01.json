@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "76d7743a92249704b9d8d7d579168dff9a8cd748",
+  "latestCommit": "196121c692b30f65d5c864ce4c371ae7813ea51c",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1709,6 +1709,18 @@
       "fixtureSetup": "Fresh SQLite AppStore and SalesPage; two consecutive real UI hold/restore cycles use the same cart name and one Coffee line.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-014-0052-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0052 concurrent quick-grid saves persist one tile'",
+      "assertionEvidence": "The same actual quick-grid layout save callback is invoked twice back-to-back; after writes flush and SalesPage remount, exactly one W01 concurrent tile exists and stock remains 10.",
+      "independentExpectedBehavior": "Concurrent repeat saves of one quick-grid mapping converge to one persisted mapping without business inventory effects.",
+      "fixtureSetup": "Fresh SQLite AppStore and SalesPage; user configures one quick tile, then both save callbacks run before persistence flush and page remount.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1731,10 +1743,6 @@
     {
       "functionId": "SAL-014",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-014",
-      "axis": "concurrency"
     },
     {
       "functionId": "SAL-014",
@@ -1772,8 +1780,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 103,
-  "remainingPairCount": 14,
+  "writtenPairCount": 104,
+  "remainingPairCount": 13,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
