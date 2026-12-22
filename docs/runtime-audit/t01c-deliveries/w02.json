@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "49900589ddee59492c016ab112702e76dd50918d",
+  "latestCommit": "987296352c88532ee8a7dbde51328293f77cbdef",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1582,6 +1582,50 @@
       "independentExpectedBehavior": "A draft-line removal targets the selected catalog product line and does not remove a different product.",
       "fixtureSetup": "SQLite-backed AppStore with two seeded catalog products and purchase dialog; add both, remove the first line, inspect remaining product identity, then remove the remaining line.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-117",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "After adding a new line, editing its quantity/cost, removing it and reopening the app store, purchase history is empty and stock is zero.",
+      "independentExpectedBehavior": "Unsaved purchase-line add state is transient and creates no durable purchase when the application restarts.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; add a catalog line, then shut down and reopen the existing SQLite store with a fresh AppStore and inspect history and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-118",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "An edited unsaved line (three units at $7) is removed during the form flow and no purchase/item rows or stock survive the fresh AppStore restart.",
+      "independentExpectedBehavior": "Transient edit form state is not durable before the separate purchase save action.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; edit a line in an unsaved draft, shut down/reopen AppStore against validated SQLite, then inspect empty history and zero stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-119",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "After removing the only unsaved line and restarting, SQLite contains no purchase and the fresh purchase history is empty.",
+      "independentExpectedBehavior": "Removing a transient line before save leaves no persistent row to restore after restart.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; add/edit/remove a line in an unsaved form, close and reopen the AppStore and inspect purchase rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-120",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cleared workstation cart remains empty after AppStore restart",
+      "assertionEvidence": "After adding three transient units, confirming clear, and reopening AppStore, the workstation has no cart item, no purchase row and zero stock.",
+      "independentExpectedBehavior": "A cleared transient workstation cart remains empty across AppStore restart and never becomes a received purchase.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchaseWorkstationPage; add and clear one cart line, reopen the existing SQLite store into a fresh AppStore and inspect cart, purchases and stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1598,24 +1642,8 @@
       "axis": "calculation"
     },
     {
-      "functionId": "PUR-015",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "restart"
-    },
-    {
       "functionId": "PUR-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-018",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [],
