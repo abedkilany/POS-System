@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -856,6 +858,180 @@ void main() {
       expect(await _count(database, 'accounts'), accountsBefore);
       expect(await AccountingService.readAccountRoleMap(), roleMapBefore);
       expect(await AccountingService.validateAccountRoleConfiguration(), isEmpty);
+    },
+  );
+
+  test(
+    'accounting records survive a real SQLite close and reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w03_restart_');
+      final file = File('${directory.path}${Platform.pathSeparator}accounting.sqlite');
+      try {
+        await SqliteMigrationManager.resetForTesting();
+        database = VentioDriftDatabase(NativeDatabase(file));
+        await database.initializeFoundation();
+        SqliteMigrationManager.useDatabaseForTesting(database);
+
+        final account = await AccountingService.createAccount(
+          code: 'W03-RESTART',
+          name: 'W03 durable account',
+          type: 'expense',
+          normalBalance: 'debit',
+        );
+        await AccountingService.updateAccount(
+          accountId: account.id,
+          code: 'W03-RESTART',
+          name: 'W03 edited durable account',
+          type: 'expense',
+          normalBalance: 'debit',
+        );
+        final inactiveAccount = await AccountingService.createAccount(
+          code: 'W03-RESTART-INACTIVE',
+          name: 'W03 inactive durable account',
+          type: 'expense',
+          normalBalance: 'debit',
+        );
+        await AccountingService.setAccountActive(
+          accountId: inactiveAccount.id,
+          active: false,
+        );
+        final deletedAccount = await AccountingService.createAccount(
+          code: 'W03-RESTART-DELETED',
+          name: 'W03 deleted durable account',
+          type: 'expense',
+          normalBalance: 'debit',
+        );
+        await AccountingService.deleteAccount(deletedAccount.id);
+        await AccountingService.updateAccountRole(
+          roleKey: 'sales_revenue',
+          accountId: 'acc_sales',
+        );
+        await AccountingService.createSimpleMasterData(
+          table: 'cost_centers',
+          code: 'W03-R-CC',
+          name: 'Restart Center',
+        );
+        await AccountingService.createSimpleMasterData(
+          table: 'accounting_branches',
+          code: 'W03-R-BR',
+          name: 'Restart Branch',
+        );
+        await AccountingService.updateDefaultVatRatePercent(
+          7.5,
+          authorization: TestBusinessSessionContext(),
+        );
+        await AccountingService.createAccountingPeriod(
+          name: 'W03 restart period',
+          startDate: DateTime.utc(2037, 9, 1),
+          endDate: DateTime.utc(2037, 9, 30),
+        );
+        final period = await database.customSelect(
+          "SELECT id FROM accounting_periods WHERE name = 'W03 restart period'",
+        ).getSingle();
+        final periodId = period.data['id'].toString();
+        await AccountingService.createManualJournalEntry(
+          entryDate: DateTime.utc(2037, 9, 10),
+          description: 'W03 durable manual journal',
+          lines: const <JournalLineDraft>[
+            JournalLineDraft(accountId: 'acc_rent_expense', debit: 18, credit: 0),
+            JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 18),
+          ],
+        );
+        final journal = await database.customSelect(
+          "SELECT id FROM journal_entries "
+          "WHERE description = 'W03 durable manual journal' AND deleted_at = ''",
+        ).getSingle();
+        final replacementId = await AccountingService.editManualJournalEntry(
+          activeEntryId: journal.data['id'].toString(),
+          entryDate: DateTime.utc(2037, 9, 11),
+          description: 'W03 durable replacement journal',
+          lines: const <JournalLineDraft>[
+            JournalLineDraft(accountId: 'acc_rent_expense', debit: 19, credit: 0),
+            JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 19),
+          ],
+        );
+        await AccountingService.closeAccountingPeriod(
+          periodId: periodId,
+          closedBy: 'W03-restart',
+        );
+        final countBeforeClose = await _count(
+          database,
+          'accounts',
+          where: "WHERE id = '${account.id}' AND deleted_at = ''",
+        );
+        expect(countBeforeClose, 1);
+
+        await SqliteMigrationManager.resetForTesting();
+        database = VentioDriftDatabase(NativeDatabase(file));
+        await database.initializeFoundation();
+        SqliteMigrationManager.useDatabaseForTesting(database);
+
+        expect(
+          (await AccountingService.listAccounts(activeOnly: false))
+              .singleWhere((row) => row.id == account.id)
+              .name,
+          'W03 edited durable account',
+        );
+        expect(
+          (await AccountingService.listAccounts(activeOnly: false))
+              .singleWhere((row) => row.id == inactiveAccount.id)
+              .isActive,
+          isFalse,
+        );
+        expect(
+          await _count(
+            database,
+            'accounts',
+            where: "WHERE id = '${deletedAccount.id}' AND deleted_at <> ''",
+          ),
+          1,
+        );
+        expect(
+          await AccountingService.resolveAccountRole('sales_revenue'),
+          'acc_sales',
+        );
+        expect(
+          await AccountingService.readDefaultVatRatePercent(),
+          7.5,
+        );
+        expect(
+          await _count(
+            database,
+            'cost_centers',
+            where: "WHERE code = 'W03-R-CC'",
+          ),
+          1,
+        );
+        expect(
+          await _count(
+            database,
+            'accounting_branches',
+            where: "WHERE code = 'W03-R-BR'",
+          ),
+          1,
+        );
+        expect(
+          await _count(
+            database,
+            'journal_entries',
+            where: "WHERE id = '$replacementId' "
+                "AND status = 'posted' AND deleted_at = ''",
+          ),
+          1,
+        );
+        expect(
+          await _count(
+            database,
+            'accounting_periods',
+            where: "WHERE name = 'W03 restart period' AND status = 'closed'",
+          ),
+          1,
+        );
+      } finally {
+        await SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+        database = await _openW03Database();
+      }
     },
   );
 }
