@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7fb5d6b78fa0a74574f0118c31e293e0b0168554",
+  "latestCommit": "47461f16b7dc38d05489fec16ca31f55eb114cb1",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1201,6 +1201,111 @@
       "relatedRiskIds": [
         "R19"
       ]
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-001-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "newly created account id and exact normalized fields are found in the exported accountingAccounts collection",
+      "independentExpectedBehavior": "the successful create result is represented by a persistent row in the cash/accounting snapshot",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-002-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the exported accountingAccounts row for the edited account contains its updated name",
+      "independentExpectedBehavior": "successful edits are reflected in the state serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-003-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the exported accountingAccounts row for the deactivated account has is_active equal to zero",
+      "independentExpectedBehavior": "the deactivated state is represented in the state serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-004-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the exported accountingAccounts row for the deleted account preserves its non-empty deleted_at tombstone",
+      "independentExpectedBehavior": "account deletion state is represented in the snapshot for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-006-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the posted manual journal entry remains in the exported journalEntries collection after subsequent edit marks it reversed",
+      "independentExpectedBehavior": "manual journal posting and its durable history are represented in the accounting snapshot",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-007-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the replacement journal id/description/status are present in the exported journalEntries collection",
+      "independentExpectedBehavior": "manual journal edit replacement state is serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-014-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the period created then closed is present as status closed in the exported accountingPeriods collection",
+      "independentExpectedBehavior": "the persisted closed-period state is serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": [
+        "R19"
+      ]
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-016-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the exported accountingSettings collection has default_vat_rate_percent value 8.25",
+      "independentExpectedBehavior": "the changed default VAT setting is serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W03-ACC-020-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the period created then closed is present by name/status in the exported accountingPeriods collection",
+      "independentExpectedBehavior": "the created accounting period record is serialized for synchronization",
+      "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1215,19 +1320,9 @@
       "reason": "The created account is consumed by another accounting service only; no separate business module consumes it in this fixture."
     },
     {
-      "functionId": "ACC-001",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
       "functionId": "ACC-002",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-002",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-003",
@@ -1235,19 +1330,9 @@
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
-      "functionId": "ACC-003",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
       "functionId": "ACC-004",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-004",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-006",
@@ -1260,29 +1345,14 @@
       "reason": "The suite repeats generic manual-journal reversal, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request is established."
     },
     {
-      "functionId": "ACC-006",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
       "functionId": "ACC-007",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
-      "functionId": "ACC-007",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
       "functionId": "ACC-014",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-014",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
     },
     {
       "functionId": "ACC-015",
@@ -1292,12 +1362,7 @@
     {
       "functionId": "ACC-015",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
-      "functionId": "ACC-016",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
+      "reason": "The sync test covers the cash_accounting snapshot collections, but no behavior assertion includes the created cost center/accounting branch in a sync snapshot."
     },
     {
       "functionId": "ACC-020",
@@ -1310,11 +1375,6 @@
       "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
-      "functionId": "ACC-020",
-      "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
-    },
-    {
       "functionId": "ACC-021",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
@@ -1322,7 +1382,7 @@
     {
       "functionId": "ACC-021",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
+      "reason": "No behavioral snapshot assertion includes the created cost center; only cash/accounting tables are covered by the new sync fixture."
     },
     {
       "functionId": "ACC-022",
@@ -1332,7 +1392,7 @@
     {
       "functionId": "ACC-022",
       "axis": "sync",
-      "reason": "No sync queue/transport observation is asserted by this isolated fixture."
+      "reason": "No behavioral snapshot assertion includes the created accounting branch; only cash/accounting tables are covered by the new sync fixture."
     },
     {
       "functionId": "AUX-074",
