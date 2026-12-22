@@ -146,3 +146,5 @@
 - W04 published snapshot-export contracts for cash location, shift, payment account, cash operations, transfer, reversal ledger and journal payloads. Delivery `36de518951051945b3986822d91be45d02fe2925`, test `b6872a4a2ed57f283e1fc5e50a19748403eb3c58`: 83/125, 42 remaining, exact partition, `NOT_RUN`.
 - W07 published real AppStore reporting/dashboard snapshot retry checks over purchase and sale fixtures. Delivery `7a4e350`, test `d0cf0ad0a4fb10b702338e205887bca1a2ce4cdb`: 23/91, 68 remaining, `NOT_RUN`.
 - Structural total across W01–W07 is now 508/863 before semantic acceptance (W01 114, W02 110, W03 96, W04 83, W05 65, W06 17, W07 23). W08 remains queued pending a free worker slot.
+- W07 added failure injection for operational-report metrics rebuild, asserting rollback preserves committed prior totals; now 25/91, 66 remaining, `NOT_RUN`, unique ID/declaration mapping. Latest test `8bf00e0b7c08c50de2fb4f6dd87b981808206f4f`, delivery `3d08673`.
+- Structural total currently 510/863 across W01–W07 before semantic acceptance; W08 still waits for worker capacity.
