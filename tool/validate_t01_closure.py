@@ -21,6 +21,7 @@ authored = [case for case in cases if case["id"].startswith("AUD-")]
 axes = [axis for row in obligations["axisObligations"] for axis in row["axes"].values()]
 unknown = obligations["literalUnknownLedger"]["cells"]
 require(len(registry["functions"]) == 383, "function count")
+require(all(function["applicability"] == "REQUIRED" and function.get("applicabilityReviewStatus") == "ADJUDICATED" for function in registry["functions"]), "function applicability summary")
 require(len(axes) == 4596, "applicability slot count")
 require(not any(axis["applicability"] == "PENDING" for axis in axes), "pending applicability")
 require(all(axis.get("reason") and axis.get("evidence") for axis in axes), "unsupported applicability evidence")
