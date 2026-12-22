@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8fea424926f3260a93893f18e694900887f99e90",
+  "latestCommit": "244c6e97f8742ca66eda8c5f396848e485cd41a5",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -678,6 +678,50 @@
       "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
       "assertionEvidence": "A typed customer row is physically inserted with BusinessSqliteStore.upsertEntityPayload into a temporary SQLite file; PRAGMA table_info confirms expected customers columns, and after reopen the admin snapshot and SQL query read the row from that file; integrity_check is ok.",
       "independentExpectedBehavior": "The admin browser must reflect actual file-backed table structure and row contents from SQLite, not only a serialized test fixture."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "A successful LocalDatabaseService.setString update changes the typed customer name/address; the test reads the updated values through SQL and adminEntries after reopen.",
+      "independentExpectedBehavior": "Editing a database row through the application storage API must update the intended typed row and preserve it across reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-PHYSICAL",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "The original and updated values are read directly from the file-backed customers table, then the reopened admin snapshot reads the final values from that same file.",
+      "independentExpectedBehavior": "A database row edit must be reflected in actual SQLite storage and remain present after a fresh connection opens the file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-RETRY",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "The same full-list edit is applied twice; one row remains for the same id and its name/address remain the expected values after reopen.",
+      "independentExpectedBehavior": "Repeating the same deterministic edit must not duplicate the row or produce a different final value."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-ROLLBACK",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "A trigger rejects an insert-or-replace edit; the write surfaces an error and subsequent SQL reads show the original row name/address unchanged.",
+      "independentExpectedBehavior": "A failed typed-row edit must roll back without partially replacing or deleting the previously committed row."
     }
   ],
   "remainingPairs": [
@@ -695,10 +739,6 @@
     },
     {
       "functionId": "SYS-011",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-011",
       "axis": "invalid_boundary"
     },
     {
@@ -707,23 +747,11 @@
     },
     {
       "functionId": "SYS-011",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-011",
       "axis": "cross_module"
     },
     {
       "functionId": "SYS-011",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-011",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-011",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-011",
@@ -960,7 +988,8 @@
     "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
     "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
     "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
-    "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted."
+    "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
+    "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
