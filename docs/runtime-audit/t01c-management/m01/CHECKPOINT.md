@@ -110,3 +110,5 @@
 - W04 checkpoint `5a41101` (test `e5f800c`): 29/125, 104 remaining. Adds concurrent transfer, insufficient-funds atomicity, cash location/opening balance, drawer close variance and cheque status behavior. Partial/unaccepted.
 - W01 checkpoint `bb6cba1`: 106/117, 11 remaining. Added held-cart SQLite-trigger failure-injection contract asserting the active draft remains and no held row is persisted; `NOT_RUN`, potential defect possible.
 - W01 checkpoint `1ecfbc2` (test `612decb`): 107/117, 10 remaining. Added held-cart restore persistence-failure injection; contract asserts the stored held cart survives remount and active cart remains empty. `NOT_RUN`.
+- W01 checkpoint `86cb842` (test `444dcbf`): 109/117, 8 remaining. Added two hold callbacks before either dialog completes, asserting one persisted held cart with one line; partial/unaccepted.
+- Earlier status note about W06 starting was inaccurate: the new-agent launch was blocked by the current concurrency cap. W06 branch/worktree remain provisioned but no tests have been written yet; I will correct this by starting its first batch directly in the next activity.
