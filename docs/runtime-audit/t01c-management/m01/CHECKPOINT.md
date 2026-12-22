@@ -32,3 +32,4 @@
 - W02 cleared the PUR-009 permission evidence mismatch at branch head `53b3d0f`: the denied settlement now snapshots/compares payment voucher, allocation, cash ledger, purchase journal, and payment-account transaction rows. Its 39 claims / 72 remaining checkpoint is still partial.
 - W01 addressed the three returned semantic mappings at checkpoint `9ea349e`: direct held-cart restore denial, quick-tile add/change/remove behavior and direct refund denial. Delivery is 51 claims / 66 remaining; the specifically reviewed claims now match their direct calls/assertions. Full W01 review remains pending.
 - W02 checkpoint advanced to `e1c8ba0`: 42 claims / 69 remaining after duplicate-purchase UI behavior and persisted finance snapshots for denied settlement. Partial; not accepted.
+- W02 checkpoint advanced to `ecca91d`: 43 claims / 68 remaining; adds a direct purchase PDF artifact scenario. It remains partial and unaccepted; no test execution.
