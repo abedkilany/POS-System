@@ -2,7 +2,7 @@
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3f31b8c83c16aba154f7671582e402979a965ccb",
+  "latestCommit": "1f8f4ce35fd3d3ff99861588abccf650921d300a",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -573,13 +573,20 @@
       "independentExpectedBehavior": "A failed delete must leave durable and cached customer state unchanged and must not persist a delete event.",
       "fixtureSetup": "Create one customer, install an ID-scoped BEFORE UPDATE abort trigger, invoke delete, remove trigger in finally, and inspect row/cache/events.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W06-CUS001-RESTART",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS001-RESTART customer create survives a fresh AppStore restart",
+      "assertionEvidence": "After preparing and disposing the first AppStore, a newly initialized AppStore sees the same active SQLite customer row and its original name/phone.",
+      "independentExpectedBehavior": "A successfully created customer must remain durable and load into a new application store instance after restart.",
+      "fixtureSetup": "Create one customer in the Phase 5 SQLite fixture, prepare the store for shutdown, dispose it, initialize a fresh AppStore without resetting SQLite, and query both SQLite and the hydrated collection.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "CUS-001",
-      "axis": "restart"
-    },
     {
       "functionId": "CUS-002",
       "axis": "permissions"
