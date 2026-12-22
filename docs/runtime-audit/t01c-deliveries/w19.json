@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "39a807745f569cdd3184e542ea91a04db0294908",
+  "latestCommit": "f24c7619c329d59839d6d344b270b93340200e7e",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -342,6 +342,28 @@
       "independentExpectedBehavior": "Locally generated LAN pairing state persists across local database/AppStore reopen, including the code validity deadline and Host configuration.",
       "fixtureSetup": "Temporary SQLite file reopened by fresh VentioDriftDatabase and AppStore; the host-start boundary is an in-process fake that opens no socket. No peer/service is contacted.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-043",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W19-SYNC-TRACE-EMPTY-CLEAR",
+      "testPath": "test/runtime_audit_w19_sync_trace_clear_test.dart",
+      "testDeclaration": "clear sync trace removes only trace lines and tolerates an empty trace",
+      "assertionEvidence": "Clear an initially mixed local log, then invoke clearSyncTrace again when no sync trace lines remain, and call it once more after clear made the log empty. Assert the log remains empty at the empty boundary.",
+      "independentExpectedBehavior": "Clearing an empty sync trace is a safe no-op and produces an empty diagnostics list without an error.",
+      "fixtureSetup": "Process-local SyncDiagnosticsLog ValueNotifier reset in setUp/tearDown; no filesystem, network, or service is involved.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-043",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W19-SYNC-TRACE-MIXED-CLEAR",
+      "testPath": "test/runtime_audit_w19_sync_trace_clear_test.dart",
+      "testDeclaration": "clear sync trace removes only trace lines and tolerates an empty trace",
+      "assertionEvidence": "Seed two [SYNC_TRACE] lines around a distinct [DIRECT_WEBRTC] diagnostic, call clearSyncTrace, and assert both sync lines are absent while the unrelated diagnostic remains exactly visible. Repeated clearing preserves it.",
+      "independentExpectedBehavior": "The clear action removes targeted sync trace entries without deleting unrelated diagnostic records.",
+      "fixtureSetup": "Process-local SyncDiagnosticsLog ValueNotifier with independently seeded sync and Direct WebRTC lines; no persisted storage or external process is involved.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -368,10 +390,8 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-043.invalid_boundary",
     "SYS-043.permissions",
     "SYS-043.physical_reads_writes",
-    "SYS-043.failure_atomicity",
     "SYS-043.restart",
     "AUX-011.normal",
     "AUX-011.invalid_boundary",
@@ -427,7 +447,8 @@
     "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available.",
     "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange.",
     "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit.",
-    "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart."
+    "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart.",
+    "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
