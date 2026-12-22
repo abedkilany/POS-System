@@ -308,6 +308,87 @@ void main() {
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-draft-calculation'"), 0);
     });
 
+    test('[AUD-T01C-W05-056] posted expense edit permission denial preserves original document and journal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-denied', amount: 80));
+      await store.commerce.postExpense('w05-edit-denied', paidInCash: false);
+      final actor = store.security.activeUser!;
+      await store.security.applySessionUser(activeUser:actor.copyWith(deniedPermissions:<String>{AppPermission.expensesManage}),currentRole:'Admin',permissions:Set<String>.from(AppPermission.all),rememberLogin:true);
+      await expectLater(store.commerce.editPostedExpense(expenseId:'w05-edit-denied',expectedVersion:1,amount:95),throwsStateError);
+      expect(await _rows('expenses', "id='w05-edit-denied' AND expense_status='Posted' AND version=1 AND amount=80"),1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-denied' AND status='posted'"),1);
+    });
+
+    test('[AUD-T01C-W05-057] cancellation permission denial leaves posted expense and journal intact', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-denied', amount: 80));
+      await store.commerce.postExpense('w05-cancel-denied', paidInCash:false);
+      final actor=store.security.activeUser!;
+      await store.security.applySessionUser(activeUser:actor.copyWith(deniedPermissions:<String>{AppPermission.expensesManage,AppPermission.expensesCancel}),currentRole:'Admin',permissions:Set<String>.from(AppPermission.all),rememberLogin:true);
+      await expectLater(store.commerce.cancelExpense('w05-cancel-denied',reason:'denied'),throwsStateError);
+      expect(store.commerce.expenses.singleWhere((e)=>e.id=='w05-cancel-denied').isPosted,isTrue);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-cancel-denied' AND status='posted'"),1);
+    });
+
+    test('[AUD-T01C-W05-058] concurrent posted cancellations retain one inverse journal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-race', amount: 80));
+      await store.commerce.postExpense('w05-cancel-race',paidInCash:false);
+      await Future.wait(<Future<void>>[
+        store.commerce.cancelExpense('w05-cancel-race',reason:'race A'),
+        store.commerce.cancelExpense('w05-cancel-race',reason:'race B'),
+      ]);
+      expect(await _rows('journal_entries', "reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-cancel-race') AND status='posted'"),1);
+      expect(store.commerce.expenses.singleWhere((e)=>e.id=='w05-cancel-race').isCancelled,isTrue);
+    });
+
+    test('[AUD-T01C-W05-059] posted cancellation publishes its local expense sync event', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-sync', amount: 80));
+      await store.commerce.postExpense('w05-cancel-sync',paidInCash:false);
+      await store.commerce.cancelExpense('w05-cancel-sync',reason:'sync cancel');
+      expect(store.sync.changes.where((c)=>c.entityType=='expense'&&c.entityId=='w05-cancel-sync').map((c)=>c.operation),contains('cancel'));
+      expect(await _rows('expenses', "id='w05-cancel-sync' AND expense_status='Cancelled'"),1);
+    });
+
+    test('[AUD-T01C-W05-060] cancelling a posted credit expense writes an equal and opposite journal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-math', amount: 80));
+      await store.commerce.postExpense('w05-cancel-math',paidInCash:false);
+      await store.commerce.cancelExpense('w05-cancel-math',reason:'amount oracle');
+      final inverse=await SqliteMigrationManager.database!.customSelect("SELECT jl.debit,jl.credit FROM journal_lines jl JOIN journal_entries je ON je.id=jl.entry_id WHERE je.reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-cancel-math') AND je.status='posted'").get();
+      expect(inverse.fold<double>(0,(s,r)=>s+(r.data['debit'] as num).toDouble()),80);
+      expect(inverse.fold<double>(0,(s,r)=>s+(r.data['credit'] as num).toDouble()),80);
+    });
+
+    test('[AUD-T01C-W05-061] posted expense edit publishes the dedicated posted edit sync operation', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-sync', amount: 80));
+      await store.commerce.postExpense('w05-edit-sync',paidInCash:false);
+      await store.commerce.editPostedExpense(expenseId:'w05-edit-sync',expectedVersion:1,amount:95);
+      expect(store.sync.changes.where((c)=>c.entityType=='expense'&&c.entityId=='w05-edit-sync').map((c)=>c.operation),contains('posted_edit'));
+      expect(await _rows('expenses', "id='w05-edit-sync' AND version=2 AND amount=95"),1);
+    });
+
+    test('[AUD-T01C-W05-062] failed draft edit keeps the persisted prior amount unchanged', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-fail', amount: 80));
+      await SqliteMigrationManager.database!.customStatement('''CREATE TRIGGER w05_abort_draft_edit BEFORE UPDATE ON expenses
+        WHEN OLD.id='w05-update-fail' BEGIN SELECT RAISE(ABORT,'W05 injected draft edit failure'); END;''');
+      await expectLater(store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-fail', amount: 95)),throwsA(anything));
+      expect(await _rows('expenses', "id='w05-update-fail' AND expense_status='Draft' AND amount=80"),1);
+    });
+
+    test('[AUD-T01C-W05-063] failed draft deletion leaves original row active and no delete sync event', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-delete-fail'));
+      await SqliteMigrationManager.database!.customStatement('''CREATE TRIGGER w05_abort_draft_delete BEFORE UPDATE ON expenses
+        WHEN OLD.id='w05-delete-fail' BEGIN SELECT RAISE(ABORT,'W05 injected draft delete failure'); END;''');
+      await expectLater(store.commerce.deleteDraftExpense('w05-delete-fail'),throwsA(anything));
+      expect(await _rows('expenses', "id='w05-delete-fail' AND deleted_at='' AND expense_status='Draft'"),1);
+      expect(store.sync.changes.where((c)=>c.entityType=='expense'&&c.entityId=='w05-delete-fail').map((c)=>c.operation),isNot(contains('delete')));
+    });
+
+    test('[AUD-T01C-W05-064] deleting a draft records its local sync operation without financial reversal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-delete-sync'));
+      await store.commerce.deleteDraftExpense('w05-delete-sync');
+      expect(store.sync.changes.where((c)=>c.entityType=='expense'&&c.entityId=='w05-delete-sync').map((c)=>c.operation),contains('delete'));
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-delete-sync'"),0);
+      expect(await _rows('cash_ledger_transactions', "reference_type='expense' AND reference_id='w05-delete-sync'"),0);
+    });
+
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-repeat'));
       await store.commerce.postExpense('w05-cancel-repeat', paidInCash: false);
