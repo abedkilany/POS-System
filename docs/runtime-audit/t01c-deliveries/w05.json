@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c435d73",
+  "latestCommit": "6f119db",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1434,6 +1434,17 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W05-082",
+      "testPath": "test/runtime_audit_w05_expense_print_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-082] individual PDF builds from the persisted posted expense and store profile",
+      "assertionEvidence": "Persist an expense through AppStore create/post workflow, obtain the actual persisted model/profile, and assert the PDF builder returns a valid artifact.",
+      "independentExpectedBehavior": "One Posted 24.00 expense in SQLite loaded into AppStore and passed with that store\u2019s profile to individual PDF builder.",
+      "fixtureSetup": "One Posted 24.00 expense in SQLite loaded into AppStore and passed with that store\u2019s profile to individual PDF builder.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1456,11 +1467,6 @@
       "functionId": "EXP-011",
       "axis": "calculation",
       "reason": "Open: printing an individual expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-011",
-      "axis": "cross_module",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
