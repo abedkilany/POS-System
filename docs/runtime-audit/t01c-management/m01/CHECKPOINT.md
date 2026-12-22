@@ -119,3 +119,6 @@
 - W01 remote advanced via GitHub connector: test commit `c690369`, delivery commit `9f65f04`; 114/117, three calculation pairs remain (SAL013/019/020). Four permission contracts remain `NOT_RUN` with missing-guard risks recorded.
 - W04 recovered remote checkpoint through GitHub API at branch commit `9e2c5b287ace87705efd46965587f1211a255630`; delivery points to mirrored test commit `e62cb71f919ab8079a3f1df9053146844eb44b03`. W04's remote is authoritative while local Git credentials are unavailable.
 - W05 reports its remote push recovered through commit `e16165e`; 11 claims and 72 remaining of 83. `NOT_RUN`; remote branch is authoritative for that checkpoint.
+- W01 completed its current worker session at 114/117 claims, 3 calculation pairs remaining (SAL013/019/020); delivery is exact, `NOT_RUN`, and its remote branch is at test `c690369` / delivery `9f65f04`. Manager semantic review pending.
+- W04 remote checkpoint advanced via GitHub API: test `9a37acf45c7627201da46b0dbb492f938efac6e0`, delivery `b0b02c4693792af94b4b68ec4e1f6e576861ea56`; current count 42/125, 83 remaining.
+- W07 Assets & Reports (91) launched on its isolated branch/worktree with GPT-6 Luna High as a new slot opened.
