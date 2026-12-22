@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "604e7232c2d24e57e8ca3020806ecbc43de9d378",
+  "latestCommit": "526fda1860ea0ea157fb0854f828fe92093d9c6a",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -166,6 +166,39 @@
       "independentExpectedBehavior": "A failed parse does not partially replace or silently rewrite the malformed stored setting.",
       "fixtureSetup": "LocalDatabaseService in-memory test store with one malformed JSON value; no other settings writes occur in the case.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-CODE",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code generation saves a local code and expiry",
+      "assertionEvidence": "Call the actual LAN transport adapter with an isolated Host AppStore and fake local startHost boundary. Assert the app-generated 8-character code, LAN pairing contract fields, and expiry returned by the adapter. The fake does not bind a socket or implement a host.",
+      "independentExpectedBehavior": "A configured Host receives a locally generated LAN pairing code with the expected host/store metadata and an expiry within the requested lifetime.",
+      "fixtureSetup": "Temporary SQLite-backed AppStore and fake LanSyncService.startHost method that records the requested port; no socket, remote peer, or service is contacted.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-CODE",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code generation saves a local code and expiry",
+      "assertionEvidence": "Reload LanSyncSettings and query the isolated SQLite local_key_values table directly. Assert one row stores the exact returned secret and pairingCodeExpiresAt value.",
+      "independentExpectedBehavior": "Pairing code and expiry are written into the local LAN settings record and can be read from SQLite.",
+      "fixtureSetup": "Temporary isolated SQLite file, actual LocalDatabaseService persistence, and a fake host-start boundary; no real listener or outside service.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-CLIENT-DENIED",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code generation refuses a Client before host start",
+      "assertionEvidence": "Use a Client AppStore with host-mode settings and call the actual adapter. Assert a forbiddenRole result, empty code, zero fake startHost calls, and preservation of the preexisting local secret.",
+      "independentExpectedBehavior": "A Client cannot generate a LAN Host pairing code; the transport boundary is not called and prior pairing settings remain intact.",
+      "fixtureSetup": "Temporary isolated SQLite-backed Client AppStore and local fake startHost boundary. No host listener or network is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -188,10 +221,7 @@
     "SYS-016.concurrency",
     "SYS-017.concurrency",
     "SYS-017.restart",
-    "SYS-021.normal",
     "SYS-021.invalid_boundary",
-    "SYS-021.permissions",
-    "SYS-021.physical_reads_writes",
     "SYS-021.cross_module",
     "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
@@ -257,7 +287,8 @@
   "potentialDefects": [
     "No runtime observations were made because execution is prohibited.",
     "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
-    "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed."
+    "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
+    "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
