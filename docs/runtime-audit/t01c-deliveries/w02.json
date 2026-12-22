@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2ab344f83f9295b8ce01dc9263ab99f8648278a8",
+  "latestCommit": "ad8c02c71bd5c1ababf9cdd929ef35400c2606a1",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1098,6 +1098,17 @@
       "independentExpectedBehavior": "A committed posted-return edit is durably synchronized once; rejected updates add no event.",
       "fixtureSetup": "SQLite-backed AppStore with a received source purchase and linked return; authorize and edit the posted return, then attempt rejected empty and stale edits and inspect durable sync events, return rows, source and inventory.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-064",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent cancellation reverses one purchase only once",
+      "assertionEvidence": "Two concurrent cancelPurchase calls leave stock at zero, exactly one active purchase_cancel stock movement, two posted purchase journal rows total including original and reversal, and the source marked cancelled with reversal_applied.",
+      "independentExpectedBehavior": "Concurrent attempts to reverse one two-unit receipt must not duplicate inventory, payable or reversal accounting effects.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a two-unit received credit purchase; authorize purchase reversal and issue two concurrent public cancel calls, then inspect source, stock movements and posted journals.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1128,10 +1139,6 @@
     {
       "functionId": "PUR-003",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-006",
-      "axis": "concurrency"
     },
     {
       "functionId": "PUR-006",
