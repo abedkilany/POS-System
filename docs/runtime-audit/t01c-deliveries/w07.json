@@ -438,17 +438,6 @@
     },
     {
       "functionId": "ACC-018",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W07-ACC018",
-      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC018 concurrent depreciation caps each month at remaining cost",
-      "assertionEvidence": "Reads depreciation rows and linked posted journal totals directly from SQLite.",
-      "independentExpectedBehavior": "Three schedule rows persist and depreciation GL debits/credits each total $100.",
-      "fixtureSetup": "Same $100 / 3-month fixture; queries require posted, nondeleted rows.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "ACC-018",
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W07-ACC018-ATOMIC",
       "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
@@ -467,17 +456,6 @@
       "assertionEvidence": "Calls all-assets operation before acquisition month with future and zero-life assets; checks zero result and no rows.",
       "independentExpectedBehavior": "No elapsed month or no positive life yields no depreciation periods.",
       "fixtureSetup": "Fresh SQLite; future-dated $60 asset and $60 zero-life asset; cutoff Dec 31 2025.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "ACC-019",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W07-ACC019",
-      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
-      "testDeclaration": "AUD-T01C-W07-ACC019 future and zero-life assets receive no depreciation",
-      "assertionEvidence": "Counts schedule rows after all-assets operation.",
-      "independentExpectedBehavior": "No ineligible depreciation periods are persisted.",
-      "fixtureSetup": "Same future/zero-life fixtures; direct SQLite query.",
       "relatedRiskIds": []
     },
     {
