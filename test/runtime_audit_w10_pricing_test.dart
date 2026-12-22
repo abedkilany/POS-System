@@ -122,7 +122,8 @@ void main() {
 
   // AUD-T01C-W10-PRICE-025 covers persistence; AUD-T01C-W10-PRICE-026 covers concurrent writes;
   // AUD-T01C-W10-PRICE-027 covers a missing delete; AUD-T01C-W10-PRICE-029 covers failed validation atomicity;
-  // AUD-T01C-W10-PRICE-030/031 cover supplier price sync events.
+  // AUD-T01C-W10-PRICE-030 covers supplier write sync; AUD-T01C-W10-PRICE-031
+  // covers supplier deletion sync.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
