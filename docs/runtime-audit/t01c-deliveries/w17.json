@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e6b1e56c785b48735879449913a37b63004278ec",
+  "latestCommit": "ecfc5dcb4d09416cdd7a3822a3f928ad8928d33e",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -473,28 +473,317 @@
       "independentExpectedBehavior": "If a daily artifact for the current date already exists, repeating the automatic due check must not overwrite it or create a duplicate.",
       "fixtureSetup": "Fresh phase-5 SQLite-backed Host AppStore, enabled local schedule using a temporary directory, and one seeded today-stamped daily fixture file.",
       "relatedRiskIds": []
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-029",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-DRIVE-SETTINGS-ROUNDTRIP",
+      "testDeclaration": "Drive schedule persists while OAuth credentials stay in secure storage",
+      "assertionEvidence": "Save fixed enabled/client/folder/token/schedule configuration and reload it through GoogleDriveBackupService.loadSettings; compare each setting and expiration against fixture constants.",
+      "independentExpectedBehavior": "Locally configured Drive schedule and credential metadata reload to the saved values."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-029",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-SECRET-STORAGE",
+      "testDeclaration": "Drive schedule persists while OAuth credentials stay in secure storage",
+      "assertionEvidence": "Assert client ID/folder fields are stored as scalar settings, sensitive client secret and tokens are absent from LocalDatabaseService scalar keys, and the exact secret values are present through secure-storage reads.",
+      "independentExpectedBehavior": "Non-secret configuration is persisted locally while OAuth/client secret values are isolated in secure storage."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-029",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W17-DRIVE-BLANK-SECRET",
+      "testDeclaration": "saving blank Drive credentials clears only local secret material",
+      "assertionEvidence": "Save previously non-empty credentials, save trimmed-blank client secret/refresh token/access token, reload, and assert authorization is false while client/folder configuration remains.",
+      "independentExpectedBehavior": "Blank credential inputs clear stored secret material and do not erase unrelated Drive configuration."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-029",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W17-DRIVE-LEGACY-TOKEN-MIGRATION",
+      "testDeclaration": "legacy Drive token migrates once from scalar storage to secure storage",
+      "assertionEvidence": "Seed a legacy scalar refresh token, read settings twice, then assert both reads return the same token, scalar storage is empty, and secure storage contains one unchanged value.",
+      "independentExpectedBehavior": "Repeated settings loads after migrating a legacy token preserve one credential in secure storage and do not recreate a plaintext scalar copy."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-031",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT",
+      "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
+      "assertionEvidence": "After seeding settings with authorization and a fixed token expiry, call disconnect twice and reload; assert disabled/unauthorized state while client ID, secret, folder and retention settings remain.",
+      "independentExpectedBehavior": "Disconnect removes local authorization and expires access metadata while preserving reusable local Drive configuration."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-031",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT",
+      "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
+      "assertionEvidence": "Read secure refresh/access token values and the reloaded local expiration after disconnect and require the secrets to be absent and expiration null.",
+      "independentExpectedBehavior": "Disconnect performs local deletion of both token secrets and clears the local token expiry record."
+    },
+    {
+      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
+      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-031",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT-REPLAY",
+      "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
+      "assertionEvidence": "Invoke disconnect twice and assert the final settings and secure-token absence remain the same valid disconnected state.",
+      "independentExpectedBehavior": "Repeating local disconnect is safe and does not restore credentials or erase unrelated client/folder/schedule settings."
     }
   ],
   "remainingPairs": [
     {
-      "functionId": "AUX-012",
-      "axis": "concurrency"
+      "functionId": "SYS-027",
+      "axis": "permissions"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-027",
       "axis": "cross_module"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-027",
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-028",
       "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "restart"
     },
     {
       "functionId": "AUX-012",
       "axis": "normal"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "invalid_boundary"
     },
     {
       "functionId": "AUX-012",
@@ -506,11 +795,23 @@
     },
     {
       "functionId": "AUX-012",
-      "axis": "restart"
+      "axis": "cross_module"
     },
     {
       "functionId": "AUX-012",
       "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "restart"
     },
     {
       "functionId": "AUX-012",
@@ -518,18 +819,6 @@
     },
     {
       "functionId": "AUX-026",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-026",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-026",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-026",
       "axis": "normal"
     },
     {
@@ -538,11 +827,31 @@
     },
     {
       "functionId": "AUX-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-026",
       "axis": "restart"
     },
     {
       "functionId": "AUX-027",
-      "axis": "concurrency"
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "physical_reads_writes"
     },
     {
       "functionId": "AUX-027",
@@ -550,284 +859,24 @@
     },
     {
       "functionId": "AUX-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-027",
       "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-027",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-042",
       "axis": "restart"
     }
   ],
   "potentialDefects": [
-    "The assigned UI and Drive workflows, automatic scheduler 02:00 timing boundary, retries/concurrency/failure recovery and restart behavior remain partly untested. The system clock is not injectable in the public due-check API, so this batch covers deterministic Host gate and same-day de-duplication only.",
-    "No external Drive/service outcome was tested or inferred. No runtime defect was observed because execution is NOT_RUN."
+    "The assigned Drive OAuth, account/network completion, remote upload/list/download, import-picker UI, exact automatic scheduling due window, retries/concurrency/failure recovery and restart paths remain open; no external/provider outcome was tested.",
+    "No runtime result is available because execution is prohibited."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
