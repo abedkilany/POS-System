@@ -344,7 +344,8 @@ void main() {
     reloaded.dispose();
   });
 
-  // AUD-T01C-W10-BARCODE-015 covers trimmed clipboard copy and success feedback.
+  // AUD-T01C-W10-BARCODE-015 covers trimmed clipboard copy and success feedback;
+  // AUD-T01C-W10-BARCODE-031 covers the clipboard platform write.
   testWidgets('copy product barcode trims the value and reports success',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
