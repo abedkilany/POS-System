@@ -205,7 +205,8 @@ void main() {
     expect(find.textContaining('${tr.text('print_barcodes')} (0)'), findsOneWidget);
   });
 
-  // AUD-T01C-W10-BARCODE-013 covers invalid label-date rejection.
+  // AUD-T01C-W10-BARCODE-013 covers invalid label-date rejection;
+  // AUD-T01C-W10-BARCODE-021 checks rejected settings are not persisted.
   testWidgets('barcode print settings reject a missing required date',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -213,6 +214,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final store = await support.readyPhase5SqliteStore();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('barcode_label_production_date'), isNull);
+    expect(prefs.getString('barcode_label_expiry_date'), isNull);
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-label-invalid-date', code: 'W10-LABEL-DATE',
       name: 'W10 Label Date', stock: 0, price: 5)
@@ -229,6 +233,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(tr.text('barcode_invalid_date')), findsOneWidget);
     expect(find.text(tr.text('barcode_print_settings')), findsOneWidget);
+    expect(prefs.getString('barcode_label_production_date'), isNull);
+    expect(prefs.getString('barcode_label_expiry_date'), isNull);
   });
 
   // AUD-T01C-W10-BARCODE-014 covers saved print-option reads;
