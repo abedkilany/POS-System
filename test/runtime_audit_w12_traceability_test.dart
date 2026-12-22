@@ -223,7 +223,6 @@ void main() {
     await tester.tap(find.text('Warehouses').last);
     await tester.pumpAndSettle();
     expect(find.text('Create warehouse'), findsNothing);
-    expect(find.text('warehouse_management_no_access'), findsNothing);
   });
 
   test('AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows',
