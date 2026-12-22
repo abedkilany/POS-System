@@ -18,12 +18,12 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Partial draft: 3 distinct pairs claimed; manager review pending |
+| W17 | 95 | Partial delivery accepted: 4 claims, 91 remaining |
 | W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
 | W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
-| W20 | 120 | Returned for correction: database teardown and restart claims need stronger evidence |
+| W20 | 120 | Returned for correction: isolate application lifecycle teardown |
 | W21 | 110 | Dispatched |
-| W22 | 85 | Dispatched in next available slot |
+| W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Queued |
 | W24 | 108 | Queued |
 
@@ -36,10 +36,13 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 partial handoff accepted after static review of the isolated file-backed SQLite tests and delivery mapping. Accepted claims: 6/94; 88 remain. Test commit: `385bc70a6925720e3153eb0d3a5ae829e2181d65`; delivery metadata commit: `8c900ef`. Merged to M03 at `03c879e` and pushed both branches.
 - W19 returned: its Direct settings persistence test uses `useInMemoryStoreForTesting`, so the `physical_reads_writes` claim is unsupported. Worker asked to replace the claim or use an isolated real SQLite fixture and update the partition. No W19 commit integrated.
 - W20 returned: its test fixture lacks per-test database shutdown/reset, and AppStore reinitialization over the same open database does not establish process-restart persistence. Worker asked to isolate cleanup and narrow/re-prove restart claims. No W20 commit integrated.
-- W17 manager-authored delivery currently lists 3 distinct supported pairs and 92 remaining. It is not yet integrated or marked accepted.
+- W17 manager-authored handoff accepted after matching all claims to assigned pairs and review of the local backup service calls and isolated temp artifacts. Claims: 4/95; 91 remain. Test commit `16b8bb2`; corrected delivery commit `f7f3434`; merged at `7fb78a4`.
 
 ### Batch 2 checkpoint
 
 - W19 corrected the fixture to a temporary file-backed SQLite database, closed and reopened it, and now claims only `SYS-040.physical_reads_writes` (1/90). Static review accepted the revised evidence. Test commit `4da1cf0`; delivery commit `b010472`; merged at `ef5e725` and pushed both branches.
+- W22 partial handoff accepted after reviewing direct application-owned manifest parsing and version comparison with fixed local input (no external request claim). Claims: 2/85; 83 remain. Test commit `3507855`; delivery commit `f6f20c0`; merged at `5aad0f0` and pushed both branches.
 - W18 remains accepted at 6/94 (88 remaining), merged at `03c879e`.
-- W21 and W22 are now dispatched as concurrency slots became available. W17 manager claims remain under review. W20 correction is still pending.
+- W21 is active. W20 resolved file isolation and close/reopen evidence but manager review identified that the fixture should also close the AppStore instances it owns before releasing the database; that cleanup improvement is requested. The W20 handoff remains unaccepted.
+
+Accepted partial delivery total: 13 exact pairs across W17, W18, W19, and W22. M03 still has 750 assigned pairs without an accepted claim, before W20/W21/W23/W24 deliveries.
