@@ -3,7 +3,7 @@
   "workerId": "W08",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "549c0b22ed23b618a062ebe708f90029671172af",
+  "latestCommit": "45be1fa1de2e3785df1414798ccfc34d79d108d2",
   "exactAssignedPairs": [
     {
       "functionId": "SUP-001",
@@ -849,6 +849,83 @@
       "independentExpectedBehavior": "A supplier tombstone must remain durable and retain deleted state after restart.",
       "fixtureSetup": "Create/delete supplier, prepare/dispose store, initialize a new AppStore against same SQLite database, inspect SQL and collection.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W08-QUO003-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-INVALID_BOUNDARY deleting unknown quotation is a no-op",
+      "assertionEvidence": "Absent quote ID leaves zero quotation rows and no event.",
+      "independentExpectedBehavior": "Deleting a nonexistent quote must not create state or a sync event.",
+      "fixtureSetup": "Ready an AppStore and issue quotation delete for a unique missing ID; query SQL and sync events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-QUO003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-PERMISSIONS view-only role cannot delete quotation",
+      "assertionEvidence": "Sales-view-only session is denied; existing quote remains live in SQL and memory.",
+      "independentExpectedBehavior": "Deleting a quotation requires quotations.manage and denial must preserve the draft.",
+      "fixtureSetup": "Create quote, apply restricted session, attempt delete, inspect durable deletion field and cached model.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W08-QUO003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-RETRY_IDEMPOTENCY repeating quotation delete produces one tombstone event",
+      "assertionEvidence": "Two repeated delete calls leave one tombstone and one deletion sync event.",
+      "independentExpectedBehavior": "Replaying the same delete must not append a second logical delete event.",
+      "fixtureSetup": "Create a quotation, call delete twice, query row and event counts by its ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-QUO003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-CONCURRENCY concurrent quotation deletes converge to one event",
+      "assertionEvidence": "Parallel delete calls leave one tombstone row and one delete event.",
+      "independentExpectedBehavior": "Concurrent deletes of the same quotation converge to one logical deletion.",
+      "fixtureSetup": "Create quote, issue two delete calls in Future.wait, query deletion row and sync event counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-QUO003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-FAILURE_ATOMICITY failed quotation delete preserves live document",
+      "assertionEvidence": "An ID-scoped SQL trigger aborts deletion; row and cached quote remain live with no delete event.",
+      "independentExpectedBehavior": "A failed delete leaves the previous quote and event history unchanged.",
+      "fixtureSetup": "Create quote; add aborting BEFORE UPDATE trigger scoped to its ID; delete; drop trigger; inspect row/cache/events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-QUO003-RESTART",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-RESTART quotation tombstone survives fresh AppStore startup",
+      "assertionEvidence": "A fresh AppStore loads the deleted quote as deleted and SQLite retains the tombstone.",
+      "independentExpectedBehavior": "Deleted quotation state must survive application startup.",
+      "fixtureSetup": "Create/delete quote; dispose first store; initialize second AppStore without resetting SQLite and inspect row/cache.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-QUO003-SYNC",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-QUO003-SYNC quotation delete persists one deletion payload",
+      "assertionEvidence": "Exactly one delete event exists and its JSON payload identifies the deleted quotation.",
+      "independentExpectedBehavior": "A quote tombstone must produce one durable sync deletion payload.",
+      "fixtureSetup": "Create/delete quote and query sync_events by entity type, ID and operation.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -926,34 +1003,6 @@
     },
     {
       "functionId": "QUO-002",
-      "axis": "sync"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "QUO-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "QUO-003",
       "axis": "sync"
     },
     {
@@ -1291,6 +1340,16 @@
       "functionId": "DLV-001",
       "area": "failure_atomicity",
       "details": "Delivery note cache and sync change are updated before awaited persistence; the unexecuted trigger contract checks for partial state after failure."
+    },
+    {
+      "functionId": "QUO-003",
+      "area": "retry_idempotency",
+      "details": "deleteSaleQuotation appends a deletion event on every invocation; the unexecuted replay contract expects a single logical event."
+    },
+    {
+      "functionId": "QUO-003",
+      "area": "failure_atomicity",
+      "details": "Quotation cache is marked deleted and a sync change is recorded before awaited persistence; the trigger test verifies whether failure leaves partial cache/outbox state."
     }
   ],
   "status": "PARTIAL_WRITTEN",
