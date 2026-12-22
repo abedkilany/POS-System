@@ -651,7 +651,7 @@ void main() {
       final identity = store.runtime.identity;
       await AccountingService.createCashLocation(
         name: 'W04 snapshot drawer', type: 'cash_drawer', code: 'W04-SNAPSHOT-DRAWER',
-        accountId: 'acc_cash', storeId: identity.storeId, branchId: identity.branchId,
+        accountId: 'acc_cash', isDefault: true, storeId: identity.storeId, branchId: identity.branchId,
         deviceId: store.sync.deviceId);
       await AccountingService.createCashLocation(
         name: 'W04 snapshot vault', type: 'main_vault', code: 'W04-SNAPSHOT-VAULT',
@@ -690,14 +690,33 @@ void main() {
         branchId: identity.branchId, deviceId: store.sync.deviceId);
       await CashReversalService(db).reverseReference(
         referenceType: 'cash_deposit', referenceId: deposit.id, reason: 'sync reversal');
+      await AccountingService.closeCashDrawer(
+        authorization: store, sessionId: shiftId, countedCash: 23,
+        closedBy: 'W04 snapshot tester');
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES ('w04-snapshot-legacy','account_transaction',?,?,'','dev-w04','synced',?,?,1,
+          'dev-w04',1,'customer','w04-sync-customer','Sync Customer',?,'paymentReceived','',
+          'RC-W04-SNAPSHOT',0,4,'USD','Cash','snapshot migration receipt')
+        ''', variables: <Variable<Object>>[
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(identity.storeId),
+        Variable<String>(identity.branchId), Variable<String>(_now),
+      ]);
+      await CashPhase7MigrationService(db).run();
       final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
       final payload = store.sync.snapshotPayloadFromChunks(chunks);
       List<Map<String, dynamic>> collection(String key) =>
           (payload[key] as List<dynamic>).cast<Map<String, dynamic>>();
       expect(collection('cashLocations').any((row) => row['id'] == drawerId), isTrue);
       expect(collection('cashLocations').any((row) => row['id'] == vaultId), isTrue);
-      expect(collection('cashDrawerSessions').any((row) => row['id'] == shiftId), isTrue);
+      final snapshotShift = collection('cashDrawerSessions').singleWhere((row) => row['id'] == shiftId);
+      expect(snapshotShift['status'], 'closed');
+      expect(snapshotShift['counted_cash'], 23);
       expect(collection('paymentAccounts').any((row) => row['name'] == 'W04 snapshot card'), isTrue);
+      expect(collection('receiptVouchers').any((row) => row['id'] == 'legacy_receipt_w04-snapshot-legacy'), isTrue);
       expect(collection('cashOperations').any((row) => row['id'] == deposit.id), isTrue);
       expect(collection('cashOperations').any((row) => row['id'] == withdrawal.id), isTrue);
       expect(collection('cashOperations').any((row) => row['id'] == expense.id), isTrue);
@@ -849,6 +868,9 @@ void main() {
       await AccountingService.closeCashDrawer(
         authorization: auth, sessionId: sessionId, countedCash: 93.00,
         closedBy: 'W04 tester');
+      await expectLater(AccountingService.closeCashDrawer(
+        authorization: auth, sessionId: sessionId, countedCash: 93.00,
+        closedBy: 'W04 tester'), throwsStateError);
       final closed = await db.customSelect(
         'SELECT status,expected_cash,counted_cash,difference FROM cash_drawer_sessions WHERE id=?',
         variables: <Variable<Object>>[Variable<String>(sessionId)]).getSingle();
@@ -872,6 +894,9 @@ void main() {
         chequeNo: 'W04-BAD', direction: 'received', partyType: 'customer',
         partyId: 'cust-1', partyName: 'Customer', bankName: 'Bank',
         dueDate: DateTime.utc(2026,9,1), amount: 0), throwsArgumentError);
+      final invalidRows = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cheques WHERE cheque_no='W04-BAD'").getSingle();
+      expect(invalidRows.read<int>('n'), 0);
       await AccountingService.createCheque(
         chequeNo: 'W04-1', direction: 'received', partyType: 'customer',
         partyId: 'cust-1', partyName: 'Customer', bankName: 'Bank',
@@ -1036,6 +1061,40 @@ void main() {
       expect(bounced.read<String>('notes').split('Bounced: NSF').length - 1, 1);
     });
 
+    test('cash reversal survives SQLite reopen with original and inverse rows', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-reversal-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      await _seedDrawer(db);
+      final deposit = await CashOperationService(db,
+        authorization: TestBusinessSessionContext()).deposit(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 6,
+        idempotencyKey: 'w04-restart-reversal');
+      await CashReversalService(db).reverseReference(
+        referenceType: 'cash_deposit', referenceId: deposit.id,
+        reason: 'persist reversal');
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final operation = await db.customSelect('SELECT status FROM cash_operations WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(deposit.id)]).getSingle();
+      final rows = await db.customSelect(
+        "SELECT direction,reversal_of_id FROM cash_ledger_transactions WHERE reference_id=? AND deleted_at=''",
+        variables: <Variable<Object>>[Variable<String>(deposit.id)]).get();
+      expect(operation.read<String>('status'), 'reversed');
+      expect(rows, hasLength(2));
+      expect(rows.where((row) => row.read<String>('reversal_of_id').isNotEmpty), hasLength(1));
+    });
+
     test('cash expense reversal restores posted state and appends inverse ledger', () async {
       final db = await _db();
       addTearDown(() async {
@@ -1125,6 +1184,9 @@ void main() {
       final twice = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
       expect(once.read<int>('n'), 1);
       expect(twice.read<int>('n'), 1);
+      final history = await CashLedgerService(db).list(
+        cashLocationId: 'w04-drawer', search: 'RC-W04');
+      expect(history.map((item) => item.id), contains('legacy_account_payment_w04-legacy-cash'));
     });
 
     test('phase seven missing cash location blocks receipt migration atomically', () async {
