@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/batch_inventory_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/inventory/inventory_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/inventory_batch.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/models/warehouse_transfer_order.dart';
 
@@ -324,6 +326,108 @@ void main() {
     await tester.enterText(search, 'W12-no-such-reference');
     await tester.pumpAndSettle();
     expect(find.text(product.name), findsNothing);
+  });
+
+
+  testWidgets('AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity',
+      (tester) async {
+    // AUD-T01C-W12-INV029-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV029-PERMISSIONS
+    // AUD-T01C-W12-INV029-CALCULATION
+    // AUD-T01C-W12-INV029-CROSS_MODULE
+    final store = await support.readyPhase5SqliteStore();
+    final product = support
+        .phase5Product(id: 'w12-batch-view', code: 'W12-BV', stock: 0)
+        .copyWith(expiryTrackingEnabled: true, expiryEntryRequired: true);
+    await store.catalog.addOrUpdateProduct(product);
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 batch view warehouse',
+      code: 'W12-BVW',
+    );
+    final db = SqliteMigrationManager.database!;
+    final batches = BatchInventoryService(db);
+    await expectLater(
+      db.transaction(() => batches.receiveInTransaction(
+        product: product,
+        warehouseId: warehouse.id,
+        purchaseId: 'w12-batch-purchase',
+        purchaseLineIndex: 0,
+        expectedQuantity: 4,
+        allocations: <BatchAllocation>[
+          BatchAllocation(
+            batchId: 'w12-batch-lot',
+            quantity: 3,
+            expirationDate: DateTime.now().add(const Duration(days: 60)),
+            supplierBatchNumber: 'LOT-W12',
+          ),
+        ],
+        receivedAt: DateTime.now(),
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        deviceId: 'w12-device',
+      )),
+      throwsA(anything),
+    );
+    expect(await _matchingRows(
+      'inventory_batches',
+      "id = ?",
+      <Variable<Object>>[const Variable<String>('w12-batch-lot')],
+    ), 0);
+
+    await db.transaction(() => batches.receiveInTransaction(
+      product: product,
+      warehouseId: warehouse.id,
+      purchaseId: 'w12-batch-purchase',
+      purchaseLineIndex: 0,
+      expectedQuantity: 4,
+      allocations: <BatchAllocation>[
+        BatchAllocation(
+          batchId: 'w12-batch-lot',
+          quantity: 4,
+          expirationDate: DateTime.now().add(const Duration(days: 60)),
+          supplierBatchNumber: 'LOT-W12',
+        ),
+      ],
+      receivedAt: DateTime.now(),
+      storeId: store.runtime.identity.storeId,
+      branchId: store.runtime.identity.branchId,
+      deviceId: 'w12-device',
+    ));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-batch-denied',
+        fullName: 'W12 Batch Denied',
+        username: 'w12-batch-denied',
+        passwordHash: '',
+        roleId: 'w12-batch-denied',
+      ),
+      currentRole: 'W12 Batch Denied',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_inventoryHarness(store));
+    await tester.pumpAndSettle();
+    expect(find.text('LOT-W12'), findsNothing);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-batch-viewer',
+        fullName: 'W12 Batch Viewer',
+        username: 'w12-batch-viewer',
+        passwordHash: '',
+        roleId: 'w12-batch-viewer',
+      ),
+      currentRole: 'W12 Batch Viewer',
+      permissions: <String>{AppPermission.inventoryView},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_inventoryHarness(store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Unified Batch'));
+    await tester.pumpAndSettle();
+    expect(find.text(product.name), findsOneWidget);
+    expect(find.textContaining('LOT-W12'), findsOneWidget);
+    expect(find.textContaining('Quantity: 4'), findsOneWidget);
   });
 
 }
