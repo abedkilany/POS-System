@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "244c6e97f8742ca66eda8c5f396848e485cd41a5",
+  "latestCommit": "4ba4bc41f23cf3e76f392c69ca171c445342faf0",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -722,6 +722,50 @@
       "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
       "assertionEvidence": "A trigger rejects an insert-or-replace edit; the write surfaces an error and subsequent SQL reads show the original row name/address unchanged.",
       "independentExpectedBehavior": "A failed typed-row edit must roll back without partially replacing or deleting the previously committed row."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "After the selected-list write omits one customer, the active BusinessSqliteStore query returns only the retained row while adminEntries still exposes both rows and a deletedAt value for the omitted row.",
+      "independentExpectedBehavior": "Deleting a selected typed business row must remove it from active queries while preserving its recoverable record in the database admin view."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE-PHYSICAL",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "SQL reads the nonempty deleted_at timestamp from the file-backed customers table; after reopen the admin snapshot still contains both rows and marks the omitted row deleted.",
+      "independentExpectedBehavior": "A selected row deletion must be represented in persisted SQLite state and survive a fresh connection."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE-RETRY",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "The same omitted-row list is written twice; the deleted row timestamp remains exactly unchanged and no additional row is created.",
+      "independentExpectedBehavior": "Repeating the same typed row deletion must not create duplicate rows or change its established deletion state."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-RESTORE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "The previously omitted customer is included again through LocalDatabaseService; its deleted_at becomes empty and the active query returns both original ids.",
+      "independentExpectedBehavior": "Restoring a recoverable typed row must clear its deletion marker and return it to active business queries."
     }
   ],
   "remainingPairs": [
@@ -763,10 +807,6 @@
     },
     {
       "functionId": "SYS-012",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-012",
       "axis": "invalid_boundary"
     },
     {
@@ -775,15 +815,7 @@
     },
     {
       "functionId": "SYS-012",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-012",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-012",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-012",
@@ -792,10 +824,6 @@
     {
       "functionId": "SYS-012",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-012",
-      "axis": "reversal"
     },
     {
       "functionId": "SYS-012",
@@ -989,7 +1017,8 @@
     "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
     "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
     "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
-    "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted."
+    "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
+    "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
