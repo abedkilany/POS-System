@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/barcode/barcode_labels_page.dart';
+import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -97,5 +98,97 @@ void main() {
     expect(generate.onPressed, isNull);
     expect(store.catalog.products
         .singleWhere((item) => item.id == 'w10-barcode-denied').barcode, '');
+  });
+
+  // AUD-T01C-W10-BARCODE-006/007/008 cover editor generation, check-digit math,
+  // and saved product storage.
+  testWidgets('product editor generates and saves a unique valid barcode',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-editor-existing', code: 'W10-EDITOR-EXISTING')
+      .copyWith(barcode: '1234567890128'));
+
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(tr.text('generate_barcode')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final nameField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText?.startsWith(tr.text('product_name')) == true);
+    await tester.ensureVisible(nameField);
+    await tester.enterText(nameField, 'W10 Editor Generated');
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final generatedProduct = store.catalog.products
+        .singleWhere((item) => item.name == 'W10 Editor Generated');
+    final generated = generatedProduct.barcode;
+    expect(generated, matches(RegExp(r'^\d{13}$')));
+    expect(generated, isNot('1234567890128'));
+    var weightedBodySum = 0;
+    for (var index = 0; index < 12; index++) {
+      weightedBodySum += int.parse(generated[index]) * (index.isEven ? 1 : 3);
+    }
+    expect(int.parse(generated[12]), (10 - weightedBodySum % 10) % 10);
+    final stored = await SqliteMigrationManager.database!.customSelect(
+      "SELECT barcode FROM products WHERE id = '${generatedProduct.id}'")
+      .getSingle();
+    expect(stored.data['barcode'], generated);
+  });
+
+  // AUD-T01C-W10-BARCODE-009 covers denied product-editor access.
+  testWidgets('product editor entry is disabled without product management permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-product-viewer',
+        fullName: 'W10 product viewer', username: 'w10-product-viewer',
+        passwordHash: '', roleId: 'w10-product-no-role'),
+      currentRole: 'w10-product-no-role', permissions: <String>{},
+      rememberLogin: false);
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    final add = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, tr.text('add_product')));
+    expect(add.onPressed, isNull);
+  });
+
+  // AUD-T01C-W10-BARCODE-010/011 cover selected label rows and quantity bounds.
+  testWidgets('barcode label selection enables printing and clamps quantity to 999',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-label-select', code: 'W10-LABEL', name: 'W10 Label Product',
+      stock: 0, price: 5).copyWith(barcode: '5555555555550'));
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(
+        tester.element(find.byType(BarcodeLabelsPage)));
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('${tr.text('print_barcodes')} (1)'), findsOneWidget);
+    final quantity = find.byType(TextFormField).first;
+    await tester.enterText(quantity, '1000');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<TextFormField>(quantity).controller!.text, '999');
+    expect(find.textContaining('${tr.text('print_barcodes')} (1)'), findsOneWidget);
   });
 }
