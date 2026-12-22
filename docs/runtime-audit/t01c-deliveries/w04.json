@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "fd20d00c7f0796bdb16e415a1a315c4496c7cc95",
+  "latestCommit": "b6872a4a2ed57f283e1fc5e50a19748403eb3c58",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -509,6 +509,28 @@
   "claims": [
     {
       "functionId": "ACC-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash location retries with one code leave one location",
+      "assertionEvidence": "Two concurrent create requests using one code are expected to leave exactly one matching row.",
+      "independentExpectedBehavior": "Concurrent duplicate location setup should not persist multiple locations with the same code.",
+      "fixtureSetup": "Fresh SQLite; launch two identical createCashLocation calls and count matching cash_locations rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-008-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location creation with an invalid account leaves no partial row",
+      "assertionEvidence": "A nonexistent accounting account causes StateError and no row is stored for W04-BAD-LINK.",
+      "independentExpectedBehavior": "Invalid linked-account data must fail before a cash location is persisted.",
+      "fixtureSetup": "Fresh SQLite; call createCashLocation with absent account ID then count matching code rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W04-ACC-008-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -516,6 +538,39 @@
       "assertionEvidence": "A whitespace-only cash-location name throws ArgumentError; the valid location is then queryable by normalized code.",
       "independentExpectedBehavior": "Cash location creation rejects an empty name and accepts a nonempty name.",
       "fixtureSetup": "Fresh in-memory SQLite; call createCashLocation with blank name then a valid name and query normalized code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-008-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, W04-DURABLE remains with its $90 opening balance and the related journal entry is present.",
+      "independentExpectedBehavior": "A committed cash location and opening posting must remain durable after database restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; create location and opening balance, close/reopen, and query location/journal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-008-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash location retries with one code leave one location",
+      "assertionEvidence": "Two identical create requests for W04-RETRY-DRAWER are expected to leave one row.",
+      "independentExpectedBehavior": "Retrying a location create with the same location code must not duplicate the location.",
+      "fixtureSetup": "Fresh SQLite; concurrently call createCashLocation twice with same type, code, name and account, then count rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-008-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -564,6 +619,17 @@
     },
     {
       "functionId": "ACC-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-009-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, the location balance is 90 and exactly one opening-balance journal entry remains.",
+      "independentExpectedBehavior": "A committed opening balance and journal must survive restart without duplication.",
+      "fixtureSetup": "Temporary file-backed SQLite; create location, post $90 opening balance, close/reopen and query balance/journal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-ACC-009-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -571,6 +637,17 @@
       "assertionEvidence": "A second opening-balance call for the same location throws StateError; persisted balance remains 25.35 and the journal still has the original two balanced lines.",
       "independentExpectedBehavior": "A location can have one opening-balance posting; retry must not duplicate initial cash.",
       "fixtureSetup": "Fresh SQLite; create location, post $25.35 opening amount, repeat identical posting and query balance/journal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-009-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -630,6 +707,17 @@
     },
     {
       "functionId": "ACC-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-010-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, W04 durable card remains linked to acc_cash.",
+      "independentExpectedBehavior": "A committed payment account configuration must persist across database restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; create linked payment account, close/reopen and query payment_accounts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-ACC-010-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -637,6 +725,17 @@
       "assertionEvidence": "Two simultaneous identical requests are expected to leave one account row by name and one active default of type card.",
       "independentExpectedBehavior": "A retried creation of one payment-account request should not create duplicates and should retain one default.",
       "fixtureSetup": "Fresh SQLite; concurrently call createPaymentAccount twice with same name/type/account/default and query row and default counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-010-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -806,6 +905,17 @@
     },
     {
       "functionId": "AUX-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-AUX-018-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "After two concurrent migration runs, SQLite is closed/reopened; a subsequent run creates zero vouchers/ledger rows, and one voucher/ledger row and original $321 live cash balance remain.",
+      "independentExpectedBehavior": "Migration results and the no-double-movement guarantee persist across restart; replay after reopening should not duplicate historical cash.",
+      "fixtureSetup": "Temporary file-backed SQLite with one default cash location at $321 and one $50 legacy receipt; run migration concurrently, reopen database, rerun, then query voucher, ledger and balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-AUX-018-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -904,6 +1014,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-001-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-002",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W04-CSH-002-CONCURRENCY",
@@ -934,6 +1055,17 @@
       "assertionEvidence": "Closing with counted cash -0.01 throws ArgumentError.",
       "independentExpectedBehavior": "A cash count below zero is invalid and must be rejected.",
       "fixtureSetup": "Fresh SQLite with a valid open drawer session; request close with counted cash -0.01.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash deposit retries create one deposit",
+      "assertionEvidence": "Two simultaneous $9 deposits with one key return the same operation ID, drawer balance is 109, and one cash_operations row exists.",
+      "independentExpectedBehavior": "Concurrent duplicate deposit requests should apply one $9 inflow: 100+9=109.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; concurrently invoke CashOperationService.deposit twice with the same idempotency key and query balance/row count.",
       "relatedRiskIds": []
     },
     {
@@ -981,6 +1113,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-003-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-004",
       "axis": "permissions",
       "caseId": "AUD-T01C-W04-CSH-004-PERMISSIONS",
@@ -1011,6 +1154,17 @@
       "assertionEvidence": "Both withdrawal calls return one operation ID; balance falls from 100 to 92 and exactly one keyed operation exists.",
       "independentExpectedBehavior": "Replaying an identical $8 withdrawal with the same idempotency key should reduce cash only once.",
       "fixtureSetup": "Fresh in-memory SQLite with $100 open drawer; invoke withdrawal twice with identical key and query balance/operation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-004-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -1055,6 +1209,28 @@
       "assertionEvidence": "After reopening SQLite, source and destination balances are 86 and 34, the $14 transfer is posted, and two ledger legs remain.",
       "independentExpectedBehavior": "A completed $14 transfer from balances $100 and $20 leaves 86 and 34 and persists through restart.",
       "fixtureSetup": "Temporary file-backed SQLite with source/destination balances 100 and 20; create a transfer, close/reopen database and query balances, transfer and ledger rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-005-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "direct cash expense retry is one expense and one balance change",
+      "assertionEvidence": "Two concurrent $5 expense requests with one key return the same operation ID; balance is 75 and one operation row exists.",
+      "independentExpectedBehavior": "Concurrent duplicate expense requests should reduce an $80 drawer only once, leaving $75.",
+      "fixtureSetup": "Fresh SQLite with open $80 drawer; concurrently invoke expense twice using one idempotency key and query drawer/operations.",
       "relatedRiskIds": []
     },
     {
@@ -1113,6 +1289,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-006-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-007",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W04-CSH-007-CONCURRENCY",
@@ -1121,6 +1308,17 @@
       "assertionEvidence": "Two concurrent reverse requests return a summed result of one; SQL shows one original and one row linked by reversal_of_id.",
       "independentExpectedBehavior": "A repeated concurrent request to reverse one cash reference should append a single opposite cash movement.",
       "fixtureSetup": "Fresh in-memory SQLite with open drawer; post one $6 deposit then concurrently call CashReversalService.reverseReference twice and query ledger rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-007-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -1143,6 +1341,17 @@
       "assertionEvidence": "After database reopen, CashLedgerService.list for the shift returns all three persisted movements.",
       "independentExpectedBehavior": "Cash history should continue to expose committed operation movements after restart.",
       "fixtureSetup": "File-backed SQLite; post deposit/withdrawal/expense, close and reopen database, then list cash history for the session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-008-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
       "relatedRiskIds": []
     },
     {
@@ -1218,10 +1427,6 @@
       "axis": "reversal"
     },
     {
-      "functionId": "CSH-001",
-      "axis": "sync"
-    },
-    {
       "functionId": "CSH-002",
       "axis": "permissions"
     },
@@ -1238,40 +1443,12 @@
       "axis": "sync"
     },
     {
-      "functionId": "CSH-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "CSH-003",
-      "axis": "sync"
-    },
-    {
-      "functionId": "CSH-004",
-      "axis": "sync"
-    },
-    {
-      "functionId": "CSH-005",
-      "axis": "sync"
-    },
-    {
-      "functionId": "CSH-006",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "CSH-006",
-      "axis": "sync"
-    },
-    {
       "functionId": "CSH-007",
       "axis": "permissions"
     },
     {
       "functionId": "CSH-007",
       "axis": "restart"
-    },
-    {
-      "functionId": "CSH-007",
-      "axis": "sync"
     },
     {
       "functionId": "CSH-008",
@@ -1284,10 +1461,6 @@
     {
       "functionId": "CSH-008",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "CSH-008",
-      "axis": "sync"
     },
     {
       "functionId": "CSH-009",
@@ -1330,26 +1503,6 @@
       "axis": "permissions"
     },
     {
-      "functionId": "ACC-008",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-008",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "ACC-008",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-008",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-008",
-      "axis": "sync"
-    },
-    {
       "functionId": "ACC-009",
       "axis": "permissions"
     },
@@ -1358,24 +1511,8 @@
       "axis": "reversal"
     },
     {
-      "functionId": "ACC-009",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-009",
-      "axis": "sync"
-    },
-    {
       "functionId": "ACC-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "sync"
     },
     {
       "functionId": "ACC-011",
@@ -1432,10 +1569,6 @@
     {
       "functionId": "AUX-018",
       "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "restart"
     },
     {
       "functionId": "AUX-018",
@@ -1464,7 +1597,8 @@
     "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
     "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN.",
     "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows.",
-    "CashReversalService reverses the journal with adjustCashLocationBalance=false, and CashLedgerService refreshes session expected cash without visibly applying the inverse to cash_locations.current_balance. The explicit balance-restore assertion is NOT_RUN."
+    "CashReversalService reverses the journal with adjustCashLocationBalance=false, and CashLedgerService refreshes session expected cash without visibly applying the inverse to cash_locations.current_balance. The explicit balance-restore assertion is NOT_RUN.",
+    "Cash location creation generates a fresh ID and inserts the supplied code without a visible uniqueness/idempotency guard; the same-code concurrent test is NOT_RUN and may reveal duplicate locations."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
