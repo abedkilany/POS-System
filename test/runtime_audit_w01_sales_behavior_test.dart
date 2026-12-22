@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
@@ -12,6 +13,7 @@ import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'app_store_workflow_test.dart' as cashSupport;
 
 const _productId = 'w01-coffee';
 const _customerId = 'w01-customer';
@@ -42,6 +44,28 @@ Future<AppStore> _openSalesFixture() async {
     ],
   );
   return store;
+}
+
+Future<AppStore> _reopenPersistedSalesStore() async {
+  await support.shutdownPhase5SqliteStoreForTesting();
+  final status = await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+  if (!status.sqliteFoundationReady || SqliteMigrationManager.database == null) {
+    throw StateError('The persisted SQLite fixture did not reopen.');
+  }
+  await LocalDatabaseService.useSqliteDatabaseForTesting(
+    SqliteMigrationManager.database!,
+  );
+  await LocalDatabaseService.initialize();
+  final store = AppStore();
+  await store.runtime.initialize();
+  return store;
+}
+
+Future<void> _closeReopenedSalesStore(AppStore store) async {
+  await store.runtime.prepareForShutdown();
+  store.dispose();
+  await LocalDatabaseService.flushPendingWrites();
+  await LocalDatabaseService.resetForTesting();
 }
 
 Future<Sale> _postCreditSale(AppStore store, {double discount = 0}) =>
@@ -310,6 +334,8 @@ void main() {
     );
     expect(cancelled.status.toLowerCase(), 'cancelled');
     expect(await store.inventory.totalStockFromSqlite(_productId), 7);
+    await store.accounting.refreshFromSqlite();
+    expect(store.accounting.accountBalance('customer', _customerId), 30);
     await expectLater(
       store.commerce.cancelSaleReturn(
         creditNoteId: creditNote.id,
@@ -1136,5 +1162,174 @@ void main() {
       throwsStateError,
     );
     expect(await _businessSnapshot(), beforeDeniedRefund);
+  });
+
+  test('AUD-T01C-W01-0028 sale return and receipt survive SQLite process restart',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.commerce.settleSalePayment(
+      saleId: sale.id,
+      amount: 5,
+      idempotencyKey: 'w01-restart-receipt',
+    );
+
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    final restoredSale = reopened.commerce.sales.singleWhere((item) => item.id == sale.id);
+    expect(restoredSale.total, 30);
+    expect(restoredSale.returnedAmount, 10);
+    expect(restoredSale.balanceDue, 15);
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 8);
+    await reopened.accounting.refreshFromSqlite();
+    expect(reopened.accounting.accountBalance('customer', _customerId), 15);
+    final receipt = await SqliteMigrationManager.database!.customSelect(
+      "SELECT amount FROM payment_vouchers WHERE idempotency_key = 'w01-restart-receipt' AND deleted_at = ''",
+    ).getSingle();
+    expect((receipt.data['amount'] as num).toDouble(), 5);
+  });
+
+  test('AUD-T01C-W01-0029 sale and return cancellations survive SQLite restart',
+      () async {
+    final store = await _openSalesFixture();
+    final cancelledSale = await _postCreditSale(store);
+    await store.commerce.cancelSale(cancelledSale.id);
+    final saleWithReturn = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      saleWithReturn.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.commerce.cancelSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+    );
+
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    expect(
+      reopened.commerce.sales.singleWhere((item) => item.id == cancelledSale.id).isCancelled,
+      isTrue,
+    );
+    expect(
+      reopened.commerce.creditNotes.singleWhere((item) => item.id == note.id).status.toLowerCase(),
+      'cancelled',
+    );
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 7);
+  });
+
+  test('AUD-T01C-W01-0030 posted sale and return edits survive SQLite restart',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final editedSale = await store.commerce.editPostedSale(
+      saleId: sale.id,
+      expectedVersion: sale.version,
+      customerName: sale.customerName,
+      customerId: sale.customerId,
+      items: const <SaleItem>[
+        SaleItem(productId: _productId, productName: 'Coffee', quantity: 2, unitPrice: 10),
+      ],
+    );
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final editedNote = await store.commerce.editSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+      returnedQuantities: const <String, double>{_productId: 2},
+    );
+
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    final savedSale = reopened.commerce.sales.singleWhere((item) => item.id == sale.id);
+    final savedNote = reopened.commerce.creditNotes.singleWhere((item) => item.id == note.id);
+    expect(savedSale.version, editedSale.version);
+    expect(savedSale.total, 20);
+    expect(savedNote.version, editedNote.version);
+    expect(savedNote.items.single.quantity, 2);
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    var tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Coffee').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.enterText(find.byType(TextField).last, 'W01 Durable');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W01 Durable'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 durable held');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    await tester.pumpWidget(_salesHost(reopened));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text('W01 Durable'), findsOneWidget);
+    expect(find.text('W01 durable held'), findsOneWidget);
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    await tester.tap(find.text('W01 durable held'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    expect(find.textContaining('10.00'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('AUD-T01C-W01-0032 sale refund ledger and sync state survive restart',
+      () async {
+    final store = await _openSalesFixture();
+    await cashSupport.seedOpenCashDrawerForStore(store);
+    final sale = await _postCreditSale(store);
+    await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final refunded = await store.commerce.refundSaleCash(
+      saleId: sale.id,
+      amount: 10,
+      idempotencyKey: 'w01-cash-refund',
+    );
+    expect(refunded, 10);
+    final beforeRestart = await SqliteMigrationManager.database!.customSelect(
+      "SELECT amount, sync_status FROM cash_ledger_transactions WHERE idempotency_key = 'sale_refund:${sale.id}:w01-cash-refund' AND deleted_at = ''",
+    ).getSingle();
+    expect((beforeRestart.data['amount'] as num).toDouble(), 10);
+    expect(beforeRestart.data['sync_status'], 'pending');
+
+    final reopened = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(reopened));
+    final afterRestart = await SqliteMigrationManager.database!.customSelect(
+      "SELECT amount, sync_status FROM cash_ledger_transactions WHERE idempotency_key = 'sale_refund:${sale.id}:w01-cash-refund' AND deleted_at = ''",
+    ).getSingle();
+    expect((afterRestart.data['amount'] as num).toDouble(), 10);
+    expect(afterRestart.data['sync_status'], 'pending');
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 8);
   });
 }
