@@ -80,6 +80,14 @@ void main() {
       expect(request['status'], 'pending');
       expect(DateTime.tryParse(request['requestedAt'] as String), isNotNull);
       expect(store.sync.pendingCount, greaterThan(0));
+      expect(
+        store.sync.pendingChanges.any(
+          (change) => change.entityType == 'host_transfer' &&
+              change.entityId == store.sync.deviceId &&
+              change.operation == 'request',
+        ),
+        isTrue,
+      );
 
       final reloaded = AppStore();
       await reloaded.runtime.initialize();
@@ -111,6 +119,81 @@ void main() {
       );
       expect(LocalDatabaseService.getString('host_transfer_approved_device_v1'),
           isNull);
+    });
+
+    test('host approval records a different client and leaves activation pending',
+        () async {
+      // AUD-T01C-W20-003 covers the local approval state transition only.
+      final host = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(LocalDatabaseService.clearInMemoryStoreForTesting);
+
+      await host.sync.approveHostTransfer('W20-CLIENT');
+
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        'W20-CLIENT',
+      );
+      final request = jsonDecode(
+        LocalDatabaseService.getString('host_transfer_request_v1')!,
+      ) as Map<String, dynamic>;
+      expect(request['requestingDeviceId'], 'W20-CLIENT');
+      expect(request['approvedByHostDeviceId'], host.sync.deviceId);
+      expect(request['status'], 'approved_pending_activation');
+      expect(host.runtime.identity.deviceRole, DeviceRole.host);
+      expect(host.sync.pendingCount, greaterThan(0));
+      expect(
+        host.sync.pendingChanges.any(
+          (change) => change.entityType == 'host_transfer' &&
+              change.entityId == 'W20-CLIENT' &&
+              change.operation == 'approve',
+        ),
+        isTrue,
+      );
+    });
+
+    test('client activates only an approved local transfer and persists Host role',
+        () async {
+      // AUD-T01C-W20-004 seeds the already-approved precondition locally; it
+      // does not claim that a remote host approved or accepted the transfer.
+      final client = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(LocalDatabaseService.clearInMemoryStoreForTesting);
+
+      await expectLater(
+        client.sync.activateApprovedHostTransfer(),
+        throwsA(isA<StateError>()),
+      );
+      await LocalDatabaseService.setString(
+        'host_transfer_approved_device_v1',
+        client.sync.deviceId,
+      );
+
+      await client.sync.activateApprovedHostTransfer();
+
+      expect(client.runtime.identity.deviceRole, DeviceRole.host);
+      expect(client.runtime.identity.hostDeviceId, isEmpty);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isEmpty,
+      );
+      final persistedIdentity = jsonDecode(
+        LocalDatabaseService.getString('app_identity_v1')!,
+      ) as Map<String, dynamic>;
+      expect(persistedIdentity['deviceRole'], 'host');
+      expect(persistedIdentity['hostDeviceId'], isEmpty);
+      expect(client.sync.pendingCount, greaterThan(0));
+      expect(
+        client.sync.pendingChanges.any(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED' &&
+              change.payload['newHostDeviceId'] == client.sync.deviceId,
+        ),
+        isTrue,
+      );
+
+      final reloaded = AppStore();
+      await reloaded.runtime.initialize();
+      expect(reloaded.runtime.identity.deviceRole, DeviceRole.host);
+      expect(reloaded.runtime.identity.hostDeviceId, isEmpty);
     });
 
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
