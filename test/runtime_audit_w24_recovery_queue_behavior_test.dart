@@ -74,7 +74,10 @@ class _W24Fixture {
   }
 }
 
-Future<_W24Fixture> _readyW24Store() async {
+Future<_W24Fixture> _readyW24Store({
+  DeviceRole role = DeviceRole.host,
+  SyncMode syncMode = SyncMode.localOnly,
+}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues(const <String, Object>{});
   _secureStorageValues.clear();
@@ -123,7 +126,9 @@ Future<_W24Fixture> _readyW24Store() async {
     storeName: 'W24 Isolated Store',
     username: 'admin',
     password: 'AdminPass123',
-    deviceRole: DeviceRole.host,
+    hostDeviceId: role == DeviceRole.client ? 'W24-HOST' : null,
+    deviceRole: role,
+    syncMode: syncMode,
   );
   return _W24Fixture(directory, store);
 }
@@ -432,11 +437,15 @@ void main() {
     test('persisted Host sync work recovers stale state once and leaves unrelated targets unchanged',
         () async {
       // AUD-T01C-W24-009: queue recovery in SQLite with replay and reopen.
-      final fixture = await _readyW24Store();
+      final fixture = await _readyW24Store(
+        role: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+      );
       addTearDown(fixture.close);
       final store = fixture.store;
       await store.catalog.addOrUpdateProduct(_w24Product());
-      final change = store.sync.pendingChanges.first;
+      final change = store.sync.pendingChanges
+          .singleWhere((item) => item.entityId == 'w24-product');
       await store.sync.markPushInProgress(<String>[change.id]);
       expect(
         store.sync.queue.singleWhere((item) => item.changeId == change.id).status,
