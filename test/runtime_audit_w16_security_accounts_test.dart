@@ -73,6 +73,7 @@ void main() {
 
     test('AUD-T01C-W16-SEC-003 logout clears active session', () async {
       // AUD-T01C-W16-SEC-003-CROSS: local auth and security account remain consistent.
+      // AUD-T01C-W16-SEC-003-RETRY: a repeated logout is harmless before new login.
       expect(store.security.activeUser, isNotNull);
       await store.security.logout();
       await store.security.logout();
@@ -213,6 +214,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-006 invalid deletion targets leave administrator intact', () async {
+      // AUD-T01C-W16-SEC-006-INVALID: missing and protected IDs are rejected.
       await _authorize(store, SensitiveAction.usersManage);
       await expectLater(store.security.deleteUser('w16-missing-user'), throwsStateError);
       await _authorize(store, SensitiveAction.usersManage);
