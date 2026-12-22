@@ -226,6 +226,58 @@ void main() {
     expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
+  // AUD-T01C-W02-041 through AUD-T01C-W02-044.
+  testWidgets('duplicate purchase creates a separate editable draft',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    final source = await _draft(store);
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final pageContext = tester.element(find.byType(PurchasesPage));
+    final tr = AppLocalizations.of(pageContext);
+    await tester.tap(find.textContaining(source.purchaseNo).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('duplicate_purchase')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+
+    final savedPurchases = store.commerce.purchases;
+    expect(savedPurchases, hasLength(2));
+    final duplicate = savedPurchases.singleWhere(
+      (purchase) => purchase.id != source.id,
+    );
+    expect(duplicate.isDraft, isTrue);
+    expect(duplicate.purchaseNo, isNot(source.purchaseNo));
+    expect(duplicate.items.single.productId, source.items.single.productId);
+    expect(duplicate.items.single.quantity, source.items.single.quantity);
+    expect(duplicate.subtotal, source.subtotal);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-001 and AUD-T01C-W02-002.
   test('purchase draft rejects invalid line sets without writing a document',
       () async {
@@ -407,6 +459,34 @@ void main() {
       ),
       throwsStateError,
     );
+    Future<List<int>> settlementEvidence() async => <int>[
+          await _rowCount(
+            'payment_vouchers',
+            'idempotency_key = ?',
+            const ['audit-w02-denied-settlement'],
+          ),
+          await _rowCount(
+            'payment_allocations',
+            'voucher_id IN (SELECT id FROM payment_vouchers WHERE idempotency_key = ?)',
+            const ['audit-w02-denied-settlement'],
+          ),
+          await _rowCount(
+            'cash_ledger_transactions',
+            'reference_id = ?',
+            <Object>[received.id],
+          ),
+          await _rowCount(
+            'journal_entries',
+            'reference_id = ?',
+            <Object>[received.id],
+          ),
+          await _rowCount(
+            'account_transactions',
+            "reference_id = ? AND transaction_type = 'payment'",
+            <Object>[received.id],
+          ),
+        ];
+    final financeBeforeDeniedSettlement = await settlementEvidence();
     await expectLater(
       store.commerce.settlePurchasePayment(
         purchaseId: received.id,
@@ -416,6 +496,7 @@ void main() {
       ),
       throwsStateError,
     );
+    expect(await settlementEvidence(), financeBeforeDeniedSettlement);
     expect(await _rowCount('purchases', '1 = 1', const []), 3);
     expect(await store.inventory.totalStockFromSqlite(_productId), 1);
   });
