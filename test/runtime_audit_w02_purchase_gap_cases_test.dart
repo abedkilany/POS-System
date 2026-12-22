@@ -95,6 +95,14 @@ void main() {
   test('purchase management permission is enforced before draft persistence',
       () async {
     final store = await _readyStore();
+    final received = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
     expect(
       await store.security.authorizeSensitiveAction(
         action: SensitiveAction.rolesManage,
@@ -149,8 +157,28 @@ void main() {
       store.commerce.deleteDraftPurchase(persistedDraft.id),
       throwsStateError,
     );
-    expect(await _rowCount('purchases', '1 = 1', const []), 1);
-    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    await expectLater(
+      store.commerce.cancelPurchase(received.id),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.createPurchaseReturn(
+        sourcePurchaseId: received.id,
+        items: _twoUnits,
+      ),
+      throwsStateError,
+    );
+    await expectLater(
+      store.commerce.settlePurchasePayment(
+        purchaseId: received.id,
+        amount: 1,
+        paymentMethod: 'Bank transfer',
+        idempotencyKey: 'audit-w02-denied-settlement',
+      ),
+      throwsStateError,
+    );
+    expect(await _rowCount('purchases', '1 = 1', const []), 2);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
   });
 
   test('concurrent purchase creation reserves unique identities and receipts',
@@ -458,6 +486,79 @@ void main() {
     final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
     expect(sourceOnDisk!.status, 'Received');
     expect(sourceOnDisk.items.single.quantity, 5);
+  });
+
+  test('editing a posted purchase return reposts its changed quantity',
+      () async {
+    final store = await _readyStore();
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final sourceLine = source.items.single;
+    final initialReturn = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: source.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: sourceLine.lineId,
+          productId: _productId,
+          productName: sourceLine.productName,
+          quantity: 2,
+          unitCost: sourceLine.unitCost,
+        ),
+      ],
+      reason: 'W02 return edit fixture',
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 3);
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final edited = await store.commerce.editPurchaseReturn(
+      purchaseId: initialReturn.id,
+      expectedVersion: initialReturn.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: <PurchaseItem>[
+        PurchaseItem(
+          lineId: initialReturn.items.single.lineId,
+          sourceLineId: sourceLine.lineId,
+          productId: _productId,
+          productName: sourceLine.productName,
+          quantity: 3,
+          unitCost: sourceLine.unitCost,
+        ),
+      ],
+    );
+
+    expect(edited.version, initialReturn.version + 1);
+    expect(edited.subtotal, 18);
+    expect(edited.items.single.quantity, 3);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final sourceAfterEdit =
+        await store.commerce.reloadPurchaseFromSqlite(source.id);
+    expect(sourceAfterEdit!.items.single.quantity, 5);
   });
 
   test('received purchase edit retains payment and blocks underfunded reduction',
