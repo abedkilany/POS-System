@@ -522,6 +522,103 @@ void main() {
     );
   });
 
+  // AUD-T01C-W02-075.
+  testWidgets('purchase history denies a user without view permission',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    final purchase = await _draft(store);
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-no-purchase-view-role',
+        name: 'W02 no purchase view',
+        permissions: <String>{},
+      ),
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-no-purchase-view-user',
+        fullName: 'W02 no purchase viewer',
+        username: 'audit_w02_no_purchase_view',
+        passwordHash: '',
+        roleId: 'audit-w02-no-purchase-view-role',
+      ),
+      password: 'AuditW02NoView123',
+    );
+    expect(
+      await store.security.login(
+          'audit_w02_no_purchase_view', 'AuditW02NoView123'),
+      isTrue,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    expect(find.text(tr.text('no_access_purchase_records')), findsOneWidget);
+    expect(find.textContaining(purchase.purchaseNo), findsNothing);
+  });
+
+  // AUD-T01C-W02-076.
+  testWidgets('empty purchase history handles a missing result set',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    expect(find.text(tr.text('no_purchases_yet')), findsOneWidget);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+  });
+
   // AUD-T01C-W02-061.
   test('replaying draft deletion preserves one durable delete event', () async {
     final store = await _readyStore();
