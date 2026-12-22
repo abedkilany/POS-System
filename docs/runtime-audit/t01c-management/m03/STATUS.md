@@ -18,12 +18,12 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Manager writing/reviewing in progress |
-| W18 | 94 | Dispatched |
-| W19 | 90 | Dispatched |
-| W20 | 120 | Dispatched |
-| W21 | 110 | Queued |
-| W22 | 85 | Queued |
+| W17 | 95 | Partial draft: 3 distinct pairs claimed; manager review pending |
+| W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
+| W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
+| W20 | 120 | Returned for correction: database teardown and restart claims need stronger evidence |
+| W21 | 110 | Dispatched |
+| W22 | 85 | Dispatched in next available slot |
 | W23 | 61 | Queued |
 | W24 | 108 | Queued |
 
@@ -31,4 +31,15 @@ Available delegation concurrency is three worker agents alongside the manager. T
 
 ## Review and integration log
 
-No worker delivery has been reviewed or integrated yet. Update this log with commit SHAs, claim/remaining counts, review findings, and the resulting checkpoint after each batch.
+### Batch 1
+
+- W18 partial handoff accepted after static review of the isolated file-backed SQLite tests and delivery mapping. Accepted claims: 6/94; 88 remain. Test commit: `385bc70a6925720e3153eb0d3a5ae829e2181d65`; delivery metadata commit: `8c900ef`. Merged to M03 at `03c879e` and pushed both branches.
+- W19 returned: its Direct settings persistence test uses `useInMemoryStoreForTesting`, so the `physical_reads_writes` claim is unsupported. Worker asked to replace the claim or use an isolated real SQLite fixture and update the partition. No W19 commit integrated.
+- W20 returned: its test fixture lacks per-test database shutdown/reset, and AppStore reinitialization over the same open database does not establish process-restart persistence. Worker asked to isolate cleanup and narrow/re-prove restart claims. No W20 commit integrated.
+- W17 manager-authored delivery currently lists 3 distinct supported pairs and 92 remaining. It is not yet integrated or marked accepted.
+
+### Batch 2 checkpoint
+
+- W19 corrected the fixture to a temporary file-backed SQLite database, closed and reopened it, and now claims only `SYS-040.physical_reads_writes` (1/90). Static review accepted the revised evidence. Test commit `4da1cf0`; delivery commit `b010472`; merged at `ef5e725` and pushed both branches.
+- W18 remains accepted at 6/94 (88 remaining), merged at `03c879e`.
+- W21 and W22 are now dispatched as concurrency slots became available. W17 manager claims remain under review. W20 correction is still pending.
