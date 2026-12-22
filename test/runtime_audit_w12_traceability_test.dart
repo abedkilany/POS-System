@@ -269,6 +269,63 @@ void main() {
       <Variable<Object>>[Variable<String>(order.id)],
     ), 1);
   });
+
+  testWidgets('AUD-T01C-W12-017 movement history denies access and filters persisted adjustments',
+      (tester) async {
+    // AUD-T01C-W12-INV028-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV028-PERMISSIONS
+    // AUD-T01C-W12-INV028-CALCULATION
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w12-history-product',
+      code: 'W12-HISTORY',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 history warehouse',
+      code: 'W12-HW',
+    );
+    await store.inventory.adjustStock(
+      productId: product.id,
+      warehouseId: warehouse.id,
+      quantityDelta: 2,
+      reason: 'independent W12 movement fixture',
+    );
+    await _denyMovementRead(store);
+    await tester.pumpWidget(_inventoryHarness(store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stock movements').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text(product.name), findsNothing);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-history-reader',
+        fullName: 'W12 History Reader',
+        username: 'w12-history-reader',
+        passwordHash: '',
+        roleId: 'w12-history-reader',
+      ),
+      currentRole: 'W12 History Reader',
+      permissions: <String>{AppPermission.inventoryMovementsView},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_inventoryHarness(store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stock movements').first);
+    await tester.pumpAndSettle();
+    expect(find.text(product.name), findsOneWidget);
+    expect(find.text('+2.0'), findsOneWidget);
+    expect(find.textContaining('independent W12 movement fixture'), findsOneWidget);
+
+    final search = find.byType(TextField).first;
+    await tester.enterText(search, 'W12-no-such-reference');
+    await tester.pumpAndSettle();
+    expect(find.text(product.name), findsNothing);
+  });
+
 }
 
   testWidgets('AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated',
