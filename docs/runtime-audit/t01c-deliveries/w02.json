@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ad8c02c71bd5c1ababf9cdd929ef35400c2606a1",
+  "latestCommit": "58d6f5c8af33c13bb1978e750f489a6fe97ae699",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1109,6 +1109,17 @@
       "independentExpectedBehavior": "Concurrent attempts to reverse one two-unit receipt must not duplicate inventory, payable or reversal accounting effects.",
       "fixtureSetup": "SQLite-backed isolated AppStore with a two-unit received credit purchase; authorize purchase reversal and issue two concurrent public cancel calls, then inspect source, stock movements and posted journals.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-065",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent posted return edits accept only the current version",
+      "assertionEvidence": "Two simultaneous posted-return edits from one source version produce exactly one successful commit and one StateError; persisted version increments once and stock matches the winning quantity.",
+      "independentExpectedBehavior": "Optimistic version control permits only one competing edit to a posted supplier return.",
+      "fixtureSetup": "SQLite-backed AppStore with a five-unit received purchase and one-unit linked return; submit two public edit calls concurrently with the same expected version but independent quantities, then inspect durable version and stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1147,10 +1158,6 @@
     {
       "functionId": "PUR-007",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "concurrency"
     },
     {
       "functionId": "PUR-008",
