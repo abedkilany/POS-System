@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e468279",
+  "latestCommit": "7619724",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1350,6 +1350,50 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "INV-029",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV029-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that the persisted four-unit batch is displayed as quantity four.",
+      "independentExpectedBehavior": "For the explicit batch fixture, the persisted four-unit batch is displayed as quantity four.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV029-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that the batch report joins its persisted batch, warehouse balance, and catalog product.",
+      "independentExpectedBehavior": "For the explicit batch fixture, the batch report joins its persisted batch, warehouse balance, and catalog product.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV029-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that an allocation whose quantities do not equal the expected receipt is rejected without creating a batch row.",
+      "independentExpectedBehavior": "For the explicit batch fixture, an allocation whose quantities do not equal the expected receipt is rejected without creating a batch row.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV029-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that a session without inventory-view permission cannot see batch information.",
+      "independentExpectedBehavior": "For the explicit batch fixture, a session without inventory-view permission cannot see batch information.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "INV-030",
       "axis": "calculation",
       "caseId": "AUD-T01C-W12-INV030-CALCULATION",
@@ -1588,22 +1632,6 @@
     {
       "functionId": "INV-027",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-029",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-029",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-029",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-029",
-      "axis": "permissions"
     },
     {
       "functionId": "INV-030",
