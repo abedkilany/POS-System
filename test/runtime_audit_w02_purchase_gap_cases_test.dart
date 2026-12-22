@@ -159,7 +159,7 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
-  // AUD-T01C-W02-034 through AUD-T01C-W02-040.
+  // AUD-T01C-W02-034 through AUD-T01C-W02-040 and AUD-T01C-W02-057.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
@@ -238,6 +238,12 @@ void main() {
           widget is TextFormField &&
           widget.decoration?.labelText == tr.text('unit_cost'),
     ).last;
+    await tester.enterText(editQty, '0');
+    await tester.enterText(editCost, '7');
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+    expect(find.text(tr.text('edit_purchase_line')), findsOneWidget);
+    expect(find.text('W02 fixture product'), findsOneWidget);
     await tester.enterText(editQty, '3');
     await tester.enterText(editCost, '7');
     await tester.tap(find.text(tr.text('save')).last);
@@ -882,7 +888,7 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-008 and AUD-T01C-W02-031.
+  // AUD-T01C-W02-008, AUD-T01C-W02-031, and AUD-T01C-W02-055.
   test('received purchase cancellation reverses physical stock and is replay safe',
       () async {
     final store = await _readyStore();
@@ -912,6 +918,16 @@ void main() {
     expect(afterCancel.read<String>('status'), 'Cancelled');
     expect(afterCancel.read<int>('reversal_applied'), 1);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    final supplierReversal = await SqliteMigrationManager.database!.customSelect(
+      "SELECT debit, credit FROM account_transactions WHERE account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'cancel' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(_supplierId),
+        Variable<String>(purchase.id),
+      ],
+    ).get();
+    expect(supplierReversal, hasLength(1));
+    expect(supplierReversal.single.read<double>('debit'), 12);
+    expect(supplierReversal.single.read<double>('credit'), 0);
 
     await store.commerce.cancelPurchase(
       purchase.id,
@@ -1154,6 +1170,7 @@ void main() {
     final returnAfterRejectedEdit =
         await store.commerce.reloadPurchaseFromSqlite(edited.id);
     expect(returnAfterRejectedEdit!.items.single.quantity, 3);
+    expect(returnAfterRejectedEdit.subtotal, 18);
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
     expect(
       await store.security.authorizeSensitiveAction(
@@ -1252,6 +1269,7 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 5);
   });
 
+  // AUD-T01C-W02-058.
   test('purchase settlement replay with same key posts only one supplier payment',
       () async {
     final store = await _readyStore();
@@ -1292,6 +1310,11 @@ void main() {
       ),
       1,
     );
+    final syncRows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'payment_cache_update'",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).get();
+    expect(syncRows, isNotEmpty);
   });
 
   // AUD-T01C-W02-044.
