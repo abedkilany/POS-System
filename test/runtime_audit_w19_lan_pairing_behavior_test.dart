@@ -123,13 +123,18 @@ void main() {
     expect(result.contract?.code, result.code);
     expect(result.contract?.transport, 'lan');
     expect(result.contract?.storeId, 'ST-W19-PAIR');
+    expect(result.contract?.branchId, 'BR-W19-PAIR');
     expect(result.contract?.hostDeviceId, 'DV-W19-HOST');
+    expect(result.contract?.port, 18787);
+    expect(result.contract?.expiresAt, result.expiresAt);
     expect(result.expiresAt, isNotNull);
     expect(result.expiresAt!.isAfter(before), isTrue);
     expect(result.expiresAt!.isBefore(after.add(const Duration(minutes: 9))),
         isTrue);
     expect(saved.secret, result.code);
     expect(saved.pairingCodeExpiresAt, result.expiresAt);
+    expect(saved.host, '127.0.0.1');
+    expect(saved.isHost, isTrue);
     expect(rows, hasLength(1));
     final stored = jsonDecode(rows.single.read<String>('value'))
         as Map<String, dynamic>;
