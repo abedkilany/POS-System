@@ -488,8 +488,7 @@ void main() {
     expect(triple.length, greaterThan(single.length));
   });
 
-  // AUD-T01C-W10-BARCODE-026 covers trimmed scanner detection;
-  // AUD-T01C-W10-BARCODE-027 covers empty-value filtering and one-shot handling.
+  // AUD-T01C-W10-BARCODE-026 covers trimmed output, empty-value filtering and one-shot handling.
   testWidgets('barcode scanner returns the first trimmed nonempty detection once',
       (tester) async {
     final previousPlatform = debugDefaultTargetPlatformOverride;
