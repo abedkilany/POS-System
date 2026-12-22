@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -15,10 +16,16 @@ void main() {
 
   test('Direct sync configuration persists and reloads its complete local state',
       () async {
-    final db = VentioDriftDatabase(NativeDatabase.memory());
+    final directory = await Directory.systemTemp.createTemp('audit-w19-sync-');
+    final databasePath =
+        '${directory.path}${Platform.pathSeparator}settings.sqlite';
+    var db = VentioDriftDatabase(NativeDatabase(File(databasePath)));
     await db.initializeFoundation();
     await LocalDatabaseService.useSqliteDatabaseForTesting(db);
-    addTearDown(LocalDatabaseService.resetForTesting);
+    addTearDown(() async {
+      await LocalDatabaseService.resetForTesting();
+      await directory.delete(recursive: true);
+    });
     const settings = DirectSyncSettings(
       apiBaseUrl: 'https://sync.example.invalid',
       peerDeviceId: 'DV-HOST-17',
@@ -47,6 +54,11 @@ void main() {
     expect(rows, hasLength(1));
     final storedJson = rows.single.read<String>('value');
     expect(jsonDecode(storedJson)['peerDeviceId'], 'DV-HOST-17');
+
+    await LocalDatabaseService.resetForTesting();
+    db = VentioDriftDatabase(NativeDatabase(File(databasePath)));
+    await db.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(db);
     final reopened = DirectSyncSettings.load();
     expect(reopened.apiBaseUrl, 'https://sync.example.invalid');
     expect(reopened.peerDeviceId, 'DV-HOST-17');
@@ -91,11 +103,11 @@ void main() {
     );
 
     await provisional.save();
-    final afterRestart = DirectSyncSettings.load();
+    final reloaded = DirectSyncSettings.load();
 
-    expect(afterRestart.peerDeviceId, 'DV-HOST-PROVISIONAL');
-    expect(afterRestart.hasBootstrapConfiguration, isTrue);
-    expect(afterRestart.setupComplete, isFalse);
-    expect(afterRestart.isConfigured, isFalse);
+    expect(reloaded.peerDeviceId, 'DV-HOST-PROVISIONAL');
+    expect(reloaded.hasBootstrapConfiguration, isTrue);
+    expect(reloaded.setupComplete, isFalse);
+    expect(reloaded.isConfigured, isFalse);
   });
 }
