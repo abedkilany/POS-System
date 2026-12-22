@@ -3,7 +3,7 @@
   "workerId": "W08",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2081bdfbe954425b13711afaff97fb42d4c50890",
+  "latestCommit": "5b2bcdd0d98253b01ce00bce9d3a910983665584",
   "exactAssignedPairs": [
     {
       "functionId": "SUP-001",
@@ -629,6 +629,105 @@
       "independentExpectedBehavior": "An edit must append one update event representing the new supplier fields.",
       "fixtureSetup": "Create and update one supplier; query sync_events ordered by row insertion for that ID.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-SUP002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-CONCURRENCY competing supplier edits persist one complete value set",
+      "assertionEvidence": "The final durable fields are one complete submitted version, either the A name/phone pair or the B pair, with one supplier row.",
+      "independentExpectedBehavior": "Concurrent updates must not persist a torn combination of independently submitted contact fields.",
+      "fixtureSetup": "Create one supplier; dispatch two public updates concurrently with distinct field pairs; read durable name/phone and row count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-SUP002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-FAILURE_ATOMICITY failed supplier edit preserves original record",
+      "assertionEvidence": "An update trigger aborts persistence; the original SQLite name and phone and cached name are expected to remain unchanged.",
+      "independentExpectedBehavior": "A failed supplier edit must preserve the prior durable and in-memory record.",
+      "fixtureSetup": "Create supplier, install ID-scoped BEFORE UPDATE abort trigger, call edit, remove trigger in finally, inspect SQL and cache.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-SUP002-RESTART",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-RESTART supplier edits survive a fresh AppStore restart",
+      "assertionEvidence": "A newly initialized AppStore reads the committed name and phone fields for the supplier from SQLite.",
+      "independentExpectedBehavior": "A committed supplier edit must survive a new application-store instance.",
+      "fixtureSetup": "Create then update supplier; prepare and dispose first AppStore; initialize a second AppStore without resetting SQLite; inspect SQL and collection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W08-SUP003-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-INVALID_BOUNDARY deleting an unknown supplier is a durable no-op",
+      "assertionEvidence": "An absent supplier ID produces zero rows, no delete event, and no cache record.",
+      "independentExpectedBehavior": "Deleting a missing supplier must not create a tombstone or synchronization record.",
+      "fixtureSetup": "Call delete on a unique absent ID and query supplier table, sync events and active collection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-SUP003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-PERMISSIONS view-only role cannot delete supplier",
+      "assertionEvidence": "A session with suppliers.view but not manage is denied; original row remains live and no delete event is recorded.",
+      "independentExpectedBehavior": "Supplier deletion requires suppliers.manage and denial has no business side effects.",
+      "fixtureSetup": "Create supplier, apply view-only session, call delete, query durable row and events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W08-SUP003-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-PHYSICAL_READS_WRITES supplier delete persists one tombstone",
+      "assertionEvidence": "Delete keeps one supplier row with a nonempty deletion timestamp and the AppStore entity is marked deleted.",
+      "independentExpectedBehavior": "Supplier deletion is a durable soft delete retaining one identifiable tombstone.",
+      "fixtureSetup": "Create supplier, delete through public port, inspect table row count/deleted_at and collection status.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-SUP003-SYNC",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-SYNC supplier delete writes one delete event",
+      "assertionEvidence": "One delete event exists for the supplier after delete; the same single supplier row is tombstoned.",
+      "independentExpectedBehavior": "A supplier tombstone must generate exactly one durable delete synchronization event.",
+      "fixtureSetup": "Create/delete supplier; query supplier sync events and tombstoned row by unique ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-SUP003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-CONCURRENCY concurrent supplier deletes converge to one tombstone",
+      "assertionEvidence": "Two concurrent deletes yield one deleted supplier row and exactly one delete event.",
+      "independentExpectedBehavior": "Repeated concurrent deletes of one supplier must converge to one logical deletion.",
+      "fixtureSetup": "Create supplier; issue concurrent public deletes; query tombstone row and delete event counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-SUP003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-FAILURE_ATOMICITY aborted supplier delete leaves prior row live",
+      "assertionEvidence": "An update trigger aborts the soft-delete; SQL row remains live, cache is expected live, and no delete event persists.",
+      "independentExpectedBehavior": "A failed delete must retain the original supplier and omit a deletion event.",
+      "fixtureSetup": "Create supplier, install ID-scoped BEFORE UPDATE trigger on deleted_at change, call delete, remove trigger, inspect SQL/cache/events.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -637,48 +736,12 @@
       "axis": "restart"
     },
     {
-      "functionId": "SUP-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SUP-002",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SUP-002",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "failure_atomicity"
-    },
-    {
       "functionId": "SUP-003",
       "axis": "reversal"
     },
     {
       "functionId": "SUP-003",
       "axis": "restart"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "sync"
     },
     {
       "functionId": "SUP-004",
@@ -1126,6 +1189,16 @@
       "functionId": "SUP-001",
       "area": "failure_atomicity",
       "details": "The AppStore mutates its in-memory supplier collection and records sync change before awaiting durable save. The unexecuted trigger contract checks no partial cache/event state."
+    },
+    {
+      "functionId": "SUP-002",
+      "area": "failure_atomicity",
+      "details": "Supplier edit replaces the cached entity and sync queue before its awaited save. The unexecuted trigger test asserts original durable and in-memory fields remain."
+    },
+    {
+      "functionId": "SUP-003",
+      "area": "failure_atomicity",
+      "details": "Supplier delete mutates cache and records a sync event before persistence; the trigger-injected test asserts failed deletion leaves the previous live record and no event."
     }
   ],
   "status": "PARTIAL_WRITTEN",
