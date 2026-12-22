@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b8f582458a39f5a012cd7ab102dfb9ae306122a5",
+  "latestCommit": "2eaf4d8342c17303c3ecb33484f66a9a23599b56",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1589,6 +1589,30 @@
       "fixtureSetup": "Fresh SQLite AppStore; Coffee is added and quantity incremented in SalesPage; SQLite is closed and reopened before the page remounts.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-017-0046-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0046 removing the last draft line stays empty after restart'",
+      "assertionEvidence": "Removing the only cart line returns the draft to zero items and leaves persisted stock at 10.",
+      "independentExpectedBehavior": "The final unposted sale cart line can be removed without posting or moving stock; an empty draft stays empty after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is added to the sale cart, the last line is deleted, then SQLite is closed/reopened and SalesPage remounted.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-017-0046-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0046 removing the last draft line stays empty after restart'",
+      "assertionEvidence": "After removing the final cart line and reopening SQLite, the active cart remains empty, no sale row exists, and stock stays 10.",
+      "independentExpectedBehavior": "The final unposted sale cart line can be removed without posting or moving stock; an empty draft stays empty after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is added to the sale cart, the last line is deleted, then SQLite is closed/reopened and SalesPage remounted.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1646,15 +1670,7 @@
     },
     {
       "functionId": "SAL-017",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-017",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-017",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-018",
@@ -1692,8 +1708,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 93,
-  "remainingPairCount": 24,
+  "writtenPairCount": 95,
+  "remainingPairCount": 22,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
