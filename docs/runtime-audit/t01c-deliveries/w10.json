@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8fa7f9cf5e8b9b00cc4913cdb2197e23c8d8efb7",
+  "latestCommit": "b3e56d36ee9be57baec4075fdf029da4dd3802e9",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1487,6 +1487,17 @@
       "independentExpectedBehavior": "Invalid required label dates block submission and leave the user in the settings dialog.",
       "fixtureSetup": "BarcodeLabelsPage with one selected barcode target and empty date defaults.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-BARCODE-014",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings load saved dates and price option",
+      "assertionEvidence": "When the options dialog is opened, production date, expiry date and show-price switch match values previously written in SharedPreferences.",
+      "independentExpectedBehavior": "Barcode label print options are initialized from their persisted user settings.",
+      "fixtureSetup": "SharedPreferences with explicit print-date and show-price values plus one selected barcode label.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1677,10 +1688,6 @@
     {
       "functionId": "BAR-005",
       "axis": "permissions"
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "physical_reads_writes"
     }
   ],
   "potentialDefects": [
