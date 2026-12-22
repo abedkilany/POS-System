@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "37877fcd9e9085c4b374d365b2185075e495d7a6",
+  "latestCommit": "96e53cd8935dbffe5d15744f31c88b616a5bcc71",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1773,6 +1773,17 @@
       "independentExpectedBehavior": "A generated product barcode remains associated with its product after application store reload.",
       "fixtureSetup": "ProductsPage-generated barcode persisted to SQLite, followed by creation and initialization of another AppStore.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-BARCODE-026",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode scanner returns the first trimmed nonempty detection once",
+      "assertionEvidence": "A synthetic scanner capture containing blank and whitespace-padded values returns the trimmed W10-SCANNED value to the route caller exactly once.",
+      "independentExpectedBehavior": "Scanner returns the first trimmed nonempty detected barcode.",
+      "fixtureSetup": "MobileScannerPlatform widget stub emits one BarcodeCapture with empty, padded and later values.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1783,10 +1794,6 @@
     {
       "functionId": "BAR-001",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "normal"
     },
     {
       "functionId": "BAR-001",
