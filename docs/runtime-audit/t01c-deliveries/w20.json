@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e3539c3b9856217ff178e0e08520fdb6e2fc4f43",
+  "latestCommit": "edd74e38daeedf81d5a24e0896070643ce12b988",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -946,6 +946,21 @@
       "independentExpectedBehavior": "Permanent-delete and pending-wipe token records are written and read under their respective device IDs.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W20-011",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "concurrent approvals for distinct clients keep the persisted target coherent",
+      "assertionEvidence": [
+        "Two simultaneous local approval calls for distinct clients leave the approval marker and request payload pointing to the same one of those target IDs.",
+        "Each retained approve sync change is attributed to its own target and current Host device.",
+        "Both distinct target approval changes and the coherent current target persist after file-backed reopen."
+      ],
+      "independentExpectedBehavior": "Concurrent local approvals must preserve target attribution and a coherent current approval/request marker without losing an approval event.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -972,10 +987,6 @@
     {
       "functionId": "SYS-019",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-019",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-020",
@@ -1299,7 +1310,7 @@
     "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
-    "Concurrent activation coverage exercises only the local approved-transfer state transition; no peer propagation or external service acceptance is asserted.",
+    "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
     "Device access tests cover local per-device lifecycle state, token rotation and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
