@@ -5,6 +5,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/supplier_product_price.dart';
 import 'package:ventio/models/user_role.dart';
@@ -282,8 +283,8 @@ void main() {
       productId: 'w10-denied-price', supplierId: 'supplier-a')!.cost, 2);
   });
 
-  // AUD-T01C-W10-PRICE-021 covers invalid limit boundary; AUD-T01C-W10-PRICE-028 covers
-  // SQLite history reads and no-write behavior.
+  // AUD-T01C-W10-PRICE-021 covers invalid limit; AUD-T01C-W10-PRICE-028 covers SQLite reads;
+  // AUD-T01C-W10-PRICE-046 covers reload and AUD-T01C-W10-PRICE-047 covers concurrent read consistency.
   test('price history applies bounded result limits without changing history', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -300,25 +301,84 @@ void main() {
     expect(all.length, greaterThanOrEqualTo(2));
     expect(bounded, hasLength(1));
     expect(bounded.single.newAmount, 9);
-    expect((await store.catalog.productPriceHistoryForProduct('w10-history'))
+    final concurrent = await Future.wait([
+      store.catalog.productPriceHistoryForProduct('w10-history'),
+      store.catalog.productPriceHistoryForProduct('w10-history'),
+    ]);
+    expect(concurrent[0].length, all.length);
+    expect(concurrent[1].length, all.length);
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect((await reloaded.catalog.productPriceHistoryForProduct('w10-history'))
         .length, all.length);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
-  // AUD-T01C-W10-PRICE-022 covers inventory-to-catalog persisted cost projection.
+  // AUD-T01C-W10-PRICE-045 covers saved price mutations in the Products history view.
+  testWidgets('Products history view displays persisted price edits', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-history-page', code: 'W10-HISTORY-PAGE',
+      name: 'W10 History', stock: 0, price: 10));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-history-page', unitId: 'base', amount: 10,
+      currencyCode: 'USD');
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-history-page', unitId: 'base', amount: 11,
+      currencyCode: 'USD');
+
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip('Price history').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('Retail: 10.0 → 11.0 USD'), findsOneWidget);
+    expect(find.text('Manual change'), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-PRICE-022 covers inventory-to-catalog cost projection;
+  // AUD-T01C-W10-PRICE-048 covers missing warehouse; AUD-T01C-W10-PRICE-049 concurrent reads; AUD-T01C-W10-PRICE-050 reload.
   test('cost snapshot reads inventory batch quantity and unit cost from SQLite', () async {
     final store = await support.readyPhase5SqliteStore();
     final product = support.phase5Product(
       id: 'w10-cost-snapshot', code: 'W10-COST', stock: 0, cost: 7);
     await store.catalog.addOrUpdateProduct(product);
     final warehouse = await store.inventory.createWarehouse(name: 'W10 Snapshot');
+    final emptyWarehouse = await store.inventory.createWarehouse(
+      name: 'W10 Snapshot Empty');
     await store.inventory.adjustStock(productId: product.id,
       warehouseId: warehouse.id, quantityDelta: 4, reason: 'seed W10 snapshot');
-    final snapshot = await store.catalog.productCostSnapshotForProduct(
-      product, warehouseId: warehouse.id);
+    final snapshots = await Future.wait([
+      store.catalog.productCostSnapshotForProduct(product,
+        warehouseId: warehouse.id),
+      store.catalog.productCostSnapshotForProduct(product,
+        warehouseId: emptyWarehouse.id),
+    ]);
+    final snapshot = snapshots[0];
     expect(snapshot.productId, product.id);
     expect(snapshot.inventoryQuantity, 4);
     expect(snapshot.currentInventoryUnitCost, closeTo(7, 0.000001));
     expect(snapshot.hasInventory, isTrue);
+    expect(snapshots[1].inventoryQuantity, 0);
+    expect(snapshots[1].hasInventory, isFalse);
+    final unknown = await store.catalog.productCostSnapshotForProduct(
+      product, warehouseId: 'w10-no-such-warehouse');
+    expect(unknown.inventoryQuantity, 0);
+    expect(unknown.warehouseId, 'w10-no-such-warehouse');
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    final restoredProduct = reloaded.catalog.products
+        .singleWhere((item) => item.id == product.id);
+    final restored = await reloaded.catalog.productCostSnapshotForProduct(
+      restoredProduct, warehouseId: warehouse.id);
+    expect(restored.inventoryQuantity, 4);
+    expect(restored.currentInventoryUnitCost, closeTo(7, 0.000001));
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-PRICE-009 covers independent arithmetic; AUD-T01C-W10-PRICE-010 covers SQLite state.
