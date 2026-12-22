@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7eaa8c617694537e7e890bb2d5cea407a5c8322e",
+  "latestCommit": "567adb0c1b8264e96f2093a5c114f56fb29ee2e1",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -634,315 +634,514 @@
       "independentExpectedBehavior": "initialization preserves seeded chart and role records without duplicates",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent creates for one ledger code leave one durable account row",
+      "assertionEvidence": "two simultaneous create calls resolve to one success, one rejection and exactly one active account row",
+      "independentExpectedBehavior": "concurrent duplicate-code creation leaves one ledger account",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account creation validates before writing and normalizes accepted data",
+      "assertionEvidence": "invalid drafts leave no account row and duplicate-code race has one durable result",
+      "independentExpectedBehavior": "rejected account creation leaves no partial account state",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account edit rejects a duplicate code without partially changing its current row",
+      "assertionEvidence": "duplicate-code edit throws; original code/name remain unchanged and the occupied row remains singular",
+      "independentExpectedBehavior": "failed account edit preserves prior values",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-ACC-003-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "assertionEvidence": "journal posting with an inactive account throws; no journal entry is created",
+      "independentExpectedBehavior": "inactive account state blocks downstream journal posting",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "assertionEvidence": "after rejected post the inactive account remains unchanged and no journal row exists",
+      "independentExpectedBehavior": "rejected posting leaves account and journal unchanged",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-004-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "assertionEvidence": "delete throws and the active historical account remains stored",
+      "independentExpectedBehavior": "rejected deletion does not remove or deactivate the account",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W03-ACC-005-CONCURRENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "concurrent role changes never split the semantic role from its legacy setting",
+      "assertionEvidence": "racing role updates leave role and legacy account mapping equal to one accepted custom account",
+      "independentExpectedBehavior": "concurrent role updates preserve paired setting consistency",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal reversal posts exact opposite sides once when retried",
+      "assertionEvidence": "repeating the reversal request leaves exactly one posted reversal referencing original entry",
+      "independentExpectedBehavior": "replay of manual-journal reversal does not add another reversal",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W03-ACC-006-REVERSAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal reversal posts exact opposite sides once when retried",
+      "assertionEvidence": "original is marked reversed and reversal lines are the exact opposite sides on the same accounts",
+      "independentExpectedBehavior": "reversal debits/credits are mirrored on original accounts",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W03-ACC-007-NORMAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal edit appends a replacement and reverses original postings",
+      "assertionEvidence": "valid edit returns a distinct replacement id with both requested replacement lines",
+      "independentExpectedBehavior": "valid edit publishes a new manual journal version",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W03-ACC-007-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "manual journal edit appends a replacement and reverses original postings",
+      "assertionEvidence": "SQL reads replacement lines and original status/reversed_by_entry_id after edit",
+      "independentExpectedBehavior": "persisted edit history links old version to exact replacement lines",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W03-ACC-014-REVERSAL",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "closed period blocks reversal without changing the original journal",
+      "assertionEvidence": "close period then attempt reverse; original stays posted with empty reversal link and no reversal row",
+      "independentExpectedBehavior": "closed accounting period blocks journal reversal atomically",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": [
+        "R19"
+      ]
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-015-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "same cost-center/branch code retry is rejected and each table retains exactly one row",
+      "independentExpectedBehavior": "duplicate master-data retry does not duplicate persistent rows",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-021-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "retrying the same cost-center code throws and persistent count remains one",
+      "independentExpectedBehavior": "repeated cost-center creation does not duplicate data",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W03-ACC-022-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
+      "assertionEvidence": "retrying the same accounting-branch code throws and persistent count remains one",
+      "independentExpectedBehavior": "repeated branch creation does not duplicate data",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-AUX-074-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "assertionEvidence": "after foundation reinitialization, account rows and role map remain stable and every configured role validates against an account",
+      "independentExpectedBehavior": "foundation defaults remain connected across chart and role settings",
+      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "ACC-001",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-001",
-      "axis": "cross_module"
+      "axis": "cross_module",
+      "reason": "No downstream business module is exercised or asserted for this function."
     },
     {
       "functionId": "ACC-001",
-      "axis": "concurrency"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-001",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-001",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-001",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-002",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-002",
-      "axis": "concurrency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-002",
-      "axis": "failure_atomicity"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-002",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-002",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-003",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-003",
-      "axis": "cross_module"
+      "axis": "retry_idempotency",
+      "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-003",
-      "axis": "retry_idempotency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-003",
-      "axis": "concurrency"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-003",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-004",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-004",
-      "axis": "cross_module"
+      "axis": "cross_module",
+      "reason": "No downstream business module is exercised or asserted for this function."
     },
     {
       "functionId": "ACC-004",
-      "axis": "retry_idempotency"
+      "axis": "retry_idempotency",
+      "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-004",
-      "axis": "concurrency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-004",
-      "axis": "failure_atomicity"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-004",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-004",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-005",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "ACC-005",
-      "axis": "restart"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-006",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-006",
-      "axis": "retry_idempotency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-006",
-      "axis": "concurrency"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-006",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "ACC-006",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-006",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-007",
-      "axis": "normal"
+      "axis": "invalid_boundary",
+      "reason": "No boundary/invalid input is asserted for this function."
     },
     {
       "functionId": "ACC-007",
-      "axis": "invalid_boundary"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-007",
-      "axis": "permissions"
+      "axis": "cross_module",
+      "reason": "No downstream business module is exercised or asserted for this function."
     },
     {
       "functionId": "ACC-007",
-      "axis": "physical_reads_writes"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-007",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "ACC-007",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-007",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-014",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-014",
-      "axis": "reversal"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-014",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-014",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-015",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-015",
-      "axis": "retry_idempotency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-015",
-      "axis": "concurrency"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-015",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-015",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-016",
-      "axis": "concurrency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-016",
-      "axis": "restart"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-016",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-020",
-      "axis": "invalid_boundary"
+      "axis": "invalid_boundary",
+      "reason": "No boundary/invalid input is asserted for this function."
     },
     {
       "functionId": "ACC-020",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-020",
-      "axis": "retry_idempotency"
+      "axis": "retry_idempotency",
+      "reason": "No repeated request/replay assertion targets this exact function."
     },
     {
       "functionId": "ACC-020",
-      "axis": "concurrency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-020",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "ACC-020",
-      "axis": "restart"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-020",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-021",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-021",
-      "axis": "retry_idempotency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-021",
-      "axis": "concurrency"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-021",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-021",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "ACC-022",
-      "axis": "permissions"
+      "axis": "permissions",
+      "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
     },
     {
       "functionId": "ACC-022",
-      "axis": "retry_idempotency"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "ACC-022",
-      "axis": "concurrency"
+      "axis": "failure_atomicity",
+      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "ACC-022",
-      "axis": "failure_atomicity"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-022",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-022",
-      "axis": "sync"
+      "axis": "sync",
+      "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
     {
       "functionId": "AUX-074",
-      "axis": "invalid_boundary"
+      "axis": "invalid_boundary",
+      "reason": "No boundary/invalid input is asserted for this function."
     },
     {
       "functionId": "AUX-074",
-      "axis": "cross_module"
+      "axis": "concurrency",
+      "reason": "No competing operation or race assertion targets this exact function."
     },
     {
       "functionId": "AUX-074",
-      "axis": "concurrency"
+      "axis": "failure_atomicity",
+      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "AUX-074",
-      "axis": "failure_atomicity"
+      "axis": "reversal",
+      "reason": "No reverse/cancel entry consequence is asserted for this function."
     },
     {
       "functionId": "AUX-074",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "restart"
+      "axis": "restart",
+      "reason": "No process/database close and reopen persistence scenario is asserted."
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    {
+      "id": "W03-PD-01",
+      "status": "UNVERIFIED_TEST_EXPECTATION",
+      "functionId": "ACC-020",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting period rejects a reversed date range without inserting a period",
+      "observation": "The current test expects startDate > endDate to be rejected and leave no row. The service implementation path reviewed for createAccountingPeriod inserts the supplied dates without an explicit order check. This behavioral test was not run; treat as a potential defect until execution/review."
+    }
+  ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
