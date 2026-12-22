@@ -108,6 +108,7 @@ void main() {
   // AUD-T01C-W13-MFG-014-PERMISSIONS
   // AUD-T01C-W13-MFG-015-PERMISSIONS
   // AUD-T01C-W13-MFG-013-PERMISSIONS
+  // AUD-T01C-W13-MFG-012-PERMISSIONS
   testWidgets('users without manufacturing permission cannot enter component editing',
       (tester) async {
     final store = await support.readyPhase5SqliteStore();
@@ -125,7 +126,8 @@ void main() {
     );
     await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.text('No access to manufacturing tools'), findsOneWidget);
+    final tr = AppLocalizations.of(tester.element(find.byType(ManufacturingPage)));
+    expect(find.text(tr.text('no_access_manufacturing_tools')), findsOneWidget);
     expect(store.inventory.billsOfMaterials, isEmpty);
   });
 }
@@ -214,4 +216,99 @@ void main() {
     expect(movementCountAfter.data['n'], movementCountBefore.data['n']);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  });
+
+  // AUD-T01C-W13-MFG-012-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-012-PHYSICAL_READS_WRITES
+  testWidgets('selected-order print requires selection and cancellation leaves durable records untouched',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-raw-material',
+      code: 'W13-PRINT-RAW',
+      name: 'W13 print raw',
+      stock: 0,
+      cost: 4,
+    ));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-print-output',
+      code: 'W13-PRINT-OUTPUT',
+      name: 'W13 print output',
+      stock: 0,
+      cost: 0,
+    ));
+    final raw = await store.inventory.createWarehouse(name: 'W13 print raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 print finished');
+    await store.inventory.adjustStock(
+      productId: 'w13-raw-material',
+      warehouseId: raw.id,
+      quantityDelta: 2,
+      reason: 'Known printable order raw stock',
+    );
+    final bom = await store.inventory.createBillOfMaterials(
+      name: 'W13 printable recipe',
+      outputProductId: 'w13-print-output',
+      outputQuantity: 1,
+      components: const [
+        BillOfMaterialsLine(
+          productId: 'w13-raw-material',
+          productName: '',
+          quantity: 1,
+          unitCost: 0,
+        ),
+      ],
+    );
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final order = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    final db = SqliteMigrationManager.database!;
+    final movementCount = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+      variables: [Variable<String>(order.id), const Variable<String>('')],
+    ).getSingle();
+    final syncCount = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = ? AND entity_id = ?',
+      variables: [const Variable<String>('manufacturing_order'), Variable<String>(order.id)],
+    ).getSingle();
+
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ManufacturingPage)));
+    await tester.tap(find.text(tr.text('manufacturing_orders')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final printButton = find.widgetWithText(FilledButton, 'Print selected');
+    expect(tester.widget<FilledButton>(printButton).onPressed, isNull);
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<FilledButton>(printButton).onPressed, isNotNull);
+    await tester.tap(printButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Print options'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(
+      (await db.customSelect(
+        'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+        variables: [Variable<String>(order.id), const Variable<String>('')],
+      ).getSingle()).data['n'],
+      movementCount.data['n'],
+    );
+    expect(
+      (await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = ? AND entity_id = ?',
+        variables: [const Variable<String>('manufacturing_order'), Variable<String>(order.id)],
+      ).getSingle()).data['n'],
+      syncCount.data['n'],
+    );
   });
