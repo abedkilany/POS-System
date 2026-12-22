@@ -1048,6 +1048,52 @@ void main() {
         contains('cancel'));
   });
 
+  // AUD-T01C-W02-064.
+  test('concurrent cancellation reverses one purchase only once', () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+
+    await Future.wait<void>(<Future<void>>[
+      store.commerce.cancelPurchase(purchase.id, reason: 'concurrent cancel A'),
+      store.commerce.cancelPurchase(purchase.id, reason: 'concurrent cancel B'),
+    ]);
+
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        "reference_id = ? AND movement_type = 'purchase_cancel' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      1,
+    );
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_id = ? AND status = 'posted' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      2,
+    );
+    final cancelled = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(cancelled!.status, 'Cancelled');
+    expect(cancelled.reversalApplied, isTrue);
+  });
+
   // AUD-T01C-W02-046 through AUD-T01C-W02-048.
   test('full purchase return reverses payable, stock, and replay once',
       () async {
