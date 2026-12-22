@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "195767cdd2a57566765bab035b646b024f916a41",
+  "latestCommit": "71fada0cbca8d5bddb93986718c65f8966c62b13",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -975,27 +975,59 @@
       "independentExpectedBehavior": "Successful repaired completion is emitted once to durable sync history.",
       "fixtureSetup": "One order completed after failed and successful retry.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-MFG-009-NORMAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-009-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-009-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-009-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
-      "functionId": "AUX-073",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "restart"
-    },
-    {
-      "functionId": "MFG-001",
-      "axis": "restart"
-    },
-    {
       "functionId": "MFG-001",
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "MFG-002",
+      "functionId": "MFG-001",
       "axis": "restart"
     },
     {
@@ -1003,8 +1035,8 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "MFG-003",
-      "axis": "failure_atomicity"
+      "functionId": "MFG-002",
+      "axis": "restart"
     },
     {
       "functionId": "MFG-003",
@@ -1012,14 +1044,10 @@
     },
     {
       "functionId": "MFG-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "MFG-005",
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "MFG-005",
+      "functionId": "MFG-003",
       "axis": "restart"
     },
     {
@@ -1028,7 +1056,19 @@
     },
     {
       "functionId": "MFG-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-005",
       "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency"
     },
     {
       "functionId": "MFG-006",
@@ -1037,10 +1077,6 @@
     {
       "functionId": "MFG-006",
       "axis": "restart"
-    },
-    {
-      "functionId": "MFG-006",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "MFG-007",
@@ -1056,27 +1092,7 @@
     },
     {
       "functionId": "MFG-009",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "MFG-009",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "normal"
     },
     {
       "functionId": "MFG-009",
@@ -1085,10 +1101,6 @@
     {
       "functionId": "MFG-009",
       "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "restart"
     },
     {
       "functionId": "MFG-009",
@@ -1096,11 +1108,19 @@
     },
     {
       "functionId": "MFG-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-009",
       "axis": "reversal"
     },
     {
       "functionId": "MFG-009",
-      "axis": "sync"
+      "axis": "restart"
     },
     {
       "functionId": "MFG-010",
@@ -1120,51 +1140,51 @@
     },
     {
       "functionId": "MFG-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-011",
       "axis": "calculation"
     },
     {
       "functionId": "MFG-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-011",
       "axis": "cross_module"
     },
     {
-      "functionId": "MFG-011",
+      "functionId": "MFG-012",
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "MFG-011",
+      "functionId": "MFG-012",
       "axis": "permissions"
     },
     {
-      "functionId": "MFG-011",
+      "functionId": "MFG-012",
       "axis": "physical_reads_writes"
     },
     {
-      "functionId": "MFG-012",
+      "functionId": "MFG-013",
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "MFG-012",
+      "functionId": "MFG-013",
       "axis": "permissions"
     },
     {
-      "functionId": "MFG-012",
+      "functionId": "MFG-013",
       "axis": "physical_reads_writes"
     },
     {
       "functionId": "MFG-013",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "MFG-014",
@@ -1181,6 +1201,14 @@
     {
       "functionId": "MFG-015",
       "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart"
     }
   ],
   "potentialDefects": [
