@@ -97,7 +97,12 @@ void main() {
     );
   });
 
-// Assigned case IDs: AUD-T01C-W11-INV-007-FAILURE_ATOMICITY
+  // Assigned case IDs: AUD-T01C-W11-INV-033-PHYSICAL_READS_WRITES
+  // Assigned case IDs: AUD-T01C-W11-INV-007-FAILURE_ATOMICITY
+  // Assigned case IDs: AUD-T01C-W11-INV-007-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-007-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-007-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-007-SYNC
 // Assigned case IDs: AUD-T01C-W11-INV-006-RESTART
 // Assigned case IDs: AUD-T01C-W11-INV-007-RESTART
   test('AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once',
@@ -134,9 +139,55 @@ void main() {
           movement.productId == 'w11-waste-product' &&
           movement.type == 'waste',
     );
+    expect(original.reason, 'two expired units');
+    expect(original.adjustmentCategory, 'expired');
+    expect(original.warehouseId, warehouse.id);
 
     expect(await store.inventory.totalStockFromSqlite('w11-waste-product'), 5);
-    await store.inventory.reverseWasteLossGroup(original.id);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-waste-viewer',
+        fullName: 'W11 Waste Viewer',
+        username: 'w11-waste-viewer',
+        passwordHash: '',
+        roleId: 'w11-waste-viewer-role',
+      ),
+      currentRole: 'w11-waste-viewer-role',
+      permissions: const <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.reverseWasteLossGroup(original.id),
+      throwsStateError,
+    );
+    await expectLater(
+      store.inventory.reverseWasteLossGroup('missing-waste-movement'),
+      throwsArgumentError,
+    );
+    expect(await store.inventory.totalStockFromSqlite('w11-waste-product'), 5);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-waste-manager',
+        fullName: 'W11 Waste Manager',
+        username: 'w11-waste-manager',
+        passwordHash: '',
+        roleId: 'w11-waste-manager-role',
+      ),
+      currentRole: 'w11-waste-manager-role',
+      permissions: const <String>{AppPermission.inventoryWasteManage},
+      rememberLogin: false,
+    );
+    Future<bool> reverse() async {
+      try {
+        await store.inventory.reverseWasteLossGroup(original.id);
+        return true;
+      } on StateError {
+        return false;
+      }
+    }
+
+    final reverseResults = await Future.wait(<Future<bool>>[reverse(), reverse()]);
+    expect(reverseResults.where((reversed) => reversed), hasLength(1));
     expect(await store.inventory.totalStockFromSqlite('w11-waste-product'), 7);
     await expectLater(
       store.inventory.reverseWasteLossGroup(original.id),
@@ -153,6 +204,14 @@ void main() {
     ).get();
     expect(reversals, hasLength(1));
     expect(reversals.single.read<double>('quantity'), 2);
+    expect(
+      await _count(
+        'sync_events',
+        "entity_type = 'stock_movement' AND operation = 'reverse_waste'",
+        const <Variable<Object>>[],
+      ),
+      1,
+    );
     final reopenedStock = await _afterSqliteRestart(
       store,
       (reopened) async =>
@@ -235,11 +294,16 @@ void main() {
     );
   });
 
-// Assigned case IDs: AUD-T01C-W11-INV-008-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-008-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-008-CROSS_MODULE
 // Assigned case IDs: AUD-T01C-W11-INV-008-PERMISSIONS
 // Assigned case IDs: AUD-T01C-W11-INV-008-FAILURE_ATOMICITY
 // Assigned case IDs: AUD-T01C-W11-INV-008-SYNC
-// Assigned case IDs: AUD-T01C-W11-INV-010-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-010-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-010-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-010-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-010-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-010-SYNC
 // Assigned case IDs: AUD-T01C-W11-INV-010-FAILURE_ATOMICITY
 // Assigned case IDs: AUD-T01C-W11-INV-010-CALCULATION
 // Assigned case IDs: AUD-T01C-W11-INV-008-CROSS_MODULE
@@ -378,7 +442,53 @@ void main() {
         .singleWhere((movement) =>
             movement.batchId == batchId && movement.quantity == -2);
     expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 3);
-    await store.inventory.reverseExpiryBatchAdjustment(original.id);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-batch-reversal-viewer',
+        fullName: 'W11 Batch Reversal Viewer',
+        username: 'w11-batch-reversal-viewer',
+        passwordHash: '',
+        roleId: 'w11-batch-reversal-viewer-role',
+      ),
+      currentRole: 'w11-batch-reversal-viewer-role',
+      permissions: const <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.reverseExpiryBatchAdjustment(original.id),
+      throwsStateError,
+    );
+    await expectLater(
+      store.inventory.reverseExpiryBatchAdjustment('missing-expiry-movement'),
+      throwsArgumentError,
+    );
+    expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 3);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w11-batch-reversal-manager',
+        fullName: 'W11 Batch Reversal Manager',
+        username: 'w11-batch-reversal-manager',
+        passwordHash: '',
+        roleId: 'w11-batch-reversal-manager-role',
+      ),
+      currentRole: 'w11-batch-reversal-manager-role',
+      permissions: const <String>{AppPermission.inventoryCorrectionsManage},
+      rememberLogin: false,
+    );
+    Future<bool> reverseExpiry() async {
+      try {
+        await store.inventory.reverseExpiryBatchAdjustment(original.id);
+        return true;
+      } on StateError {
+        return false;
+      }
+    }
+
+    final reversed = await Future.wait(<Future<bool>>[
+      reverseExpiry(),
+      reverseExpiry(),
+    ]);
+    expect(reversed.where((result) => result), hasLength(1));
     expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 5);
     await expectLater(
       store.inventory.reverseExpiryBatchAdjustment(original.id),
@@ -393,6 +503,14 @@ void main() {
           Variable<String>(original.id),
           const Variable<String>(''),
         ],
+      ),
+      1,
+    );
+    expect(
+      await _count(
+        'sync_events',
+        "entity_type = 'stock_movement' AND operation = 'reverse_expiry_batch'",
+        const <Variable<Object>>[],
       ),
       1,
     );
@@ -906,7 +1024,8 @@ void main() {
 // Assigned case IDs: AUD-T01C-W11-AUX-015-CALCULATION
 // Assigned case IDs: AUD-T01C-W11-AUX-015-PHYSICAL_READS_WRITES
 // Assigned case IDs: AUD-T01C-W11-AUX-015-CROSS_MODULE
-// Assigned case IDs: AUD-T01C-W11-AUX-015-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-AUX-015-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-AUX-015-CONCURRENCY
 // Assigned case IDs: AUD-T01C-W11-AUX-015-RESTART
   test('AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost',
       () async {
@@ -953,10 +1072,14 @@ void main() {
       'UPDATE inventory_batches SET unit_cost = 9 WHERE id = ?',
       <Object?>[batchId],
     );
-    final repaired = await ProductCostRepairService(store).repair();
-    expect(repaired.repairedBatches, 1);
+    final repairs = await Future.wait(<Future<ProductCostRepairResult>>[
+      ProductCostRepairService(store).repair(),
+      ProductCostRepairService(store).repair(),
+    ]);
+    expect(repairs.map((repair) => repair.repairedBatches).reduce((a, b) => a + b), 1);
+    expect(repairs.map((repair) => repair.postedRevaluations).reduce((a, b) => a + b), 1);
+    final repaired = repairs.singleWhere((repair) => repair.repairedBatches == 1);
     expect(repaired.unresolvedBatches, 0);
-    expect(repaired.postedRevaluations, 1);
     expect(repaired.inventoryValuation, 20);
     expect(repaired.inventoryDifference.abs(), lessThanOrEqualTo(0.05));
     final repairedBatch = await db.customSelect(
@@ -993,14 +1116,86 @@ void main() {
     expect(persistedAfterRestart.$2, 4);
   });
 
-// Assigned case IDs: AUD-T01C-W11-INV-011-INVALID_BOUNDARY
-// Assigned case IDs: AUD-T01C-W11-INV-011-PERMISSIONS
-// Assigned case IDs: AUD-T01C-W11-INV-011-PHYSICAL_READS_WRITES
-// Assigned case IDs: AUD-T01C-W11-INV-011-RETRY_IDEMPOTENCY
-// Assigned case IDs: AUD-T01C-W11-INV-011-CONCURRENCY
-// Assigned case IDs: AUD-T01C-W11-INV-011-FAILURE_ATOMICITY
-// Assigned case IDs: AUD-T01C-W11-INV-011-SYNC
-// Assigned case IDs: AUD-T01C-W11-INV-011-RESTART
+  // Assigned case IDs: AUD-T01C-W11-INV-011-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-011-PHYSICAL_READS_WRITES
+  // Assigned case IDs: AUD-T01C-W11-INV-011-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-FAILURE_ATOMICITY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-SYNC
+  // Assigned case IDs: AUD-T01C-W11-INV-011-RESTART
+  // Assigned case IDs: AUD-T01C-W11-AUX-015-FAILURE_ATOMICITY
+  test('AUD-T01C-W11-AUX015-ATOMICITY: failed repair preserves source values',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-cost-atomic-product',
+        code: 'W11-COST-ATOMIC',
+        stock: 0,
+        cost: 4,
+      ),
+    );
+    await store.commerce.createPurchase(
+      supplierId: 'w11-cost-atomic-supplier',
+      supplierName: 'W11 cost atomic supplier',
+      receiveNow: true,
+      paymentMethod: 'Credit',
+      paymentStatus: 'credit',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: 'w11-cost-atomic-product',
+          productName: 'W11 cost atomic product',
+          quantity: 5,
+          unitCost: 4,
+        ),
+      ],
+    );
+    final db = SqliteMigrationManager.database!;
+    final batch = await db.customSelect(
+      "SELECT id FROM inventory_batches WHERE product_id = ? AND source_type = 'purchase' AND deleted_at = '' LIMIT 1",
+      variables: const <Variable<Object>>[
+        Variable<String>('w11-cost-atomic-product'),
+      ],
+    ).getSingle();
+    final batchId = batch.read<String>('id');
+    await db.customStatement(
+      'UPDATE inventory_batches SET unit_cost = 9 WHERE id = ?',
+      <Object?>[batchId],
+    );
+    await db.customStatement('''
+      CREATE TRIGGER w11_repair_abort
+      BEFORE UPDATE OF unit_cost ON inventory_batches
+      WHEN NEW.id = '$batchId' AND NEW.unit_cost <> OLD.unit_cost
+      BEGIN
+        SELECT RAISE(ABORT, 'injected repair write failure');
+      END
+    ''');
+    await expectLater(ProductCostRepairService(store).repair(), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w11_repair_abort');
+
+    final unchanged = await db.customSelect(
+      'SELECT unit_cost FROM inventory_batches WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    expect(unchanged.read<double>('unit_cost'), 9);
+    final productCost = await db.customSelect(
+      "SELECT average_cost FROM product_costs WHERE product_id = ? AND deleted_at = ''",
+      variables: const <Variable<Object>>[
+        Variable<String>('w11-cost-atomic-product'),
+      ],
+    ).getSingle();
+    expect(productCost.read<double>('average_cost'), 4);
+  });
+
+  // Assigned case IDs: AUD-T01C-W11-INV-011-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-011-PHYSICAL_READS_WRITES
+  // Assigned case IDs: AUD-T01C-W11-INV-011-RETRY_IDEMPOTENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-FAILURE_ATOMICITY
+  // Assigned case IDs: AUD-T01C-W11-INV-011-SYNC
+  // Assigned case IDs: AUD-T01C-W11-INV-011-RESTART
   test('AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent',
       () async {
     final store = await support.readyPhase5SqliteStore();
