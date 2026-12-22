@@ -18,14 +18,14 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Partial delivery accepted: 4 claims, 91 remaining |
+| W17 | 95 | Partial delivery accepted: 6 claims, 89 remaining |
 | W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
 | W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
-| W20 | 120 | Returned for correction: isolate application lifecycle teardown |
+| W20 | 120 | Partial delivery accepted: 16 claims, 104 remaining |
 | W21 | 110 | Dispatched |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
-| W23 | 61 | Queued |
-| W24 | 108 | Queued |
+| W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
+| W24 | 108 | Dispatched in next available slot |
 
 Available delegation concurrency is three worker agents alongside the manager. The delegation interface does not expose a per-worker model selector, so GPT-6 Luna High availability/selection is unverified. No worker result is accepted yet. No tests, analyzer, build, app, or GitHub Actions have been run.
 
@@ -45,4 +45,12 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 remains accepted at 6/94 (88 remaining), merged at `03c879e`.
 - W21 is active. W20 resolved file isolation and close/reopen evidence but manager review identified that the fixture should also close the AppStore instances it owns before releasing the database; that cleanup improvement is requested. The W20 handoff remains unaccepted.
 
-Accepted partial delivery total: 13 exact pairs across W17, W18, W19, and W22. M03 still has 750 assigned pairs without an accepted claim, before W20/W21/W23/W24 deliveries.
+### Batch 3 checkpoint
+
+- W17 extended its isolated backup tests with concurrent creation rejection and invalid recovery-key failure behavior. The two added claims cover `SYS-028.concurrency` and `SYS-028.failure_atomicity`; W17 now has 6/95 claims and 89 remaining. Test commit `0915592`; delivery commit `5f953c3`; follow-up merged at `f8c4f37`.
+- W20 added unique temporary SQLite files per case, actual close/reopen for persistence claims, and complete tracked AppStore teardown. Static review accepted the 16/120 exact-pair claims; 104 remain. Test commit `3ed192b`; final delivery commit `6a63e06`; merged at `6b09809` and both branches pushed.
+- W22 remains accepted at 2/85, merged at `5aad0f0`.
+- W23 partial handoff accepted after reviewing real SQLite-backed audit-chain verification and repeat-read-only behavior. Claims: 2/61; 59 remain. Test commit `82ed5ec`; delivery commit `e9e31f6`; merged at `412b2b0` and pushed both branches.
+- W21 and W24 are active.
+
+Accepted partial delivery total: 33 exact pairs across W17, W18, W19, W20, W22, and W23. M03 still has 730 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
