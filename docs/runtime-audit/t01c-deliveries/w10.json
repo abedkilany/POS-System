@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c9c038e646687ac90febdb6108a483993eb59db5",
+  "latestCommit": "44ad6a9ccfc1e5b8a1c5bcd8db8959e8fd343287",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -544,19 +544,8 @@
   "claims": [
     {
       "functionId": "PRD-013",
-      "axis": "normal",
-      "caseId": "AUD-T01C-W10-PRICE-001",
-      "testPath": "test/runtime_audit_w10_pricing_test.dart",
-      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Reads retail=14, wholesale=11, and wholesale_bulk=9 after saving those explicit fixture values.",
-      "independentExpectedBehavior": "The three independent tiers retain their supplied values.",
-      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "PRD-013",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-PRICE-002",
+      "caseId": "AUD-T01C-W10-PRICE-001",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "invalid price inputs leave both price and history unchanged",
       "assertionEvidence": "Rejects -0.01, NaN, and positive infinity and checks price and history count remain unchanged.",
@@ -567,7 +556,7 @@
     {
       "functionId": "PRD-013",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W10-PRICE-003",
+      "caseId": "AUD-T01C-W10-PRICE-002",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
       "assertionEvidence": "Denied products-edit session rejects default base price mutation and retains 6 USD.",
@@ -578,45 +567,34 @@
     {
       "functionId": "PRD-013",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W10-PRICE-001",
+      "caseId": "AUD-T01C-W10-PRICE-003",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Direct SELECT checks three price-list rows, amount 11 and normalized currency USD.",
-      "independentExpectedBehavior": "The SQLite rows reflect the explicit retail/wholesale/bulk values and canonical currency.",
-      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
+      "assertionEvidence": "Direct SELECT checks all three price-list rows, wholesale amount 11 and normalized currency USD.",
+      "independentExpectedBehavior": "SQLite rows reflect explicit values and canonical currency.",
+      "fixtureSetup": "SQLite AppStore product with retail=14, wholesale=11, wholesale_bulk=9 USD.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-013",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W10-PRICE-001",
-      "testPath": "test/runtime_audit_w10_pricing_test.dart",
-      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Reapplies the same normalized wholesale value and verifies history row count does not increase.",
-      "independentExpectedBehavior": "Replaying an unchanged value creates no additional history entry.",
-      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "PRD-014",
-      "axis": "normal",
       "caseId": "AUD-T01C-W10-PRICE-004",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Reads separately stored wholesale and wholesale_bulk values after direct assignment.",
-      "independentExpectedBehavior": "Each named tier retains its own supplied amount.",
-      "fixtureSetup": "SQLite AppStore product with wholesale=11 and wholesale_bulk=9 USD.",
+      "assertionEvidence": "Reapplies normalized wholesale=11 and verifies history row count does not increase.",
+      "independentExpectedBehavior": "Replaying an unchanged value creates no extra history entry.",
+      "fixtureSetup": "SQLite AppStore product with three assigned price tiers.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-014",
-      "axis": "physical_reads_writes",
+      "axis": "cross_module",
       "caseId": "AUD-T01C-W10-PRICE-005",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
-      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Direct SELECT confirms a wholesale SQLite row with amount 11 and currency USD.",
-      "independentExpectedBehavior": "Persisted list price matches its directly supplied value.",
-      "fixtureSetup": "SQLite AppStore product with wholesale=11 USD.",
+      "testDeclaration": "bulk-adjusted retail tier appears in the sales cart",
+      "assertionEvidence": "After bulk price update, SalesPage retail selector adds product to cart and shows 110 USD amount.",
+      "independentExpectedBehavior": "The updated retail tier is the amount selected by the sales workflow.",
+      "fixtureSetup": "SQLite AppStore product retail=100 USD then bulk increase 10 percent.",
       "relatedRiskIds": []
     },
     {
@@ -625,107 +603,173 @@
       "caseId": "AUD-T01C-W10-PRICE-006",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
-      "assertionEvidence": "Repeats the same normalized wholesale amount and asserts no extra history.",
-      "independentExpectedBehavior": "An identical replay leaves history length stable.",
+      "assertionEvidence": "Replays wholesale=11 and asserts history does not grow.",
+      "independentExpectedBehavior": "An identical price-list write is a no-op on history.",
       "fixtureSetup": "SQLite AppStore product with existing wholesale=11 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-007",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent disjoint tier writes survive a fresh AppStore reload",
+      "assertionEvidence": "Starts retail, wholesale, and wholesale_bulk writes together and asserts each independently saved amount.",
+      "independentExpectedBehavior": "Concurrent writes to disjoint list keys do not lose any tier.",
+      "fixtureSetup": "One SQLite AppStore product receiving three concurrent list writes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-008",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent disjoint tier writes survive a fresh AppStore reload",
+      "assertionEvidence": "Initializes a fresh AppStore on the same SQLite store and reads all three saved price-list values.",
+      "independentExpectedBehavior": "Persisted list prices are visible to a newly initialized store instance.",
+      "fixtureSetup": "Existing SQLite database reopened by a new AppStore instance after three tier writes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W10-PRICE-009",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "bulk adjustment arithmetic updates retail product fields and leaves wholesale untouched",
+      "assertionEvidence": "Asserts 100 USD plus 10 percent is 110 and 40 USD minus 25 percent is 30, with precomputed expected constants.",
+      "independentExpectedBehavior": "Independent arithmetic: 100*1.10=110 and 40*0.75=30.",
+      "fixtureSetup": "Two products with explicitly seeded retail and wholesale tiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-010",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "bulk adjustment arithmetic updates retail product fields and leaves wholesale untouched",
+      "assertionEvidence": "Reads the persisted wholesale row after 25 percent reduction and expects base_amount=30.",
+      "independentExpectedBehavior": "SQLite price row matches the independently calculated amount.",
+      "fixtureSetup": "SQLite AppStore wholesale price seeded at 40 USD then reduced 25 percent.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-011",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "bulk-adjusted retail tier appears in the sales cart",
+      "assertionEvidence": "SalesPage consumes the retail tier after the catalog bulk adjustment and renders the updated cart price.",
+      "independentExpectedBehavior": "A catalog bulk price update is visible to the downstream sale selector.",
+      "fixtureSetup": "SQLite AppStore product price updated in catalog, then SalesPage selects retail price.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-016",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W10-PRICE-007",
+      "caseId": "AUD-T01C-W10-PRICE-012",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
-      "assertionEvidence": "Denied products-edit session rejects EUR override creation and confirms no override exists.",
-      "independentExpectedBehavior": "Denied price-edit permission prevents currency override creation.",
-      "fixtureSetup": "SQLite AppStore base price and denied productsEdit session.",
+      "assertionEvidence": "Denied products-edit session rejects EUR override creation; no EUR override is present.",
+      "independentExpectedBehavior": "Denied price-edit permission prevents override creation.",
+      "fixtureSetup": "SQLite AppStore base price and session with explicit productsEdit denial.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-016",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W10-PRICE-008",
+      "caseId": "AUD-T01C-W10-PRICE-013",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "currency override update and removal preserve the base tier",
-      "assertionEvidence": "Direct SELECT verifies the EUR override amount is 8.5 and persists as inactive after removal.",
-      "independentExpectedBehavior": "The saved override and its deactivation are reflected in SQLite.",
-      "fixtureSetup": "SQLite AppStore retail price and EUR override.",
+      "assertionEvidence": "SELECT checks EUR override amount=8.5 and confirms is_active changes from 1 to 0 after removal.",
+      "independentExpectedBehavior": "SQLite persists override amount and deactivation.",
+      "fixtureSetup": "SQLite AppStore retail price with EUR override updated to 8.5 then removed.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-016",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W10-PRICE-009",
+      "caseId": "AUD-T01C-W10-PRICE-014",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "currency override update and removal preserve the base tier",
-      "assertionEvidence": "Updates one EUR override row, then removal is repeated; assertions verify same ID and inactive state.",
-      "independentExpectedBehavior": "An update keeps the override identity and repeated removal leaves it inactive.",
-      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "assertionEvidence": "Updates an existing EUR override without changing ID, then repeats removal and confirms inactive.",
+      "independentExpectedBehavior": "Override updates retain row identity and repeated removal leaves inactive state.",
+      "fixtureSetup": "SQLite AppStore retail price with EUR override.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-017",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W10-PRICE-010",
+      "caseId": "AUD-T01C-W10-PRICE-015",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "currency override update and removal preserve the base tier",
-      "assertionEvidence": "Reads override row after removal and verifies amount remains 8.5 while is_active=0.",
-      "independentExpectedBehavior": "Removal persists as inactive without altering the stored amount.",
-      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "assertionEvidence": "Direct SELECT verifies amount remains 8.5 and is_active=0 after removal.",
+      "independentExpectedBehavior": "Removal is durably represented as inactive without erasing value.",
+      "fixtureSetup": "SQLite AppStore retail price with EUR override.",
       "relatedRiskIds": []
     },
     {
       "functionId": "PRD-017",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W10-PRICE-011",
+      "caseId": "AUD-T01C-W10-PRICE-016",
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "currency override update and removal preserve the base tier",
-      "assertionEvidence": "Calls remove twice and verifies the override remains inactive and the retail base stays 10.",
-      "independentExpectedBehavior": "Repeating removal is idempotent and does not affect the base tier.",
-      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "assertionEvidence": "Calls removal twice and verifies inactive override and base retail amount 10.",
+      "independentExpectedBehavior": "Repeated removal is idempotent and does not alter retail base price.",
+      "fixtureSetup": "SQLite AppStore product with retail=10 USD and EUR override.",
       "relatedRiskIds": []
     },
     {
       "functionId": "BAR-003",
       "axis": "normal",
-      "caseId": "AUD-T01C-W10-BAR-001",
+      "caseId": "AUD-T01C-W10-BARCODE-001",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
       "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
-      "assertionEvidence": "Confirms missing active product receives a 13-digit barcode and the product instance updates.",
-      "independentExpectedBehavior": "Confirmed generation fills the missing active product barcode.",
-      "fixtureSetup": "BarcodeLabelsPage with one missing active product and one existing-code product.",
+      "assertionEvidence": "Confirmed generation assigns a 13-digit code to the active missing-code product.",
+      "independentExpectedBehavior": "Confirmed action populates an active product lacking a barcode.",
+      "fixtureSetup": "BarcodeLabelsPage with one active blank product.",
       "relatedRiskIds": []
     },
     {
       "functionId": "BAR-003",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-BAR-002",
+      "caseId": "AUD-T01C-W10-BARCODE-002",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
       "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
-      "assertionEvidence": "Checks a deleted product with blank barcode remains blank; checks generated final digit against weighted body sum.",
-      "independentExpectedBehavior": "Deleted products are skipped; generated EAN-13 check digit matches independent weighted-sum rule.",
-      "fixtureSetup": "BarcodeLabelsPage with active missing, active existing, and deleted missing products.",
+      "assertionEvidence": "Deleted blank-code product remains blank; generated code\u2019s check digit is independently recomputed.",
+      "independentExpectedBehavior": "Deleted product is not changed; generated EAN-13 check digit matches weighted body sum.",
+      "fixtureSetup": "BarcodeLabelsPage with active blank, active coded, and deleted blank products.",
       "relatedRiskIds": []
     },
     {
       "functionId": "BAR-003",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W10-BAR-003",
+      "caseId": "AUD-T01C-W10-BARCODE-003",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
       "testDeclaration": "barcode generation control is disabled without product management permission",
-      "assertionEvidence": "Widget assertion checks generate action has no callback for a session lacking product management permission.",
-      "independentExpectedBehavior": "Unauthorized session cannot invoke missing-barcode generation.",
-      "fixtureSetup": "BarcodeLabelsPage with a read-only session and blank barcode.",
+      "assertionEvidence": "Widget inspection confirms generate action is disabled without product-management permission.",
+      "independentExpectedBehavior": "Unauthorized session cannot invoke barcode generation.",
+      "fixtureSetup": "BarcodeLabelsPage with read-only session and blank product code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W10-BARCODE-004",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "Computes the check digit from the first 12 digits and compares to the 13th generated digit.",
+      "independentExpectedBehavior": "The final digit is the independently computed EAN-13 check digit.",
+      "fixtureSetup": "Generated barcode observed through real catalog/page interaction.",
       "relatedRiskIds": []
     },
     {
       "functionId": "BAR-003",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W10-BAR-004",
+      "caseId": "AUD-T01C-W10-BARCODE-005",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
       "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
-      "assertionEvidence": "Direct SELECT verifies generated barcode persisted in products row.",
-      "independentExpectedBehavior": "Generated barcode is durably written with the product.",
+      "assertionEvidence": "Direct SELECT verifies generated barcode value in products table.",
+      "independentExpectedBehavior": "Generated barcode is persisted with the product row.",
       "fixtureSetup": "SQLite AppStore plus confirmed BarcodeLabelsPage generation.",
       "relatedRiskIds": []
     }
@@ -753,19 +797,7 @@
     },
     {
       "functionId": "PRD-014",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PRD-014",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-014",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-014",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-014",
@@ -774,18 +806,6 @@
     {
       "functionId": "PRD-015",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "cross_module"
     },
     {
       "functionId": "PRD-015",
@@ -1130,10 +1150,6 @@
     {
       "functionId": "BAR-002",
       "axis": "restart"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "calculation"
     },
     {
       "functionId": "BAR-003",
