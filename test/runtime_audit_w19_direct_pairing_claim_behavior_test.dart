@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/direct_peer_pairing_service.dart';
+import 'package:ventio/core/services/direct_device_identity.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -217,5 +219,75 @@ void main() {
     expect(
         LocalDatabaseService.getString(DirectSyncSettings.storageKey),
         settingsBefore);
+  });
+
+  test('concurrent same-store Direct claims converge on one local pairing state',
+      () async {
+    final fixture = await _clientFixture();
+    addTearDown(() async {
+      fixture.store.dispose();
+      await LocalDatabaseService.flushPendingWrites();
+      await LocalDatabaseService.resetForTesting();
+      await fixture.directory.delete(recursive: true);
+    });
+    await DirectDeviceIdentity.loadOrCreate();
+    final bothRequests = Completer<void>();
+    final releaseResponses = Completer<void>();
+    var requestCount = 0;
+    final pairing = DirectPeerPairingService(
+      fixture.store,
+      client: MockClient((request) async {
+        requestCount += 1;
+        if (requestCount == 2 && !bothRequests.isCompleted) {
+          bothRequests.complete();
+        }
+        await releaseResponses.future;
+        return http.Response(
+          jsonEncode(<String, dynamic>{
+            'ok': true,
+            'storeId': 'ST-W19-CLAIM',
+            'branchId': 'BR-W19-CLAIM',
+            'hostDeviceId': 'DV-W19-EXPECTED-HOST',
+            'deviceToken': 'new-client-device-token',
+          }),
+          200,
+        );
+      }),
+    );
+    const settings = DirectSyncSettings(
+      apiBaseUrl: 'https://coordination.example.invalid',
+      peerDeviceId: '',
+    );
+
+    final first = pairing.claimPairingCode(settings, 'fixture-pairing-code');
+    final second = pairing.claimPairingCode(settings, 'fixture-pairing-code');
+    await bothRequests.future;
+    releaseResponses.complete();
+    final results = await Future.wait(<Future<DirectPairingClaimResult>>[
+      first,
+      second,
+    ]);
+
+    expect(requestCount, 2);
+    expect(results.every((result) => result.ok), isTrue);
+    expect(fixture.store.runtime.identity.storeId, 'ST-W19-CLAIM');
+    expect(fixture.store.runtime.identity.hostDeviceId, 'DV-W19-EXPECTED-HOST');
+    expect(fixture.store.runtime.identity.deviceToken, 'new-client-device-token');
+    final directSettings = DirectSyncSettings.load();
+    expect(directSettings.peerDeviceId, 'DV-W19-EXPECTED-HOST');
+    expect(directSettings.setupComplete, isFalse);
+    final rows = await fixture.db.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(DirectSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(rows, hasLength(1));
+    expect(
+      DirectSyncSettings.fromJson(
+          jsonDecode(rows.single.read<String>('value')) as Map<String, dynamic>)
+          .peerDeviceId,
+      'DV-W19-EXPECTED-HOST',
+    );
   });
 }
