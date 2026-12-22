@@ -2,7 +2,7 @@
   "workerId": "W24",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5d224b787b5f3c6f38845105653b1e8c717407db",
+  "latestCommit": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-001",
@@ -971,6 +971,34 @@
         "A new AppStore opened on the same temp SQLite file reads the settled queue and synced changes."
       ],
       "independentExpectedBehavior": "Peer-ACK settlement survives graceful database close/reopen."
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-014",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "failed recovery verification does not mark the restore drill as recent",
+      "assertionEvidence": [
+        "A corrupt local .vtb archive produces ok=false and names the exact configured fixture file.",
+        "The recovery readiness check remains recentRestoreDrill=false after the failed verification."
+      ],
+      "independentExpectedBehavior": "A failed local archive verification must not flow into recovery readiness as evidence of a successful restore drill.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W24-015",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "concurrent failed-queue retries recover only the Host row once and persist",
+      "assertionEvidence": [
+        "Two concurrent Host retries transition the failed target row to pending, clear nextRetryAt and leave its attempts unchanged.",
+        "A replay remains pending, and the same queue status and attempts survive close/reopen of the isolated SQLite file."
+      ],
+      "independentExpectedBehavior": "Concurrent retry calls must not duplicate a failed queue item or alter its retry count, and the recovered local queue state must persist.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1127,10 +1155,6 @@
       "axis": "calculation"
     },
     {
-      "functionId": "AUX-014",
-      "axis": "cross_module"
-    },
-    {
       "functionId": "AUX-016",
       "axis": "invalid_boundary"
     },
@@ -1149,10 +1173,6 @@
     {
       "functionId": "AUX-016",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-059",
-      "axis": "concurrency"
     },
     {
       "functionId": "AUX-065",
@@ -1250,6 +1270,7 @@
     "Tests were authored and statically reviewed only; no tests, analyzer, build, app or Actions were executed.",
     "Temporary files/database are created under a unique test-owned directory; AppStores are prepared and disposed before SQLite close/reopen.",
     "The SQL-trigger merge failure test checks a pre-existing product after close/reopen. Peer ACKs are seeded locally as fixture inputs; no Direct/LAN service behavior or external acceptance is asserted.",
+    "The corrupt archive test checks only local verification/readiness handling. The concurrent queue retry test exercises local retry transitions and persistence without making transport success claims.",
     "Further obligations remain for SYS-005/006 and AUX-070/082, plus the exact unclaimed axes listed in remainingPairs."
   ]
 }
