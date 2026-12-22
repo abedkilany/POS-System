@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4ef6b2d2162439389c7f11a173bf5cd03b980545",
+  "latestCommit": "dea95567f9e702eb6534159247b7cc47449f77a1",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -1205,6 +1205,28 @@
       "independentExpectedBehavior": "Repeated dashboard reads are stable and keep one invoice in the cached summary.",
       "fixtureSetup": "Phase 5 SQLite AppStore with known received purchase and sale; repeated same-day buildState calls.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT021-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT021-BOUNDARY cash balance report handles an empty location set",
+      "assertionEvidence": "Queries the cash-location balance report on a fresh initialized SQLite database with no cash locations; expects no rows.",
+      "independentExpectedBehavior": "With no cash locations there are no location balances to report.",
+      "fixtureSetup": "Fresh in-memory initialized SQLite database; no cash location creation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT012-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT012-RESTART transfer audit row survives SQLite reopen",
+      "assertionEvidence": "Creates two cash locations, records $100 opening source balance, creates a $20 transfer, then verifies the audit row remains after closing/reopening the database.",
+      "independentExpectedBehavior": "A committed transfer remains present in the transfer audit with its $20 amount after database reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; two cash locations; opening balance journal; authorized $20 vault transfer dated June 30 2026; report queried before and after reopen.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1233,10 +1255,6 @@
       "axis": "sync"
     },
     {
-      "functionId": "RPT-012",
-      "axis": "restart"
-    },
-    {
       "functionId": "RPT-018",
       "axis": "invalid_boundary"
     },
@@ -1259,10 +1277,6 @@
     {
       "functionId": "RPT-020",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "RPT-021",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "AUX-079",
