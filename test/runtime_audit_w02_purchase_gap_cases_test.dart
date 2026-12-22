@@ -759,6 +759,81 @@ void main() {
     expect(await reopened.inventory.totalStockFromSqlite(_productId), 0);
   });
 
+  // AUD-T01C-W02-121.
+  testWidgets('cash page purchase return refund survives AppStore restart',
+      (tester) async {
+    final store = await _readyStore();
+    await _openW02RefundDrawer(store);
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'partial',
+      paymentMethod: 'Cash',
+      paidAmount: 6,
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final returned = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: source.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: source.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
+      reason: 'W02 cash page restart fixture',
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: CashPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Purchase return refund'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Post refund'));
+    await tester.pumpAndSettle();
+    expect(
+      await _rowCount(
+        'cash_ledger_transactions',
+        "reference_id = ? AND transaction_type = 'supplier_refund' AND direction = 'in'",
+        <Object>[returned.id],
+      ),
+      1,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final reopened = await _restartW02StoreFromExistingSqlite();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+    });
+    expect(
+      await _rowCount(
+        'cash_ledger_transactions',
+        "reference_id = ? AND transaction_type = 'supplier_refund' AND direction = 'in'",
+        <Object>[returned.id],
+      ),
+      1,
+    );
+  });
+
   // AUD-T01C-W02-075.
   testWidgets('purchase history denies a user without view permission',
       (tester) async {
