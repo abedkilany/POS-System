@@ -1,0 +1,1163 @@
+{
+  "workerId": "W01",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "89cb8f1ab9e9ec216bcbf6f05fdff06192d34065",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SAL-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SAL-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "cross_module"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SAL-002",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-0008-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0008 held cart survives page remount and restores its item', ...)",
+      "assertionEvidence": "SalesPage adds the catalog product to the draft, holds it with its user name, observes the empty draft and one held row, rebuilds the page, and restores the same item.",
+      "independentExpectedBehavior": "One held line of one $10 catalog product restores as one $10 draft line; hold empties the active draft.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-0008-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0008 held cart survives page remount and restores its item', ...)",
+      "assertionEvidence": "The test remounts SalesPage after holding and observes the held-cart count restored from LocalDatabaseService-backed preference storage.",
+      "independentExpectedBehavior": "The named held cart remains available after the page state is discarded and recreated.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-0008-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0008 held cart survives page remount and restores its item', ...)",
+      "assertionEvidence": "After reloading SalesPage, restoring the named held cart repopulates the active cart with the stored product and amount.",
+      "independentExpectedBehavior": "The stored product id and quantity rehydrate to the same catalog line at $10.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-0003-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0003 posted sale edit applies only the explicit delta and rejects stale version', ...)",
+      "assertionEvidence": "The persisted edited Sale has total 20 from two units at $10, stock is 8 from 10 received minus 2 sold, and customer balance is 20.",
+      "independentExpectedBehavior": "Two units × $10 = $20; 10 initial units minus 2 sold = 8.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-0005-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0005 cancellation reverses posted sale effects once', ...)",
+      "assertionEvidence": "The test calls cancelSale twice and checks stock returns to 10 and exactly one posted journal reversal exists after both calls.",
+      "independentExpectedBehavior": "A single cancellation returns three sold units; replay must not add a second reversal or stock restoration.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-0007-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0007 invoice settlement persists allocation and rejects overpayment', ...)",
+      "assertionEvidence": "A $31 settlement against a $30 invoice throws StateError and the complete business-table snapshot remains equal.",
+      "independentExpectedBehavior": "An amount greater than the independently calculated $30 open invoice must be rejected without writes.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-0007-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0007 invoice settlement persists allocation and rejects overpayment', ...)",
+      "assertionEvidence": "The accepted $10 receipt is read back from payment_vouchers and payment_allocations by its idempotency key and sale reference.",
+      "independentExpectedBehavior": "The durable receipt amount and its allocation to this invoice are both $10; $30 less $10 leaves $20.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-0006-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0006 cancelling a credit note restores the return delta once', ...)",
+      "assertionEvidence": "A second cancelSaleReturn using the cancelled credit note version throws StateError and stock remains unchanged at 7.",
+      "independentExpectedBehavior": "A cancelled return cannot be cancelled again; the original three sold units remain net sold.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-0006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0006 cancelling a credit note restores the return delta once', ...)",
+      "assertionEvidence": "The second cancellation attempt is rejected and the warehouse quantity does not change a second time.",
+      "independentExpectedBehavior": "One returned unit cancellation decrements stock exactly once.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-0010-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "The real SalesPage editor assigns the catalog product a unique quick-grid label, saves, remounts the page, and selects the saved tile into the draft.",
+      "independentExpectedBehavior": "A saved shortcut for Coffee remains mapped to that product and adds the $10 item to the cart.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-0010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "After discarding the original widget state, the saved W01 Quick tile is found after SalesPage remount and selects the product.",
+      "independentExpectedBehavior": "The saved quick-page mapping is read back and produces the product selected before remount.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-0010-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "Selecting the saved quick tile shows the $10 item; incrementing to two displays quantity 2 and $20; removing it leaves zero cart items.",
+      "independentExpectedBehavior": "One and two units at the catalog $10 unit price total $10 and $20, and removing the only line yields an empty cart.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-0010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "The quick-product catalog selection crosses into the active sales draft, where the selected inventory product code is visible.",
+      "independentExpectedBehavior": "Selecting the catalog product via the quick grid places that same product in the sales cart.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-0010-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "The cart quantity control changes one quick-added product from quantity 1 to 2 and the displayed total from $10 to $20.",
+      "independentExpectedBehavior": "Two units at the product $10 unit price produce a $20 line total.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-0010-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount', ...)",
+      "assertionEvidence": "Removing the one quick-added cart line makes the quantity field disappear and the item-count chip return to zero.",
+      "independentExpectedBehavior": "Removing the only line leaves no sale line or line value in the active draft.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-0009-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0009 deleting a held cart removes its persisted entry', ...)",
+      "assertionEvidence": "The held-cart dialog displays the named saved cart; tapping delete removes that row and returns held-cart count to zero.",
+      "independentExpectedBehavior": "Deleting one held cart leaves zero held carts.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-0009-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0009 deleting a held cart removes its persisted entry', ...)",
+      "assertionEvidence": "After delete, the SalesPage restore control disappears because held-cart storage was updated to empty.",
+      "independentExpectedBehavior": "No deleted cart remains available to restore from held-cart storage.",
+      "fixtureSetup": "Fresh SQLite AppStore fixture; coffee product with 10 received units at $4 cost and $10 sale price; test preferences isolated for widget workflows.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    },
+    {
+      "functionId": "functionId",
+      "axis": "axis"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_REVIEW_PENDING",
+  "execution": "NOT_RUN",
+  "writtenPairCount": 17,
+  "remainingPairCount": 117,
+  "reviewNotes": [
+    "No tests, analyzer, build, or application were run as required.",
+    "Static source/schema inspection and git diff whitespace check only.",
+    "Restart evidence is limited to SalesPage widget remount; no process restart is claimed.",
+    "Concurrent, permissions, sync, print/share, and process-restart obligations remain unclaimed."
+  ]
+}
