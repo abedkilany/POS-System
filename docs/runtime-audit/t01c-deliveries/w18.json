@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2c90fd47cee0f4e4af58679d1af20663dc0b8baf",
+  "latestCommit": "6ea981b9edf15865e30a5eb6956f72160503baf2",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -898,6 +898,61 @@
       "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
       "assertionEvidence": "After LocalDatabaseService reset closes SQLite, reopening the same file causes LocalDatabaseService.getString and the SQL query to return the edited value; integrity_check reports ok.",
       "independentExpectedBehavior": "A committed raw JSON database edit must survive close and reopen without integrity errors."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "LocalDatabaseService.deleteString removes the target key from the settings table and getString returns null.",
+      "independentExpectedBehavior": "Deleting a selected database key must remove its persisted setting and make the application store report it absent."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE-PHYSICAL",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "SQL counts zero settings rows after deletion and after reopen; after restoration SQL reads the exact original raw value.",
+      "independentExpectedBehavior": "Key delete and restore operations must be reflected in actual file-backed SQLite storage."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE-RETRY",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "The same delete is issued twice; both reads show zero rows for the key and the repeat causes no error or duplicate state.",
+      "independentExpectedBehavior": "Repeating a delete for an already absent database key must remain safe and idempotent."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-RESTORE",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "After deletion and reopen, LocalDatabaseService.setString restores the original raw value; SQL reads that exact value.",
+      "independentExpectedBehavior": "A deleted database key can be restored by writing its intended value again."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-RESTART",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "After deleting the key, LocalDatabaseService reset closes the database; after reopen getString remains null and SQL confirms zero settings rows.",
+      "independentExpectedBehavior": "A committed database key deletion must remain in effect across close and reopen."
     }
   ],
   "remainingPairs": [
@@ -1007,10 +1062,6 @@
     },
     {
       "functionId": "SYS-039",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-039",
       "axis": "invalid_boundary"
     },
     {
@@ -1019,15 +1070,7 @@
     },
     {
       "functionId": "SYS-039",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-039",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-039",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-039",
@@ -1036,14 +1079,6 @@
     {
       "functionId": "SYS-039",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-039",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "SYS-039",
-      "axis": "restart"
     },
     {
       "functionId": "AUX-003",
@@ -1106,7 +1141,8 @@
     "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
     "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
     "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
-    "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted."
+    "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted.",
+    "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
