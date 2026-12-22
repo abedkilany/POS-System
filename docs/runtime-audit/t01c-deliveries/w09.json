@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "9537b092057d1700d3876ad1679d2fdf63a448ff",
+  "latestCommit": "46a098eea62ddf3bb5a2425869fcd36cf2b7f703",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1093,17 +1093,36 @@
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
       "relatedRiskIds": [],
       "scenarioId": "AUD-T01C-W09-018"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-020-PRD002-restart",
+      "scenarioId": "AUD-T01C-W09-020",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product edit and deletion survive AppStore recreation",
+      "assertionEvidence": "A newly initialized AppStore reads the edited product price and the deleted product tombstone from SQLite.",
+      "independentExpectedBehavior": "After store recreation, the edit remains price 21 and the deleted product remains soft-deleted.",
+      "fixtureSetup": "Phase 5 isolated SQLite harness; one product edited from price 9 to 21 and one unreferenced product deleted before creating a new AppStore instance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-020-PRD003-restart",
+      "scenarioId": "AUD-T01C-W09-020",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product edit and deletion survive AppStore recreation",
+      "assertionEvidence": "A newly initialized AppStore reads the edited product price and the deleted product tombstone from SQLite.",
+      "independentExpectedBehavior": "After store recreation, the edit remains price 21 and the deleted product remains soft-deleted.",
+      "fixtureSetup": "Phase 5 isolated SQLite harness; one product edited from price 9 to 21 and one unreferenced product deleted before creating a new AppStore instance.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "PRD-002",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-002",
-      "axis": "restart",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1119,11 +1138,6 @@
     {
       "functionId": "PRD-003",
       "axis": "reversal",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-003",
-      "axis": "restart",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
