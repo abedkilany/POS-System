@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b3cb2fba33e466cb17a07b38f4651e8b3df616a1",
+  "latestCommit": "abf968227ec016e2eb366c940a4ebe1e2f04fd43",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1344,6 +1344,28 @@
       "independentExpectedBehavior": "Quick-grid labels respect the 14-character display limit without changing the underlying product name.",
       "fixtureSetup": "ProductsPage saves W10 Quick Product and the test inspects the persisted quick-grid slot.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-066",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "Editing and saving the same product again with quick-products enabled leaves exactly one slot with its product ID.",
+      "independentExpectedBehavior": "Repeating the assignment for a product already in the quick grid does not create a duplicate slot.",
+      "fixtureSetup": "A product is first assigned through ProductsPage, then edited and saved with the quick-products option enabled again.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-067",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "After constructing and initializing a fresh AppStore, the quick-product page value remains byte-for-byte equal to its pre-reload JSON.",
+      "independentExpectedBehavior": "Quick-grid assignments remain available after application store reinitialization.",
+      "fixtureSetup": "ProductsPage writes quick-grid state to LocalDatabaseService, followed by a new AppStore initialization.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1425,19 +1447,11 @@
     },
     {
       "functionId": "PRD-024",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PRD-024",
       "axis": "concurrency"
     },
     {
       "functionId": "PRD-024",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-024",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-025",
