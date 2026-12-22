@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7789a427e50fa099b5b94ef1e2b58d8b085f2e63",
+  "latestCommit": "e49eb71",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
