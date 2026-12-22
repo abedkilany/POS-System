@@ -821,6 +821,114 @@ void main() {
       expect(reopened.sync.changes.length, changeCount);
     });
 
+    test('LAN wipe acknowledgments require the addressed device token and retain pending records',
+        () async {
+      // AUD-T01C-W20-013: ACK validation is target-scoped and non-destructive.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final host = fixture.store;
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'W20-ack-local-secret',
+        pairedDevices: const <String, String>{
+          'device-A': 'token-A-current',
+          'device-B': 'token-B-current',
+        },
+      ).save();
+      await SyncDeviceAccessStore.markWipePending(
+        'device-A',
+        deviceToken: 'token-A-current',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        'device-B',
+        deviceToken: 'token-B-current',
+      );
+
+      final reservation =
+          await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = reservation.port;
+      await reservation.close();
+      var service = LanSyncService(host);
+      await service.startHost(port: port);
+      final client = HttpClient();
+      addTearDown(() async {
+        client.close(force: true);
+        await service.stopHost();
+      });
+
+      Future<(int, Map<String, dynamic>)> acknowledge(
+        String deviceId,
+        String token,
+      ) async {
+        final request = await client.postUrl(
+          Uri.parse('http://127.0.0.1:$port/device-wipe-ack'),
+        );
+        request.headers.contentType = ContentType.json;
+        request.write(jsonEncode(<String, String>{
+          'deviceId': deviceId,
+          'deviceToken': token,
+        }));
+        final response = await request.close();
+        final body = await utf8.decoder.bind(response).join();
+        return (
+          response.statusCode,
+          jsonDecode(body) as Map<String, dynamic>,
+        );
+      }
+
+      final rejectedWrongToken =
+          await acknowledge('device-A', 'token-A-stale');
+      expect(rejectedWrongToken.$1, HttpStatus.unauthorized);
+      final rejectedForeignToken =
+          await acknowledge('device-A', 'token-B-current');
+      expect(rejectedForeignToken.$1, HttpStatus.unauthorized);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+
+      final accepted = await acknowledge('device-A', 'token-A-current');
+      expect(accepted.$1, HttpStatus.ok);
+      expect(accepted.$2['wipeConfirmed'], isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches(
+          'device-A',
+          'token-A-current',
+        ),
+        isTrue,
+      );
+      expect(
+        SyncDeviceAccessStore.wipePendingTokenMatches(
+          'device-B',
+          'token-B-current',
+        ),
+        isTrue,
+      );
+      final changesBeforeReopen = host.sync.changes.length;
+
+      await service.stopHost();
+      final reopened = await fixture.reopen();
+      service = LanSyncService(reopened);
+      await service.startHost(port: port);
+      final replayedAck = await acknowledge('device-A', 'token-A-current');
+      expect(replayedAck.$1, HttpStatus.ok);
+      expect(replayedAck.$2['wipeConfirmed'], isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isFalse);
+      expect(reopened.sync.changes.length, changesBeforeReopen);
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
