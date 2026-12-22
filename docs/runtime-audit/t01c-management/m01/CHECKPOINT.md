@@ -55,3 +55,5 @@
 - W01 checkpoint `105f1ee` adds a direct restricted invoice-history access case for SAL-012 permissions. W03 metadata `c3206fd` corrected the three stale declaration references; structural check is clear.
 - W02 checkpoint advanced to delivery `de61e90`: 62/111, 49 remaining. Added racing posted-return edits and concurrent supplier settlements with one winning version/voucher; partial/unaccepted.
 - W03 has 18 pairs remaining and was asked to continue direct permission/replay/sync/failure behavior attempts rather than close the assignment with those gaps.
+- W01 checkpoint `afd5435`: 79/117, 38 remaining. Added zero-quantity cart boundary, catalog-to-quick-tile path, physical stock preservation and quantity boundary evidence. Structural checks pass; semantic review pending.
+- Structural recheck remains clean for W01–W03: unique IDs, exact manifest partition, declarations present and `NOT_RUN`.
