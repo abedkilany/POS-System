@@ -2290,3 +2290,46 @@ void main() {
     expect(find.textContaining('items: 0'), findsOneWidget);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
+
+  testWidgets('AUD-T01C-W01-0056 failed held-cart delete preserves persisted row',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 failed delete');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    const key = 'sale_held_carts_v1';
+    final heldBefore = await LocalDatabaseService.getString(key);
+    expect(heldBefore, isNotNull);
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TRIGGER w01_fail_held_delete
+      BEFORE INSERT ON local_key_values
+      WHEN NEW.key = 'sale_held_carts_v1'
+      BEGIN SELECT RAISE(ABORT, 'injected held-cart delete failure'); END;
+    ''');
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final deleteError = tester.takeException();
+    await db.customStatement('DROP TRIGGER w01_fail_held_delete');
+    expect(deleteError, isNotNull);
+    expect(await LocalDatabaseService.getString(key), heldBefore);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
