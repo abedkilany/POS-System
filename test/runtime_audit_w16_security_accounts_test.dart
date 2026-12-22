@@ -366,6 +366,28 @@ void main() {
       }
     });
 
+    test('AUD-T01C-W16-SEC-007 concurrent same-ID role writes leave one matching role', () async {
+      // AUD-T01C-W16-SEC-007-CONCURRENCY: concurrent create attempts preserve the role ID invariant.
+      // AUD-T01C-W16-SEC-008-CONCURRENCY: concurrent updates leave cache and SQLite aligned.
+      await _authorize(store, SensitiveAction.rolesManage);
+      Future<void> writeRole(String name, String permission) =>
+          store.security.addOrUpdateRole(UserRole(
+            id: 'w16-concurrent-role',
+            name: name,
+            permissions: {permission},
+          ));
+      await Future.wait([
+        writeRole('Concurrent Role A', AppPermission.salesView),
+        writeRole('Concurrent Role B', AppPermission.salesCreate),
+      ]);
+      final cached = store.security.roles.where((item) => item.id == 'w16-concurrent-role').single;
+      final persisted = (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!))
+          .where((item) => item.id == 'w16-concurrent-role').single;
+      expect(cached.name, anyOf('Concurrent Role A', 'Concurrent Role B'));
+      expect(persisted.name, cached.name);
+      expect(persisted.permissions, cached.permissions);
+    });
+
     test('AUD-T01C-W16-SEC-007 failed durable role create leaves no role', () async {
       // AUD-T01C-W16-SEC-007-FAILURE: reject the physical role insert.
       await _authorize(store, SensitiveAction.rolesManage);
