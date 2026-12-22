@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3e8f8efeb345de799ccba7d32955cebad9a82b1a",
+  "latestCommit": "c279a8165f22fd970223a1dab19906cb537780c4",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -545,6 +545,28 @@
       "independentExpectedBehavior": "A payable dated after the as-of cutoff cannot appear in historical supplier aging.",
       "fixtureSetup": "Fresh in-memory SQLite; configured supplier payable account; balanced expense/payable journal with supplier party metadata on 2026-06-01; cutoff 2026-05-31.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-RPT016-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT016-CALC approved count report shows independent variance value",
+      "assertionEvidence": "Creates system stock 5 at fixed $4 cost, approves count 6, then asserts +1 variance and $4 report value with linked approval journal.",
+      "independentExpectedBehavior": "One additional counted item multiplied by its independently fixed $4 carrying cost produces a $4 variance.",
+      "fixtureSetup": "Phase 5 SQLite store; one product at $4 unit cost; five units seeded to a warehouse, count observes six, approval runs through inventory workflow.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT016-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT016-BOUNDARY inventory count report omits an unchanged count line",
+      "assertionEvidence": "Creates system quantity 5, records and approves counted quantity 5, then asserts the report has no row for the unchanged product.",
+      "independentExpectedBehavior": "A zero quantity difference creates no variance report row.",
+      "fixtureSetup": "Phase 5 SQLite store; one $7 product at quantity 5; approved inventory count records the same quantity.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -682,15 +704,7 @@
     },
     {
       "functionId": "RPT-016",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-016",
-      "axis": "calculation"
     },
     {
       "functionId": "RPT-017",
