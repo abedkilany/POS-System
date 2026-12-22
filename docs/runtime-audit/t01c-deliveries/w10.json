@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4b7a74ba5bc9180d34dccb24a9042e9b03252e1d",
+  "latestCommit": "f13eb335a3b0cd0d33796d85356b360326ce8d3a",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1454,6 +1454,17 @@
       "independentExpectedBehavior": "Imported supplier-price data remains available to commerce after store reload.",
       "fixtureSetup": "CSV-imported price saved in SQLite followed by creation and initialization of a new AppStore.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W10-PRICE-076",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "A direct query of sync_events for the imported supplier-price row returns one create operation.",
+      "independentExpectedBehavior": "Saving an imported supplier price records its creation for synchronization exactly once.",
+      "fixtureSetup": "Product editor saves a CSV-imported supplier/product price followed by querying sync_events for its ID.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1540,10 +1551,6 @@
     {
       "functionId": "PRD-025",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "sync"
     },
     {
       "functionId": "BAR-001",
