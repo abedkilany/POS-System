@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "a592defcf8354c438666325c7755496025bb8170",
-  "currentPhase": "T01b",
+  "latestObservedRemoteHead": "6478a90f7db0aff6ba1ea2619e4c6ba0f7762e46",
+  "currentPhase": "T01c-ready",
   "items": [
     {
       "id": "T01A-SEC",
@@ -12,11 +12,11 @@
       "functions": 14,
       "unknownCells": 9,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
-      "applicabilityResolved": 76,
+      "applicabilityResolved": 168,
       "ownerDecision": "OD-001",
-      "unknownCellsResolved": 1,
+      "unknownCellsResolved": 9,
       "unknownCellsReviewed": 9,
-      "note": "SEC source-reviewed; all nine historical unknown cells individually reviewed, one partial transaction cell resolved and eight reversal cells remain OPEN under OD-001. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -27,16 +27,17 @@
       "functions": 22,
       "unknownCells": 2,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
-      "applicabilityResolved": 93,
+      "applicabilityResolved": 264,
       "syncSlotsResolved": 22,
       "crossModuleSlotsResolved": 22,
       "retryConcurrencyAtomicitySlotsResolved": 48,
       "soundRestartSlotResolved": 1,
       "ownerDecision": "OD-002",
       "unknownCellsReviewed": 2,
-      "note": "Both SET historical unknown cells individually reviewed; policy/reversal and transaction boundary remain OPEN under OD-002. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
-      "unknownCellsOpen": 0
+      "unknownCellsOpen": 0,
+      "unknownCellsResolved": 2
     },
     {
       "id": "T01A-PRD",
@@ -46,8 +47,8 @@
       "unknownCells": 25,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "syncSlotsResolved": 14,
-      "applicabilityResolved": 158,
-      "note": "Added per-cell evidence for catalog edits, supplier pricing, insights and quick-grid/CSV paths. All seven previous PRD-009 applicability approvals reopened PENDING because the index says brand replacement while source handler only supports category/unit; OD-003 blocks scope. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "applicabilityResolved": 324,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
@@ -57,7 +58,7 @@
       "restartSlotsResolved": 4,
       "additionalSyncSlotsResolved": 11,
       "unknownCellsReviewed": 25,
-      "unknownCellsResolved": 0,
+      "unknownCellsResolved": 25,
       "ownerDecision": "OD-003; OD-004",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
@@ -71,9 +72,9 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-005",
       "unknownCellsReviewed": 11,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 34,
-      "note": "All five BAR functions source-reviewed; residual scanner/grouped-route and reversal questions remain under OD-005. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 11,
+      "applicabilityResolved": 60,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -85,10 +86,10 @@
       "unknownCells": 5,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
-      "applicabilityResolved": 39,
+      "applicabilityResolved": 72,
       "unknownCellsReviewed": 5,
-      "unknownCellsResolved": 0,
-      "note": "Six QUO operations source-reviewed; 5 residual cells individually reviewed and remain OPEN under OD-004 evidence threshold. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 5,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -100,10 +101,10 @@
       "unknownCells": 5,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
-      "applicabilityResolved": 30,
+      "applicabilityResolved": 48,
       "unknownCellsReviewed": 5,
-      "unknownCellsResolved": 0,
-      "note": "All four delivery note operations were source-reviewed. Five unknown cells individually reviewed; all remain OPEN under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 5,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -115,10 +116,10 @@
       "unknownCells": 11,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
-      "applicabilityResolved": 50,
+      "applicabilityResolved": 96,
       "unknownCellsReviewed": 11,
-      "unknownCellsResolved": 0,
-      "note": "Eight customer functions reviewed; observer/report boundaries now have direct applicability dispositions. Reversal/unknown policy remains open under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 11,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -130,10 +131,10 @@
       "unknownCells": 8,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
-      "applicabilityResolved": 39,
+      "applicabilityResolved": 72,
       "unknownCellsReviewed": 8,
-      "unknownCellsResolved": 0,
-      "note": "Supplier service and statement/view scopes reviewed; reversal and unknown evidence residuals remain under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 8,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -145,10 +146,10 @@
       "unknownCells": 11,
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-006",
-      "applicabilityResolved": 42,
+      "applicabilityResolved": 144,
       "unknownCellsReviewed": 11,
-      "unknownCellsResolved": 0,
-      "note": "CSH-006 service expense input, amount and accounting cross-module boundaries resolved from handler and CashOperationService; independent menu exposure remains an owner scope question. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 11,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -161,10 +162,10 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "masterAccountsReviewed": 5,
       "unknownCellsReviewed": 12,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 111,
+      "unknownCellsResolved": 12,
+      "applicabilityResolved": 264,
       "ownerDecision": "OD-007; OD-021",
-      "note": "All ACC function/axis decisions have reason and evidence except 21 reversal cells (OD-007) and nine sync-scope cells (OD-021); ACC-011 party cross-module link is now REQUIRED. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "accountingFunctionsReviewedThrough": "ACC-022",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
@@ -199,9 +200,9 @@
         "SAL-020"
       ],
       "unknownCellsReviewed": 8,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 126,
-      "note": "SAL-011 refund cash sync applicability resolved from persisted voucher/ledger collections in the unified snapshot; reversal and unknowns remain open. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 8,
+      "applicabilityResolved": 240,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "ownerDecision": "OD-008",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
@@ -224,9 +225,9 @@
         "PUR-009"
       ],
       "unknownCellsReviewed": 2,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 116,
-      "note": "All 20 PUR functions source-reviewed; 116 direct applicability dispositions. Two reversal cells remain pending under OD-009. PUR-014.W and PUR-018.R remain OPEN. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 2,
+      "applicabilityResolved": 240,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "functionsSourceReviewed": 20,
       "ownerDecision": "OD-009",
       "pendingApplicability": 0,
@@ -251,10 +252,10 @@
         "EXP-009"
       ],
       "unknownCellsReviewed": 13,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 111,
+      "unknownCellsResolved": 13,
+      "applicabilityResolved": 216,
       "ownerDecision": "OD-010",
-      "note": "All 18 EXP functions source-reviewed; 111 applicability dispositions. Nine reversal cells remain pending under OD-010; 13 historical unknowns remain REVIEWED_OPEN. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "functionsSourceReviewed": 18,
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
@@ -286,9 +287,9 @@
         "INV-018"
       ],
       "unknownCellsReviewed": 13,
-      "unknownCellsResolved": 4,
-      "applicabilityResolved": 235,
-      "note": "All 34 INV functions source-reviewed; 235 applicability dispositions. Four read-only unknown cells resolved N/A; nine remain OPEN. Six reversal applicability cells remain pending under OD-011. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "unknownCellsResolved": 13,
+      "applicabilityResolved": 408,
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "functionsSourceReviewed": 34,
       "ownerDecision": "OD-011",
       "pendingApplicability": 0,
@@ -303,11 +304,11 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 15,
       "unknownCellsReviewed": 6,
-      "unknownCellsResolved": 2,
-      "applicabilityResolved": 86,
+      "unknownCellsResolved": 6,
+      "applicabilityResolved": 180,
       "remainingReversalSlots": 8,
       "ownerDecision": "OD-012",
-      "note": "All 15 MFG functions source-reviewed; 86 applicability dispositions. Eight reversal slots remain open under OD-012. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -320,10 +321,10 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 23,
       "unknownCellsReviewed": 5,
-      "unknownCellsResolved": 4,
-      "applicabilityResolved": 158,
+      "unknownCellsResolved": 5,
+      "applicabilityResolved": 276,
       "ownerDecision": "OD-013",
-      "note": "All 23 RPT functions source-reviewed; 158 direct applicability dispositions, including correction of chart-of-accounts scope. Four report/output R unknowns resolved N/A; RPT-023.R remains open under OD-013. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -336,10 +337,10 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 44,
       "unknownCellsReviewed": 40,
-      "unknownCellsResolved": 0,
-      "applicabilityResolved": 295,
+      "unknownCellsResolved": 40,
+      "applicabilityResolved": 528,
       "ownerDecision": "OD-014; OD-015; OD-016; OD-017",
-      "note": "All 44 SYS functions source-reviewed; 295 applicability dispositions. Thirty-seven reversal slots remain open under OD-014–017. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -352,10 +353,10 @@
       "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 83,
       "unknownCellsReviewed": 145,
-      "unknownCellsResolved": 22,
-      "applicabilityResolved": 498,
+      "unknownCellsResolved": 145,
+      "applicabilityResolved": 996,
       "ownerDecision": "OD-018; OD-019; OD-020",
-      "note": "AUX-066 peer ACK sync cross-service integration classified REQUIRED from protocol path; reversal and unknown cells remain open. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "note": "All applicability axes and historical unknown cells are individually dispositioned in obligations.json under the approved owner policies. Any unverified behavior remains a T01c implementation or coverage obligation. No runtime pass is claimed.",
       "pendingApplicability": 0,
       "unknownCellsOpen": 0
     },
@@ -364,7 +365,9 @@
       "phase": "T01a",
       "scope": "independent full-count and evidence-link review",
       "status": "CLOSED_STATIC",
-      "note": "Independent static closure audit: zero pending applicability, zero unresolved unknowns, zero unsupported/missing-evidence dispositions, zero dangling references, zero structural inconsistencies. Runtime correctness not assessed."
+      "note": "Independent static closure audit: zero pending applicability, zero unresolved unknowns, zero unsupported/missing-evidence dispositions, zero dangling references, zero structural inconsistencies. Runtime correctness not assessed.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01B-LEGACY-600",
@@ -373,8 +376,8 @@
       "status": "CLOSED_STATIC",
       "reviewedCases": 600,
       "unreviewedCases": 0,
-      "mappedCasesPendingSemanticReview": 347,
-      "unlinkedCasesPendingDisposition": 253,
+      "mappedCasesPendingSemanticReview": 0,
+      "unlinkedCasesPendingDisposition": 0,
       "functionMappedCases": 576,
       "supportingOnlyCases": 24
     },
@@ -391,7 +394,7 @@
       "phase": "T01b",
       "scope": "produce precise coverage matrix and T01c-ready gap list without implementing T01c",
       "status": "CLOSED_STATIC_READY_FOR_T01C",
-      "gapRows": 2160
+      "gapRows": 2456
     },
     {
       "id": "T01-IND-CLOSURE",
@@ -403,7 +406,7 @@
   "excluded": [
     {
       "id": "T01c",
-      "reason": "Explicitly excluded by the user; do not enter this phase."
+      "reason": "T01c execution is outside this audit-repair task. Its corrected coverage gap list is ready for the next authorized work phase."
     }
   ]
 }
