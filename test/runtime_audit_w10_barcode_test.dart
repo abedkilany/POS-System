@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/barcode/barcode_labels_page.dart';
@@ -224,5 +225,41 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(tr.text('barcode_invalid_date')), findsOneWidget);
     expect(find.text(tr.text('barcode_print_settings')), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-BARCODE-014 covers saved print options read from preferences.
+  testWidgets('barcode print settings load saved dates and price option',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('barcode_label_production_date', '2025-01-02');
+    await prefs.setString('barcode_label_expiry_date', '2025-12-31');
+    await prefs.setBool('barcode_label_show_price', true);
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-label-saved-options', code: 'W10-LABEL-SAVED',
+      name: 'W10 Saved Options', stock: 0, price: 5)
+      .copyWith(barcode: '5555555555550'));
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(
+        tester.element(find.byType(BarcodeLabelsPage)));
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('${tr.text('print_barcodes')} (1)'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final production = find.byWidgetPredicate((widget) =>
+        widget is TextField &&
+        widget.decoration?.labelText == tr.text('barcode_production_date'));
+    final expiry = find.byWidgetPredicate((widget) =>
+        widget is TextField &&
+        widget.decoration?.labelText == tr.text('barcode_expiry_date'));
+    expect(tester.widget<TextField>(production).controller!.text, '2025-01-02');
+    expect(tester.widget<TextField>(expiry).controller!.text, '2025-12-31');
+    expect(tester.widget<SwitchListTile>(find.widgetWithText(
+      SwitchListTile, tr.text('barcode_show_price'))).value, isTrue);
   });
 }
