@@ -502,6 +502,75 @@ void main() {
     expect((rows.data['n'] as num).toInt(), 1);
   });
 
+  test('AUD-T01C-W09-019 catalog changes survive AppStore recreation', () async {
+    final oldCategory =
+        CatalogItem(id: 'w09-restart-old-category', nameEn: 'Restart old', nameAr: '');
+    final nextCategory = CatalogItem(
+      id: 'w09-restart-new-category',
+      nameEn: 'Restart next',
+      nameAr: '',
+    );
+    final oldUnit =
+        CatalogItem(id: 'w09-restart-old-unit', nameEn: 'Restart unit old', nameAr: '');
+    final nextUnit = CatalogItem(
+      id: 'w09-restart-new-unit',
+      nameEn: 'Restart unit next',
+      nameAr: '',
+    );
+    final brand =
+        CatalogItem(id: 'w09-restart-brand', nameEn: 'Restart brand', nameAr: '');
+    await store.catalog.addOrUpdateCategory(oldCategory);
+    await store.catalog.addOrUpdateCategory(nextCategory);
+    await store.catalog.addOrUpdateUnit(oldUnit);
+    await store.catalog.addOrUpdateUnit(nextUnit);
+    await store.catalog.addOrUpdateBrand(brand);
+    final product = support
+        .phase5Product(
+          id: 'w09-restart-product',
+          code: 'W09-RESTART',
+          stock: 0,
+        )
+        .copyWith(
+          category: oldCategory.nameEn,
+          unit: oldUnit.nameEn,
+          brand: brand.nameEn,
+        );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.replaceAndDeleteCatalogItem(
+      type: 'category',
+      item: oldCategory,
+      replacement: nextCategory,
+    );
+    await store.catalog.replaceAndDeleteCatalogItem(
+      type: 'unit',
+      item: oldUnit,
+      replacement: nextUnit,
+    );
+    await store.catalog.addOrUpdateBrand(brand.copyWith(nameEn: 'Restart brand updated'));
+
+    await store.runtime.prepareForShutdown();
+    final restarted = AppStore();
+    try {
+      await restarted.runtime.initialize();
+      await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+
+      final saved = restarted.catalog.productById(product.id)!;
+      expect(saved.category, nextCategory.nameEn);
+      expect(saved.unit, nextUnit.nameEn);
+      expect(saved.brand, 'Restart brand updated');
+      expect(
+        restarted.catalog.categories.singleWhere((item) => item.id == oldCategory.id).isDeleted,
+        isTrue,
+      );
+      expect(
+        restarted.catalog.units.singleWhere((item) => item.id == oldUnit.id).isDeleted,
+        isTrue,
+      );
+    } finally {
+      restarted.dispose();
+    }
+  });
+
   test('AUD-T01C-W09-008 catalog rename propagates by type and persists',
       () async {
     final category =
