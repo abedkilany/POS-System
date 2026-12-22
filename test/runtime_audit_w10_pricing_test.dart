@@ -240,7 +240,8 @@ void main() {
   // covers supplier deletion sync; AUD-T01C-W10-PRICE-081 covers reload;
   // AUD-T01C-W10-PRICE-082 covers repeated deletion;
   // AUD-T01C-W10-PRICE-088 covers missing-delete atomicity;
-  // AUD-T01C-W10-PRICE-089 covers persisted deletion after reload.
+  // AUD-T01C-W10-PRICE-089 covers persisted deletion after reload;
+  // AUD-T01C-W10-PRICE-090 covers supplier-price create replay.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -255,6 +256,12 @@ void main() {
       store.commerce.addOrUpdateSupplierProductPrice(a),
       store.commerce.addOrUpdateSupplierProductPrice(b),
     ]);
+    await store.commerce.addOrUpdateSupplierProductPrice(a);
+    final replayedSupplierRows = await SqliteMigrationManager.database!
+        .customSelect("SELECT id FROM supplier_product_prices "
+            "WHERE product_id = 'w10-supplier-product' "
+            "AND supplier_id = 'supplier-a' AND deleted_at = ''").get();
+    expect(replayedSupplierRows.map((row) => row.data['id']), ['w10-supplier-a']);
     final beforeRejectedEdit = store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-a')!;
     await expectLater(store.commerce.addOrUpdateSupplierProductPrice(
