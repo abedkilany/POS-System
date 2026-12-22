@@ -1,0 +1,1125 @@
+{
+  "workerId": "W20",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "3ed192b192ce1d86bcb39758d3a69fc7a9e88330",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SYS-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-001",
+      "testDeclaration": "client host-transfer request persists a scoped pending request and sync change",
+      "assertionEvidence": [
+        "Decoded local record identifies the requesting device, store, branch and current host; reason is trimmed; status is pending; requestedAt parses as a timestamp."
+      ],
+      "independentExpectedBehavior": "A permitted client request creates a pending host-transfer request scoped to that client and the current store/branch, with normalized reason and a parseable request time."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-001",
+      "testDeclaration": "client host-transfer request persists a scoped pending request and sync change",
+      "assertionEvidence": [
+        "The test reads the persisted host_transfer_request_v1 value through LocalDatabaseService after the operation."
+      ],
+      "independentExpectedBehavior": "The request is stored locally rather than existing only in widget state."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-018",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-001",
+      "testDeclaration": "client host-transfer request persists a scoped pending request and sync change",
+      "assertionEvidence": [
+        "After request creation, store.sync.pendingCount is greater than zero."
+      ],
+      "independentExpectedBehavior": "Request creation crosses from host-transfer state into the sync change/queue boundary."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-001",
+      "testDeclaration": "client host-transfer request persists a scoped pending request and sync change",
+      "assertionEvidence": [
+        "A new AppStore runtime is initialized against the same isolated SQLite store; the pending request remains readable with the same device ID and status."
+      ],
+      "independentExpectedBehavior": "Reinitializing the app store preserves the pending request."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-018",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-001",
+      "testDeclaration": "client host-transfer request persists a scoped pending request and sync change",
+      "assertionEvidence": [
+        "The request operation increases the pending sync count. No network call is made."
+      ],
+      "independentExpectedBehavior": "The local request is queued for synchronization; this assertion does not establish delivery or acceptance by a remote service."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W20-002",
+      "testDeclaration": "host transfer rejects host requests and empty or self approval targets",
+      "assertionEvidence": [
+        "A host request fails with StateError; empty and self approval targets fail with ArgumentError; no approved-device value is written."
+      ],
+      "independentExpectedBehavior": "Host transfer cannot be requested from an already-host identity, and a host cannot approve an empty or self device ID."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "A distinct client ID is stored as approved; local request state has approved_pending_activation and the current Host remains Host."
+      ],
+      "independentExpectedBehavior": "A permitted Host approval accepts a different client as target and does not change Host role before target activation."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "The approved target key and pending request payload are read back from the isolated local database."
+      ],
+      "independentExpectedBehavior": "Approval state is durably stored locally."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "A pending host_transfer change with operation approve and the target device ID is present."
+      ],
+      "independentExpectedBehavior": "The local approval is recorded through the sync change boundary."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-019",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-003",
+      "testDeclaration": "host approval records a different client and leaves activation pending",
+      "assertionEvidence": [
+        "The host transfer approval creates a pending sync change. No remote response is asserted."
+      ],
+      "independentExpectedBehavior": "The approval is queued locally for synchronization; remote delivery and acceptance remain untested."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "Activation without an approved-device precondition throws StateError."
+      ],
+      "independentExpectedBehavior": "A client with no local approval cannot activate Host transfer."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "After seeding the target device as approved, the client transitions to Host and clears hostDeviceId."
+      ],
+      "independentExpectedBehavior": "An approved client activates the local Host role and removes the prior Host pointer."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "The identity JSON records Host and an empty hostDeviceId; the approved target key is cleared."
+      ],
+      "independentExpectedBehavior": "Activation persists the role transition and consumes the local approval marker."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "A HOST_CHANGED pending sync change contains the new host device ID."
+      ],
+      "independentExpectedBehavior": "Activation communicates the role change through the local sync change boundary."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "A newly initialized AppStore reads Host role and empty hostDeviceId from the same isolated database."
+      ],
+      "independentExpectedBehavior": "The activated Host identity survives app-store reinitialization."
+    },
+    {
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W20-004",
+      "testDeclaration": "client activates only an approved local transfer and persists Host role",
+      "assertionEvidence": [
+        "The HOST_CHANGED change is pending locally; no service response is expected or claimed."
+      ],
+      "independentExpectedBehavior": "Host activation queues the role change locally without establishing remote propagation."
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SYS-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-023",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-024",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-044",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-075",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-076",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-077",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-078",
+      "axis": "sync"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_REVIEWED",
+  "execution": "NOT_RUN",
+  "notes": [
+    "Tests and delivery claims were reviewed statically only; execution remains NOT_RUN under task restrictions.",
+    "Every test owns a unique temporary database file; fixture teardown calls prepareForShutdown and dispose for each tracked AppStore, then checkpoints/closes SQLite, resets LocalDatabaseService, clears secure-storage state and removes the temporary directory.",
+    "Restart claims represent AppStore prepareForShutdown/dispose followed by graceful database close/reopen and a new AppStore initialization against the same persistent file within the isolated test process; no external service response or remote host approval is inferred.",
+    "No claim is made for Direct/LAN service outcomes, deletion UI confirmation, or automatic LAN revocation reset. Route-level SYS-024/025/026 and AUX-075–078 obligations remain unclaimed."
+  ]
+}
