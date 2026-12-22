@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f66c682991274012479fd95b8d7156afd9e34879",
+  "latestCommit": "2756397037e85e00b89bf3a868f2197332c944ee",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1241,6 +1241,39 @@
       "independentExpectedBehavior": "An empty history result is handled as an empty state without a missing-record crash or fabricated row.",
       "fixtureSetup": "Fresh SQLite-backed AppStore with supplier fixture and no purchases; pump PurchasesPage and inspect empty-state UI and durable purchase count.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-077",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft editors cannot both commit the same version",
+      "assertionEvidence": "Two concurrent draft edits using the same version produce exactly one Purchase result and one StateError; persisted version increases once and one item remains.",
+      "independentExpectedBehavior": "Two editors cannot both commit replacements from a stale shared draft version.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with one unreceived draft; issue two concurrent public edits with the same expected version and different supplier/quantity/cost values, then inspect durable version and row counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-078",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Replaying a received-purchase edit with the original stale version raises StateError; durable version, five-unit quantity and stock stay at the single committed edit.",
+      "independentExpectedBehavior": "Retrying a posted purchase update from a stale version cannot apply a second inventory change.",
+      "fixtureSetup": "SQLite-backed AppStore with four received units and a $10 existing payment; commit one safe received edit, replay it with the stale source version, and inspect purchase, stock and payment.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-079",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "After applying a draft edit, the test edits it back to original supplier, two units at cost six, subtotal twelve.",
+      "independentExpectedBehavior": "A valid edit-back restores the original draft values and independently expected $12 subtotal.",
+      "fixtureSetup": "SQLite-backed isolated draft; apply a versioned supplier/line/payment edit, reject stale replay, then commit a second versioned edit restoring original supplier and line values.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1251,14 +1284,6 @@
     {
       "functionId": "PUR-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-002",
-      "axis": "reversal"
     },
     {
       "functionId": "PUR-002",
@@ -1383,10 +1408,6 @@
     {
       "functionId": "PUR-019",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-020",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "PUR-020",
