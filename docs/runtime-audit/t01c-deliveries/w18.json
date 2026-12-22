@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "94a16a9961de6465979fcd4781eaa587af651c77",
+  "latestCommit": "d584478be5899f47660b81cade22ab8542efe6b4",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -557,6 +557,39 @@
       "testDeclaration": "a corrective SQL write reverses its prior row edit durably",
       "assertionEvidence": "An allowed UPDATE changes the target value, a second allowed UPDATE restores the original value, the unrelated row remains unchanged, and a fresh connection after close/reopen reads the original value.",
       "independentExpectedBehavior": "An operator can reverse a committed SQL row edit with a corrective write while preserving unrelated rows and the restored state across reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-JSON",
+      "testDeclaration": "JSON SQL results are written to the selected isolated file",
+      "assertionEvidence": "Exporting one row with a normalized JSON format requests the expected filename/extension and writes the independently encoded JSON string to the selected temp file.",
+      "independentExpectedBehavior": "A non-empty SQL result exported as JSON must create the requested file with the selected rows represented as JSON."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-PHYSICAL-FILE",
+      "testDeclaration": "JSON SQL results are written to the selected isolated file",
+      "assertionEvidence": "The test checks that the selected temp file physically exists and its bytes decode to the exact independently encoded row content.",
+      "independentExpectedBehavior": "The local export boundary must write the generated result bytes to the selected destination file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-EMPTY-CANCEL",
+      "testDeclaration": "empty results and cancelled save do not create an export file",
+      "assertionEvidence": "Empty rows fail before invoking the picker; a null path returned by the picker surfaces StateError and no destination file is created.",
+      "independentExpectedBehavior": "Empty export input and user cancellation must surface failure without creating a misleading output file."
     }
   ],
   "remainingPairs": [
@@ -578,19 +611,7 @@
     },
     {
       "functionId": "SYS-010",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-010",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-010",
@@ -877,7 +898,8 @@
     "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
     "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
     "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
-    "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted."
+    "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
+    "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
