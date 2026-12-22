@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "54d59412d8c4a06a1b9212a79c4c48aa92eb9fbf",
+  "latestCommit": "e0904c6648e7d7434870fe28bf7217fac425818d",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -816,6 +816,94 @@
       "independentExpectedBehavior": "Removing the override makes a subsequent sales reprice use the unchanged retail base tier.",
       "fixtureSetup": "SQLite AppStore retail tier at 10 USD, active USD override at 20, then removal and SalesPage repricing.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-021",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price history applies bounded result limits without changing history",
+      "assertionEvidence": "Passes limit=0 and expects the API to clamp to one latest row, newAmount 9.",
+      "independentExpectedBehavior": "A nonpositive limit is bounded and produces one most-recent history row.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-022",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "cost snapshot reads inventory batch quantity and unit cost from SQLite",
+      "assertionEvidence": "Catalog cost snapshot reads quantity=4 and unit cost=7 after inventory adjusts warehouse stock.",
+      "independentExpectedBehavior": "Catalog cost projection reflects inventory batch data for that warehouse.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-023",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "Session without supplier-management authorization rejects supplier cost update.",
+      "independentExpectedBehavior": "Unauthorized supplier price edit leaves the existing cost unchanged.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-024",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "Same denied session cannot delete existing supplier price; supplier query still returns cost 2.",
+      "independentExpectedBehavior": "Unauthorized deletion leaves the supplier price available.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-025",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Direct SELECT reads supplier-a cost 3.5 and currency USD from supplier_product_prices.",
+      "independentExpectedBehavior": "SQLite supplier price row reflects the updated supplier cost.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-026",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Adds supplier-a and supplier-b rows concurrently and later asserts both supplier rows retain their own costs.",
+      "independentExpectedBehavior": "Concurrent writes to separate supplier keys do not drop either row.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-027",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Deletes a nonexistent supplier-price ID and confirms the unrelated supplier-b price remains 4.",
+      "independentExpectedBehavior": "Missing deletion target leaves other supplier prices unchanged.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-028",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price history applies bounded result limits without changing history",
+      "assertionEvidence": "Reads price history through the SQLite-backed API and confirms query leaves total history length unchanged.",
+      "independentExpectedBehavior": "History read observes persisted rows and does not mutate them.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic test fixture documented in the linked test.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -905,15 +993,7 @@
     },
     {
       "functionId": "PRD-018",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-018",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PRD-018",
@@ -937,31 +1017,15 @@
     },
     {
       "functionId": "PRD-019",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PRD-019",
       "axis": "concurrency"
     },
     {
       "functionId": "PRD-019",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-020",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-020",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PRD-020",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PRD-020",
-      "axis": "concurrency"
     },
     {
       "functionId": "PRD-020",
@@ -974,14 +1038,6 @@
     {
       "functionId": "PRD-020",
       "axis": "sync"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "permissions"
     },
     {
       "functionId": "PRD-021",
