@@ -74,3 +74,4 @@
 - W03 last static checkpoint `d2e9ff5`: 90/96 claims, 6 remaining (manual-journal/period replay, three master-data sync axes, AUX-074 reversal). Returned to continue investigating contract-level retry/UI replay and sync boundary tests; no closure from the partial count.
 - W01 checkpoint `8e97a1f` (test `8f42ced`): 91/117, 26 remaining. Added clear-cart state across SQLite reopen, asserting no draft/sale row and unchanged stock; partial/unaccepted.
 - W01 checkpoint `22d7abb` (test `b8f5824`): 93/117, 24 remaining. Added product add/quantity change draft-only persistence across restart with no sale row and unchanged stock. Partial/unaccepted.
+- W02 checkpoint `0c960da` (test `2756397`): 75/111, 36 remaining. Added concurrent draft edit, edit-back replacement, and received-purchase stale retry rejection. Partial/unaccepted.
