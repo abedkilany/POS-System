@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1c06344316d1abcd18a4ab14ffe3af9d3102dd0c",
+  "latestCommit": "13540052a6ac57266002f296949af42d05b33a7e",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1661,6 +1661,18 @@
       "fixtureSetup": "Fresh SQLite AppStore with one posted sale; two concurrent share calls are sent through a mocked printing platform.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-SAL-018-0048-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0048 replayed held-cart deletion removes one row once'",
+      "assertionEvidence": "The same captured delete action is replayed twice; the held row disappears once and persisted held-cart storage is exactly `[]`.",
+      "independentExpectedBehavior": "Repeated deletion of the same held-cart identifier remains idempotent and leaves no duplicate or stale row.",
+      "fixtureSetup": "One held cart is created through SalesPage; its actual dialog delete callback is invoked twice and persisted local storage is read after flush.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1718,10 +1730,6 @@
     },
     {
       "functionId": "SAL-018",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SAL-018",
       "axis": "concurrency"
     },
     {
@@ -1740,8 +1748,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 99,
-  "remainingPairCount": 18,
+  "writtenPairCount": 100,
+  "remainingPairCount": 17,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
