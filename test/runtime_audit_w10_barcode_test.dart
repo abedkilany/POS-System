@@ -100,8 +100,8 @@ void main() {
         .singleWhere((item) => item.id == 'w10-barcode-denied').barcode, '');
   });
 
-  // AUD-T01C-W10-BARCODE-006/007/008 cover editor generation, check-digit math,
-  // and saved product storage.
+  // AUD-T01C-W10-BARCODE-006 covers editor generation; AUD-T01C-W10-BARCODE-007 covers
+  // check-digit math; AUD-T01C-W10-BARCODE-008 covers saved product storage.
   testWidgets('product editor generates and saves a unique valid barcode',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -167,7 +167,7 @@ void main() {
     expect(add.onPressed, isNull);
   });
 
-  // AUD-T01C-W10-BARCODE-010/011 cover selected label rows and quantity bounds.
+  // AUD-T01C-W10-BARCODE-010 covers selected label rows; AUD-T01C-W10-BARCODE-011 covers bounds.
   testWidgets('barcode label selection enables printing and clamps quantity to 999',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
