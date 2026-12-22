@@ -311,7 +311,7 @@ void main() {
   );
 
   test(
-    'concurrent account activation preserves posted-history deletion protection',
+    'account activation persists and posted-history deletion is refused',
     () async {
       final account = await AccountingService.createAccount(
         code: 'W03-HISTORY',
