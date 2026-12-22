@@ -1,0 +1,273 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/inventory/inventory_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/warehouse_transfer_order.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _inventoryHarness(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: InventoryPage(store: store)),
+    );
+
+Future<void> _denyMovementRead(AppStore store) async {
+  await store.security.applySessionUser(
+    activeUser: const AppUser(
+      id: 'w12-no-movement-read',
+      fullName: 'W12 No Movement Read',
+      username: 'w12-no-movement-read',
+      passwordHash: '',
+      roleId: 'w12-no-movement-read',
+    ),
+    currentRole: 'W12 No Movement Read',
+    permissions: <String>{},
+    rememberLogin: false,
+  );
+}
+
+Future<int> _matchingRows(String table, String where, List<Variable<Object>> vars) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM $table WHERE $where',
+    variables: vars,
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch',
+      () async {
+    // AUD-T01C-W12-INV023-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV023-PERMISSIONS
+    // AUD-T01C-W12-INV023-CALCULATION
+    // AUD-T01C-W12-INV023-CROSS_MODULE
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-trace-product', code: 'W12-TR', stock: 0, cost: 2),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 trace source',
+      code: 'W12-TRS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 trace destination',
+      code: 'W12-TRD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-trace-product',
+      warehouseId: source.id,
+      quantityDelta: 6,
+      reason: 'independently tracked trace source quantity',
+    );
+    final order = await store.inventory.createWarehouseTransferOrder(
+      fromWarehouseId: source.id,
+      toWarehouseId: destination.id,
+      items: const <WarehouseTransferOrderItem>[
+        WarehouseTransferOrderItem(
+          productId: 'w12-trace-product',
+          productName: 'Trace product',
+          quantity: 2,
+        ),
+      ],
+    );
+    final transferBatch = await SqliteMigrationManager.database!.customSelect(
+      "SELECT batch_id FROM stock_movements WHERE movement_group_id = ? AND movement_type = 'transfer_in' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    final batchId = transferBatch.data['batch_id'] as String;
+    await expectLater(store.inventory.traceBatch(''), throwsArgumentError);
+    await expectLater(
+      store.inventory.traceBatch(batchId, maxDepth: 33),
+      throwsArgumentError,
+    );
+    await _denyMovementRead(store);
+    await expectLater(
+      store.inventory.traceBatch(batchId),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-trace-reader',
+        fullName: 'W12 Trace Reader',
+        username: 'w12-trace-reader',
+        passwordHash: '',
+        roleId: 'w12-trace-reader',
+      ),
+      currentRole: 'W12 Trace Reader',
+      permissions: <String>{AppPermission.inventoryMovementsView},
+      rememberLogin: false,
+    );
+    final trace = await store.inventory.traceBatch(batchId, maxDepth: 0);
+    expect(trace['rootBatchId'], batchId);
+    expect(trace['batchCount'], 1);
+    expect(trace['movementCount'], greaterThanOrEqualTo(2));
+    final rootBalances = ((trace['batches'] as List<dynamic>).single
+        as Map<String, dynamic>)['balances'] as List<dynamic>;
+    expect(
+      rootBalances.any((balance) =>
+          (balance as Map<String, dynamic>)['warehouseId'] == destination.id &&
+          (balance['quantity'] as num).toDouble() == 2),
+      isTrue,
+    );
+    expect(
+      (trace['references'] as Map<String, dynamic>)['warehouseTransfer'],
+      contains(order.id),
+    );
+  });
+
+  test('AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation',
+      () async {
+    // AUD-T01C-W12-INV024-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV024-PERMISSIONS
+    // AUD-T01C-W12-INV024-CALCULATION
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-audit-product', code: 'W12-IA', stock: 0, cost: 3),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 audit source',
+      code: 'W12-AS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 audit destination',
+      code: 'W12-AD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-audit-product',
+      warehouseId: source.id,
+      quantityDelta: 6,
+      reason: 'audit fixture source quantity',
+    );
+    final order = await store.inventory.createWarehouseTransferOrder(
+      fromWarehouseId: source.id,
+      toWarehouseId: destination.id,
+      items: const <WarehouseTransferOrderItem>[
+        WarehouseTransferOrderItem(
+          productId: 'w12-audit-product',
+          productName: 'Audit product',
+          quantity: 2,
+        ),
+      ],
+    );
+    final healthy = await store.inventory.verifyTraceabilityIntegrity();
+    expect(healthy['healthy'], isTrue);
+    expect(healthy['issueCount'], 0);
+    expect(healthy['movementCount'], greaterThanOrEqualTo(3));
+    expect(healthy['warehouseCount'], greaterThanOrEqualTo(2));
+
+    await _denyMovementRead(store);
+    await expectLater(
+      store.inventory.verifyTraceabilityIntegrity(),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-integrity-reader',
+        fullName: 'W12 Integrity Reader',
+        username: 'w12-integrity-reader',
+        passwordHash: '',
+        roleId: 'w12-integrity-reader',
+      ),
+      currentRole: 'W12 Integrity Reader',
+      permissions: <String>{AppPermission.inventoryMovementsView},
+      rememberLogin: false,
+    );
+    await SqliteMigrationManager.database!.customStatement(
+      "UPDATE stock_movements SET quantity = quantity - 1 WHERE movement_group_id = ? AND movement_type = 'transfer_in' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    );
+    final report = await store.inventory.verifyTraceabilityIntegrity();
+    final issues = report['issues'] as List<dynamic>;
+    expect(report['healthy'], isFalse);
+    expect(report['issueCount'], greaterThan(0));
+    expect(
+      issues.any((issue) =>
+          (issue as Map<String, dynamic>)['code'] ==
+          'warehouse_transfer_traceability_mismatch'),
+      isTrue,
+    );
+  });
+
+  testWidgets('AUD-T01C-W12-014 warehouse stock view denies unauthorized balance reads',
+      (tester) async {
+    // AUD-T01C-W12-INV021-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV021-PERMISSIONS
+    final store = await support.readyPhase5SqliteStore();
+    expect(
+      await store.inventory.warehouseStockFromSqlite(
+        'w12-absent-product',
+        warehouseId: 'w12-absent-warehouse',
+      ),
+      0,
+    );
+    await _denyMovementRead(store);
+    await tester.pumpWidget(_inventoryHarness(store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warehouses').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Create warehouse'), findsNothing);
+    expect(find.text('warehouse_management_no_access'), findsNothing);
+  });
+
+  test('AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows',
+      () async {
+    // AUD-T01C-W12-INV022-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV022-PHYSICAL_READS_WRITES
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-history-product', code: 'W12-HI', stock: 0),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 history source',
+      code: 'W12-HS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 history destination',
+      code: 'W12-HD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-history-product',
+      warehouseId: source.id,
+      quantityDelta: 4,
+      reason: 'history fixture',
+    );
+    final order = await store.inventory.createWarehouseTransferOrder(
+      fromWarehouseId: source.id,
+      toWarehouseId: destination.id,
+      items: const <WarehouseTransferOrderItem>[
+        WarehouseTransferOrderItem(
+          productId: 'w12-history-product',
+          productName: 'History product',
+          quantity: 1,
+        ),
+      ],
+    );
+    final history = await store.inventory.recentTransferOrders(limit: -4);
+    expect(history.length, 1);
+    expect(history.single.id, order.id);
+    expect(history.single.items.single.baseQuantity, 1);
+    expect(await _matchingRows(
+      'warehouse_transfer_orders',
+      "id = ? AND deleted_at = ''",
+      <Variable<Object>>[Variable<String>(order.id)],
+    ), 1);
+  });
+}
