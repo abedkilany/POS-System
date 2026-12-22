@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5a05d28d0b49c4574ec63aba9cfa7127460db914",
+  "latestCommit": "0d26eb2f34ce578aa85e6d7621ef8e2fd1318a92",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1085,20 +1085,192 @@
       "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-001-0028-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0028 sale return and receipt survive SQLite process restart'",
+      "assertionEvidence": "After SQLite shutdown and reopen, the sale posted before shutdown is reloaded with its $30 total, returned amount, and current balance.",
+      "independentExpectedBehavior": "The three-unit $30 sale and its subsequent postings remain persisted after database close/startup.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-002-0031-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
+      "assertionEvidence": "A quick-selected catalog product is held by the sales route, persisted, then restored into the same catalog product line after SQLite reopen.",
+      "independentExpectedBehavior": "The held draft retains its catalog product identity across the sales/catalog boundary.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-002-0031-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
+      "assertionEvidence": "The held-cart label and count are loaded after the database is shut down and reopened.",
+      "independentExpectedBehavior": "A held cart saved before shutdown remains available after application database startup.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-003-0031-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
+      "assertionEvidence": "After database reopen, held-cart restore resolves the stored product through the current catalog and adds its code to the sale cart.",
+      "independentExpectedBehavior": "Restoring held product id resolves to the matching catalog item.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-003-0031-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
+      "assertionEvidence": "Held cart restore after SQLite close/reopen reconstructs the one-unit $10 cart.",
+      "independentExpectedBehavior": "The held cart and its item survive database restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-005-0030-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0030 posted sale and return edits survive SQLite restart'",
+      "assertionEvidence": "Edited sale version 2 and $20 total reload after SQLite close/reopen.",
+      "independentExpectedBehavior": "A committed posted-sale edit survives database restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-006-0029-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0029 sale and return cancellations survive SQLite restart'",
+      "assertionEvidence": "Sale cancellation status reloads as cancelled and stock retains the post-cancellation quantity after reopen.",
+      "independentExpectedBehavior": "A committed sale cancellation remains durable after database restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-007-0028-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0028 sale return and receipt survive SQLite process restart'",
+      "assertionEvidence": "One-unit return amount and resulting stock quantity are visible after SQLite close/reopen.",
+      "independentExpectedBehavior": "A committed sale return remains durable after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-008-0030-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0030 posted sale and return edits survive SQLite restart'",
+      "assertionEvidence": "Edited return note version and its two-unit return quantity reload after SQLite close/reopen.",
+      "independentExpectedBehavior": "A committed sale-return edit survives database restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-009-0028-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0028 sale return and receipt survive SQLite process restart'",
+      "assertionEvidence": "The $5 receipt and resulting $15 sale balance reload after SQLite close/reopen.",
+      "independentExpectedBehavior": "The settled amount and remaining balance survive restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W01-SAL-010-0006-CALCULATION",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0006 cancelling a credit note restores the return delta once'",
+      "assertionEvidence": "After cancelling the one-unit return, stock is 7 and customer balance returns to the original $30 sale amount.",
+      "independentExpectedBehavior": "Cancelling a $10 credit note reinstates $10 receivable to the $20 post-return balance.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-010-0029-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0029 sale and return cancellations survive SQLite restart'",
+      "assertionEvidence": "Cancelled credit-note state and final stock quantity remain after database reopen.",
+      "independentExpectedBehavior": "A committed return cancellation survives restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-011-0032-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0032 sale refund ledger and sync state survive restart'",
+      "assertionEvidence": "Refund cash ledger amount 10 is found after SQLite close/reopen.",
+      "independentExpectedBehavior": "A committed $10 sale cash refund remains durable after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-011",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-011-0032-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0032 sale refund ledger and sync state survive restart'",
+      "assertionEvidence": "The persisted cash refund row retains sync_status=pending before and after reopening.",
+      "independentExpectedBehavior": "The refund remains queued as pending synchronization after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-014-0031-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
+      "assertionEvidence": "The saved W01 Durable quick-grid tile is present after database shutdown and reopen.",
+      "independentExpectedBehavior": "A saved quick-grid mapping remains available after restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
     {
-      "functionId": "SAL-001",
-      "axis": "restart"
-    },
-    {
       "functionId": "SAL-002",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-002",
-      "axis": "cross_module"
     },
     {
       "functionId": "SAL-002",
@@ -1113,44 +1285,20 @@
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "SAL-002",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-003",
-      "axis": "cross_module"
-    },
-    {
       "functionId": "SAL-003",
       "axis": "concurrency"
     },
     {
       "functionId": "SAL-003",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-003",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-004",
       "axis": "restart"
     },
     {
-      "functionId": "SAL-005",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-006",
-      "axis": "restart"
-    },
-    {
       "functionId": "SAL-006",
       "axis": "sync"
-    },
-    {
-      "functionId": "SAL-007",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-007",
@@ -1158,38 +1306,14 @@
     },
     {
       "functionId": "SAL-008",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-008",
       "axis": "sync"
     },
     {
       "functionId": "SAL-009",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-009",
       "axis": "sync"
     },
     {
       "functionId": "SAL-010",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "SAL-010",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-010",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-011",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SAL-011",
       "axis": "sync"
     },
     {
@@ -1231,10 +1355,6 @@
     {
       "functionId": "SAL-014",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-014",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-015",
@@ -1356,8 +1476,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 51,
-  "remainingPairCount": 66,
+  "writtenPairCount": 66,
+  "remainingPairCount": 51,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
