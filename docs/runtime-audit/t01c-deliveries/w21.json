@@ -2,7 +2,7 @@
   "workerId": "W21",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3e762e01ec567ebdac91ab6a2c0832664a95ed88",
+  "latestCommit": "e7641ed15a3262239ca29f13daac12c7b41165e2",
   "exactAssignedPairs": [
     {
       "functionId": "AUX-005",
@@ -753,6 +753,50 @@
       "independentExpectedBehavior": "An injected later persistence failure during retry must not leave an exchange partially changed to pending.",
       "fixture": "AppStore uses deterministic local test identity and history data is in a separate file-backed temporary SQLite database; a test-only SQLite trigger injects the write failure.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-SETTINGS-SQLITE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "AssistantProviderSettingsService writes and reads provider/model/thinking settings through SharedPreferences whose test platform adapter commits JSON values to a file-backed SQLite table; OpenAI remains unset after Gemini writes.",
+      "independentExpectedBehavior": "Provider settings must be stored under provider-specific keys and read back from persistent local storage.",
+      "fixture": "The SharedPreferencesStorePlatform test adapter stores only app preference keys in a temporary SQLite file; history and application session are isolated in the same temp fixture; no external provider is contacted.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-SETTINGS-APP-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "The SQLite connection is closed; SharedPreferences cache is reset; a new file-backed connection and fresh AppStore log in with the same isolated test user and read the prior provider/model/thinking values.",
+      "independentExpectedBehavior": "Valid provider preferences must remain available to a fresh application session after local storage is closed and reopened.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; AppStore is recreated using the deterministic local test identity; no provider request occurs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-CONSENT-SQLITE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "Consent grant/revoke calls are persisted through the SQLite-backed SharedPreferencesStorePlatform adapter; a fresh connection and AppStore read the grant before revocation.",
+      "independentExpectedBehavior": "Provider-scoped consent changes must be stored locally and read back accurately from persistent storage.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; deterministic test user/session; no provider request occurs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-CONSENT-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "After database close and reopening with a fresh AppStore, hasBusinessDataConsent returns true for Gemini and false for OpenAI; revocation after reopen reads back false.",
+      "independentExpectedBehavior": "Provider-scoped consent must survive storage restart and remain revocable in the fresh session.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; AppStore is recreated using the same deterministic local identity; no provider request occurs.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -833,10 +877,6 @@
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "AUX-019",
-      "axis": "restart"
-    },
-    {
       "functionId": "AUX-020",
       "axis": "normal"
     },
@@ -1071,23 +1111,11 @@
     {
       "functionId": "AUX-054",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-054",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-019",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-054",
-      "axis": "physical_reads_writes"
     }
   ],
   "potentialDefects": [
-    "Provider preference and consent service tests use mocked/in-memory preferences, so physical persistence is not claimed for AUX-019 or AUX-054.",
-    "The failure-injection case specifies rollback of a partial retry write, but remains NOT_RUN. Source review suggests retryExchange updates the turn before touching its conversation, so a later injected failure could expose partial state; no runtime failure is claimed.",
+    "The provider preference durability test routes the real SharedPreferences service through a test platform adapter backed by an isolated SQLite file; the platform-specific SharedPreferences implementation itself is outside this test.",
+    "The retry rollback case remains NOT_RUN; source review suggests retryExchange updates the turn before touching its conversation, so injected later failure may expose partial state. No runtime failure is claimed.",
     "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases.",
     "Store-to-store and user-to-user history isolation beyond the signed-out denial case remains unverified."
   ],
