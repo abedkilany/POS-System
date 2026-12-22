@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-all-independent-work-exhausted-owner-blocked",
+  "checkpoint": "T01A-OWNER-POLICY-APPLIED-PENDING-INDEPENDENT-AUDIT",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "969c9080d252172bc0dbacd44479ae4c641383b3",
-  "workCommit": "969c9080d252172bc0dbacd44479ae4c641383b3",
+  "latestObservedRemoteHead": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
+  "workCommit": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
   "phase": "T01a",
-  "nextTask": "Resume after owner resolves OD-001\u2013OD-022; apply approved options to T01a, run static closure audit, then start T01b legacy review",
+  "nextTask": "Run independent T01a static semantic audit, then start T01b legacy content and mapping review.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,28 +58,26 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-INDEPENDENT-CLOSURE-AUDIT",
+    "id": "T01A-OWNER-POLICY-APPLICATION",
     "functionsTouched": 383,
-    "dispositionsCertified": 0,
-    "pendingApplicability": 265,
-    "note": "Independent closure audit confirms 0 unsupported approved classifications, all 298 OPEN unknowns individually reviewed but unresolved, 22 owner decision records open. T01b stays gated until T01a closure."
+    "dispositionsCertified": 265,
+    "pendingApplicability": 0,
+    "note": "Owner policies applied; exact counts recomputed from canonical obligation rows. Independent semantic closure audit remains required."
   },
   "currentProgress": {
+    "functions": 383,
+    "applicabilitySlots": 4596,
     "applicability": {
-      "REQUIRED": 3363,
-      "N/A": 968,
-      "PENDING": 265
+      "REQUIRED": 3428,
+      "N/A": 1168,
+      "PENDING": 0
     },
     "unknownCells": {
-      "OPEN": 298,
-      "REVIEWED_OPEN": 298,
-      "RESOLVED": 33
+      "OPEN": 0,
+      "RESOLVED": 331
     },
-    "SEC_cross_module_slots_resolved_this_batch": 13,
-    "SEC_invalid_boundary_slots_resolved_this_batch": 9,
-    "SEC_stateful_axis_slots_resolved_this_batch": 42,
-    "SEC_sync_slots_resolved_this_batch": 12,
-    "approvedClassificationsMissingEvidence": 0,
-    "ownerDecisionsOpen": 22
+    "ownerDecisionsOpen": 0,
+    "ownerDecisionsResolvedPolicy": 22,
+    "staticValidation": "STRUCTURAL_OK; semantic closure audit pending; execution not assessed"
   }
 }

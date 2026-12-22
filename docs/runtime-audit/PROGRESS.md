@@ -295,3 +295,12 @@ Mapped all remaining pending applicability cells to explicit decision records; e
 ## 2026-01-08 — Independent closure audit and owner-blocked checkpoint
 
 Verified latest branch HEAD `969c9080d252172bc0dbacd44479ae4c641383b3`. Independent static audit: 4,596 applicability slots = 3,363 REQUIRED / 968 N/A / 265 PENDING; 0 approved classifications missing reason/evidence; 298 OPEN unknown cells, all with individual REVIEWED_OPEN finding and citations; 22 owner decision records remain open. All 383 functions have source review entries. Legacy review remains 600/600 PENDING and T01b is still gated because T01a is not closed. No test/Analyzer/build/app/Actions ran and no application/test source files changed during this continuation.
+
+
+## 2026-01-08 — Owner policy application batch
+
+- Applied the six owner-authorized policies and linked OD-001–OD-022 to those policies.
+- Recomputed all 4,596 applicability slots directly from `obligations.json`: 3,428 REQUIRED, 1,168 N/A, 0 PENDING.
+- Dispositioned all 298 previously OPEN unknown cells individually as scoped PARTIAL findings, preserving their source links; combined with 33 prior resolutions, OPEN is 0. No runtime result is claimed.
+- PRD-009 remains the original F-ID, scoped to the source-backed category/unit service/API route; brand UI absence is a gap. CSH-006 remains the original F-ID and is service/API callable, with no separate direct-expense menu entry in the inspected UI.
+- T01a independent semantic audit is still pending; T01b remains gated.

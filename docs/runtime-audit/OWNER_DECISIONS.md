@@ -180,3 +180,19 @@ These items are recorded for later escalation. Continue every independent source
 **Evidence:** customer/supplier records and balance views have separate create/edit/soft-delete/statement paths; quotation operations include durable create/convert/delete and transient draft line actions; delivery notes include durable create/edit/confirm/cancel/delete and output. Source reviews are in `CUS_SOURCE_REVIEW.md`, `SUP_SOURCE_REVIEW.md`, `QUO_SOURCE_REVIEW.md`, and `DLV_SOURCE_REVIEW.md`; each unknown cell carries its own linked route. A nearby create/delete pair or a separate payment/return action does not establish a same-ID inverse.
 
 **Decision needed:** define whether reversal applicability applies to all persisted master/document mutations, only posted financial/inventory effects, or explicit same-ID undo/compensation routes; define how draft-only and report/output operations are scoped. No option is inferred; all listed reversal cells remain PENDING and unknown cells remain OPEN.
+
+
+## Owner authorization addendum — 2026-01-08
+
+The owner approved the six policies supplied in the 2026-01-08 execution directive. They supersede each prior “decision needed” option below. This is a policy resolution only; individual applicability and unknown-cell dispositions remain separately recorded in `obligations.json`.
+
+| Approved policy | Owner decisions resolved | Application to affected scope |
+|---|---|---|
+| 01 Evidence/classification | OD-001, OD-002, OD-004, OD-007, OD-008, OD-009, OD-010, OD-011, OD-012, OD-013, OD-014, OD-015, OD-016, OD-017, OD-018, OD-019, OD-020, OD-022 | Accept direct source and bounded call/storage evidence; allow individually scoped PARTIAL; distinguish current behavior, required behavior, and gaps. No runtime correctness is inferred. Each residual cell is resolved individually with its evidence links. |
+| 02 Missing/unreachable functions | OD-003, OD-006 | Preserve PRD-009 and CSH-006 F-IDs. PRD-009 maps to the source-backed category/unit service/API operation; no brand replacement UI route is proven in the bounded search and this remains a documented implementation/coverage gap. CSH-006 maps to the callable cash-expense service branch; the inspected menu has no direct UI action. |
+| 03 Shared/grouped functions | OD-005 | Preserve BAR-001/BAR-004 IDs and use caller/route/context coverage subpaths; no function count inflation. |
+| 04 Application/external boundary | OD-010, OD-012, OD-017, OD-019, OD-021 | App responsibility ends at payload preparation/validation, dispatch, and response/failure handling. External delivery remains a T01c gap. Applies to print/export/share, Drive, clipboard, OS, API, update, and sync routes. |
+| 05 Reversal/recovery | OD-001, OD-002, OD-004, OD-007–OD-020, OD-022 | Posted financial/inventory operations require safe compensation/reversal; draft/configuration/output routes are classified by their state effects; data migration/repair/recovery, sensitive deletion, and sync/device recovery are assessed under the specified policy. Missing implementations are gaps, never N/A. |
+| 06 Accounting synchronization | OD-021 | Cheques, fixed assets, depreciation, cost centers, branches, and related accounting data are REQUIRED to sync among authorized devices inside the same company. Missing snapshot/sync/delivery contracts are recorded as gaps. |
+
+**Resolution status:** OD-001 through OD-022 are `RESOLVED_POLICY`; their affected applicability and residual cells are individually dispositioned in the canonical obligation ledger. Residual implementation/coverage gaps do not reopen the policy decisions.

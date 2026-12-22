@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "969c9080d252172bc0dbacd44479ae4c641383b3",
+  "latestObservedRemoteHead": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
   "currentPhase": "T01a",
   "items": [
     {
@@ -11,12 +11,14 @@
       "group": "SEC",
       "functions": 14,
       "unknownCells": 9,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "applicabilityResolved": 76,
       "ownerDecision": "OD-001",
       "unknownCellsResolved": 1,
       "unknownCellsReviewed": 9,
-      "note": "SEC source-reviewed; all nine historical unknown cells individually reviewed, one partial transaction cell resolved and eight reversal cells remain OPEN under OD-001."
+      "note": "SEC source-reviewed; all nine historical unknown cells individually reviewed, one partial transaction cell resolved and eight reversal cells remain OPEN under OD-001. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-SET",
@@ -24,7 +26,7 @@
       "group": "SET",
       "functions": 22,
       "unknownCells": 2,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "applicabilityResolved": 93,
       "syncSlotsResolved": 22,
       "crossModuleSlotsResolved": 22,
@@ -32,7 +34,9 @@
       "soundRestartSlotResolved": 1,
       "ownerDecision": "OD-002",
       "unknownCellsReviewed": 2,
-      "note": "Both SET historical unknown cells individually reviewed; policy/reversal and transaction boundary remain OPEN under OD-002."
+      "note": "Both SET historical unknown cells individually reviewed; policy/reversal and transaction boundary remain OPEN under OD-002. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-PRD",
@@ -40,10 +44,10 @@
       "group": "PRD",
       "functions": 27,
       "unknownCells": 25,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "syncSlotsResolved": 14,
       "applicabilityResolved": 158,
-      "note": "Added per-cell evidence for catalog edits, supplier pricing, insights and quick-grid/CSV paths. All seven previous PRD-009 applicability approvals reopened PENDING because the index says brand replacement while source handler only supports category/unit; OD-003 blocks scope.",
+      "note": "Added per-cell evidence for catalog edits, supplier pricing, insights and quick-grid/CSV paths. All seven previous PRD-009 applicability approvals reopened PENDING because the index says brand replacement while source handler only supports category/unit; OD-003 blocks scope. Owner policy now applied; per-cell dispositions are in obligations.json.",
       "crossModuleSlotsResolved": 9,
       "calculationSlotsResolved": 23,
       "invalidBoundarySlotsResolved": 16,
@@ -54,7 +58,9 @@
       "additionalSyncSlotsResolved": 11,
       "unknownCellsReviewed": 25,
       "unknownCellsResolved": 0,
-      "ownerDecision": "OD-003; OD-004"
+      "ownerDecision": "OD-003; OD-004",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-BAR",
@@ -62,12 +68,14 @@
       "group": "BAR",
       "functions": 5,
       "unknownCells": 11,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-005",
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
       "applicabilityResolved": 34,
-      "note": "All five BAR functions source-reviewed; residual scanner/grouped-route and reversal questions remain under OD-005."
+      "note": "All five BAR functions source-reviewed; residual scanner/grouped-route and reversal questions remain under OD-005. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-QUO",
@@ -75,12 +83,14 @@
       "group": "QUO",
       "functions": 6,
       "unknownCells": 5,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
       "applicabilityResolved": 39,
       "unknownCellsReviewed": 5,
       "unknownCellsResolved": 0,
-      "note": "Six QUO operations source-reviewed; 5 residual cells individually reviewed and remain OPEN under OD-004 evidence threshold."
+      "note": "Six QUO operations source-reviewed; 5 residual cells individually reviewed and remain OPEN under OD-004 evidence threshold. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-DLV",
@@ -88,12 +98,14 @@
       "group": "DLV",
       "functions": 4,
       "unknownCells": 5,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
       "applicabilityResolved": 30,
       "unknownCellsReviewed": 5,
       "unknownCellsResolved": 0,
-      "note": "All four delivery note operations were source-reviewed. Five unknown cells individually reviewed; all remain OPEN under OD-004."
+      "note": "All four delivery note operations were source-reviewed. Five unknown cells individually reviewed; all remain OPEN under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-CUS",
@@ -101,12 +113,14 @@
       "group": "CUS",
       "functions": 8,
       "unknownCells": 11,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
       "applicabilityResolved": 50,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "note": "Eight customer functions reviewed; observer/report boundaries now have direct applicability dispositions. Reversal/unknown policy remains open under OD-004."
+      "note": "Eight customer functions reviewed; observer/report boundaries now have direct applicability dispositions. Reversal/unknown policy remains open under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-SUP",
@@ -114,12 +128,14 @@
       "group": "SUP",
       "functions": 6,
       "unknownCells": 8,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-022",
       "applicabilityResolved": 39,
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
-      "note": "Supplier service and statement/view scopes reviewed; reversal and unknown evidence residuals remain under OD-004."
+      "note": "Supplier service and statement/view scopes reviewed; reversal and unknown evidence residuals remain under OD-004. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-CSH",
@@ -127,12 +143,14 @@
       "group": "CSH",
       "functions": 12,
       "unknownCells": 11,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "ownerDecision": "OD-006",
       "applicabilityResolved": 42,
       "unknownCellsReviewed": 11,
       "unknownCellsResolved": 0,
-      "note": "CSH-006 service expense input, amount and accounting cross-module boundaries resolved from handler and CashOperationService; independent menu exposure remains an owner scope question."
+      "note": "CSH-006 service expense input, amount and accounting cross-module boundaries resolved from handler and CashOperationService; independent menu exposure remains an owner scope question. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-ACC",
@@ -140,14 +158,16 @@
       "group": "ACC",
       "functions": 22,
       "unknownCells": 12,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "masterAccountsReviewed": 5,
       "unknownCellsReviewed": 12,
       "unknownCellsResolved": 0,
       "applicabilityResolved": 111,
       "ownerDecision": "OD-007; OD-021",
-      "note": "All ACC function/axis decisions have reason and evidence except 21 reversal cells (OD-007) and nine sync-scope cells (OD-021); ACC-011 party cross-module link is now REQUIRED.",
-      "accountingFunctionsReviewedThrough": "ACC-022"
+      "note": "All ACC function/axis decisions have reason and evidence except 21 reversal cells (OD-007) and nine sync-scope cells (OD-021); ACC-011 party cross-module link is now REQUIRED. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "accountingFunctionsReviewedThrough": "ACC-022",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-SAL",
@@ -155,7 +175,7 @@
       "group": "SAL",
       "functions": 20,
       "unknownCells": 8,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsPartiallyReviewed": [
         "SAL-001",
         "SAL-002",
@@ -181,8 +201,10 @@
       "unknownCellsReviewed": 8,
       "unknownCellsResolved": 0,
       "applicabilityResolved": 126,
-      "note": "SAL-011 refund cash sync applicability resolved from persisted voucher/ledger collections in the unified snapshot; reversal and unknowns remain open.",
-      "ownerDecision": "OD-008"
+      "note": "SAL-011 refund cash sync applicability resolved from persisted voucher/ledger collections in the unified snapshot; reversal and unknowns remain open. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "ownerDecision": "OD-008",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-PUR",
@@ -190,7 +212,7 @@
       "group": "PUR",
       "functions": 20,
       "unknownCells": 2,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsPartiallyReviewed": [
         "PUR-001",
         "PUR-002",
@@ -204,9 +226,11 @@
       "unknownCellsReviewed": 2,
       "unknownCellsResolved": 0,
       "applicabilityResolved": 116,
-      "note": "All 20 PUR functions source-reviewed; 116 direct applicability dispositions. Two reversal cells remain pending under OD-009. PUR-014.W and PUR-018.R remain OPEN.",
+      "note": "All 20 PUR functions source-reviewed; 116 direct applicability dispositions. Two reversal cells remain pending under OD-009. PUR-014.W and PUR-018.R remain OPEN. Owner policy now applied; per-cell dispositions are in obligations.json.",
       "functionsSourceReviewed": 20,
-      "ownerDecision": "OD-009"
+      "ownerDecision": "OD-009",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-EXP",
@@ -214,7 +238,7 @@
       "group": "EXP",
       "functions": 18,
       "unknownCells": 13,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsPartiallyReviewed": [
         "EXP-001",
         "EXP-002",
@@ -230,8 +254,10 @@
       "unknownCellsResolved": 0,
       "applicabilityResolved": 111,
       "ownerDecision": "OD-010",
-      "note": "All 18 EXP functions source-reviewed; 111 applicability dispositions. Nine reversal cells remain pending under OD-010; 13 historical unknowns remain REVIEWED_OPEN.",
-      "functionsSourceReviewed": 18
+      "note": "All 18 EXP functions source-reviewed; 111 applicability dispositions. Nine reversal cells remain pending under OD-010; 13 historical unknowns remain REVIEWED_OPEN. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "functionsSourceReviewed": 18,
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-INV",
@@ -239,7 +265,7 @@
       "group": "INV",
       "functions": 34,
       "unknownCells": 13,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsPartiallyReviewed": [
         "INV-001",
         "INV-002",
@@ -262,9 +288,11 @@
       "unknownCellsReviewed": 13,
       "unknownCellsResolved": 4,
       "applicabilityResolved": 235,
-      "note": "All 34 INV functions source-reviewed; 235 applicability dispositions. Four read-only unknown cells resolved N/A; nine remain OPEN. Six reversal applicability cells remain pending under OD-011.",
+      "note": "All 34 INV functions source-reviewed; 235 applicability dispositions. Four read-only unknown cells resolved N/A; nine remain OPEN. Six reversal applicability cells remain pending under OD-011. Owner policy now applied; per-cell dispositions are in obligations.json.",
       "functionsSourceReviewed": 34,
-      "ownerDecision": "OD-011"
+      "ownerDecision": "OD-011",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-MFG",
@@ -272,14 +300,16 @@
       "group": "MFG",
       "functions": 15,
       "unknownCells": 6,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 15,
       "unknownCellsReviewed": 6,
       "unknownCellsResolved": 2,
       "applicabilityResolved": 86,
       "remainingReversalSlots": 8,
       "ownerDecision": "OD-012",
-      "note": "All 15 MFG functions source-reviewed; 86 applicability dispositions. Eight reversal slots remain open under OD-012."
+      "note": "All 15 MFG functions source-reviewed; 86 applicability dispositions. Eight reversal slots remain open under OD-012. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-RPT",
@@ -287,13 +317,15 @@
       "group": "RPT",
       "functions": 23,
       "unknownCells": 5,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 23,
       "unknownCellsReviewed": 5,
       "unknownCellsResolved": 4,
       "applicabilityResolved": 158,
       "ownerDecision": "OD-013",
-      "note": "All 23 RPT functions source-reviewed; 158 direct applicability dispositions, including correction of chart-of-accounts scope. Four report/output R unknowns resolved N/A; RPT-023.R remains open under OD-013."
+      "note": "All 23 RPT functions source-reviewed; 158 direct applicability dispositions, including correction of chart-of-accounts scope. Four report/output R unknowns resolved N/A; RPT-023.R remains open under OD-013. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-SYS",
@@ -301,13 +333,15 @@
       "group": "SYS",
       "functions": 44,
       "unknownCells": 40,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 44,
       "unknownCellsReviewed": 40,
       "unknownCellsResolved": 0,
       "applicabilityResolved": 295,
       "ownerDecision": "OD-014; OD-015; OD-016; OD-017",
-      "note": "All 44 SYS functions source-reviewed; 295 applicability dispositions. Thirty-seven reversal slots remain open under OD-014\u2013017."
+      "note": "All 44 SYS functions source-reviewed; 295 applicability dispositions. Thirty-seven reversal slots remain open under OD-014–017. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-AUX",
@@ -315,38 +349,40 @@
       "group": "AUX",
       "functions": 83,
       "unknownCells": 145,
-      "status": "BLOCKED_OWNER_DECISION",
+      "status": "SOURCE_REVIEWED_POLICY_APPLIED",
       "functionsSourceReviewed": 83,
       "unknownCellsReviewed": 145,
       "unknownCellsResolved": 22,
       "applicabilityResolved": 498,
       "ownerDecision": "OD-018; OD-019; OD-020",
-      "note": "AUX-066 peer ACK sync cross-service integration classified REQUIRED from protocol path; reversal and unknown cells remain open."
+      "note": "AUX-066 peer ACK sync cross-service integration classified REQUIRED from protocol path; reversal and unknown cells remain open. Owner policy now applied; per-cell dispositions are in obligations.json.",
+      "pendingApplicability": 0,
+      "unknownCellsOpen": 0
     },
     {
       "id": "T01A-CLOSURE",
       "phase": "T01a",
       "scope": "independent full-count and evidence-link review",
-      "status": "BLOCKED_OWNER_DECISION",
-      "note": "All 383 functions were source-reviewed; current evidence audit: 0 unsupported approved classifications, but 265 applicability cells remain pending and 298 unknown cells remain open under OD-001\u2013OD-022."
+      "status": "PENDING_INDEPENDENT_SEMANTIC_AUDIT",
+      "note": "All 383 functions were source-reviewed; current evidence audit: 0 unsupported approved classifications, but 265 applicability cells remain pending and 298 unknown cells remain open under OD-001–OD-022."
     },
     {
       "id": "T01B-LEGACY-600",
       "phase": "T01b",
       "scope": "review all 600 old declarations, content, mappings, and classification",
-      "status": "BLOCKED_ON_T01A_CLOSURE"
+      "status": "READY_AFTER_T01A_AUDIT"
     },
     {
       "id": "T01B-AUTHORED-374",
       "phase": "T01b",
       "scope": "inventory and preserve authored runtime-audit scenarios; map them in coverage matrix",
-      "status": "BLOCKED_ON_T01A_CLOSURE"
+      "status": "READY_AFTER_T01A_AUDIT"
     },
     {
       "id": "T01B-COVERAGE-GAPS",
       "phase": "T01b",
       "scope": "produce precise coverage matrix and T01c-ready gap list without implementing T01c",
-      "status": "BLOCKED_ON_T01A_CLOSURE"
+      "status": "READY_AFTER_T01A_AUDIT"
     },
     {
       "id": "T01-IND-CLOSURE",

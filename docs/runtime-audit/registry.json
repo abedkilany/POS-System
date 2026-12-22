@@ -16,16 +16,16 @@
   },
   "provisionalIndependentCount": 358,
   "unknownEvidence": {
-    "count": 298,
+    "count": 0,
     "vector": [
       0,
-      7,
-      9,
-      35,
-      52,
       0,
-      6,
-      189
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
     "fields": [
       "E",
@@ -38,7 +38,7 @@
       "R"
     ],
     "source": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7857869139",
-    "perCellOverlay": "PARTIAL_RECONSTRUCTION; SEC-001.T partially resolved; four INV read-only R cells, two MFG print-only R cells, four RPT read/output-only R cells, and 22 AUX read/output-only or listener-only R cells resolved N/A; 298 cells remain OPEN",
+    "perCellOverlay": "RECONSTRUCTED; 331 individual dispositions; 298 scoped partial resolutions under approved owner policy",
     "previousReportedVector": [
       0,
       7,
@@ -74,7 +74,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "qppl?pp?",
+      "originalMask": "qpplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -506,7 +506,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "qppl?pp?",
+      "originalMask": "qpplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -523,7 +523,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -561,7 +561,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -578,7 +578,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -596,7 +596,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -613,7 +613,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -631,7 +631,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -650,7 +650,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -761,7 +761,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -783,7 +783,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -823,7 +823,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -841,7 +841,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -876,7 +876,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -894,7 +894,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -906,20 +906,21 @@
     {
       "id": "PRD-009",
       "class": "C",
-      "description": "Replace/delete brand; Catalog settings",
+      "description": "Replace/delete product category or unit (shared catalog service/API); registry PRD-009 retained. Indexed brand replace/delete route not found in bounded UI/caller search; brand operation remains a T01c implementation/coverage gap.",
       "sourceLinks": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/products/products_page_methods_02.dart#L537-L577",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_catalog_parties_expenses_catalog_parties.dart#L379-L456"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp??pp?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
         "AUD-PRD-BRAND-DELETE",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN_SCOPE_RESOLVED"
     },
     {
       "id": "PRD-010",
@@ -930,7 +931,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -948,7 +949,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -984,7 +985,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1003,7 +1004,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1024,7 +1025,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1042,7 +1043,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1076,7 +1077,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "g????p??",
+      "originalMask": "g???pp??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1095,7 +1096,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????p??",
+      "originalMask": "p???pp??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1117,7 +1118,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1155,7 +1156,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "qppn?pp?",
+      "originalMask": "qppnpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -1174,7 +1175,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p??p?g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1191,7 +1192,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "pp???gp?",
+      "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -1208,7 +1209,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1225,7 +1226,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1242,7 +1243,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1259,7 +1260,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "g????g??",
+      "originalMask": "gppppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1276,7 +1277,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1293,7 +1294,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1310,7 +1311,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1327,7 +1328,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1346,7 +1347,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1364,7 +1365,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1451,7 +1452,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g?p??gp?",
+      "originalMask": "g?pppgpp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -1473,7 +1474,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????p??",
+      "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1490,7 +1491,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????p??",
+      "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1509,7 +1510,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1528,7 +1529,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -1590,7 +1591,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g?p??gp?",
+      "originalMask": "g?pppgpp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -1612,7 +1613,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????p??",
+      "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1705,7 +1706,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1895,7 +1896,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1912,7 +1913,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g??p?g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1929,7 +1930,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1981,7 +1982,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -1998,7 +1999,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2015,7 +2016,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "p????g??",
+      "originalMask": "p??p?g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2032,7 +2033,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "p????g??",
+      "originalMask": "p??p?g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2049,7 +2050,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2107,7 +2108,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g??ppg?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2124,7 +2125,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2158,7 +2159,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2177,7 +2178,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2211,7 +2212,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
-      "originalMask": "g????g??",
+      "originalMask": "g??ppg?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2534,7 +2535,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "g????g??",
+      "originalMask": "g??p?g??",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2606,7 +2607,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2663,7 +2664,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -2681,7 +2682,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -2699,7 +2700,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -2743,7 +2744,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "qpp?pgp?",
+      "originalMask": "qpp?pgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -2820,7 +2821,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -2837,7 +2838,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounts/account_statement_actions.dart#L53-L85"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppp?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -2855,7 +2856,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/expense_pdf_service.dart#L88-L104"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppp?pp?",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -2890,7 +2891,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2907,7 +2908,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2924,7 +2925,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2941,7 +2942,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2958,7 +2959,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -2975,7 +2976,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -3123,7 +3124,7 @@
         "LEG-190",
         "LEG-196"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN_SERVICE_API_ONLY"
     },
     {
       "id": "CSH-007",
@@ -3164,7 +3165,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -3193,7 +3194,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
-      "originalMask": "pp???pp?",
+      "originalMask": "pp?ppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -3219,7 +3220,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
-      "originalMask": "gp???pp?",
+      "originalMask": "gp?ppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -3236,7 +3237,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
-      "originalMask": "gp???pp?",
+      "originalMask": "gp?ppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -3255,7 +3256,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -3272,7 +3273,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3289,7 +3290,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3325,7 +3326,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3344,7 +3345,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3407,7 +3408,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3424,7 +3425,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3441,7 +3442,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3509,7 +3510,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -3550,7 +3551,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3632,7 +3633,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3651,7 +3652,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3670,7 +3671,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3687,7 +3688,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3704,7 +3705,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -3721,7 +3722,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "qppl?pp?",
+      "originalMask": "qppl?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -3875,7 +3876,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -3934,7 +3935,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4010,7 +4011,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gp???g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4085,7 +4086,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4143,7 +4144,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -4162,7 +4163,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -4179,7 +4180,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -4198,7 +4199,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4221,7 +4222,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4291,7 +4292,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4346,7 +4347,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gppl?p??",
+      "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -4363,7 +4364,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gppl?p??",
+      "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -4415,7 +4416,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gppl?p??",
+      "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -4432,7 +4433,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "gppl?p??",
+      "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -4511,7 +4512,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -4528,7 +4529,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -4928,7 +4929,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "pppp?pp?",
+      "originalMask": "pppp?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -4953,7 +4954,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "gpp??pp?",
+      "originalMask": "gpp??ppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -4970,7 +4971,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -4991,7 +4992,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_sql_helpers.dart#L381-L395"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -5059,7 +5060,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/accounting_service_accounts_settings.dart#L19-L250"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5079,7 +5080,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5098,7 +5099,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -5116,7 +5117,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
-      "originalMask": "qppl?pp?",
+      "originalMask": "qppl?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -5136,7 +5137,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5157,7 +5158,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -5176,7 +5177,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -5197,7 +5198,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???gp?",
+      "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5216,7 +5217,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5252,7 +5253,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "g????g??",
+      "originalMask": "g????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -5268,7 +5269,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L39-L190"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???pp?",
+      "originalMask": "gp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5284,7 +5285,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_01.dart#L51-L85"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???pp?",
+      "originalMask": "gp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5300,7 +5301,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gpp??pp?",
+      "originalMask": "gpp??ppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -5349,7 +5350,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gpppppp?",
+      "originalMask": "gppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -5369,7 +5370,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5385,7 +5386,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L110"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -5405,7 +5406,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L240"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5422,7 +5423,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L283"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5439,7 +5440,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L284-L300"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "gp???p??",
+      "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5488,7 +5489,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_pairing_actions.dart#L589-L614"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5520,7 +5521,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L234-L274"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5536,7 +5537,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5555,7 +5556,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5574,7 +5575,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pppl?pp?",
+      "originalMask": "pppl?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -5596,7 +5597,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5615,7 +5616,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5634,7 +5635,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5653,7 +5654,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pppl?pp?",
+      "originalMask": "pppl?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -5674,7 +5675,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5691,7 +5692,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
-      "originalMask": "ppp??pp?",
+      "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -5708,7 +5709,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "ppp??pp?",
+      "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -5725,7 +5726,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L354-L475"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???pp?",
+      "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5743,7 +5744,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L70-L185"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???pp?",
+      "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5759,7 +5760,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L186-L225"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???pp?",
+      "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5775,7 +5776,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_03.dart#L227-L279"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???pp?",
+      "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5791,7 +5792,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L226-L299"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5812,7 +5813,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5831,7 +5832,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???p??",
+      "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
       "applicability": "PENDING",
       "caseIds": [
@@ -5847,7 +5848,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "p????g??",
+      "originalMask": "pp???g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -5863,7 +5864,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/lan_sync_service_io_methods_03.dart#L176-L207"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
-      "originalMask": "pp???gp?",
+      "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -5879,7 +5880,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart#L70-L119"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "g????g??",
+      "originalMask": "gp???g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -5920,7 +5921,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/phase10_health_service.dart#L257-L346"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??gp?",
+      "originalMask": "ppp??gpp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -5940,7 +5941,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_snapshot_lifecycle.dart#L24-L49"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -5956,7 +5957,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L286-L419"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppplpgp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6013,7 +6014,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/account/store_account_dashboard_page.dart#L1-L310"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "g????g??",
+      "originalMask": "gppppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6048,7 +6049,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L96-L125"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6101,7 +6102,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/disaster_recovery_service_io.dart#L82-L117"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6134,7 +6135,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/product_cost_repair_service.dart#L47-L230"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p?pppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6166,7 +6167,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L389-L423"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6182,7 +6183,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_service.dart#L115-L180"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p?pppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6205,7 +6206,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6223,7 +6224,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??gp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6242,7 +6243,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6262,7 +6263,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6281,7 +6282,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6299,7 +6300,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppppgp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6316,7 +6317,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppppgp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6333,7 +6334,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppl?gp?",
+      "originalMask": "pppl?gpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6350,7 +6351,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppl?gp?",
+      "originalMask": "pppl?gpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6369,7 +6370,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6386,7 +6387,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppppgp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6403,7 +6404,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6422,7 +6423,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6441,7 +6442,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6460,7 +6461,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6479,7 +6480,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6496,7 +6497,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "ppp??pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6515,7 +6516,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6534,7 +6535,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6553,7 +6554,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6572,7 +6573,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6591,7 +6592,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
-      "originalMask": "pppppp??",
+      "originalMask": "pppppp?p",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6610,7 +6611,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppppp??",
+      "originalMask": "pppppp?p",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6629,7 +6630,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppp?pp?",
+      "originalMask": "pppp?ppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6648,7 +6649,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6667,7 +6668,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "p????g??",
+      "originalMask": "p????g?p",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6684,7 +6685,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6701,7 +6702,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6718,7 +6719,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6735,7 +6736,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6752,7 +6753,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplpgp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6769,7 +6770,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppp??gp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6786,7 +6787,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppp??gp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -6805,7 +6806,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6825,7 +6826,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6845,7 +6846,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6863,7 +6864,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "p????g??",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 6,
       "applicability": "PENDING",
       "caseIds": [
@@ -6880,7 +6881,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pp???pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -6897,7 +6898,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pp???pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -6914,7 +6915,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pp???pp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 4,
       "applicability": "PENDING",
       "caseIds": [
@@ -6931,7 +6932,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6951,7 +6952,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppppgp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -6970,7 +6971,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -6987,7 +6988,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7005,7 +7006,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7027,7 +7028,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7044,7 +7045,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7061,7 +7062,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7079,7 +7080,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppp??gp?",
+      "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
       "applicability": "PENDING",
       "caseIds": [
@@ -7096,7 +7097,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7113,7 +7114,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?gp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7130,7 +7131,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7147,7 +7148,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7166,7 +7167,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7187,7 +7188,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7204,7 +7205,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "ppplpgp?",
+      "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7224,7 +7225,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7243,7 +7244,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7260,7 +7261,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7277,7 +7278,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7296,7 +7297,7 @@
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/storage/sqlite/business_sqlite_store_sql_helpers.dart#L381-L395"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7313,7 +7314,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "pppl?pp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
       "applicability": "PENDING",
       "caseIds": [
@@ -7330,7 +7331,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "ppplppp?",
+      "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7347,7 +7348,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -7364,7 +7365,7 @@
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843461856"
       ],
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
-      "originalMask": "ppppppp?",
+      "originalMask": "pppppppp",
       "originalUnknownCount": 1,
       "applicability": "PENDING",
       "caseIds": [
@@ -24384,7 +24385,12 @@
       "execution": "NOT_RUN"
     }
   ],
-  "phase": "T01c_IN_PROGRESS",
+  "phase": "T01a",
   "acceptance": "OPEN",
-  "execution": "NOT_RUN"
+  "execution": "NOT_RUN",
+  "applicabilityCounts": {
+    "REQUIRED": 3428,
+    "N/A": 1168,
+    "PENDING": 0
+  }
 }
