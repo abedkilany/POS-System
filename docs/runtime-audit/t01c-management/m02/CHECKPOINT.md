@@ -16,7 +16,7 @@
 | --- | --- | ---: | ---: | ---: | --- |
 | W09 | Catalog master data | 98 | 98 | 0 | Written and reviewed; delivery remains NOT_RUN |
 | W10 | Prices and barcode | 134 | 117 | 17 | Active; incremental batches continue |
-| W11 | Stock and expiry | 86 | 63 | 23 | Active continuation |
+| W11 | Stock and expiry | 86 | 69 | 17 | Active continuation |
 | W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; 3 source-backed contract blockers remain for architect review |
 | W13 | Manufacturing and costing | 102 | 102 | 0 | Written and reviewed; execution NOT_RUN |
 | W14 | Store configuration and currencies | 75 | 0 | 75 | Launched |
