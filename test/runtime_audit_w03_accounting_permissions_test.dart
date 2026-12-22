@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/journal_entry.dart';
@@ -147,6 +149,20 @@ void main() {
       onPressed();
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'W03 confirmed replay journal');
+      await tester.enterText(find.byType(TextField).at(1), '24');
+      await tester.enterText(find.byType(TextField).at(2), '24');
+      await tester.tap(find.text(tr.text('post')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final entries = await SqliteMigrationManager.database!.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries WHERE description = 'W03 confirmed replay journal' AND status = 'posted' AND deleted_at = ''",
+      ).getSingle();
+      expect(entries.read<int>('n'), 1);
+      final lines = await SqliteMigrationManager.database!.customSelect(
+        "SELECT SUM(debit) AS debit, SUM(credit) AS credit FROM journal_lines jl JOIN journal_entries je ON je.id = jl.entry_id WHERE je.description = 'W03 confirmed replay journal' AND je.status = 'posted' AND je.deleted_at = ''",
+      ).getSingle();
+      expect((lines.data['debit'] as num).toDouble(), 24);
+      expect((lines.data['credit'] as num).toDouble(), 24);
     },
   );
 
@@ -178,6 +194,14 @@ void main() {
       onPressed();
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'W03 confirmed replay period');
+      await tester.tap(find.text(tr.text('create')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final periods = await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS n FROM accounting_periods WHERE name = ?',
+        variables: <Variable<Object>>[Variable<String>('W03 confirmed replay period')],
+      ).getSingle();
+      expect(periods.read<int>('n'), 1);
     },
   );
 }
