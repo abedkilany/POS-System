@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "74b16a2c35383d9afae8240b285d5af5cb0b3dcc",
+  "latestCommit": "d3eb362aa79a16aaa6de94e7380368970d80f835",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1652,6 +1652,28 @@
       "independentExpectedBehavior": "Parallel print requests return separate label documents reflecting different inputs.",
       "fixtureSetup": "Two in-memory products and concurrent BarcodeLabelPdfService.buildPdf calls with copy counts one and two.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-088",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "Deleting a nonexistent supplier-price ID leaves supplier B price at 4 and supplier A record intact until its explicit removal.",
+      "independentExpectedBehavior": "A failed/missing delete does not mutate unrelated supplier-price data.",
+      "fixtureSetup": "Two supplier prices exist for one product before a delete request targeting a nonexistent ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-089",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price update retains a history step and deleting one supplier does not delete another",
+      "assertionEvidence": "After deleting supplier A and initializing a fresh AppStore, supplier A remains absent while supplier B remains at 4.",
+      "independentExpectedBehavior": "A supplier-price deletion is durable across application store reinitialization and does not remove other suppliers.",
+      "fixtureSetup": "Two supplier prices for one product, deletion of one record, then a new AppStore initialization.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1766,14 +1788,6 @@
     {
       "functionId": "PRD-021",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-021",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-024",
