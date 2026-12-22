@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "1c7b618d6dc622e0b00dafdeacfaefc50937fa2f",
+  "latestCommit": "312a3f6e47281320ae3d3cfc8c9b0f69040bf50e",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1421,6 +1421,17 @@
       "independentExpectedBehavior": "A supplier price imported through catalog product editing is visible to commerce purchase comparison.",
       "fixtureSetup": "Same imported row queried through AppStore commerce supplierPriceComparisonForProduct.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-073",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "assertionEvidence": "The import file includes unknown-supplier, negative-cost and nonnumeric-cost rows; only the single valid supplier row appears in downstream comparison.",
+      "independentExpectedBehavior": "Invalid supplier references and costs that are negative or not numeric do not create supplier-price records.",
+      "fixtureSetup": "CSV import contains three invalid rows and one valid W10 supplier row for a new product.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1499,10 +1510,6 @@
     {
       "functionId": "PRD-024",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-025",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "PRD-025",
