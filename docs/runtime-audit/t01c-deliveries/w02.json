@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e06be83c87fbfb72b254bce1c08bb49035a7f06d",
+  "latestCommit": "f585169db6ba3852dd5a20d0dea5004659e0cd9c",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -563,7 +563,7 @@
     {
       "functionId": "PUR-002",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W02-011",
+      "caseId": "AUD-T01C-W02-014",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase management permission is enforced before draft persistence",
       "assertionEvidence": "A purchase-view-only session receives StateError on updatePurchaseDraft for a persisted draft.",
@@ -591,6 +591,105 @@
       "assertionEvidence": "An injected SQLite trigger aborts cancellation journal insert; status, reversal_applied, posted journal count and stock remain unchanged.",
       "independentExpectedBehavior": "A failed reversal must preserve the original two-unit receipt and original posted journal state.",
       "fixtureSetup": "Fresh SQLite-backed AppStore with received purchase; temp trigger aborts journal entry insertion during cancellation and is dropped in finally.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-015",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user gets StateError from deleteDraftPurchase on a valid persisted draft.",
+      "independentExpectedBehavior": "A view-only session cannot delete a purchase draft.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-016",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "deleting a received invoice is rejected without changing stock or row",
+      "assertionEvidence": "Attempting to delete a received purchase leaves status, deleted_at, version and stock unchanged.",
+      "independentExpectedBehavior": "Rejected draft deletion preserves a received invoice and its inventory effects.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-017",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user cannot cancel a received invoice; stock remains two units.",
+      "independentExpectedBehavior": "A session without purchase permissions cannot reverse a purchase receipt.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-018",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user cannot create a return against a valid received purchase.",
+      "independentExpectedBehavior": "Creating a purchase return requires purchase management authorization.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-019",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "A posted two-unit return is edited into a separate valid three-unit return document.",
+      "independentExpectedBehavior": "Valid posted return edit increments the version and retains a source linked return.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-020",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "Three returned units at unit cost 6 have subtotal 18.",
+      "independentExpectedBehavior": "Return subtotal is independently 3\u00d76=18.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-021",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user is denied a one-unit supplier settlement; no cash or payment row is created by this call.",
+      "independentExpectedBehavior": "Supplier payment settlement is unavailable without the supplier payment permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-022",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "After return edit, reload shows three return units and stock is two units against the original five.",
+      "independentExpectedBehavior": "Purchase return persistence and on-hand stock both reflect the edited three-unit return.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-023",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "Changing the return quantity updates both the return document and inventory from three to two available units.",
+      "independentExpectedBehavior": "Editing a supplier return changes the inventory projection consistently with the return record.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
       "relatedRiskIds": []
     }
   ],
@@ -633,10 +732,6 @@
     },
     {
       "functionId": "PUR-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-003",
       "axis": "retry_idempotency"
     },
     {
@@ -645,19 +740,11 @@
     },
     {
       "functionId": "PUR-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PUR-003",
       "axis": "restart"
     },
     {
       "functionId": "PUR-006",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-006",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-006",
@@ -677,10 +764,6 @@
     },
     {
       "functionId": "PUR-007",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-007",
       "axis": "restart"
     },
     {
@@ -689,27 +772,11 @@
     },
     {
       "functionId": "PUR-008",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-008",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-008",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "cross_module"
     },
     {
       "functionId": "PUR-008",
@@ -730,10 +797,6 @@
     {
       "functionId": "PUR-008",
       "axis": "sync"
-    },
-    {
-      "functionId": "PUR-009",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-009",
