@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2f7debb6fde4627587c7ee7d8783b045e32dcccb",
+  "latestCommit": "e06be83c87fbfb72b254bce1c08bb49035a7f06d",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -559,6 +559,39 @@
       "independentExpectedBehavior": "Rejected edit must leave purchase, payment and stock state unchanged.",
       "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-011",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A purchase-view-only session receives StateError on updatePurchaseDraft for a persisted draft.",
+      "independentExpectedBehavior": "A view-only user cannot alter a purchase draft.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; create draft as owner, then log in as view-only role and attempt update.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-012",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "deleting a received invoice is rejected without changing stock or row",
+      "assertionEvidence": "Attempting draft deletion on a received invoice throws StateError; status, deleted_at, version and two stock units are unchanged.",
+      "independentExpectedBehavior": "A received invoice cannot be deleted as a draft; rejection preserves its persisted state and inventory.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; receive a two-unit purchase and read purchase row before and after attempted deletion.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-013",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "failed purchase cancellation rolls back ledger and physical reversal",
+      "assertionEvidence": "An injected SQLite trigger aborts cancellation journal insert; status, reversal_applied, posted journal count and stock remain unchanged.",
+      "independentExpectedBehavior": "A failed reversal must preserve the original two-unit receipt and original posted journal state.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with received purchase; temp trigger aborts journal entry insertion during cancellation and is dropped in finally.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -580,10 +613,6 @@
     },
     {
       "functionId": "PUR-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-002",
       "axis": "retry_idempotency"
     },
     {
@@ -601,10 +630,6 @@
     {
       "functionId": "PUR-002",
       "axis": "sync"
-    },
-    {
-      "functionId": "PUR-003",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-003",
@@ -641,10 +666,6 @@
     {
       "functionId": "PUR-006",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-006",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "PUR-006",
