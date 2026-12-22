@@ -148,6 +148,24 @@ void main() {
         cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
         counterpartAccountId: 'acc_owner_capital', amount: 7,
         idempotencyKey: 'w04-denied'), throwsStateError);
+      await expectLater(denied.withdrawal(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 7,
+        idempotencyKey: 'w04-denied-withdrawal'), throwsStateError);
+      await expectLater(denied.expense(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 7,
+        idempotencyKey: 'w04-denied-expense'), throwsStateError);
+      final allowed = CashOperationService(db,
+        authorization: TestBusinessSessionContext());
+      await expectLater(allowed.deposit(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 0,
+        idempotencyKey: 'w04-invalid-zero'), throwsArgumentError);
+      await expectLater(allowed.expense(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 101,
+        idempotencyKey: 'w04-expense-unfunded'), throwsStateError);
       expect(await _balance(db), 100);
       final count = await db.customSelect('SELECT COUNT(*) AS n FROM cash_operations').getSingle();
       expect(count.read<int>('n'), 0);
@@ -318,6 +336,9 @@ void main() {
       final locationId = (await db.customSelect(
         "SELECT id FROM cash_locations WHERE code='W04-GUARD-DRAWER'").getSingle()).read<String>('id');
       final auth = TestBusinessSessionContext();
+      await expectLater(AccountingService.openCashDrawer(
+        authorization: TestBusinessSessionContext(permissions: <String>{}),
+        drawerNo: 'W04-GUARD', openingBalance: 50, cashLocationId: locationId), throwsStateError);
       await AccountingService.openCashDrawer(
         authorization: auth, drawerNo: 'W04-GUARD', openingBalance: 50,
         cashLocationId: locationId);
