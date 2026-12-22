@@ -11,3 +11,5 @@
 - No tests, analyzer, build, application or Actions were run. No application files or central records changed.
 - Isolated worktrees for queued W04–W08 are provisioned at their assignment branches; they remain queued until first-wave capacity is available.
 - Interim worker updates (not acceptance): W01 reported 6 candidate pairs, W02 7 candidate pairs, W03 reported initial cases across ACC-001/003/004/006/007/014/015. Each continues; no worker is accepted and all executions remain `NOT_RUN`.
+- Persistent worker checkpoints: W01 test commit `89cb8f1ab9e9ec216bcbf6f05fdff06192d34065` and delivery metadata commit `775171c`; 17 claims / 100 remaining. W03 test commit `567adb0` and metadata commit `f4df4ab`; 36 claims / 60 remaining. Both are partial, not accepted, and continue on their branches.
+- W02 interim report: 10 claims / 101 remaining; worker asked to push its current partial checkpoint before continuing. None of these counts indicates closure; all execution remains `NOT_RUN`.
