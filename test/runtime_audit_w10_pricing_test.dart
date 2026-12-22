@@ -348,7 +348,9 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-054 covers preview; AUD-T01C-W10-PRICE-055 empty selection;
-  // AUD-T01C-W10-PRICE-056 tier read-through; AUD-T01C-W10-PRICE-057 eight-field limit; AUD-T01C-W10-PRICE-061 SQLite read-through.
+  // AUD-T01C-W10-PRICE-056 tier read-through; AUD-T01C-W10-PRICE-057 eight-field limit;
+  // AUD-T01C-W10-PRICE-061 SQLite read-through; AUD-T01C-W10-PRICE-068 replay;
+  // AUD-T01C-W10-PRICE-069 reload persistence.
   testWidgets('price list preview requires a field and reads selected tier values',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -379,6 +381,40 @@ void main() {
     expect(find.textContaining('USD 7.00'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final firstPreview = find.text(tr.text('price_list'));
+    await tester.tap(firstPreview);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<CheckboxListTile>(
+      find.widgetWithText(CheckboxListTile, 'Name')).value, isTrue);
+    expect(tester.widget<CheckboxListTile>(
+      find.widgetWithText(CheckboxListTile, 'Wholesale')).value, isTrue);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W10 Price List'), findsOneWidget);
+    expect(find.textContaining('USD 7.00'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: reloaded)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final reloadedTr = AppLocalizations.of(
+      tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(reloadedTr.text('price_list')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Wholesale'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W10 Price List'), findsOneWidget);
+    expect(find.textContaining('USD 7.00'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-PRICE-058 covers price-list PDF artifact generation.
