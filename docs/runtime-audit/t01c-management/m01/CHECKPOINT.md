@@ -99,3 +99,4 @@
 - W01 checkpoint `081d984` (test `76d7743`): 103/117, 14 remaining. Added two named hold/restore cycles with one line per restore and unchanged stock, mapped to SAL-002 retry/idempotency.
 - Current first-wave partial totals: W01 103/117 (14 remaining), W02 99/111 (12 remaining); W04 is active in its first trace-and-test batch. W03 remains 96/96 structurally but 2 retry/idempotency claims are pending manager acceptance.
 - W02 checkpoint `f943cd2` (test `9872963`): 107/111, 4 remaining; case IDs unique. Added fresh-AppStore restart checks for purchase line add/edit/remove and workstation clear. Remaining: PUR001 retry, PUR011 restart, PUR014 calculation, PUR018 permission. Partial/unaccepted.
+- W04 first checkpoint `bb6996c` (test `7940a52`): 7/125 claims, 120 remaining. Cash & cheques service workflows started; partial/unaccepted.
