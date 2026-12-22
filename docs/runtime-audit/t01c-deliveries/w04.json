@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f297c179ce49316684affd44e946517f86662ea9",
+  "latestCommit": "05300eaf4b8abc94f0f5b0503bb696378a1ea404",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -641,6 +641,17 @@
     },
     {
       "functionId": "CSH-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent drawer open and close requests each commit one shift transition",
+      "assertionEvidence": "Exactly one of two concurrent opens succeeds, exactly one of two concurrent closes succeeds, and exactly one session row remains closed.",
+      "independentExpectedBehavior": "Concurrent requests must not create duplicate active sessions or commit the same close twice.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash location; launch two open operations concurrently, query the single open session, launch two close operations concurrently and query the single closed session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W04-CSH-001-CROSS_MODULE",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -692,6 +703,17 @@
       "assertionEvidence": "A second open attempt for the same location throws StateError; the database still has one open session.",
       "independentExpectedBehavior": "Repeating open on an already-open drawer must not create another active session.",
       "fixtureSetup": "Fresh SQLite with one cash location; open once, retry opening same location and count open sessions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent drawer open and close requests each commit one shift transition",
+      "assertionEvidence": "Exactly one of two concurrent opens succeeds, exactly one of two concurrent closes succeeds, and exactly one session row remains closed.",
+      "independentExpectedBehavior": "Concurrent requests must not create duplicate active sessions or commit the same close twice.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash location; launch two open operations concurrently, query the single open session, launch two close operations concurrently and query the single closed session.",
       "relatedRiskIds": []
     },
     {
@@ -885,10 +907,6 @@
   "remainingPairs": [
     {
       "functionId": "CSH-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "CSH-001",
       "axis": "reversal"
     },
     {
@@ -902,10 +920,6 @@
     {
       "functionId": "CSH-002",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "CSH-002",
-      "axis": "concurrency"
     },
     {
       "functionId": "CSH-002",
