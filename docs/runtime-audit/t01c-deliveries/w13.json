@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "6cdf8d476da5f4a19ff34afe404f527b530f6db7",
+  "latestCommit": "41b6f19fedefc6bfcb9b1eb6bcb01353c7f3a850",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1085,6 +1085,83 @@
       "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
       "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-014-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "recipe component add and remove persist aligned rows and retain one component",
+      "assertionEvidence": "Drives component-row addition and removal through the actual manufacturing page; verifies a single component remains and persists with its paired quantity after save.",
+      "independentExpectedBehavior": "A recipe requires at least one component; removing a temporary row must also remove that row\u2019s product and quantity together.",
+      "fixtureSetup": "SQLite-backed AppStore with three stock products; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-015-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "recipe component add and remove persist aligned rows and retain one component",
+      "assertionEvidence": "Checks the only component delete control is disabled, then adds and removes a second component and verifies the first row persists unchanged.",
+      "independentExpectedBehavior": "Removing a component cannot remove the final recipe component and must not shift another component\u2019s quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with three stock products; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-014-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Mounts the real manufacturing page under an empty-permission session and verifies the access-denied view and no saved recipe.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access the component-add workflow.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user session; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-015-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Mounts the real manufacturing page under an empty-permission session and verifies the access-denied view and no saved recipe.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access the component-remove workflow.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user session; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "order details read persisted recipe and costs without changing stock postings",
+      "assertionEvidence": "Asserts order and linked BOM names, warehouses, component details and quantity are rendered; compares both stock balances and the order movement count before and after opening details.",
+      "independentExpectedBehavior": "Opening details reads persisted order/BOM information and cannot create, reverse, or change operational stock movements.",
+      "fixtureSetup": "SQLite-backed AppStore with a completed order and linked recipe, rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-013-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "order details read persisted recipe and costs without changing stock postings",
+      "assertionEvidence": "Checks linked recipe component name and its independently scaled per-order quantity alongside the output and warehouse names.",
+      "independentExpectedBehavior": "Manufacturing details resolve the order\u2019s saved recipe and expose component requirements scaled from recipe inputs to the actual order quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with a completed order and linked recipe, rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-013-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Verifies an empty-permission session receives the access-denied screen, so no order detail action is reachable.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot open manufacturing order details.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user; rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1215,34 +1292,6 @@
     {
       "functionId": "MFG-013",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "MFG-013",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "MFG-014",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-014",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "MFG-015",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-015",
-      "axis": "permissions"
     },
     {
       "functionId": "AUX-073",
