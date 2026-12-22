@@ -1304,6 +1304,71 @@ void main() {
   );
 
   test(
+    'foundation initialization recovers after an aborted default account seed',
+    () async {
+      final interrupted = VentioDriftDatabase(NativeDatabase.memory());
+      await interrupted.customStatement('''
+        CREATE TABLE accounts (
+          id TEXT PRIMARY KEY NOT NULL,
+          code TEXT NOT NULL,
+          name TEXT NOT NULL,
+          type TEXT NOT NULL,
+          subtype TEXT NOT NULL DEFAULT '',
+          parent_id TEXT NOT NULL DEFAULT '',
+          normal_balance TEXT NOT NULL,
+          currency TEXT NOT NULL DEFAULT 'USD',
+          is_system INTEGER NOT NULL DEFAULT 0,
+          is_postable INTEGER NOT NULL DEFAULT 1,
+          is_active INTEGER NOT NULL DEFAULT 1,
+          description TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL,
+          deleted_at TEXT NOT NULL DEFAULT '',
+          device_id TEXT NOT NULL DEFAULT '',
+          sync_status TEXT NOT NULL DEFAULT '',
+          store_id TEXT NOT NULL DEFAULT '',
+          branch_id TEXT NOT NULL DEFAULT '',
+          version INTEGER NOT NULL DEFAULT 1
+        )
+      ''');
+      await interrupted.customStatement('''
+        CREATE TRIGGER w03_abort_account_seed
+        BEFORE INSERT ON accounts
+        WHEN NEW.id = 'acc_assets'
+        BEGIN
+          SELECT RAISE(ABORT, 'W03 injected accounting seed failure');
+        END
+      ''');
+
+      await expectLater(
+        interrupted.initializeFoundation(),
+        throwsA(anything),
+      );
+      expect(
+        await _count(interrupted, 'accounts'),
+        0,
+        reason: 'The first rejected seed row must not be partially written.',
+      );
+      expect(await _count(interrupted, 'accounting_settings'), 0);
+      expect(await _count(interrupted, 'payment_accounts'), 0);
+
+      await interrupted.customStatement('DROP TRIGGER w03_abort_account_seed');
+      await interrupted.initializeFoundation();
+      final seededAccount = await interrupted.customSelect(
+        "SELECT id, name FROM accounts WHERE id = 'acc_assets'",
+      ).getSingle();
+      expect(seededAccount.data['id'], 'acc_assets');
+      expect(seededAccount.data['name'], 'الأصول');
+      expect(
+        await _count(interrupted, 'accounting_settings'),
+        greaterThan(0),
+      );
+      expect(await _count(interrupted, 'payment_accounts'), greaterThan(0));
+      await interrupted.close();
+    },
+  );
+
+  test(
     'foundation migration restores designated Arabic labels on legacy accounting defaults',
     () async {
       await database.customUpdate(
