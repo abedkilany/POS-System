@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cfdcecf0a0b675c7722a99f7ca7f423dc97b89fc",
+  "latestCommit": "21bdf6e79112d5c0402ecd8b56d9811ad9f5bb3f",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -640,6 +640,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "ACC-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-011-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque status survives closing and reopening the SQLite database",
+      "assertionEvidence": "After closing and reopening the file-backed SQLite database, the cheque remains present with party cust-restart, amount 31.40 and pending status.",
+      "independentExpectedBehavior": "A created cheque must remain durably available after the database is reopened.",
+      "fixtureSetup": "Create a temporary file-backed SQLite database, initialize the foundation, insert one cheque through AccountingService, close, reopen and query the record.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "ACC-012",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
@@ -1146,10 +1157,6 @@
     {
       "functionId": "ACC-011",
       "axis": "reversal"
-    },
-    {
-      "functionId": "ACC-011",
-      "axis": "restart"
     },
     {
       "functionId": "ACC-011",
