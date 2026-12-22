@@ -1266,4 +1266,146 @@ void main() {
       expect(metricRows, hasLength(1));
     },
   );
+
+  test(
+    'AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      final state = await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      final income = await AccountingService.incomeStatementReport(
+        from: fixture.sale.date.subtract(const Duration(days: 1)),
+        to: fixture.sale.date.add(const Duration(days: 1)),
+      );
+      // The two line quantities cost $8 total; sales of $20 leave $12 margin.
+      expect(state.todaySalesTotal, 20);
+      expect(state.todayProfitTotal, 12);
+      expect(income.netProfit, 12);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX079-PHYSICAL dashboard cache contains SQLite-backed totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      final cache = await dashboard.loadCachedSummary(
+        storeId: fixture.store.runtime.identity.storeId,
+      );
+      expect(cache, isNotNull);
+      expect(cache!.summary['todaySalesTotal'], 20);
+      expect(cache.summary['todayProfitTotal'], 12);
+      expect(cache.summary['todayInvoiceCount'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX079-RESTART dashboard startup loader restores cached totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const firstService = DashboardSnapshotService();
+      await firstService.buildState(fixture.store, now: fixture.sale.date);
+      final secondService = DashboardSnapshotService();
+      final restored = await secondService.loadCachedSummary(
+        storeId: fixture.store.runtime.identity.storeId,
+      );
+      expect(restored, isNotNull);
+      expect(restored!.summary['todaySalesTotal'], 20);
+      expect(restored.summary['todayProfitTotal'], 12);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-CROSS embedded report totals reconcile sales and purchasing',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      final summary = await BusinessSqliteStore.buildReportsSummary(
+        fixture.database,
+        reference: fixture.sale.date,
+      );
+      final income = await AccountingService.incomeStatementReport(
+        from: fixture.sale.date.subtract(const Duration(days: 1)),
+        to: fixture.sale.date.add(const Duration(days: 1)),
+      );
+      expect(summary['todaySales'], 20);
+      expect(summary['monthPurchases'], 20);
+      expect(income.netProfit, 12);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-PHYSICAL report totals persist in daily metrics',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      await BusinessSqliteStore.buildReportsSummary(
+        fixture.database,
+        reference: fixture.sale.date,
+      );
+      final row = await fixture.database.customSelect(
+        '''SELECT sales_total, sales_profit, sales_count, purchases_total
+           FROM daily_metrics WHERE metric_date = ?''',
+        variables: <Variable<Object>>[
+          Variable<String>(fixture.sale.date.toIso8601String().substring(0, 10)),
+        ],
+      ).getSingle();
+      expect(row.data['sales_total'], 20);
+      expect(row.data['sales_profit'], 12);
+      expect(row.data['sales_count'], 1);
+      expect(row.data['purchases_total'], 20);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-RETRY rebuilding a populated summary does not add totals twice',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      final first = await BusinessSqliteStore.buildReportsSummary(
+        fixture.database,
+        reference: fixture.sale.date,
+      );
+      final second = await BusinessSqliteStore.buildReportsSummary(
+        fixture.database,
+        reference: fixture.sale.date,
+      );
+      expect(first['todaySales'], 20);
+      expect(second['todaySales'], 20);
+      expect(first['monthPurchases'], 20);
+      expect(second['monthPurchases'], 20);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-ATOMIC failed cold rebuild restores previous persisted metrics',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      await BusinessSqliteStore.refreshDailyMetrics(fixture.database);
+      final before = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, purchases_total FROM daily_metrics ORDER BY metric_date',
+      ).get();
+      await fixture.database.customStatement('''
+        CREATE TRIGGER w07_fail_embedded_metrics
+        BEFORE INSERT ON daily_metrics
+        BEGIN SELECT RAISE(ABORT, 'w07 injected embedded report failure'); END
+      ''');
+      await expectLater(
+        BusinessSqliteStore.refreshDailyMetrics(fixture.database),
+        throwsA(isA<Object>()),
+      );
+      final after = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, purchases_total FROM daily_metrics ORDER BY metric_date',
+      ).get();
+      expect(after, hasLength(before.length));
+      expect(after.single.data['metric_date'], before.single.data['metric_date']);
+      expect(after.single.data['sales_total'], before.single.data['sales_total']);
+      expect(after.single.data['purchases_total'], before.single.data['purchases_total']);
+    },
+  );
 }
