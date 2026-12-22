@@ -1040,18 +1040,6 @@
     },
     {
       "functionId": "SAL-013",
-      "axis": "calculation",
-      "caseId": "AUD-T01C-W01-SAL-013-0025-CALCULATION",
-      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
-      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
-      "assertionEvidence": "The expanded persisted invoice details show a $30 invoice and the $10 line amount.",
-      "independentExpectedBehavior": "Three units \u00d7 $10 produce a $30 invoice.",
-      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
-      "relatedRiskIds": [],
-      "execution": "NOT_RUN"
-    },
-    {
-      "functionId": "SAL-013",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W01-SAL-013-0025-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
@@ -1075,18 +1063,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "functionId": "SAL-020",
-      "axis": "calculation",
-      "caseId": "AUD-T01C-W01-SAL-020-0025-CALCULATION",
-      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
-      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
-      "assertionEvidence": "The return credit-note details display the one-unit $10 return amount.",
-      "independentExpectedBehavior": "One returned unit \u00d7 $10 produces a $10 credit note.",
-      "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
-      "relatedRiskIds": [],
-      "execution": "NOT_RUN"
-    },
-    {
       "functionId": "SAL-001",
       "axis": "restart",
       "caseId": "AUD-T01C-W01-SAL-001-0028-RESTART",
@@ -1100,36 +1076,12 @@
     },
     {
       "functionId": "SAL-002",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W01-SAL-002-0031-CROSS_MODULE",
-      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
-      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
-      "assertionEvidence": "A quick-selected catalog product is held by the sales route, persisted, then restored into the same catalog product line after SQLite reopen.",
-      "independentExpectedBehavior": "The held draft retains its catalog product identity across the sales/catalog boundary.",
-      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
-      "relatedRiskIds": [],
-      "execution": "NOT_RUN"
-    },
-    {
-      "functionId": "SAL-002",
       "axis": "restart",
       "caseId": "AUD-T01C-W01-SAL-002-0031-RESTART",
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
       "assertionEvidence": "The held-cart label and count are loaded after the database is shut down and reopened.",
       "independentExpectedBehavior": "A held cart saved before shutdown remains available after application database startup.",
-      "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
-      "relatedRiskIds": [],
-      "execution": "NOT_RUN"
-    },
-    {
-      "functionId": "SAL-003",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W01-SAL-003-0031-CROSS_MODULE",
-      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
-      "testDeclaration": "testWidgets('AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart'",
-      "assertionEvidence": "After database reopen, held-cart restore resolves the stored product through the current catalog and adds its code to the sale cart.",
-      "independentExpectedBehavior": "Restoring held product id resolves to the matching catalog item.",
       "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -1409,12 +1361,28 @@
       "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-019-0025-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
+      "assertionEvidence": "With an empty permission set, the invoice detail share action has null onPressed and cannot export the selected sale invoice.",
+      "independentExpectedBehavior": "A user without sales export permission cannot invoke invoice PDF sharing.",
+      "fixtureSetup": "A persisted sale is viewed in the invoice-history widget after applying a restricted session with no permissions.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
     {
       "functionId": "SAL-002",
       "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "cross_module"
     },
     {
       "functionId": "SAL-002",
@@ -1427,6 +1395,10 @@
     {
       "functionId": "SAL-002",
       "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "cross_module"
     },
     {
       "functionId": "SAL-003",
@@ -1447,6 +1419,10 @@
     {
       "functionId": "SAL-013",
       "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "calculation"
     },
     {
       "functionId": "SAL-013",
@@ -1531,10 +1507,6 @@
     {
       "functionId": "SAL-019",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-019",
-      "axis": "permissions"
     },
     {
       "functionId": "SAL-019",
@@ -1562,6 +1534,10 @@
     },
     {
       "functionId": "SAL-020",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SAL-020",
       "axis": "physical_reads_writes"
     },
     {
@@ -1572,8 +1548,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 78,
-  "remainingPairCount": 39,
+  "writtenPairCount": 75,
+  "remainingPairCount": 42,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
