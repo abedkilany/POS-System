@@ -1635,6 +1635,116 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W07-RPT010-BOUNDARY cash movement report is empty without movements',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.cashBankMovementReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT011-BOUNDARY drawer variance report is empty without closed sessions',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.listCashDrawerVarianceReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT012-BOUNDARY transfer audit report is empty without transfers',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.listCashTransferAuditReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT015-BOUNDARY manufacturing waste report is empty without waste',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.manufacturingWasteReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT022-BOUNDARY open drawer report is empty without open sessions',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.listOpenCashDrawersReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT023-BOUNDARY chart rejects an account with an empty code',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      await expectLater(
+        AccountingService.createAccount(
+          code: '  ',
+          name: 'W07 invalid chart code',
+          type: 'expense',
+          normalBalance: 'debit',
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        await database.customSelect(
+          "SELECT COUNT(*) AS n FROM accounts WHERE name = 'W07 invalid chart code'",
+        ).getSingle().then((row) => row.data['n']),
+        0,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT023-CROSS used chart account cannot be removed from its journal',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final expense = await AccountingService.createAccount(
+        code: 'W079930',
+        name: 'W07 journal-linked chart expense',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      final revenue = await AccountingService.createAccount(
+        code: 'W079931',
+        name: 'W07 chart counter revenue',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2026, 6, 1),
+          referenceType: 'w07_chart_use',
+          referenceId: 'w07-chart-used',
+          referenceNo: 'W07-CHART-USE',
+          description: 'Chart account use fixture',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(accountId: expense.id, debit: 10, credit: 0),
+            JournalLineDraft(accountId: revenue.id, debit: 0, credit: 10),
+          ],
+        ),
+      );
+      await expectLater(
+        AccountingService.deleteAccount(expense.id),
+        throwsA(isA<StateError>()),
+      );
+      final persisted = await database.customSelect(
+        'SELECT deleted_at FROM accounts WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expense.id)],
+      ).getSingle();
+      expect(persisted.data['deleted_at'], '');
+    },
+  );
+
+  test(
     'AUD-T01C-W07-ACC017-RESTART fixed asset record survives SQLite reopen',
     () async {
       final directory = await Directory.systemTemp.createTemp('w07-asset-restart-');
