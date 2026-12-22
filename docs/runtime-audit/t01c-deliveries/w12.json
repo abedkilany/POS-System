@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "762d443",
+  "latestCommit": "18c7d6d",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -491,6 +491,61 @@
     }
   ],
   "claims": [
+    {
+      "functionId": "AUX-072",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-AUX072-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that simultaneous backfill calls preserve one adjustment and the independently derived warehouse quantity.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry`, simultaneous backfill calls preserve one adjustment and the independently derived warehouse quantity.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-AUX072-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
+      "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that an injected adjustment-table failure rolls back the warehouse row and leaves the marker unset.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried`, an injected adjustment-table failure rolls back the warehouse row and leaves the marker unset.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-AUX072-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker",
+      "assertionEvidence": "The test `AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker` asserts that without the retired stock column, backfill records a done marker and creates no inventory rows.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker`, without the retired stock column, backfill records a done marker and creates no inventory rows.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-AUX072-RESTART",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that after reopening the file-backed SQLite database, the nine-unit warehouse balance and single adjustment remain.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry`, after reopening the file-backed SQLite database, the nine-unit warehouse balance and single adjustment remain.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-AUX072-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
+      "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that concurrent and subsequent retries leave one migration adjustment and one reconciliation row.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried`, concurrent and subsequent retries leave one migration adjustment and one reconciliation row.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": []
+    },
     {
       "functionId": "INV-012",
       "axis": "failure_atomicity",
@@ -1323,26 +1378,6 @@
     {
       "functionId": "AUX-064",
       "axis": "sync"
-    },
-    {
-      "functionId": "AUX-072",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-072",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-072",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-072",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-072",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "AUX-072",
