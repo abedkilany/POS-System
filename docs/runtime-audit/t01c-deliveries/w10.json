@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d293021e5d78a756b0f1c0356c90debc85c2a9a0",
+  "latestCommit": "31c1e3390960b52e1552b3c05a2b5857fb790953",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1608,6 +1608,17 @@
       "independentExpectedBehavior": "Users without product management permission cannot access supplier-price CSV import through product editing.",
       "fixtureSetup": "Existing product in ProductsPage under a session with an empty permission set.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-086",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price history action is unavailable without product view permission",
+      "assertionEvidence": "After a valid price change and a no-permissions session, ProductsPage exposes no Price history action.",
+      "independentExpectedBehavior": "Users without product view permission cannot inspect product price history.",
+      "fixtureSetup": "SQLite product with recorded price history and a session with an empty permission set.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1724,10 +1735,6 @@
       "axis": "sync"
     },
     {
-      "functionId": "PRD-018",
-      "axis": "permissions"
-    },
-    {
       "functionId": "PRD-019",
       "axis": "permissions"
     },
@@ -1770,6 +1777,11 @@
       "status": "UNVERIFIED",
       "functionId": "PRD-022",
       "description": "purchasePriceHistoryForProduct appears to return supplier costs without an explicit view-permission guard; authored permission test expects denial and was not run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-018",
+      "description": "Product price history reads and the ProductsPage history action appear to lack an explicit products-view permission check; authored no-permission test expects the action to be unavailable and was not run."
     }
   ],
   "status": "PARTIAL",
