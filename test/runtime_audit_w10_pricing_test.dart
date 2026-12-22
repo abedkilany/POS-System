@@ -975,4 +975,43 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('W10 Quick Product'), findsWidgets);
   });
+
+  // AUD-T01C-W10-PRICE-080 covers recovery when quick-grid storage is malformed.
+  testWidgets('quick product assignment recovers from malformed saved grid data',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await LocalDatabaseService.setString(
+      'sale_quick_product_pages_v1', '{malformed json');
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final nameField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText?.startsWith(tr.text('product_name')) == true);
+    await tester.ensureVisible(nameField);
+    await tester.enterText(nameField, 'W10 Recovered Quick Product');
+    await tester.tap(find.text(tr.text('generate_barcode')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final quickToggle = find.widgetWithText(
+      SwitchListTile, tr.text('add_to_quick_products'));
+    await tester.ensureVisible(quickToggle);
+    await tester.tap(quickToggle);
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final product = store.catalog.products
+        .singleWhere((item) => item.name == 'W10 Recovered Quick Product');
+    final recovered = jsonDecode(LocalDatabaseService.getString(
+      'sale_quick_product_pages_v1')!) as List<dynamic>;
+    final slots = (recovered.single as Map<String, dynamic>)['slots'] as List<dynamic>;
+    expect((slots.first as Map<String, dynamic>)['productId'], product.id);
+    expect(slots.where((slot) =>
+        (slot as Map<String, dynamic>)['productId'] == product.id), hasLength(1));
+  });
 }
