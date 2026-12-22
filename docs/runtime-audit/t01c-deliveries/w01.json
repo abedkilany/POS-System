@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8ee6aaf4949b5670bb4540bc1f1d4052851dfa13",
+  "latestCommit": "78b9bd7b7a1d5e72a801e722eb2cef04e80d58b0",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1733,16 +1733,24 @@
       "fixtureSetup": "Fresh SQLite AppStore; Coffee is marked inactive while a persisted quick-grid slot still references its product ID, then SalesPage is mounted.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W01-SAL-002-0054-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0054 failed held-cart save preserves active draft'",
+      "assertionEvidence": "An injected local_key_values insert abort is expected to leave the one-unit active cart intact, held-cart storage `[]`, and stock 10.",
+      "independentExpectedBehavior": "If holding fails to persist, the original active draft must remain available and no partial held cart may be committed.",
+      "fixtureSetup": "Fresh SQLite AppStore with a one-unit active draft and empty held-cart key; a SQLite BEFORE INSERT trigger injects the persistence failure during the actual hold UI action.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
     {
       "functionId": "SAL-002",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SAL-002",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SAL-003",
@@ -1788,8 +1796,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 105,
-  "remainingPairCount": 12,
+  "writtenPairCount": 106,
+  "remainingPairCount": 11,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
