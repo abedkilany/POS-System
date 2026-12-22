@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f15d40270fd397fa30672adbeae5c55224843507",
+  "latestCommit": "d341195f08e13bed1025482d6fdf91474547b9d0",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1509,6 +1509,17 @@
       "independentExpectedBehavior": "A rejected product-price write leaves durable price and history data exactly as it was before the attempt.",
       "fixtureSetup": "SQLite AppStore product with a valid base-price tier and recorded history followed by invalid writes.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-078",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "overflowing bulk price adjustment leaves all targeted prices unchanged",
+      "assertionEvidence": "A finite but overflowing increase is rejected, after which both retail and wholesale prices plus price history match their pre-call values in memory and SQLite.",
+      "independentExpectedBehavior": "A failed bulk adjustment does not partially update targeted price tiers or history.",
+      "fixtureSetup": "SQLite product with retail 1000 USD and wholesale 700 USD before a maximum finite percentage increase.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1519,10 +1530,6 @@
     {
       "functionId": "PRD-014",
       "axis": "sync"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "PRD-015",
