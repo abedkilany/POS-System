@@ -187,4 +187,66 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'repeated manual-journal click opens only one post request dialog',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+      await tester.pumpWidget(_wrap(AccountingPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      );
+      await tester.tap(find.text('Financial reports'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Accounting administration').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final button = find.ancestor(
+        of: find.text(tr.text('manual_journal')),
+        matching: find.byType(FilledButton),
+      );
+      final onPressed = tester.widget<FilledButton>(button).onPressed;
+      expect(onPressed, isNotNull);
+      onPressed!();
+      onPressed();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(AlertDialog), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'repeated period-create click opens only one create request dialog',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+      await tester.pumpWidget(_wrap(AccountingPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      );
+      await tester.tap(find.text('Financial reports'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Accounting administration').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final button = find.ancestor(
+        of: find.text(tr.text('create_period')),
+        matching: find.byType(FilledButton),
+      );
+      final onPressed = tester.widget<FilledButton>(button).onPressed;
+      expect(onPressed, isNotNull);
+      onPressed!();
+      onPressed();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(AlertDialog), findsOneWidget);
+    },
+  );
 }

@@ -551,34 +551,6 @@ void main() {
   );
 
   test(
-    'replaying a manual journal request creates distinct posted entries',
-    () async {
-      const draft = <JournalLineDraft>[
-        JournalLineDraft(accountId: 'acc_rent_expense', debit: 33, credit: 0),
-        JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 33),
-      ];
-      await AccountingService.createManualJournalEntry(
-        entryDate: DateTime.utc(2037, 5, 7),
-        description: 'W03 repeated manual journal request',
-        lines: draft,
-      );
-      await AccountingService.createManualJournalEntry(
-        entryDate: DateTime.utc(2037, 5, 7),
-        description: 'W03 repeated manual journal request',
-        lines: draft,
-      );
-      final rows = await database.customSelect(
-        "SELECT id FROM journal_entries "
-        "WHERE reference_type = 'manual_journal' "
-        "AND description = 'W03 repeated manual journal request' "
-        "AND status = 'posted' AND deleted_at = ''",
-      ).get();
-      expect(rows, hasLength(2));
-      expect(rows[0].data['id'], isNot(rows[1].data['id']));
-    },
-  );
-
-  test(
     'manual journal reversal posts exact opposite sides once when retried',
     () async {
       await AccountingService.createManualJournalEntry(
@@ -965,28 +937,6 @@ void main() {
         DateTime.parse(periods.last.data['end_date'].toString()).toUtc(),
         DateTime.utc(2037, 9, 30),
       );
-    },
-  );
-
-  test(
-    'replaying an accounting period request creates distinct open periods',
-    () async {
-      await AccountingService.createAccountingPeriod(
-        name: 'W03 repeated period request',
-        startDate: DateTime.utc(2038, 1, 1),
-        endDate: DateTime.utc(2038, 12, 31),
-      );
-      await AccountingService.createAccountingPeriod(
-        name: 'W03 repeated period request',
-        startDate: DateTime.utc(2038, 1, 1),
-        endDate: DateTime.utc(2038, 12, 31),
-      );
-      final rows = await database.customSelect(
-        "SELECT id FROM accounting_periods "
-        "WHERE name = 'W03 repeated period request' AND status = 'open'",
-      ).get();
-      expect(rows, hasLength(2));
-      expect(rows[0].data['id'], isNot(rows[1].data['id']));
     },
   );
 
