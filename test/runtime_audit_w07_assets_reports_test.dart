@@ -1153,4 +1153,117 @@ void main() {
     'AUD-T01C-W07-RPT019-PERM accounting report printing is gated by accounting view permission',
     _w07ExpectAccountingPageAccessDenied,
   );
+
+  test(
+    'AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final store = await support.readyPhase5SqliteStore();
+      const dashboard = DashboardSnapshotService();
+      final state = await dashboard.buildState(
+        store,
+        now: DateTime.utc(2026, 6, 30, 12),
+      );
+      expect(state.todaySalesTotal, 0);
+      expect(state.todayProfitTotal, 0);
+      expect(state.todayInvoiceCount, 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      final state = await dashboard.buildState(
+        fixture.store,
+        now: fixture.sale.date,
+      );
+      // Two units at $10 generate $20 sales; their $4 unit costs leave $12.
+      expect(state.todaySalesTotal, 20);
+      expect(state.todayProfitTotal, 12);
+      expect(state.todayInvoiceCount, 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX079-CONCURRENT overlapping dashboard builds share one stable total',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      final states = await Future.wait([
+        dashboard.buildState(fixture.store, now: fixture.sale.date),
+        dashboard.buildState(fixture.store, now: fixture.sale.date),
+        dashboard.buildState(fixture.store, now: fixture.sale.date),
+      ]);
+      expect(states, hasLength(3));
+      expect(states.map((state) => state.todaySalesTotal), <double>[20, 20, 20]);
+      expect(states.map((state) => state.todayProfitTotal), <double>[12, 12, 12]);
+      final cache = await dashboard.loadCachedSummary(
+        storeId: fixture.store.runtime.identity.storeId,
+      );
+      expect(cache?.summary['todayInvoiceCount'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-CALC persisted report summary reconciles purchase and sale totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      final summary = await BusinessSqliteStore.buildReportsSummary(
+        fixture.database,
+        reference: fixture.sale.date,
+      );
+      expect(summary['todaySales'], 20);
+      expect(summary['monthSales'], 20);
+      expect(summary['monthPurchases'], 20);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-EMPTY empty persisted report summary has no activity',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final summary = await BusinessSqliteStore.buildReportsSummary(
+        database,
+        reference: DateTime.utc(2026, 6, 30, 12),
+      );
+      expect(summary['todaySales'], 0);
+      expect(summary['monthSales'], 0);
+      expect(summary['monthPurchases'], 0);
+      expect(summary['totalExpenses'], 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX083-CONCURRENT concurrent cold summary rebuilds preserve totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      await fixture.database.customStatement('DELETE FROM daily_metrics');
+      final summaries = await Future.wait<Map<String, Object?>>(
+        <Future<Map<String, Object?>>>[
+          BusinessSqliteStore.buildReportsSummary(
+            fixture.database,
+            reference: fixture.sale.date,
+          ),
+          BusinessSqliteStore.buildReportsSummary(
+            fixture.database,
+            reference: fixture.sale.date,
+          ),
+        ],
+      );
+      expect(summaries, hasLength(2));
+      expect(summaries.map((row) => row['todaySales']), <Object?>[20, 20]);
+      expect(summaries.map((row) => row['monthPurchases']), <Object?>[20, 20]);
+      final metricRows = await fixture.database.customSelect(
+        'SELECT metric_date FROM daily_metrics',
+      ).get();
+      expect(metricRows, hasLength(1));
+    },
+  );
 }
