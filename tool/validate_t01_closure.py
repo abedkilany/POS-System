@@ -34,7 +34,19 @@ require(all(case["execution"] == "NOT_RUN" for case in cases), "unexpected execu
 require(len(authored) == 374 and len(review["authoredAuditScenarios"]["cases"]) == 374, "authored scenario census")
 require(review["riskCoverageCount"] == 67 and all(review["riskCoverage"].get(f"R{i:02d}") for i in range(1, 68)), "risk coverage index")
 require(len(review["coverageMatrix"]["rows"]) == 4596, "coverage matrix slot count")
+authored_source_only = {
+    case["caseId"] for case in review["authoredAuditScenarios"]["cases"]
+    if case.get("coverageClaimType") == "SOURCE_CONTRACT_ONLY"
+}
+require(len(authored_source_only) == review["authoredAuditScenarios"]["sourceContractOnlyCount"], "authored source-contract census")
+require(all(not authored_source_only.intersection(row["behavioralOrAuthoredCaseIds"]) for row in review["coverageMatrix"]["rows"]), "source contracts counted as behavioral coverage")
+required_gap_keys = {
+    (row["functionId"], row["axis"]) for row in review["coverageMatrix"]["rows"]
+    if row["applicability"] == "REQUIRED" and row["coverageStatus"] != "PLANNED_NOT_RUN"
+}
+require(len(gaps) == len(required_gap_keys), "T01c actionable gap coverage")
+require({(row["function_id"], row["axis"]) for row in gaps} == required_gap_keys, "T01c gap key mismatch")
 gaps = list(csv.DictReader((AUDIT / "T01C_GAPS.csv").open(encoding="utf-8")))
 require(len(gaps) == review["t01cGapList"]["gapCount"], "T01c gap export count")
 require(registry["phaseStatus"] == {"T01a": "CLOSED_STATIC", "T01b": "CLOSED_STATIC", "T01c": "READY_FOR_EXECUTION"}, "phase status")
-print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=374 risk_ids=67 t01c_gaps={len(gaps)} execution=NOT_RUN")
+print(f"T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=374 source_contract_only={len(authored_source_only)} risk_ids=67 t01c_gaps={len(gaps)} execution=NOT_RUN")
