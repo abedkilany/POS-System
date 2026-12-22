@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b4b4741f2f3e26a1cf037c4d94f68ac6a4c3093c",
+  "latestCommit": "0f79f79da098bc1e860d5250b051e4bdea75b1cf",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -1007,36 +1007,104 @@
       "independentExpectedBehavior": "A user denied report-view access cannot read the persisted operational summary through the Reports page.",
       "fixtureSetup": "Authenticated Phase 5 SQLite AppStore; remove reports.view and render localized ReportsPage.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-ACC017-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CONCURRENT competing identical asset codes commit only one acquisition",
+      "assertionEvidence": "Races two identical createFixedAsset workflows and requires one success; direct SQL confirms one asset and one acquisition journal.",
+      "independentExpectedBehavior": "Two concurrent acquisitions with the same active business code cannot create two assets or two journal postings.",
+      "fixtureSetup": "Fresh SQLite; one eligible detail asset account; two concurrent $50 creations with the same normalized fixed-asset code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-ACC017-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-RETRY repeated asset code cannot duplicate acquisition posting",
+      "assertionEvidence": "Runs the same create request twice; second fails unique-code constraint and persisted asset/journal counts remain one each.",
+      "independentExpectedBehavior": "A repeated create request keyed by the same active asset code cannot duplicate the acquisition or journal.",
+      "fixtureSetup": "Fresh SQLite; one eligible detail asset account; two sequential identical $50 requests for the same fixed-asset code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC017-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-RESTART fixed asset record survives SQLite reopen",
+      "assertionEvidence": "Persists a fixed asset in file-backed SQLite, closes/reopens the database, and reads the same ID, code, value and active status.",
+      "independentExpectedBehavior": "A committed fixed-asset record survives process/database restart with its key business fields intact.",
+      "fixtureSetup": "Temporary file-backed SQLite; $300 fixed asset, acquired 2026-01-01, twelve-month life; service rebound to reopened DB.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC019-NORMAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-NORMAL all-assets depreciation posts each eligible installment",
+      "assertionEvidence": "Runs the all-assets workflow through February for a $120/3-month asset; checks two periods, $40 installments and $80/$40 remaining book values.",
+      "independentExpectedBehavior": "Two elapsed months each depreciate $40, leaving $40 after February.",
+      "fixtureSetup": "Fresh in-memory SQLite; active asset acquired 2026-01-01 for $120 with three-month life.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC019-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-RESTART all-assets retry remains empty after SQLite reopen",
+      "assertionEvidence": "Runs all-assets depreciation for one period on file-backed SQLite, closes/reopens, reruns and verifies zero new postings and one row.",
+      "independentExpectedBehavior": "A committed period installment survives reopen and is not duplicated by the all-assets workflow.",
+      "fixtureSetup": "Temporary file-backed SQLite; $100 asset, two-month life, cutoff 2026-01-31; same database file reopened.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-ACC017-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-PERM fixed asset workflow is hidden without accounting permission",
+      "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+      "independentExpectedBehavior": "A user without accounting-view permission cannot access fixed-asset workflows under AccountingPage.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-ACC018-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-PERM per-asset depreciation is hidden without accounting permission",
+      "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+      "independentExpectedBehavior": "A user without accounting-view permission cannot access per-asset depreciation through the accounting UI.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-ACC019-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-PERM all-assets depreciation is hidden without accounting permission",
+      "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+      "independentExpectedBehavior": "A user without accounting-view permission cannot access all-assets depreciation through the accounting UI.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "ACC-017",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-017",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-017",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "ACC-017",
       "axis": "reversal"
     },
     {
       "functionId": "ACC-017",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-017",
       "axis": "sync"
-    },
-    {
-      "functionId": "ACC-018",
-      "axis": "permissions"
     },
     {
       "functionId": "ACC-018",
@@ -1048,19 +1116,7 @@
     },
     {
       "functionId": "ACC-019",
-      "axis": "normal"
-    },
-    {
-      "functionId": "ACC-019",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-019",
       "axis": "reversal"
-    },
-    {
-      "functionId": "ACC-019",
-      "axis": "restart"
     },
     {
       "functionId": "ACC-019",
