@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8f42cedb3c3b43bcd8ba15f39c5e9f3135d1bfdd",
+  "latestCommit": "b8f582458a39f5a012cd7ab102dfb9ae306122a5",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1565,6 +1565,30 @@
       "fixtureSetup": "Fresh SQLite AppStore; one product is added to draft cart, clear action is confirmed, then SQLite is closed and reopened before SalesPage mount.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-015-0045-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart'",
+      "assertionEvidence": "The quick-grid add produces a visible Coffee line before restart; after SQLite reopen there is no active draft, posted sale, or stock movement.",
+      "independentExpectedBehavior": "Unposted cart edits remain draft-only and do not create durable sale or inventory records across process restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is added and quantity incremented in SalesPage; SQLite is closed and reopened before the page remounts.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W01-SAL-016-0045-RESTART",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart'",
+      "assertionEvidence": "The quantity-change widget shows two units before restart; after SQLite reopen the draft line is absent and persisted stock remains at 10.",
+      "independentExpectedBehavior": "Unposted cart edits remain draft-only and do not create durable sale or inventory records across process restart.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is added and quantity incremented in SalesPage; SQLite is closed and reopened before the page remounts.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1617,16 +1641,8 @@
       "axis": "invalid_boundary"
     },
     {
-      "functionId": "SAL-015",
-      "axis": "restart"
-    },
-    {
       "functionId": "SAL-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-016",
-      "axis": "restart"
     },
     {
       "functionId": "SAL-017",
@@ -1676,8 +1692,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 91,
-  "remainingPairCount": 26,
+  "writtenPairCount": 93,
+  "remainingPairCount": 24,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
