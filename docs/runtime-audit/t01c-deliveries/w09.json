@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "9607c01e28f243ab44b3197ab89e18bfefc5709e",
+  "latestCommit": "4ddbda0397fa3b5371aedc46da910e110bc81dc2",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1189,6 +1189,222 @@
       "independentExpectedBehavior": "Concurrent deletion of separate category items leaves both requested tombstones and preserves an unrelated live category; the same invariant holds for units.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-024-PRD011-invalid-boundary",
+      "scenarioId": "AUD-T01C-W09-024",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "invalid unit rename does not change the saved unit",
+      "assertionEvidence": "A unit rename with both names blank is rejected and the SQLite row retains its previous name.",
+      "independentExpectedBehavior": "A unit rename with both names blank is rejected and the SQLite row retains its previous name.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-022-PRD012-retry-idempotency",
+      "scenarioId": "AUD-T01C-W09-022",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog deletions leave a live item",
+      "assertionEvidence": "Replaying deletion for an already deleted unit leaves the same single tombstone and does not remove the last active unit.",
+      "independentExpectedBehavior": "Replaying deletion for an already deleted unit leaves the same single tombstone and does not remove the last active unit.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W09-009-PRD009-normal",
+      "scenarioId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Valid category and unit replacements update linked product references and persist the deleted catalog rows.",
+      "independentExpectedBehavior": "Valid category and unit replacements update linked product references and persist the deleted catalog rows.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010-PRD009-permissions",
+      "scenarioId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "Without catalogManage, category and unit replacement attempts are denied and the catalog rows remain active.",
+      "independentExpectedBehavior": "Without catalogManage, category and unit replacement attempts are denied and the catalog rows remain active.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-009-PRD009-physical-reads-writes",
+      "scenarioId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "The replacement operation writes the product category/unit values and catalog deleted_at values to SQLite.",
+      "independentExpectedBehavior": "The replacement operation writes the product category/unit values and catalog deleted_at values to SQLite.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019-PRD009-restart",
+      "scenarioId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "A recreated AppStore reads the replacement references and deleted catalog item state.",
+      "independentExpectedBehavior": "A recreated AppStore reads the replacement references and deleted catalog item state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-009-PRD009-sync",
+      "scenarioId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Replacement deletion creates category/unit delete sync events and product update events.",
+      "independentExpectedBehavior": "Replacement deletion creates category/unit delete sync events and product update events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W09-018-PRD026-failure-atomicity",
+      "scenarioId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "A form submission with conversion 0 creates no product row; the valid input is saved only after correction.",
+      "independentExpectedBehavior": "A form submission with conversion 0 creates no product row; the valid input is saved only after correction.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-025-PRD026-permissions",
+      "scenarioId": "AUD-T01C-W09-025",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "product permission protects sale-unit edits",
+      "assertionEvidence": "A user without product permission cannot remove an existing sale unit; the SQLite sale-unit row remains.",
+      "independentExpectedBehavior": "A user without product permission cannot remove an existing sale unit; the SQLite sale-unit row remains.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-023-PRD026-retry-idempotency",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "Repeating sale-unit product saves and unit-price upserts leaves one sale-unit row and one unit-price row.",
+      "independentExpectedBehavior": "Repeating sale-unit product saves and unit-price upserts leaves one sale-unit row and one unit-price row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-023-PRD026-restart",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "After AppStore recreation, the created sale unit and its amount 72 price are restored before removal.",
+      "independentExpectedBehavior": "After AppStore recreation, the created sale unit and its amount 72 price are restored before removal.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-023-PRD026-sync",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "Creating a product with a sale unit records its product create sync event.",
+      "independentExpectedBehavior": "Creating a product with a sale unit records its product create sync event.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-026-PRD026-concurrency",
+      "scenarioId": "AUD-T01C-W09-026",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "concurrent sale-unit adds and removals stay isolated",
+      "assertionEvidence": "Concurrent creates of separate products preserve each product\u2019s distinct sale-unit identity and price.",
+      "independentExpectedBehavior": "Concurrent creates of separate products preserve each product\u2019s distinct sale-unit identity and price.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-025-PRD027-permissions",
+      "scenarioId": "AUD-T01C-W09-025",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "product permission protects sale-unit edits",
+      "assertionEvidence": "A user without product permission cannot remove an existing sale unit; the SQLite sale-unit row remains.",
+      "independentExpectedBehavior": "A user without product permission cannot remove an existing sale unit; the SQLite sale-unit row remains.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-023-PRD027-retry-idempotency",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "Repeated removal writes leave no product_sale_units rows for the product.",
+      "independentExpectedBehavior": "Repeated removal writes leave no product_sale_units rows for the product.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-023-PRD027-restart",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "After removal, a recreated AppStore reads no product sale-unit rows.",
+      "independentExpectedBehavior": "After removal, a recreated AppStore reads no product sale-unit rows.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-023-PRD027-sync",
+      "scenarioId": "AUD-T01C-W09-023",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit replay and removal survive store recreation",
+      "assertionEvidence": "Removing the sale unit records product update sync events.",
+      "independentExpectedBehavior": "Removing the sale unit records product update sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-026-PRD027-concurrency",
+      "scenarioId": "AUD-T01C-W09-026",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "concurrent sale-unit adds and removals stay isolated",
+      "assertionEvidence": "Concurrent removals from two different products leave no sale-unit rows for either product.",
+      "independentExpectedBehavior": "Concurrent removals from two different products leave no sale-unit rows for either product.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic product/catalog IDs, exact prices/quantities; permissions applied explicitly for denied behavior.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1234,32 +1450,7 @@
     },
     {
       "functionId": "PRD-009",
-      "axis": "normal",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
-      "axis": "permissions",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
-      "axis": "physical_reads_writes",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-009",
-      "axis": "sync",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1269,57 +1460,12 @@
     },
     {
       "functionId": "PRD-011",
-      "axis": "invalid_boundary",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-011",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-012",
-      "axis": "retry_idempotency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "permissions",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "retry_idempotency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "concurrency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "sync",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
       "functionId": "PRD-027",
       "axis": "invalid_boundary",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "permissions",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1329,27 +1475,7 @@
     },
     {
       "functionId": "PRD-027",
-      "axis": "retry_idempotency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "concurrency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "sync",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     }
   ],
