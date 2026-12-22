@@ -630,6 +630,30 @@ void main() {
     }
   });
 
+  // T01c claim cases: AUD-T01C-W09-027-PRD003-reversal (PRD-003.reversal)
+  test('AUD-T01C-W09-027 restoring a deleted product clears its tombstone',
+      () async {
+    final product = support.phase5Product(
+      id: 'w09-restored-product',
+      code: 'W09-RESTORED',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.deleteProduct(product.id);
+    expect(store.catalog.productById(product.id)!.isDeleted, isTrue);
+
+    await store.catalog.addOrUpdateProduct(
+      store.catalog.productById(product.id)!.copyWith(clearDeletedAt: true),
+    );
+
+    expect(store.catalog.productById(product.id)!.isDeleted, isFalse);
+    final row = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n, deleted_at FROM products WHERE id = 'w09-restored-product'",
+    ).getSingle();
+    expect((row.data['n'] as num).toInt(), 1);
+    expect(row.data['deleted_at'], '');
+  });
+
   // T01c claim cases: AUD-T01C-W09-021-PRD005-concurrency (PRD-005.concurrency), AUD-T01C-W09-021-PRD008-concurrency (PRD-008.concurrency), AUD-T01C-W09-021-PRD011-concurrency (PRD-011.concurrency)
   test('AUD-T01C-W09-021 concurrent catalog renames retain distinct values',
       () async {
