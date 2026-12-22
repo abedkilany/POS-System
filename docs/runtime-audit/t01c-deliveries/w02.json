@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7482402f4c996166631c1f8edbfc840c357a99da",
+  "latestCommit": "63afe7c3895ab7d23c14af44d384355d2fd9ad7c",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1476,7 +1476,7 @@
     {
       "functionId": "PUR-014",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W02-101",
+      "caseId": "AUD-T01C-W02-108",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
       "assertionEvidence": "Two sequential and two overlapping PDF builds return valid documents while purchase row and single item row counts remain unchanged.",
@@ -1487,7 +1487,7 @@
     {
       "functionId": "PUR-014",
       "axis": "cross_module",
-      "caseId": "AUD-T01C-W02-104",
+      "caseId": "AUD-T01C-W02-111",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
       "assertionEvidence": "PDF byte digests differ when only the supplied StoreProfile business name differs, showing profile content is included in the rendered document.",
@@ -1498,7 +1498,7 @@
     {
       "functionId": "PUR-014",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W02-101",
+      "caseId": "AUD-T01C-W02-109",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
       "assertionEvidence": "A repeated build for the same source returns a valid PDF and leaves the one purchase and one item row unchanged.",
@@ -1509,7 +1509,7 @@
     {
       "functionId": "PUR-014",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W02-101",
+      "caseId": "AUD-T01C-W02-110",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
       "assertionEvidence": "Two overlapping builds for one purchase both return valid PDF byte streams and do not change durable purchase/item row counts.",
@@ -1531,12 +1531,45 @@
     {
       "functionId": "PUR-019",
       "axis": "cross_module",
-      "caseId": "AUD-T01C-W02-104",
+      "caseId": "AUD-T01C-W02-112",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "duplicate purchase creates a separate editable draft",
       "assertionEvidence": "The saved duplicate has a new purchase number while copying source supplier, warehouse, product identity, quantity and independently equal subtotal.",
       "independentExpectedBehavior": "A duplicate template carries the original supplier, warehouse and catalog product context into a separate purchase draft.",
       "fixtureSetup": "SQLite-backed AppStore with source draft; duplicate through PurchasesPage, save, then inspect copied supplier, warehouse, product and amount fields.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-105",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "A purchases-view-only role sees the new purchase button disabled, so no line-add dialog can be opened.",
+      "independentExpectedBehavior": "Adding a purchase draft line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted source draft and logged-in purchase-view-only user; pump PurchasesPage and inspect new-purchase action state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-106",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The same view-only user sees no edit purchase action in source detail and no purchase line edit dialog.",
+      "independentExpectedBehavior": "Editing a purchase line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with persisted source draft and purchase-view-only role; open purchase detail and inspect edit controls and line editor state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-107",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The view-only user cannot open an editable purchase dialog and therefore has no line removal control.",
+      "independentExpectedBehavior": "Removing a purchase line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with persisted source draft and purchase-view-only role; open detail and inspect absent edit route and line delete controls.",
       "relatedRiskIds": []
     }
   ],
@@ -1555,23 +1588,11 @@
     },
     {
       "functionId": "PUR-015",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-015",
       "axis": "restart"
     },
     {
       "functionId": "PUR-016",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-016",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-017",
