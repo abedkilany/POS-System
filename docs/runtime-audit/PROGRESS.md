@@ -385,3 +385,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Added a second isolated case in `AUD-INV-WASTE-POST` that denies an unauthorized user and rejects zero quantity; it asserts stock stays at ten and no waste movement or journal is persisted.
 - Mapped the independent rejection assertions to INV-006 invalid-boundary, permissions, and failure-atomicity axes. Planned behavioral rows are now 982; actionable REQUIRED gaps are 2,446.
 - Both waste cases remain `NOT_RUN`; this batch used only static validation.
+
+## 2026-12-22 — Inventory waste reversal and replay protection
+
+- Added `AUD-INV-WASTE-REV` to reverse a two-unit, $12 waste event. It asserts restored stock, a linked +2 reversal movement, exact inverse debit/credit lines, and rejection of a second reversal with no additional mutation.
+- Linked behavioral assertions to INV-007 normal, calculation, physical read/write, cross-module, retry/idempotency, and reversal axes. Planned behavioral rows are now 994; actionable REQUIRED gaps are 2,440.
+- New reversal case remains `NOT_RUN`; structural validation only.

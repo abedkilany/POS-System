@@ -31076,7 +31076,7 @@
   ],
   "mappingNote": "Direct function links are only asserted where selectors and assertions name the indexed route/domain. Supporting-only cases retain no F-ID link. Remaining behavioral candidates are explicitly left open for semantic disposition.",
   "authoredAuditScenarios": {
-    "count": 376,
+    "count": 377,
     "reviewedForInventory": true,
     "allExecution": "NOT_RUN",
     "riskIdsCovered": [
@@ -31148,7 +31148,7 @@
       "R66",
       "R67"
     ],
-    "functionLinked": 376,
+    "functionLinked": 377,
     "unlinkedBeforeThisBatch": 33,
     "cases": [
       {
@@ -36319,12 +36319,26 @@
         "review": "PENDING",
         "classification": "BEHAVIORAL",
         "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
+      },
+      {
+        "caseId": "AUD-INV-WASTE-REV",
+        "path": "test/runtime_audit_inventory_waste_posting_test.dart",
+        "selector": "waste reversal restores stock and posts one exact journal reversal",
+        "functionIds": [
+          "INV-007"
+        ],
+        "riskIds": [],
+        "scope": "Behavioral SQLite AppStore case records two units of waste from five units at $6 cost, then reverses it. Independent assertions check restored stock, one signed reversal movement linked to its original, exact $12 reversing journal lines on the same expense/inventory accounts, and rejection of a second reversal without extra stock or movement effects.",
+        "execution": "NOT_RUN",
+        "review": "PENDING",
+        "classification": "BEHAVIORAL",
+        "coverageClaimType": "OTHER_AUTHORED_SCENARIO"
       }
     ],
     "sourceContractOnlyCount": 148,
     "coverageClaimTypeCounts": {
       "SOURCE_CONTRACT_ONLY": 148,
-      "OTHER_AUTHORED_SCENARIO": 228
+      "OTHER_AUTHORED_SCENARIO": 229
     }
   },
   "riskCoverage": {
@@ -66573,14 +66587,17 @@
         "axis": "normal",
         "applicability": "REQUIRED",
         "caseIds": [
-          "LEG-028"
+          "LEG-028",
+          "AUD-INV-WASTE-REV"
         ],
-        "behavioralOrAuthoredCaseIds": [],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [
           "LEG-028"
         ],
         "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
@@ -66606,45 +66623,60 @@
         "functionId": "INV-007",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
         "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
         "caseIds": [
-          "LEG-028"
+          "LEG-028",
+          "AUD-INV-WASTE-REV"
         ],
-        "behavioralOrAuthoredCaseIds": [],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [
           "LEG-028"
         ],
         "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
         "axis": "cross_module",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
         "axis": "retry_idempotency",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
@@ -66675,14 +66707,17 @@
         "axis": "reversal",
         "applicability": "REQUIRED",
         "caseIds": [
-          "LEG-028"
+          "LEG-028",
+          "AUD-INV-WASTE-REV"
         ],
-        "behavioralOrAuthoredCaseIds": [],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-WASTE-REV"
+        ],
         "sourceContractCaseIds": [
           "LEG-028"
         ],
         "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-007",
@@ -93600,7 +93635,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2446,
+    "gapCount": 2440,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -105269,20 +105304,6 @@
       },
       {
         "functionId": "INV-007",
-        "axis": "normal",
-        "applicability": "REQUIRED",
-        "caseIds": [
-          "LEG-028"
-        ],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [
-          "LEG-028"
-        ],
-        "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
-      },
-      {
-        "functionId": "INV-007",
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -105303,50 +105324,6 @@
       },
       {
         "functionId": "INV-007",
-        "axis": "calculation",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-007",
-        "axis": "physical_reads_writes",
-        "applicability": "REQUIRED",
-        "caseIds": [
-          "LEG-028"
-        ],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [
-          "LEG-028"
-        ],
-        "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
-      },
-      {
-        "functionId": "INV-007",
-        "axis": "cross_module",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-007",
-        "axis": "retry_idempotency",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-007",
         "axis": "concurrency",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -105358,20 +105335,6 @@
       {
         "functionId": "INV-007",
         "axis": "failure_atomicity",
-        "applicability": "REQUIRED",
-        "caseIds": [
-          "LEG-028"
-        ],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [
-          "LEG-028"
-        ],
-        "supportingCaseIds": [],
-        "coverageStatus": "SOURCE_CONTRACT_ONLY"
-      },
-      {
-        "functionId": "INV-007",
-        "axis": "reversal",
         "applicability": "REQUIRED",
         "caseIds": [
           "LEG-028"
@@ -115486,8 +115449,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2446,
-    "behavioralOrAuthoredPlannedRows": 982,
+    "coverageRows": 2440,
+    "behavioralOrAuthoredPlannedRows": 988,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

@@ -28907,6 +28907,19 @@
       "sourceCommit": "a9bda6a6abba0356c0da789e0364ecb921dd954c",
       "review": "PENDING",
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "AUD-INV-WASTE-REV",
+      "path": "test/runtime_audit_inventory_waste_posting_test.dart",
+      "selector": "waste reversal restores stock and posts one exact journal reversal",
+      "functionIds": [
+        "INV-007"
+      ],
+      "riskIds": [],
+      "scope": "Behavioral SQLite AppStore case records two units of waste from five units at $6 cost, then reverses it. Independent assertions check restored stock, one signed reversal movement linked to its original, exact $12 reversing journal lines on the same expense/inventory accounts, and rejection of a second reversal without extra stock or movement effects.",
+      "sourceCommit": "f025d160324258a7c5b5c4df0fb098b4e6e7110c",
+      "review": "PENDING",
+      "execution": "NOT_RUN"
     }
   ],
   "phase": "T01a",

@@ -171,4 +171,104 @@ void main() {
     ).getSingle();
     expect((journalCount.data['n'] as num).toInt(), 0);
   });
+
+  test('waste reversal restores stock and posts one exact journal reversal',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    const productId = 'audit-waste-reversal-product';
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: productId,
+        code: 'AUD-WASTE-REV',
+        name: 'Cracked jars',
+        stock: 0,
+        cost: 6,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'Waste reversal warehouse',
+      code: 'AUD-WASTE-REV',
+    );
+    await store.inventory.adjustStock(
+      productId: productId,
+      warehouseId: warehouse.id,
+      quantityDelta: 5,
+      reason: 'independent reversal fixture',
+    );
+    await store.inventory.recordWasteLoss(
+      productId: productId,
+      warehouseId: warehouse.id,
+      quantity: 2,
+      reason: 'two cracked jars',
+    );
+    final original = store.inventory.stockMovements.singleWhere(
+      (movement) => movement.productId == productId && movement.type == 'waste',
+    );
+
+    await store.inventory.reverseWasteLossGroup(original.id);
+
+    expect(await store.inventory.totalStockFromSqlite(productId), 5);
+    final db = SqliteMigrationManager.database!;
+    final movementRows = await db.customSelect(
+      '''
+      SELECT movement_type, quantity, reversal_of_movement_id
+      FROM stock_movements
+      WHERE product_id = ? AND deleted_at = ''
+        AND movement_type IN ('waste', 'waste_reversal')
+      ORDER BY movement_type
+      ''',
+      variables: const <Variable<Object>>[Variable<String>(productId)],
+    ).get();
+    expect(
+      movementRows.map((row) => (
+            row.read<String>('movement_type'),
+            row.read<double>('quantity'),
+            row.read<String>('reversal_of_movement_id'),
+          )),
+      unorderedEquals([
+        ('waste', -2.0, ''),
+        ('waste_reversal', 2.0, original.id),
+      ]),
+    );
+
+    final expenseAccount =
+        await AccountingService.resolveAccountRole('inventory_damage');
+    final inventoryAccount =
+        await AccountingService.resolveAccountRole('inventory_merchandise');
+    final journalRows = await db.customSelect(
+      '''
+      SELECT je.reference_type, jl.account_id, jl.debit, jl.credit
+      FROM journal_entries je
+      JOIN journal_lines jl ON jl.entry_id = je.id
+      WHERE je.reference_id = ? AND je.status = 'posted' AND je.deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(original.referenceId)],
+    ).get();
+    expect(
+      journalRows.map((row) => (
+            row.read<String>('reference_type'),
+            row.read<String>('account_id'),
+            row.read<double>('debit'),
+            row.read<double>('credit'),
+          )),
+      unorderedEquals([
+        ('inventory_waste', expenseAccount, 12.0, 0.0),
+        ('inventory_waste', inventoryAccount, 0.0, 12.0),
+        ('inventory_waste_reversal', expenseAccount, 0.0, 12.0),
+        ('inventory_waste_reversal', inventoryAccount, 12.0, 0.0),
+      ]),
+    );
+
+    await expectLater(
+      store.inventory.reverseWasteLossGroup(original.id),
+      throwsStateError,
+    );
+    expect(await store.inventory.totalStockFromSqlite(productId), 5);
+    expect(
+      store.inventory.stockMovements.where(
+        (movement) => movement.reversalOfMovementId == original.id,
+      ),
+      hasLength(1),
+    );
+  });
 }
