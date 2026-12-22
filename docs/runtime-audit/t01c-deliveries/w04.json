@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "60f7ffcdb59ce24ad90e70291d9df9b788f93aae",
+  "latestCommit": "e62cb71f919ab8079a3f1df9053146844eb44b03",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -640,6 +640,28 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "AUX-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-AUX-018-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "Two migration runs launched together plus a subsequent run leave exactly one receipt voucher and ledger row; live location balance remains 321.",
+      "independentExpectedBehavior": "Concurrent and repeated migration attempts should materialize a legacy payment once and not alter live cash.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with one default active cash drawer and one legacy $50 customer paymentReceived row; launch two migration runs together, then run once more and query vouchers, cash ledger and live balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-AUX-018-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "A later migration report contains zero created vouchers and ledger rows; only one receipt voucher and one ledger row exist and location balance remains 321.",
+      "independentExpectedBehavior": "Rerunning migration should not duplicate the legacy receipt or move historical cash again.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with one default active cash drawer and one legacy $50 customer paymentReceived row; launch two migration runs together, then run once more and query vouchers, cash ledger and live balance.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "AUX-071",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W04-AUX-071-CONCURRENCY",
@@ -1241,14 +1263,6 @@
     {
       "functionId": "AUX-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "concurrency"
     },
     {
       "functionId": "AUX-018",
