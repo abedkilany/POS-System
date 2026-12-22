@@ -1,12 +1,16 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/account/store_account_dashboard_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
@@ -376,6 +380,86 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
+    });
+
+    testWidgets('AUD-T01C-W16-AUX-008 account dashboard shows cached identity and disables unsafe recovery', (tester) async {
+      // AUD-T01C-W16-AUX-008-NORMAL: render identity, plan and account details.
+      // AUD-T01C-W16-AUX-008-INVALID: absent labels/status fall back without crashing.
+      tester.view.physicalSize = const Size(1280, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final cache = AccountAuthCache(
+        mode: 'account',
+        accountId: 'w16-account-view',
+        storeId: 'ST-W16VIEW',
+        branchId: 'BR-W16VIEW',
+        subscriptionStatus: 'active',
+        username: 'w16_owner',
+        loginName: 'w16_owner@sample',
+        storeName: 'W16 Sample Store',
+        storeSlug: 'w16-sample',
+        devicesLimit: 4,
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: StoreAccountDashboardPage(
+          store: store,
+          cache: cache,
+          hasStoreIdentity: false,
+          hasLocalStoreData: true,
+          canRecoverStoreData: false,
+          onRecoverStoreIdentity: () {},
+          onRecoverStoreData: () async {},
+          onLogout: () async {},
+          onLocaleChanged: (_) {},
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('W16 Sample Store'), findsOneWidget);
+      expect(find.text('w16_owner@sample'), findsOneWidget);
+      expect(find.text('ST-W16VIEW'), findsOneWidget);
+      final recover = find.widgetWithText(FilledButton, 'Recover Store Identity');
+      expect(recover, findsOneWidget);
+      expect(tester.widget<FilledButton>(recover).onPressed, isNull);
+      final emptyCache = cache.copyWith(
+        storeName: '',
+        storeSlug: '',
+        username: '',
+        loginName: '',
+        subscriptionStatus: '',
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: StoreAccountDashboardPage(
+          store: store,
+          cache: emptyCache,
+          hasStoreIdentity: true,
+          hasLocalStoreData: false,
+          canRecoverStoreData: false,
+          onRecoverStoreIdentity: () {},
+          onRecoverStoreData: () async {},
+          onLogout: () async {},
+          onLocaleChanged: (_) {},
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.text('Your store'), findsOneWidget);
+      expect(find.text('Unknown'), findsWidgets);
     });
   });
 }
