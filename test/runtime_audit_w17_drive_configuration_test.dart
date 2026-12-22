@@ -379,7 +379,7 @@ void main() {
   test('Drive download requires local authorization and maps a mock 404',
       () async {
     await support.readyPhase5SqliteStore();
-    var requestCount = 0;
+    final requests = <http.Request>[];
     const unauthorized = GoogleDriveBackupSettings(
       enabled: true,
       clientId: 'fixture-client-id',
@@ -436,7 +436,7 @@ void main() {
         );
       },
       () => MockClient((request) async {
-        requestCount += 1;
+        requests.add(request);
         return http.Response(
           '{"error":{"message":"synthetic file not found"}}',
           404,
@@ -444,7 +444,14 @@ void main() {
       }),
     );
 
-    expect(requestCount, 1);
+    expect(requests, hasLength(1));
+    expect(requests.single.method, 'GET');
+    expect(requests.single.url.host, 'www.googleapis.com');
+    expect(requests.single.url.path,
+        '/drive/v3/files/fixture-drive-file-id');
+    expect(requests.single.url.queryParameters['alt'], 'media');
+    expect(requests.single.headers['Authorization'],
+        'Bearer fixture-access-token');
   });
 
   test('Drive backup refuses a client before making a Drive request',
