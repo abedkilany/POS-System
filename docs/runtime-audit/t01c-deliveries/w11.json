@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "dab0f0ea57f5ef322c7dc94f83170327382cf0ca",
+  "latestCommit": "263c2133ec326e180b49fca72d27cc3362944f3a",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -1131,6 +1131,28 @@
       "independentExpectedBehavior": "A blocked status can be reversed by explicitly restoring active status.",
       "fixtureSetup": "Update one active batch to blocked then restore active and reread inventory_batches.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-AUX-063-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX063-CUTOVER-RACE: concurrent closure creates one cutover",
+      "assertionEvidence": "Two simultaneous Phase 4 closure calls against real Drift SQLite leave exactly one cutover row and batch balance 5.",
+      "independentExpectedBehavior": "Concurrent startup cutover attempts create one cutover and preserve independently seeded physical balance.",
+      "fixtureSetup": "Persist non-expiry product and five-unit warehouse quantity, then call closure service twice concurrently.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W11-AUX-063-RESTART",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV004-RESTART: manual stock correction survives SQLite reopen",
+      "assertionEvidence": "The existing unified_batch_phase4_closed_at value is non-empty and unchanged after SQLite reopen and AppStore initialization.",
+      "independentExpectedBehavior": "A completed Phase 4 startup closure timestamp remains stable across restart.",
+      "fixtureSetup": "Read closure metadata after normal AppStore startup, close/reopen same SQLite file and read it again.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1184,15 +1206,7 @@
     },
     {
       "functionId": "AUX-063",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-063",
       "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-063",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [
