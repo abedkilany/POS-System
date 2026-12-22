@@ -404,6 +404,26 @@ void main() {
     expect(await _rowCount('purchases', '1 = 1', const []), 1);
   });
 
+  // AUD-T01C-W02-061.
+  test('replaying draft deletion preserves one durable delete event', () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+    await store.commerce.deleteDraftPurchase(draft.id);
+    await store.commerce.deleteDraftPurchase(draft.id);
+
+    final row = await SqliteMigrationManager.database!.customSelect(
+      'SELECT is_deleted FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).getSingle();
+    expect(row.read<bool>('is_deleted'), isTrue);
+    final deleteEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS total FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'delete'",
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).getSingle();
+    expect(deleteEvents.read<int>('total'), 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-001 and AUD-T01C-W02-002.
   test('purchase draft rejects invalid line sets without writing a document',
       () async {
@@ -758,6 +778,11 @@ void main() {
     expect(afterReplay.items.single.quantity, 3);
     expect(afterReplay.items.single.unitCost, 7);
     expect(afterReplay.paidAmount, 5);
+    final editEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS total FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? AND operation = 'update'",
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).getSingle();
+    expect(editEvents.read<int>('total'), greaterThanOrEqualTo(1));
   });
 
   // AUD-T01C-W02-050.
