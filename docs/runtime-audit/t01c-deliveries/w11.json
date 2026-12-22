@@ -386,17 +386,6 @@
     },
     {
       "functionId": "INV-008",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W11-INV-008-PHYSICAL_READS_WRITES",
-      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
-      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
-      "assertionEvidence": "Read persisted inventory_batches status/version after setting blocked; status is blocked and version increases by one.",
-      "independentExpectedBehavior": "A successful status change is reflected in the authoritative batch row.",
-      "fixtureSetup": "Fresh SQLite harness; manager session sets a generated opening batch blocked.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "INV-008",
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W11-INV-008-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
