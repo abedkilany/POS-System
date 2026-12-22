@@ -516,6 +516,11 @@ void main() {
       expect(journal, hasLength(2));
       expect(journal.fold<double>(0, (s,r) => s+r.read<double>('debit')), 25.35);
       expect(journal.fold<double>(0, (s,r) => s+r.read<double>('credit')), 25.35);
+      await expectLater(AccountingService.createPaymentAccount(
+        name: 'W04 bad payment account', type: 'cash', accountId: 'missing-account'), throwsStateError);
+      final absent = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM payment_accounts WHERE name='W04 bad payment account'").getSingle();
+      expect(absent.read<int>('n'), 0);
       await AccountingService.createPaymentAccount(
         name: 'W04 cash account', type: 'cash', accountId: 'acc_cash', isDefault: true,
         storeId: 'store-1', branchId: 'main');
@@ -649,6 +654,22 @@ void main() {
       expect(row.read<String>('party_id'), 'cust-restart');
       expect(row.read<double>('amount'), 31.40);
       expect(row.read<String>('status'), 'pending');
+    });
+
+    test('concurrent cheque create retries do not duplicate the cheque number', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      Future<void> create() => AccountingService.createCheque(
+        chequeNo: 'W04-REPLAY', direction: 'issued', partyType: 'supplier',
+        partyId: 'w04-supplier', partyName: 'Supplier', bankName: 'Bank',
+        dueDate: DateTime.utc(2026, 9, 1), amount: 44.10);
+      await Future.wait(<Future<void>>[create(), create()]);
+      final count = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cheques WHERE cheque_no='W04-REPLAY'").getSingle();
+      expect(count.read<int>('n'), 1);
     });
 
     test('settled or bounced cheques cannot transition twice', () async {
