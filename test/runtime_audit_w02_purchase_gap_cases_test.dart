@@ -350,7 +350,8 @@ void main() {
     expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
-  // AUD-T01C-W02-041 through AUD-T01C-W02-043 and AUD-T01C-W02-112.
+  // AUD-T01C-W02-041 through AUD-T01C-W02-043, AUD-T01C-W02-112,
+  // and AUD-T01C-W02-122.
   testWidgets('duplicate purchase creates a separate editable draft',
       (tester) async {
     final store = await _readyStore();
@@ -386,7 +387,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(tr.text('duplicate_purchase')).last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(tr.text('save')).last);
+    final saveButton = find.widgetWithText(FilledButton, tr.text('save')).last;
+    final submitSamePurchase = tester.widget<FilledButton>(saveButton).onPressed!;
+    submitSamePurchase();
+    submitSamePurchase();
     await tester.pumpAndSettle();
 
     final savedPurchases = store.commerce.purchases;
@@ -832,6 +836,69 @@ void main() {
       ),
       1,
     );
+  });
+
+  // AUD-T01C-W02-123.
+  testWidgets('workstation cart clear requires purchase management grant',
+      (tester) async {
+    final store = await _readyStore();
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-workstation-view-role',
+        name: 'W02 workstation view only',
+        permissions: <String>{AppPermission.purchasesView},
+      ),
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-workstation-viewer',
+        fullName: 'W02 workstation viewer',
+        username: 'audit_w02_workstation_viewer',
+        passwordHash: '',
+        roleId: 'audit-w02-workstation-view-role',
+      ),
+      password: 'AuditW02Work123',
+    );
+    expect(
+      await store.security.login(
+          'audit_w02_workstation_viewer', 'AuditW02Work123'),
+      isTrue,
+    );
+    expect(store.security.canManagePurchases, isFalse);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchaseWorkstationPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final clearLabel = AppLocalizations.of(
+      tester.element(find.byType(PurchaseWorkstationPage)),
+    ).text('clear_cart');
+    final clearButton = find.byTooltip(clearLabel);
+    expect(clearButton, findsOneWidget);
+    expect(tester.widget<IconButton>(clearButton).onPressed, isNull);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
   // AUD-T01C-W02-075.
