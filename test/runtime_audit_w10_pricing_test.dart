@@ -285,7 +285,8 @@ void main() {
   // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse;
   // AUD-T01C-W10-PRICE-073 checks invalid-row rejection;
   // AUD-T01C-W10-PRICE-074 checks re-import idempotency;
-  // AUD-T01C-W10-PRICE-075 checks reload persistence.
+  // AUD-T01C-W10-PRICE-075 checks reload persistence;
+  // AUD-T01C-W10-PRICE-076 checks sync event recording.
   testWidgets('supplier price CSV import preserves amount metadata and reaches purchase comparison',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -349,6 +350,11 @@ void main() {
     expect(stored.data['min_order_qty'], 2);
     expect(stored.data['lead_time_days'], 5);
     expect(stored.data['notes'], 'keep cool');
+    final syncEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events "
+      "WHERE entity_type = 'supplier_product_price' "
+      "AND entity_id = '${price.id}' ORDER BY sequence").get();
+    expect(syncEvents.map((row) => row.data['operation']), ['create']);
     final comparison = store.commerce.supplierPriceComparisonForProduct(product.id);
     expect(comparison, hasLength(1));
     expect(comparison.single.unitCost, 12.5);
