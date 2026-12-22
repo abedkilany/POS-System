@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "715d47756d336dd1d0d10c0c44167c0556cb9133",
+  "latestCommit": "d80094794e24879a17fdf2f7f0f464557a81df43",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -897,6 +897,83 @@
       "independentExpectedBehavior": "A failed embedded summary rebuild rolls back its delete and retains the last committed report read-model rows.",
       "fixtureSetup": "Phase 5 SQLite AppStore with existing sale/purchase daily totals; trigger aborts a refresh insertion transaction.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-AUX079-EMPTY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely",
+      "assertionEvidence": "Builds dashboard on an initialized empty AppStore and checks sales, profit and invoice count are zero.",
+      "independentExpectedBehavior": "An empty operational store has no dashboard sales/profit/transactions and must produce zero totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with no sale or purchase records and a fixed reference date.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-AUX079-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+      "assertionEvidence": "After real purchase/sale workflows, asserts $20 sales, $12 profit, and one invoice.",
+      "independentExpectedBehavior": "Two units at $10 and $4 cost produce $20 sales and $12 margin.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; five units received at $4, two units sold at $10.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-AUX079-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CONCURRENT overlapping dashboard builds share one stable total",
+      "assertionEvidence": "Runs three dashboard builds concurrently for the same store/revision/date and checks every result plus loaded cache.",
+      "independentExpectedBehavior": "Concurrent overlapping reads for a stable revision return $20 sales/$12 profit and one invoice.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with fixed received purchase and sale; identical store/revision/date across all futures.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-AUX083-EMPTY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-EMPTY empty persisted report summary has no activity",
+      "assertionEvidence": "Builds report summary on a new empty SQLite database and checks sales, purchases, and expenses totals are zero.",
+      "independentExpectedBehavior": "An empty store yields no report activity and no nonzero summary totals.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite database, no business rows, fixed June 2026 reference.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-AUX083-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CALC persisted report summary reconciles purchase and sale totals",
+      "assertionEvidence": "Builds persisted report summary after a five-unit purchase at $4 and two-unit sale at $10; checks daily/month sales and purchase amounts.",
+      "independentExpectedBehavior": "Independent arithmetic yields $20 sale value and $20 purchase value.",
+      "fixtureSetup": "Phase 5 SQLite AppStore real purchase/sale workflows and sale date reference.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-AUX083-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CONCURRENT concurrent cold summary rebuilds preserve totals",
+      "assertionEvidence": "Deletes daily_metrics then concurrently triggers two cold report summary builders; both return $20 sales/$20 purchases and one metric row remains.",
+      "independentExpectedBehavior": "Concurrent initial summary rebuilds serialize/read through the daily model without doubled totals or duplicate day rows.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with known purchase/sale rows; empty metrics table before both concurrent calls.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-AUX083-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-RESTART rebuilt report totals survive SQLite reopen",
+      "assertionEvidence": "Writes a persisted sale payload and daily metric, closes/reopens the same file DB, then verifies summary totals and stored sales/profit/count.",
+      "independentExpectedBehavior": "Persisted June 30 sale totals of $20/$12/count 1 remain available after database reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; Sale model with two units at $10/$4 cost; report read model built before close and read after reopen.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1030,15 +1107,7 @@
     },
     {
       "functionId": "AUX-079",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-079",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-079",
-      "axis": "calculation"
     },
     {
       "functionId": "AUX-079",
@@ -1046,31 +1115,11 @@
     },
     {
       "functionId": "AUX-079",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-079",
       "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-083",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-083",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-083",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [],
