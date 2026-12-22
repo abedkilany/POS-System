@@ -485,6 +485,74 @@ void main() {
       expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
     });
 
+    test('concurrent Host-transfer activation and replay produce one local role change',
+        () async {
+      // AUD-T01C-W20-009: concurrent activation has one owner transition.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final client = fixture.store;
+      final deviceId = client.runtime.identity.deviceId;
+      await LocalDatabaseService.setString(
+        'host_transfer_approved_device_v1',
+        deviceId,
+      );
+
+      Future<bool> activateOnce() async {
+        try {
+          await client.sync.activateApprovedHostTransfer();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      final simultaneous = await Future.wait<bool>(<Future<bool>>[
+        activateOnce(),
+        activateOnce(),
+      ]);
+      expect(simultaneous.where((activated) => activated).length, 1);
+      expect(client.runtime.identity.deviceRole, DeviceRole.host);
+      expect(client.runtime.identity.deviceId, deviceId);
+      expect(client.runtime.identity.hostDeviceId, isEmpty);
+      final changesAfterActivation = client.sync.changes.length;
+      expect(
+        client.sync.changes.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED',
+        ).length,
+        1,
+      );
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isEmpty,
+      );
+
+      await expectLater(
+        client.sync.activateApprovedHostTransfer(),
+        throwsA(isA<StateError>()),
+      );
+      expect(client.sync.changes.length, changesAfterActivation);
+      expect(
+        client.sync.changes.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED',
+        ).length,
+        1,
+      );
+      final reopened = await fixture.reopen();
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
+      expect(reopened.runtime.identity.deviceId, deviceId);
+      expect(reopened.runtime.identity.hostDeviceId, isEmpty);
+      expect(reopened.sync.changes.length, changesAfterActivation);
+      expect(
+        reopened.sync.changes.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED',
+        ).length,
+        1,
+      );
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
