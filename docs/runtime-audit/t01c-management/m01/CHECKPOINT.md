@@ -9,3 +9,5 @@
 - Active first wave: W01 Sales (117), W02 Purchases (111), W03 Accounts & journals (96), each isolated in its own worktree and assigned to GPT-6 Luna High.
 - Queued: W04–W08 (125, 83, 109, 91, 131 gaps), to be launched automatically as capacity frees.
 - No tests, analyzer, build, application or Actions were run. No application files or central records changed.
+- Isolated worktrees for queued W04–W08 are provisioned at their assignment branches; they remain queued until first-wave capacity is available.
+- Interim worker updates (not acceptance): W01 reported 6 candidate pairs, W02 7 candidate pairs, W03 reported initial cases across ACC-001/003/004/006/007/014/015. Each continues; no worker is accepted and all executions remain `NOT_RUN`.
