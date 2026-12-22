@@ -215,4 +215,132 @@ void main() {
       expect(await store.inventory.totalStockFromSqlite('w08-quote-product'), 3);
     },
   );
+
+  test(
+    'AUD-T01C-W08-QUO003-INVALID_BOUNDARY deleting unknown quotation is a no-op',
+    () async {
+      final store = await _storeWithQuoteStock();
+      await store.commerce.deleteSaleQuotation('w08-quotation-absent');
+      expect(await _count("SELECT COUNT(*) AS n FROM sale_quotations WHERE id = 'w08-quotation-absent'"), 0);
+      expect(
+        await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND entity_id = 'w08-quotation-absent'"),
+        0,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-PERMISSIONS view-only role cannot delete quotation',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Protected Quote', items: _quoteLines);
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w08-quote-delete-reader', fullName: 'W08 quote delete reader',
+          username: 'w08-quote-delete-reader', passwordHash: '', roleId: 'w08-quote-delete-reader-role',
+        ),
+        currentRole: 'W08 quotation reader',
+        permissions: const <String>{AppPermission.salesView},
+        rememberLogin: false,
+      );
+      await expectLater(store.commerce.deleteSaleQuotation(quote.id), throwsStateError);
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT deleted_at FROM sale_quotations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(quote.id)],
+      ).getSingle();
+      expect(row.read<String>('deleted_at'), '');
+      expect(store.commerce.saleQuotations.singleWhere((item) => item.id == quote.id).isDeleted, isFalse);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-RETRY_IDEMPOTENCY repeating quotation delete produces one tombstone event',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Delete Retry Quote', items: _quoteLines);
+      await store.commerce.deleteSaleQuotation(quote.id);
+      await store.commerce.deleteSaleQuotation(quote.id);
+      expect(await _count('SELECT COUNT(*) AS n FROM sale_quotations WHERE id = ? AND deleted_at <> \'\'', <Object>[quote.id]), 1);
+      expect(
+        await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND entity_id = ? AND operation = 'delete'", <Object>[quote.id]),
+        1,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-CONCURRENCY concurrent quotation deletes converge to one event',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Delete Race Quote', items: _quoteLines);
+      await Future.wait<void>(<Future<void>>[
+        store.commerce.deleteSaleQuotation(quote.id),
+        store.commerce.deleteSaleQuotation(quote.id),
+      ]);
+      expect(await _count('SELECT COUNT(*) AS n FROM sale_quotations WHERE id = ? AND deleted_at <> \'\'', <Object>[quote.id]), 1);
+      expect(
+        await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND entity_id = ? AND operation = 'delete'", <Object>[quote.id]),
+        1,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-FAILURE_ATOMICITY failed quotation delete preserves live document',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Delete Abort Quote', items: _quoteLines);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w08_abort_quotation_delete BEFORE UPDATE ON sale_quotations
+        WHEN NEW.id = '${quote.id}' AND NEW.deleted_at <> OLD.deleted_at
+        BEGIN SELECT RAISE(ABORT, 'injected W08 quotation delete failure'); END
+      ''');
+      try {
+        await expectLater(store.commerce.deleteSaleQuotation(quote.id), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w08_abort_quotation_delete');
+      }
+      final row = await database.customSelect(
+        'SELECT deleted_at FROM sale_quotations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(quote.id)],
+      ).getSingle();
+      expect(row.read<String>('deleted_at'), '');
+      expect(store.commerce.saleQuotations.singleWhere((item) => item.id == quote.id).isDeleted, isFalse);
+      expect(
+        await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'sale_quotation' AND entity_id = ? AND operation = 'delete'", <Object>[quote.id]),
+        0,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-RESTART quotation tombstone survives fresh AppStore startup',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Restart Delete Quote', items: _quoteLines);
+      await store.commerce.deleteSaleQuotation(quote.id);
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      final reopened = AppStore();
+      await reopened.runtime.initialize();
+      expect(await _count('SELECT COUNT(*) AS n FROM sale_quotations WHERE id = ? AND deleted_at <> \'\'', <Object>[quote.id]), 1);
+      expect(reopened.commerce.saleQuotations.singleWhere((item) => item.id == quote.id).isDeleted, isTrue);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-QUO003-SYNC quotation delete persists one deletion payload',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final quote = await store.commerce.createSaleQuotation(customerName: 'W08 Delete Sync Quote', items: _quoteLines);
+      await store.commerce.deleteSaleQuotation(quote.id);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'sale_quotation' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(quote.id)],
+      ).get();
+      expect(events, hasLength(1));
+      expect(events.single.read<String>('payload_json'), contains(quote.id));
+    },
+  );
 }
