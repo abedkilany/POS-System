@@ -120,8 +120,9 @@ void main() {
     expect(persistedRemoved.data['is_active'], 0);
   });
 
-  // AUD-T01C-W10-PRICE-025 covers supplier persistence; AUD-T01C-W10-PRICE-026 covers concurrent writes;
-  // AUD-T01C-W10-PRICE-027 covers a missing supplier-price deletion boundary.
+  // AUD-T01C-W10-PRICE-025 covers persistence; AUD-T01C-W10-PRICE-026 covers concurrent writes;
+  // AUD-T01C-W10-PRICE-027 covers a missing delete; AUD-T01C-W10-PRICE-029 covers failed validation atomicity;
+  // AUD-T01C-W10-PRICE-030/031 cover supplier price sync events.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -136,6 +137,15 @@ void main() {
       store.commerce.addOrUpdateSupplierProductPrice(a),
       store.commerce.addOrUpdateSupplierProductPrice(b),
     ]);
+    final beforeRejectedEdit = store.commerce.supplierProductPriceFor(
+      productId: 'w10-supplier-product', supplierId: 'supplier-a')!;
+    await expectLater(store.commerce.addOrUpdateSupplierProductPrice(
+      beforeRejectedEdit.copyWith(cost: -1)), throwsArgumentError);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-supplier-product', supplierId: 'supplier-a')!.cost, 3);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-supplier-product', supplierId: 'supplier-a')!
+        .priceHistory, isEmpty);
     await store.commerce.addOrUpdateSupplierProductPrice(a.copyWith(cost: 3.5));
 
     final updated = store.commerce.supplierProductPriceFor(
@@ -145,6 +155,11 @@ void main() {
     expect(updated.priceHistory.last.newCost, 3.5);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+    final supplierSync = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'supplier_product_price' "
+      "AND entity_id = 'w10-supplier-a' ORDER BY sequence").get();
+    expect(supplierSync.map((row) => row.data['operation']),
+        ['create', 'update', 'delete']);
     await store.commerce.deleteSupplierProductPrice('w10-no-such-supplier-price');
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
