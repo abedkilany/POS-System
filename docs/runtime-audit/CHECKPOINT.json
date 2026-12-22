@@ -24,7 +24,8 @@
     "MFG-source-review-complete",
     "RPT-source-review-complete",
     "SYS-source-review-complete",
-    "T01C-MFG-RECIPE-COST-ESTIMATE"
+    "T01C-MFG-RECIPE-COST-ESTIMATE",
+    "T01C-INV-COUNT-APPROVAL-CALCULATION"
   ],
   "baseline": {
     "functions": 383,
@@ -55,16 +56,16 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=375 source_contract_only=148 risk_ids=67 t01c_gaps=2455 execution=NOT_RUN",
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=375 source_contract_only=148 risk_ids=67 t01c_gaps=2454 execution=NOT_RUN",
   "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01C-MFG-RECIPE-COST-ESTIMATE",
-    "newTests": 1,
-    "improvedTests": 0,
-    "newScenarios": 1,
-    "coveragePlannedRows": 973,
-    "t01cGapRows": 2455,
+    "id": "T01C-INV-COUNT-APPROVAL-CALCULATION",
+    "newTests": 0,
+    "improvedTests": 1,
+    "newScenarios": 0,
+    "coveragePlannedRows": 974,
+    "t01cGapRows": 2454,
     "partialUnknowns": 298,
     "execution": "NOT_RUN"
   },
@@ -97,8 +98,8 @@
       "execution": "NOT_RUN",
       "sourceContractOnly": 148
     },
-    "coverageGaps": 2455,
-    "behavioralOrAuthoredPlannedRows": 973,
+    "coverageGaps": 2454,
+    "behavioralOrAuthoredPlannedRows": 974,
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383

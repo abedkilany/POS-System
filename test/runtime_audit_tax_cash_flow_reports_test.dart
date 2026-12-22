@@ -631,6 +631,21 @@ void main() {
       expect(gain.unitCost, 4);
       expect(gain.differenceValue, 4);
       expect(gain.stockMovementId, isNotEmpty);
+
+      // Approval applies the signed count differences to physical inventory:
+      // 10 - 2 for shortage, 5 + 1 for surplus, and no movement for equality.
+      expect(
+        await store.inventory.totalStockFromSqlite('audit-count-loss'),
+        8,
+      );
+      expect(
+        await store.inventory.totalStockFromSqlite('audit-count-gain'),
+        6,
+      );
+      expect(
+        await store.inventory.totalStockFromSqlite('audit-count-same'),
+        5,
+      );
     },
   );
 

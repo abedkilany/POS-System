@@ -359,3 +359,10 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Linked the behavioral scenario to MFG-004 calculation in the coverage matrix. Planned behavioral rows increased from 972 to 973; actionable REQUIRED gaps decreased from 2,456 to 2,455.
 - All scenarios remain `NOT_RUN`. No Flutter/Dart tests, analyzer, build, app, or Actions were run. The static validator passed after updating its scenario census to derive from the registry and enforce registry/review ID parity.
 - Next independent batch: INV inventory count, transfer, waste/loss, and batch trace workflows.
+
+## 2026-12-22 — Inventory count approval calculation coverage
+
+- Improved the existing `AUD-INV-COUNT-REPORT` behavioral case with direct post-approval SQLite inventory assertions: shortage 10→8, surplus 5→6, and zero variance remains 5.
+- Linked its existing exact signed variance and carrying-value assertions to INV-015 calculation. Planned behavioral rows are now 974; actionable REQUIRED gaps are 2,454.
+- No new scenario was created in this batch. Test status remains `NOT_RUN`; no test runner, analyzer, build, app, or Actions were run.
+- Next batch: INV transfer and waste/loss workflows.

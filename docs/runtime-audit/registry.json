@@ -26773,11 +26773,12 @@
       "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
       "selector": "inventory count variance report matches approved signed quantities and carrying values",
       "functionIds": [
+        "INV-015",
         "RPT-016"
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "scope": "SQLite AppStore workflow seeds shortage, surplus, and unchanged products, approves a count, then verifies report session/status/journal links, system and counted quantities, signed differences, unit costs, positive stored values, stock-movement IDs, and exclusion of the zero-difference line. Screen subtitle sign semantics, reversed counts, and non-approved status behavior remain uncovered.",
+      "scope": "SQLite AppStore workflow seeds shortage, surplus, and unchanged products, approves a count, then verifies report session/status/journal links, system and counted quantities, signed differences, unit costs, positive stored values, stock-movement IDs, and exclusion of the zero-difference line. Screen subtitle sign semantics, reversed counts, and non-approved status behavior remain uncovered. Also asserts post-approval on-hand quantities for shortage, surplus, and zero-variance products.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },

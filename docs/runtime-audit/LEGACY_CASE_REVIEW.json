@@ -33063,10 +33063,11 @@
         "path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
         "selector": "inventory count variance report matches approved signed quantities and carrying values",
         "functionIds": [
+          "INV-015",
           "RPT-016"
         ],
         "riskIds": [],
-        "scope": "SQLite AppStore workflow seeds shortage, surplus, and unchanged products, approves a count, then verifies report session/status/journal links, system and counted quantities, signed differences, unit costs, positive stored values, stock-movement IDs, and exclusion of the zero-difference line. Screen subtitle sign semantics, reversed counts, and non-approved status behavior remain uncovered.",
+        "scope": "SQLite AppStore workflow seeds shortage, surplus, and unchanged products, approves a count, then verifies report session/status/journal links, system and counted quantities, signed differences, unit costs, positive stored values, stock-movement IDs, and exclusion of the zero-difference line. Screen subtitle sign semantics, reversed counts, and non-approved status behavior remain uncovered. Also asserts post-approval on-hand quantities for shortage, surplus, and zero-variance products.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -67752,11 +67753,15 @@
         "functionId": "INV-015",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-INV-COUNT-REPORT"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-INV-COUNT-REPORT"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-015",
@@ -93552,7 +93557,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2455,
+    "gapCount": 2454,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -105927,16 +105932,6 @@
       },
       {
         "functionId": "INV-015",
-        "axis": "calculation",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-015",
         "axis": "restart",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -115544,8 +115539,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2455,
-    "behavioralOrAuthoredPlannedRows": 973,
+    "coverageRows": 2454,
+    "behavioralOrAuthoredPlannedRows": 974,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }
