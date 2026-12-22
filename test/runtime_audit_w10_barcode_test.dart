@@ -325,4 +325,26 @@ void main() {
     expect(copied, isEmpty);
     expect(find.text(tr.text('barcode_copied')), findsNothing);
   });
+
+  // AUD-T01C-W10-BARCODE-017 covers scanner behavior on unsupported platforms.
+  testWidgets('product barcode scanner explains unsupported platform use',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final previousPlatform = debugDefaultTargetPlatformOverride;
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    addTearDown(() => debugDefaultTargetPlatformOverride = previousPlatform);
+    final store = await support.readyPhase5SqliteStore();
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('scan_with_camera')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('camera_scanner_not_supported')), findsOneWidget);
+    expect(find.text(tr.text('camera_scanner_not_supported_desc')), findsOneWidget);
+  });
 }
