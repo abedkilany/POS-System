@@ -91,3 +91,5 @@
 - W03 delivery now covers 96/96 with same-company master-data transfer and a different-company isolation contract test; structural pair/declaration checks pass. Semantic review of the new isolation expectation and app behavior remains pending.
 - Structural review of W02 `c7dc211` found duplicate case IDs `AUD-T01C-W02-101` (three PUR-014 axes) and `AUD-T01C-W02-104` (PUR-014/PUR-019 cross-module); returned for unique per-claim IDs before acceptance.
 - W01 checkpoint `96477a1` (test `f28d7e4`): 101/117, 16 remaining. Added concurrent deletion of two held-cart rows and durable empty storage assertion.
+- W03 worker has completed its 96/96 assignment on `audit/t01c/m01/w03` through `393ee02` (test commit reference `162d85b`); delivery remains `NOT_RUN`. Manager acceptance remains pending full engineering review of assertions and potential defects.
+- W04 Cash & cheques (125) launched in the next wave on its isolated branch/worktree with GPT-6 Luna High. W05–W08 remain queued and their branches/worktrees are provisioned.
