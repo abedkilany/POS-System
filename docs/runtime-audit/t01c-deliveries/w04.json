@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W04",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "7940a52018c8960cc083e7382a9bcc8977a6bcb8",
+  "exactAssignedPairs": [
+    {
+      "functionId": "CSH-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "CSH-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash deposit retry is one balanced cash and journal movement",
+      "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
+      "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
+      "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-011-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "Zero amount raises ArgumentError and no invalid cheque is asserted; accepted amount 12.345 is stored as 12.35.",
+      "independentExpectedBehavior": "A cheque must have a positive amount; money persisted to cents rounds 12.345 to 12.35.",
+      "fixtureSetup": "In-memory SQLite foundation and direct AccountingService.createCheque calls; query the cheque row by its unique cheque number.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-011-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "A SQL read finds the accepted cheque with direction, party type/id, rounded amount and pending status.",
+      "independentExpectedBehavior": "Successful creation should persist the supplied party association and normalized money as a pending cheque.",
+      "fixtureSetup": "In-memory SQLite foundation; direct cheque service call and SQL query of the created cheque.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-011-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "The stored cheque links customer party type and cust-1 while preserving bank and due-date context in the same persisted entity.",
+      "independentExpectedBehavior": "Creating a customer cheque should preserve the customer identity on the cheque record.",
+      "fixtureSetup": "In-memory SQLite foundation; create one received cheque and read its persisted party fields.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-ACC-011-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "The independently specified input 12.345 is asserted to persist as 12.35.",
+      "independentExpectedBehavior": "Two-decimal currency storage rounds 12.345 to 12.35.",
+      "fixtureSetup": "In-memory SQLite foundation; create one cheque and query its persisted amount.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After settleCheque, SQL reads cleared; a subsequent bounce request leaves status cleared and notes empty.",
+      "independentExpectedBehavior": "A pending cheque can become cleared once; later state transition requests for a non-pending cheque leave it unchanged.",
+      "fixtureSetup": "In-memory SQLite foundation; create issued cheque, settle it, attempt bounce, and query persisted status/notes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After bounceCheque, SQL reads bounced and the reason; a subsequent settle request preserves bounced status.",
+      "independentExpectedBehavior": "A pending cheque can become bounced once with its reason; later settle requests leave it unchanged.",
+      "fixtureSetup": "In-memory SQLite foundation; create received cheque, bounce it, attempt settle, and query persisted status/notes.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "CSH-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [
+    "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
+    "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action."
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
