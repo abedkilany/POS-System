@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "31c1e3390960b52e1552b3c05a2b5857fb790953",
+  "latestCommit": "e33d7baca63fa333ce4badcf2f22085417ac9e23",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1619,6 +1619,17 @@
       "independentExpectedBehavior": "Users without product view permission cannot inspect product price history.",
       "fixtureSetup": "SQLite product with recorded price history and a session with an empty permission set.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-BARCODE-018",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor entry is disabled without product management permission",
+      "assertionEvidence": "Under an empty-permission session, the product editor entry is disabled, so the barcode copy control cannot be opened.",
+      "independentExpectedBehavior": "Users without product management permission cannot access the product editor barcode-copy action.",
+      "fixtureSetup": "ProductsPage with a no-permission AppUser session.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1709,10 +1720,6 @@
     {
       "functionId": "BAR-004",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "permissions"
     },
     {
       "functionId": "BAR-005",
