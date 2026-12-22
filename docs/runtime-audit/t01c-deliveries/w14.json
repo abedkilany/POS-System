@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4ebc1464f28a54ab52d240c2473b4c97578759a6",
+  "latestCommit": "2356d069ad2672b3520a552bf1260c11a1edf36a",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -426,6 +426,138 @@
       "independentExpectedBehavior": "A session with no permissions receives StateError; profile currency/default fields remain unchanged and no store_profile sync row is emitted.",
       "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-003-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot replace the configured branch list; StateError is asserted and branch state remains unchanged.",
+      "independentExpectedBehavior": "A restricted session cannot replace the configured branch list; StateError is asserted and branch state remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-004-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot edit legal name; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot edit legal name; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-005-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot edit logo file metadata; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot edit logo file metadata; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-006-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot change base currency; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot change base currency; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-007-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot change the legacy USD/LBP rate; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot change the legacy USD/LBP rate; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-008-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot edit invoice numbering prefix; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot edit invoice numbering prefix; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-020-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot add a branch through profile update; StateError and no mutation are asserted.",
+      "independentExpectedBehavior": "A restricted session cannot add a branch through profile update; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-006-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "currency input bounds are normalized",
+      "assertionEvidence": "A serialized currency with whitespace, lower-case code, decimal places above supported maximum, negative cash precision, and unknown rounding method is read back as uppercase/trimmed code, trimmed labels, precision 6/0, and nearest rounding.",
+      "independentExpectedBehavior": "A serialized currency with whitespace, lower-case code, decimal places above supported maximum, negative cash precision, and unknown rounding method is read back as uppercase/trimmed code, trimmed labels, precision 6/0, and nearest rounding.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-006-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "configured currency rate changes sale posting",
+      "assertionEvidence": "After configuring USD base and LBP invoice currency, a USD 10 line posts as LBP 900,000 and base amount USD 10. Expected amount is independently calculated as 10 \u00d7 90,000.",
+      "independentExpectedBehavior": "After configuring USD base and LBP invoice currency, a USD 10 line posts as LBP 900,000 and base amount USD 10. Expected amount is independently calculated as 10 \u00d7 90,000.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-007-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "configured currency rate changes sale posting",
+      "assertionEvidence": "An independently calculated USD-to-LBP rate affects posted invoice totals across sales and settings.",
+      "independentExpectedBehavior": "An independently calculated USD-to-LBP rate affects posted invoice totals across sales and settings.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-002-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent profile writes do not persist a hybrid profile",
+      "assertionEvidence": "Two concurrent writes from the same original snapshot are followed by SQLite reload; assertions require either complete winner, not a merged hybrid.",
+      "independentExpectedBehavior": "Two concurrent writes from the same original snapshot are followed by SQLite reload; assertions require either complete winner, not a merged hybrid.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-006-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "concurrent profile writes do not persist a hybrid profile",
+      "assertionEvidence": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
+      "independentExpectedBehavior": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -463,19 +595,11 @@
     },
     {
       "functionId": "SET-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-002",
       "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-003",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-003",
-      "axis": "permissions"
     },
     {
       "functionId": "SET-003",
@@ -503,10 +627,6 @@
     },
     {
       "functionId": "SET-004",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-004",
       "axis": "cross_module"
     },
     {
@@ -531,10 +651,6 @@
     },
     {
       "functionId": "SET-005",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-005",
       "axis": "cross_module"
     },
     {
@@ -555,23 +671,7 @@
     },
     {
       "functionId": "SET-006",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-006",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "concurrency"
     },
     {
       "functionId": "SET-006",
@@ -580,14 +680,6 @@
     {
       "functionId": "SET-007",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-007",
@@ -611,10 +703,6 @@
     },
     {
       "functionId": "SET-008",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-008",
       "axis": "cross_module"
     },
     {
@@ -636,10 +724,6 @@
     {
       "functionId": "SET-020",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "permissions"
     },
     {
       "functionId": "SET-020",
@@ -687,8 +771,9 @@
     }
   ],
   "potentialDefects": [
-    "Invalid-boundary, retry/idempotency, concurrency, and failure-atomicity behavior remain untested for these profile operations; no runtime behavior was observed because execution was prohibited."
+    "Retry/idempotency, failure-injection atomicity, synchronization conflict resolution, and additional per-function concurrency cases remain untested; no behavior was observed at runtime because test execution was prohibited."
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
-  "execution": "NOT_RUN"
+  "execution": "NOT_RUN",
+  "latestTestCommit": "2356d069ad2672b3520a552bf1260c11a1edf36a"
 }
