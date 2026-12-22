@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b1c17fa9e04ab71ba619d26d030e2fb707c3f825",
+  "latestCommit": "924bc12efb6db18e180ec605721f598ef12ba4ec",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -839,6 +839,33 @@
       "independentExpectedBehavior": "A failed remote approval attempt must not partially apply local Host-transfer approval; local approval is committed through the local domain API only after the caller receives an accepted result.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W20-008",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "non-Host approval is refused before request and preserves client ownership after reopen",
+      "assertionEvidence": [
+        "A Direct approval request from a Client returns a Host-only denial and the injected HTTP client receives zero requests.",
+        "The refused operation creates no local approval marker or host-transfer outbox change."
+      ],
+      "independentExpectedBehavior": "Only a Host may submit the Direct host-transfer approval command; a Client denial has no local transfer side effects.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-008",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "non-Host approval is refused before request and preserves client ownership after reopen",
+      "assertionEvidence": [
+        "After the Client denial, reopening the same isolated SQLite file preserves the Client role and original Host pointer, with no approval marker."
+      ],
+      "independentExpectedBehavior": "A rejected non-owner approval attempt leaves the client identity unchanged across app-store reinitialization.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -864,19 +891,11 @@
     },
     {
       "functionId": "SYS-019",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-019",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "SYS-019",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-019",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-020",
@@ -1223,6 +1242,7 @@
     "Each test uses a unique temporary SQLite database, mocked SharedPreferences and mocked secure storage. AppStores are prepared and disposed before database shutdown/reopen.",
     "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
+    "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
     "Device access tests cover local per-device lifecycle state and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
