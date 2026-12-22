@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "16683adcf333331b131026d65a17fa88a55f479e",
+  "latestCommit": "8fea424926f3260a93893f18e694900887f99e90",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -656,6 +656,28 @@
       "testDeclaration": "unknown-table query fails without damaging the database or later reads",
       "assertionEvidence": "A read-only query against a missing table surfaces an error; the next valid SQL view returns the original fixture row, and SQLite integrity_check reports ok.",
       "independentExpectedBehavior": "An invalid database query must fail without corrupting stored rows or preventing later valid reads from the same database."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-034",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-ROW",
+      "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
+      "assertionEvidence": "BusinessSqliteStore.upsertEntityPayload inserts the customer through the supported typed-row API; LocalDatabaseService.adminEntries returns its id/name before and after reopen, and a SQL editor query returns those same values from the typed table.",
+      "independentExpectedBehavior": "The database admin data view must expose persisted typed business rows and continue to show them after a clean close and reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-034",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-PHYSICAL",
+      "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
+      "assertionEvidence": "A typed customer row is physically inserted with BusinessSqliteStore.upsertEntityPayload into a temporary SQLite file; PRAGMA table_info confirms expected customers columns, and after reopen the admin snapshot and SQL query read the row from that file; integrity_check is ok.",
+      "independentExpectedBehavior": "The admin browser must reflect actual file-backed table structure and row contents from SQLite, not only a serialized test fixture."
     }
   ],
   "remainingPairs": [
@@ -753,19 +775,11 @@
     },
     {
       "functionId": "SYS-034",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-034",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "SYS-034",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-034",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-035",
@@ -945,7 +959,8 @@
     "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
     "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
     "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
-    "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted."
+    "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
+    "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
