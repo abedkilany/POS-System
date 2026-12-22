@@ -385,7 +385,15 @@ void main() {
     await expectLater(
       store.commerce.createPurchaseReturn(
         sourcePurchaseId: received.id,
-        items: _twoUnits,
+        items: <PurchaseItem>[
+          PurchaseItem(
+            sourceLineId: received.items.single.lineId,
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 1,
+            unitCost: 6,
+          ),
+        ],
       ),
       throwsStateError,
     );
@@ -516,6 +524,11 @@ void main() {
       throwsStateError,
     );
     expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
+    final afterReplay = await store.commerce.reloadPurchaseFromSqlite(draft.id);
+    expect(afterReplay!.supplierId, 'audit-w02-updated-supplier');
+    expect(afterReplay.items.single.quantity, 3);
+    expect(afterReplay.items.single.unitCost, 7);
+    expect(afterReplay.paidAmount, 5);
   });
 
   // AUD-T01C-W02-012, AUD-T01C-W02-015, and AUD-T01C-W02-016.
@@ -838,6 +851,10 @@ void main() {
     expect(edited.subtotal, 18);
     expect(edited.items.single.quantity, 3);
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final editedOnDisk =
+        await store.commerce.reloadPurchaseFromSqlite(edited.id);
+    expect(editedOnDisk!.items.single.quantity, 3);
+    expect(editedOnDisk.subtotal, 18);
     expect(
       await store.security.authorizeSensitiveAction(
         action: SensitiveAction.purchaseReverse,
