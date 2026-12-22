@@ -209,6 +209,96 @@ void main() {
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-fail:expense_edit:v2'"), 0);
     });
 
+    test('[AUD-T01C-W05-036] draft edit persists revised amount without adding finance rows', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-persisted', amount: 80));
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-persisted', title: 'Rent revised', amount: 93.40));
+      expect(await _rows('expenses', "id='w05-edit-persisted' AND expense_status='Draft' AND amount=93.4"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-persisted'"), 0);
+    });
+
+    test('[AUD-T01C-W05-037] create draft calculates no posting and retains the entered independent amount', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-create-oracle', amount: 93.40));
+      expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-create-oracle').amount, 93.40);
+      expect(await _rows('expenses', "id='w05-create-oracle' AND amount=93.4"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-create-oracle'"), 0);
+    });
+
+    test('[AUD-T01C-W05-038] creating and revising a draft emits distinct local sync operations', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-create-sync'));
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-create-sync', title: 'Revised'));
+      final ops = store.sync.changes.where((c) => c.entityType == 'expense' && c.entityId == 'w05-create-sync').map((c) => c.operation).toList();
+      expect(ops, containsAll(<String>['create', 'update']));
+    });
+
+    test('[AUD-T01C-W05-039] updating an expense draft publishes its update operation', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-sync'));
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-sync', title: 'Updated draft'));
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && c.entityId == 'w05-update-sync').map((c) => c.operation), contains('update'));
+      expect(await _rows('expenses', "id='w05-update-sync' AND title='Updated draft'"), 1);
+    });
+
+    test('[AUD-T01C-W05-040] posted expense cancellation retains a linked inverse journal', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-post-cancel-inverse', amount: 80));
+      await store.commerce.postExpense('w05-post-cancel-inverse', paidInCash: false);
+      await store.commerce.cancelExpense('w05-post-cancel-inverse', reason: 'inverse check');
+      expect(await _rows('journal_entries', "reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-post-cancel-inverse') AND status='posted'"), 1);
+      expect(store.commerce.expenses.singleWhere((e) => e.id == 'w05-post-cancel-inverse').isCancelled, isTrue);
+    });
+
+    test('[AUD-T01C-W05-041] posted expense cannot be edited through the draft update route', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-guard', amount: 80));
+      await store.commerce.postExpense('w05-edit-guard', paidInCash: false);
+      final posted = store.commerce.expenses.singleWhere((e) => e.id == 'w05-edit-guard');
+      await expectLater(store.commerce.addOrUpdateExpense(posted.copyWith(amount: 90)), throwsStateError);
+      expect(await _rows('expenses', "id='w05-edit-guard' AND expense_status='Posted' AND amount=80"), 1);
+    });
+
+    test('[AUD-T01C-W05-042] overlapping draft edits serialize to one persisted expense row', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-race'));
+      await Future.wait(<Future<void>>[
+        store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-race', title: 'Update A', amount: 81)),
+        store.commerce.addOrUpdateExpense(_draft(store, 'w05-update-race', title: 'Update B', amount: 82)),
+      ]);
+      expect(await _rows('expenses', "id='w05-update-race' AND expense_status='Draft'"), 1);
+      final row = await SqliteMigrationManager.database!.customSelect("SELECT amount,title FROM expenses WHERE id='w05-update-race'").getSingle();
+      expect(<double>[81,82], contains((row.data['amount'] as num).toDouble()));
+      expect(<String>['Update A','Update B'], contains(row.data['title']));
+    });
+
+    test('[AUD-T01C-W05-043] concurrent draft deletes persist one tombstone only', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-delete-race-extra'));
+      await Future.wait(<Future<void>>[
+        store.commerce.deleteDraftExpense('w05-delete-race-extra'),
+        store.commerce.deleteDraftExpense('w05-delete-race-extra'),
+      ]);
+      expect(await _rows('expenses', "id='w05-delete-race-extra' AND deleted_at <> ''"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-delete-race-extra'"), 0);
+    });
+
+    test('[AUD-T01C-W05-044] each bulk posted expense has a local sync post event', () async {
+      await store.commerce.createAndPostExpensesBulk(<Expense>[
+        _draft(store, 'w05-bulk-sync-a', amount: 12), _draft(store, 'w05-bulk-sync-b', amount: 18)]);
+      expect(store.sync.changes.where((c) => c.entityType == 'expense' && (c.entityId == 'w05-bulk-sync-a' || c.entityId == 'w05-bulk-sync-b') && c.operation == 'post').length, 2);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id IN ('w05-bulk-sync-a','w05-bulk-sync-b') AND status='posted'"), 2);
+    });
+
+    test('[AUD-T01C-W05-045] posted expense edit rebuilds accounting at its revised amount', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-accounting', amount: 80));
+      await store.commerce.postExpense('w05-edit-accounting', paidInCash: false);
+      await store.commerce.editPostedExpense(expenseId: 'w05-edit-accounting', expectedVersion: 1, amount: 95);
+      final row = await SqliteMigrationManager.database!.customSelect("SELECT SUM(jl.debit) total FROM journal_lines jl JOIN journal_entries je ON je.id=jl.entry_id WHERE je.reference_id='w05-edit-accounting:expense_edit:v2' AND je.status='posted' AND je.deleted_at='' ").getSingle();
+      expect((row.data['total'] as num).toDouble(), 95);
+      expect(await _rows('expenses', "id='w05-edit-accounting' AND amount=95 AND version=2"), 1);
+    });
+
+    test('[AUD-T01C-W05-046] posted expense edit records original journal and linked inverse before repost', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store, 'w05-edit-reverse', amount: 80));
+      await store.commerce.postExpense('w05-edit-reverse', paidInCash: false);
+      await store.commerce.editPostedExpense(expenseId: 'w05-edit-reverse', expectedVersion: 1, amount: 95);
+      expect(await _rows('journal_entries', "reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-edit-reverse') AND status='posted'"), 1);
+      expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-edit-reverse:expense_edit:v2' AND status='posted'"), 1);
+    });
+
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-repeat'));
       await store.commerce.postExpense('w05-cancel-repeat', paidInCash: false);
