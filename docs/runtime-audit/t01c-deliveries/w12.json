@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f04d6ae",
+  "latestCommit": "13536f7",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -820,6 +820,127 @@
       "independentExpectedBehavior": "A committed transfer revision survives AppStore recreation.",
       "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV023-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "Empty batch id and maxDepth 33 are both rejected with ArgumentError before a trace is returned.",
+      "independentExpectedBehavior": "A trace request requires a nonempty batch id and depth within the supported 0–32 range.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV023-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "A user without inventory-movement read permission is denied before batch details are returned.",
+      "independentExpectedBehavior": "Batch trace data requires inventory-movement read permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV023-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "The traced incoming batch has a destination balance of two, one root batch, and at least two paired transfer movements.",
+      "independentExpectedBehavior": "A two-unit incoming batch must report the destination balance as two and retain its two warehouse movement legs.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV023-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "The batch trace references the transfer order id from the transfer-in/out stock movements.",
+      "independentExpectedBehavior": "A transfer batch trace must point to the warehouse-transfer document that moved it.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV024-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "After changing the incoming transfer movement from two units to one, the audit reports warehouse_transfer_traceability_mismatch.",
+      "independentExpectedBehavior": "A transfer whose incoming and outgoing quantities differ must be flagged as a traceability integrity issue.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV024-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "An empty-permission session is denied the integrity audit call.",
+      "independentExpectedBehavior": "Traceability integrity details require inventory-movement read permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV024-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "For a valid two-unit transfer the audit reports healthy, zero issues, and a persisted movement count; after a one-unit mismatch it reports an issue.",
+      "independentExpectedBehavior": "Equal two-unit transfer legs reconcile; an outgoing two and incoming one do not.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV021-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "An unknown product and warehouse pair returns zero persisted units.",
+      "independentExpectedBehavior": "A nonexistent stock identity has a zero warehouse balance.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV021-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "The Warehouses tab omits the create-warehouse action for a user without warehouse-management permission.",
+      "independentExpectedBehavior": "Warehouse balances and management actions are hidden from a user lacking warehouse access.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV022-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows",
+      "assertionEvidence": "A negative requested history limit is clamped to the minimum result window and returns the sole matching order.",
+      "independentExpectedBehavior": "A malformed negative page limit must not produce an unbounded history result.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV022-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows",
+      "assertionEvidence": "The history API returns the created order id and one-unit line, and a direct SQLite query finds that durable row.",
+      "independentExpectedBehavior": "Transfer history must read the persisted document and its stored line quantity.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -912,56 +1033,12 @@
       "axis": "restart"
     },
     {
-      "functionId": "INV-021",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-021",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-022",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "INV-022",
       "axis": "permissions"
-    },
-    {
-      "functionId": "INV-022",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "INV-022",
       "axis": "restart"
-    },
-    {
-      "functionId": "INV-023",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-023",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-023",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-023",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-024",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-024",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-024",
-      "axis": "calculation"
     },
     {
       "functionId": "INV-025",
