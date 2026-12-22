@@ -163,6 +163,12 @@ void main() {
     expect((await SqliteMigrationManager.database!.customSelect("SELECT COUNT(*) AS n FROM cash_locations WHERE device_id = 'device-w15'").getSingle()).data['n'], 1);
     await store.runtime.reloadAllAfterDatabaseChange();
     expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], 'device-w15');
+    await Future.wait([
+      AccountingService.linkCashDrawerToDevice(cashLocationId: front, deviceId: 'device-w15'),
+      AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: 'device-w15'),
+    ]);
+    expect((await SqliteMigrationManager.database!.customSelect("SELECT COUNT(*) AS n FROM cash_locations WHERE device_id = 'device-w15'").getSingle()).data['n'], 1);
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: 'device-w15');
 
     await expectLater(AccountingService.linkCashDrawerToDevice(cashLocationId: '', deviceId: 'device-w15'), throwsA(isA<ArgumentError>()));
     await expectLater(AccountingService.linkCashDrawerToDevice(cashLocationId: backup, deviceId: ''), throwsA(isA<ArgumentError>()));
@@ -171,7 +177,10 @@ void main() {
 
     await AccountingService.unlinkCashDrawerFromDevice(deviceId: '');
     expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], 'device-w15');
-    await AccountingService.unlinkCashDrawerFromDevice(deviceId: ' device-w15 ');
+    await Future.wait([
+      AccountingService.unlinkCashDrawerFromDevice(deviceId: ' device-w15 '),
+      AccountingService.unlinkCashDrawerFromDevice(deviceId: ' device-w15 '),
+    ]);
     await store.runtime.reloadAllAfterDatabaseChange();
     final afterUnlink = await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle();
     expect(afterUnlink.data['device_id'], '');
@@ -180,7 +189,7 @@ void main() {
   });
 
   test('AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook',
-    // Pair case IDs: AUD-T01C-W15-029, AUD-T01C-W15-030, AUD-T01C-W15-031, AUD-T01C-W15-032
+    // Pair case IDs: AUD-T01C-W15-029, AUD-T01C-W15-030, AUD-T01C-W15-031, AUD-T01C-W15-032, AUD-T01C-W15-071, AUD-T01C-W15-072
     () async {
     await store.sync.ensureLoaded();
     await AccountingService.createCashLocation(name: 'Policy drawer', type: 'cash_drawer', code: 'W15-CASH', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
@@ -209,13 +218,16 @@ void main() {
   });
 
   test('AUD-T01C-W15-009 persisted invoice print settings select configured output',
-    // Pair case IDs: AUD-T01C-W15-044, AUD-T01C-W15-045, AUD-T01C-W15-046
+    // Pair case IDs: AUD-T01C-W15-044, AUD-T01C-W15-045, AUD-T01C-W15-046, AUD-T01C-W15-073
     () async {
     await store.sync.ensureLoaded();
     const printer = PrintPrinterProfile(id: 'w15-printer', name: 'Receipt printer', url: 'usb://w15');
     const invoice = PrintDocumentSettings(format: PrintPaperFormats.mm80, printerId: 'w15-printer', directPrint: true, copies: 2);
     final printSettings = PrintSettings(showOptionsBeforePrint: false, printers: <PrintPrinterProfile>[printer], documents: const <String, PrintDocumentSettings>{PrintDocumentKeys.salesInvoice: invoice});
-    await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(printSettings: printSettings));
+    await Future.wait([
+      store.runtime.updateStoreProfile(store.runtime.profile.copyWith(printSettings: printSettings)),
+      store.runtime.updateStoreProfile(store.runtime.profile.copyWith(printSettings: printSettings)),
+    ]);
     await store.runtime.reloadAllAfterDatabaseChange();
 
     final selection = await PrintService.resolveSelection(context: null, profile: store.runtime.profile, documentKey: PrintDocumentKeys.salesInvoice, allowedFormats: PrintDocumentKeys.allowedFormatsFor(PrintDocumentKeys.salesInvoice));
@@ -373,10 +385,11 @@ void main() {
   });
 
   testWidgets('AUD-T01C-W15-015 shortcut edit and reset change the sales search key',
-    // Pair case IDs: AUD-T01C-W15-069, AUD-T01C-W15-070
+    // Pair case IDs: AUD-T01C-W15-069, AUD-T01C-W15-070, AUD-T01C-W15-074
     (tester) async {
     await store.catalog.addOrUpdateProduct(support.phase5Product(id: 'w15-shortcut-product', code: 'W15-SHORT', stock: 1, price: 10, cost: 4));
-    await SaleShortcutSettings.defaults().copyWithSaleActionKey(SaleShortcutAction.searchProduct, 'F6').save();
+    final customSearchShortcut = SaleShortcutSettings.defaults().copyWithSaleActionKey(SaleShortcutAction.searchProduct, 'F6');
+    await Future.wait([customSearchShortcut.save(), customSearchShortcut.save()]);
     tester.view.physicalSize = const Size(1400, 1100);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -419,5 +432,75 @@ void main() {
     await showSalesPage();
     await pressSearchKey(LogicalKeyboardKey.f2);
     expect(searchField, findsOneWidget);
+  });
+
+  test('AUD-T01C-W15-016 concurrent device-name edits settle to one persisted requested name',
+    // Pair case IDs: AUD-T01C-W15-075
+    () async {
+    await store.sync.ensureLoaded();
+    final before = store.sync.changes.where((change) => change.entityType == 'app_identity').length;
+    await Future.wait([
+      store.runtime.updateDeviceName('Register North'),
+      store.runtime.updateDeviceName('Register South'),
+    ]);
+    final afterWrites = store.runtime.identity.deviceName;
+    expect(<String>{'Register North', 'Register South'}, contains(afterWrites));
+    expect(store.sync.changes.where((change) => change.entityType == 'app_identity'), hasLength(before + 2));
+    await store.runtime.reloadAllAfterDatabaseChange();
+    expect(store.runtime.identity.deviceName, afterWrites);
+  });
+
+  test('AUD-T01C-W15-017 injected drawer write failures roll back link and unlink state',
+    // Pair case IDs: AUD-T01C-W15-076, AUD-T01C-W15-077
+    () async {
+    await AccountingService.createCashLocation(name: 'Failure drawer A', type: 'cash_drawer', code: 'W15-FAIL-A');
+    await AccountingService.createCashLocation(name: 'Failure drawer B', type: 'cash_drawer', code: 'W15-FAIL-B');
+    final db = SqliteMigrationManager.database!;
+    final first = (await db.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-FAIL-A'").getSingle()).data['id'].toString();
+    final second = (await db.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-FAIL-B'").getSingle()).data['id'].toString();
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: first, deviceId: 'device-w15');
+    await db.customStatement("CREATE TRIGGER w15_fail_link BEFORE UPDATE OF device_id ON cash_locations WHEN NEW.device_id = 'device-w15' AND NEW.branch_id = 'branch-fail' BEGIN SELECT RAISE(ABORT, 'injected link failure'); END");
+    await expectLater(AccountingService.linkCashDrawerToDevice(cashLocationId: second, deviceId: 'device-w15', branchId: 'branch-fail'), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_link');
+    expect((await db.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(first)]).getSingle()).data['device_id'], 'device-w15');
+    expect((await db.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(second)]).getSingle()).data['device_id'], '');
+
+    await db.customStatement("CREATE TRIGGER w15_fail_unlink BEFORE UPDATE OF device_id ON cash_locations WHEN OLD.device_id = 'device-w15' AND NEW.device_id = '' BEGIN SELECT RAISE(ABORT, 'injected unlink failure'); END");
+    await expectLater(AccountingService.unlinkCashDrawerFromDevice(deviceId: 'device-w15'), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_unlink');
+    expect((await db.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(first)]).getSingle()).data['device_id'], 'device-w15');
+    expect((await db.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(second)]).getSingle()).data['device_id'], '');
+  });
+
+  test('AUD-T01C-W15-018 injected single-key setting writes preserve prior values',
+    // Pair case IDs: AUD-T01C-W15-078, AUD-T01C-W15-079, AUD-T01C-W15-080, AUD-T01C-W15-081
+    () async {
+    final db = SqliteMigrationManager.database!;
+    await store.runtime.saveLocale(const Locale('en'));
+    await store.runtime.saveThemeMode(ThemeMode.light);
+    Future<void> failKey(String triggerName, String settingKey) async {
+      await db.customStatement("CREATE TRIGGER $triggerName BEFORE INSERT ON settings WHEN NEW.key = '$settingKey' BEGIN SELECT RAISE(ABORT, 'injected preference failure'); END");
+    }
+
+    await failKey('w15_fail_locale', 'locale_v1');
+    await expectLater(store.runtime.saveLocale(const Locale('ar')), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_locale');
+    expect((await store.runtime.loadLocale()).languageCode, 'en');
+
+    await failKey('w15_fail_theme', 'theme_mode_v1');
+    await expectLater(store.runtime.saveThemeMode(ThemeMode.dark), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_theme');
+    expect(await store.runtime.loadThemeMode(), ThemeMode.light);
+
+    await SaleShortcutSettings.defaults().copyWithSaleActionKey(SaleShortcutAction.searchProduct, 'F6').save();
+    await failKey('w15_fail_shortcuts', SaleShortcutSettings.storageKey);
+    await expectLater(SaleShortcutSettings.defaults().copyWithSaleActionKey(SaleShortcutAction.searchProduct, 'F8').save(), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_shortcuts');
+    expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6');
+
+    await failKey('w15_fail_shortcut_reset', SaleShortcutSettings.storageKey);
+    await expectLater(SaleShortcutSettings.defaults().save(), throwsA(anything));
+    await db.customStatement('DROP TRIGGER w15_fail_shortcut_reset');
+    expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6');
   });
 }
