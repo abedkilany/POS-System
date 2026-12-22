@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "09ffce177157c483bad166f03b1245b688e2e897",
+  "latestCommit": "cd6c075c1125a7d84899b96b01cbbff35170f107",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -879,17 +879,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "SET-022",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W14-SET-022-X-02",
-      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
-      "testDeclaration": "posted sales freeze store configuration used at posting",
-      "assertionEvidence": "A posted sale snapshot retains the sale invoice currency default that was active when the sale was created.",
-      "independentExpectedBehavior": "A posted sale snapshot retains the sale invoice currency default that was active when the sale was created.",
-      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "SET-001",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W14-SET-001-I-01",
@@ -943,86 +932,212 @@
       "independentExpectedBehavior": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
       "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
-    {
-      "functionId": "SET-002",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-002",
-      "axis": "failure_atomicity"
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-002-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-003",
-      "axis": "retry_idempotency"
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-003-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-004-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-005-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-006-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-007-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-008-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-020-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W14-SET-022-RI-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "replaying profile configuration retains one logical setting value",
+      "assertionEvidence": "The exact same full profile request is applied twice; after SQLite reload, scalar settings remain fixed and branch/currency/rate arrays each contain exactly one intended logical row. The test also asserts a single store_profile sync change to detect duplicate retry output.",
+      "independentExpectedBehavior": "An identical retry leaves one logical setting/branch/rate entry and one store_profile sync change. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; deterministic profile values; same object is submitted twice then reloaded; sync log is loaded before the first submission.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-002-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-003",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-003-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-004",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-004",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-004-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-005",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-005-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-006",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-006",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-006-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-007",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-007",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-007-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-008",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-008",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-008-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-020",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-020-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "SET-022",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "failure_atomicity"
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-022-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": []
     }
   ],
+  "remainingPairs": [],
   "potentialDefects": [
-    "Retry/idempotency and failure-injection atomicity remain untested. No runtime behavior was observed because execution was prohibited."
+    "Identical store-profile updates appear to append a fresh store_profile sync change each time; the replay test expects only one and may fail. This is unexecuted.",
+    "updateStoreProfile updates in-memory profile and sync state before awaiting SQLite persistence. The injected SQLite trigger test expects rollback and may fail, revealing a failure-atomicity defect. This is unexecuted."
   ],
-  "status": "PARTIAL_REVIEW_REQUIRED",
+  "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "09ffce177157c483bad166f03b1245b688e2e897"
+  "latestTestCommit": "cd6c075c1125a7d84899b96b01cbbff35170f107"
 }
