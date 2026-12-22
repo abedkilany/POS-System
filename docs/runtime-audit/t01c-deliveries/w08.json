@@ -3,7 +3,7 @@
   "workerId": "W08",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "45be1fa1de2e3785df1414798ccfc34d79d108d2",
+  "latestCommit": "1db157d25a0f1b4e897831468e8e137958b73101",
   "exactAssignedPairs": [
     {
       "functionId": "SUP-001",
@@ -926,6 +926,138 @@
       "independentExpectedBehavior": "A quote tombstone must produce one durable sync deletion payload.",
       "fixtureSetup": "Create/delete quote and query sync_events by entity type, ID and operation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W08-DLV002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-INVALID_BOUNDARY marking an unknown delivery note returns argument error",
+      "assertionEvidence": "Unknown note ID is rejected and no row is created.",
+      "independentExpectedBehavior": "A delivery status transition requires an existing note and must not fabricate a document.",
+      "fixtureSetup": "Call mark-delivered with a unique missing ID and query table by ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-DLV002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-PERMISSIONS view-only role cannot mark delivery note delivered",
+      "assertionEvidence": "View-only session is rejected and the persisted note remains Draft.",
+      "independentExpectedBehavior": "Changing delivery state requires delivery_notes.manage.",
+      "fixtureSetup": "Create sale/note, apply sales-view-only role, call status transition and inspect SQL.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-DLV002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-CONCURRENCY concurrent delivery confirmations produce one transition event",
+      "assertionEvidence": "Parallel confirmation leaves status Delivered and one durable deliver event.",
+      "independentExpectedBehavior": "Concurrent repeats of a status transition must converge to one logical transition.",
+      "fixtureSetup": "Create note, dispatch two mark-delivered operations concurrently, inspect status and events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-DLV002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-FAILURE_ATOMICITY failed delivery transition preserves draft state",
+      "assertionEvidence": "A trigger abort leaves durable and cached status Draft and no transition event.",
+      "independentExpectedBehavior": "Failed delivery status persistence must retain prior state and omit its sync event.",
+      "fixtureSetup": "Create Draft note, install status-specific update abort trigger, call transition, remove trigger and inspect SQL/cache/event.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-DLV002-RESTART",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-RESTART delivered note status survives new AppStore initialization",
+      "assertionEvidence": "A new store loads the note as Delivered and SQLite stores that status.",
+      "independentExpectedBehavior": "Committed delivery status must survive application restart.",
+      "fixtureSetup": "Create and mark note delivered, prepare/dispose store, initialize new store on same DB and query.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-DLV002-SYNC",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV002-SYNC delivery transition writes one sync event",
+      "assertionEvidence": "One deliver event is durable and payload records Delivered.",
+      "independentExpectedBehavior": "A successful state transition must be represented by one durable sync event.",
+      "fixtureSetup": "Create note, mark delivered, query event by entity/ID/operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W08-DLV003-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-INVALID_BOUNDARY deleting unknown delivery note is a no-op",
+      "assertionEvidence": "Absent note produces no delivery row or event.",
+      "independentExpectedBehavior": "Deleting an absent delivery note must not fabricate state or sync events.",
+      "fixtureSetup": "Call delete for unique missing ID and query SQL and sync table.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-DLV003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-PERMISSIONS view-only role cannot delete delivery note",
+      "assertionEvidence": "View-only role is denied and the existing delivery note remains live.",
+      "independentExpectedBehavior": "Deleting a delivery note requires its manage permission.",
+      "fixtureSetup": "Create sale/note, apply restricted session, call delete and inspect deletion field.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-DLV003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-CONCURRENCY concurrent delivery deletes persist one tombstone event",
+      "assertionEvidence": "Two concurrent deletes leave one tombstone and one deletion event.",
+      "independentExpectedBehavior": "Parallel deletes must converge to one logical deletion and sync event.",
+      "fixtureSetup": "Create note, concurrently call delete twice, query tombstone and event counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-DLV003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-FAILURE_ATOMICITY failed delivery deletion retains live note",
+      "assertionEvidence": "A trigger-aborted delete leaves durable and cached note live with no delete event.",
+      "independentExpectedBehavior": "Failed note deletion must leave prior state and sync history unchanged.",
+      "fixtureSetup": "Create note, install ID-scoped deleted_at trigger, call delete, remove trigger, inspect SQL/cache/events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-DLV003-RESTART",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-RESTART deleted delivery note remains tombstoned after restart",
+      "assertionEvidence": "Fresh AppStore load retains one tombstoned delivery note after delete.",
+      "independentExpectedBehavior": "A committed note deletion must survive application restart.",
+      "fixtureSetup": "Create/delete note, initialize a new AppStore over the same database and inspect SQL/cache.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-DLV003-SYNC",
+      "testPath": "test/runtime_audit_w08_quotation_delivery_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-DLV003-SYNC delivery deletion persists one tombstone payload",
+      "assertionEvidence": "Exactly one durable delete event identifies the note and its tombstone remains.",
+      "independentExpectedBehavior": "A delivery note tombstone must generate one sync deletion payload.",
+      "fixtureSetup": "Create/delete note, query sync events by entity and unique ID.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1072,54 +1204,6 @@
     {
       "functionId": "DLV-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "restart"
-    },
-    {
-      "functionId": "DLV-002",
-      "axis": "sync"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "DLV-003",
-      "axis": "sync"
     },
     {
       "functionId": "DLV-004",
@@ -1350,6 +1434,21 @@
       "functionId": "QUO-003",
       "area": "failure_atomicity",
       "details": "Quotation cache is marked deleted and a sync change is recorded before awaited persistence; the trigger test verifies whether failure leaves partial cache/outbox state."
+    },
+    {
+      "functionId": "DLV-002",
+      "area": "failure_atomicity",
+      "details": "markDeliveryNoteDelivered updates cache and records sync state before the awaited save; injected update failure may leave partial state."
+    },
+    {
+      "functionId": "DLV-002",
+      "area": "concurrency",
+      "details": "Two concurrent mark-delivered calls can read Draft before either save and may append duplicate deliver events."
+    },
+    {
+      "functionId": "DLV-003",
+      "area": "failure_atomicity",
+      "details": "deleteDeliveryNote updates cache and sync state before awaited persistence; injected update failure may leave partial state."
     }
   ],
   "status": "PARTIAL_WRITTEN",
