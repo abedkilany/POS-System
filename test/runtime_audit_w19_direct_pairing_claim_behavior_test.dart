@@ -85,8 +85,9 @@ void main() {
   test('same-store Direct claim updates client identity and provisional settings',
       () async {
     final fixture = await _clientFixture();
+    var activeStore = fixture.store;
     addTearDown(() async {
-      fixture.store.dispose();
+      activeStore.dispose();
       await LocalDatabaseService.flushPendingWrites();
       await LocalDatabaseService.resetForTesting();
       await fixture.directory.delete(recursive: true);
@@ -105,7 +106,7 @@ void main() {
         200,
       );
     });
-    final pairing = DirectPeerPairingService(fixture.store, client: client);
+    final pairing = DirectPeerPairingService(activeStore, client: client);
 
     final result = await pairing.claimPairingCode(
       const DirectSyncSettings(
@@ -150,6 +151,24 @@ void main() {
           .peerDeviceId,
       'DV-W19-EXPECTED-HOST',
     );
+
+    activeStore.dispose();
+    await LocalDatabaseService.flushPendingWrites();
+    await LocalDatabaseService.resetForTesting();
+    final reopenedDb = VentioDriftDatabase(NativeDatabase(File(
+        '${fixture.directory.path}${Platform.pathSeparator}claim.sqlite')));
+    await reopenedDb.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDb);
+    activeStore = AppStore();
+    await activeStore.runtime.initialize();
+    expect(activeStore.runtime.identity.storeId, 'ST-W19-CLAIM');
+    expect(activeStore.runtime.identity.branchId, 'BR-W19-CLAIM');
+    expect(activeStore.runtime.identity.hostDeviceId, 'DV-W19-EXPECTED-HOST');
+    expect(activeStore.runtime.identity.deviceToken, 'new-client-device-token');
+    expect(activeStore.runtime.identity.activeSyncTransportNormalized, 'direct');
+    final reloadedSettings = DirectSyncSettings.load();
+    expect(reloadedSettings.peerDeviceId, 'DV-W19-EXPECTED-HOST');
+    expect(reloadedSettings.setupComplete, isFalse);
   });
 
   test('foreign-store Direct claim leaves client identity and settings unchanged',
