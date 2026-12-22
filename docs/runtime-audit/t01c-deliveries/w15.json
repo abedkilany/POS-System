@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "eb7448a",
+  "latestCommit": "ddd3cf5",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -875,13 +875,130 @@
       "independentExpectedBehavior": "the reset default is consumed by the sales workflow after settings update",
       "fixtureSetup": "restore defaults from shortcut settings, then mount SalesPage and send F2; observe sale search field",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-073",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "assertionEvidence": "two concurrent identical profile writes complete and the persisted invoice printer defaults resolve to the requested values",
+      "independentExpectedBehavior": "concurrent saves of the same output configuration preserve the printer, format, direct-print and copies choices together",
+      "fixtureSetup": "same SQLite AppStore; submit identical PrintSettings snapshots concurrently, reload profile and call PrintService.resolveSelection for salesInvoice",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-074",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-015 shortcut edit and reset change the sales search key",
+      "assertionEvidence": "two concurrent identical keyboard shortcut saves complete and the configured F6 key opens SalesPage search",
+      "independentExpectedBehavior": "parallel writes of the same shortcut binding converge to the requested key used by the sales page",
+      "fixtureSetup": "save same shortcut settings object concurrently, then mount SalesPage and send F6",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-071",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
+      "assertionEvidence": "concurrent attempts to link the same device to two active drawers leave exactly one cash_locations row assigned to that device",
+      "independentExpectedBehavior": "a device cannot remain linked to two drawers after concurrent link operations",
+      "fixtureSetup": "SQLite AppStore with two cash drawer rows; run linkCashDrawerToDevice on both concurrently and count matching device assignments",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-072",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
+      "assertionEvidence": "two concurrent unlink calls complete and leave the linked drawer device_id empty",
+      "independentExpectedBehavior": "concurrent repeated unlink leaves no active device association",
+      "fixtureSetup": "link device-w15 to a drawer, run unlinkCashDrawerFromDevice twice concurrently, then read the SQL row",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-075",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-016 concurrent device-name edits settle to one persisted requested name",
+      "assertionEvidence": "two concurrent distinct rename requests complete; final in-memory name is one submitted value, two identity sync changes are recorded, and reload reads the same final value",
+      "independentExpectedBehavior": "concurrent set-name operations converge to one of the requested names and the durable identity agrees with the reported final identity",
+      "fixtureSetup": "phase5 SQLite AppStore; sync loaded; issue Register North and Register South renames concurrently, then reload runtime identity",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-076",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-017 injected drawer write failures roll back link and unlink state",
+      "assertionEvidence": "a SQLite trigger aborts the target drawer update after the prior drawer clear has begun; the linking transaction restores the original association",
+      "independentExpectedBehavior": "the previously linked drawer still owns device-w15 and the target drawer remains unlinked after mid-transaction failure",
+      "fixtureSetup": "SQLite AppStore with two cash_drawer rows; create BEFORE UPDATE trigger that raises ABORT at the link target or unlink write, invoke service and inspect both SQL rows after failure",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-077",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-017 injected drawer write failures roll back link and unlink state",
+      "assertionEvidence": "a SQLite trigger aborts the unlink UPDATE; the original drawer association remains intact",
+      "independentExpectedBehavior": "an injected unlink write failure leaves device-w15 associated with its drawer",
+      "fixtureSetup": "SQLite AppStore with two cash_drawer rows; create BEFORE UPDATE trigger that raises ABORT at the link target or unlink write, invoke service and inspect both SQL rows after failure",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-078",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-018 injected single-key setting writes preserve prior values",
+      "assertionEvidence": "a SQLite trigger aborts the locale preference INSERT and the previously saved locale remains readable after the trigger is removed",
+      "independentExpectedBehavior": "failed locale persistence leaves the previous English locale value intact",
+      "fixtureSetup": "SQLite-backed LocalDatabaseService; establish the prior preference, install BEFORE INSERT trigger on exact settings.key to raise ABORT, attempt write, drop trigger, then load the persisted setting",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-079",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-018 injected single-key setting writes preserve prior values",
+      "assertionEvidence": "a SQLite trigger aborts the theme preference INSERT and the previously saved theme remains readable",
+      "independentExpectedBehavior": "failed theme persistence leaves the previous light theme value intact",
+      "fixtureSetup": "SQLite-backed LocalDatabaseService; establish the prior preference, install BEFORE INSERT trigger on exact settings.key to raise ABORT, attempt write, drop trigger, then load the persisted setting",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-013",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-080",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-018 injected single-key setting writes preserve prior values",
+      "assertionEvidence": "a SQLite trigger aborts a shortcut preference write and the prior saved F6 key remains readable",
+      "independentExpectedBehavior": "failed shortcut configuration save preserves the prior F6 mapping",
+      "fixtureSetup": "SQLite-backed LocalDatabaseService; establish the prior preference, install BEFORE INSERT trigger on exact settings.key to raise ABORT, attempt write, drop trigger, then load the persisted setting",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W15-081",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-018 injected single-key setting writes preserve prior values",
+      "assertionEvidence": "a SQLite trigger aborts saving shortcut defaults and the existing custom F6 mapping remains readable",
+      "independentExpectedBehavior": "failed reset does not overwrite the custom keyboard mapping",
+      "fixtureSetup": "SQLite-backed LocalDatabaseService; establish the prior preference, install BEFORE INSERT trigger on exact settings.key to raise ABORT, attempt write, drop trigger, then load the persisted setting",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SET-009",
-      "axis": "concurrency"
-    },
     {
       "functionId": "SET-009",
       "axis": "cross_module"
@@ -892,23 +1009,11 @@
     },
     {
       "functionId": "SET-010",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-010",
       "axis": "restart"
     },
     {
       "functionId": "SET-011",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-011",
       "axis": "restart"
-    },
-    {
-      "functionId": "SET-012",
-      "axis": "concurrency"
     },
     {
       "functionId": "SET-012",
@@ -917,14 +1022,6 @@
     {
       "functionId": "SET-012",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-013",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-013",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-013",
@@ -952,23 +1049,7 @@
     },
     {
       "functionId": "SET-016",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-016",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-016",
       "axis": "sync"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-017",
@@ -981,10 +1062,6 @@
     {
       "functionId": "SET-018",
       "axis": "restart"
-    },
-    {
-      "functionId": "SET-019",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-019",
@@ -1019,6 +1096,10 @@
     {
       "functionId": "SET-014/SET-015",
       "evidence": "A same-value store-profile retry emits another store_profile sync change. No stable request key or deduplication contract is exposed for these setting mutations."
+    },
+    {
+      "functionId": "SET-018",
+      "evidence": "BarcodeFeedbackService.saveSettings writes sound, vibration and volume as three sequential LocalDatabaseService.setString calls without a transaction. A write failure at the second/third key can leave a mixed preference state; no current atomic batch write API is exposed."
     }
   ],
   "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
