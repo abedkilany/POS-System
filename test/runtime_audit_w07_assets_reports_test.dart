@@ -382,6 +382,59 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W07-ACC017-ATOMIC audit failure rolls asset and acquisition journal back',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetAccountId = await _w07AssetAccount();
+      await database.customStatement('''
+        CREATE TRIGGER w07_reject_asset_audit
+        BEFORE INSERT ON audit_logs
+        WHEN NEW.action = 'create_fixed_asset'
+        BEGIN SELECT RAISE(ABORT, 'w07 injected asset audit failure'); END
+      ''');
+      await expectLater(
+        AccountingService.createFixedAsset(
+          code: 'W07-FA-017-ATOMIC',
+          name: 'W07 atomic asset',
+          category: 'equipment',
+          acquisitionDate: DateTime.utc(2026, 1, 1),
+          purchaseValue: 75,
+          assetAccountId: assetAccountId,
+          paymentAccountId: 'acc_cash',
+        ),
+        throwsA(isA<Object>()),
+      );
+      final persisted = await database.customSelect(
+        '''SELECT
+             (SELECT COUNT(*) FROM fixed_assets WHERE code = 'W07-FA-017-ATOMIC') AS assets,
+             (SELECT COUNT(*) FROM journal_entries WHERE reference_type = 'fixed_asset') AS journals''',
+      ).getSingle();
+      expect(persisted.data['assets'], 0);
+      expect(persisted.data['journals'], 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC018-BOUNDARY missing asset id is rejected without a schedule',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      await expectLater(
+        AccountingService.runDepreciationForAsset(
+          assetId: 'w07-missing-fixed-asset',
+          throughDate: DateTime.utc(2026, 3, 31),
+        ),
+        throwsArgumentError,
+      );
+      final rows = await database.customSelect(
+        'SELECT COUNT(*) AS n FROM fixed_asset_depreciation',
+      ).getSingle();
+      expect(rows.data['n'], 0);
+    },
+  );
+
+  test(
     'AUD-T01C-W07-ACC018-RESTART persisted depreciation remains idempotent after reopen',
     () async {
       final directory = await Directory.systemTemp.createTemp('w07-assets-');
