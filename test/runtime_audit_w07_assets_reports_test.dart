@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -376,6 +378,54 @@ void main() {
       ).getSingle();
       expect(persisted.data['schedules'], 0);
       expect(persisted.data['journals'], 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC018-RESTART persisted depreciation remains idempotent after reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-assets-');
+      final file = File('${directory.path}/w07.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      final assetId = await _w07CreateAsset(
+        database,
+        code: 'W07-FA-018-RESTART',
+        value: 120,
+        lifeMonths: 3,
+      );
+      final cutoff = DateTime.utc(2026, 1, 31);
+      expect(
+        await AccountingService.runDepreciationForAsset(
+          assetId: assetId,
+          throughDate: cutoff,
+        ),
+        1,
+      );
+      await database.close();
+
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      final reopenedRows = await database.customSelect(
+        'SELECT amount, book_value_after FROM fixed_asset_depreciation WHERE asset_id = ?',
+        variables: <Variable<Object>>[Variable<String>(assetId)],
+      ).get();
+      expect(reopenedRows, hasLength(1));
+      expect((reopenedRows.single.data['amount'] as num).toDouble(), 40);
+      expect((reopenedRows.single.data['book_value_after'] as num).toDouble(), 80);
+      expect(
+        await AccountingService.runDepreciationForAsset(
+          assetId: assetId,
+          throughDate: cutoff,
+        ),
+        0,
+      );
     },
   );
 
