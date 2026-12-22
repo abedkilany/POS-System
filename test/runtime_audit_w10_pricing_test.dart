@@ -464,7 +464,8 @@ void main() {
     reloaded.dispose();
   });
 
-  // AUD-T01C-W10-PRICE-045 covers saved price mutations in the Products history view.
+  // AUD-T01C-W10-PRICE-045 covers saved price mutations in the Products history view;
+  // AUD-T01C-W10-PRICE-086 checks the price-history permission gate.
   testWidgets('Products history view displays persisted price edits', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -487,6 +488,30 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('Retail: 10.0 → 11.0 USD'), findsOneWidget);
     expect(find.text('Manual change'), findsOneWidget);
+  });
+
+  testWidgets('price history action is unavailable without product view permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-history-denied', code: 'W10-HISTORY-DENIED',
+      name: 'W10 Restricted History', stock: 0, price: 10));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-history-denied', unitId: 'base', amount: 11,
+      currencyCode: 'USD');
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-history-reader',
+        fullName: 'W10 history reader', username: 'w10-history-reader',
+        passwordHash: '', roleId: 'w10-history-no-role'),
+      currentRole: 'w10-history-no-role', permissions: <String>{},
+      rememberLogin: false);
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byTooltip('Price history'), findsNothing);
   });
 
   // AUD-T01C-W10-PRICE-054 covers preview; AUD-T01C-W10-PRICE-055 empty selection;
