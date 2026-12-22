@@ -189,6 +189,74 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W06-CUS004-REVERSAL reversing unallocated receipt restores customer balance',
+    () async {
+      final drawerId = await cashFixture.seedOpenCashDrawerForStore(store);
+      final service = PaymentVoucherService(SqliteMigrationManager.database!);
+      await service.createReceipt(
+        id: 'w06-receipt-reversal',
+        customerId: 'w06-reversal-customer',
+        customerName: 'W06 Reversal Customer',
+        amount: 22.50,
+        cashLocationId: drawerId,
+        cashDrawerSessionId:
+            'shift-${store.runtime.identity.storeId.toLowerCase()}',
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'w06-receipt-reversal-key',
+      );
+
+      expect(
+        await service.reverseReceiptVoucher(
+          voucherId: 'w06-receipt-reversal',
+          reason: 'W06 reversal fixture',
+          deviceId: store.sync.deviceId,
+        ),
+        isTrue,
+      );
+      final voucher = await SqliteMigrationManager.database!.customSelect(
+        "SELECT status FROM receipt_vouchers WHERE id = 'w06-receipt-reversal'",
+      ).getSingle();
+      expect(voucher.read<String>('status'), 'reversed');
+      final ledger = await SqliteMigrationManager.database!.customSelect(
+        "SELECT COALESCE(SUM(debit - credit), 0) AS balance, COUNT(*) AS rows FROM account_transactions WHERE account_type = 'customer' AND account_id = 'w06-reversal-customer' AND deleted_at = ''",
+      ).getSingle();
+      expect((ledger.data['balance'] as num).toDouble(), 0);
+      expect((ledger.data['rows'] as num).toInt(), 2);
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS006-CALC customer ledger projection equals independently summed debit minus credit',
+    () async {
+      await store.accounting.settleAccountPayment(
+        accountType: 'customer',
+        accountId: 'w06-ledger-customer',
+        accountName: 'W06 Ledger Customer',
+        amount: 36.25,
+        paymentMethod: 'Bank Transfer',
+        idempotencyKey: 'w06-ledger-balance-key',
+      );
+
+      final rows = store.accounting.transactionsForAccount(
+        'customer',
+        'w06-ledger-customer',
+      );
+      expect(rows, hasLength(1));
+      expect(rows.single.credit, 36.25);
+      expect(
+        store.accounting.accountBalance('customer', 'w06-ledger-customer'),
+        -36.25,
+      );
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        "SELECT COALESCE(SUM(debit - credit), 0) AS balance FROM account_transactions WHERE account_type = 'customer' AND account_id = 'w06-ledger-customer' AND deleted_at = ''",
+      ).getSingle();
+      expect((persisted.data['balance'] as num).toDouble(), -36.25);
+    },
+  );
+
+  test(
     'AUD-T01C-W06-CUS001-FAILURE_ATOMICITY injected customer insert failure leaves durable state unchanged',
     () async {
       final database = SqliteMigrationManager.database!;
