@@ -56,6 +56,7 @@ Future<Purchase> _draft(AppStore store) => store.commerce.createPurchase(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-W02-001 and AUD-T01C-W02-002.
   test('purchase draft rejects invalid line sets without writing a document',
       () async {
     final store = await _readyStore();
@@ -92,6 +93,8 @@ void main() {
     expect(await _rowCount('journal_entries', '1 = 1', const []), 0);
   });
 
+  // AUD-T01C-W02-003, AUD-T01C-W02-014, AUD-T01C-W02-017,
+  // AUD-T01C-W02-018, and AUD-T01C-W02-021.
   test('purchase management permission is enforced before draft persistence',
       () async {
     final store = await _readyStore();
@@ -181,6 +184,7 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
   });
 
+  // AUD-T01C-W02-006.
   test('concurrent purchase creation reserves unique identities and receipts',
       () async {
     final store = await _readyStore();
@@ -220,6 +224,7 @@ void main() {
     );
   });
 
+  // AUD-T01C-W02-004 and AUD-T01C-W02-005.
   test('draft edit uses version compare and persists replacement line values',
       () async {
     final store = await _readyStore();
@@ -275,6 +280,7 @@ void main() {
     expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
   });
 
+  // AUD-T01C-W02-012, AUD-T01C-W02-015, and AUD-T01C-W02-016.
   test('deleting a received invoice is rejected without changing stock or row',
       () async {
     final store = await _readyStore();
@@ -307,6 +313,7 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
   });
 
+  // AUD-T01C-W02-013.
   test('failed purchase cancellation rolls back ledger and physical reversal',
       () async {
     final store = await _readyStore();
@@ -394,6 +401,7 @@ void main() {
     );
   });
 
+  // AUD-T01C-W02-008.
   test('received purchase cancellation reverses physical stock and is replay safe',
       () async {
     final store = await _readyStore();
@@ -488,6 +496,8 @@ void main() {
     expect(sourceOnDisk.items.single.quantity, 5);
   });
 
+  // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
+  // and AUD-T01C-W02-023.
   test('editing a posted purchase return reposts its changed quantity',
       () async {
     final store = await _readyStore();
@@ -561,6 +571,7 @@ void main() {
     expect(sourceAfterEdit!.items.single.quantity, 5);
   });
 
+  // AUD-T01C-W02-009 and AUD-T01C-W02-010.
   test('received purchase edit retains payment and blocks underfunded reduction',
       () async {
     final store = await _readyStore();
