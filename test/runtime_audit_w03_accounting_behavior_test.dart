@@ -991,6 +991,15 @@ void main() {
           'acc_sales',
         );
         expect(
+          await _count(
+            database,
+            'accounts',
+            where: "WHERE id = 'acc_cash' AND deleted_at = ''",
+          ),
+          1,
+        );
+        expect(await AccountingService.validateAccountRoleConfiguration(), isEmpty);
+        expect(
           await AccountingService.readDefaultVatRatePercent(),
           7.5,
         );
