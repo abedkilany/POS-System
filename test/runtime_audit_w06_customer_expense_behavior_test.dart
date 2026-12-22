@@ -106,12 +106,15 @@ void main() {
         _customer('w06-sync-customer', 'W06 Sync Customer'),
       );
       final events = await SqliteMigrationManager.database!.customSelect(
-        "SELECT operation, payload FROM sync_events WHERE entity_type = 'customer' AND entity_id = ?",
+        "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'customer' AND entity_id = ?",
         variables: <Variable<Object>>[Variable<String>('w06-sync-customer')],
       ).get();
       expect(events, hasLength(1));
       expect(events.single.read<String>('operation'), 'create');
-      expect(events.single.read<String>('payload'), contains('W06 Sync Customer'));
+      expect(
+        events.single.read<String>('payload_json'),
+        contains('W06 Sync Customer'),
+      );
       expect(await _customerRows("WHERE id = 'w06-sync-customer' AND deleted_at = ''"), 1);
     },
   );
