@@ -62,3 +62,4 @@
 - W01 checkpoint `7f7ed29` (test `7fa6334`): 82/117, 35 remaining. Added empty-cart hold boundary and generated PDF content through the share channel. Partial/unaccepted; review pending.
 - W02 checkpoint `03b7209` (test `f36c029`): 63/111, 48 remaining. Added a separate cash-page supplier-refund permission path with a cash-box-only user and unchanged cash rows. Partial/unaccepted.
 - W01 checkpoint `3b93e9a` (test `cb1a88c`): 83/117, 34 remaining. Added PDF share after SQLite reopen with invoice filename/signature evidence; partial/unaccepted.
+- W03 checkpoint `4668c55` (test `c61f840`): 89/96, 7 remaining. Added direct empty-permission service/UI denials across ledger accounts, journals, periods, cost centers and branches. Remaining scope focuses on sync and foundation recovery/replay; partial/unaccepted.
