@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W11",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "668c852fda76ee21f49c67315d6b3d526ba96901",
+  "exactAssignedPairs": [
+    {
+      "functionId": "INV-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "normal"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-034",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-034",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "INV-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV007-REVERSE-ATOMIC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "After a successful reversal, a second reversal throws StateError; the persisted stock remains 7 and exactly one reversal row points to the original movement.",
+      "independentExpectedBehavior": "A rejected duplicate reversal must not change stock or add a second reversal record.",
+      "fixtureSetup": "Fresh SQLite store; product opened with seven units, then two units disposed and reversal invoked twice.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W11-INV008-STATUS-BOUNDARY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Setting status to unsupported value expired throws; SQL reread confirms persisted status remains blocked.",
+      "independentExpectedBehavior": "A batch status outside the supported set must be rejected without changing the stored status.",
+      "fixtureSetup": "Fresh SQLite store; create five-unit opening adjustment, fetch its persisted batch, set status blocked, then submit unsupported status.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W11-INV010-REVERSE-REPLAY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "The first reversal restores stock from 3 to 5; replay throws StateError, stock stays 5, and one reversal row exists.",
+      "independentExpectedBehavior": "Replaying an already completed expiry-adjustment reversal must not restore stock twice or persist a second reversal.",
+      "fixtureSetup": "Fresh SQLite store; create five-unit opening batch, decrease it by two, then reverse the persisted movement twice.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-INV010-REVERSE-ATOMIC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "After duplicate reversal is rejected, both persisted stock and reversal-row count remain unchanged.",
+      "independentExpectedBehavior": "A failed second reversal leaves the successful first reversal and its stock effect intact with no added rows.",
+      "fixtureSetup": "Same batch setup and completed reversal as the retry claim.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "INV-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "normal"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-034",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-034",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-063",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
