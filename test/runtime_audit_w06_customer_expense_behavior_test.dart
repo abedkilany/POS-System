@@ -1,11 +1,13 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/customer.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'app_store_workflow_test.dart' as cashFixture;
 
 Future<int> _customerRows(String where, [List<Object> values = const []]) async {
   final row = await SqliteMigrationManager.database!.customSelect(
@@ -148,6 +150,41 @@ void main() {
       ).get();
       expect(events, isEmpty);
       expect(store.commerce.customers.any((item) => item.id == 'w06-never-created'), isFalse);
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS004-CALC unallocated customer receipt reduces receivable by the received amount',
+    () async {
+      final drawerId = await cashFixture.seedOpenCashDrawerForStore(store);
+      final receipt = await PaymentVoucherService(
+        SqliteMigrationManager.database!,
+      ).createReceipt(
+        id: 'w06-unallocated-receipt',
+        customerId: 'w06-unallocated-customer',
+        customerName: 'W06 Unallocated Customer',
+        amount: 30,
+        cashLocationId: drawerId,
+        cashDrawerSessionId:
+            'shift-${store.runtime.identity.storeId.toLowerCase()}',
+        deviceId: store.sync.deviceId,
+        branchId: store.runtime.identity.branchId,
+        storeId: store.runtime.identity.storeId,
+        idempotencyKey: 'w06-unallocated-receipt-key',
+      );
+
+      expect(receipt.unallocatedAmount, 30);
+      final subledger = await SqliteMigrationManager.database!.customSelect(
+        "SELECT debit, credit, transaction_type FROM account_transactions WHERE account_type = 'customer' AND account_id = 'w06-unallocated-customer' AND reference_id = 'w06-unallocated-receipt' AND deleted_at = ''",
+      ).getSingle();
+      expect((subledger.data['debit'] as num).toDouble(), 0);
+      expect((subledger.data['credit'] as num).toDouble(), 30);
+      expect(subledger.read<String>('transaction_type'), 'paymentReceived');
+      final posting = await SqliteMigrationManager.database!.customSelect(
+        "SELECT SUM(jl.debit) AS debit, SUM(jl.credit) AS credit FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id WHERE je.reference_type = 'receipt_voucher' AND je.reference_id = 'w06-unallocated-receipt' AND je.status = 'posted' AND je.deleted_at = ''",
+      ).getSingle();
+      expect((posting.data['debit'] as num).toDouble(), 30);
+      expect((posting.data['credit'] as num).toDouble(), 30);
     },
   );
 
