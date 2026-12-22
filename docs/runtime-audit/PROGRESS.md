@@ -313,3 +313,14 @@ The independent static audit recomputed all 4,596 applicability cells from the c
 ## T01b legacy content batch — 2026-01-08
 
 All 600 legacy declaration bodies were statically located and inventoried with exact source lines, assertion/verification snippets, classification, and content hashes in `LEGACY_CASE_REVIEW.json`. Initial types: 451 behavioral, 144 Source Contracts, 4 integration, 1 supporting. All remain `NOT_RUN`. Semantic review of 347 existing mappings and individual disposition of 253 unlinked cases remain open; risk/requirement mapping and review of the 374 authored scenarios remain in queue.
+
+
+## T01b independent static closure audit — 2026-01-08
+
+- Reviewed and classified 600/600 legacy declarations. 576 map to function scopes; 24 are documented supporting-only.
+- Recorded assertion evidence, declaration lines, complete-body hashes, matrix references, test type, and mapping rationale in `LEGACY_CASE_REVIEW.json`.
+- Rechecked function/risk references; structural validation reports zero dangling references.
+- Preserved and inventoried all 374 authored T01c scenarios. All 67 risks have at least one authored scenario link.
+- Identified two byte-identical duplicate declaration pairs (LEG-436/438 and LEG-437/439).
+- Produced 2160 REQUIRED function-axis coverage gaps in `T01C_GAPS.csv`; 1,268 required slots have planned test cases, all NOT_RUN.
+- T01c is marked READY_FOR_EXECUTION; no test, build, analyzer, app, or Actions workflow was run.

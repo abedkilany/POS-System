@@ -71,3 +71,11 @@ The owner approved the six policies supplied in the 2026-01-08 execution directi
 | 06 Accounting synchronization | OD-021 | Cheques, fixed assets, depreciation, cost centers, branches, and related accounting data are REQUIRED to sync among authorized devices inside the same company. Missing snapshot/sync/delivery contracts are recorded as gaps. |
 
 **Resolution status:** OD-001 through OD-022 are `RESOLVED_POLICY`; their affected applicability and residual cells are individually dispositioned in the canonical obligation ledger. Residual implementation/coverage gaps do not reopen the policy decisions.
+
+## T01b accepted review rules and closure audit — 2026-01-08
+
+- Function links were reviewed against the exact legacy declaration body and assertion evidence. 576 legacy declarations retain function links; 24 generic shell, helper, model, or visual checks are recorded as supporting-only with reasons.
+- Source Contracts are counted only as source/architecture evidence, not behavioral coverage. Integration and behavioral assertions are separated in the row-level matrix. Two byte-identical duplicate pairs are reported without changing their tests.
+- No legacy test is assigned an R-ID without a direct risk-specific assertion. The preserved AUD scenarios provide direct risk links for all 67 R-IDs; all 374 remain NOT_RUN.
+- The resulting 4,596-slot matrix separates 1,268 planned-but-NOT_RUN cases from 2,160 gaps. Each gap is an actionable REQUIRED function/axis row in `T01C_GAPS.csv`.
+- Independent static audit and the reusable `tool/validate_t01_closure.py` audit passed. This establishes registry review closure only, not runtime correctness or PASS.

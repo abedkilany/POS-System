@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-CLOSED-STATIC-T01B-LEGACY-REVIEW-IN-PROGRESS",
+  "checkpoint": "T01A-T01B-CLOSED-STATIC-T01C-READY",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "e3d33ad",
-  "workCommit": "e3d33ad",
+  "latestObservedRemoteHead": "dad9961",
+  "workCommit": "dad9961",
   "phase": "T01b",
-  "nextTask": "Complete semantic review of 347 existing function mappings; disposition and map 253 previously unlinked cases; map actual risks/requirements; review all 374 authored T01c scenarios and compile coverage gaps.",
+  "nextTask": "T01a and T01b static closure complete. T01c is ready for execution; this workstream stops before T01c as directed.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,17 +58,22 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01B-LEGACY-CONTENT-INVENTORY",
+    "id": "T01B-INDEPENDENT-CLOSURE-AUDIT",
     "legacyCasesReviewed": 600,
     "legacyCasesUnreviewed": 0,
-    "mappingCasesReviewed": 0,
-    "mappingCasesPending": 600,
+    "legacyCasesClassified": 600,
+    "legacyCasesUnclassified": 0,
+    "unsupportedMappings": 0,
+    "danglingReferences": 0,
     "authoredAuditScenarios": 374,
-    "execution": "NOT_RUN",
-    "note": "All 600 definitions and bodies were statically inventoried with assertion evidence and source locations; semantic mapping review remains in progress."
+    "authoredRiskIdsCovered": 67,
+    "t01cGapRows": 2160,
+    "execution": "NOT_RUN"
   },
   "currentProgress": {
     "T01a": "CLOSED_STATIC",
+    "T01b": "CLOSED_STATIC",
+    "T01c": "READY_FOR_EXECUTION",
     "applicability": {
       "REQUIRED": 3428,
       "N/A": 1168,
@@ -78,14 +83,21 @@
       "OPEN": 0,
       "RESOLVED": 331
     },
-    "ownerDecisionsOpen": 0,
     "legacyCases": {
-      "contentReviewed": 600,
+      "reviewed": 600,
       "unreviewed": 0,
-      "linkedForSemanticReview": 347,
-      "unlinkedForDisposition": 253,
-      "executionNotRun": 600
+      "classified": 600,
+      "unclassified": 0,
+      "functionLinked": 576,
+      "supportingOnly": 24,
+      "unsupportedMappings": 0,
+      "danglingReferences": 0
     },
-    "authoredAuditScenarios": 374
+    "authoredScenarios": {
+      "preserved": 374,
+      "riskIdsCovered": 67,
+      "execution": "NOT_RUN"
+    },
+    "coverageGaps": 2160
   }
 }
