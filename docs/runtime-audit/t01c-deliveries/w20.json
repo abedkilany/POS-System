@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8b757068509441ff0dca7d0b5cf7e5de8704ca65",
+  "latestCommit": "e3539c3b9856217ff178e0e08520fdb6e2fc4f43",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -894,6 +894,58 @@
       "independentExpectedBehavior": "Replaying a consumed host-transfer activation must not repeat its local role-change side effects.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-010",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "wipe-token rotation invalidates stale ownership tokens without affecting another device",
+      "assertionEvidence": [
+        "Local wipe-pending reads match the rotated token for device A and the original token for device B; stale and cross-device tokens do not match."
+      ],
+      "independentExpectedBehavior": "The local device access store reads each device\u2019s current wipe token from its own persisted record.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W20-010",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "wipe-token rotation invalidates stale ownership tokens without affecting another device",
+      "assertionEvidence": [
+        "After database close/reopen, device B remains wipe-pending with its token and device A remains deleted with its current delete token."
+      ],
+      "independentExpectedBehavior": "Rotated and pending wipe ownership state survives app-store reinitialization.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W20-010",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "wipe-token rotation invalidates stale ownership tokens without affecting another device",
+      "assertionEvidence": [
+        "After deleting device A, the old pre-rotation token does not match its delete record, while device B\u2019s token remains scoped to device B."
+      ],
+      "independentExpectedBehavior": "A stale or foreign device token cannot match a permanent-delete record for another token owner.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W20-010",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "wipe-token rotation invalidates stale ownership tokens without affecting another device",
+      "assertionEvidence": [
+        "The current delete token for device A and pending wipe token for device B are read back independently from local persisted state."
+      ],
+      "independentExpectedBehavior": "Permanent-delete and pending-wipe token records are written and read under their respective device IDs.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1003,10 +1055,6 @@
     },
     {
       "functionId": "SYS-025",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-025",
       "axis": "cross_module"
     },
     {
@@ -1019,23 +1067,11 @@
     },
     {
       "functionId": "SYS-025",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-025",
       "axis": "sync"
     },
     {
       "functionId": "SYS-026",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-026",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-026",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-026",
@@ -1264,7 +1300,7 @@
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
     "Concurrent activation coverage exercises only the local approved-transfer state transition; no peer propagation or external service acceptance is asserted.",
-    "Device access tests cover local per-device lifecycle state and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
+    "Device access tests cover local per-device lifecycle state, token rotation and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
