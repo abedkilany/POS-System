@@ -410,17 +410,6 @@
     },
     {
       "functionId": "SYS-028",
-      "axis": "normal",
-      "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP",
-      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
-      "testDeclaration": "manual backup writes an encrypted local archive without changing data",
-      "assertionEvidence": "Invokes createBackupNow with an isolated temporary directory; decodes the resulting archive, checks its manual/encrypted manifest, decrypts the payload with the fixture store recovery key, and checks business data remains present.",
-      "independentExpectedBehavior": "A manual invocation creates a readable VTB archive with an encrypted backup payload while retaining the original product data.",
-      "fixtureSetup": "Fresh SQLite-backed Host store, one fixture product, and temporary local filesystem directory removed by test teardown.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SYS-028",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP",
       "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
@@ -474,10 +463,6 @@
     {
       "functionId": "SYS-028",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "permissions"
     },
     {
       "functionId": "SYS-028",
