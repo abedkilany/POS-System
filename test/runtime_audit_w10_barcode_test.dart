@@ -24,6 +24,8 @@ Widget _localized(Widget child) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-W10-BARCODE-001/002 cover eligible/deleted rows; BARCODE-004
+  // independently checks the EAN-13 check digit; BARCODE-005 checks SQLite.
   testWidgets('confirmed missing-barcode generation changes only eligible products and stores a valid check digit',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -67,6 +69,7 @@ void main() {
     expect(stored.data['barcode'], generated);
   });
 
+  // AUD-T01C-W10-BARCODE-003 covers the denied-session control.
   testWidgets('barcode generation control is disabled without product management permission',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);

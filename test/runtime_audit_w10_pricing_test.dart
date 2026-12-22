@@ -27,6 +27,7 @@ Widget _saleHarness(Widget child) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-W10-PRICE-003 covers physical price rows; PRICE-004 covers replay.
   test('base and named price tiers persist independently and identical replay is a no-op', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -66,6 +67,7 @@ void main() {
         .data['base_currency_code'], 'USD');
   });
 
+  // AUD-T01C-W10-PRICE-001 covers invalid boundary rejection.
   test('invalid price inputs leave both price and history unchanged', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -86,6 +88,8 @@ void main() {
       'w10-invalid-price')).length, beforeHistory.length);
   });
 
+  // AUD-T01C-W10-PRICE-013 covers override storage; PRICE-014 covers update/replay;
+  // PRICE-015 covers durable deactivation; PRICE-016 covers repeated removal.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -144,6 +148,7 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
   });
 
+  // AUD-T01C-W10-PRICE-002 and PRICE-012 cover denied base and override writes.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -166,6 +171,7 @@ void main() {
     expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
   });
 
+  // AUD-T01C-W10-PRICE-009 covers independent arithmetic; PRICE-010 covers SQLite state.
   test('bulk adjustment arithmetic updates retail product fields and leaves wholesale untouched', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -212,11 +218,15 @@ void main() {
       entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
   });
 
+  // AUD-T01C-W10-PRICE-007/017 cover concurrent list/unit writes; PRICE-008/018
+  // cover reloading the durable product/list state.
   test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-reload', code: 'W10-RELOAD', stock: 0, price: 20));
     await Future.wait(<Future<void>>[
+      store.catalog.setDefaultProductBasePrice(productId: 'w10-reload',
+        unitId: 'case', amount: 120, currencyCode: 'USD'),
       store.catalog.setProductBasePriceForList(productId: 'w10-reload',
         priceListId: 'retail', amount: 20, currencyCode: 'USD'),
       store.catalog.setProductBasePriceForList(productId: 'w10-reload',
@@ -233,10 +243,13 @@ void main() {
         15);
     expect(restarted.catalog.productPriceFor('w10-reload', 'wholesale_bulk')!
         .baseAmount, 12);
+    expect(restarted.catalog.productPriceFor('w10-reload', 'retail',
+        unitId: 'case')!.baseAmount, 120);
     await restarted.runtime.prepareForShutdown();
     restarted.dispose();
   });
 
+  // AUD-T01C-W10-PRICE-005/011 link catalog bulk price changes to sales selection.
   testWidgets('bulk-adjusted retail tier appears in the sales cart', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -262,5 +275,45 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     final displayAmount = formatUsdReferenceAmount(110, store.runtime.profile);
     expect(find.textContaining('W10-BULK-SALE • $displayAmount'), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-PRICE-019/020 link override activation/removal to sale repricing.
+  testWidgets('sale reads an active currency override and returns to base price when it is removed',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-override-sale', code: 'W10-OVERRIDE-SALE',
+      name: 'W10 Override Sale', stock: 5, price: 10, cost: 4));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-override-sale', unitId: 'base', amount: 10,
+      currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-override-sale', priceListId: 'wholesale', amount: 8,
+      currencyCode: 'USD');
+    final retail = store.catalog.defaultProductPriceFor('w10-override-sale')!;
+    await store.catalog.setProductPriceOverride(
+      productPriceId: retail.id, currencyCode: 'USD', amount: 20);
+
+    await tester.pumpWidget(_saleHarness(SalesPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.widgetWithText(ChoiceChip, tr.text('retail_price')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W10 Override Sale').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W10-OVERRIDE-SALE • '
+        '${formatUsdReferenceAmount(20, store.runtime.profile)}'), findsOneWidget);
+
+    await store.catalog.removeProductPriceOverride(retail.id, 'USD');
+    await tester.tap(find.widgetWithText(ChoiceChip, tr.text('wholesale_price')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(ChoiceChip, tr.text('retail_price')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W10-OVERRIDE-SALE • '
+        '${formatUsdReferenceAmount(10, store.runtime.profile)}'), findsOneWidget);
   });
 }
