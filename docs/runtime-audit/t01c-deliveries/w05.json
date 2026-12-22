@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "6f119db",
+  "latestCommit": "205a557",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1445,6 +1445,28 @@
       "independentExpectedBehavior": "One Posted 24.00 expense in SQLite loaded into AppStore and passed with that store\u2019s profile to individual PDF builder.",
       "fixtureSetup": "One Posted 24.00 expense in SQLite loaded into AppStore and passed with that store\u2019s profile to individual PDF builder.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-083",
+      "testPath": "test/runtime_audit_w05_expense_print_permission_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-083] expense statement print action follows expense view permission",
+      "assertionEvidence": "A view-only actor has the statement print action enabled; after expenses.view is denied, the action and page output disappear.",
+      "independentExpectedBehavior": "AppStore viewer retains expenses.view but not expenses.manage, then has both view and manage denied.",
+      "fixtureSetup": "AppStore viewer retains expenses.view but not expenses.manage, then has both view and manage denied.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-084",
+      "testPath": "test/runtime_audit_w05_expense_print_permission_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-084] individual expense print action is available to expense viewers",
+      "assertionEvidence": "For an expense viewer, the individual print action exists; after expenses.view denial, that action is absent.",
+      "independentExpectedBehavior": "Persisted 24.00 draft expense, viewer user first allowed expenses.view then denied it.",
+      "fixtureSetup": "Persisted 24.00 draft expense, viewer user first allowed expenses.view then denied it.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1452,11 +1474,6 @@
       "functionId": "EXP-010",
       "axis": "calculation",
       "reason": "Open: printing an expense statement has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-010",
-      "axis": "permissions",
-      "reason": "Open: printing an expense statement has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-010",
@@ -1472,11 +1489,6 @@
       "functionId": "EXP-011",
       "axis": "invalid_boundary",
       "reason": "Open: printing an individual expense has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-011",
-      "axis": "permissions",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
