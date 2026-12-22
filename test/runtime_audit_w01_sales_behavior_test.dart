@@ -478,10 +478,12 @@ void main() {
     expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
         '2');
     expect(find.textContaining('20.00'), findsWidgets);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     await tester.tap(find.byTooltip(tr.text('delete')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.byType(TextFormField), findsNothing);
     expect(find.textContaining('items: 0'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     expect(tester.takeException(), isNull);
   });
 
@@ -1017,5 +1019,56 @@ void main() {
     );
     expect(edited.items.single.quantity, 2);
     expect(await store.inventory.totalStockFromSqlite(_productId), 9);
+  });
+
+  testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-invoice-reader',
+        fullName: 'W01 invoice reader',
+        username: 'w01-invoice-reader',
+        passwordHash: '',
+        roleId: 'w01-invoice-reader-role',
+      ),
+      currentRole: 'w01-invoice-reader-role',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.widgetWithText(OutlinedButton, tr.text('recent_invoices')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(sale.invoiceNo), findsOneWidget);
+    expect(find.text(note.creditNoteNo), findsOneWidget);
+
+    await tester.tap(find.text(note.creditNoteNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('Coffee'), findsOneWidget);
+    expect(find.textContaining('10.00'), findsWidgets);
+    expect(find.widgetWithText(OutlinedButton, tr.text('print_invoice')), findsNothing);
+    await tester.tap(find.text(note.creditNoteNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    await tester.tap(find.text(sale.invoiceNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final deniedPrint = tester.widget<OutlinedButton>(
+      find.widgetWithText(OutlinedButton, tr.text('print_invoice')),
+    );
+    expect(deniedPrint.onPressed, isNull);
+    expect(find.text('Coffee'), findsOneWidget);
+    expect(find.textContaining('30.00'), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 }
