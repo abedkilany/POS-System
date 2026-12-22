@@ -12144,7 +12144,7 @@
         "RPT-011"
       ],
       "riskIds": [],
-      "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered.",
+      "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered. The case creates and closes a SQLite drawer session before asserting persisted variance and counted amounts.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
@@ -26725,7 +26725,7 @@
       ],
       "riskIds": [],
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
-      "scope": "SQLite in-memory journal fixture checks prior-period opening cash, operating/investing/financing classification, signed detail in/out/net values, inclusive period boundary, future-entry exclusion, and closing-cash reconciliation. UI rendering and the detail-row cap remain uncovered.",
+      "scope": "SQLite in-memory journal fixture checks prior-period opening cash, operating/investing/financing classification, signed detail in/out/net values, inclusive period boundary, future-entry exclusion, and closing-cash reconciliation. UI rendering and the detail-row cap remain uncovered. Exact opening, operating, investing and financing totals, closing cash, and before/within/after date-window records are asserted against seeded journal lines.",
       "review": "PENDING",
       "execution": "NOT_RUN"
     },

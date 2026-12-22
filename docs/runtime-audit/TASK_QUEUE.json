@@ -492,6 +492,19 @@
       "coverageRowsPlanned": 4,
       "remainingGapRowsAfterBatch": 2436,
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-RPT-CASHFLOW-AND-DRAWER-READS",
+      "phase": "T01c",
+      "group": "RPT",
+      "status": "PLANNED_NOT_RUN",
+      "newTests": 0,
+      "improvedTests": 0,
+      "newScenarios": 0,
+      "reusedBehavioralScenarios": 2,
+      "coverageRowsPlanned": 3,
+      "remainingGapRowsAfterBatch": 2433,
+      "execution": "NOT_RUN"
     }
   ],
   "excluded": []

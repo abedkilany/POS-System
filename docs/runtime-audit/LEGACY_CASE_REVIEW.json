@@ -32258,7 +32258,7 @@
           "RPT-004"
         ],
         "riskIds": [],
-        "scope": "SQLite in-memory journal fixture checks prior-period opening cash, operating/investing/financing classification, signed detail in/out/net values, inclusive period boundary, future-entry exclusion, and closing-cash reconciliation. UI rendering and the detail-row cap remain uncovered.",
+        "scope": "SQLite in-memory journal fixture checks prior-period opening cash, operating/investing/financing classification, signed detail in/out/net values, inclusive period boundary, future-entry exclusion, and closing-cash reconciliation. UI rendering and the detail-row cap remain uncovered. Exact opening, operating, investing and financing totals, closing cash, and before/within/after date-window records are asserted against seeded journal lines.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -34898,7 +34898,7 @@
           "RPT-011"
         ],
         "riskIds": [],
-        "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered.",
+        "scope": "SQLite workflow opens and closes a drawer with a four-unit shortage, then checks the report classification, expected/count values and exact difference. Date/branch filters, pagination and rendered table remain uncovered. The case creates and closes a SQLite drawer session before asserting persisted variance and counted amounts.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -73244,11 +73244,15 @@
         "functionId": "RPT-004",
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-CASHFLOW-RECONCILIATION"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-CASHFLOW-RECONCILIATION"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "RPT-004",
@@ -73268,11 +73272,15 @@
         "functionId": "RPT-004",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-CASHFLOW-RECONCILIATION"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-CASHFLOW-RECONCILIATION"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "RPT-004",
@@ -74375,11 +74383,15 @@
         "functionId": "RPT-011",
         "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-RPT-DRAWER-VARIANCE"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-RPT-DRAWER-VARIANCE"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "RPT-011",
@@ -93665,7 +93677,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2436,
+    "gapCount": 2433,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -107719,26 +107731,6 @@
         "coverageStatus": "NO_CASE_LINK"
       },
       {
-        "functionId": "RPT-004",
-        "axis": "invalid_boundary",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "RPT-004",
-        "axis": "calculation",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
         "functionId": "RPT-005",
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
@@ -107861,16 +107853,6 @@
       {
         "functionId": "RPT-011",
         "axis": "permissions",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "RPT-011",
-        "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
         "caseIds": [],
         "behavioralOrAuthoredCaseIds": [],
@@ -115439,8 +115421,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2436,
-    "behavioralOrAuthoredPlannedRows": 992,
+    "coverageRows": 2433,
+    "behavioralOrAuthoredPlannedRows": 995,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

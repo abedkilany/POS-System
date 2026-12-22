@@ -397,3 +397,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Added `AUD-INV-ADJUST-EDIT`: a posted +5 stock adjustment is edited to +2, with zero-delta and stale-version requests rejected.
 - Assertions check unchanged state after both rejected edits, exact final SQLite quantity/version, and the original movement plus linked reversal and replacement movement.
 - Linked it to INV-005 invalid-boundary, calculation, failure-atomicity, and reversal axes. Planned behavioral rows are now 998; actionable REQUIRED gaps are 2,436. Execution remains `NOT_RUN`.
+
+## 2026-12-22 — Cash-flow and drawer report behavior links
+
+- Reused `AUD-CASHFLOW-RECONCILIATION` for RPT-004 calculation and invalid-boundary rows. The existing case independently asserts cash-flow classifications and totals and includes journal entries before, inside, and after the selected period.
+- Reused `AUD-RPT-DRAWER-VARIANCE` for RPT-011 physical reads/writes; it opens/closes the isolated SQLite drawer and checks the persisted shortage and counted values.
+- No tests or scenarios were added. Planned behavioral rows are now 1,001; actionable REQUIRED gaps are 2,433. All cases remain `NOT_RUN`.
