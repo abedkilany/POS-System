@@ -586,6 +586,7 @@ void main() {
     }
   });
 
+  // T01c claim cases: AUD-T01C-W09-020-PRD002-restart (PRD-002.restart), AUD-T01C-W09-020-PRD003-restart (PRD-003.restart)
   test('AUD-T01C-W09-020 product edit and deletion survive AppStore recreation',
       () async {
     final edited = support.phase5Product(
