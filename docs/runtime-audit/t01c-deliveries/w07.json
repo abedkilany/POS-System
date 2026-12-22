@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4c243b97c189971d5f724a84ac9404a377d3f017",
+  "latestCommit": "4ef6b2d2162439389c7f11a173bf5cd03b980545",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -1172,6 +1172,39 @@
       "independentExpectedBehavior": "An account referenced by a posted journal cannot be removed from the chart.",
       "fixtureSetup": "Fresh SQLite DB; new expense and revenue accounts with balanced posted journal referencing the expense account.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT022-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen",
+      "assertionEvidence": "Opens a $45 drawer in file-backed SQLite, closes/reopens the file, and confirms the report still has the same open drawer number and opening amount.",
+      "independentExpectedBehavior": "The open drawer session remains visible with its $45 opening balance after reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; cash drawer location, authorized session and open drawer session created before close.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT017-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-RESTART report summary survives SQLite process restart",
+      "assertionEvidence": "Persists a two-unit $10 sale with $4 unit cost, builds report totals, reopens the same SQLite file and checks daily/month sales remain $20.",
+      "independentExpectedBehavior": "Persisted operational report totals survive SQLite close/reopen and still reflect the stored sale.",
+      "fixtureSetup": "Temporary file-backed SQLite; Sale model payload inserted into sales key and daily_metrics built before database reopen.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-AUX079-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-RETRY repeated dashboard requests return one cached result",
+      "assertionEvidence": "Builds the same dashboard twice for an unchanged store/revision/date and verifies both results match the loaded cached invoice summary.",
+      "independentExpectedBehavior": "Repeated dashboard reads are stable and keep one invoice in the cached summary.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with known received purchase and sale; repeated same-day buildState calls.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1204,10 +1237,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "RPT-017",
-      "axis": "restart"
-    },
-    {
       "functionId": "RPT-018",
       "axis": "invalid_boundary"
     },
@@ -1234,14 +1263,6 @@
     {
       "functionId": "RPT-021",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-022",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-079",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "AUX-079",
