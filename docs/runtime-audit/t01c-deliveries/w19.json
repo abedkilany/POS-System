@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4f1caf52755bdeec2722ecce6c67edb52aa8d0f4",
+  "latestCommit": "16a896f0d3075db96d23458670212b216a6cc6a1",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -386,6 +386,17 @@
       "independentExpectedBehavior": "Authentication and conflict failures from the injected connection boundary are surfaced with the corresponding app error classes; no success is inferred.",
       "fixtureSetup": "Temporary SQLite-backed Client AppStore with fake LanSyncService.testConnection results; the .invalid host is never resolved and no socket/network is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-CONTRACT-STATE",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code generation saves a local code and expiry",
+      "assertionEvidence": "Assert the adapter-returned UnifiedPairingContract code, transport, store, branch, Host ID, port, and expiry match the code/expiry written to LanSyncSettings in SQLite. Assert saved LAN host/mode state matches the same Host contract.",
+      "independentExpectedBehavior": "The local LAN settings state and the pairing contract returned to its caller describe the same generated Host pairing attempt and lifetime.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore and a fake local startHost boundary. The adapter and settings state are real app behavior; no socket or peer is created.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -403,7 +414,6 @@
     "SYS-016.concurrency",
     "SYS-017.concurrency",
     "SYS-017.restart",
-    "SYS-021.cross_module",
     "SYS-021.concurrency",
     "SYS-022.physical_reads_writes",
     "SYS-022.cross_module",
@@ -470,7 +480,8 @@
     "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart.",
     "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted.",
     "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created.",
-    "LAN connection checks cover injected authorization/conflict failures only; no real host reachability, peer pairing, successful connectivity, or external service behavior is tested."
+    "LAN connection checks cover injected authorization/conflict failures only; no real host reachability, peer pairing, successful connectivity, or external service behavior is tested.",
+    "LAN pairing contract/local-state consistency is checked for the application-generated contract and persisted settings only; no peer receives or validates the code."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
