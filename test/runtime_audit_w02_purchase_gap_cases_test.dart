@@ -332,7 +332,7 @@ void main() {
     expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
-  // AUD-T01C-W02-041 through AUD-T01C-W02-043 and AUD-T01C-W02-104.
+  // AUD-T01C-W02-041 through AUD-T01C-W02-043 and AUD-T01C-W02-112.
   testWidgets('duplicate purchase creates a separate editable draft',
       (tester) async {
     final store = await _readyStore();
@@ -391,7 +391,8 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
-  // AUD-T01C-W02-059 and AUD-T01C-W02-060.
+  // AUD-T01C-W02-059, AUD-T01C-W02-060, and AUD-T01C-W02-105
+  // through AUD-T01C-W02-107.
   testWidgets('purchase print and duplicate actions require grants',
       (tester) async {
     final store = await _readyStore();
@@ -455,9 +456,17 @@ void main() {
     ));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    final newPurchaseButton = find.widgetWithText(
+      FilledButton,
+      tr.text('new_purchase'),
+    );
+    expect(newPurchaseButton, findsOneWidget);
+    expect(tester.widget<FilledButton>(newPurchaseButton).onPressed, isNull);
     await tester.tap(find.textContaining(purchase.purchaseNo).first);
     await tester.pumpAndSettle();
     expect(find.text(tr.text('print_invoice')), findsNothing);
+    expect(find.text(tr.text('edit_purchase')), findsNothing);
+    expect(find.text(tr.text('edit_purchase_line')), findsNothing);
     expect(find.text(tr.text('duplicate_purchase')), findsOneWidget);
     await tester.tap(find.text(tr.text('duplicate_purchase')).last);
     await tester.pumpAndSettle();
@@ -658,7 +667,7 @@ void main() {
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
   });
 
-  // AUD-T01C-W02-101.
+  // AUD-T01C-W02-101 and AUD-T01C-W02-108 through AUD-T01C-W02-111.
   test('purchase PDF retries and overlapping builds leave business rows intact',
       () async {
     final store = await _readyStore();
