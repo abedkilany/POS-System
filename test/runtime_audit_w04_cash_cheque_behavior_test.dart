@@ -737,6 +737,48 @@ void main() {
       expect(twice.read<int>('n'), 1);
     });
 
+    test('cash phase seven migration replays legacy cash once', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await db.customInsert('''
+        INSERT INTO cash_locations
+          (id,code,name,type,account_id,is_default,is_active,current_balance,created_at,updated_at,store_id,branch_id,device_id)
+        VALUES ('w04-migration-drawer','W04-MIG','Migration drawer','cash_drawer','acc_cash',1,1,321,?,?, 'store-1','main','dev-1')
+        ''', variables: const <Variable<Object>>[Variable<String>(_now),Variable<String>(_now)]);
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES ('w04-legacy-receipt','account_transaction',?,?,'','dev-1','synced','store-1','main',
+          1,'dev-1',1,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+          'RC-W04-MIG',0,50,'USD','Cash','legacy cash receipt')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+      ]);
+      final migrations = await Future.wait(<Future<dynamic>>[
+        CashPhase7MigrationService(db).run(),
+        CashPhase7MigrationService(db).run(),
+      ]);
+      final first = migrations.first;
+      final second = await CashPhase7MigrationService(db).run();
+      final voucherCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM receipt_vouchers WHERE id='legacy_receipt_w04-legacy-receipt'").getSingle();
+      final ledgerCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_id='legacy_receipt_w04-legacy-receipt' AND deleted_at='' ").getSingle();
+      final location = await db.customSelect(
+        "SELECT current_balance FROM cash_locations WHERE id='w04-migration-drawer'").getSingle();
+      expect(first.legacyReceiptsFound, 1);
+      expect(voucherCount.read<int>('n'), 1);
+      expect(ledgerCount.read<int>('n'), 1);
+      expect(second.vouchersCreated, 0);
+      expect(second.ledgerRowsCreated, 0);
+      expect(location.read<double>('current_balance'), 321);
+    });
+
     test('cash phase seven report records migration of an empty database', () async {
       final db = await _db();
       addTearDown(() async {
