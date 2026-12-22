@@ -161,7 +161,7 @@ void main() {
   });
 
   // AUD-T01C-W02-034 through AUD-T01C-W02-040, AUD-T01C-W02-057,
-  // and AUD-T01C-W02-068.
+  // AUD-T01C-W02-068 and AUD-T01C-W02-069.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
@@ -226,6 +226,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    await addLine('0', '6');
+    expect(find.byTooltip(tr.text('edit')), findsNothing);
     await addLine('2', '6');
     expect(find.text('W02 fixture product'), findsOneWidget);
     await tester.tap(find.byTooltip(tr.text('edit')).last);
