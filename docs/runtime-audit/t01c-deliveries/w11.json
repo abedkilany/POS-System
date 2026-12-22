@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "43b598647bbfd63f9a7b8a6907158078aea1a425",
+  "latestCommit": "dab0f0ea57f5ef322c7dc94f83170327382cf0ca",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -1109,6 +1109,28 @@
       "independentExpectedBehavior": "Each committed waste movement appears in local sync history.",
       "fixtureSetup": "Join sync_events against the two waste movement IDs after concurrent calls.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-STATUS-RACE: concurrent batch status writes converge",
+      "assertionEvidence": "Two concurrent blocked status writes leave batch status blocked, increment version by two, and create two status events.",
+      "independentExpectedBehavior": "Concurrent valid updates to one batch preserve a valid state and do not lose version/event writes.",
+      "fixtureSetup": "Create one batch and issue two overlapping setExpiryBatchStatus(batchId, blocked) calls.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-008",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W11-INV-008-REVERSAL",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-STATUS-RACE: concurrent batch status writes converge",
+      "assertionEvidence": "After concurrent blocked updates, setting the batch active restores the original usable status in the persisted row.",
+      "independentExpectedBehavior": "A blocked status can be reversed by explicitly restoring active status.",
+      "fixtureSetup": "Update one active batch to blocked then restore active and reread inventory_batches.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1127,14 +1149,6 @@
     {
       "functionId": "INV-008",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-008",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-008",
-      "axis": "reversal"
     },
     {
       "functionId": "INV-009",
