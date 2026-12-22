@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "fcef6e8",
+  "latestCommit": "e468279",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1405,6 +1405,28 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "INV-030",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV030-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that removing the draft item returns the displayed total and line count to zero without changing persisted stock.",
+      "independentExpectedBehavior": "For the given fixture, removing the draft item returns the displayed total and line count to zero without changing persisted stock.",
+      "fixtureSetup": "Permission-switched SQLite-backed AppStore with a known source balance and an in-memory transfer draft; direct reads confirm persisted stock remains unchanged.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV031-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that the empty draft has a zero total after the selected line is removed.",
+      "independentExpectedBehavior": "For the given fixture, the empty draft has a zero total after the selected line is removed.",
+      "fixtureSetup": "Permission-switched SQLite-backed AppStore with a known source balance and an in-memory transfer draft; direct reads confirm persisted stock remains unchanged.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "INV-031",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W12-INV031-CROSS_MODULE",
@@ -1586,14 +1608,6 @@
     {
       "functionId": "INV-030",
       "axis": "restart"
-    },
-    {
-      "functionId": "INV-030",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "calculation"
     },
     {
       "functionId": "INV-031",
