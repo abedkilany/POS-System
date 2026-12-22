@@ -192,7 +192,7 @@ void main() {
 
   // AUD-T01C-W02-034 through AUD-T01C-W02-040, AUD-T01C-W02-057,
   // AUD-T01C-W02-068 through AUD-T01C-W02-074, AUD-T01C-W02-097,
-  // and AUD-T01C-W02-100.
+  // AUD-T01C-W02-100, and AUD-T01C-W02-116.
   testWidgets('purchase dialog adds edits and removes draft lines',
       (tester) async {
     final store = await _readyStore();
@@ -203,6 +203,16 @@ void main() {
         phone: '555-0200',
         address: 'Audit address',
         notes: '',
+      ),
+    );
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'audit-w02-other-product',
+        code: 'AUD-W02-OTHER',
+        name: 'W02 other product',
+        stock: 0,
+        price: 9,
+        cost: 4,
       ),
     );
     tester.view.physicalSize = const Size(1400, 1000);
@@ -238,10 +248,14 @@ void main() {
     await tester.tap(find.text('W02 supplier').last);
     await tester.pumpAndSettle();
 
-    Future<void> addLine(String quantity, String cost) async {
+    Future<void> addLine(
+      String quantity,
+      String cost, {
+      String productName = 'W02 fixture product',
+    }) async {
       await tester.tap(find.text(tr.text('search_product')).last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('W02 fixture product').last);
+      await tester.tap(find.text(productName).last);
       await tester.pumpAndSettle();
       final qty = find.byWidgetPredicate(
         (widget) =>
@@ -307,11 +321,15 @@ void main() {
     expect(find.text('2'), findsOneWidget);
     expect(find.textContaining('12'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await addLine('1', '4', productName: 'W02 other product');
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
     await tester.pumpAndSettle();
     expect(find.text('W02 fixture product'), findsNothing);
+    expect(find.text('W02 other product'), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
     // AUD-T01C-W02-100.
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.delete_outline), findsNothing);
 
     await addLine('2', '6');
