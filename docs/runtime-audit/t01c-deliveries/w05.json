@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "80e95fd",
+  "latestCommit": "39dfc51",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1187,14 +1187,114 @@
         "R23",
         "R24"
       ]
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "EXP-001",
       "axis": "restart",
-      "reason": "Open: creating a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-065",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-065] created expense draft survives a fresh Store and SQLite reopen",
+      "assertionEvidence": "Close the active AppStore/database, open a fresh store against the same SQLite file, then assert Draft row/amount and loaded model persist.",
+      "independentExpectedBehavior": "File-backed SQLite; create 83.50 draft, close AppStore and DB, construct new AppStore/DB against same file.",
+      "fixtureSetup": "File-backed SQLite; create 83.50 draft, close AppStore and DB, construct new AppStore/DB against same file.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
+    {
+      "functionId": "EXP-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-066",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-066] edited expense draft survives a fresh Store and SQLite reopen",
+      "assertionEvidence": "After close/reopen, assert one persisted Draft row has edited amount 91.25 under the same ID.",
+      "independentExpectedBehavior": "File-backed SQLite; create 80.00 draft, edit to 91.25, close and reopen the store.",
+      "fixtureSetup": "File-backed SQLite; create 80.00 draft, edit to 91.25, close and reopen the store.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-067",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-067] deleted expense draft remains a tombstone after reopening",
+      "assertionEvidence": "After close/reopen, assert tombstone remains and there was never any expense journal entry.",
+      "independentExpectedBehavior": "File-backed SQLite; create then soft-delete a draft, close/reopen both store and DB.",
+      "fixtureSetup": "File-backed SQLite; create then soft-delete a draft, close/reopen both store and DB.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-068",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-068] bulk expense posts survive a fresh Store and SQLite reopen",
+      "assertionEvidence": "After fresh store/database open, assert both posted expense rows and both posted journals persist.",
+      "independentExpectedBehavior": "File-backed SQLite; bulk post 12.00 and 18.00 credit expenses, then close/reopen.",
+      "fixtureSetup": "File-backed SQLite; bulk post 12.00 and 18.00 credit expenses, then close/reopen.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-069",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-069] posted edit revision survives a fresh Store and SQLite reopen",
+      "assertionEvidence": "After reopen, assert same expense ID retains Posted version 2 amount 95 and its versioned journal.",
+      "independentExpectedBehavior": "File-backed SQLite; post 80.00 credit expense, edit to 95.00, close/reopen.",
+      "fixtureSetup": "File-backed SQLite; post 80.00 credit expense, edit to 95.00, close/reopen.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-070",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-070] posted cancellation status and inverse survive a fresh Store and SQLite reopen",
+      "assertionEvidence": "After reopen, assert Cancelled document state and one posted journal reversal linked to the original.",
+      "independentExpectedBehavior": "File-backed SQLite; post then cancel an 80.00 credit expense, close/reopen.",
+      "fixtureSetup": "File-backed SQLite; post then cancel an 80.00 credit expense, close/reopen.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-071",
+      "testPath": "test/runtime_audit_w05_expense_restart_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-071] credit expense settlement balance and operation survive SQLite reopen",
+      "assertionEvidence": "After reopen, assert drawer balance 85, one settlement operation and outstanding credit 65 from an 80 expense settled by 15.",
+      "independentExpectedBehavior": "File-backed SQLite; post 80.00 credit expense, settle 15.00, then close/reopen AppStore and database.",
+      "fixtureSetup": "File-backed SQLite; post 80.00 credit expense, settle 15.00, then close/reopen AppStore and database.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    }
+  ],
+  "remainingPairs": [
     {
       "functionId": "EXP-002",
       "axis": "cross_module",
@@ -1204,16 +1304,6 @@
       "functionId": "EXP-002",
       "axis": "permissions",
       "reason": "Open: editing a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-002",
-      "axis": "restart",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-003",
-      "axis": "restart",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-003",
@@ -1226,29 +1316,9 @@
       "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
-      "functionId": "EXP-005",
-      "axis": "restart",
-      "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-006",
-      "axis": "restart",
-      "reason": "Open: editing a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-007",
-      "axis": "restart",
-      "reason": "Open: cancelling a posted expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
       "functionId": "EXP-008",
       "axis": "permissions",
       "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-008",
-      "axis": "restart",
-      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
