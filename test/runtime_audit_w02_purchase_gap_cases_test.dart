@@ -1311,7 +1311,7 @@ void main() {
     expect(purchase.subtotal, 12);
   });
 
-  // AUD-T01C-W02-052 through AUD-T01C-W02-054.
+  // AUD-T01C-W02-054.
   test('purchase return cash refund settles the supplier refund entitlement',
       () async {
     final store = await _readyStore();
