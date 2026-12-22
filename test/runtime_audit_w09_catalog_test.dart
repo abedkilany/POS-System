@@ -302,7 +302,7 @@ void main() {
     expect(await _syncEventCount('unit', 'w09-persist-unit', 'create'), 1);
   });
 
-  // T01c claim cases: AUD-T01C-W09-010-PRD004-permissions (PRD-004.permissions), AUD-T01C-W09-010-PRD005-permissions (PRD-005.permissions), AUD-T01C-W09-010-PRD006-permissions (PRD-006.permissions), AUD-T01C-W09-010-PRD007-permissions (PRD-007.permissions), AUD-T01C-W09-010-PRD008-permissions (PRD-008.permissions), AUD-T01C-W09-010-PRD010-permissions (PRD-010.permissions), AUD-T01C-W09-010-PRD011-permissions (PRD-011.permissions), AUD-T01C-W09-010-PRD012-permissions (PRD-012.permissions)
+  // T01c claim cases: AUD-T01C-W09-010-PRD004-permissions (PRD-004.permissions), AUD-T01C-W09-010-PRD005-permissions (PRD-005.permissions), AUD-T01C-W09-010-PRD006-permissions (PRD-006.permissions), AUD-T01C-W09-010-PRD007-permissions (PRD-007.permissions), AUD-T01C-W09-010-PRD008-permissions (PRD-008.permissions), AUD-T01C-W09-010-PRD009-permissions (PRD-009.permissions), AUD-T01C-W09-010-PRD010-permissions (PRD-010.permissions), AUD-T01C-W09-010-PRD011-permissions (PRD-011.permissions), AUD-T01C-W09-010-PRD012-permissions (PRD-012.permissions)
   test('AUD-T01C-W09-010 catalog writes require catalog management permission',
       () async {
     final category =
@@ -519,7 +519,7 @@ void main() {
     expect((rows.data['n'] as num).toInt(), 1);
   });
 
-  // T01c claim cases: AUD-T01C-W09-019-PRD004-restart (PRD-004.restart), AUD-T01C-W09-019-PRD005-restart (PRD-005.restart), AUD-T01C-W09-019-PRD006-restart (PRD-006.restart), AUD-T01C-W09-019-PRD007-restart (PRD-007.restart), AUD-T01C-W09-019-PRD008-restart (PRD-008.restart), AUD-T01C-W09-019-PRD010-restart (PRD-010.restart), AUD-T01C-W09-019-PRD011-restart (PRD-011.restart), AUD-T01C-W09-019-PRD012-restart (PRD-012.restart)
+  // T01c claim cases: AUD-T01C-W09-019-PRD004-restart (PRD-004.restart), AUD-T01C-W09-019-PRD005-restart (PRD-005.restart), AUD-T01C-W09-019-PRD006-restart (PRD-006.restart), AUD-T01C-W09-019-PRD007-restart (PRD-007.restart), AUD-T01C-W09-019-PRD008-restart (PRD-008.restart), AUD-T01C-W09-019-PRD009-restart (PRD-009.restart), AUD-T01C-W09-019-PRD010-restart (PRD-010.restart), AUD-T01C-W09-019-PRD011-restart (PRD-011.restart), AUD-T01C-W09-019-PRD012-restart (PRD-012.restart)
   test('AUD-T01C-W09-019 catalog changes survive AppStore recreation', () async {
     final oldCategory =
         CatalogItem(id: 'w09-restart-old-category', nameEn: 'Restart old', nameAr: '');
@@ -795,7 +795,7 @@ void main() {
     expect(await _syncEventCount('unit', unit.id, 'update'), 1);
   });
 
-  // T01c claim cases: AUD-T01C-W09-009-PRD006-invalid-boundary (PRD-006.invalid_boundary), AUD-T01C-W09-009-PRD006-physical-reads-writes (PRD-006.physical_reads_writes), AUD-T01C-W09-009-PRD006-sync (PRD-006.sync), AUD-T01C-W09-009-PRD012-physical-reads-writes (PRD-012.physical_reads_writes), AUD-T01C-W09-009-PRD012-sync (PRD-012.sync)
+  // T01c claim cases: AUD-T01C-W09-009-PRD006-invalid-boundary (PRD-006.invalid_boundary), AUD-T01C-W09-009-PRD006-physical-reads-writes (PRD-006.physical_reads_writes), AUD-T01C-W09-009-PRD006-sync (PRD-006.sync), AUD-T01C-W09-009-PRD009-normal (PRD-009.normal), AUD-T01C-W09-009-PRD009-physical-reads-writes (PRD-009.physical_reads_writes), AUD-T01C-W09-009-PRD009-sync (PRD-009.sync), AUD-T01C-W09-009-PRD012-physical-reads-writes (PRD-012.physical_reads_writes), AUD-T01C-W09-009-PRD012-sync (PRD-012.sync)
   test('AUD-T01C-W09-009 replacing a used category and unit updates product refs',
       () async {
     final oldCategory =
