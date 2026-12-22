@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "935b07d",
+  "latestCommit": "c37ba07",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -329,9 +329,9 @@
     {
       "functionId": "SET-009",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W15-001",
+      "caseId": "AUD-T01C-W15-012",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-001",
+      "testDeclaration": "AUD-T01C-W15-001 device identity normalizes, persists, and sync-records once",
       "assertionEvidence": "rejects blank and over-60-character device names without replacing the prior identity name",
       "independentExpectedBehavior": "The name stays equal to the known normalized value after each rejected write.",
       "fixtureSetup": "phase5 SQLite AppStore; set a known non-empty name, then submit both invalid boundaries",
@@ -340,9 +340,9 @@
     {
       "functionId": "SET-009",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W15-002",
+      "caseId": "AUD-T01C-W15-013",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-002",
+      "testDeclaration": "AUD-T01C-W15-002 settings permission denies device name and profile writes",
       "assertionEvidence": "denies identity rename when the active session has no settings permission",
       "independentExpectedBehavior": "The operation throws and the device name remains byte-for-byte the previous value.",
       "fixtureSetup": "phase5 SQLite AppStore; reapply the active user as a permission-empty cashier",
@@ -351,9 +351,9 @@
     {
       "functionId": "SET-009",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W15-001",
+      "caseId": "AUD-T01C-W15-014",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-001",
+      "testDeclaration": "AUD-T01C-W15-001 device identity normalizes, persists, and sync-records once",
       "assertionEvidence": "repeating the same normalized device name is a no-op",
       "independentExpectedBehavior": "The repeated update adds no second identity change.",
       "fixtureSetup": "phase5 SQLite AppStore; count identity sync changes before and after a same-name update",
@@ -361,21 +361,10 @@
     },
     {
       "functionId": "SET-009",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W15-001",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-001",
-      "assertionEvidence": "invalid name writes leave the previously saved identity intact",
-      "independentExpectedBehavior": "Both rejected writes preserve the prior name.",
-      "fixtureSetup": "phase5 SQLite AppStore; establish normalized device name, then issue blank/too-long values",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-009",
       "axis": "restart",
-      "caseId": "AUD-T01C-W15-001",
+      "caseId": "AUD-T01C-W15-015",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-001",
+      "testDeclaration": "AUD-T01C-W15-001 device identity normalizes, persists, and sync-records once",
       "assertionEvidence": "normalized device name survives reload after persistence",
       "independentExpectedBehavior": "Reloaded identity returns the normalized name.",
       "fixtureSetup": "phase5 SQLite AppStore; update name and call reloadAllAfterDatabaseChange",
@@ -384,9 +373,9 @@
     {
       "functionId": "SET-009",
       "axis": "sync",
-      "caseId": "AUD-T01C-W15-001",
+      "caseId": "AUD-T01C-W15-016",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-001",
+      "testDeclaration": "AUD-T01C-W15-001 device identity normalizes, persists, and sync-records once",
       "assertionEvidence": "successful device rename emits one app_identity sync change with the normalized payload",
       "independentExpectedBehavior": "Exactly one change is added and its payload contains the normalized device name.",
       "fixtureSetup": "phase5 SQLite AppStore with sync loaded; count changes before a distinct rename",
@@ -395,9 +384,9 @@
     {
       "functionId": "SET-014",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W15-005",
+      "caseId": "AUD-T01C-W15-017",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-005",
+      "testDeclaration": "AUD-T01C-W15-005 retries and concurrent policy edits leave one persisted final setting",
       "assertionEvidence": "two concurrent negative-stock policy writes settle to a setting that survives reload",
       "independentExpectedBehavior": "The profile value after reload equals the final in-memory value observed after both operations complete.",
       "fixtureSetup": "phase5 SQLite AppStore; concurrently write false and true policy values, then reload",
@@ -405,21 +394,10 @@
     },
     {
       "functionId": "SET-014",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W15-002",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-002",
-      "assertionEvidence": "unauthorized policy change leaves the profile policy unchanged",
-      "independentExpectedBehavior": "The rejected write leaves the original allowNegativeStock value unchanged.",
-      "fixtureSetup": "phase5 SQLite AppStore; switch session to a user with no granted permissions and attempt policy toggle",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-014",
       "axis": "restart",
-      "caseId": "AUD-T01C-W15-004",
+      "caseId": "AUD-T01C-W15-018",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-004",
+      "testDeclaration": "AUD-T01C-W15-004 policy changes govern later operations and survive reload",
       "assertionEvidence": "policy changes persist and determine admission of later sales after store reload",
       "independentExpectedBehavior": "After reload allow=true accepts a 2-unit sale and creates an independent 2-unit deficit; allow=false rejects next sale without increasing deficit.",
       "fixtureSetup": "phase5 SQLite AppStore; set policy true, reload, sell beyond zero; then set false and try another sale",
@@ -428,31 +406,20 @@
     {
       "functionId": "SET-018",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W15-006",
+      "caseId": "AUD-T01C-W15-019",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-006",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
       "assertionEvidence": "barcode feedback volume above its upper bound is clamped",
       "independentExpectedBehavior": "Observed volume is 1.0.",
       "fixtureSetup": "default barcode settings; copy with volume 1.5",
       "relatedRiskIds": []
     },
     {
-      "functionId": "SET-019",
-      "axis": "restart",
-      "caseId": "AUD-T01C-W15-006",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-006",
-      "assertionEvidence": "resetting shortcuts persists default key assignment for subsequent loads",
-      "independentExpectedBehavior": "Loaded search key is F2, the declared default.",
-      "fixtureSetup": "save changed search key F6, save defaults, then load settings",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "SET-016",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-021",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "link rejects empty location or device identifiers without changing the existing device assignment",
       "independentExpectedBehavior": "Empty identifiers are rejected and the prior device association remains.",
       "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
@@ -461,9 +428,9 @@
     {
       "functionId": "SET-016",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-022",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "link stores normalized device and branch association, and moving a device clears its old drawer",
       "independentExpectedBehavior": "Exactly one drawer row is associated with the device and it contains the requested branch.",
       "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
@@ -472,9 +439,9 @@
     {
       "functionId": "SET-016",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-023",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "repeating the same link leaves exactly one row assigned to that device",
       "independentExpectedBehavior": "A retry does not create a second device assignment.",
       "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
@@ -482,21 +449,10 @@
     },
     {
       "functionId": "SET-016",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W15-007",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
-      "assertionEvidence": "rejected empty link inputs preserve the prior linked assignment",
-      "independentExpectedBehavior": "The row remains linked to the same device after invalid link requests.",
-      "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-016",
       "axis": "restart",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-024",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "the linked device association remains visible after reloading persisted application data",
       "independentExpectedBehavior": "Reload still reads device-w15 from the backup drawer row.",
       "fixtureSetup": "SQLite-backed AppStore with two cash_drawer rows; move one device between drawers, repeat assignment, reload, and submit invalid identifiers.",
@@ -505,9 +461,9 @@
     {
       "functionId": "SET-017",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-025",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "unlink with empty device id is an explicit no-op",
       "independentExpectedBehavior": "Empty device id leaves the active association intact.",
       "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
@@ -516,9 +472,9 @@
     {
       "functionId": "SET-017",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-026",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "unlink clears device_id for the selected device assignment",
       "independentExpectedBehavior": "After unlink, the drawer device_id is empty.",
       "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
@@ -527,9 +483,9 @@
     {
       "functionId": "SET-017",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-027",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "repeating unlink after the first unlink keeps the association empty",
       "independentExpectedBehavior": "Second unlink does not restore or duplicate an assignment.",
       "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
@@ -537,21 +493,10 @@
     },
     {
       "functionId": "SET-017",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W15-007",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
-      "assertionEvidence": "invalid empty-device unlink does not partially clear a non-empty device assignment",
-      "independentExpectedBehavior": "The device remains linked after an empty-id request.",
-      "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-017",
       "axis": "restart",
-      "caseId": "AUD-T01C-W15-007",
+      "caseId": "AUD-T01C-W15-028",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-007",
+      "testDeclaration": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
       "assertionEvidence": "the cleared device association remains cleared after application data reload",
       "independentExpectedBehavior": "Reloaded SQL row remains unlinked.",
       "fixtureSetup": "SQLite-backed AppStore with a drawer linked to device-w15; issue empty unlink, valid unlink, then repeat and reload.",
@@ -560,9 +505,9 @@
     {
       "functionId": "SET-015",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W15-008",
+      "caseId": "AUD-T01C-W15-029",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-008",
+      "testDeclaration": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
       "assertionEvidence": "cash policy update is denied to a permission-empty session and preserves its previous value",
       "independentExpectedBehavior": "The rejected allowNegativeCashBalance update leaves the original policy unchanged.",
       "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
@@ -571,9 +516,9 @@
     {
       "functionId": "SET-015",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W15-008",
+      "caseId": "AUD-T01C-W15-030",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-008",
+      "testDeclaration": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
       "assertionEvidence": "concurrent cash policy edits settle to a value that survives data reload",
       "independentExpectedBehavior": "Persisted policy after reload equals the final in-memory value after both updates complete.",
       "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
@@ -581,21 +526,10 @@
     },
     {
       "functionId": "SET-015",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W15-008",
-      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-008",
-      "assertionEvidence": "a denied cash policy update leaves the active accounting policy unchanged",
-      "independentExpectedBehavior": "After rejected settings write, AccountingService retains prior policy.",
-      "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SET-015",
       "axis": "restart",
-      "caseId": "AUD-T01C-W15-008",
+      "caseId": "AUD-T01C-W15-031",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-008",
+      "testDeclaration": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
       "assertionEvidence": "allow-negative-cash policy is restored and gates later outflow checks",
       "independentExpectedBehavior": "Disabled policy rejects $25 from $10; enabled policy permits the same outflow check after reload.",
       "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
@@ -604,12 +538,298 @@
     {
       "functionId": "SET-015",
       "axis": "sync",
-      "caseId": "AUD-T01C-W15-008",
+      "caseId": "AUD-T01C-W15-032",
       "testPath": "test/runtime_audit_w15_device_policy_test.dart",
-      "testDeclaration": "AUD-T01C-W15-008",
+      "testDeclaration": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
       "assertionEvidence": "cash policy edits emit a store_profile sync record containing the new setting",
       "independentExpectedBehavior": "The recorded payload contains allowNegativeCashBalance=false.",
       "fixtureSetup": "SQLite-backed AppStore; create a drawer with $10 opening balance, change policy, reload, evaluate a $25 outflow, and issue concurrent policy edits.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-057",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-012 settings-view user can change locale and theme through SettingsPage callbacks",
+      "assertionEvidence": "a settings.view-only cashier uses the SettingsPage locale/theme controls without settings.manage",
+      "independentExpectedBehavior": "the locale/theme control invokes the app callback and stores the chosen local preference",
+      "fixtureSetup": "phase5 SQLite AppStore with current cashier session limited to settings.view; pump SettingsPage with real callbacks into runtime preference save methods",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-034",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "locale preference save persists a value read by the application runtime",
+      "independentExpectedBehavior": "loading after save returns the selected locale",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-035",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "repeating the same locale preference write preserves the same setting",
+      "independentExpectedBehavior": "the setting remains Arabic after repeated writes",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-036",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "parallel identical locale preference writes converge on the requested value",
+      "independentExpectedBehavior": "loading after parallel writes returns the same value for both writes",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-058",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-012 settings-view user can change locale and theme through SettingsPage callbacks",
+      "assertionEvidence": "a settings.view-only cashier uses the SettingsPage locale/theme controls without settings.manage",
+      "independentExpectedBehavior": "the locale/theme control invokes the app callback and stores the chosen local preference",
+      "fixtureSetup": "phase5 SQLite AppStore with current cashier session limited to settings.view; pump SettingsPage with real callbacks into runtime preference save methods",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-039",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "theme preference save persists a value read by the application runtime",
+      "independentExpectedBehavior": "loading after save returns the selected theme",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-040",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "repeating the same theme preference write preserves the same setting",
+      "independentExpectedBehavior": "the setting remains Dark after repeated writes",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-041",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-010 locale and theme preferences round-trip across reloads",
+      "assertionEvidence": "parallel identical theme preference writes converge on the requested value",
+      "independentExpectedBehavior": "loading after parallel writes returns the same value for both writes",
+      "fixtureSetup": "phase5 SQLite AppStore session with settings.view but without settings.manage; exercise the UI preference persistence service and read the saved value back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-043",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-002 settings permission denies device name and profile writes",
+      "assertionEvidence": "settings-manage denial rejects changing printer settings through the store profile API",
+      "independentExpectedBehavior": "the print settings remain at their prior values after the rejected write",
+      "fixtureSetup": "phase5 SQLite AppStore; permission-empty cashier attempts to update printSettings.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-044",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "assertionEvidence": "saved invoice printer settings control the PrintService selection used for sales invoice output",
+      "independentExpectedBehavior": "sales_invoice resolves to mm_80, printer w15-printer, directPrint=true, and two copies",
+      "fixtureSetup": "save PrintSettings with the named printer and invoice document defaults, reload store profile, resolve salesInvoice selection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W15-045",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "assertionEvidence": "invoice print defaults remain effective after store profile reload",
+      "independentExpectedBehavior": "PrintService returns the saved printer, format, direct-print flag and copy count after reload",
+      "fixtureSetup": "save print settings then call reloadAllAfterDatabaseChange.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-012",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W15-046",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "assertionEvidence": "printer profile change emits a store_profile sync record containing the selected invoice printer",
+      "independentExpectedBehavior": "sync payload for sales_invoice contains printerId w15-printer",
+      "fixtureSetup": "sync is loaded before changing profile; inspect newest store_profile sync change.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-048",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "saved sound-off scanner feedback setting suppresses sound in the feedback service used by scanner and sale paths",
+      "independentExpectedBehavior": "forced play returns false with saved soundEnabled=false",
+      "fixtureSetup": "save settings then invoke BarcodeFeedbackService.play(force:true).",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-049",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "replaying identical scanner preference writes retains the same loaded values",
+      "independentExpectedBehavior": "sound=false, vibration=true and volume=.37 remain the saved values",
+      "fixtureSetup": "write the same BarcodeFeedbackSettings twice and reload it.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-050",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "parallel identical scanner preference writes converge to the same saved setting",
+      "independentExpectedBehavior": "loaded settings match all fields of the submitted object",
+      "fixtureSetup": "run two same-value saveSettings calls concurrently, then load.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-052",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "settings-view-only user can persist local shortcut defaults without settings.manage",
+      "independentExpectedBehavior": "shortcut defaults save and load under view-only permissions",
+      "fixtureSetup": "permission-restricted session saves changed and default shortcut settings.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W15-053",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "replaying shortcut reset leaves the same default key mapping",
+      "independentExpectedBehavior": "loaded searchProduct shortcut stays F2 after repeated reset writes",
+      "fixtureSetup": "save changed F6 then write defaults repeatedly and load.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-019",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W15-054",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-006 shortcut and barcode preferences retain independent bounded values",
+      "assertionEvidence": "parallel identical shortcut reset writes converge on the default mapping",
+      "independentExpectedBehavior": "loaded searchProduct shortcut is F2",
+      "fixtureSetup": "concurrently save two default settings objects then load.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W15-064",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-013 device controls expose scanner test and gate drawer changes by permission",
+      "assertionEvidence": "the visible Test feedback action invokes forced feedback while the saved sound setting is disabled; settings remain unchanged",
+      "independentExpectedBehavior": "the control is reachable to settings.view and a sound-off preference prevents sound playback without rewriting preferences",
+      "fixtureSetup": "pump SettingsPage as settings.view-only cashier, navigate to Devices, save feedback preferences sound=false, tap Test feedback",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W15-056",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-011 forced barcode feedback test obeys saved sound preference without changing it",
+      "assertionEvidence": "one-shot feedback test reads settings but does not mutate the persisted settings",
+      "independentExpectedBehavior": "sound, vibration and volume remain exactly equal before and after playback test",
+      "fixtureSetup": "load saved settings before and after BarcodeFeedbackService.play(force:true).",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-059",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-012 settings-view user can change locale and theme through SettingsPage callbacks",
+      "assertionEvidence": "locale selection propagates through SettingsPage callback into the root application",
+      "independentExpectedBehavior": "the app locale rebuild uses Arabic labels after the saved locale callback completes",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W15-060",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-012 settings-view user can change locale and theme through SettingsPage callbacks",
+      "assertionEvidence": "theme selection propagates through SettingsPage callback into the root application",
+      "independentExpectedBehavior": "the selected dark theme is passed through to the MaterialApp themeMode and remains selected",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-061",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-013 device controls expose scanner test and gate drawer changes by permission",
+      "assertionEvidence": "cash drawer selector is disabled for a settings.view-only cashier lacking cashBoxManage",
+      "independentExpectedBehavior": "the user cannot change the device-to-drawer association without cashBoxManage",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-062",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-013 device controls expose scanner test and gate drawer changes by permission",
+      "assertionEvidence": "cash drawer selector is disabled for a settings.view-only cashier lacking cashBoxManage",
+      "independentExpectedBehavior": "the user cannot change the device-to-drawer association without cashBoxManage",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-063",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-013 device controls expose scanner test and gate drawer changes by permission",
+      "assertionEvidence": "view-only cashier changes the Barcode sound switch and saved preference updates",
+      "independentExpectedBehavior": "feedback preferences are configurable by a user who can view the settings device page",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W15-065",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-013 device controls expose scanner test and gate drawer changes by permission",
+      "assertionEvidence": "view-only cashier can invoke Test feedback while drawer change controls remain permission-gated",
+      "independentExpectedBehavior": "the test action is reachable with settings.view even without cashBoxManage",
+      "fixtureSetup": "test/runtime_audit_w15_device_policy_test.dart; phase5 AppStore with an active cashier granted settings.view only; SettingsPage callbacks save selected preferences to the runtime store.",
       "relatedRiskIds": []
     }
   ],
@@ -623,12 +843,8 @@
       "axis": "cross_module"
     },
     {
-      "functionId": "SET-010",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-010",
-      "axis": "cross_module"
+      "functionId": "SET-009",
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-010",
@@ -636,27 +852,7 @@
     },
     {
       "functionId": "SET-010",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-010",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SET-010",
       "axis": "restart"
-    },
-    {
-      "functionId": "SET-010",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-011",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-011",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-011",
@@ -664,19 +860,7 @@
     },
     {
       "functionId": "SET-011",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-011",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SET-011",
       "axis": "restart"
-    },
-    {
-      "functionId": "SET-011",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-012",
@@ -684,27 +868,11 @@
     },
     {
       "functionId": "SET-012",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-012",
       "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-012",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-012",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SET-012",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-012",
-      "axis": "sync"
     },
     {
       "functionId": "SET-013",
@@ -736,7 +904,15 @@
     },
     {
       "functionId": "SET-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-014",
       "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-015",
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-015",
@@ -748,7 +924,7 @@
     },
     {
       "functionId": "SET-016",
-      "axis": "permissions"
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-016",
@@ -760,7 +936,7 @@
     },
     {
       "functionId": "SET-017",
-      "axis": "permissions"
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "SET-017",
@@ -768,33 +944,13 @@
     },
     {
       "functionId": "SET-018",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SET-018",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-018",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-018",
-      "axis": "permissions"
     },
     {
       "functionId": "SET-018",
       "axis": "restart"
     },
     {
-      "functionId": "SET-018",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SET-019",
-      "axis": "concurrency"
-    },
-    {
       "functionId": "SET-019",
       "axis": "cross_module"
     },
@@ -804,11 +960,7 @@
     },
     {
       "functionId": "SET-019",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-019",
-      "axis": "retry_idempotency"
+      "axis": "restart"
     },
     {
       "functionId": "SET-021",
@@ -817,18 +969,6 @@
     {
       "functionId": "SET-021",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-021",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SET-021",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SET-021",
-      "axis": "physical_reads_writes"
     }
   ],
   "potentialDefects": [
@@ -837,16 +977,20 @@
       "evidence": "No isolated behavior seam is available for concurrent same-device identity updates."
     },
     {
-      "functionId": "SET-014/SET-015",
-      "evidence": "Repeated store-profile writes persist a sync change even when policy value is unchanged, so retry idempotency cannot be claimed as a no-op; a persistence failure-injection seam is not exposed by the inspected update API."
-    },
-    {
       "functionId": "SET-016/SET-017",
       "evidence": "AccountingService drawer link/unlink writes SQLite and calls its mutation listener but has no observed device-sync event or authorization parameter; the expected sync and permission behavior needs a specified application contract."
     },
     {
       "functionId": "SET-010/SET-011/SET-012/SET-018/SET-019/SET-021",
       "evidence": "Language/theme/printer/sound/shortcut UI permission, retry and concurrent behavior is not covered by the current behavior cases; hardware audio/printer execution has no deterministic injected output seam in the inspected UI/service."
+    },
+    {
+      "functionId": "SET-009/SET-014/SET-015/SET-016/SET-017",
+      "evidence": "No deterministic write-stage failure injection has been established in the available settings or accounting APIs; failure_atomicity remains unclaimed. The SET-016 link path changes updated_at on replay, so idempotency is limited to final association state."
+    },
+    {
+      "functionId": "SET-014/SET-015",
+      "evidence": "A same-value store-profile retry emits another store_profile sync change. No stable request key or deduplication contract is exposed for these setting mutations."
     }
   ],
   "status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
