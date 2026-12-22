@@ -10,6 +10,7 @@ import 'package:ventio/features/barcode/barcode_labels_page.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
+import 'package:ventio/data/app_store.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -230,8 +231,9 @@ void main() {
     expect(find.text(tr.text('barcode_print_settings')), findsOneWidget);
   });
 
-  // AUD-T01C-W10-BARCODE-014 covers saved print options read from preferences.
-  testWidgets('barcode print settings load saved dates and price option',
+  // AUD-T01C-W10-BARCODE-014 covers saved print-option reads;
+  // AUD-T01C-W10-BARCODE-020 covers settings across store reload.
+  testWidgets('barcode print settings load saved dates and price option after store reload',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -246,7 +248,9 @@ void main() {
       id: 'w10-label-saved-options', code: 'W10-LABEL-SAVED',
       name: 'W10 Saved Options', stock: 0, price: 5)
       .copyWith(barcode: '5555555555550'));
-    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: reloaded)));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     final tr = AppLocalizations.of(
         tester.element(find.byType(BarcodeLabelsPage)));
@@ -264,6 +268,8 @@ void main() {
     expect(tester.widget<TextField>(expiry).controller!.text, '2025-12-31');
     expect(tester.widget<SwitchListTile>(find.widgetWithText(
       SwitchListTile, tr.text('barcode_show_price'))).value, isTrue);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-BARCODE-015 covers trimmed clipboard copy and success feedback.
