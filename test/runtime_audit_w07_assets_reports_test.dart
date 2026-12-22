@@ -1926,4 +1926,76 @@ void main() {
       expect(cached?.summary['todayInvoiceCount'], 1);
     },
   );
+
+  test(
+    'AUD-T01C-W07-RPT021-BOUNDARY cash balance report handles an empty location set',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      expect(await AccountingService.listCashBalancesReport(), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT012-RESTART transfer audit row survives SQLite reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-transfer-');
+      final file = File('${directory.path}/transfer.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      await AccountingService.createCashLocation(
+        name: 'W07 transfer source',
+        type: 'cash',
+        code: 'W07-TRANSFER-SOURCE',
+      );
+      await AccountingService.createCashLocation(
+        name: 'W07 transfer destination',
+        type: 'cash',
+        code: 'W07-TRANSFER-DEST',
+      );
+      final locations = await database.customSelect(
+        "SELECT code, id FROM cash_locations WHERE code IN ('W07-TRANSFER-SOURCE', 'W07-TRANSFER-DEST')",
+      ).get();
+      final sourceId = locations
+          .singleWhere((row) => row.data['code'] == 'W07-TRANSFER-SOURCE')
+          .data['id']
+          .toString();
+      final destinationId = locations
+          .singleWhere((row) => row.data['code'] == 'W07-TRANSFER-DEST')
+          .data['id']
+          .toString();
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: sourceId,
+        amount: 100,
+        storeId: 'w07-store',
+        branchId: 'w07-branch',
+      );
+      await AccountingService.createCashTransfer(
+        authorization: const TestBusinessSessionContext(),
+        fromLocationId: sourceId,
+        toLocationId: destinationId,
+        amount: 20,
+        transferDate: DateTime.utc(2026, 6, 30),
+        storeId: 'w07-store',
+        branchId: 'w07-branch',
+      );
+      final first = await AccountingService.listCashTransferAuditReport();
+      expect(first, hasLength(1));
+      expect(first.single.balance, 20);
+      await database.close();
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+
+      final restored = await AccountingService.listCashTransferAuditReport();
+      expect(restored, hasLength(1));
+      expect(restored.single.balance, 20);
+      expect(restored.single.referenceId, isNotEmpty);
+    },
+  );
 }
