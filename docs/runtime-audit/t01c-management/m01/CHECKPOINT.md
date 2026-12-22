@@ -65,3 +65,4 @@
 - W03 checkpoint `4668c55` (test `c61f840`): 89/96, 7 remaining. Added direct empty-permission service/UI denials across ledger accounts, journals, periods, cost centers and branches. Remaining scope focuses on sync and foundation recovery/replay; partial/unaccepted.
 - Structural recheck after W03 permission work: W01 83/117 (34 remaining), W02 63/111 (48 remaining), W03 89/96 (7 remaining). Unique claim IDs, exact partitions, literal declarations and `NOT_RUN` remain valid for all three.
 - W01 checkpoint `55ba81e` (test `fb1e0cd`): 88/117, 30 remaining. Added direct invoice/return print-service calls through the platform method channel with PDF bytes and unchanged business snapshots. Partial/unaccepted.
+- W02 checkpoint `4f63ad5` (test `d982ae0`): 70/111, 41 remaining. Adds direct add/edit/remove line behavior, zero-quantity rejection, catalog identity, edit-back and no-write assertions. Partial/unaccepted.
