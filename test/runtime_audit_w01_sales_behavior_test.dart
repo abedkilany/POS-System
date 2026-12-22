@@ -2412,3 +2412,139 @@ void main() {
     expect(await LocalDatabaseService.getString(key), previousMapping);
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
+
+  testWidgets('AUD-T01C-W01-0059 view-only role cannot edit quick-grid layout',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-view-only-layout',
+        fullName: 'W01 view only',
+        username: 'w01-view-only-layout',
+        passwordHash: '',
+        roleId: 'w01-view-only-layout-role',
+      ),
+      currentRole: 'w01-view-only-layout-role',
+      permissions: const <String>{'sales.view'},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    final before = await LocalDatabaseService.getString('sale_quick_product_pages_v1');
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.widgetWithText(FilledButton, tr.text('save')), findsNothing);
+    expect(await LocalDatabaseService.getString('sale_quick_product_pages_v1'), before);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AUD-T01C-W01-0060 view-only role cannot change cart quantity',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-view-only-quantity',
+        fullName: 'W01 view only',
+        username: 'w01-view-only-quantity',
+        passwordHash: '',
+        roleId: 'w01-view-only-quantity-role',
+      ),
+      currentRole: 'w01-view-only-quantity-role',
+      permissions: const <String>{'sales.view'},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('increase_qty')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    expect(find.textContaining('10.00'), findsWidgets);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  testWidgets('AUD-T01C-W01-0061 view-only role cannot remove cart line',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-view-only-remove',
+        fullName: 'W01 view only',
+        username: 'w01-view-only-remove',
+        passwordHash: '',
+        roleId: 'w01-view-only-remove-role',
+      ),
+      currentRole: 'w01-view-only-remove-role',
+      permissions: const <String>{'sales.view'},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
+
+  testWidgets('AUD-T01C-W01-0062 view-only role cannot delete held cart',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 permission held');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-view-only-delete-held',
+        fullName: 'W01 view only',
+        username: 'w01-view-only-delete-held',
+        passwordHash: '',
+        roleId: 'w01-view-only-delete-held-role',
+      ),
+      currentRole: 'w01-view-only-delete-held-role',
+      permissions: const <String>{'sales.view'},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W01 permission held'), findsOneWidget);
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
