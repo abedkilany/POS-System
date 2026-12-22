@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "eb232adb4be89ae5bcf1d939ca8daa586179497b",
+  "latestCommit": "1c06344316d1abcd18a4ab14ffe3af9d3102dd0c",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1625,13 +1625,33 @@
       "fixtureSetup": "Two held carts are persisted and reopened; one is deleted, then SQLite is closed/reopened a second time before verifying the surviving held entry.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-002-0047-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0047 restored held cart posts sale inventory and ledger effects'",
+      "assertionEvidence": "A cart is held, restored, then posted through the sale workflow; the resulting $10 sale decrements stock from 10 to 9 and posts $14 balanced journal debits and credits.",
+      "independentExpectedBehavior": "One restored unit at $10 with $4 cost sells from stock 10 to 9; sales revenue and COGS each post to balanced ledger entries totaling $14 debits and credits.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is held and restored through SalesPage, then the restored draft is posted through the real payment workflow as a card sale.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-003-0047-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0047 restored held cart posts sale inventory and ledger effects'",
+      "assertionEvidence": "The restored Coffee line is posted as a sale; inventory falls by one and sale/COGS journal entries balance at $14 from independently known $10 revenue and $4 unit cost.",
+      "independentExpectedBehavior": "One restored unit at $10 with $4 cost sells from stock 10 to 9; sales revenue and COGS each post to balanced ledger entries totaling $14 debits and credits.",
+      "fixtureSetup": "Fresh SQLite AppStore; Coffee is held and restored through SalesPage, then the restored draft is posted through the real payment workflow as a card sale.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SAL-002",
-      "axis": "cross_module"
-    },
     {
       "functionId": "SAL-002",
       "axis": "retry_idempotency"
@@ -1643,10 +1663,6 @@
     {
       "functionId": "SAL-002",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SAL-003",
-      "axis": "cross_module"
     },
     {
       "functionId": "SAL-003",
@@ -1716,8 +1732,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 96,
-  "remainingPairCount": 21,
+  "writtenPairCount": 98,
+  "remainingPairCount": 19,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
