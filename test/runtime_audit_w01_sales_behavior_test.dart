@@ -2115,3 +2115,36 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0051 repeated hold and restore keeps one cart line',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    for (var cycle = 0; cycle < 2; cycle += 1) {
+      await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+      await tester.pumpAndSettle();
+      if (cycle == 0) {
+        await tester.enterText(find.byType(TextField).last, 'W01 replay cart');
+      }
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.textContaining('Restore (1)'), findsOneWidget);
+      await tester.tap(find.textContaining('Restore (1)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('W01 replay cart'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+          '1');
+      expect(find.textContaining('Restore ('), findsNothing);
+    }
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    expect(tester.takeException(), isNull);
+  });
