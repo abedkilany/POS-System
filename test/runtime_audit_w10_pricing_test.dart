@@ -106,8 +106,9 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-013/014/015/016 cover override storage, replay,
-  // deactivation, and repeated removal; AUD-T01C-W10-PRICE-032/033 cover concurrent edits;
-  // AUD-T01C-W10-PRICE-034/035 cover fresh-store override reads and inactive persistence.
+  // deactivation, and repeated removal; AUD-T01C-W10-PRICE-032/033 cover boundaries
+  // and concurrent edits; AUD-T01C-W10-PRICE-034/035 cover reloads; AUD-T01C-W10-PRICE-041/042 cover concurrent
+  // removals and a missing deletion target.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -128,6 +129,8 @@ void main() {
     expect(updated.id, first.id);
     expect(updated.amount, 8.5);
     expect(store.catalog.productPriceOverrideFor(retail, 'GBP')!.amount, 7.5);
+    await store.catalog.removeProductPriceOverride('w10-missing-price-id', 'EUR');
+    expect(store.catalog.productPriceOverrideFor(retail, 'EUR')!.isActive, isTrue);
     final persistedOverride = await SqliteMigrationManager.database!.customSelect(
       "SELECT amount, is_active FROM product_price_overrides "
       "WHERE product_price_id = '${retail.id}' AND currency_code = 'EUR'").getSingle();
@@ -137,6 +140,8 @@ void main() {
       store.catalog.removeProductPriceOverride(retail.id, 'eur'),
       store.catalog.removeProductPriceOverride(retail.id, 'gbp'),
     ]);
+    expect(store.catalog.productPriceOverrideFor(retail, 'EUR')!.isActive, isFalse);
+    expect(store.catalog.productPriceOverrideFor(retail, 'GBP')!.isActive, isFalse);
     await store.catalog.removeProductPriceOverride(retail.id, 'eur');
     expect(store.catalog.productPriceOverrideFor(retail, 'EUR')!.isActive, isFalse);
     expect(store.catalog.defaultProductPriceFor('w10-override')!.baseAmount, 10);
