@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2283d3f5867ab6119676f116aab7cecb6835142e",
+  "latestCommit": "c2cb65dea9f320ff9e855c3feae2f5b331d2f028",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -578,6 +578,28 @@
       "independentExpectedBehavior": "A persisted January installment survives process/database reopen and is not posted a second time for the same period.",
       "fixtureSetup": "Temporary file-backed SQLite, fixed asset acquired 2026-01-01 for $120 with 3-month life, depreciation cutoff 2026-01-31; manager is rebound to reopened database before read/retry.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC017-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-ATOMIC audit failure rolls asset and acquisition journal back",
+      "assertionEvidence": "SQLite trigger aborts the final fixed-asset audit row insertion; the workflow throws and direct SQL confirms neither fixed_assets nor fixed_asset journal rows remain.",
+      "independentExpectedBehavior": "An audit-write failure inside the acquisition transaction cannot leave an asset or its journal committed alone.",
+      "fixtureSetup": "Fresh in-memory SQLite; eligible detail asset account, cash account, $75 acquisition and trigger on create_fixed_asset audit action.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC018-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-BOUNDARY missing asset id is rejected without a schedule",
+      "assertionEvidence": "Calls per-asset depreciation with an unknown asset ID, expects ArgumentError and checks the schedule table remains empty.",
+      "independentExpectedBehavior": "A nonexistent asset cannot produce a depreciation installment.",
+      "fixtureSetup": "Fresh in-memory SQLite; no asset or schedule rows; through date 2026-03-31.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -595,10 +617,6 @@
     },
     {
       "functionId": "ACC-017",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-017",
       "axis": "reversal"
     },
     {
@@ -608,10 +626,6 @@
     {
       "functionId": "ACC-017",
       "axis": "sync"
-    },
-    {
-      "functionId": "ACC-018",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "ACC-018",
