@@ -12494,7 +12494,7 @@
         "SEC-008"
       ],
       "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync.",
+      "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync. The edited account/role is also re-read through BusinessSqliteStore from the authoritative SQLite database and checked against persisted normalized values and permissions.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"
@@ -12507,7 +12507,7 @@
         "SEC-005"
       ],
       "riskIds": [],
-      "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync.",
+      "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync. The edited account/role is also re-read through BusinessSqliteStore from the authoritative SQLite database and checked against persisted normalized values and permissions.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

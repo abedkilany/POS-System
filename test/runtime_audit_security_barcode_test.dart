@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
@@ -73,6 +75,13 @@ void main() {
         expect(edited.username, 'senior_clerk');
         expect(edited.isActive, isFalse);
         expect(edited.extraPermissions, {AppPermission.salesPrint});
+        final persistedUser = (await BusinessSqliteStore.readUsers(
+          SqliteMigrationManager.database!,
+        )).singleWhere((item) => item.id == user.id);
+        expect(persistedUser.fullName, 'Senior Clerk');
+        expect(persistedUser.username, 'senior_clerk');
+        expect(persistedUser.isActive, isFalse);
+        expect(persistedUser.extraPermissions, {AppPermission.salesPrint});
 
         expect(await _authorize(store, SensitiveAction.usersManage), isTrue);
         await expectLater(
@@ -137,6 +146,14 @@ void main() {
         expect(edited.name, 'Senior Cashier');
         expect(
           edited.permissions,
+          {AppPermission.salesView, AppPermission.salesCreate},
+        );
+        final persistedRole = (await BusinessSqliteStore.readRoles(
+          SqliteMigrationManager.database!,
+        )).singleWhere((item) => item.id == role.id);
+        expect(persistedRole.name, 'Senior Cashier');
+        expect(
+          persistedRole.permissions,
           {AppPermission.salesView, AppPermission.salesCreate},
         );
 

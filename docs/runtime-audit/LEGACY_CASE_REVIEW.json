@@ -35492,7 +35492,7 @@
           "SEC-008"
         ],
         "riskIds": [],
-        "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync.",
+        "scope": "Disposable SQLite AppStore behavior covers role creation/edit, permission filtering, and rejection of system-role edits/deletion or deletion of an assigned role. It does not verify denied authorization, role-management UI, or restart/sync. The edited account/role is also re-read through BusinessSqliteStore from the authoritative SQLite database and checked against persisted normalized values and permissions.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -35504,7 +35504,7 @@
           "SEC-005"
         ],
         "riskIds": [],
-        "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync.",
+        "scope": "Disposable SQLite AppStore behavior covers create and edit normalization, password hashing, permission filtering, duplicate username rejection, and invalid role rejection. It does not verify denied authorization, settings widgets, independent database reopen, or sync. The edited account/role is also re-read through BusinessSqliteStore from the authoritative SQLite database and checked against persisted normalized values and permissions.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -41518,11 +41518,15 @@
         "functionId": "SEC-005",
         "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-SEC-USER-EDIT"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-SEC-USER-EDIT"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "SEC-005",
@@ -41985,11 +41989,15 @@
         "functionId": "SEC-008",
         "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-SEC-ROLE-EDIT"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-SEC-ROLE-EDIT"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "SEC-008",
@@ -93681,7 +93689,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2432,
+    "gapCount": 2430,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -95274,16 +95282,6 @@
       },
       {
         "functionId": "SEC-005",
-        "axis": "physical_reads_writes",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "SEC-005",
         "axis": "cross_module",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -95475,16 +95473,6 @@
       {
         "functionId": "SEC-007",
         "axis": "sync",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "SEC-008",
-        "axis": "physical_reads_writes",
         "applicability": "REQUIRED",
         "caseIds": [],
         "behavioralOrAuthoredCaseIds": [],
@@ -115415,8 +115403,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2432,
-    "behavioralOrAuthoredPlannedRows": 996,
+    "coverageRows": 2430,
+    "behavioralOrAuthoredPlannedRows": 998,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

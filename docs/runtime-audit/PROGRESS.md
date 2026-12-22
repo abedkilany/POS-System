@@ -413,3 +413,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 
 - Extended `tool/validate_t01_closure.py` to reject duplicate IDs/rows, dangling matrix case references, and planned behavioral coverage without a behavioral case; it already rejects source-contract-only behavioral claims.
 - Static result: `duplicate_ids=0`, `unsupported_coverage=0`, `dangling_references=0`, with 2,432 actionable gaps remaining. No test execution was performed.
+
+## 2026-12-22 — Security account and role persistence assertions
+
+- Improved the existing user-edit and role-edit SQLite scenarios to re-read each edited record through `BusinessSqliteStore` and assert persisted normalized identity, active state, and permission values.
+- Linked these independent persistence assertions to SEC-005 and SEC-008 physical-read/write rows. Planned behavioral rows are now 1,004; actionable REQUIRED gaps are 2,430.
+- No new tests or scenarios were added. Existing cases remain `NOT_RUN`.

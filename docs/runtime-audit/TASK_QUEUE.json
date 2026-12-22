@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "b8ecae87cf31472f7261e247716351eed4048d93",
+  "latestObservedRemoteHead": "bbbe3cd6979ee601a81d1f114d9bc57e05331410",
   "currentPhase": "T01c-in-progress",
   "items": [
     {
@@ -534,6 +534,18 @@
         "unsupported planned behavioral claims"
       ],
       "remainingGapRows": 2432,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-SEC-ROLE-AND-USER-PERSISTENCE",
+      "phase": "T01c",
+      "group": "SEC",
+      "status": "AUTHORED_NOT_RUN",
+      "newTests": 0,
+      "improvedTests": 2,
+      "newScenarios": 0,
+      "coverageRowsPlanned": 2,
+      "remainingGapRowsAfterBatch": 2430,
       "execution": "NOT_RUN"
     }
   ],
