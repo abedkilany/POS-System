@@ -167,7 +167,9 @@ void main() {
     expect(add.onPressed, isNull);
   });
 
-  // AUD-T01C-W10-BARCODE-010 covers selected label rows; AUD-T01C-W10-BARCODE-011 covers bounds.
+  // AUD-T01C-W10-BARCODE-010 covers selected label rows;
+  // AUD-T01C-W10-BARCODE-011 covers the upper quantity bound;
+  // AUD-T01C-W10-BARCODE-012 covers zero-quantity deselection.
   testWidgets('barcode label selection enables printing and clamps quantity to 999',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
@@ -190,5 +192,11 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(tester.widget<TextFormField>(quantity).controller!.text, '999');
     expect(find.textContaining('${tr.text('print_barcodes')} (1)'), findsOneWidget);
+    await tester.enterText(quantity, '1');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.remove_circle_outline).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(tester.widget<Checkbox>(find.byType(Checkbox).first).value, isFalse);
+    expect(find.textContaining('${tr.text('print_barcodes')} (0)'), findsOneWidget);
   });
 }
