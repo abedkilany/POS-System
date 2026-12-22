@@ -71,3 +71,5 @@
 - W03 continuation checkpoint `d1fa143`: 90/96, 6 remaining. Added empty-session permission behavior and injected seed failure/recovery. It also records two replay probes as distinct requests, three master-data sync pairs not supported by current full-store export, and AUX-074 reversal as remaining; review continues.
 - W02 checkpoint `aa0dd50` (test `f66c682`): 72/111, 39 remaining. Added purchase-history empty state and no-purchase-view access denial. Partial/unaccepted.
 - W01 checkpoint `2aac452` (test `0ec127f`): 90/117, 27 remaining. Added platform-cancel boundaries for invoice sharing and invoice/credit-note printing with persisted-state assertions. Partial/unaccepted.
+- W03 last static checkpoint `d2e9ff5`: 90/96 claims, 6 remaining (manual-journal/period replay, three master-data sync axes, AUX-074 reversal). Returned to continue investigating contract-level retry/UI replay and sync boundary tests; no closure from the partial count.
+- W01 checkpoint `8e97a1f` (test `8f42ced`): 91/117, 26 remaining. Added clear-cart state across SQLite reopen, asserting no draft/sale row and unchanged stock; partial/unaccepted.
