@@ -199,4 +199,30 @@ void main() {
     expect(tester.widget<Checkbox>(find.byType(Checkbox).first).value, isFalse);
     expect(find.textContaining('${tr.text('print_barcodes')} (0)'), findsOneWidget);
   });
+
+  // AUD-T01C-W10-BARCODE-013 covers invalid label-date rejection.
+  testWidgets('barcode print settings reject a missing required date',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-label-invalid-date', code: 'W10-LABEL-DATE',
+      name: 'W10 Label Date', stock: 0, price: 5)
+      .copyWith(barcode: '5555555555550'));
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(
+        tester.element(find.byType(BarcodeLabelsPage)));
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('${tr.text('print_barcodes')} (1)'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(tr.text('print')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('barcode_invalid_date')), findsOneWidget);
+    expect(find.text(tr.text('barcode_print_settings')), findsOneWidget);
+  });
 }
