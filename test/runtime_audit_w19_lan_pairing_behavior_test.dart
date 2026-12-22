@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -172,5 +173,62 @@ void main() {
     expect(boundary.requestedPorts, <int>[18787]);
     expect(after.secret, 'prior-local-code');
     expect(after.pairingCodeExpiresAt, priorExpiry);
+  });
+
+  test('LAN pairing code respects the cached active-device limit boundary',
+      () async {
+    final fixture = await _storeWithRole(DeviceRole.host);
+    final store = fixture.store;
+    _disposeFixture(store, fixture.directory);
+    final priorExpiry = DateTime.now().add(const Duration(minutes: 4));
+    final hostSettings = _hostSettings(
+      secret: 'prior-local-code',
+      expiry: priorExpiry,
+    ).copyWith(
+      hostRegistry: <String, HostRegistryDevice>{
+        'DV-W19-HOST': const HostRegistryDevice(
+          clientDeviceId: 'DV-W19-HOST',
+          deviceToken: 'host-token',
+          hostDeviceId: 'DV-W19-HOST',
+        ),
+        'DV-W19-CLIENT-1': const HostRegistryDevice(
+          clientDeviceId: 'DV-W19-CLIENT-1',
+          deviceToken: 'client-token-1',
+          hostDeviceId: 'DV-W19-HOST',
+        ),
+      },
+    );
+    await hostSettings.save();
+    await LocalDatabaseService.setString(
+      AccountAuthCache.key,
+      jsonEncode(<String, dynamic>{
+        'mode': 'admin',
+        'accountId': 'account-w19',
+        'storeId': 'ST-W19-PAIR',
+        'branchId': 'BR-W19-PAIR',
+        'subscriptionStatus': 'active',
+        'devicesLimit': 1,
+      }),
+    );
+    final boundary = _LocalLanStartBoundary(store);
+    final adapter = LanSyncTransportAdapter(
+      service: boundary,
+      settings: _hostSettings(),
+    );
+
+    final result = await adapter.createPairingCode();
+
+    final after = LanSyncSettings.load();
+    expect(result.ok, isFalse);
+    expect(result.code, isEmpty);
+    expect(result.error.code, UnifiedSyncErrorCode.forbiddenRole);
+    expect(result.message, contains('maximum number of devices'));
+    expect(boundary.requestedPorts, isEmpty);
+    expect(after.secret, 'prior-local-code');
+    expect(after.pairingCodeExpiresAt, priorExpiry);
+    expect(after.hostRegistry.keys,
+        unorderedEquals(<String>['DV-W19-HOST', 'DV-W19-CLIENT-1']));
+    expect(after.hostRegistry['DV-W19-CLIENT-1']?.deviceToken,
+        'client-token-1');
   });
 }
