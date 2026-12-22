@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2756397037e85e00b89bf3a868f2197332c944ee",
+  "latestCommit": "6fc75f884446576b707c69fa55801f0d55ab5b0e",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1274,6 +1274,116 @@
       "independentExpectedBehavior": "A valid edit-back restores the original draft values and independently expected $12 subtotal.",
       "fixtureSetup": "SQLite-backed isolated draft; apply a versioned supplier/line/payment edit, reject stale replay, then commit a second versioned edit restoring original supplier and line values.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-080",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "A newly created purchase draft is reloaded from the reopened SQLite store with its committed edit preserved; the purchase row remains available after connection and AppStore shutdown.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-081",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The edited draft reopens after SQLite and AppStore restart with three units at $7 and $21 subtotal.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-082",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The soft-deleted draft reloads after restart with its deleted state preserved.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-083",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The cancelled one-unit receipt reloads after restart with status Cancelled.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-084",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The created purchase return and source-linked return item survive restart.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-085",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The edited return reloads after restart with two units at $6.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-086",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The settled purchase reloads after restart retaining the $3 payment.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-087",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The fully returned source purchase reloads after restart with returned status.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-089",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The supplier cash-refund purchase return and its one durable supplier_refund/in cash-ledger transaction survive restart.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-090",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The received-purchase edit reloads after restart with three units and the existing $3 payment preserved.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1282,51 +1392,15 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "PUR-001",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-002",
-      "axis": "restart"
-    },
-    {
       "functionId": "PUR-003",
       "axis": "concurrency"
     },
     {
-      "functionId": "PUR-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-006",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-007",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-009",
-      "axis": "restart"
-    },
-    {
       "functionId": "PUR-010",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-010",
-      "axis": "restart"
     },
     {
       "functionId": "PUR-011",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PUR-012",
       "axis": "restart"
     },
     {
@@ -1416,10 +1490,6 @@
     {
       "functionId": "PUR-020",
       "axis": "reversal"
-    },
-    {
-      "functionId": "PUR-020",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [],
