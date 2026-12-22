@@ -135,6 +135,95 @@ void main() {
   );
 
   test(
+    'account edit rejects a duplicate code without partially changing its current row',
+    () async {
+      final target = await AccountingService.createAccount(
+        code: 'W03-EDIT-A',
+        name: 'W03 edit target',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      final occupied = await AccountingService.createAccount(
+        code: 'W03-EDIT-B',
+        name: 'W03 occupied code',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      await expectLater(
+        AccountingService.updateAccount(
+          accountId: target.id,
+          code: occupied.code,
+          name: 'Must not partially persist',
+          type: 'expense',
+          normalBalance: 'debit',
+        ),
+        throwsA(isA<StateError>()),
+      );
+      final saved = (await AccountingService.listAccounts(activeOnly: false))
+          .singleWhere((row) => row.id == target.id);
+      expect(saved.code, 'W03-EDIT-A');
+      expect(saved.name, 'W03 edit target');
+      expect(
+        await _count(
+          database,
+          'accounts',
+          where: "WHERE code = 'W03-EDIT-B' AND deleted_at = ''",
+        ),
+        1,
+      );
+    },
+  );
+
+  test(
+    'deactivating a ledger account prevents a cross-module journal post without side effects',
+    () async {
+      final account = await AccountingService.createAccount(
+        code: 'W03-INACTIVE-POST',
+        name: 'W03 account for cross-module guard',
+        type: 'expense',
+        normalBalance: 'debit',
+      );
+      await AccountingService.setAccountActive(
+        accountId: account.id,
+        active: false,
+      );
+      await expectLater(
+        AccountingService.createPostedEntry(
+          JournalEntryDraft(
+            entryDate: DateTime.utc(2037, 4, 6),
+            referenceType: 'w03_inactive_account_attempt',
+            referenceId: account.id,
+            description: 'Must reject inactive account',
+            lines: <JournalLineDraft>[
+              JournalLineDraft(accountId: account.id, debit: 19, credit: 0),
+              const JournalLineDraft(
+                accountId: 'acc_cash',
+                debit: 0,
+                credit: 19,
+              ),
+            ],
+          ),
+        ),
+        throwsA(isA<StateError>()),
+      );
+      expect(
+        await _count(
+          database,
+          'journal_entries',
+          where: "WHERE reference_type = 'w03_inactive_account_attempt'",
+        ),
+        0,
+      );
+      expect(
+        (await AccountingService.listAccounts(activeOnly: false))
+            .singleWhere((row) => row.id == account.id)
+            .isActive,
+        isFalse,
+      );
+    },
+  );
+
+  test(
     'account activation is persisted and deleting a posted account is refused',
     () async {
       final account = await AccountingService.createAccount(
@@ -257,6 +346,67 @@ void main() {
       expect((expense.data['credit'] as num).toDouble(), 0);
       expect((cash.data['debit'] as num).toDouble(), 0);
       expect((cash.data['credit'] as num).toDouble(), 30);
+    },
+  );
+
+  test(
+    'manual journal reversal posts exact opposite sides once when retried',
+    () async {
+      await AccountingService.createManualJournalEntry(
+        entryDate: DateTime.utc(2037, 5, 16),
+        description: 'W03 reversal source',
+        lines: const <JournalLineDraft>[
+          JournalLineDraft(accountId: 'acc_rent_expense', debit: 84, credit: 0),
+          JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 84),
+        ],
+      );
+      final original = await database.customSelect(
+        '''
+        SELECT id, reference_id FROM journal_entries
+        WHERE reference_type = 'manual_journal'
+          AND description = 'W03 reversal source' AND deleted_at = ''
+        ''',
+      ).getSingle();
+      final originalId = original.data['id'].toString();
+      final referenceId = original.data['reference_id'].toString();
+      await AccountingService.reverseEntryForReference(
+        referenceType: 'manual_journal',
+        referenceId: referenceId,
+        reason: 'W03 requested reversal',
+      );
+      await AccountingService.reverseEntryForReference(
+        referenceType: 'manual_journal',
+        referenceId: referenceId,
+        reason: 'W03 retry reversal',
+      );
+
+      final originalState = await database.customSelect(
+        'SELECT status, reversed_by_entry_id FROM journal_entries WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(originalId)],
+      ).getSingle();
+      expect(originalState.data['status'], 'reversed');
+      final reversalId = originalState.data['reversed_by_entry_id'].toString();
+      final reversalLines = await database.customSelect(
+        'SELECT account_id, debit, credit FROM journal_lines '
+        'WHERE entry_id = ? ORDER BY line_no',
+        variables: <Variable<Object>>[Variable<String>(reversalId)],
+      ).get();
+      expect(reversalLines, hasLength(2));
+      expect(reversalLines.first.data['account_id'], 'acc_rent_expense');
+      expect((reversalLines.first.data['debit'] as num).toDouble(), 0);
+      expect((reversalLines.first.data['credit'] as num).toDouble(), 84);
+      expect(reversalLines.last.data['account_id'], 'acc_cash');
+      expect((reversalLines.last.data['debit'] as num).toDouble(), 84);
+      expect((reversalLines.last.data['credit'] as num).toDouble(), 0);
+      expect(
+        await _count(
+          database,
+          'journal_entries',
+          where: "WHERE reversed_entry_id = '$originalId' "
+              "AND status = 'posted' AND deleted_at = ''",
+        ),
+        1,
+      );
     },
   );
 
@@ -444,6 +594,88 @@ void main() {
   );
 
   test(
+    'accounting period rejects a reversed date range without inserting a period',
+    () async {
+      await expectLater(
+        AccountingService.createAccountingPeriod(
+          name: 'W03 invalid date range',
+          startDate: DateTime.utc(2037, 8, 2),
+          endDate: DateTime.utc(2037, 8, 1),
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        await _count(
+          database,
+          'accounting_periods',
+          where: "WHERE name = 'W03 invalid date range'",
+        ),
+        0,
+      );
+    },
+  );
+
+  test(
+    'closed period blocks reversal without changing the original journal',
+    () async {
+      final now = DateTime.now().toUtc();
+      await AccountingService.createManualJournalEntry(
+        entryDate: now.subtract(const Duration(days: 30)),
+        description: 'W03 closed-period reversal source',
+        lines: const <JournalLineDraft>[
+          JournalLineDraft(accountId: 'acc_rent_expense', debit: 91, credit: 0),
+          JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: 91),
+        ],
+      );
+      final original = await database.customSelect(
+        '''
+        SELECT id, reference_id FROM journal_entries
+        WHERE reference_type = 'manual_journal'
+          AND description = 'W03 closed-period reversal source' AND deleted_at = ''
+        ''',
+      ).getSingle();
+      final originalId = original.data['id'].toString();
+      final referenceId = original.data['reference_id'].toString();
+      await AccountingService.createAccountingPeriod(
+        name: 'W03 reversal lock',
+        startDate: now.subtract(const Duration(days: 2)),
+        endDate: now.add(const Duration(days: 2)),
+      );
+      final period = await database.customSelect(
+        "SELECT id FROM accounting_periods WHERE name = 'W03 reversal lock'",
+      ).getSingle();
+      await AccountingService.closeAccountingPeriod(
+        periodId: period.data['id'].toString(),
+        closedBy: 'W03',
+      );
+
+      await expectLater(
+        AccountingService.reverseEntryForReference(
+          referenceType: 'manual_journal',
+          referenceId: referenceId,
+          reason: 'must be denied by closed period',
+        ),
+        throwsA(isA<StateError>()),
+      );
+      final after = await database.customSelect(
+        'SELECT status, reversed_by_entry_id FROM journal_entries WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(originalId)],
+      ).getSingle();
+      expect(after.data['status'], 'posted');
+      expect(after.data['reversed_by_entry_id'], '');
+      expect(
+        await _count(
+          database,
+          'journal_entries',
+          where: "WHERE reversed_entry_id = '$originalId' "
+              "AND status = 'posted' AND deleted_at = ''",
+        ),
+        0,
+      );
+    },
+  );
+
+  test(
     'cost center and branch creation persist independently and reject duplicate codes',
     () async {
       await AccountingService.createSimpleMasterData(
@@ -456,6 +688,14 @@ void main() {
         code: 'w03-br',
         name: 'W03 Branch',
       );
+      await expectLater(
+        AccountingService.createSimpleMasterData(
+          table: 'accounting_branches',
+          code: 'w03-br',
+          name: 'Duplicate branch',
+        ),
+        throwsA(anything),
+      );
       final center = await database.customSelect(
         "SELECT code, name, is_active FROM cost_centers WHERE code = 'W03-CC'",
       ).getSingle();
@@ -466,6 +706,14 @@ void main() {
       expect(center.data['is_active'], 1);
       expect(branch.data['name'], 'W03 Branch');
       expect(branch.data['is_active'], 1);
+      expect(
+        await _count(
+          database,
+          'accounting_branches',
+          where: "WHERE code = 'W03-BR'",
+        ),
+        1,
+      );
 
       await expectLater(
         AccountingService.createSimpleMasterData(
@@ -557,6 +805,41 @@ void main() {
         customRevenue.id,
       );
       expect(AccountingAccountRole.byKey('sales_revenue'), isNotNull);
+    },
+  );
+
+  test(
+    'concurrent role changes never split the semantic role from its legacy setting',
+    () async {
+      final first = await AccountingService.createAccount(
+        code: 'W03-ROLE-A',
+        name: 'W03 role A',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      final second = await AccountingService.createAccount(
+        code: 'W03-ROLE-B',
+        name: 'W03 role B',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      final outcomes = await Future.wait<bool>(<Future<bool>>[
+        AccountingService.updateAccountRole(
+          roleKey: 'sales_revenue',
+          accountId: first.id,
+        ).then((_) => true, onError: (_) => false),
+        AccountingService.updateAccountRole(
+          roleKey: 'sales_revenue',
+          accountId: second.id,
+        ).then((_) => true, onError: (_) => false),
+      ]);
+      expect(outcomes, contains(true));
+      final role = (await AccountingService.readAccountRoleMap())[
+        'role_sales_revenue_account_id'];
+      final legacy = (await AccountingService.readDefaultAccountMap())[
+        'default_sales_account_id'];
+      expect(role, anyOf(first.id, second.id));
+      expect(legacy, role);
     },
   );
 
