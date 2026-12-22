@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d584478be5899f47660b81cade22ab8542efe6b4",
+  "latestCommit": "dc78dd4c4a9612f46b5db572b89f04971de2dd98",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -590,13 +590,31 @@
       "testDeclaration": "empty results and cancelled save do not create an export file",
       "assertionEvidence": "Empty rows fail before invoking the picker; a null path returned by the picker surfaces StateError and no destination file is created.",
       "independentExpectedBehavior": "Empty export input and user cancellation must surface failure without creating a misleading output file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sqlite_file_isolation_behavior_test.dart",
+      "fixture": "Two independent file-backed VentioDriftDatabase instances are created under one fresh temporary directory with distinct seeded markers; the SQL editor global manager is attached to each in turn. No production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SQL-VIEW-ATTACHED-DB",
+      "testDeclaration": "SQL views read only the currently attached isolated SQLite file",
+      "assertionEvidence": "A read-only query through DatabaseSqlEditorService returns database-one-marker while the first file is attached, then database-two-marker after attaching the second file.",
+      "independentExpectedBehavior": "A SQL view must read rows from the SQLite database currently connected to the database service."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sqlite_file_isolation_behavior_test.dart",
+      "fixture": "Two independent file-backed VentioDriftDatabase instances are created under one fresh temporary directory with distinct seeded markers; the SQL editor global manager is attached to each in turn. No production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SQL-VIEW-FILE-ISOLATION",
+      "testDeclaration": "SQL views read only the currently attached isolated SQLite file",
+      "assertionEvidence": "Both actual temporary SQLite files exist; the query returns distinct values from each, and the first database still contains its original marker after the service is attached to the second.",
+      "independentExpectedBehavior": "File-backed database reads must remain isolated so selecting another SQLite file does not replace or leak data into the first file."
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SYS-009",
-      "axis": "normal"
-    },
     {
       "functionId": "SYS-009",
       "axis": "invalid_boundary"
@@ -604,10 +622,6 @@
     {
       "functionId": "SYS-009",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-009",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "SYS-010",
@@ -899,7 +913,8 @@
     "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
     "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
     "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
-    "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted."
+    "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
+    "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
