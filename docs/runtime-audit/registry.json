@@ -76,13 +76,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "qpplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-084",
         "LEG-094",
         "LEG-139"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-002",
@@ -95,7 +96,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING",
@@ -105,7 +106,8 @@
         "LEG-281",
         "LEG-294"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-003",
@@ -118,12 +120,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-004",
@@ -136,12 +139,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-005",
@@ -154,12 +158,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-006",
@@ -172,7 +177,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING",
@@ -181,7 +186,8 @@
         "LEG-282",
         "LEG-294"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-007",
@@ -194,12 +200,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-008",
@@ -212,12 +219,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-009",
@@ -232,12 +240,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-DEVICE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-010",
@@ -250,13 +259,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-WIRING",
         "LEG-002",
         "LEG-085"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-011",
@@ -269,12 +279,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-WIRING",
         "LEG-085"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-012",
@@ -287,14 +298,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-WIRING",
         "LEG-417",
         "LEG-418",
         "LEG-419"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-013",
@@ -307,12 +319,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp?l?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-SHORTCUTS",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-014",
@@ -327,7 +340,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PERM-ALLOW",
         "AUD-PERM-DENY",
@@ -340,7 +353,8 @@
         "LEG-491",
         "LEG-492"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-015",
@@ -355,7 +369,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-181",
         "LEG-182",
@@ -364,7 +378,8 @@
         "LEG-188",
         "LEG-189"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-016",
@@ -379,12 +394,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-CASHDRAWER",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-017",
@@ -399,12 +415,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-CASHDRAWER",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-018",
@@ -419,12 +436,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp?l?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-BARCODE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-019",
@@ -439,12 +457,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp?l?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-SHORTCUTS",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-020",
@@ -459,12 +478,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-021",
@@ -479,11 +499,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-WIRING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SET-022",
@@ -498,13 +519,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SET-PROFILE",
         "AUD-SET-WIRING",
         "LEG-343"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-001",
@@ -517,12 +539,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "qpplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-094",
         "LEG-139"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-002",
@@ -535,14 +558,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-136",
         "LEG-137",
         "LEG-365",
         "LEG-367"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-003",
@@ -557,13 +581,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R61-REMOTE-LOGOUT-SERVICE",
         "LEG-136",
         "LEG-137"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-004",
@@ -576,14 +601,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-135",
         "LEG-136",
         "LEG-366",
         "LEG-487"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-005",
@@ -596,14 +622,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SEC-USER-EDIT",
         "LEG-295",
         "LEG-366",
         "LEG-523"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-006",
@@ -616,12 +643,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-136",
         "LEG-366"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-007",
@@ -634,7 +662,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R29-ROLE-DELEGATION-CEILING",
         "LEG-136",
@@ -644,7 +672,8 @@
         "LEG-487",
         "LEG-522"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-008",
@@ -657,7 +686,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R29-ROLE-DELEGATION-CEILING",
         "AUD-R30-REAUTH-ONE-TIME",
@@ -677,7 +706,8 @@
         "LEG-521",
         "LEG-523"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-009",
@@ -690,12 +720,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-136",
         "LEG-366"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-010",
@@ -708,13 +739,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R62-RESET-LOCAL-MISMATCH",
         "AUD-SEC-RESET-PASSWORD",
         "AUD-SEC-RESET-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-011",
@@ -729,13 +761,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SEC-OWNER-RECOVERY",
         "AUD-SEC-RECOVERY-UI",
         "AUD-SYNC-STOCK-OUTBOX-FULL-SAVE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-012",
@@ -748,13 +781,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R63-OWNER-REMOTE-LOCAL-FAILURE",
         "AUD-SEC-OWNER-PASSWORD",
         "AUD-SEC-PASSWORD-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-013",
@@ -767,12 +801,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SEC-REGISTER-UI",
         "LEG-098"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SEC-014",
@@ -785,11 +820,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SEC-RESUME"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-001",
@@ -804,7 +840,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R60-EXPIRY-OPENING-STOCK-ATOMICITY",
         "AUD-SYNC-DIRTY-PRODUCT-EVENT-WRITE",
@@ -822,7 +858,8 @@
         "LEG-544",
         "LEG-550"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-002",
@@ -835,7 +872,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R37-STALE-PRODUCT-SYNC-ROW",
         "LEG-099",
@@ -846,7 +883,8 @@
         "LEG-352",
         "LEG-483"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-003",
@@ -859,12 +897,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-099",
         "LEG-270"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-004",
@@ -877,13 +916,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-280",
         "LEG-476"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-005",
@@ -896,12 +936,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-CATALOG-EDIT",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-006",
@@ -914,11 +955,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-007",
@@ -931,12 +973,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-280"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-008",
@@ -949,12 +992,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-CATALOG-EDIT",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-009",
@@ -968,12 +1012,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp??pp?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-BRAND-DELETE",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN_SCOPE_RESOLVED"
+      "status": "PARTIAL_WRITTEN_SCOPE_RESOLVED",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-010",
@@ -986,12 +1031,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-280"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-011",
@@ -1004,12 +1050,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-CATALOG-EDIT",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-012",
@@ -1022,12 +1069,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-CATALOG-DELETE",
         "AUD-PRD-CATALOG-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-013",
@@ -1040,13 +1088,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRICE-TIERS",
         "AUD-SALE-PRICE-LIST",
         "LEG-099"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-014",
@@ -1059,7 +1108,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PERM-ALLOW",
         "AUD-PERM-DENY",
@@ -1068,7 +1117,8 @@
         "AUD-SALE-PRICE-LIST",
         "LEG-482"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-015",
@@ -1081,12 +1131,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRICE-BULK",
         "AUD-PRICE-GUARD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-016",
@@ -1099,11 +1150,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRICE-OVERRIDE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-017",
@@ -1116,11 +1168,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRICE-OVERRIDE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-018",
@@ -1133,11 +1186,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "g???pp??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRICE-TIERS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-019",
@@ -1152,7 +1206,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p???pp??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-COST-SNAPSHOT",
         "AUD-PRD-COST-SNAPSHOT-UI",
@@ -1160,7 +1214,8 @@
         "LEG-267",
         "LEG-268"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-020",
@@ -1175,14 +1230,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-PURCHASE-PRICE-PROMPT",
         "AUD-PRD-SUPPLIER-PRICE",
         "AUD-PRD-SUPPLIER-PRICE-UI",
         "AUD-PRD-SUPPLIER-PRICE-VALIDATION"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-021",
@@ -1195,12 +1251,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-SUPPLIER-PRICE",
         "AUD-PRD-SUPPLIER-PRICE-UI"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-022",
@@ -1213,11 +1270,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "qppnpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-PURCHASE-INSIGHTS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-023",
@@ -1232,11 +1290,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p??p?g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-PRICE-LIST"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-024",
@@ -1249,11 +1308,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-QUICK-GRID"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-025",
@@ -1266,11 +1326,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-CSV-IMPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-026",
@@ -1283,11 +1344,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-SALE-UNITS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PRD-027",
@@ -1300,11 +1362,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PRD-SALE-UNITS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "BAR-001",
@@ -1317,11 +1380,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "gppppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAR-SCANNER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "BAR-002",
@@ -1334,11 +1398,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAR-LABELS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "BAR-003",
@@ -1351,11 +1416,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAR-MISSING-GENERATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "BAR-004",
@@ -1368,11 +1434,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAR-EDITOR-GENERATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "BAR-005",
@@ -1385,11 +1452,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAR-CLIPBOARD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-001",
@@ -1404,13 +1472,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-289",
         "LEG-481"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-002",
@@ -1423,13 +1492,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CUS-EDIT",
         "LEG-289",
         "LEG-481"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-003",
@@ -1442,12 +1512,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-283"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-004",
@@ -1460,7 +1531,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-037",
         "LEG-120",
@@ -1475,7 +1546,8 @@
         "LEG-433",
         "LEG-480"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-005",
@@ -1488,7 +1560,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R33-CASH-PERMISSION-MATRIX",
         "AUD-R52-USD-LBP-RECEIPT",
@@ -1508,7 +1580,8 @@
         "LEG-404",
         "LEG-413"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-006",
@@ -1521,7 +1594,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g?pppgpp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-005",
         "LEG-006",
@@ -1534,7 +1607,8 @@
         "LEG-230",
         "LEG-474"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-007",
@@ -1547,11 +1621,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PTY-STATEMENT-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CUS-008",
@@ -1564,11 +1639,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CUS-UNPAID-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-001",
@@ -1583,13 +1659,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-290",
         "LEG-301"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-002",
@@ -1602,12 +1679,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SUP-EDIT",
         "LEG-290"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-003",
@@ -1620,12 +1698,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-284"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-004",
@@ -1640,7 +1719,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R07-NON-BASE-PAYMENT",
         "AUD-R33-CASH-PERMISSION-MATRIX",
@@ -1660,7 +1739,8 @@
         "LEG-433",
         "LEG-480"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-005",
@@ -1673,7 +1753,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g?pppgpp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-005",
         "LEG-006",
@@ -1686,7 +1766,8 @@
         "LEG-230",
         "LEG-474"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SUP-006",
@@ -1699,11 +1780,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??ppp?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PTY-STATEMENT-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-001",
@@ -1718,7 +1800,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PERM-DENY",
         "AUD-POLICY-ALLOW",
@@ -1772,7 +1854,8 @@
         "LEG-560",
         "LEG-562"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-002",
@@ -1785,11 +1868,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-HOLD-CART"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-003",
@@ -1802,11 +1886,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-460"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-004",
@@ -1819,11 +1904,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-459"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-005",
@@ -1838,7 +1924,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "ppp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-EDIT-GUARDS",
         "AUD-SAL-EDIT-REMOVE",
@@ -1854,7 +1940,8 @@
         "LEG-468",
         "LEG-563"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-006",
@@ -1867,7 +1954,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "qpp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-REFUND",
         "AUD-DLV-CANCEL-GUARD",
@@ -1882,7 +1969,8 @@
         "LEG-396",
         "LEG-466"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-007",
@@ -1897,7 +1985,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SALE-COST-LAYERS",
         "AUD-SALE-NONSTOCK-RETURN",
@@ -1923,7 +2011,8 @@
         "LEG-438",
         "LEG-502"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-008",
@@ -1936,12 +2025,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-107",
         "LEG-409"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-009",
@@ -1956,7 +2046,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-FULL",
         "AUD-CASH-PARTIAL",
@@ -1966,7 +2056,8 @@
         "LEG-311",
         "LEG-314"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-010",
@@ -1979,11 +2070,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-RETURN-CANCEL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-011",
@@ -1998,7 +2090,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-REFUND",
         "AUD-CASH-REFUND-CONCURRENT",
@@ -2012,7 +2104,8 @@
         "LEG-213",
         "LEG-391"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-012",
@@ -2025,13 +2118,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-100",
         "LEG-399",
         "LEG-401"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-013",
@@ -2044,12 +2138,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??p?g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-INVOICE-PRINT",
         "LEG-261"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-014",
@@ -2062,11 +2157,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-QUICK-GRID"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-015",
@@ -2079,11 +2175,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-458"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-016",
@@ -2096,12 +2193,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-459",
         "LEG-460"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-017",
@@ -2114,11 +2212,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-460"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-018",
@@ -2131,11 +2230,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-HELD-CART-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-019",
@@ -2148,11 +2248,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p??p?g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-INVOICE-SHARE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SAL-020",
@@ -2165,11 +2266,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p??p?g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SAL-RETURN-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-001",
@@ -2182,13 +2284,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-CREATE",
         "AUD-QUO-VALIDATE",
         "LEG-356"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-002",
@@ -2203,14 +2306,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "pp???pp?",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-CONVERSION-LINK-FAILURE",
         "AUD-QUO-CONVERSION-RACE",
         "AUD-QUO-CREATE",
         "AUD-R28-QUOTATION-CONVERSION-PERMISSION"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-003",
@@ -2223,11 +2327,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-004",
@@ -2240,11 +2345,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??ppg?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-005",
@@ -2257,11 +2363,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-CREATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "QUO-006",
@@ -2274,11 +2381,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-QUO-REMOVE-LINE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "DLV-001",
@@ -2291,7 +2399,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DLV-CANCEL-GUARD",
         "AUD-DLV-LIFECYCLE",
@@ -2299,7 +2407,8 @@
         "LEG-237",
         "LEG-356"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "DLV-002",
@@ -2312,12 +2421,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DLV-LIFECYCLE",
         "LEG-237"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "DLV-003",
@@ -2330,11 +2440,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DLV-LIFECYCLE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "DLV-004",
@@ -2347,11 +2458,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
       "originalMask": "g??ppg?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DLV-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-001",
@@ -2364,7 +2476,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gpp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-RECEIVE",
         "LEG-122",
@@ -2378,7 +2490,8 @@
         "LEG-553",
         "LEG-561"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-002",
@@ -2391,13 +2504,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gpp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-129",
         "LEG-443",
         "LEG-444"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-003",
@@ -2410,12 +2524,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gpp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-129",
         "LEG-445"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-004",
@@ -2428,7 +2543,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAT-RETRY",
         "AUD-INV-DEFICIT-MISSING-SOURCE",
@@ -2470,7 +2585,8 @@
         "LEG-546",
         "LEG-562"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-005",
@@ -2483,7 +2599,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-FAIL",
         "AUD-PUR-RECEIVE",
@@ -2499,7 +2615,8 @@
         "LEG-499",
         "LEG-500"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-006",
@@ -2514,7 +2631,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "qpp?pppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-CANCEL",
         "LEG-078",
@@ -2522,7 +2639,8 @@
         "LEG-124",
         "LEG-354"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-007",
@@ -2537,7 +2655,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-RETURN-INPUT-VAT",
         "AUD-PUR-RETURN-INTEGRITY-VALID",
@@ -2550,7 +2668,8 @@
         "LEG-436",
         "LEG-438"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-008",
@@ -2565,12 +2684,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R31-PURCHASE-RETURN-EDIT-REAUTH",
         "LEG-411"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-009",
@@ -2583,7 +2703,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-INITIAL-PAYMENT-RECOVERY",
         "AUD-R07-NON-BASE-PAYMENT",
@@ -2596,7 +2716,8 @@
         "LEG-314",
         "LEG-319"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-010",
@@ -2609,7 +2730,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-GUARD",
         "LEG-015",
@@ -2619,7 +2740,8 @@
         "LEG-125",
         "LEG-449"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-011",
@@ -2632,7 +2754,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-CANCELLED-REFUND",
         "AUD-PUR-NONCASH-REFUND-GUARD",
@@ -2646,7 +2768,8 @@
         "LEG-389",
         "LEG-390"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-012",
@@ -2661,7 +2784,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
         "AUD-PUR-RETURN-REFUND-CONCURRENT",
@@ -2669,7 +2792,8 @@
         "AUD-PUR-RETURN-REFUND-UI",
         "LEG-207"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-013",
@@ -2684,13 +2808,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-400",
         "LEG-401",
         "LEG-452"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-014",
@@ -2703,11 +2828,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "g??p?g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-015",
@@ -2722,11 +2848,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-ADD-LINE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-016",
@@ -2739,11 +2866,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-EDIT-LINE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-017",
@@ -2758,11 +2886,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-REMOVE-LINE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-018",
@@ -2775,11 +2904,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-CLEAR-WORKSTATION"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-019",
@@ -2792,11 +2922,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-PUR-DUPLICATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "PUR-020",
@@ -2811,7 +2942,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-047",
         "LEG-117",
@@ -2826,7 +2957,8 @@
         "LEG-448",
         "LEG-563"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-001",
@@ -2839,12 +2971,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-103",
         "LEG-291"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-002",
@@ -2857,12 +2990,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-DRAFT-EDIT",
         "LEG-291"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-003",
@@ -2875,12 +3009,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-047",
         "LEG-285"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-004",
@@ -2893,7 +3028,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-GUARD",
         "AUD-EXP-POST",
@@ -2911,7 +3046,8 @@
         "LEG-438",
         "LEG-439"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-005",
@@ -2924,12 +3060,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "qpp?pgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-093",
         "LEG-196"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-006",
@@ -2942,13 +3079,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-405",
         "LEG-436",
         "LEG-438"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-007",
@@ -2961,14 +3099,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CANCEL-AFTER-SETTLEMENT",
         "LEG-103",
         "LEG-386",
         "LEG-388"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-008",
@@ -2983,14 +3122,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CANCEL-AFTER-SETTLEMENT",
         "AUD-EXP-SETTLE",
         "AUD-EXP-SETTLEMENT-CANCELLED",
         "AUD-EXP-SETTLEMENT-CONCURRENT-CAP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-009",
@@ -3003,11 +3143,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CASH-REFUND"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-010",
@@ -3020,12 +3161,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppp?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-STATEMENT-PRINT",
         "LEG-475"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-011",
@@ -3039,11 +3181,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "pppp?pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-ITEM-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-012",
@@ -3056,12 +3199,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CATEGORY-MANAGER",
         "AUD-EXP-TYPE-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-013",
@@ -3074,11 +3218,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CATEGORY-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-014",
@@ -3091,11 +3236,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CATEGORY-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-015",
@@ -3108,11 +3254,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CATEGORY-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-016",
@@ -3125,11 +3272,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-TYPE-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-017",
@@ -3142,11 +3290,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-TYPE-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "EXP-018",
@@ -3159,11 +3308,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-TYPE-MANAGER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-001",
@@ -3178,13 +3328,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R18-REOPEN-COUNT",
         "LEG-211",
         "LEG-227"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-002",
@@ -3199,7 +3350,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R18-REOPEN-COUNT",
         "LEG-198",
@@ -3207,7 +3358,8 @@
         "LEG-225",
         "LEG-226"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-003",
@@ -3220,7 +3372,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-074",
         "LEG-178",
@@ -3238,7 +3390,8 @@
         "LEG-438",
         "LEG-439"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-004",
@@ -3251,7 +3404,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-EXP-CANCEL-AFTER-SETTLEMENT",
         "AUD-EXP-SETTLEMENT-CANCELLED",
@@ -3268,7 +3421,8 @@
         "LEG-436",
         "LEG-438"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-005",
@@ -3283,7 +3437,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-074",
         "LEG-184",
@@ -3298,7 +3452,8 @@
         "LEG-359",
         "LEG-360"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-006",
@@ -3313,13 +3468,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "qppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-186",
         "LEG-190",
         "LEG-196"
       ],
-      "status": "PARTIAL_WRITTEN_SERVICE_API_ONLY"
+      "status": "PARTIAL_WRITTEN_SERVICE_API_ONLY",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-007",
@@ -3334,7 +3490,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-PURCHASE-RETURN-REFUND-REVERSAL",
         "AUD-CASH-REVERSAL-CLOSED-PERIOD",
@@ -3348,7 +3504,8 @@
         "LEG-210",
         "LEG-212"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-008",
@@ -3363,7 +3520,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-054",
         "LEG-066",
@@ -3379,7 +3536,8 @@
         "LEG-220",
         "LEG-413"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-009",
@@ -3394,7 +3552,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pp?ppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-055",
         "LEG-069",
@@ -3407,7 +3565,8 @@
         "LEG-197",
         "LEG-472"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-010",
@@ -3420,11 +3579,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "gp?ppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-175"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-011",
@@ -3437,11 +3597,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "gp?ppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-SHIFT-REPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "CSH-012",
@@ -3456,11 +3617,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CASH-RECEIPT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-001",
@@ -3473,11 +3635,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-010"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-002",
@@ -3490,12 +3653,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-ACCOUNT-TYPE-HISTORY",
         "AUD-ACC-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-003",
@@ -3508,12 +3672,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-INACTIVE-HISTORY",
         "LEG-012"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-004",
@@ -3526,11 +3691,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-012"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-005",
@@ -3545,7 +3711,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CASH-ROLE-HISTORY",
         "AUD-ACC-TAX-ROLE-HISTORY",
@@ -3558,7 +3724,8 @@
         "LEG-058",
         "LEG-069"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-006",
@@ -3571,7 +3738,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R24-MANUAL-CASH-JOURNAL",
         "LEG-011",
@@ -3584,7 +3751,8 @@
         "LEG-438",
         "LEG-439"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-007",
@@ -3597,11 +3765,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-407"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-008",
@@ -3616,11 +3785,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CASHLOC"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-009",
@@ -3633,11 +3803,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-OPENBAL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-010",
@@ -3650,11 +3821,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-PAYMENT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-011",
@@ -3667,12 +3839,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CHEQUE-CREATE",
         "AUD-R20-CHEQUE-INFORMATIONAL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-012",
@@ -3685,12 +3858,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CHEQUE-SETTLE",
         "AUD-R20-CHEQUE-INFORMATIONAL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-013",
@@ -3703,12 +3877,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppp?ppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CHEQUE-BOUNCE",
         "AUD-R20-CHEQUE-INFORMATIONAL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-014",
@@ -3721,7 +3896,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-PERIOD-AUDIT-ATOMICITY",
         "AUD-ACC-PERIOD-CLOSE",
@@ -3730,7 +3905,8 @@
         "AUD-ACC-PERIOD-SCOPE-IMBALANCE",
         "AUD-ACC-PERIOD-SCOPE-PASS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-015",
@@ -3743,11 +3919,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-MASTERDATA"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-016",
@@ -3762,7 +3939,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-034",
         "LEG-344",
@@ -3771,7 +3948,8 @@
         "LEG-348",
         "LEG-350"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-017",
@@ -3786,12 +3964,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-253",
         "LEG-254"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-018",
@@ -3804,13 +3983,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-DEPRECIATION-MULTI-RACE",
         "AUD-ACC-DEPRECIATION-PERIOD-RACE",
         "LEG-435"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-019",
@@ -3823,13 +4003,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-DEPRECIATION-MULTI-RACE",
         "AUD-ACC-DEPRECIATION-PERIOD-RACE",
         "LEG-435"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-020",
@@ -3844,11 +4025,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-PERIOD-CREATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-021",
@@ -3863,11 +4045,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-MASTERDATA"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "ACC-022",
@@ -3882,11 +4065,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-MASTERDATA"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-001",
@@ -3899,7 +4083,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-126",
         "LEG-340",
@@ -3907,7 +4091,8 @@
         "LEG-542",
         "LEG-595"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-002",
@@ -3920,11 +4105,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-361"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-003",
@@ -3937,7 +4123,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "qppl?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-POLICY-COST",
         "AUD-POLICY-COST-HISTORY",
@@ -3947,7 +4133,8 @@
         "LEG-233",
         "LEG-575"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-004",
@@ -3960,7 +4147,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAT-ALLOW",
         "AUD-BAT-DENY",
@@ -3984,7 +4171,8 @@
         "LEG-565",
         "LEG-567"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-005",
@@ -3997,12 +4185,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-ADJUST-EDIT",
         "LEG-408"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-006",
@@ -4015,11 +4204,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-029"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-007",
@@ -4032,11 +4222,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-028"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-008",
@@ -4051,11 +4242,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-172"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-009",
@@ -4068,7 +4260,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAT-EXPIRY",
         "AUD-BAT-PREVIEW",
@@ -4083,7 +4275,8 @@
         "LEG-551",
         "LEG-568"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-010",
@@ -4096,13 +4289,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-027",
         "LEG-028",
         "LEG-568"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-011",
@@ -4115,11 +4309,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-259"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-012",
@@ -4132,7 +4327,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
         "AUD-INV-COUNT-ZERO-APPROVAL-RACE",
@@ -4140,7 +4335,8 @@
         "LEG-128",
         "LEG-382"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-013",
@@ -4153,7 +4349,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-BACKDATED-MOVEMENT",
         "AUD-INV-COUNT-EDIT-APPROVAL-RACE",
@@ -4161,7 +4357,8 @@
         "LEG-126",
         "LEG-382"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-014",
@@ -4174,11 +4371,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-RESET"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-015",
@@ -4191,7 +4389,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-BACKDATED-MOVEMENT",
         "AUD-INV-COUNT-CANCEL-APPROVAL-RACE",
@@ -4205,7 +4403,8 @@
         "LEG-353",
         "LEG-382"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-016",
@@ -4218,11 +4417,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-091"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-017",
@@ -4235,12 +4435,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gpp??p?p",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-CANCEL",
         "AUD-INV-COUNT-CANCEL-APPROVAL-RACE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-018",
@@ -4253,14 +4454,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-377",
         "LEG-378",
         "LEG-379",
         "LEG-501"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-019",
@@ -4273,7 +4475,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "qppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BAT-TRANSFER",
         "AUD-R46-SYNC-STOCK-BATCH-PROJECTION",
@@ -4284,7 +4486,8 @@
         "LEG-564",
         "LEG-567"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-020",
@@ -4297,12 +4500,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-EDIT",
         "LEG-406"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-021",
@@ -4315,7 +4519,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-247",
         "LEG-257",
@@ -4324,7 +4528,8 @@
         "LEG-490",
         "LEG-595"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-022",
@@ -4337,11 +4542,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-HISTORY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-023",
@@ -4354,13 +4560,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "qpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-BATCH-TRACE",
         "LEG-440",
         "LEG-441"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-024",
@@ -4373,14 +4580,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-030",
         "LEG-031",
         "LEG-052",
         "LEG-053"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-025",
@@ -4395,11 +4603,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-WAREHOUSE-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-026",
@@ -4414,11 +4623,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-027",
@@ -4431,11 +4641,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-EXPIRY-EXPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-028",
@@ -4450,7 +4661,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-256",
         "LEG-258",
@@ -4460,7 +4671,8 @@
         "LEG-341",
         "LEG-503"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-029",
@@ -4475,11 +4687,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-BATCH-VIEW"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-030",
@@ -4492,11 +4705,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-ADD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-031",
@@ -4509,11 +4723,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-REMOVE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-032",
@@ -4526,11 +4741,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-TRANSFER-LINE-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-033",
@@ -4545,11 +4761,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-WASTE-DETAILS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "INV-034",
@@ -4562,12 +4779,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COSTING-SETTINGS",
         "AUD-POLICY-COST-HISTORY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-001",
@@ -4580,14 +4798,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p??",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-NONFINITE-COMPONENT",
         "LEG-043",
         "LEG-044",
         "LEG-045"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-002",
@@ -4600,11 +4819,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-043"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-003",
@@ -4617,11 +4837,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-043"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-004",
@@ -4634,11 +4855,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-265"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-005",
@@ -4651,13 +4873,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p??",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-COMPLETION-CONCURRENT",
         "LEG-038",
         "LEG-266"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-006",
@@ -4670,11 +4893,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-OPEN-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-007",
@@ -4687,11 +4911,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppl?p?p",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-381"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-008",
@@ -4704,7 +4929,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-COMPLETION-CONCURRENT",
         "AUD-MFG-COMPLETION-DURABLE-EVENTS",
@@ -4720,7 +4945,8 @@
         "LEG-566",
         "LEG-567"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-009",
@@ -4733,12 +4959,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-410",
         "LEG-414"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-010",
@@ -4751,14 +4978,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "gppppppp",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-039",
         "LEG-046",
         "LEG-050",
         "LEG-414"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-011",
@@ -4771,11 +4999,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-BOM-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-012",
@@ -4788,11 +5017,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-SELECTED-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-013",
@@ -4807,11 +5037,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-ORDER-DETAILS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-014",
@@ -4824,12 +5055,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-RECIPE-ADD",
         "LEG-043"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "MFG-015",
@@ -4842,12 +5074,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MFG-RECIPE-REMOVE",
         "LEG-043"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-001",
@@ -4860,7 +5093,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-ACCOUNT-TYPE-HISTORY",
         "AUD-ACC-INACTIVE-HISTORY",
@@ -4875,7 +5108,8 @@
         "LEG-436",
         "LEG-438"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-002",
@@ -4888,7 +5122,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-ACCOUNT-TYPE-HISTORY",
         "AUD-ACC-INACTIVE-HISTORY",
@@ -4899,7 +5133,8 @@
         "LEG-061",
         "LEG-070"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-003",
@@ -4912,7 +5147,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-REPORT-FINANCIAL-LINEAGE",
         "AUD-REPORT-PERIOD",
@@ -4921,7 +5156,8 @@
         "LEG-062",
         "LEG-070"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-004",
@@ -4934,7 +5170,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-CASH-ROLE-HISTORY",
         "AUD-CASHFLOW-RECONCILIATION",
@@ -4942,7 +5178,8 @@
         "LEG-063",
         "LEG-070"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-005",
@@ -4955,14 +5192,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-TAX-ROLE-HISTORY",
         "AUD-PUR-RETURN-INPUT-VAT",
         "AUD-TAX-REPORT-PERIOD",
         "LEG-057"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-006",
@@ -4975,7 +5213,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACC-INACTIVE-HISTORY",
         "AUD-ACC-REVERSAL-CLOSED-BRANCH",
@@ -4992,7 +5230,8 @@
         "LEG-070",
         "LEG-080"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-007",
@@ -5007,7 +5246,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-JOURNAL-REPORT-LINEAGE",
         "LEG-065",
@@ -5015,7 +5254,8 @@
         "LEG-068",
         "LEG-071"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-008",
@@ -5028,12 +5268,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-CUSTOMER-AGING",
         "AUD-RPT-CUSTOMER-AGING-REVERSAL-CUTOFF"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-009",
@@ -5046,12 +5287,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-SUPPLIER-AGING",
         "AUD-RPT-SUPPLIER-AGING-REVERSAL-CUTOFF"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-010",
@@ -5064,11 +5306,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-CASH-BANK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-011",
@@ -5081,11 +5324,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-DRAWER-VARIANCE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-012",
@@ -5098,11 +5342,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-TRANSFER-AUDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-013",
@@ -5115,14 +5360,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
         "AUD-INV-VALUATION-MISSING-PROJECTION",
         "AUD-RPT-INVENTORY-CLASSIFICATION",
         "LEG-042"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-014",
@@ -5135,13 +5381,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-MANUFACTURING",
         "AUD-RPT-MANUFACTURING-DETAILS",
         "LEG-127"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-015",
@@ -5154,12 +5401,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-MANUFACTURING",
         "AUD-RPT-MANUFACTURING-DETAILS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-016",
@@ -5172,12 +5420,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-COUNT-REPORT",
         "LEG-018"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-017",
@@ -5192,7 +5441,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pppp?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-REPORT-DISCOUNT-ONCE",
         "AUD-RPT-CASH-LOCAL-DAY-UTC-BOUNDARIES",
@@ -5204,7 +5453,8 @@
         "LEG-073",
         "LEG-489"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-018",
@@ -5217,11 +5467,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gpp??ppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-OPERATIONAL-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-019",
@@ -5234,11 +5485,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-ACCOUNTING-PRINT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-020",
@@ -5255,7 +5507,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DASH-INFLIGHT-REVISION-CACHE",
         "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
@@ -5271,7 +5523,8 @@
         "LEG-472",
         "LEG-488"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-021",
@@ -5286,11 +5539,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-CASH-BALANCE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-022",
@@ -5305,12 +5559,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "ppp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-OPEN-DRAWER-ARITHMETIC",
         "LEG-190"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "RPT-023",
@@ -5323,12 +5578,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-RPT-CHART",
         "AUD-RPT-CHART-WIDGET"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-001",
@@ -5343,7 +5599,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R48-SNAPSHOT-COLLECTION-KEYS",
         "LEG-163",
@@ -5353,7 +5609,8 @@
         "LEG-342",
         "LEG-382"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-002",
@@ -5368,7 +5625,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R48-SNAPSHOT-COLLECTION-KEYS",
         "AUD-R59-PARTIAL-RESTORE-INVENTORY",
@@ -5383,7 +5640,8 @@
         "LEG-382",
         "LEG-424"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-003",
@@ -5396,12 +5654,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
       "originalMask": "qppl?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYS-BACKUP-MERGE",
         "LEG-133"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-004",
@@ -5416,7 +5675,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYS-RECOVERY-FILE",
         "LEG-453",
@@ -5424,7 +5683,8 @@
         "LEG-455",
         "LEG-457"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-005",
@@ -5439,7 +5699,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R43-CLIENT-SNAPSHOT-PENDING-WORK",
         "AUD-SYS-DIRECT-RECOVERY",
@@ -5449,7 +5709,8 @@
         "LEG-580",
         "LEG-581"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-006",
@@ -5464,13 +5725,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYS-CLIENT-REBUILD",
         "LEG-263",
         "LEG-583"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-007",
@@ -5485,12 +5747,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYS-BUSINESS-RESET",
         "LEG-371"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-008",
@@ -5505,12 +5768,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYS-BUSINESS-RESET",
         "AUD-SYS-LOCAL-CLEAR"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-009",
@@ -5525,11 +5789,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-TOOLS-ROUTE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-010",
@@ -5541,11 +5806,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "g????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-SQL-EXPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-011",
@@ -5557,11 +5823,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-CELL-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-012",
@@ -5573,11 +5840,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-ROW-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-013",
@@ -5589,7 +5857,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gpp??ppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R41-PEER-ROUNDTRIP",
         "AUD-R44-FOREIGN-STORE-PUSH",
@@ -5606,7 +5874,8 @@
         "LEG-585",
         "LEG-587"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-014",
@@ -5618,7 +5887,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gpp??pp?",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R44-FOREIGN-STORE-PUSH",
         "AUD-SYNC-CLIENT-CONNECT",
@@ -5649,7 +5918,8 @@
         "LEG-589",
         "LEG-590"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-015",
@@ -5661,7 +5931,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R41-DIRECT-HOST-ACCEPTANCE",
         "AUD-R41-PEER-ROUNDTRIP",
@@ -5686,7 +5956,8 @@
         "LEG-584",
         "LEG-588"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-016",
@@ -5698,13 +5969,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-TEST-CONNECTION",
         "LEG-307",
         "LEG-308"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-017",
@@ -5716,7 +5988,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-RETRY-AUTO",
         "LEG-134",
@@ -5731,7 +6003,8 @@
         "LEG-513",
         "LEG-514"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-018",
@@ -5743,12 +6016,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-HOST-TRANSFER-REQUEST",
         "LEG-357"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-019",
@@ -5760,12 +6034,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-HOST-TRANSFER-APPROVE",
         "LEG-357"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-020",
@@ -5777,12 +6052,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "gp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-HOST-TRANSFER-ACTIVATE",
         "LEG-357"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-021",
@@ -5794,11 +6070,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-LAN-PAIRING-CODE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-022",
@@ -5810,11 +6087,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-DIRECT-PAIRING-CODE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-023",
@@ -5826,11 +6104,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-CLEAR-PENDING"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-024",
@@ -5842,11 +6121,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p??",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DEVICE-SUSPEND"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-025",
@@ -5858,11 +6138,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DEVICE-REVOKE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-026",
@@ -5874,11 +6155,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DEVICE-PERMANENT-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-027",
@@ -5893,11 +6175,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-LOCAL-SETTINGS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-028",
@@ -5912,14 +6195,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pppl?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-LOCAL-NOW",
         "LEG-130",
         "LEG-362",
         "LEG-364"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-029",
@@ -5934,11 +6218,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-SETTINGS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-030",
@@ -5953,11 +6238,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-CONNECT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-031",
@@ -5972,11 +6258,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-DISCONNECT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-032",
@@ -5991,13 +6278,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pppl?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-NOW",
         "LEG-362",
         "LEG-364"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-033",
@@ -6012,11 +6300,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-DOWNLOAD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-034",
@@ -6029,11 +6318,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
       "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-BROWSE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-035",
@@ -6046,12 +6336,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-SQL-READ",
         "AUD-DB-SQL-SPLIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-036",
@@ -6063,13 +6354,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-SQL-VALIDATE",
         "AUD-DB-SQL-WRITE",
         "LEG-368"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-037",
@@ -6081,11 +6373,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-ROW-ADD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-038",
@@ -6097,11 +6390,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-RAW-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-039",
@@ -6113,11 +6407,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???ppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-KEY-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-040",
@@ -6129,14 +6424,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-SETTINGS-SAVE",
         "LEG-297",
         "LEG-303",
         "LEG-538"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-041",
@@ -6151,11 +6447,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-GOOGLE-CREDENTIALS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-042",
@@ -6170,11 +6467,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???p?p",
       "originalUnknownCount": 5,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-BACKUP-DRIVE-LINK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-043",
@@ -6186,11 +6484,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-TRACE-CLEAR"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "SYS-044",
@@ -6202,11 +6501,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
       "originalMask": "pp???gpp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-LAN-REVOCATION-WIPE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-001",
@@ -6218,7 +6518,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "gp???g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-INV-DEFICIT-VALUATION-RECEIPTS",
         "AUD-INV-VALUATION-MISSING-PROJECTION",
@@ -6227,7 +6527,8 @@
         "AUD-PUR-RETURN-INTEGRITY-VALID",
         "LEG-422"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-002",
@@ -6239,7 +6540,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-MANUAL-CANCEL",
         "AUD-UPDATE-MANUAL-CHECK",
@@ -6247,7 +6548,8 @@
         "AUD-UPDATE-MANUAL-INSTALL",
         "AUD-UPDATE-WINDOWS-RELEASE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-003",
@@ -6259,7 +6561,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppp??gpp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-030",
         "LEG-051",
@@ -6268,7 +6570,8 @@
         "LEG-079",
         "LEG-505"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-004",
@@ -6280,11 +6583,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppp??ppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-SNAPSHOT-CLEANUP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-005",
@@ -6296,7 +6600,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-ASK",
         "LEG-140",
@@ -6310,7 +6614,8 @@
         "LEG-151",
         "LEG-152"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-006",
@@ -6322,12 +6627,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-NEW",
         "AUD-ASSISTANT-REOPEN"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-007",
@@ -6339,12 +6645,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-EXPORT-EXCEL",
         "AUD-ASSISTANT-EXPORT-PDF"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-008",
@@ -6356,11 +6663,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "gppppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ACCOUNT-OVERVIEW"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-009",
@@ -6372,7 +6680,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R67-AUTH-BEFORE-SCHEMA",
         "AUD-SUBSCRIBER-DELETE",
@@ -6380,7 +6688,8 @@
         "AUD-SUBSCRIBER-PASSWORD-RESET",
         "AUD-SUBSCRIBER-REGISTER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-010",
@@ -6392,7 +6701,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STARTUP-INITIALIZE",
         "LEG-094",
@@ -6404,7 +6713,8 @@
         "LEG-504",
         "LEG-506"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-011",
@@ -6416,14 +6726,15 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUTO-DIRECT-SYNC",
         "AUD-AUTO-LAN-SYNC",
         "AUD-STARTUP-SYNC-RECOVER",
         "LEG-219"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-012",
@@ -6435,12 +6746,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "------p-",
       "originalUnknownCount": 0,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STARTUP-DRIVE-BACKUP",
         "AUD-STARTUP-LOCAL-BACKUP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-013",
@@ -6452,12 +6764,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUX-CHECKPOINT-CREATE",
         "LEG-423"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-014",
@@ -6469,11 +6782,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUX-BACKUP-VERIFY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-015",
@@ -6485,11 +6799,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p?pppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MAINT-COST-REPAIR"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-016",
@@ -6501,11 +6816,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g??",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUX-READINESS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-017",
@@ -6517,11 +6833,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAGNOSTIC-REPORT-EXPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-018",
@@ -6533,7 +6850,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p?pppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-MAINT-CASH-PHASE7",
         "LEG-214",
@@ -6542,7 +6859,8 @@
         "LEG-217",
         "LEG-218"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-019",
@@ -6557,12 +6875,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-PROVIDER-SAVE",
         "AUD-ASSISTANT-SETTINGS-NAV"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-020",
@@ -6575,11 +6894,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-ATTACH-TEXT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-021",
@@ -6594,13 +6914,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CONTROL-PLANE-SUBSCRIBER-SERVICE",
         "AUD-R64-SUBSCRIBER-EDIT-ATOMICITY",
         "AUD-SUBSCRIBER-EDIT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-022",
@@ -6615,12 +6936,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R65-SUBSCRIBER-DELETE-ATOMICITY",
         "AUD-SUBSCRIBER-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-023",
@@ -6635,13 +6957,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-CONTROL-PLANE-PASSWORD-RESET-SERVICE",
         "AUD-R66-RESET-GRANT-ATOMICITY",
         "AUD-SUBSCRIBER-PASSWORD-RESET"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-024",
@@ -6654,13 +6977,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUTO-LAN-SYNC",
         "AUD-R45-SYNC-ENTITY-FAMILIES",
         "LEG-533"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-025",
@@ -6673,13 +6997,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-AUTO-DIRECT-SYNC",
         "AUD-R45-SYNC-ENTITY-FAMILIES",
         "LEG-533"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-026",
@@ -6692,11 +7017,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppl?gpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STARTUP-LOCAL-BACKUP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-027",
@@ -6709,11 +7035,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppl?gpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STARTUP-DRIVE-BACKUP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-028",
@@ -6728,11 +7055,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SUBSCRIBER-REGISTER"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-029",
@@ -6745,12 +7073,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STARTUP-SYNC-RECOVER",
         "LEG-224"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-030",
@@ -6763,11 +7092,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SUPPLIER-DIRECT-TRACE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-031",
@@ -6782,11 +7112,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-MANUAL-CHECK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-032",
@@ -6801,11 +7132,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-MANUAL-DOWNLOAD"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-033",
@@ -6820,11 +7152,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-MANUAL-CANCEL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-034",
@@ -6839,11 +7172,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-MANUAL-INSTALL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-035",
@@ -6856,11 +7190,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppppp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-WINDOWS-RELEASE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-036",
@@ -6875,11 +7210,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-LOG-VIEW"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-037",
@@ -6894,11 +7230,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-REPORT-COPY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-038",
@@ -6913,11 +7250,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-DISPLAY-EXPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-039",
@@ -6932,11 +7270,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-ALL-EXPORT"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-040",
@@ -6951,11 +7290,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
       "originalMask": "pppppp?p",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-LOG-CLEANUP"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-041",
@@ -6970,11 +7310,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppp?p",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-LOG-CLEAR"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-042",
@@ -6989,7 +7330,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppp?ppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-AUDIT-VERIFY",
         "LEG-154",
@@ -7002,7 +7343,8 @@
         "LEG-371",
         "LEG-372"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-043",
@@ -7017,11 +7359,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-STARTUP-COPY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-044",
@@ -7036,11 +7379,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "p????g?p",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DIAG-STARTUP-SAVE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-045",
@@ -7053,11 +7397,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-NEW"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-046",
@@ -7070,11 +7415,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-REOPEN"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-047",
@@ -7087,11 +7433,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-RENAME"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-048",
@@ -7104,11 +7451,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-DELETE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-049",
@@ -7121,11 +7469,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-RETRY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-050",
@@ -7138,11 +7487,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-EXPORT-EXCEL"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-051",
@@ -7155,11 +7505,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-EXPORT-PDF"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-052",
@@ -7174,12 +7525,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-MODEL-REFRESH",
         "LEG-144"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-053",
@@ -7194,12 +7546,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-REMOVE-KEY",
         "LEG-147"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-054",
@@ -7214,12 +7567,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-ASSISTANT-CONSENT",
         "LEG-148"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-055",
@@ -7232,12 +7586,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 6,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-REFRESH-DATA",
         "LEG-138"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-056",
@@ -7250,11 +7605,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-UPDATE-AUTO-CHECK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-057",
@@ -7267,11 +7623,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-HOST-INDICATOR"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-058",
@@ -7284,13 +7641,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppppp",
       "originalUnknownCount": 4,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-GRACEFUL-CLOSE",
         "LEG-420",
         "LEG-421"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-059",
@@ -7303,7 +7661,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-STALE-QUEUE-ORDER",
         "LEG-299",
@@ -7312,7 +7670,8 @@
         "LEG-536",
         "LEG-537"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-060",
@@ -7325,13 +7684,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R42-ACCOUNTING-DELTA-OUT-OF-ORDER",
         "LEG-221",
         "LEG-298"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-061",
@@ -7344,11 +7704,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-DIRECT-BOOTSTRAP-GATE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-062",
@@ -7361,12 +7722,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-402",
         "LEG-403"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-063",
@@ -7379,7 +7741,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-554",
         "LEG-555",
@@ -7394,7 +7756,8 @@
         "LEG-574",
         "LEG-576"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-064",
@@ -7407,12 +7770,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-INVENTORY-ACCOUNT-MIGRATION",
         "AUD-R16-OFFSETTING-INVENTORY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-065",
@@ -7425,11 +7789,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-532"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-066",
@@ -7442,13 +7807,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-R41-DIRECT-HOST-ACCEPTANCE",
         "AUD-SYNC-ACK-SETTLEMENT",
         "AUD-SYNC-REJECTED-ACK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-067",
@@ -7461,11 +7827,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppgpp",
       "originalUnknownCount": 3,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-HOST-RESTART"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-068",
@@ -7478,11 +7845,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-416"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-069",
@@ -7495,11 +7863,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-PAIRING-ROLLBACK"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-070",
@@ -7512,11 +7881,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-BACKUP-DIRECT-PUBLISH"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-071",
@@ -7529,13 +7899,14 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-324",
         "LEG-325",
         "LEG-326"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-072",
@@ -7548,7 +7919,7 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-478",
         "LEG-591",
@@ -7556,7 +7927,8 @@
         "LEG-593",
         "LEG-594"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-073",
@@ -7569,11 +7941,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-DB-COST-SNAPSHOT-NORMALIZE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-074",
@@ -7586,12 +7959,13 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpgpp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-009",
         "LEG-019"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-075",
@@ -7606,11 +7980,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-REPAIR-LEGACY-LINKS"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-076",
@@ -7625,11 +8000,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-ADOPT-DEVICE-REGISTRY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-077",
@@ -7642,11 +8018,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-PAIRING-EXPIRY"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-078",
@@ -7659,11 +8036,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-SYNC-ENTITLEMENT-REFRESH"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-079",
@@ -7678,11 +8056,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-234"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-080",
@@ -7695,11 +8074,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 2,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-363"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-081",
@@ -7712,11 +8092,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "ppplpppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-375"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-082",
@@ -7729,11 +8110,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "AUD-APP-OUTBOX-RECONCILE"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     },
     {
       "id": "AUX-083",
@@ -7746,11 +8128,12 @@
       "indexComment": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
       "originalMask": "pppppppp",
       "originalUnknownCount": 1,
-      "applicability": "PENDING",
+      "applicability": "REQUIRED",
       "caseIds": [
         "LEG-489"
       ],
-      "status": "PARTIAL_WRITTEN"
+      "status": "PARTIAL_WRITTEN",
+      "applicabilityReviewStatus": "ADJUDICATED"
     }
   ],
   "risks": [
