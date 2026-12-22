@@ -2372,3 +2372,43 @@ void main() {
     expect((stored.single as Map<String, dynamic>)['items'], hasLength(1));
     expect(find.textContaining('items: 0'), findsOneWidget);
   });
+
+  testWidgets('AUD-T01C-W01-0058 failed quick-grid save keeps prior mapping',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    const key = 'sale_quick_product_pages_v1';
+    const previousMapping =
+        '[{"name":"W01 stable","slots":[{"productId":"w01-coffee","shortName":"W01 stable"}]}]';
+    await LocalDatabaseService.setString(key, previousMapping);
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text('W01 stable'), findsOneWidget);
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TRIGGER w01_fail_quick_grid_save
+      BEFORE INSERT ON local_key_values
+      WHEN NEW.key = 'sale_quick_product_pages_v1'
+      BEGIN SELECT RAISE(ABORT, 'injected quick-grid save failure'); END;
+    ''');
+    await tester.tap(find.widgetWithText(TextButton, tr.text('edit_layout')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Coffee').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.enterText(find.byType(TextField).last, 'W01 uncommitted');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final saveError = tester.takeException();
+    await db.customStatement('DROP TRIGGER w01_fail_quick_grid_save');
+    expect(saveError, isNotNull);
+    expect(await LocalDatabaseService.getString(key), previousMapping);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
