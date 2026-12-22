@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5728b6bdbd14d1e1fe5c8ee99d4ba1f728dcdff9",
+  "latestCommit": "c10742ca7ac9be3179d2fb2964e4b29e3d973e24",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -531,6 +531,17 @@
     },
     {
       "functionId": "ACC-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-009-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A zero opening amount throws ArgumentError and a pre-posting SQL query finds zero opening journal entries.",
+      "independentExpectedBehavior": "Rejecting invalid opening cash should not leave a journal or balance mutation.",
+      "fixtureSetup": "Fresh SQLite; create zero-balance location, attempt zero opening and query its opening-balance journal before valid posting.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W04-ACC-009-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -652,6 +663,17 @@
     },
     {
       "functionId": "ACC-012",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-012-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Two simultaneous settle attempts for one pending cheque leave it cleared; later bounce leaves state and notes unchanged.",
+      "independentExpectedBehavior": "Concurrent settlement requests should result in one stable cleared cheque state.",
+      "fixtureSetup": "Fresh SQLite; create one pending issued cheque, call settleCheque concurrently twice, then inspect status and notes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-012",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -663,6 +685,17 @@
     },
     {
       "functionId": "ACC-013",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-013-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Concurrent bounce requests leave one bounced state with one reason marker, and a subsequent settlement call cannot change it.",
+      "independentExpectedBehavior": "Concurrent requests should not duplicate cheque state effects or allow a bounced cheque to become cleared.",
+      "fixtureSetup": "Fresh SQLite; create pending received cheque; issue two simultaneous bounce calls and then settle, query final row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-013",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-013-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -670,6 +703,17 @@
       "assertionEvidence": "After bounceCheque, SQL reads bounced and the reason; a subsequent settle request preserves bounced status.",
       "independentExpectedBehavior": "A pending cheque can become bounced once with its reason; later settle requests leave it unchanged.",
       "fixtureSetup": "In-memory SQLite foundation; create received cheque, bounce it, attempt settle, and query persisted status/notes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-013-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Two bounce requests for the same pending cheque result in bounced status and exactly one occurrence of the reason text.",
+      "independentExpectedBehavior": "Repeating a bounce operation should not duplicate the appended reason.",
+      "fixtureSetup": "Fresh SQLite; create one pending received cheque, concurrently bounce with same reason and inspect notes/status.",
       "relatedRiskIds": []
     },
     {
@@ -1193,10 +1237,6 @@
     },
     {
       "functionId": "ACC-009",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-009",
       "axis": "reversal"
     },
     {
@@ -1253,10 +1293,6 @@
     },
     {
       "functionId": "ACC-012",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "ACC-012",
       "axis": "failure_atomicity"
     },
     {
@@ -1274,14 +1310,6 @@
     {
       "functionId": "ACC-013",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-013",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-013",
-      "axis": "concurrency"
     },
     {
       "functionId": "ACC-013",
@@ -1335,7 +1363,8 @@
   "potentialDefects": [
     "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
     "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
-    "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect."
+    "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
+    "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
