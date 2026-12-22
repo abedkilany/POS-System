@@ -20707,7 +20707,7 @@
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "REVIEWED_STATIC_CONTENT",
       "execution": "NOT_RUN",
-      "scope": "AppStore/SQLite multi-line transfer-order posting and persistence.",
+      "scope": "AppStore/SQLite multi-line transfer-order posting and persistence. Independent line assertions verify each product/quantity pair (3 and 7) separately from the aggregate total of 10 and persisted source/destination balances.",
       "reviewType": "BEHAVIORAL",
       "reviewEvidence": "test/phase5_manufacturing_transfer_test.dart#L571-L653",
       "reviewNote": "Static declaration/body inventory checked; 8 assertion/verification calls recorded in docs/runtime-audit/LEGACY_CASE_REVIEW.json. This review does not imply execution or PASS.",

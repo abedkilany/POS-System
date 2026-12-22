@@ -20444,7 +20444,8 @@
       "duplicateReason": null,
       "riskMappingState": "NO_DIRECT_RISK_LINK_CLAIMED",
       "riskMappingRationale": "No specific R-ID claim is made unless the legacy declaration itself asserts the risk-specific condition. The authored AUD scenario crosswalk covers the 67 R-IDs separately.",
-      "coverageLimit": "Coverage is limited to the assertion expressions and data recorded for this declaration."
+      "coverageLimit": "Coverage is limited to the assertion expressions and data recorded for this declaration.",
+      "scope": "AppStore/SQLite multi-line transfer-order posting and persistence. Independent line assertions verify each product/quantity pair (3 and 7) separately from the aggregate total of 10 and persisted source/destination balances."
     },
     {
       "caseId": "LEG-378",
@@ -68246,11 +68247,15 @@
         "functionId": "INV-018",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "LEG-377"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "LEG-377"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "INV-018",
@@ -93584,7 +93589,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2450,
+    "gapCount": 2449,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -106047,16 +106052,6 @@
       },
       {
         "functionId": "INV-018",
-        "axis": "calculation",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
-        "functionId": "INV-018",
         "axis": "cross_module",
         "applicability": "REQUIRED",
         "caseIds": [],
@@ -115514,8 +115509,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2450,
-    "behavioralOrAuthoredPlannedRows": 978,
+    "coverageRows": 2449,
+    "behavioralOrAuthoredPlannedRows": 979,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

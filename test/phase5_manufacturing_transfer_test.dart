@@ -617,6 +617,13 @@ void main() {
       expect(order.items.length, 2);
       expect(order.totalUnits, 10);
       expect(
+        order.items.map((item) => (item.productId, item.quantity)),
+        unorderedEquals([
+          ('bulk-1', 3.0),
+          ('bulk-2', 7.0),
+        ]),
+      );
+      expect(
           await sqliteWarehouseQuantity(
             productId: 'bulk-1',
             warehouseId: source.id,

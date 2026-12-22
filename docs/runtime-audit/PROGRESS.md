@@ -373,3 +373,9 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Independent assertions cover seven remaining units, the persisted negative waste movement and classification, and balanced $15 inventory-expiry/merchandise journal lines. It is linked to INV-006 normal, calculation, physical read/write, and cross-module axes.
 - Planned behavioral rows are now 978; actionable REQUIRED gaps are 2,450. The scenario remains `NOT_RUN`; static validation only.
 - Next batch: warehouse transfer and remaining inventory lifecycle gaps.
+
+## 2026-12-22 — Warehouse transfer quantity calculation
+
+- Strengthened the existing multi-product AppStore/SQLite transfer case with independent per-product quantity assertions (3 and 7), in addition to the expected aggregate of 10 and source/destination stock results.
+- Linked that behavioral case to INV-018 calculation. Planned behavioral rows are now 979; actionable REQUIRED gaps are 2,449.
+- No test runner or analyzer was run. All tests remain `NOT_RUN`.

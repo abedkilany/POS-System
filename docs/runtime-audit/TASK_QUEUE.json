@@ -444,6 +444,18 @@
       "coverageRowsPlanned": 4,
       "remainingGapRowsAfterBatch": 2450,
       "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-INV-TRANSFER-QUANTITY-CALCULATION",
+      "phase": "T01c",
+      "group": "INV",
+      "status": "AUTHORED_NOT_RUN",
+      "newTests": 0,
+      "improvedTests": 1,
+      "newScenarios": 0,
+      "coverageRowsPlanned": 1,
+      "remainingGapRowsAfterBatch": 2449,
+      "execution": "NOT_RUN"
     }
   ],
   "excluded": []
