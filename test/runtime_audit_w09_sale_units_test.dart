@@ -109,23 +109,44 @@ void main() {
     expect((priceRows.data['n'] as num).toInt(), 1);
     expect(await _syncCount(product.id, 'create'), 1);
 
-    final withoutUnit = product.copyWith(saleUnits: const <ProductSaleUnit>[]);
-    await store.catalog.addOrUpdateProduct(withoutUnit);
-    await store.catalog.addOrUpdateProduct(withoutUnit);
     await store.runtime.prepareForShutdown();
-    final restarted = AppStore();
+    final restartedWithUnit = AppStore();
     try {
-      await restarted.runtime.initialize();
-      await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
-      expect(restarted.catalog.productById(product.id)!.saleUnits, isEmpty);
-      final removed = await SqliteMigrationManager.database!.customSelect(
-        'SELECT COUNT(*) AS n FROM product_sale_units WHERE product_id = ?',
-        variables: <Variable<Object>>[Variable<String>(product.id)],
-      ).getSingle();
-      expect((removed.data['n'] as num).toInt(), 0);
-      expect(await _syncCount(product.id, 'update'), greaterThanOrEqualTo(2));
+      await restartedWithUnit.runtime.initialize();
+      await restartedWithUnit.runtime.ensureHeavyDataLoaded(failOnError: true);
+      expect(
+        restartedWithUnit.catalog.productById(product.id)!.saleUnits.single.id,
+        unit.id,
+      );
+      expect(
+        restartedWithUnit.catalog.defaultProductPriceFor(
+          product.id,
+          unitId: unit.id,
+        )!.baseAmount,
+        72,
+      );
+
+      final withoutUnit = product.copyWith(saleUnits: const <ProductSaleUnit>[]);
+      await restartedWithUnit.catalog.addOrUpdateProduct(withoutUnit);
+      await restartedWithUnit.catalog.addOrUpdateProduct(withoutUnit);
+      await restartedWithUnit.runtime.prepareForShutdown();
+      final restartedWithoutUnit = AppStore();
+      try {
+        await restartedWithoutUnit.runtime.initialize();
+        await restartedWithoutUnit.runtime.ensureHeavyDataLoaded(failOnError: true);
+        expect(restartedWithoutUnit.catalog.productById(product.id)!.saleUnits,
+            isEmpty);
+        final removed = await SqliteMigrationManager.database!.customSelect(
+          'SELECT COUNT(*) AS n FROM product_sale_units WHERE product_id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        expect((removed.data['n'] as num).toInt(), 0);
+        expect(await _syncCount(product.id, 'update'), greaterThanOrEqualTo(2));
+      } finally {
+        restartedWithoutUnit.dispose();
+      }
     } finally {
-      restarted.dispose();
+      restartedWithUnit.dispose();
     }
   });
 
