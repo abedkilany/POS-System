@@ -3,8 +3,8 @@
   "checkpoint": "T01A-T01B-STATIC-CLOSED-T01C-READY",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "6478a90f7db0aff6ba1ea2619e4c6ba0f7762e46",
-  "workCommit": "6478a90f7db0aff6ba1ea2619e4c6ba0f7762e46",
+  "latestObservedRemoteHead": "7d4c8bc63515b5798f1ade97826b6dc72c19a196",
+  "workCommit": "7d4c8bc63515b5798f1ade97826b6dc72c19a196",
   "phase": "T01b",
   "nextTask": "No T01a/T01b work remains. T01c has 2,160 actionable REQUIRED coverage gaps and is outside the current scope.",
   "completedBatches": [
@@ -102,6 +102,7 @@
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383
-    }
+    },
+    "taskQueue": "T01a/T01b closed static; T01c ready"
   }
 }
