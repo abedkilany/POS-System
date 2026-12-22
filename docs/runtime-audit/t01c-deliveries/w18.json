@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "08bf5cce7d066b7650264b2475df3370a695a35d",
+  "latestCommit": "8fea424926f3260a93893f18e694900887f99e90",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -659,25 +659,25 @@
     },
     {
       "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
-      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. A deterministic customer row is inserted through LocalDatabaseService into the typed customers table; LocalDatabaseService reset closes the first connection before the same file is reopened. No production data or service is used.",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-034",
       "axis": "normal",
       "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-ROW",
       "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
-      "assertionEvidence": "LocalDatabaseService.adminEntries returns the seeded customer id/name before and after reopen, and a SQL editor query returns those same expected values from the typed table.",
+      "assertionEvidence": "BusinessSqliteStore.upsertEntityPayload inserts the customer through the supported typed-row API; LocalDatabaseService.adminEntries returns its id/name before and after reopen, and a SQL editor query returns those same values from the typed table.",
       "independentExpectedBehavior": "The database admin data view must expose persisted typed business rows and continue to show them after a clean close and reopen."
     },
     {
       "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
-      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. A deterministic customer row is inserted through LocalDatabaseService into the typed customers table; LocalDatabaseService reset closes the first connection before the same file is reopened. No production data or service is used.",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
       "relatedRiskIds": [],
       "functionId": "SYS-034",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-PHYSICAL",
       "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
-      "assertionEvidence": "A customer is physically stored through LocalDatabaseService in a temporary SQLite file; PRAGMA table_info confirms expected customers columns and the reopened admin snapshot reads the row from that file; integrity_check is ok.",
-      "independentExpectedBehavior": "The admin browser must reflect actual file-backed table structure and row contents from SQLite, not only a cached text fixture."
+      "assertionEvidence": "A typed customer row is physically inserted with BusinessSqliteStore.upsertEntityPayload into a temporary SQLite file; PRAGMA table_info confirms expected customers columns, and after reopen the admin snapshot and SQL query read the row from that file; integrity_check is ok.",
+      "independentExpectedBehavior": "The admin browser must reflect actual file-backed table structure and row contents from SQLite, not only a serialized test fixture."
     }
   ],
   "remainingPairs": [
