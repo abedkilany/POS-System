@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -8,12 +9,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_aging_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/contracts/application_session.dart';
+import 'package:ventio/features/dashboard/dashboard_snapshot_service.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/features/reports/reports_page.dart';
 import 'package:ventio/models/journal_entry.dart';
+import 'package:ventio/models/purchase.dart';
+import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/sale.dart';
+import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/features/reports/reports_snapshot_service.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 Future<VentioDriftDatabase> _openW07Database() async {
@@ -61,6 +71,49 @@ Future<String> _w07CreateAsset(
     variables: <Variable<Object>>[Variable<String>(code)],
   ).getSingle();
   return row.data['id'].toString();
+}
+
+Future<({ApplicationSession store, Sale sale, VentioDriftDatabase database})>
+    _w07StoreWithSale() async {
+  final store = await support.readyPhase5SqliteStore();
+  final database = SqliteMigrationManager.database!;
+  const productId = 'w07-snapshot-product';
+  await store.catalog.addOrUpdateProduct(support.phase5Product(
+    id: productId,
+    code: 'W07-SNAPSHOT',
+    name: 'W07 snapshot product',
+    stock: 0,
+    cost: 4,
+  ));
+  await store.commerce.createPurchase(
+    supplierId: 'w07-snapshot-supplier',
+    supplierName: 'W07 snapshot supplier',
+    receiveNow: true,
+    paymentMethod: 'Credit',
+    paymentStatus: 'credit',
+    items: const <PurchaseItem>[
+      PurchaseItem(
+        productId: productId,
+        productName: 'W07 snapshot product',
+        quantity: 5,
+        unitCost: 4,
+      ),
+    ],
+  );
+  final sale = await store.commerce.createSale(
+    customerName: 'W07 snapshot customer',
+    paymentMethod: 'Credit',
+    paymentStatus: 'credit',
+    items: const <SaleItem>[
+      SaleItem(
+        productId: productId,
+        productName: 'W07 snapshot product',
+        quantity: 2,
+        unitPrice: 10,
+      ),
+    ],
+  );
+  return (store: store, sale: sale, database: database);
 }
 
 void main() {
@@ -850,6 +903,55 @@ void main() {
 
       final rows = await AccountingService.inventoryCountVarianceReport();
       expect(rows.where((row) => row.productId == 'w07-count-unchanged'), isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const reports = ReportsSnapshotService();
+      final first = await reports.summaryFor(fixture.store, now: fixture.sale.date);
+      final metricsBefore = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, sales_profit, sales_count FROM daily_metrics',
+      ).get();
+      final second = await reports.summaryFor(fixture.store, now: fixture.sale.date);
+      final metricsAfter = await fixture.database.customSelect(
+        'SELECT metric_date, sales_total, sales_profit, sales_count FROM daily_metrics',
+      ).get();
+
+      expect(first['todaySales'], 20);
+      expect(first['monthSales'], 20);
+      expect(second['todaySales'], first['todaySales']);
+      expect(second['monthSales'], first['monthSales']);
+      expect(metricsAfter, hasLength(metricsBefore.length));
+      expect(metricsAfter.single.data['sales_total'], 20);
+      expect(metricsAfter.single.data['sales_profit'], 12);
+      expect(metricsAfter.single.data['sales_count'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      final first = await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      final rawCache = LocalDatabaseService.getString('dashboard_snapshot_summary_v2');
+      final persisted = jsonDecode(rawCache!) as Map<String, dynamic>;
+      final second = await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      final rawCacheAfter = LocalDatabaseService.getString('dashboard_snapshot_summary_v2');
+      final persistedAfter = jsonDecode(rawCacheAfter!) as Map<String, dynamic>;
+
+      expect(first.todaySalesTotal, 20);
+      expect(first.todayProfitTotal, 12);
+      expect(second.todaySalesTotal, first.todaySalesTotal);
+      expect(second.todayProfitTotal, first.todayProfitTotal);
+      expect(persisted['storeId'], fixture.store.runtime.identity.storeId);
+      expect(persistedAfter['summary'], persisted['summary']);
+      expect(persistedAfter['dashboardRevision'], persisted['dashboardRevision']);
     },
   );
 }
