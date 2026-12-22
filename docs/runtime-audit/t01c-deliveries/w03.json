@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "162d85bae236bf7562a01c56e778319e94670d90",
+  "latestCommit": "7789a427e50fa099b5b94ef1e2b58d8b085f2e63",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1467,9 +1467,9 @@
       "caseId": "AUD-T01C-W03-ACC-006-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w03_accounting_permissions_test.dart",
       "testDeclaration": "repeated manual-journal click opens only one post request dialog",
-      "assertionEvidence": "the active manual-journal control callback is dispatched twice and the expected contract asserts one AlertDialog remains available for confirmation",
-      "independentExpectedBehavior": "a repeated click from the same active form state must not create parallel independently confirmable posting requests",
-      "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
+      "assertionEvidence": "The same mounted create callback is dispatched twice, one dialog is confirmed, then exactly one posted journal entry exists with independently expected debit and credit totals of 24.",
+      "independentExpectedBehavior": "Repeated submission from one mounted manual-journal dialog must produce one durable balanced journal entry, with one debit 24 and one credit 24.",
+      "fixtureSetup": "Real AppStore and AccountingPage with the authorized session; dispatch the mounted create control callback twice, assert one confirmation dialog, confirm it once, then inspect durable SQLite effects.",
       "relatedRiskIds": []
     },
     {
@@ -1478,9 +1478,9 @@
       "caseId": "AUD-T01C-W03-ACC-020-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w03_accounting_permissions_test.dart",
       "testDeclaration": "repeated period-create click opens only one create request dialog",
-      "assertionEvidence": "the active period-create control callback is dispatched twice and the expected contract asserts one AlertDialog remains available for confirmation",
-      "independentExpectedBehavior": "a repeated click from the same active form state must not create parallel independently confirmable period-creation requests",
-      "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
+      "assertionEvidence": "The same mounted period-create callback is dispatched twice, one dialog is confirmed, and exactly one durable accounting period with the chosen name is stored.",
+      "independentExpectedBehavior": "Repeated submission from one mounted period dialog must create one durable period record.",
+      "fixtureSetup": "Real AppStore and AccountingPage with the authorized session; dispatch the mounted create control callback twice, assert one confirmation dialog, confirm it once, then inspect durable SQLite effects.",
       "relatedRiskIds": []
     },
     {
