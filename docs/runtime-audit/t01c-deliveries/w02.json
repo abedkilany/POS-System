@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4ec91fbcbfa0d44ea7230cafdcb9c161cde863e2",
+  "latestCommit": "b0d937e04d8d8b2513a102abff102a5d668f75d2",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -665,7 +665,7 @@
       "caseId": "AUD-T01C-W02-021",
       "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "testDeclaration": "purchase management permission is enforced before draft persistence",
-      "assertionEvidence": "The purchase-view-only user is denied a one-unit supplier settlement; no cash or payment row is created by this call.",
+      "assertionEvidence": "Before and after the denied settlement, voucher rows for the idempotency key, related allocations, cash ledger rows, purchase journal rows, and payment account transactions are unchanged; purchase count and stock also remain unchanged.",
       "independentExpectedBehavior": "Supplier payment settlement is unavailable without the supplier payment permission.",
       "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
       "relatedRiskIds": []
