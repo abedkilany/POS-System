@@ -1,0 +1,1082 @@
+{
+  "workerId": "W21",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "4cfbc7280ef6f3dc2bd3a35a52cb1ab5b34da9a6",
+  "exactAssignedPairs": [
+    {
+      "functionId": "AUX-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "AUX-006",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-START",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "Conversation creation returns a new ID; list contains its title and one turn.",
+      "independentExpectedBehavior": "A newly started, completed conversation is listed with its saved exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-DB-ROWS",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "History reads return exact title, prompt, answer, attachment name, report JSON and status from SQLite.",
+      "independentExpectedBehavior": "Conversation state must be persisted and read back as the exact committed values.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The DB is shut down and a fresh connection opens the same temp SQLite file before loading the exchange.",
+      "independentExpectedBehavior": "A clean close/reopen must preserve a completed saved conversation.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-CONCURRENT-TURNS",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent exchanges in one conversation retain both prompts",
+      "assertionEvidence": "Two concurrent beginExchange calls return distinct exchange IDs; reload returns both exact prompts.",
+      "independentExpectedBehavior": "Concurrent starts in one conversation must not lose either exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-AUTH-BOUNDARY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "After logout, listConversations and loadConversation both throw StateError.",
+      "independentExpectedBehavior": "History access without an active signed-in user must be rejected.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W21-HISTORY-SIGNED-OUT-DENIAL",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "The stored conversation cannot be listed or opened after session logout.",
+      "independentExpectedBehavior": "Assistant history must remain behind an authenticated-user boundary.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-CONVERSATION",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "beginExchange without an ID creates a new conversation whose title derives from the initial question.",
+      "independentExpectedBehavior": "Starting a conversation creates local identity and an initial title.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The created ID and title are later retrieved from SQLite by listConversations.",
+      "independentExpectedBehavior": "New conversation identity and title must be persisted and visible to a later read.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The new conversation remains listable after reopening the same SQLite file.",
+      "independentExpectedBehavior": "A saved conversation must remain available after database restart.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-COMPLETE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "loadConversation after reopen returns one completed exchange with exact answer and report values.",
+      "independentExpectedBehavior": "Reopening a saved conversation reconstructs its completed local exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-READ",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "A new Drift connection reads the exchange through loadConversation.",
+      "independentExpectedBehavior": "Saved history must be read from persisted storage rather than an in-memory draft.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "Shutdown/reopen occurs before loadConversation, which checks exchange ID and values.",
+      "independentExpectedBehavior": "A saved conversation must be reopenable after database restart.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-INVALID-SESSION",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "A signed-out session gets StateError when it attempts to load a known conversation ID.",
+      "independentExpectedBehavior": "A known conversation ID does not authorize access after sign-out.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-PERMISSION",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "Logout is followed by rejected history-list and history-load calls.",
+      "independentExpectedBehavior": "Conversation reload requires the active user authentication scope.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-CONCURRENCY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent exchanges in one conversation retain both prompts",
+      "assertionEvidence": "A load after concurrent writes returns all three prompts, including both concurrent turns.",
+      "independentExpectedBehavior": "A read after concurrent conversation writes must observe every committed exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-TRIM",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "A title with surrounding whitespace reads back as the trimmed title.",
+      "independentExpectedBehavior": "A valid rename is normalized and persisted.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-BOUNDARIES",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "Blank and 101-character titles each throw ArgumentError.",
+      "independentExpectedBehavior": "Empty and over-limit titles must be rejected.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "conversationTitle reads the updated title after renameConversation completes.",
+      "independentExpectedBehavior": "The rename must be visible to a subsequent storage read.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-DELETE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "deleteConversation is followed by an empty list and empty load result.",
+      "independentExpectedBehavior": "Deleting a conversation removes it from scoped history.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-DELETE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "Subsequent list/load queries return no rows for the deleted conversation.",
+      "independentExpectedBehavior": "Delete must be reflected by subsequent storage reads.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-STATE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "A failed exchange is loaded, retried with the same ID, completed and loaded again.",
+      "independentExpectedBehavior": "Retry updates the existing persisted exchange state and final response.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-SAME-ID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "retryExchange returns the original ID and final load contains one row with the original prompt.",
+      "independentExpectedBehavior": "Retry reuses the failed exchange instead of adding a duplicate user turn.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-SETTINGS-PROVIDER",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "Preferred provider, trimmed model and thinking level read back as the values saved for Gemini.",
+      "independentExpectedBehavior": "Valid provider settings must be retained and readable.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-SETTINGS-MODEL-INVALID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "A blank selected model throws AssistantConversationException with code invalid_model.",
+      "independentExpectedBehavior": "A whitespace-only model must be rejected before persistence.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-SETTINGS-KEY-INVALID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "API key removal rejects blank keys and clears only the selected provider",
+      "assertionEvidence": "Saving a whitespace-only key throws AssistantConversationException with code invalid_api_key.",
+      "independentExpectedBehavior": "A blank credential must be rejected before secure storage changes.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W21-SETTINGS-KEY-DELETE-REPLAY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "API key removal rejects blank keys and clears only the selected provider",
+      "assertionEvidence": "Deleting the OpenAI key twice leaves it absent while the Gemini key remains unchanged.",
+      "independentExpectedBehavior": "Repeating removal must preserve the same final state and other providers.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "AUX-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes"
+    }
+  ],
+  "potentialDefects": [
+    "Provider preference and consent service tests use mocked/in-memory preferences, so physical persistence is not claimed for AUX-019 or AUX-054.",
+    "The failed exchange/retry lifecycle is covered, but no injected partial persistence failure is exercised; AUX-049 failure atomicity remains open.",
+    "External provider completion, file-picker delivery, and PDF/XLSX native output are not exercised by these cases.",
+    "Store-to-store and user-to-user history isolation beyond the signed-out denial case remains unverified."
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
