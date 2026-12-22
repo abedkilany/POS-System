@@ -84,6 +84,19 @@ void main() {
     expect(store.commerce.totalExpensesAmount,24);
   });
 
+  test('[AUD-T01C-W05-082] individual PDF builds from the persisted posted expense and store profile', () async {
+    final store=await support.readyPhase5SqliteStore();
+    addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+    final expense=_fixture('individual-cross-module',amount:24).copyWith(deviceId:store.runtime.identity.deviceId,
+      storeId:store.runtime.identity.storeId,branchId:store.runtime.identity.branchId,lastModifiedByDeviceId:store.runtime.identity.deviceId);
+    await store.commerce.addOrUpdateExpense(expense);
+    await store.commerce.postExpense('individual-cross-module',paidInCash:false);
+    final persisted=store.commerce.expenses.singleWhere((e)=>e.id=='individual-cross-module');
+    final output=await ExpensePdfService.buildExpensePdf(expense:persisted,profile:store.runtime.profile);
+    expect(_signature(output),'%PDF-');
+    expect(persisted.amount,24); expect(persisted.isPosted,isTrue);
+  });
+
   test('[AUD-T01C-W05-055] individual expense output can be regenerated without mutating the expense input', () async {
     final expense = _fixture('repeat-print',amount:24);
     final first = await ExpensePdfService.buildExpensePdf(expense:expense,profile:StoreProfile.defaults);
