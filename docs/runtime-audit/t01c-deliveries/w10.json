@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "aed8572d8ab85c70d87aa5d284502037a6008c87",
+  "latestCommit": "4a75d392ce80f52c4f66642ccee66b34539eb197",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1850,16 +1850,23 @@
       "independentExpectedBehavior": "A newly generated product barcode is available to sales-side barcode resolution.",
       "fixtureSetup": "Confirmed missing-barcode generation followed by LocalDatabaseService.findSaleBarcodeProductFromSqlite using the generated value.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-BARCODE-033",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor entry is disabled without product management permission",
+      "assertionEvidence": "With no product-management permission the product editor add control is disabled, so the scanner action embedded in the editor cannot be opened.",
+      "independentExpectedBehavior": "Users without product management permission cannot invoke product-editor barcode scanning.",
+      "fixtureSetup": "ProductsPage under a no-permission AppUser session with product editor entry disabled.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "BAR-001",
       "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "permissions"
     },
     {
       "functionId": "BAR-001",
