@@ -237,4 +237,43 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test(
+    'full store export confirms accounting master data has no sync collection',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await AccountingService.createSimpleMasterData(
+        table: 'cost_centers',
+        code: 'W03-EXPORT-CC',
+        name: 'W03 export cost center',
+      );
+      await AccountingService.createSimpleMasterData(
+        table: 'accounting_branches',
+        code: 'W03-EXPORT-BR',
+        name: 'W03 export branch',
+      );
+      final database = SqliteMigrationManager.database!;
+      final stored = await database.customSelect(
+        '''
+        SELECT 'cost_center' AS kind, code, name FROM cost_centers
+        WHERE code = 'W03-EXPORT-CC'
+        UNION ALL
+        SELECT 'branch' AS kind, code, name FROM accounting_branches
+        WHERE code = 'W03-EXPORT-BR'
+        ORDER BY kind
+        ''',
+      ).get();
+      expect(stored, hasLength(2));
+
+      final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      expect(payload.containsKey('costCenters'), isFalse);
+      expect(payload.containsKey('accountingBranches'), isFalse);
+      final exportedCollections =
+          chunks.map((chunk) => chunk['collection']).toList(growable: false);
+      expect(exportedCollections, isNot(contains('costCenters')));
+      expect(exportedCollections, isNot(contains('accountingBranches')));
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
 }
