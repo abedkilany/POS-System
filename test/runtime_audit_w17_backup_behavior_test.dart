@@ -32,6 +32,15 @@ void main() {
     expect(reloaded.monthlyCount, 1);
     expect(LocalDatabaseService.getString('local_auto_backup_enabled_v1'),
         'true');
+    expect(LocalDatabaseService.getString('local_auto_backup_location_v1'),
+        'isolated-backup-root');
+    expect(LocalDatabaseService.getString('local_auto_backup_daily_count_v1'),
+        '1');
+    expect(LocalDatabaseService.getString('local_auto_backup_weekly_count_v1'),
+        '52');
+    expect(
+        LocalDatabaseService.getString('local_auto_backup_monthly_count_v1'),
+        '1');
   });
 
   test('manual backup writes an encrypted local archive without changing data',
