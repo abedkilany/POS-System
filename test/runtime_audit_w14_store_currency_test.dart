@@ -69,7 +69,7 @@ void main() {
     expect(store.runtime.profile.branches.single.phone, '+961 1 555 022');
   });
 
-  test('AUD-T01C-W14-SET-004-R-01 legal details and SET-005-R-01 branding persist',
+  test('AUD-T01C-W14-SET-004-R-01 legal details and AUD-T01C-W14-SET-005-R-01 branding persist',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(
@@ -134,7 +134,7 @@ void main() {
         effectiveAt: DateTime.utc(2026, 6, 30))?.rate, 89500);
   });
 
-  test('AUD-T01C-W14-SET-007-S-01 rate edits are represented in store sync payload',
+  test('AUD-T01C-W14-SET-006-S-01 and AUD-T01C-W14-SET-007-S-01 rate edits reach store sync payload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.sync.ensureLoaded();
@@ -184,7 +184,7 @@ void main() {
     expect(numbering.returnPrefix, 'RT-26-');
   });
 
-  test('AUD-T01C-W14-SET-020-R-01 branch creation syncs and reloads once',
+  test('AUD-T01C-W14-SET-020-R-01 and AUD-T01C-W14-SET-020-S-01 branch creation syncs and reloads once',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.sync.ensureLoaded();
