@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "474c8d9a7d659c844d4a08b08c87c92bd81ab11a",
+  "latestCommit": "c2da0675c4acdd75be142e9327d4b9a5fa5b62f9",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -309,6 +309,17 @@
       "independentExpectedBehavior": "A locally accepted same-store claim persists its provisional Direct pairing state across local database/AppStore reopen without completing setup before snapshot import.",
       "fixtureSetup": "A temporary SQLite file is reopened through fresh VentioDriftDatabase and AppStore instances; the only claim response is synthetic and intercepted by MockClient. No real API or peer connection is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W19-DIRECT-CONFIG-SYNC-STATE",
+      "testPath": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+      "testDeclaration": "sync manager saves Direct transport and bootstrap settings together",
+      "assertionEvidence": "After an authorized local Direct settings save, load SyncDeviceStateStore from the updated AppIdentity and assert activeTransport=direct with the expected device/store identifiers. The same case independently loads the corresponding DirectSyncSettings.",
+      "independentExpectedBehavior": "Saving Direct sync configuration updates the persisted active sync transport state to Direct while retaining the expected device/store association; this verifies local routing configuration only and does not run synchronization.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore and local settings writes only; no network, pairing, listener, or external service is invoked.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -337,7 +348,6 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-040.sync",
     "SYS-043.invalid_boundary",
     "SYS-043.permissions",
     "SYS-043.physical_reads_writes",
@@ -394,7 +404,8 @@
     "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised.",
     "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service.",
     "Concurrent Direct settings save coverage checks local same-key serialization and the final persisted value only; it does not establish how simultaneous UI drafts are resolved or which writer wins.",
-    "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available."
+    "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available.",
+    "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
