@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "abf968227ec016e2eb366c940a4ebe1e2f04fd43",
+  "latestCommit": "aee7573c1b4de334301cc07fc60876d4e65372a1",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1366,6 +1366,28 @@
       "independentExpectedBehavior": "Quick-grid assignments remain available after application store reinitialization.",
       "fixtureSetup": "ProductsPage writes quick-grid state to LocalDatabaseService, followed by a new AppStore initialization.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-068",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "The dialog is reopened with the same two selected fields, re-applied, and again displays the same product and USD 7.00 wholesale value.",
+      "independentExpectedBehavior": "Repeating a read-only price-list preview yields the same selected rows and values without requiring a second catalog write.",
+      "fixtureSetup": "SQLite AppStore product and wholesale row at 7 USD, followed by two preview/apply cycles.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-069",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "After a new AppStore is initialized, selecting Wholesale in ProductsPage preview still renders W10 Price List at USD 7.00.",
+      "independentExpectedBehavior": "The persisted product and selected wholesale-tier amount remain readable after store reinitialization.",
+      "fixtureSetup": "SQLite AppStore product and explicit 7 USD wholesale price row, followed by fresh AppStore initialization.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1431,15 +1453,7 @@
     },
     {
       "functionId": "PRD-023",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "PRD-023",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-024",
