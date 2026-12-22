@@ -301,6 +301,52 @@ void main() {
       );
     });
 
+    test('non-Host approval is refused before request and preserves client ownership after reopen',
+        () async {
+      // AUD-T01C-W20-008: non-owner gate prevents transfer approval side effects.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount += 1;
+        return http.Response('{"ok":true}', 200);
+      });
+      addTearDown(client.close);
+      const settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'http://control-plane.test',
+      );
+      final result = await DirectControlPlaneService(
+        clientStore,
+        client: client,
+      ).approveHostTransfer(settings, 'W20-FOREIGN-TARGET');
+
+      expect(result.ok, isFalse);
+      expect(result.message, contains('Only Hosts'));
+      expect(requestCount, 0);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      expect(
+        clientStore.sync.pendingChanges.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
+      );
+      final beforeReopen = clientStore.runtime.identity;
+      final reopened = await fixture.reopen();
+      expect(reopened.runtime.identity.deviceId, beforeReopen.deviceId);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.client);
+      expect(reopened.runtime.identity.hostDeviceId, 'W20-HOST');
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      expect(requestCount, 0);
+    });
+
     test('client activates only an approved local transfer and persists Host role',
         () async {
       // AUD-T01C-W20-004 seeds the already-approved precondition locally; it
