@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "96e53cd8935dbffe5d15744f31c88b616a5bcc71",
+  "latestCommit": "f87760b4b97d215c1840e63c0d56446a3a183c7b",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1784,16 +1784,23 @@
       "independentExpectedBehavior": "Scanner returns the first trimmed nonempty detected barcode.",
       "fixtureSetup": "MobileScannerPlatform widget stub emits one BarcodeCapture with empty, padded and later values.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-BARCODE-027",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "scanned barcode populates the product editor field",
+      "assertionEvidence": "A platform scanner capture with surrounding whitespace returns to ProductDialog and populates its barcode form field with the trimmed code.",
+      "independentExpectedBehavior": "A barcode scanned in the scanner route is transferred into the product editor input.",
+      "fixtureSetup": "ProductsPage Add Product dialog with a stubbed MobileScannerPlatform capture.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "BAR-001",
       "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "cross_module"
     },
     {
       "functionId": "BAR-001",
