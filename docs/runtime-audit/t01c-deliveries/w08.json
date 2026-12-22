@@ -3,7 +3,7 @@
   "workerId": "W08",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "79291224b9cc2abeee2e882ea77713b3168c5d5c",
+  "latestCommit": "549c0b22ed23b618a062ebe708f90029671172af",
   "exactAssignedPairs": [
     {
       "functionId": "SUP-001",
@@ -816,21 +816,42 @@
       "independentExpectedBehavior": "Failed delivery note persistence must not leave partial note state or repeat a sale stock effect.",
       "fixtureSetup": "Create sale, install delivery_notes insert abort trigger, call note creation, remove trigger, query row/cache/stock.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-SUP001-RESTART",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-RESTART created supplier survives a fresh AppStore restart",
+      "assertionEvidence": "A newly initialized store reads the same live supplier row and name after the first store is prepared and disposed.",
+      "independentExpectedBehavior": "A committed supplier create must survive application restart and hydrate its record.",
+      "fixtureSetup": "Create supplier through AppStore, prepare/dispose first store, initialize a new AppStore without clearing SQLite, inspect SQL and collection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W08-SUP003-REVERSAL",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-REVERSAL re-adding deleted supplier reactivates the same identity",
+      "assertionEvidence": "After deleting, an update to the same supplier ID leaves exactly one live row with the restored name.",
+      "independentExpectedBehavior": "Re-adding an existing soft-deleted supplier should restore that identity rather than create duplicates or leave it deleted.",
+      "fixtureSetup": "Create and soft-delete one supplier, then submit an update using the same ID and query row count/status and cache.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W08-SUP003-RESTART",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP003-RESTART supplier tombstone survives AppStore restart",
+      "assertionEvidence": "After a fresh store initialization, the same supplier row remains present with a nonempty deletion timestamp and deleted model status.",
+      "independentExpectedBehavior": "A supplier tombstone must remain durable and retain deleted state after restart.",
+      "fixtureSetup": "Create/delete supplier, prepare/dispose store, initialize a new AppStore against same SQLite database, inspect SQL and collection.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SUP-001",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "SUP-003",
-      "axis": "restart"
-    },
     {
       "functionId": "SUP-004",
       "axis": "calculation"
