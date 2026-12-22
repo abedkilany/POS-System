@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0d3339399ec84415d055d1d596ee646ffc33ffea",
+  "latestCommit": "a688ec281997a45ca4edd6e81574f951905a2dea",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -911,6 +911,17 @@
       "independentExpectedBehavior": "Duplicate persistence is separate from the source and does not receive inventory.",
       "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-044",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase invoice print service returns a PDF document",
+      "assertionEvidence": "PurchasePdfService builds a document larger than 1000 bytes with the standard %PDF header for a known 12-unit invoice.",
+      "independentExpectedBehavior": "A valid purchase invoice can be rendered as a nonempty PDF artifact with the known fixture document total.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with one draft purchase containing two items at unit cost 6; use the real PDF builder with current store profile and English locale.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1049,10 +1060,6 @@
     {
       "functionId": "PUR-013",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-014",
-      "axis": "normal"
     },
     {
       "functionId": "PUR-014",
