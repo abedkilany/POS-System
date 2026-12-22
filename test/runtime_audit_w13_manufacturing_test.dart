@@ -94,7 +94,7 @@ void main() {
     );
     final persisted = await SqliteMigrationManager.database!.customSelect(
       'SELECT product_id, product_name, quantity, unit_cost '
-      'FROM bill_of_materials_lines WHERE bom_id = ?',
+      'FROM bill_of_materials_lines WHERE bill_of_material_id = ?',
       variables: <Variable<Object>>[Variable<String>(bom.id)],
     ).getSingle();
     expect(persisted.data['product_id'], _rawId);
@@ -332,7 +332,7 @@ void main() {
     expect(updated.unitCost, 5);
     final line = await SqliteMigrationManager.database!.customSelect(
       'SELECT product_id, quantity, unit_cost FROM bill_of_materials_lines '
-      'WHERE bom_id = ?',
+      'WHERE bill_of_material_id = ?',
       variables: <Variable<Object>>[Variable<String>(bom.id)],
     ).getSingle();
     expect(line.data['product_id'], 'w13-edited-raw');
@@ -461,7 +461,7 @@ void main() {
     expect(store.inventory.billsOfMaterials.single.toJson(), before);
     final line = await db.customSelect(
       'SELECT product_id, quantity, unit_cost FROM bill_of_materials_lines '
-      'WHERE bom_id = ?',
+      'WHERE bill_of_material_id = ?',
       variables: <Variable<Object>>[Variable<String>(bom.id)],
     ).getSingle();
     expect(line.data['product_id'], _rawId);
