@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "fb1e0cd5815de60906023eaa3b46f686cd641eb5",
+  "latestCommit": "0ec127ffc53e2c661c539df9d6505597a5152092",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1517,6 +1517,42 @@
       "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-013-0042-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0042 cancelled sale invoice print leaves ledger unchanged'",
+      "assertionEvidence": "When the platform reports print cancellation, invoice printing completes without changing any persisted sale, stock or ledger rows.",
+      "independentExpectedBehavior": "A cancelled invoice print leaves the posted sale unchanged.",
+      "fixtureSetup": "Fresh SQLite AppStore with posted sale or return; printing/sharing platform returns a user-cancelled result and the full business snapshot is compared before and after.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-019-0041-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0041 cancelled invoice sharing leaves sale unchanged'",
+      "assertionEvidence": "When the share platform returns cancellation, no sale, stock, journal or payment state changes.",
+      "independentExpectedBehavior": "Cancelling invoice sharing does not mutate the sale or accounting records.",
+      "fixtureSetup": "Fresh SQLite AppStore with posted sale or return; printing/sharing platform returns a user-cancelled result and the full business snapshot is compared before and after.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-020-0043-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0043 cancelled credit-note print leaves return unchanged'",
+      "assertionEvidence": "When the platform reports print cancellation for a credit note, the persisted return and inventory state remain unchanged.",
+      "independentExpectedBehavior": "A cancelled credit-note print leaves the posted sale return unchanged.",
+      "fixtureSetup": "Fresh SQLite AppStore with posted sale or return; printing/sharing platform returns a user-cancelled result and the full business snapshot is compared before and after.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1554,10 +1590,6 @@
     },
     {
       "functionId": "SAL-013",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-013",
       "axis": "calculation"
     },
     {
@@ -1622,19 +1654,11 @@
     },
     {
       "functionId": "SAL-019",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-019",
       "axis": "calculation"
     },
     {
       "functionId": "SAL-019",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SAL-020",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SAL-020",
@@ -1644,8 +1668,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 87,
-  "remainingPairCount": 30,
+  "writtenPairCount": 90,
+  "remainingPairCount": 27,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
