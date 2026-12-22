@@ -1473,27 +1473,27 @@
     {
       "functionId": "EXP-010",
       "axis": "calculation",
-      "reason": "Open: printing an expense statement has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
+      "reason": "Open: statement PDF is generated, but the current build API returns compressed PDF bytes without a report-row/total inspection API. The authored behavioral checks verify date/status filtering and output creation; they do not establish an independent exact rendered debit/credit total, so this monetary-output pair remains unclaimed."
     },
     {
       "functionId": "EXP-010",
       "axis": "retry_idempotency",
-      "reason": "Open: printing an expense statement has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
+      "reason": "Open: repeated PDF generation is covered only as artifact creation; the requested statement print crosses an external OS print handoff, and no observable printer job identity/result is available in the existing harness to prove one print effect under retry. This remains unclaimed."
     },
     {
       "functionId": "EXP-011",
       "axis": "calculation",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
+      "reason": "Open: the individual PDF builder produces bytes, but there is no output decoding oracle in the existing test harness to inspect the independently expected formatted amount. PDF creation alone does not prove the rendered monetary value, so this pair remains unclaimed."
     },
     {
       "functionId": "EXP-011",
       "axis": "invalid_boundary",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
+      "reason": "Open: the individual PDF service has no specified invalid-input contract for empty IDs, zero/non-finite amounts, deleted state, or blank labels, and current service accepts a model directly. Without a defined boundary expectation, no behavioral claim is made."
     },
     {
       "functionId": "EXP-011",
       "axis": "retry_idempotency",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
+      "reason": "Open: repeated individual PDF generation proves only that bytes can be regenerated. It cannot prove exactly-once external printing because the OS print job has no observable idempotency token/result in the available harness. This pair remains unclaimed."
     }
   ],
   "potentialDefects": [],
