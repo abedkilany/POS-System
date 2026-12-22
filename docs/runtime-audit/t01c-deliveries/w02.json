@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "32f549e448aa6addf6b4245491a91eec7de238e4",
+  "latestCommit": "a46e1b7a53b1619241478cbd023dfc02278e5612",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1653,7 +1653,20 @@
       "axis": "permissions"
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-122",
+      "description": "The behavioral double-dispatch case expects one new draft from one repeated Save callback. Source path appears to call createPurchase for each callback without a stable submission key or save-in-progress guard. The unexecuted test may expose duplicate drafts; this pair remains unclaimed and no PASS is recorded."
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-123",
+      "description": "The behavioral role test expects a purchase-view-only user to have clear-cart disabled. The UI callback appears directly wired to clear the transient cart without checking purchases.manage. The unexecuted test may fail; this pair remains unclaimed and no PASS is recorded."
+    }
+  ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
