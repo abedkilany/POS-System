@@ -173,4 +173,61 @@ void main() {
     expect(LocalAutoBackupService.lastSuccessAt(), isNull);
     expect(store.runtime.identity.recoveryKey, 'short');
   });
+
+  test('automatic local backup skips a client before touching its destination',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-auto-client-');
+    addTearDown(() => root.delete(recursive: true));
+    await LocalAutoBackupService.saveSettings(LocalAutoBackupSettings(
+      enabled: true,
+      locationPath: root.path,
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    ));
+    await store.runtime.updateIdentity(store.runtime.identity.copyWith(
+      deviceRole: DeviceRole.client,
+      hostDeviceId: 'DV-W17-HOST',
+    ));
+
+    await LocalAutoBackupService.runDueBackup(store);
+
+    expect(await root.list(recursive: true).toList(), isEmpty);
+    expect(LocalAutoBackupService.lastSuccessAt(), isNull);
+  });
+
+  test('automatic local backup does not replace an existing daily archive',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final root = await Directory.systemTemp.createTemp('ventio-w17-auto-repeat-');
+    addTearDown(() => root.delete(recursive: true));
+    final settings = LocalAutoBackupSettings(
+      enabled: true,
+      locationPath: root.path,
+      dailyCount: 7,
+      weeklyCount: 4,
+      monthlyCount: 3,
+    );
+    await LocalAutoBackupService.saveSettings(settings);
+    final today = DateTime.now();
+    final stamp = '${today.year.toString().padLeft(4, '0')}_'
+        '${today.month.toString().padLeft(2, '0')}_'
+        '${today.day.toString().padLeft(2, '0')}';
+    final dailyDirectory = Directory(
+      '${root.path}${Platform.pathSeparator}Daily',
+    );
+    await dailyDirectory.create(recursive: true);
+    final existing = File(
+      '${dailyDirectory.path}${Platform.pathSeparator}ventio_daily_$stamp.vtb',
+    );
+    final originalBytes = <int>[9, 4, 2, 7];
+    await existing.writeAsBytes(originalBytes, flush: true);
+
+    await LocalAutoBackupService.runDueBackup(store);
+
+    expect(await existing.readAsBytes(), originalBytes);
+    expect(await dailyDirectory.list().length, 1);
+    expect(LocalAutoBackupService.lastSuccessAt(), isNull);
+  });
 }
