@@ -7,20 +7,28 @@
 - Static validator: `python tool/validate_t01_closure.py` -> `T01_CLOSURE_STATIC_OK`; reports `execution=NOT_RUN`.
 - Test execution: NOT_RUN.
 - Application changes: 0.
+- Worker model: `gpt-6-luna`, high reasoning effort.
+- Effective parallel worker capacity: 3, in addition to the manager.
 
-## Worker dispatch
+## Current accepted counts
 
-The eight branches and worktrees were created from the preparation HEAD; all eight worker branches are pushed to GitHub. Effective current concurrency is three workers alongside the manager, so five assignments are queued for later waves:
+| Worker | Scope | Assigned | Reviewed/integrated | Remaining | State |
+| --- | --- | ---: | ---: | ---: | --- |
+| W09 | Catalog master data | 98 | 98 | 0 | Written and reviewed; delivery remains NOT_RUN |
+| W10 | Prices and barcode | 134 | 91 | 43 | Active; incremental batches continue |
+| W11 | Stock and expiry | 86 | 52 | 34 | Partial batch integrated; queued to resume |
+| W12 | Counts, transfers and traceability | 121 | 83 | 38 | Active; incremental batches continue |
+| W13 | Manufacturing and costing | 102 | 51 | 51 | Active; incremental batches continue |
+| W14 | Store configuration and currencies | 75 | 0 | 75 | Queued |
+| W15 | Device settings and operational policy | 80 | 0 | 80 | Queued |
+| W16 | Security and accounts | 107 | 0 | 107 | Queued |
+| **Total** |  | **803** | **375** | **428** |  |
 
-| Worker | Branch | Assignment gaps | State |
-| --- | --- | ---: | --- |
-| W09 | `audit/t01c/m02/w09` | 98 | reviewed/integrated: 98/98 claims; 0 remaining; execution NOT_RUN |
-| W10 | `audit/t01c/m02/w10` | 134 | partially accepted/integrated: 91 claims, 43 remaining; execution NOT_RUN |
-| W11 | `audit/t01c/m02/w11` | 86 | partial delivery pushed; 29 claims and 58 remaining in committed metadata; review found one out-of-assignment claim INV-008/physical_reads_writes, correction pending |
-| W12 | `audit/t01c/m02/w12` | 121 | partial batch accepted: 83 claims, 38 remaining |
-| W13 | `audit/t01c/m02/w13` | 102 | partial batch accepted: 51 claims, 51 remaining |
-| W14 | `audit/t01c/m02/w14` | 75 | queued; branch pushed |
-| W15 | `audit/t01c/m02/w15` | 80 | queued; branch pushed |
-| W16 | `audit/t01c/m02/w16` | 107 | queued; branch pushed |
+All eight worker branches and isolated worktrees were created from the preparation HEAD and pushed to GitHub. Current active workers are W10, W12 and W13. W14-W16 are queued; W11 must resume for its remaining 34 pairs when capacity is available. No delivery has been marked as executed. Potential defects remain recorded in worker JSON, including the PRD-009 brand route and unverified price permission/validation behavior.
 
-Only W09-W11 were dispatched in this batch. Their branches have been pushed as checkpoints. W09 partial batch (66/98), W10 partial batch (36/134), and W11 partial batch (52/86) are accepted/integrated. W12 is the next worker launched; W13-W16 remain queued. W10 has a provisional manifest-count mismatch (17 claims + 120 remaining vs 134 assigned), and W09 delivery metadata is pending. W11 was asked to continue from 4/86. Next action: review new worker commits for behavioral evidence, exact assigned pair accounting, unique scenario IDs and delivery completeness; request corrections before integrating any accepted commit.
+## Next actions
+
+1. Continue W10, W12 and W13 until their exact assigned pairs are covered or a concrete non-testable limitation is documented.
+2. Use the next available slot for W11 continuation, then dispatch W14-W16 in automatic waves at the environment's three-worker capacity.
+3. Review every delivery for exact manifest partition, unique source-visible case IDs, direct behavioral assertions, independent expected values, no application edits, and accurate NOT_RUN status.
+4. Integrate only accepted worker commits into this manager branch, update this checkpoint, and push each batch.
