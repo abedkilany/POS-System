@@ -106,7 +106,8 @@ void main() {
 
   // AUD-T01C-W10-BARCODE-006 covers editor generation; AUD-T01C-W10-BARCODE-007 covers
   // check-digit math; AUD-T01C-W10-BARCODE-008 covers saved product storage;
-  // AUD-T01C-W10-BARCODE-024 covers used-barcode avoidance.
+  // AUD-T01C-W10-BARCODE-024 covers used-barcode avoidance;
+  // AUD-T01C-W10-BARCODE-025 covers barcode retention after reload.
   testWidgets('product editor generates and saves a unique valid barcode',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -148,6 +149,13 @@ void main() {
       "SELECT barcode FROM products WHERE id = '${generatedProduct.id}'")
       .getSingle();
     expect(stored.data['barcode'], generated);
+    final reloaded = AppStore();
+    await reloaded.runtime.initialize();
+    expect(reloaded.catalog.products
+        .singleWhere((item) => item.id == generatedProduct.id).barcode,
+      generated);
+    await reloaded.runtime.prepareForShutdown();
+    reloaded.dispose();
   });
 
   // AUD-T01C-W10-BARCODE-009 covers denied product-editor access;
