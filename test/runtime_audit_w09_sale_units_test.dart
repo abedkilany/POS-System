@@ -150,7 +150,7 @@ void main() {
     }
   });
 
-  // T01c claim cases: AUD-T01C-W09-018-PRD026-normal (PRD-026.normal), AUD-T01C-W09-018-PRD026-invalid-boundary (PRD-026.invalid_boundary), AUD-T01C-W09-018-PRD026-calculation (PRD-026.calculation), AUD-T01C-W09-018-PRD026-physical-reads-writes (PRD-026.physical_reads_writes), AUD-T01C-W09-018-PRD026-cross-module (PRD-026.cross_module), AUD-T01C-W09-018-PRD027-normal (PRD-027.normal), AUD-T01C-W09-018-PRD027-physical-reads-writes (PRD-027.physical_reads_writes), AUD-T01C-W09-018-PRD026-failure-atomicity (PRD-026.failure_atomicity), AUD-T01C-W09-018-PRD026-sync (PRD-026.sync), AUD-T01C-W09-018-PRD027-sync (PRD-027.sync)
+  // T01c claim cases: AUD-T01C-W09-018-PRD026-normal (PRD-026.normal), AUD-T01C-W09-018-PRD026-invalid-boundary (PRD-026.invalid_boundary), AUD-T01C-W09-018-PRD026-calculation (PRD-026.calculation), AUD-T01C-W09-018-PRD026-physical-reads-writes (PRD-026.physical_reads_writes), AUD-T01C-W09-018-PRD026-cross-module (PRD-026.cross_module), AUD-T01C-W09-018-PRD027-normal (PRD-027.normal), AUD-T01C-W09-018-PRD027-physical-reads-writes (PRD-027.physical_reads_writes), AUD-T01C-W09-018-PRD027-cross-module (PRD-027.cross_module), AUD-T01C-W09-018-PRD026-failure-atomicity (PRD-026.failure_atomicity), AUD-T01C-W09-018-PRD026-sync (PRD-026.sync), AUD-T01C-W09-018-PRD027-sync (PRD-027.sync)
   testWidgets(
     'AUD-T01C-W09-018 sale-unit create validates conversion and saves its price',
     (tester) async {
@@ -260,6 +260,11 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(product.id)],
       ).getSingle();
       expect((removed.data['n'] as num).toInt(), 0);
+      expect(
+        store.catalog.productById(product.id)!.effectiveSaleUnits
+            .map((item) => item.id),
+        isNot(contains(saleUnit.id)),
+      );
       expect(await _syncCount(product.id, 'update'), greaterThanOrEqualTo(2));
       expect(tester.takeException(), isNull);
     },
