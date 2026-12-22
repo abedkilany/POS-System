@@ -102,3 +102,4 @@
 - W04 first checkpoint `bb6996c` (test `7940a52`): 7/125 claims, 120 remaining. Cash & cheques service workflows started; partial/unaccepted.
 - W02 checkpoint `70bfbd9`: 108/111, 3 remaining (PUR001 retry, PUR014 calculation, PUR018 permissions). The latter two are acknowledged as difficult; worker was asked to attempt expected contract tests for same-submit replay and denied clear behavior without execution, documenting potential defects and keeping NOT_RUN. PDF numeric output remains open if no direct parser/surface is available.
 - W01 checkpoint `97198f8` (test `196121c`): 104/117, 13 remaining. Added repeated quick-grid save callback with one persisted tile after remount and unchanged stock, mapped to SAL-014 concurrency.
+- W01 checkpoint `4384808` (test `8ee6aaf`): 105/117, 12 remaining. Added stale quick-grid reference to inactive product; editor rejects it and it does not enter cart, mapped to SAL-015 invalid boundary.
