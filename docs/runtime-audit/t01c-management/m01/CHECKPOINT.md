@@ -159,3 +159,7 @@
 - W07 reached 58/91 (33 remaining), adding MainShell dashboard permission blocking and AUX-079/AUX-083 permission cases. Test `b4b4741f2f3e26a1cf037c4d94f68ac6a4c3093c`, delivery `6e82952`, `NOT_RUN`.
 - W08 reached 18/131 (113 remaining) after supplier edit/delete concurrency, failure, permission, tombstone, sync, and restart contracts. Test `5b2bcdd0d98253b01ce00bce9d3a910983665584`, delivery `a4a63b782d73d16af279977a7e924a40bb2da638`, `NOT_RUN`.
 - Current structural total is 588/863 before acceptance. Pair partitions and exact declarations are being rechecked on each durable checkpoint.
+- W07 advanced to 66/91 (25 remaining), adding asset concurrency/retry protection, all-assets depreciation, file-backed reopen, and permission cases; test `0f79f79da098bc1e860d5250b051e4bdea75b1cf`, delivery `ce014d6`, `NOT_RUN`.
+- W08 advanced to 26/131 (105 remaining). Quote creation/conversion and delivery creation use independent expected $20 - $2 = $18 and stock 5→3 assertions, plus permission, concurrency, and failure atomicity contracts. Test `79291224b9cc2abeee2e882ea77713b3168c5d5c`, delivery `6fe15d331ce0f23fabd687e0caa6e2c9f53745a8`, `NOT_RUN`.
+- W06 manager-authored batch is 18/109 (91 remaining) after adding unallocated receipt calculation, expected as a standalone 30 customer receivable reduction and 30/30 balanced journal. Remote test `71d3055286247d20be0c8c93e051ebf52352d796`, delivery `b42e03a1332622a463d9bd0ec08eb6deafec237e`, `NOT_RUN`.
+- Structural total across W01–W08 is now 605/863 before semantic acceptance.
