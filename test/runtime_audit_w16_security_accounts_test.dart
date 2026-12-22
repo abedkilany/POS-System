@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -27,6 +28,24 @@ void main() {
     });
 
     tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+    test('AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes', () async {
+      // AUD-T01C-W16-SEC-001-PHYSICAL: durable user rows remain unchanged.
+      // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
+      final identityBefore = store.runtime.identity;
+      final usersBefore = await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!);
+      await expectLater(
+        StoreBootstrapService.completeInitialAdminSetup(
+          store,
+          fullName: 'Second Admin',
+          username: 'second_admin',
+          password: 'SecondAdminPass123',
+        ),
+        throwsStateError,
+      );
+      expect(store.runtime.identity, identityBefore);
+      expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
+    });
 
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
       final activeBefore = store.security.activeUser?.id;
@@ -94,6 +113,38 @@ void main() {
           .where((item) => item.id == user.id);
       expect(persisted, hasLength(1));
       expect(persisted.single.username, 'w16_staff');
+    });
+
+    test('AUD-T01C-W16-SEC-004 concurrent duplicate usernames produce one account', () async {
+      // AUD-T01C-W16-SEC-004-CONCURRENCY: competing creates must preserve the unique-name invariant.
+      await _authorize(store, SensitiveAction.usersManage);
+      Future<bool> create(String id) async {
+        try {
+          await store.security.addOrUpdateUser(
+            AppUser(
+              id: id,
+              fullName: id,
+              username: 'w16_concurrent_name',
+              passwordHash: '',
+              roleId: 'admin',
+            ),
+            password: 'ConcurrentPass123',
+          );
+          return true;
+        } on ArgumentError {
+          return false;
+        }
+      }
+
+      final outcomes = await Future.wait([
+        create('w16-concurrent-a'),
+        create('w16-concurrent-b'),
+      ]);
+      expect(outcomes.where((created) => created), hasLength(1));
+      expect(
+        store.security.users.where((item) => item.username == 'w16_concurrent_name'),
+        hasLength(1),
+      );
     });
 
     test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
