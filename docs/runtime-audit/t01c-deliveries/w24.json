@@ -2,7 +2,7 @@
   "workerId": "W24",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "13176b246508ed5804301363be2e43e3b9b977ff",
+  "latestCommit": "5d224b787b5f3c6f38845105653b1e8c717407db",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-001",
@@ -497,9 +497,10 @@
       "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
       "testDeclaration": "selected products restore replaces only the requested section and persists after reopen",
       "assertionEvidence": [
-        "After file close/reopen, the restored product and preserved customer values remain."
+        "A selected restore replaces the requested product value while preserving the unrelated current customer value.",
+        "The backup payload carries foreign store and branch IDs plus a foreign device ID in appIdentity; the paired local host store, branch and device IDs remain unchanged before and after file-backed database reopen."
       ],
-      "independentExpectedBehavior": "A successful selected-section restore survives database reopen.",
+      "independentExpectedBehavior": "A selected-section restore survives database reopen, preserves unrelated business sections, and cannot replace the paired host store or device identity with backup-supplied foreign identity values.",
       "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
       "relatedRiskIds": []
     },
@@ -519,13 +520,13 @@
     {
       "functionId": "SYS-003",
       "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W24-004",
+      "caseId": "AUD-T01C-W24-011",
       "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
-      "testDeclaration": "malformed backup merge throws without altering the saved product",
+      "testDeclaration": "merge persistence failure leaves the pre-merge product in SQLite after reopen",
       "assertionEvidence": [
-        "The existing product retains its original name after failed merge."
+        "A SQLite trigger aborts the incoming product upsert; the test catches the failure, removes the trigger, closes/reopens the file-backed database, and observes the pre-merge product value."
       ],
-      "independentExpectedBehavior": "A parse failure leaves existing local business data unchanged.",
+      "independentExpectedBehavior": "A failed per-product persistence transaction leaves the previously committed local product row intact after recovery/reopen.",
       "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
       "relatedRiskIds": []
     },
@@ -788,6 +789,188 @@
       "independentExpectedBehavior": "A recovered pending row is not reprocessed as stale on a repeated call.",
       "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
       "relatedRiskIds": []
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "Two concurrent merges of the same newer product resolve to a single product row with the newer name."
+      ],
+      "independentExpectedBehavior": "Concurrent replay of an entity with the same stable ID does not create duplicate local products."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "The merged product name is read after reopening the file-backed SQLite database."
+      ],
+      "independentExpectedBehavior": "Successful merge results are persisted locally."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "The merged product is updated while the unrelated customer record remains present and unchanged."
+      ],
+      "independentExpectedBehavior": "Merge reconciles data across product and customer domains without overwriting an unrelated local customer."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "A new AppStore opened on the same SQLite file reads the newer merged product value."
+      ],
+      "independentExpectedBehavior": "The merged product survives graceful database close/reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "Before a peer ACK exists, compaction returns skipped=1 and leaves the sync-change count unchanged."
+      ],
+      "independentExpectedBehavior": "Host history compaction does not remove authoritative history when no active peer acknowledgment floor is available."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "Compaction reports removed history, and the resulting sync-change count is unchanged after file reopen."
+      ],
+      "independentExpectedBehavior": "Acknowledged sync history compaction persists its local result."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "A second compaction reports removedChanges=0 and preserves the remaining count."
+      ],
+      "independentExpectedBehavior": "Replaying compaction after it reached its retention floor does not remove additional history."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "After database close/reopen, the compacted sync-change count is retained."
+      ],
+      "independentExpectedBehavior": "The acknowledged compaction result survives graceful database reopen."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "The test acknowledges synced changes, supplies an isolated peer ACK sequence, then compacts sync changes and synced queue history."
+      ],
+      "independentExpectedBehavior": "Only synchronized history at or below the active peer ACK floor is eligible for compaction; pending or unacknowledged work remains protected."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A locally recorded ACK sequence settles two matching Host-target queue items and marks their changes synced."
+      ],
+      "independentExpectedBehavior": "A Host queue item at or below the peer acknowledgment floor settles as synced."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "After close/reopen, both queue statuses and sync-change synced flags remain persisted."
+      ],
+      "independentExpectedBehavior": "Peer-ACK settlement persists queue and change state locally."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "Both sync-change rows and their related Host-target queue rows transition to synced."
+      ],
+      "independentExpectedBehavior": "Peer ACK settlement updates the sync history and outbox consistently."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A second settlement call returns zero after the matching queue rows are synced."
+      ],
+      "independentExpectedBehavior": "Applying an already-applied peer ACK does not settle the same queue work twice."
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A new AppStore opened on the same temp SQLite file reads the settled queue and synced changes."
+      ],
+      "independentExpectedBehavior": "Peer-ACK settlement survives graceful database close/reopen."
     }
   ],
   "remainingPairs": [
@@ -806,22 +989,6 @@
     {
       "functionId": "SYS-003",
       "axis": "calculation"
-    },
-    {
-      "functionId": "SYS-003",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-003",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-003",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-003",
@@ -989,47 +1156,11 @@
     },
     {
       "functionId": "AUX-065",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-065",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-065",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-065",
       "axis": "concurrency"
     },
     {
       "functionId": "AUX-065",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-065",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-065",
-      "axis": "sync"
-    },
-    {
-      "functionId": "AUX-066",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-066",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-066",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-066",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "AUX-066",
@@ -1038,10 +1169,6 @@
     {
       "functionId": "AUX-066",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-066",
-      "axis": "restart"
     },
     {
       "functionId": "AUX-070",
@@ -1121,7 +1248,8 @@
   "execution": "NOT_RUN",
   "notes": [
     "Tests were authored and statically reviewed only; no tests, analyzer, build, app or Actions were executed.",
-    "Temporary files/database are created under a unique test-owned directory and deleted by teardown.",
-    "External Direct/LAN service behavior is neither invoked nor claimed; further obligations remain for SYS-005/006 and AUX-065/066/070/082."
+    "Temporary files/database are created under a unique test-owned directory; AppStores are prepared and disposed before SQLite close/reopen.",
+    "The SQL-trigger merge failure test checks a pre-existing product after close/reopen. Peer ACKs are seeded locally as fixture inputs; no Direct/LAN service behavior or external acceptance is asserted.",
+    "Further obligations remain for SYS-005/006 and AUX-070/082, plus the exact unclaimed axes listed in remainingPairs."
   ]
 }

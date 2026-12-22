@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/sync_queue_recovery_service.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
@@ -153,6 +154,16 @@ Product _w24Product({String name = 'Recovered coffee'}) => Product(
       category: 'W24 fixtures',
     );
 
+Product _w24ProductWithId(String id) => Product(
+      id: id,
+      code: id.toUpperCase(),
+      name: 'Sync item $id',
+      price: 8,
+      cost: 4,
+      stock: 1,
+      category: 'W24 fixtures',
+    );
+
 void main() {
   group('T01c W24 recovery and sync queue behavior', () {
     test('export permission is denied without an active authorized session',
@@ -222,16 +233,31 @@ void main() {
           address: '',
         ),
       );
-      final backup = await store.recovery.exportBackupJson();
+      final exported = jsonDecode(await store.recovery.exportBackupJson())
+          as Map<String, dynamic>;
+      final identityBeforeImport = store.runtime.identity;
+      exported['storeId'] = 'ST-FOREIGN01';
+      exported['branchId'] = 'BR-FOREIGN01';
+      expect(exported['appIdentity'], isA<Map>());
+      final foreignIdentity =
+          Map<String, dynamic>.from(exported['appIdentity'] as Map)
+            ..['storeId'] = 'ST-FOREIGN01'
+            ..['branchId'] = 'BR-FOREIGN01'
+            ..['deviceId'] = 'W24-FOREIGN-DEVICE';
+      exported['appIdentity'] = foreignIdentity;
+      final backup = jsonEncode(exported);
       await store.catalog.addOrUpdateProduct(_w24Product(name: 'Live value'));
       await _authorize(store, SensitiveAction.backupRestore);
 
       await store.recovery.importBackupJson(
         backup,
-        selectedSectionIds: <String>{'products'},
+        selectedSectionIds: <String>{'products', 'appIdentity'},
       );
 
       expect(store.catalog.products.single.name, 'Backup value');
+      expect(store.runtime.identity.storeId, identityBeforeImport.storeId);
+      expect(store.runtime.identity.branchId, identityBeforeImport.branchId);
+      expect(store.runtime.identity.deviceId, identityBeforeImport.deviceId);
       expect(
         store.commerce.customers
             .singleWhere((customer) => customer.id == 'w24-customer')
@@ -240,6 +266,9 @@ void main() {
       );
       final reopened = await fixture.reopen();
       expect(reopened.catalog.products.single.name, 'Backup value');
+      expect(reopened.runtime.identity.storeId, identityBeforeImport.storeId);
+      expect(reopened.runtime.identity.branchId, identityBeforeImport.branchId);
+      expect(reopened.runtime.identity.deviceId, identityBeforeImport.deviceId);
       expect(
         reopened.commerce.customers
             .singleWhere((customer) => customer.id == 'w24-customer')
@@ -261,6 +290,80 @@ void main() {
         throwsFormatException,
       );
       expect(store.catalog.products.single.name, 'Keep this');
+    });
+
+    test('newer backup merge is concurrency-safe for duplicate IDs and durable across reopen',
+        () async {
+      // AUD-T01C-W24-010: concurrent merge, local domain reconciliation, reopen.
+      final fixture = await _readyW24Store();
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      await store.catalog.addOrUpdateProduct(_w24Product(name: 'Current'));
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: 'w24-merge-customer',
+          name: 'Current customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      final decoded = jsonDecode(await store.recovery.exportBackupJson())
+          as Map<String, dynamic>;
+      (decoded['products'] as List<dynamic>).single['name'] = 'Incoming newer';
+      (decoded['products'] as List<dynamic>).single['updatedAt'] =
+          DateTime.utc(2035).toIso8601String();
+      final incoming = jsonEncode(decoded);
+
+      await Future.wait(<Future<void>>[
+        store.recovery.mergeBackupJson(incoming),
+        store.recovery.mergeBackupJson(incoming),
+      ]);
+
+      expect(store.catalog.products.length, 1);
+      expect(store.catalog.products.single.name, 'Incoming newer');
+      expect(
+        store.commerce.customers
+            .singleWhere((customer) => customer.id == 'w24-merge-customer')
+            .name,
+        'Current customer',
+      );
+      final reopened = await fixture.reopen();
+      expect(reopened.catalog.products.length, 1);
+      expect(reopened.catalog.products.single.name, 'Incoming newer');
+    });
+
+    test('merge persistence failure leaves the pre-merge product in SQLite after reopen',
+        () async {
+      // AUD-T01C-W24-011: injected SQLite failure and persisted-state recovery.
+      final fixture = await _readyW24Store();
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      await store.catalog.addOrUpdateProduct(_w24Product(name: 'Persisted before'));
+      final decoded = jsonDecode(await store.recovery.exportBackupJson())
+          as Map<String, dynamic>;
+      (decoded['products'] as List<dynamic>).single['name'] = 'Incoming blocked';
+      (decoded['products'] as List<dynamic>).single['updatedAt'] =
+          DateTime.utc(2035).toIso8601String();
+      final incoming = jsonEncode(decoded);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w24_fail_product_merge
+        BEFORE INSERT ON products
+        WHEN NEW.id = 'w24-product'
+        BEGIN SELECT RAISE(ABORT, 'W24 injected product merge failure'); END;
+      ''');
+
+      Object? failure;
+      try {
+        await store.recovery.mergeBackupJson(incoming);
+      } catch (error) {
+        failure = error;
+      }
+      expect(failure, isNotNull);
+      await database.customStatement('DROP TRIGGER w24_fail_product_merge');
+
+      final reopened = await fixture.reopen();
+      expect(reopened.catalog.products.single.name, 'Persisted before');
     });
 
     test('business reset clears business and queue state locally while retaining store profile',
@@ -432,6 +535,122 @@ void main() {
         isFalse,
       );
       expect(queue[0].updatedAt, recoveredUpdatedAt);
+    });
+
+    test('Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently',
+        () async {
+      // AUD-T01C-W24-012: local peer-ACK precondition, scoped settlement, reopen.
+      final fixture = await _readyW24Store(
+        role: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      await store.catalog.addOrUpdateProduct(_w24ProductWithId('w24-ack-one'));
+      await store.catalog.addOrUpdateProduct(_w24ProductWithId('w24-ack-two'));
+      final changes = store.sync.pendingChanges
+          .where((change) => change.entityId.startsWith('w24-ack-'))
+          .toList();
+      expect(changes.length, 2);
+      final ackChangeIds = changes.map((change) => change.id).toSet();
+      expect(
+        store.sync.queue
+            .where((item) => ackChangeIds.contains(item.changeId))
+            .length,
+        2,
+      );
+      final safeSequence = changes.map((change) => change.sequence).reduce(
+            (left, right) => left > right ? left : right,
+          );
+      await SyncDeviceStateStore.recordPeerSyncResult(
+        deviceId: 'W24-ACK-PEER',
+        transport: 'direct',
+        ackSequence: safeSequence,
+      );
+
+      final settled = await store.sync.settleHostQueueThroughPeerAck();
+      expect(settled, 2);
+      expect(
+        store.sync.queue
+            .where((item) => ackChangeIds.contains(item.changeId))
+            .every((item) => item.status == 'synced'),
+        isTrue,
+      );
+      expect(
+        store.sync.changes
+            .where((change) => change.entityId.startsWith('w24-ack-'))
+            .every((change) => change.isSynced),
+        isTrue,
+      );
+      expect(await store.sync.settleHostQueueThroughPeerAck(), 0);
+
+      final reopened = await fixture.reopen();
+      expect(
+        reopened.sync.queue
+            .where((item) => ackChangeIds.contains(item.changeId))
+            .every((item) => item.status == 'synced'),
+        isTrue,
+      );
+      expect(
+        reopened.sync.changes
+            .where((change) => change.entityId.startsWith('w24-ack-'))
+            .every((change) => change.isSynced),
+        isTrue,
+      );
+    });
+
+    test('successful sync compaction keeps recent changes at the active peer acknowledgment floor',
+        () async {
+      // AUD-T01C-W24-013: bounded local compaction and reopened history.
+      final fixture = await _readyW24Store(
+        role: DeviceRole.host,
+        syncMode: SyncMode.directConnected,
+      );
+      addTearDown(fixture.close);
+      final store = fixture.store;
+      for (var index = 1; index <= 4; index += 1) {
+        await store.catalog.addOrUpdateProduct(
+          _w24ProductWithId('w24-compact-$index'),
+        );
+      }
+      final changes = store.sync.pendingChanges
+          .where((change) => change.entityId.startsWith('w24-compact-'))
+          .toList();
+      expect(changes.length, 4);
+      final beforePeerAck = store.sync.changes.length;
+      final skipped = await store.sync.compactSyncedHistoryForMaintenance(
+        keepRecentSyncedChanges: 1,
+        minChangesBeforeCompact: 2,
+      );
+      expect(skipped['skipped'], 1);
+      expect(store.sync.changes.length, beforePeerAck);
+      await store.sync.markAcknowledged(changes.map((change) => change.id));
+      final lastSequence = changes
+          .map((change) => change.sequence)
+          .reduce((left, right) => left > right ? left : right);
+      await SyncDeviceStateStore.recordPeerSyncResult(
+        deviceId: 'W24-COMPACT-PEER',
+        transport: 'direct',
+        ackSequence: lastSequence,
+      );
+
+      final compacted = await store.sync.compactSyncedHistoryForMaintenance(
+        keepRecentSyncedChanges: 1,
+        minChangesBeforeCompact: 2,
+      );
+      expect(compacted['removedChanges'], greaterThan(0));
+      expect(compacted['removedQueue'], greaterThan(0));
+      expect(compacted['remainingChanges'], greaterThanOrEqualTo(1));
+      final remainingBeforeReplay = store.sync.changes.length;
+      final replay = await store.sync.compactSyncedHistoryForMaintenance(
+        keepRecentSyncedChanges: 1,
+        minChangesBeforeCompact: 2,
+      );
+      expect(replay['removedChanges'], 0);
+      expect(store.sync.changes.length, remainingBeforeReplay);
+
+      final reopened = await fixture.reopen();
+      expect(reopened.sync.changes.length, remainingBeforeReplay);
     });
 
     test('persisted Host sync work recovers stale state once and leaves unrelated targets unchanged',
