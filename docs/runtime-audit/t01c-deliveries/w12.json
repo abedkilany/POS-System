@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0432008",
+  "latestCommit": "913464a",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1010,6 +1010,28 @@
     },
     {
       "functionId": "INV-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV019-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically` asserts that a rejected negative transfer quantity leaves source and destination balances unchanged and writes no transfer movements.",
+      "independentExpectedBehavior": "For the stated fixture, a rejected negative transfer quantity leaves source and destination balances unchanged and writes no transfer movements.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV019-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically` asserts that a user without warehouse-management permission cannot transfer stock.",
+      "independentExpectedBehavior": "For the stated fixture, a user without warehouse-management permission cannot transfer stock.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-019",
       "axis": "restart",
       "caseId": "AUD-T01C-W12-INV019-RESTART",
       "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
@@ -1186,6 +1208,17 @@
     },
     {
       "functionId": "INV-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV022-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that the transfer page exposes no history or edit fields without warehouse-management permission.",
+      "independentExpectedBehavior": "For the stated fixture, the transfer page exposes no history or edit fields without warehouse-management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-022",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W12-INV022-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w12_traceability_test.dart",
@@ -1193,6 +1226,17 @@
       "assertionEvidence": "The history API returns the created order id and one-unit line, and a direct SQLite query finds that durable row.",
       "independentExpectedBehavior": "Transfer history must read the persisted document and its stored line quantity.",
       "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV022-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "The test `AUD-T01C-W12-006 transfer order moves each batch once and remains traceable` asserts that the created transfer order remains in recent history after reopening the AppStore.",
+      "independentExpectedBehavior": "For the stated fixture, the created transfer order remains in recent history after reopening the AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
       "relatedRiskIds": []
     },
     {
@@ -1417,22 +1461,6 @@
     {
       "functionId": "AUX-072",
       "axis": "reversal"
-    },
-    {
-      "functionId": "INV-019",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "INV-019",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-022",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-022",
-      "axis": "restart"
     },
     {
       "functionId": "INV-025",
