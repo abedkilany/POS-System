@@ -19,9 +19,9 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 47 claims, 47 remaining |
-| W19 | 90 | Partial delivery accepted: 26 claims, 64 remaining |
-| W20 | 120 | Partial delivery accepted: 50 claims, 70 remaining |
+| W18 | 94 | Partial delivery accepted: 52 claims, 42 remaining |
+| W19 | 90 | Partial delivery accepted: 27 claims, 63 remaining |
+| W20 | 120 | Partial delivery accepted: 51 claims, 69 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -112,5 +112,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 added raw JSON scalar editing through `LocalDatabaseService`, direct SQL reads, repeat-write row uniqueness and persistence after file reopen. Accepted SYS-038.normal/physical_reads_writes/cross_module/retry_idempotency/restart. Test commit `2c90fd4`; delivery commit `1f784c2`.
 - W19 added LAN connection error mapping through a fake service boundary: synthetic 401 and 409 responses map to the matching app error codes and preserve forwarded endpoint/token fields. Accepted SYS-016.invalid_boundary. Test commit `4f1caf5`; delivery commit `f93d666`. No host reachability or service success is claimed.
 - W20 added concurrent same-client transfer requests: both reason-tagged events remain attributed to the Client and the coherent pending request survives reopen. Accepted SYS-018.concurrency. Test `7bf2dca`; delivery `b934d3f`. No Direct acceptance is claimed.
+- W18 added deletion and restoration of an application key through the real file-backed database service; repeated deletion stays absent after reopen, restoration writes the exact value, and SQLite integrity remains sound. Accepted SYS-039.normal/physical_reads_writes/retry_idempotency/reversal/restart. Test `6ea981b`; delivery `7adac22`.
+- W19 strengthened LAN pairing contract-to-settings mapping by matching the returned pairing code, transport, Store/branch, Host and expiry to locally persisted settings. Accepted SYS-021.cross_module. Test `16a896f`; delivery `fc36c20`. No listener or peer success is claimed.
+- W20 added deletion replay for one pending device while verifying another device's distinct wipe token and pending state survive reopen. Accepted SYS-026.retry_idempotency. Test `ae989ff`; delivery `00d1f30`. No client wipe completion is claimed.
 
-Accepted partial delivery total: 249 exact pairs across all eight workers. M03 still has 514 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 256 exact pairs across all eight workers. M03 still has 507 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
