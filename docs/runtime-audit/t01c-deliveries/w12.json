@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "037ece6",
+  "latestCommit": "f23907d",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1449,6 +1449,72 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "INV-027",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV027-CALCULATION",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the export row preserves the independently expected four-unit batch quantity.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the export row preserves the independently expected four-unit batch quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV027-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that two concurrent exports produce complete matching CSV contents in separate files.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, two concurrent exports produce complete matching CSV contents in separate files.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV027-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the exported row carries the product, supplier batch, and warehouse values read from the batch report.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the exported row carries the product, supplier batch, and warehouse values read from the batch report.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV027-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that exporting an empty batch list is rejected before a file can be written.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, exporting an empty batch list is rejected before a file can be written.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV027-RESTART",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the persisted expiry batch is readable from the export source after AppStore restart.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the persisted expiry batch is readable from the export source after AppStore restart.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV027-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that re-exporting the same read model produces identical CSV content.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, re-exporting the same read model produces identical CSV content.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "INV-028",
       "axis": "calculation",
       "caseId": "AUD-T01C-W12-INV028-CALCULATION",
@@ -1692,30 +1758,6 @@
     {
       "functionId": "AUX-072",
       "axis": "reversal"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "restart"
-    },
-    {
-      "functionId": "INV-027",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "INV-030",
