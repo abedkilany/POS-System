@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -1607,4 +1610,128 @@ void main() {
     expect(sharedFiles.single['name'], '${sale.invoiceNo}.pdf');
     final bytes = sharedFiles.single['doc'] as List<int>;
     expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+  });
+
+  test('AUD-T01C-W01-0039 printing a sale return delivers a valid credit-note PDF',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    expect(note.total, 10);
+    final before = await _businessSnapshot();
+    final printed = <Map<String, Object?>>[];
+    final documents = <Uint8List>[];
+    const channel = MethodChannel('net.nfet.printing');
+    final messenger = TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger;
+    const codec = StandardMethodCodec();
+
+    Future<ByteData?> platformCall(MethodCall call) async {
+      final completer = Completer<ByteData?>();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        codec.encodeMethodCall(call),
+        completer.complete,
+      );
+      return completer.future;
+    }
+
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'printPdf') return null;
+      final arguments = Map<String, Object?>.from(call.arguments as Map);
+      printed.add(arguments);
+      final layoutReply = await platformCall(MethodCall('onLayout', <String, Object?>{
+        'job': arguments['job'],
+        'width': 595.0,
+        'height': 842.0,
+        'marginLeft': 0.0,
+        'marginTop': 0.0,
+        'marginRight': 0.0,
+        'marginBottom': 0.0,
+      }));
+      final document = codec.decodeEnvelope(layoutReply!) as Uint8List;
+      documents.add(document);
+      await platformCall(MethodCall('onCompleted', <String, Object?>{
+        'job': arguments['job'],
+        'completed': true,
+      }));
+      return 1;
+    });
+    try {
+      await InvoicePdfService.printSaleReturn(
+        context: null,
+        creditNote: note,
+        profile: store.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+    expect(printed, hasLength(1));
+    expect(printed.single['name'], note.creditNoteNo);
+    expect(documents, hasLength(1));
+    expect(String.fromCharCodes(documents.single.take(5)), '%PDF-');
+    expect(await _businessSnapshot(), before);
+  });
+
+  test('AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final before = await _businessSnapshot();
+    final printed = <Map<String, Object?>>[];
+    final documents = <Uint8List>[];
+    const channel = MethodChannel('net.nfet.printing');
+    final messenger = TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger;
+    const codec = StandardMethodCodec();
+
+    Future<ByteData?> platformCall(MethodCall call) async {
+      final completer = Completer<ByteData?>();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        codec.encodeMethodCall(call),
+        completer.complete,
+      );
+      return completer.future;
+    }
+
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'printPdf') return null;
+      final arguments = Map<String, Object?>.from(call.arguments as Map);
+      printed.add(arguments);
+      final layoutReply = await platformCall(MethodCall('onLayout', <String, Object?>{
+        'job': arguments['job'],
+        'width': 595.0,
+        'height': 842.0,
+        'marginLeft': 0.0,
+        'marginTop': 0.0,
+        'marginRight': 0.0,
+        'marginBottom': 0.0,
+      }));
+      documents.add(codec.decodeEnvelope(layoutReply!) as Uint8List);
+      await platformCall(MethodCall('onCompleted', <String, Object?>{
+        'job': arguments['job'],
+        'completed': true,
+      }));
+      return 1;
+    });
+    try {
+      await InvoicePdfService.printInvoice(
+        context: null,
+        sale: sale,
+        profile: store.runtime.profile,
+        locale: const Locale('en'),
+      );
+    } finally {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
+    expect(printed, hasLength(1));
+    expect(printed.single['name'], sale.invoiceNo);
+    expect(documents, hasLength(1));
+    expect(String.fromCharCodes(documents.single.take(5)), '%PDF-');
+    expect(await _businessSnapshot(), before);
   });
