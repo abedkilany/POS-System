@@ -44,6 +44,9 @@ void main() {
     );
 
     await settings.save();
+    // Replaying the same save models a retry after an ambiguous local
+    // completion; the key-value record must remain a single current value.
+    await settings.save();
 
     final rows = await db.customSelect(
       'SELECT value FROM local_key_values WHERE key = ?',
@@ -84,8 +87,13 @@ void main() {
       DirectSyncSettings.storageKey: '{not-json',
     });
 
+    final before =
+        LocalDatabaseService.testingRawValue(DirectSyncSettings.storageKey);
     final settings = DirectSyncSettings.load();
 
+    expect(
+        LocalDatabaseService.testingRawValue(DirectSyncSettings.storageKey),
+        before);
     expect(settings.peerDeviceId, isEmpty);
     expect(settings.setupComplete, isFalse);
     expect(settings.hasBootstrapConfiguration, isFalse);
