@@ -58,3 +58,4 @@
 - W01 checkpoint `afd5435`: 79/117, 38 remaining. Added zero-quantity cart boundary, catalog-to-quick-tile path, physical stock preservation and quantity boundary evidence. Structural checks pass; semantic review pending.
 - Structural recheck remains clean for W01–W03: unique IDs, exact manifest partition, declarations present and `NOT_RUN`.
 - W02 corrected its PUR-019 permission evidence: duplicate button is visible but invocation is a no-op for view-only user; test now taps and asserts no form/row creation. Commits `0fdc8e6` / `46bd7e5`; count remains 62/111.
+- W01 checkpoint `4e11e6a` (test `8316974`): 80/117, 37 remaining. Added held-cart delete with an independent active draft preserved, mapped to SAL-018 invalid boundary. Partial/unaccepted.
