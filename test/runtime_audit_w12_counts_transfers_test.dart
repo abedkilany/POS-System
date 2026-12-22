@@ -60,6 +60,7 @@ void main() {
       () async {
     // AUD-T01C-W12-INV012-PERMISSIONS
     // AUD-T01C-W12-INV012-FAILURE_ATOMICITY
+    // AUD-T01C-W12-INV012-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-count-snapshot', code: 'W12-CS', stock: 0),
@@ -120,6 +121,21 @@ void main() {
           .snapshotStock,
       7,
     );
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      restarted.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id)
+          .lines
+          .singleWhere((item) => item.productId == 'w12-count-snapshot')
+          .snapshotStock,
+      7,
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-002 count line rejects negative and unknown products atomically',
@@ -127,6 +143,9 @@ void main() {
     // AUD-T01C-W12-INV013-INVALID_BOUNDARY
     // AUD-T01C-W12-INV013-PERMISSIONS
     // AUD-T01C-W12-INV013-PHYSICAL_READS_WRITES
+    // AUD-T01C-W12-INV013-CROSS_MODULE
+    // AUD-T01C-W12-INV013-FAILURE_ATOMICITY
+    // AUD-T01C-W12-INV013-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-line-product', code: 'W12-LP', stock: 0),
@@ -166,6 +185,40 @@ void main() {
       SqliteMigrationManager.database!,
     )).singleWhere((item) => item.id == session.id);
     expect(afterDeniedWrite.lines.singleWhere((line) => line.productId == 'w12-line-product').isCounted, isFalse);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-counter-valid',
+        fullName: 'W12 Counter',
+        username: 'w12-counter-valid',
+        passwordHash: '',
+        roleId: 'w12-counter-valid',
+      ),
+      currentRole: 'W12 Counter',
+      permissions: <String>{AppPermission.inventoryCountsManage},
+      rememberLogin: false,
+    );
+    await store.inventory.countInventoryLine(
+      sessionId: session.id,
+      productId: 'w12-line-product',
+      countedQty: 3,
+    );
+    expect(
+      await store.inventory.warehouseStockFromSqlite('w12-line-product'),
+      0,
+    );
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloaded = restarted.inventory.inventoryCountSessions
+        .singleWhere((item) => item.id == session.id);
+    expect(
+      reloaded.lines.singleWhere((line) => line.productId == 'w12-line-product').countedQty,
+      3,
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite',
@@ -174,9 +227,23 @@ void main() {
     // AUD-T01C-W12-INV014-RETRY_IDEMPOTENCY
     // AUD-T01C-W12-INV014-CONCURRENCY
     // AUD-T01C-W12-INV014-FAILURE_ATOMICITY
+    // AUD-T01C-W12-INV014-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV014-PERMISSIONS
+    // AUD-T01C-W12-INV014-CROSS_MODULE
+    // AUD-T01C-W12-INV014-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-reset-product', code: 'W12-RP', stock: 0),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 reset warehouse',
+      code: 'W12-RW',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-reset-product',
+      warehouseId: warehouse.id,
+      quantityDelta: 8,
+      reason: 'opening stock before line reset',
     );
     final session = await store.inventory.createInventoryCountSession();
     await store.inventory.countInventoryLine(
@@ -184,6 +251,52 @@ void main() {
       productId: 'w12-reset-product',
       countedQty: 5,
       note: 'first pass',
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-reset-denied',
+        fullName: 'W12 Reset Denied',
+        username: 'w12-reset-denied',
+        passwordHash: '',
+        roleId: 'w12-reset-denied',
+      ),
+      currentRole: 'W12 Reset Denied',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.resetInventoryCountLine(
+        sessionId: session.id,
+        productId: 'w12-reset-product',
+      ),
+      throwsStateError,
+    );
+    expect(
+      (await BusinessSqliteStore.readInventoryCounts(
+        SqliteMigrationManager.database!,
+      )).singleWhere((item) => item.id == session.id)
+          .lines.singleWhere((item) => item.productId == 'w12-reset-product')
+          .countedQty,
+      5,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-reset-manager',
+        fullName: 'W12 Reset Manager',
+        username: 'w12-reset-manager',
+        passwordHash: '',
+        roleId: 'w12-reset-manager',
+      ),
+      currentRole: 'W12 Reset Manager',
+      permissions: <String>{AppPermission.inventoryCountsManage},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.resetInventoryCountLine(
+        sessionId: session.id,
+        productId: 'w12-missing-reset-line',
+      ),
+      throwsArgumentError,
     );
     final resetOperations = await Future.wait<bool>(<Future<bool>>[
       _completes(store.inventory.resetInventoryCountLine(
@@ -205,13 +318,34 @@ void main() {
     expect(line.isCounted, isFalse);
     expect(line.countedQty, isNull);
     expect(persisted.status, 'open');
+    expect(await _warehouseQuantity(store, 'w12-reset-product', warehouse.id), 8);
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      restarted.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id)
+          .lines
+          .singleWhere((item) => item.productId == 'w12-reset-product')
+          .isCounted,
+      isFalse,
+    );
+    expect(
+      await restarted.inventory.warehouseStockFromSqlite(
+        'w12-reset-product',
+        warehouseId: warehouse.id,
+      ),
+      8,
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-004 approval posts counted stock and accounting once',
       () async {
-    // This approval scenario is intentionally unclaimed: INV-015 only
-    // assigns restart, while approval calculation/concurrency are not W12
-    // assigned axes.
+    // AUD-T01C-W12-INV015-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(
@@ -270,6 +404,19 @@ void main() {
       ),
       greaterThan(0),
     );
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      restarted.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id)
+          .status,
+      'approved',
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-005 a later movement blocks count approval without partial posting',
@@ -514,8 +661,10 @@ void main() {
     // AUD-T01C-W12-INV016-PERMISSIONS
     // AUD-T01C-W12-INV016-CALCULATION
     // AUD-T01C-W12-INV016-RETRY_IDEMPOTENCY
+    // AUD-T01C-W12-INV016-CONCURRENCY
     // AUD-T01C-W12-INV016-FAILURE_ATOMICITY
     // AUD-T01C-W12-INV016-SYNC
+    // AUD-T01C-W12-INV016-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-reverse-product', code: 'W12-RV', stock: 0, cost: 2),
@@ -572,13 +721,20 @@ void main() {
       rememberLogin: false,
     );
 
+    final concurrentReversals = await Future.wait<bool>(<Future<bool>>[
+      _completes(store.inventory.reverseInventoryCount(
+        empty.id,
+        reason: 'supervisor confirmed original shelf quantity',
+      )),
+      _completes(store.inventory.reverseInventoryCount(
+        empty.id,
+        reason: 'second supervisor retry in parallel',
+      )),
+    ]);
+    expect(concurrentReversals, everyElement(isTrue));
     await store.inventory.reverseInventoryCount(
       empty.id,
-      reason: 'supervisor confirmed original shelf quantity',
-    );
-    await store.inventory.reverseInventoryCount(
-      empty.id,
-      reason: 'idempotent repeated reversal request',
+      reason: 'sequential idempotent replay',
     );
     expect(await _warehouseQuantity(store, 'w12-reverse-product', warehouse.id), 8);
     expect(
@@ -597,6 +753,19 @@ void main() {
       ),
       greaterThan(1),
     );
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      restarted.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == empty.id)
+          .status,
+      'reversed',
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   test('AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version',
@@ -611,6 +780,7 @@ void main() {
     // AUD-T01C-W12-INV020-FAILURE_ATOMICITY
     // AUD-T01C-W12-INV020-REVERSAL
     // AUD-T01C-W12-INV020-SYNC
+    // AUD-T01C-W12-INV018-REVERSAL
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-edit-product', code: 'W12-EP', stock: 0, cost: 4),
@@ -744,6 +914,7 @@ void main() {
       () async {
     // AUD-T01C-W12-INV020-CONCURRENCY
     // AUD-T01C-W12-INV020-RESTART
+    // AUD-T01C-W12-INV018-RESTART
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-race-product', code: 'W12-RP2', stock: 0),
@@ -810,6 +981,191 @@ void main() {
         .singleWhere((item) => item.id == order.id);
     expect(afterRestart.version, order.version + 1);
     expect(afterRestart.items.single.baseQuantity, anyOf(4, 6));
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
+  });
+
+  test('AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart',
+      () async {
+    // AUD-T01C-W12-INV017-PERMISSIONS
+    // AUD-T01C-W12-INV017-FAILURE_ATOMICITY
+    // AUD-T01C-W12-INV017-RETRY_IDEMPOTENCY
+    // AUD-T01C-W12-INV017-RESTART
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-cancel-product', code: 'W12-CC', stock: 0),
+    );
+    final session = await store.inventory.createInventoryCountSession();
+    await store.inventory.countInventoryLine(
+      sessionId: session.id,
+      productId: 'w12-cancel-product',
+      countedQty: 4,
+    );
+    await _denyInventoryOperations(store);
+    await expectLater(
+      store.inventory.cancelInventoryCount(session.id),
+      throwsStateError,
+    );
+    expect(
+      (await BusinessSqliteStore.readInventoryCounts(
+        SqliteMigrationManager.database!,
+      )).singleWhere((item) => item.id == session.id).status,
+      'open',
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-cancel-manager',
+        fullName: 'W12 Cancel Manager',
+        username: 'w12-cancel-manager',
+        passwordHash: '',
+        roleId: 'w12-cancel-manager',
+      ),
+      currentRole: 'W12 Cancel Manager',
+      permissions: <String>{AppPermission.inventoryCountsManage},
+      rememberLogin: false,
+    );
+    await store.inventory.cancelInventoryCount(session.id);
+    await store.inventory.cancelInventoryCount(session.id);
+    final cancelled = (await BusinessSqliteStore.readInventoryCounts(
+      SqliteMigrationManager.database!,
+    )).singleWhere((item) => item.id == session.id);
+    expect(cancelled.status, 'cancelled');
+    expect(cancelled.lines.singleWhere((line) => line.productId == 'w12-cancel-product').countedQty, 4);
+    expect(await _countRows(
+      'stock_movements',
+      "reference_id = ? AND movement_type = 'count_adjustment' AND deleted_at = ''",
+      <Variable<Object>>[Variable<String>(session.id)],
+    ), 0);
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      restarted.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id)
+          .status,
+      'cancelled',
+    );
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
+  });
+
+  test('AUD-T01C-W12-017 concurrent transfer orders conserve both warehouse totals',
+      () async {
+    // AUD-T01C-W12-INV018-CONCURRENCY
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-order-race', code: 'W12-OR', stock: 0),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 concurrent order source',
+      code: 'W12-OS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 concurrent order destination',
+      code: 'W12-OD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-order-race',
+      warehouseId: source.id,
+      quantityDelta: 10,
+      reason: 'concurrent transfer fixture',
+    );
+    final orders = await Future.wait<WarehouseTransferOrder>(<Future<WarehouseTransferOrder>>[
+      store.inventory.createWarehouseTransferOrder(
+        fromWarehouseId: source.id,
+        toWarehouseId: destination.id,
+        items: const <WarehouseTransferOrderItem>[
+          WarehouseTransferOrderItem(productId: 'w12-order-race', productName: 'Order race', quantity: 2),
+        ],
+      ),
+      store.inventory.createWarehouseTransferOrder(
+        fromWarehouseId: source.id,
+        toWarehouseId: destination.id,
+        items: const <WarehouseTransferOrderItem>[
+          WarehouseTransferOrderItem(productId: 'w12-order-race', productName: 'Order race', quantity: 3),
+        ],
+      ),
+    ]);
+    expect(orders.map((order) => order.id).toSet().length, 2);
+    expect(await _warehouseQuantity(store, 'w12-order-race', source.id), 5);
+    expect(await _warehouseQuantity(store, 'w12-order-race', destination.id), 5);
+    expect(await store.inventory.totalStockFromSqlite('w12-order-race'), 10);
+  });
+
+  test('AUD-T01C-W12-018 concurrent individual transfers persist separate destinations',
+      () async {
+    // AUD-T01C-W12-INV019-CONCURRENCY
+    // AUD-T01C-W12-INV019-RESTART
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-stock-race', code: 'W12-SR', stock: 0),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 single transfer source',
+      code: 'W12-SS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final firstDestination = await store.inventory.createWarehouse(
+      name: 'W12 first destination',
+      code: 'W12-SD1',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final secondDestination = await store.inventory.createWarehouse(
+      name: 'W12 second destination',
+      code: 'W12-SD2',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-stock-race',
+      warehouseId: source.id,
+      quantityDelta: 10,
+      reason: 'concurrent individual transfer fixture',
+    );
+    await Future.wait<void>(<Future<void>>[
+      store.inventory.transferStock(
+        productId: 'w12-stock-race',
+        fromWarehouseId: source.id,
+        toWarehouseId: firstDestination.id,
+        quantity: 2,
+      ),
+      store.inventory.transferStock(
+        productId: 'w12-stock-race',
+        fromWarehouseId: source.id,
+        toWarehouseId: secondDestination.id,
+        quantity: 3,
+      ),
+    ]);
+    expect(await _warehouseQuantity(store, 'w12-stock-race', source.id), 5);
+    expect(await _warehouseQuantity(store, 'w12-stock-race', firstDestination.id), 2);
+    expect(await _warehouseQuantity(store, 'w12-stock-race', secondDestination.id), 3);
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(
+      await restarted.inventory.warehouseStockFromSqlite(
+        'w12-stock-race',
+        warehouseId: source.id,
+      ),
+      5,
+    );
+    expect(
+      await restarted.inventory.warehouseStockFromSqlite(
+        'w12-stock-race',
+        warehouseId: firstDestination.id,
+      ),
+      2,
+    );
+    expect(
+      await restarted.inventory.warehouseStockFromSqlite(
+        'w12-stock-race',
+        warehouseId: secondDestination.id,
+      ),
+      3,
+    );
     await restarted.runtime.prepareForShutdown();
     restarted.dispose();
   });
