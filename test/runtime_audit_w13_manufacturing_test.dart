@@ -1155,3 +1155,68 @@ void main() {
     expect(await store.inventory.stockForWarehouse(_rawId, raw.id), 9);
     expect(await store.inventory.stockForWarehouse(_outputId, finished.id), 1);
   });
+
+  // AUD-T01C-W13-MFG-009-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-009-CONCURRENCY
+  // AUD-T01C-W13-MFG-009-REVERSAL
+  test('concurrent completed-order edits commit once and stale retries cannot repost reversed movements',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 race raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 race output');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 20,
+      reason: 'Known inventory for edit race',
+    );
+    final bom = await _makeBom(store);
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    Future<ManufacturingOrder> edit(double quantity) =>
+        store.inventory.editCompletedManufacturingOrder(
+          orderId: completed.id,
+          expectedVersion: completed.version,
+          bomId: bom.id,
+          quantity: quantity,
+          rawMaterialsWarehouseId: raw.id,
+          rawMaterialsWarehouseName: raw.name,
+          finishedGoodsWarehouseId: finished.id,
+          finishedGoodsWarehouseName: finished.name,
+        );
+    await expectLater(
+      Future.wait(<Future<ManufacturingOrder>>[edit(2), edit(3)]),
+      throwsStateError,
+    );
+    final winner = store.inventory.manufacturingOrders
+        .singleWhere((order) => order.id == completed.id);
+    expect(winner.version, completed.version + 1);
+    expect(<double>{2, 3}, contains(winner.quantity));
+    final stockBeforeRetry = await store.inventory.stockForWarehouse(_rawId, raw.id);
+    final outputBeforeRetry =
+        await store.inventory.stockForWarehouse(_outputId, finished.id);
+    await expectLater(edit(4), throwsStateError);
+    expect(await store.inventory.stockForWarehouse(_rawId, raw.id), stockBeforeRetry);
+    expect(await store.inventory.stockForWarehouse(_outputId, finished.id), outputBeforeRetry);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        'reversal_of_movement_id <> ? AND reference_id = ? AND movement_type = ?',
+        <Variable<Object>>[
+          const Variable<String>(''),
+          Variable<String>(completed.id),
+          const Variable<String>('manufacturing_produce'),
+        ],
+      ),
+      greaterThanOrEqualTo(1),
+    );
+  });
