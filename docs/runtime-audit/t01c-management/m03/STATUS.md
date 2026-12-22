@@ -25,7 +25,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | W21 | 110 | Partial delivery accepted: 32 claims, 78 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
-| W24 | 108 | Partial delivery accepted: 27 claims, 81 remaining |
+| W24 | 108 | Partial delivery accepted: 41 claims, 67 remaining |
 
 Available delegation concurrency is three worker agents alongside the manager. The delegation interface does not expose a per-worker model selector, so GPT-6 Luna High availability/selection is unverified. No worker result is accepted yet. No tests, analyzer, build, app, or GitHub Actions have been run.
 
@@ -59,6 +59,7 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W21 added provider-setting and consent persistence through the real settings service and a temporary SQLite-backed SharedPreferences test adapter, closed/reopened storage, then read values through a fresh AppStore. Claims now 32/110; 78 remain. Test commit `e7641ed`; delivery commit `763a578`; merged at `e9f86c1`. Platform SharedPreferences implementation behavior remains outside these claims.
 - W21 also added same-store/different-user and different-store history isolation cases, plus a direct SQLite check that deletion leaves no turn rows. These strengthen already claimed permission and physical-write pairs; total remains 32/110. Test commit `9832651`; delivery commit `91c2ba3`; merged at `f72d8ea`.
 - W24 partial handoff accepted after reviewing isolated file-backed backup/restore/reset behavior, actual close/reopen durability, authorized and denied sensitive actions, and target-scoped sync queue recovery. Claims: 27/108; 81 remain. Test commit `13176b2`; delivery commit `d54acf0`; merged at `bc2af76` and pushed both branches.
+- W24 added concurrent backup merge, SQLite-triggered merge rollback, Direct Host peer-ack queue settlement, compaction-floor behavior and foreign store/branch/device identity preservation during selected restore. Claims now 41/108; 67 remain. Test commit `5d224b7`; delivery commit `ea73d49`; merged at `2d0de14`.
 - W24 is active.
 
-Accepted partial delivery total: 108 exact pairs across all eight workers. M03 still has 655 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 122 exact pairs across all eight workers. M03 still has 641 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
