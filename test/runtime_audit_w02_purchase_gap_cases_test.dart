@@ -93,6 +93,20 @@ void main() {
     expect(await _rowCount('journal_entries', '1 = 1', const []), 0);
   });
 
+  // AUD-T01C-W02-024.
+  test('created purchase draft has a durable purchase sync event', () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+    final events = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).get();
+
+    expect(events.map((event) => event.read<String>('operation')),
+        contains('create'));
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-003, AUD-T01C-W02-014, AUD-T01C-W02-017,
   // AUD-T01C-W02-018, and AUD-T01C-W02-021.
   test('purchase management permission is enforced before draft persistence',
@@ -447,6 +461,7 @@ void main() {
     );
   });
 
+  // AUD-T01C-W02-025.
   test('partial purchase return reduces available units and preserves source',
       () async {
     final store = await _readyStore();
@@ -494,6 +509,12 @@ void main() {
     final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
     expect(sourceOnDisk!.status, 'Received');
     expect(sourceOnDisk.items.single.quantity, 5);
+    final returnEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable<String>(returned.id)],
+    ).get();
+    expect(returnEvents.map((event) => event.read<String>('operation')),
+        contains('create_return'));
   });
 
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
