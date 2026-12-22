@@ -6,8 +6,10 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
+import 'package:ventio/features/purchases/purchases_page.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
@@ -113,6 +115,115 @@ void main() {
     expect(find.text('W02 fixture product'), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
+  // AUD-T01C-W02-034, AUD-T01C-W02-035, and AUD-T01C-W02-036.
+  testWidgets('purchase dialog adds edits and removes draft lines',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final pageContext = tester.element(find.byType(PurchasesPage));
+    final tr = AppLocalizations.of(pageContext);
+    await tester.tap(find.text(tr.text('new_purchase')).first);
+    await tester.pumpAndSettle();
+
+    final supplierField = find.byWidgetPredicate(
+      (widget) =>
+          widget is DropdownButtonFormField<String> &&
+          widget.decoration.labelText == tr.text('supplier'),
+    );
+    await tester.tap(supplierField.last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W02 supplier').last);
+    await tester.pumpAndSettle();
+
+    Future<void> addLine(String quantity, String cost) async {
+      await tester.tap(find.text(tr.text('search_product')).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('W02 fixture product').last);
+      await tester.pumpAndSettle();
+      final qty = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('quantity'),
+      ).last;
+      final unitCost = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('unit_cost'),
+      ).last;
+      await tester.enterText(qty, quantity);
+      await tester.enterText(unitCost, cost);
+      await tester.tap(find.text(tr.text('add_product_to_purchase')).last);
+      await tester.pumpAndSettle();
+    }
+
+    await addLine('2', '6');
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    await tester.tap(find.byTooltip(tr.text('edit')).last);
+    await tester.pumpAndSettle();
+    final editQty = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('quantity'),
+    ).last;
+    final editCost = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('unit_cost'),
+    ).last;
+    await tester.enterText(editQty, '3');
+    await tester.enterText(editCost, '7');
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+    expect(find.text('3'), findsOneWidget);
+    expect(find.textContaining('21'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsNothing);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+
+    await addLine('2', '6');
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+    final saved = store.commerce.purchases.single;
+    expect(saved.isDraft, isTrue);
+    expect(saved.items.single.quantity, 2);
+    expect(saved.items.single.unitCost, 6);
+    expect(saved.subtotal, 12);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    final persistedLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(saved.id)],
+    ).get();
+    expect(persistedLines, hasLength(1));
+    expect(persistedLines.single.read<double>('quantity'), 2);
+    expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
   // AUD-T01C-W02-001 and AUD-T01C-W02-002.
