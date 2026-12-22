@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f1f47190dd4f1e682f8790896a41b6443ec5e180",
+  "latestCommit": "444dcbfa278235a100c9da77ea41f7b2c8f89524",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1769,13 +1769,21 @@
       "fixtureSetup": "Fresh SQLite AppStore with one held cart; a BEFORE INSERT trigger injects a write failure during the actual delete callback and the page is remounted after dropping the trigger.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-002-0057-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0057 racing hold requests store one active cart'",
+      "assertionEvidence": "Two hold-cart dialogs are opened from overlapping callbacks for one active line; after both confirmations, serialized storage is expected to contain one held cart with one line, not a duplicate or empty cart.",
+      "independentExpectedBehavior": "Concurrent hold requests for the same one-line draft must not create duplicate held records or a zero-line hold.",
+      "fixtureSetup": "Fresh SQLite AppStore; one active Coffee line; the actual hold callback is invoked twice before either dialog completes, then both dialogs are confirmed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SAL-002",
-      "axis": "concurrency"
-    },
     {
       "functionId": "SAL-013",
       "axis": "calculation"
@@ -1812,8 +1820,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 108,
-  "remainingPairCount": 9,
+  "writtenPairCount": 109,
+  "remainingPairCount": 8,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
