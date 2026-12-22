@@ -737,6 +737,36 @@ void main() {
       expect(twice.read<int>('n'), 1);
     });
 
+    test('phase seven missing cash location blocks receipt migration atomically', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES ('w04-no-drawer-receipt','account_transaction',?,?,'','dev-1','synced','store-1','main',
+          1,'dev-1',1,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+          'RC-W04-NODRAWER',0,50,'USD','Cash','legacy cash receipt')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+      ]);
+      final report = await CashPhase7MigrationService(db).run();
+      expect(report.hasErrors, isTrue);
+      expect(report.issues.any((issue) => issue.type == 'missing_cash_location' ||
+        issue.type == 'missing_receipt_cash_ledger'), isTrue);
+      final run = await db.customSelect('SELECT status FROM cash_phase7_runs WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(report.runId)]).getSingle();
+      expect(run.read<String>('status'), 'blocked');
+      final vouchers = await db.customSelect("SELECT COUNT(*) AS n FROM receipt_vouchers WHERE id='legacy_receipt_w04-no-drawer-receipt'").getSingle();
+      final ledger = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_id='legacy_receipt_w04-no-drawer-receipt'").getSingle();
+      expect(vouchers.read<int>('n'), 0);
+      expect(ledger.read<int>('n'), 0);
+    });
+
     test('cash phase seven migration replays legacy cash once', () async {
       final db = await _db();
       addTearDown(() async {
