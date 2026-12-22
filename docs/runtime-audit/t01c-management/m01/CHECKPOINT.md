@@ -95,3 +95,4 @@
 - W04 Cash & cheques (125) launched in the next wave on its isolated branch/worktree with GPT-6 Luna High. W05–W08 remain queued and their branches/worktrees are provisioned.
 - W01 checkpoint `1bb04ce` (test `3b09aca`): 102/117, 15 remaining. Added repeated restore callback with one cart line, one consumed held row and unchanged stock.
 - W02 checkpoint `e1beade` (test `63afe7c`): 102/111, 9 remaining. Corrected duplicate case IDs and added direct view-only UI permission assertions for PUR015/016/017.
+- W03 semantic review has a remaining concern: ACC-006/ACC-020 retry claims currently double-dispatch the button callback and assert one confirmation dialog, but do not confirm/persist an operation then assert replay leaves one journal/period. Returned for removal or stronger real workflow retry evidence; W03 worker was notified.
