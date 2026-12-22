@@ -347,6 +347,67 @@ void main() {
       expect(requestCount, 0);
     });
 
+    test('concurrent approvals for distinct clients keep the persisted target coherent',
+        () async {
+      // AUD-T01C-W20-011: concurrent target ownership and event attribution.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final host = fixture.store;
+      const targets = <String>{'W20-CONCURRENT-A', 'W20-CONCURRENT-B'};
+
+      await Future.wait<void>(<Future<void>>[
+        host.sync.approveHostTransfer('W20-CONCURRENT-A'),
+        host.sync.approveHostTransfer('W20-CONCURRENT-B'),
+      ]);
+
+      final approvedTarget = LocalDatabaseService.getString(
+        'host_transfer_approved_device_v1',
+      );
+      final request = jsonDecode(
+        LocalDatabaseService.getString('host_transfer_request_v1')!,
+      ) as Map<String, dynamic>;
+      expect(targets, contains(approvedTarget));
+      expect(request['requestingDeviceId'], approvedTarget);
+      expect(request['status'], 'approved_pending_activation');
+      expect(host.runtime.identity.deviceRole, DeviceRole.host);
+      final approvals = host.sync.changes
+          .where((change) =>
+              change.entityType == 'host_transfer' &&
+              change.operation == 'approve')
+          .toList();
+      expect(
+        approvals.map((change) => change.entityId).toSet(),
+        containsAll(targets),
+      );
+      for (final approval in approvals) {
+        expect(approval.payload['approvedDeviceId'], approval.entityId);
+        expect(
+          approval.payload['approvedByHostDeviceId'],
+          host.sync.deviceId,
+        );
+      }
+
+      final reopened = await fixture.reopen();
+      final persistedTarget = LocalDatabaseService.getString(
+        'host_transfer_approved_device_v1',
+      );
+      final persistedRequest = jsonDecode(
+        LocalDatabaseService.getString('host_transfer_request_v1')!,
+      ) as Map<String, dynamic>;
+      expect(persistedTarget, approvedTarget);
+      expect(persistedRequest['requestingDeviceId'], persistedTarget);
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
+      expect(
+        reopened.sync.changes
+            .where((change) =>
+                change.entityType == 'host_transfer' &&
+                change.operation == 'approve')
+            .map((change) => change.entityId)
+            .toSet(),
+        containsAll(targets),
+      );
+    });
+
     test('client activates only an approved local transfer and persists Host role',
         () async {
       // AUD-T01C-W20-004 seeds the already-approved precondition locally; it
