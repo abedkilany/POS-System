@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0d26eb2f34ce578aa85e6d7621ef8e2fd1318a92",
+  "latestCommit": "fd871c1e48532d1da2cb397cbc545bddbf45e98c",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -517,7 +517,7 @@
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "test('AUD-T01C-W01-0003 posted sale edit applies only the explicit delta and rejects stale version'",
       "assertionEvidence": "The persisted edited Sale has total 20 from two units at $10, stock is 8 from 10 received minus 2 sold, and customer balance is 20.",
-      "independentExpectedBehavior": "Two units × $10 = $20; 10 initial units minus 2 sold = 8.",
+      "independentExpectedBehavior": "Two units \u00d7 $10 = $20; 10 initial units minus 2 sold = 8.",
       "fixtureSetup": "Fresh SQLite AppStore; coffee product with 10 received units at $4 cost/$10 sale price; empty permission set for restricted-session scenarios.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -684,8 +684,8 @@
       "caseId": "AUD-T01C-W01-SAL-001-0012-CONCURRENCY",
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "test('AUD-T01C-W01-0012 simultaneous sales preserve total stock and balanced journals'",
-      "assertionEvidence": "Concurrent sales both persist: 2 × 4 units leaves stock 2; each $40 sale has $56 balanced journal totals.",
-      "independentExpectedBehavior": "10 − 8 = 2 units; each 4 × $10 sale plus 4 × $4 cost balances at $56.",
+      "assertionEvidence": "Concurrent sales both persist: 2 \u00d7 4 units leaves stock 2; each $40 sale has $56 balanced journal totals.",
+      "independentExpectedBehavior": "10 \u2212 8 = 2 units; each 4 \u00d7 $10 sale plus 4 \u00d7 $4 cost balances at $56.",
       "fixtureSetup": "Fresh SQLite AppStore; coffee product with 10 received units at $4 cost/$10 sale price; empty permission set for restricted-session scenarios.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -721,7 +721,7 @@
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "testWidgets('AUD-T01C-W01-0008 held cart survives page restart and restores its item'",
       "assertionEvidence": "Restore produces one $10 line from the stored one-unit fixture cart.",
-      "independentExpectedBehavior": "One unit × $10 = $10.",
+      "independentExpectedBehavior": "One unit \u00d7 $10 = $10.",
       "fixtureSetup": "Fresh SQLite AppStore; coffee product with 10 received units at $4 cost/$10 sale price; empty permission set for restricted-session scenarios.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -1045,7 +1045,7 @@
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
       "assertionEvidence": "The expanded persisted invoice details show a $30 invoice and the $10 line amount.",
-      "independentExpectedBehavior": "Three units × $10 produce a $30 invoice.",
+      "independentExpectedBehavior": "Three units \u00d7 $10 produce a $30 invoice.",
       "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -1081,7 +1081,7 @@
       "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
       "testDeclaration": "testWidgets('AUD-T01C-W01-0025 invoice history displays persisted records while print remains denied'",
       "assertionEvidence": "The return credit-note details display the one-unit $10 return amount.",
-      "independentExpectedBehavior": "One returned unit × $10 produces a $10 credit note.",
+      "independentExpectedBehavior": "One returned unit \u00d7 $10 produces a $10 credit note.",
       "fixtureSetup": "Fresh SQLite AppStore; persisted $10 sale and one-unit return; a session with an empty permission set for action-gating claims.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
@@ -1265,6 +1265,150 @@
       "fixtureSetup": "Fresh SQLite AppStore; sale, return, receipt, or held cart is committed before SqliteMigrationManager shutdown and reopen.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-006-0036-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox'",
+      "assertionEvidence": "Cancellation creates a pending direct-sync outbox event with operation sale_cancel.",
+      "independentExpectedBehavior": "A committed cancellation emits a sale_cancel authoritative event and leaves it pending until transport acknowledgement.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-007-0036-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox'",
+      "assertionEvidence": "A partial sale return creates a pending direct-sync return event for that invoice.",
+      "independentExpectedBehavior": "A partial sale return creates a pending direct-sync return event for that invoice.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-008-0036-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox'",
+      "assertionEvidence": "Editing a sale return creates a pending direct-sync edit_return event.",
+      "independentExpectedBehavior": "Editing a sale return creates a pending direct-sync edit_return event.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-009-0036-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox'",
+      "assertionEvidence": "Settling a specific invoice creates a pending payment_cache_update event on its sale.",
+      "independentExpectedBehavior": "Settling a specific invoice creates a pending payment_cache_update event on its sale.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W01-SAL-010-0036-SYNC",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0036 sale lifecycle mutations remain in the direct-sync outbox'",
+      "assertionEvidence": "Cancelling a credit note creates a pending cancel_return event on its sale.",
+      "independentExpectedBehavior": "Cancelling a credit note creates a pending cancel_return event on its sale.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-012-0034-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0034 empty invoice history has no stale detail action'",
+      "assertionEvidence": "With zero persisted sales, invoice history shows the no_sales state and exposes no stale print/share detail actions.",
+      "independentExpectedBehavior": "With zero persisted sales, invoice history shows the no_sales state and exposes no stale print/share detail actions.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W01-SAL-014-0035-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0035 malformed quick-grid storage falls back without changing inventory'",
+      "assertionEvidence": "Malformed persisted quick-grid JSON falls back to the quick grid and leaves inventory quantity unchanged.",
+      "independentExpectedBehavior": "Malformed persisted quick-grid JSON falls back to the quick grid and leaves inventory quantity unchanged.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-SAL-014-0010-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line'",
+      "assertionEvidence": "Saving the same quick-grid layout again retains exactly one W01 Quick tile.",
+      "independentExpectedBehavior": "Saving the same quick-grid layout again retains exactly one W01 Quick tile.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-015-0021-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0021 hold, restore, and clear cart honor empty and restricted boundaries'",
+      "assertionEvidence": "A restricted role cannot add another product by tapping the Coffee product card; the cart quantity remains one.",
+      "independentExpectedBehavior": "A restricted role cannot add another product by tapping the Coffee product card; the cart quantity remains one.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-SAL-019-0033-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data'",
+      "assertionEvidence": "Sharing a sale invoice produces two valid PDF payloads with the invoice filename.",
+      "independentExpectedBehavior": "Sharing a sale invoice produces two valid PDF payloads with the invoice filename.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-019-0033-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data'",
+      "assertionEvidence": "Concurrent PDF share calls leave the physical sales and ledger snapshot unchanged.",
+      "independentExpectedBehavior": "Concurrent PDF share calls leave the physical sales and ledger snapshot unchanged.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-019",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W01-SAL-019-0033-CONCURRENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0033 invoice sharing sends the built PDF and changes no sale data'",
+      "assertionEvidence": "Two concurrent share calls each reach the platform channel with a complete PDF payload.",
+      "independentExpectedBehavior": "Two concurrent share calls each reach the platform channel with a complete PDF payload.",
+      "fixtureSetup": "Fresh isolated SQLite AppStore; user-facing widget actions or persisted domain workflows; no execution performed.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1297,30 +1441,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "SAL-006",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-007",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-008",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-009",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-010",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SAL-012",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "SAL-012",
       "axis": "permissions"
     },
@@ -1334,19 +1454,11 @@
     },
     {
       "functionId": "SAL-014",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-014",
       "axis": "permissions"
     },
     {
       "functionId": "SAL-014",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SAL-014",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SAL-014",
@@ -1359,10 +1471,6 @@
     {
       "functionId": "SAL-015",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SAL-015",
-      "axis": "permissions"
     },
     {
       "functionId": "SAL-015",
@@ -1419,10 +1527,6 @@
     {
       "functionId": "SAL-018",
       "axis": "restart"
-    },
-    {
-      "functionId": "SAL-019",
-      "axis": "normal"
     },
     {
       "functionId": "SAL-019",
@@ -1438,19 +1542,11 @@
     },
     {
       "functionId": "SAL-019",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SAL-019",
       "axis": "cross_module"
     },
     {
       "functionId": "SAL-019",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SAL-019",
-      "axis": "concurrency"
     },
     {
       "functionId": "SAL-019",
@@ -1476,8 +1572,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 66,
-  "remainingPairCount": 51,
+  "writtenPairCount": 78,
+  "remainingPairCount": 39,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
