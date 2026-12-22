@@ -2,7 +2,7 @@
   "workerId": "W17",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "16b8bb2754db7dc8a1b7a4e970822d1a63d56501",
+  "latestCommit": "09155929781b49c39edd3e4be7ae2b68547e227b",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-027",
@@ -429,6 +429,28 @@
       "independentExpectedBehavior": "A Client device cannot create a local backup artifact and must be denied before filesystem writes.",
       "fixtureSetup": "Fresh SQLite-backed Host fixture transitioned to a Client identity and a temporary filesystem directory.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP-CONCURRENT",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup rejects concurrent creation without a second artifact",
+      "assertionEvidence": "Starts one isolated manual backup, requires a concurrent second call to throw StateError, then verifies exactly one file exists in the isolated manual-backup directory.",
+      "independentExpectedBehavior": "Only one concurrent local backup creation may be active for this service; the rejected call creates no second artifact.",
+      "fixtureSetup": "Fresh SQLite-backed Host store and an isolated temporary filesystem directory.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W17-MANUAL-LOCAL-BACKUP-INVALID-KEY",
+      "testPath": "test/runtime_audit_w17_backup_behavior_test.dart",
+      "testDeclaration": "local backup with an invalid recovery key leaves no backup artifact",
+      "assertionEvidence": "With a short recovery key, requires manual backup to throw StateError, verifies the manual-backup directory contains no file, and verifies no successful-backup timestamp was stored.",
+      "independentExpectedBehavior": "Invalid encryption prerequisites must not produce a backup artifact or mark a backup as successful.",
+      "fixtureSetup": "Fresh SQLite-backed Host store with a deliberately invalid recovery key and isolated temporary filesystem directory.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -471,14 +493,6 @@
     {
       "functionId": "SYS-028",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-028",
