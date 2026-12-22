@@ -2,7 +2,7 @@
   "workerId": "W15",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "ddd3cf5",
+  "latestCommit": "9e438bb",
   "exactAssignedPairs": [
     {
       "functionId": "SET-009",
@@ -996,6 +996,28 @@
       "independentExpectedBehavior": "failed reset does not overwrite the custom keyboard mapping",
       "fixtureSetup": "SQLite-backed LocalDatabaseService; establish the prior preference, install BEFORE INSERT trigger on exact settings.key to raise ABORT, attempt write, drop trigger, then load the persisted setting",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-016",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W15-082",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-019 drawer link and unlink mutations enter the accounting sync delta",
+      "assertionEvidence": "the application-equivalent AccountingService mutation listener captures the linked cash_locations row in a cash_accounting_delta sync event",
+      "independentExpectedBehavior": "linking a drawer to device-sync-w15 is present in the outgoing cashLocations delta",
+      "fixtureSetup": "SQLite AppStore; attach AccountingService listener matching app_split_01 initState (notify store and call recordPhase8AccountingMutationForSync), then read emitted sync delta after each mutation",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-017",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W15-083",
+      "testPath": "test/runtime_audit_w15_device_policy_test.dart",
+      "testDeclaration": "AUD-T01C-W15-019 drawer link and unlink mutations enter the accounting sync delta",
+      "assertionEvidence": "the application-equivalent accounting mutation listener captures the cleared cash_locations row in a later cash_accounting_delta sync event",
+      "independentExpectedBehavior": "unlinking the device produces a delta row with empty device_id",
+      "fixtureSetup": "SQLite AppStore; attach AccountingService listener matching app_split_01 initState (notify store and call recordPhase8AccountingMutationForSync), then read emitted sync delta after each mutation",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1048,14 +1070,6 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "SET-016",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SET-017",
-      "axis": "sync"
-    },
-    {
       "functionId": "SET-018",
       "axis": "failure_atomicity"
     },
@@ -1088,10 +1102,6 @@
     {
       "functionId": "SET-010/SET-011/SET-013/SET-018/SET-019",
       "evidence": "Settings and shortcut preference tests currently read through new model/runtime loads over the same process storage; a fresh process/database startup boundary is not exposed by the SQLite-in-memory test fixture, so restart axes remain unclaimed."
-    },
-    {
-      "functionId": "SET-016/SET-017",
-      "evidence": "Link/unlink write-failure rollback is now injected and asserted. Sync remains pending: AccountingService only calls its mutation listener; the application root installs that listener to capture accounting deltas, so the owned worker test must exercise the production-equivalent listener wiring."
     },
     {
       "functionId": "SET-018",
