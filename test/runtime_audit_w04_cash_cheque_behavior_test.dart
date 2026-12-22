@@ -13,6 +13,7 @@ import 'package:ventio/core/services/cash_receipt_pdf_service.dart';
 import 'package:ventio/core/services/cash_shift_report_pdf_service.dart';
 import 'package:ventio/models/cash_ledger_transaction.dart';
 import 'package:ventio/models/store_profile.dart';
+import 'phase5_manufacturing_transfer_test.dart' as phase5Support;
 import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -176,6 +177,27 @@ void main() {
       expect(count.read<int>('n'), 0);
     });
 
+    test('concurrent cash deposit retries create one deposit', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final service = CashOperationService(db,
+        authorization: TestBusinessSessionContext());
+      final results = await Future.wait(<Future<CashOperationResult>>[
+        service.deposit(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+          counterpartAccountId: 'acc_owner_capital', amount: 9, idempotencyKey: 'w04-deposit-race'),
+        service.deposit(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+          counterpartAccountId: 'acc_owner_capital', amount: 9, idempotencyKey: 'w04-deposit-race'),
+      ]);
+      expect(results.first.id, results.last.id);
+      expect(await _balance(db), 109);
+      final count = await db.customSelect("SELECT COUNT(*) AS n FROM cash_operations WHERE idempotency_key='w04-deposit-race'").getSingle();
+      expect(count.read<int>('n'), 1);
+    });
+
     test('cash withdrawal replay with the same key removes cash once', () async {
       final db = await _db();
       addTearDown(() async {
@@ -208,14 +230,16 @@ void main() {
       await _seedDrawer(db, balance: 80);
       final service = CashOperationService(db,
         authorization: TestBusinessSessionContext());
-      final first = await service.expense(
-        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
-        counterpartAccountId: 'acc_general_expenses', amount: 5,
-        idempotencyKey: 'w04-expense-once');
-      final repeated = await service.expense(
-        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
-        counterpartAccountId: 'acc_general_expenses', amount: 5,
-        idempotencyKey: 'w04-expense-once');
+      final operations = await Future.wait(<Future<CashOperationResult>>[
+        service.expense(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+          counterpartAccountId: 'acc_general_expenses', amount: 5,
+          idempotencyKey: 'w04-expense-once'),
+        service.expense(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+          counterpartAccountId: 'acc_general_expenses', amount: 5,
+          idempotencyKey: 'w04-expense-once'),
+      ]);
+      final first = operations.first;
+      final repeated = operations.last;
       expect(repeated.id, first.id);
       expect(await _balance(db), 75);
       final count = await db.customSelect("SELECT COUNT(*) AS n FROM cash_operations WHERE idempotency_key='w04-expense-once'").getSingle();
@@ -620,6 +644,134 @@ void main() {
       expect(count.read<int>('n'), 1);
     });
 
+    test('cash/accounting mutations appear in the exported sync snapshot', () async {
+      final store = await phase5Support.readyPhase5SqliteStore();
+      addTearDown(phase5Support.shutdownPhase5SqliteStoreForTesting);
+      final db = SqliteMigrationManager.database!;
+      final identity = store.runtime.identity;
+      await AccountingService.createCashLocation(
+        name: 'W04 snapshot drawer', type: 'cash_drawer', code: 'W04-SNAPSHOT-DRAWER',
+        accountId: 'acc_cash', storeId: identity.storeId, branchId: identity.branchId,
+        deviceId: store.sync.deviceId);
+      await AccountingService.createCashLocation(
+        name: 'W04 snapshot vault', type: 'main_vault', code: 'W04-SNAPSHOT-VAULT',
+        accountId: 'acc_cash', storeId: identity.storeId, branchId: identity.branchId,
+        deviceId: store.sync.deviceId);
+      final drawerId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-SNAPSHOT-DRAWER'").getSingle()).read<String>('id');
+      final vaultId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-SNAPSHOT-VAULT'").getSingle()).read<String>('id');
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: vaultId, amount: 50, storeId: identity.storeId, branchId: identity.branchId);
+      await AccountingService.createPaymentAccount(
+        name: 'W04 snapshot card', type: 'card', accountId: 'acc_cash',
+        storeId: identity.storeId, branchId: identity.branchId);
+      await AccountingService.openCashDrawer(
+        authorization: store, drawerNo: 'W04-SNAPSHOT', openingBalance: 40,
+        cashLocationId: drawerId, storeId: identity.storeId, branchId: identity.branchId,
+        deviceId: store.sync.deviceId);
+      final shiftId = (await db.customSelect(
+        "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(drawerId)]).getSingle()).read<String>('id');
+      final service = CashOperationService(db, authorization: TestBusinessSessionContext());
+      final deposit = await service.deposit(cashLocationId: drawerId,
+        cashDrawerSessionId: shiftId, counterpartAccountId: 'acc_owner_capital', amount: 15,
+        idempotencyKey: 'w04-sync-deposit', storeId: identity.storeId, branchId: identity.branchId);
+      final withdrawal = await service.withdrawal(cashLocationId: drawerId,
+        cashDrawerSessionId: shiftId, counterpartAccountId: 'acc_owner_capital', amount: 5,
+        idempotencyKey: 'w04-sync-withdrawal', storeId: identity.storeId, branchId: identity.branchId);
+      final expense = await service.expense(cashLocationId: drawerId,
+        cashDrawerSessionId: shiftId, counterpartAccountId: 'acc_general_expenses', amount: 2,
+        idempotencyKey: 'w04-sync-expense', storeId: identity.storeId, branchId: identity.branchId);
+      final transferId = await AccountingService.createCashTransfer(
+        authorization: TestBusinessSessionContext(), fromLocationId: drawerId,
+        toLocationId: vaultId, amount: 10, fromSessionId: shiftId,
+        idempotencyKey: 'w04-sync-transfer', storeId: identity.storeId,
+        branchId: identity.branchId, deviceId: store.sync.deviceId);
+      await CashReversalService(db).reverseReference(
+        referenceType: 'cash_deposit', referenceId: deposit.id, reason: 'sync reversal');
+      final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      List<Map<String, dynamic>> collection(String key) =>
+          (payload[key] as List<dynamic>).cast<Map<String, dynamic>>();
+      expect(collection('cashLocations').any((row) => row['id'] == drawerId), isTrue);
+      expect(collection('cashLocations').any((row) => row['id'] == vaultId), isTrue);
+      expect(collection('cashDrawerSessions').any((row) => row['id'] == shiftId), isTrue);
+      expect(collection('paymentAccounts').any((row) => row['name'] == 'W04 snapshot card'), isTrue);
+      expect(collection('cashOperations').any((row) => row['id'] == deposit.id), isTrue);
+      expect(collection('cashOperations').any((row) => row['id'] == withdrawal.id), isTrue);
+      expect(collection('cashOperations').any((row) => row['id'] == expense.id), isTrue);
+      expect(collection('cashTransfers').any((row) => row['id'] == transferId), isTrue);
+      expect(collection('cashLedgerTransactions').any((row) => row['reference_id'] == deposit.id && row['reversal_of_id'] != ''), isTrue);
+      expect(collection('journalEntries').any((row) => row['reference_id'] == deposit.id), isTrue);
+    });
+
+    test('cash location creation with an invalid account leaves no partial row', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await expectLater(AccountingService.createCashLocation(
+        name: 'W04 bad linked drawer', type: 'cash_drawer', code: 'W04-BAD-LINK',
+        accountId: 'missing-account'), throwsStateError);
+      final rows = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_locations WHERE code='W04-BAD-LINK'").getSingle();
+      expect(rows.read<int>('n'), 0);
+    });
+
+    test('concurrent cash location retries with one code leave one location', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      Future<void> create() => AccountingService.createCashLocation(
+        name: 'W04 retry drawer', type: 'cash_drawer', code: 'W04-RETRY-DRAWER',
+        accountId: 'acc_cash');
+      await Future.wait(<Future<void>>[create(), create()]);
+      final count = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_locations WHERE code='W04-RETRY-DRAWER' AND deleted_at='' ").getSingle();
+      expect(count.read<int>('n'), 1);
+    });
+
+    test('cash location and opening metadata survive SQLite restart', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-location-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      await AccountingService.createCashLocation(
+        name: 'W04 durable drawer', type: 'cash_drawer', code: 'W04-DURABLE', accountId: 'acc_cash');
+      final locationId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-DURABLE'").getSingle()).read<String>('id');
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: locationId, amount: 90);
+      await AccountingService.createPaymentAccount(
+        name: 'W04 durable card', type: 'card', accountId: 'acc_cash');
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final location = await db.customSelect(
+        'SELECT name,current_balance FROM cash_locations WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle();
+      final payment = await db.customSelect(
+        "SELECT account_id FROM payment_accounts WHERE name='W04 durable card'").getSingle();
+      final journal = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type='opening_balance' AND reference_id=?",
+        variables: <Variable<Object>>[Variable<String>('opening-balance-$locationId')]).getSingle();
+      expect(location.read<String>('name'), 'W04 durable drawer');
+      expect(location.read<double>('current_balance'), 90);
+      expect(payment.read<String>('account_id'), 'acc_cash');
+      expect(journal.read<int>('n'), 1);
+    });
+
     test('cash location opening amount and payment account persist with linked accounts', () async {
       final db = await _db();
       addTearDown(() async {
@@ -1006,11 +1158,11 @@ void main() {
     });
 
     test('cash phase seven migration replays legacy cash once', () async {
-      final db = await _db();
-      addTearDown(() async {
-        await db.close();
-        SqliteMigrationManager.resetForTesting();
-      });
+      final directory = await Directory.systemTemp.createTemp('w04-migration-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
       await db.customInsert('''
         INSERT INTO cash_locations
           (id,code,name,type,account_id,is_default,is_active,current_balance,created_at,updated_at,store_id,branch_id,device_id)
@@ -1032,6 +1184,15 @@ void main() {
         CashPhase7MigrationService(db).run(),
       ]);
       final first = migrations.first;
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
       final second = await CashPhase7MigrationService(db).run();
       final voucherCount = await db.customSelect(
         "SELECT COUNT(*) AS n FROM receipt_vouchers WHERE id='legacy_receipt_w04-legacy-receipt'").getSingle();
