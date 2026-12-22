@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "385bc70a6925720e3153eb0d3a5ae829e2181d65",
+  "latestCommit": "2c58d997f58d63bb1f52745c6c9a453f2e330b6e",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -447,6 +447,83 @@
       "independentExpectedBehavior": "Both successful serialized writes must be reflected in durable state; neither increment may be lost.",
       "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase with two seeded records; an integer counter is added to a test-only table.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-INIT-CORRUPT-DB",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "Two concurrent initializer calls against a file containing non-SQLite bytes both fail with StateError; readiness remains false and no manager database is exposed.",
+      "independentExpectedBehavior": "An invalid SQLite file must not be treated as a successfully initialized application store.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-INIT-COALESCED-RETRY",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "After the corrupt file is removed, three concurrent initialize calls all complete and the temporary database has exactly one completed fresh-run record.",
+      "independentExpectedBehavior": "Concurrent startup callers must coalesce around one successful initialization.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-INIT-NO-PARTIAL-STATE",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "After failed initialization, manager database is null, SQLite-ready is false, and the corrupt file contents are unchanged before recovery.",
+      "independentExpectedBehavior": "A failed startup must leave no ready handle or partial write to the rejected database file.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-DRAIN",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "AppStore.runtime.prepareForShutdown completes, then the SQLite migration manager checkpoints and closes the isolated database.",
+      "independentExpectedBehavior": "The graceful shutdown path must complete its application write-drain boundary before database close.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-PERSIST",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "A key is written through LocalDatabaseService to the isolated file; after shutdown, useSqliteDatabaseForTesting reads the exact value from a new connection.",
+      "independentExpectedBehavior": "Committed local state must be readable from SQLite after graceful shutdown.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-REOPEN",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "The test closes the first DB connection, creates a new VentioDriftDatabase on the same temporary file, and verifies the saved key.",
+      "independentExpectedBehavior": "Committed local state must survive a clean close and reopen.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-APP-DB-BOUNDARY",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "AppStore runtime shutdown is invoked before SQLite shutdown; persisted data is then read through LocalDatabaseService after reopening.",
+      "independentExpectedBehavior": "The app runtime and database service shutdown boundary must preserve a committed application value across close.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -759,32 +836,8 @@
       "axis": "restart"
     },
     {
-      "functionId": "AUX-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-010",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-010",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "normal"
-    },
-    {
       "functionId": "AUX-058",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "cross_module"
     },
     {
       "functionId": "AUX-058",
@@ -797,14 +850,12 @@
     {
       "functionId": "AUX-058",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [
-    "SQL script failure rollback and parser edge cases are unverified until execution; no runtime defect is claimed."
+    "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
+    "Startup and graceful-shutdown tests use isolated test SQLite files, not production files; execution remains NOT_RUN.",
+    "SQL editor transaction failure and concurrency cases are authored but unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
