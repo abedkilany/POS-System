@@ -1,0 +1,217 @@
+import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/features/inventory/manufacturing_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _wrap(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: child,
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // AUD-T01C-W13-MFG-014-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-015-INVALID_BOUNDARY
+  testWidgets('recipe component add and remove persist aligned rows and retain one component',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await support.readyPhase5SqliteStore();
+    for (final product in <(String, String, String)>[
+      ('w13-ui-fg', 'W13-UI-FG', 'W13 UI finished'),
+      ('w13-ui-raw-a', 'W13-UI-RAW-A', 'W13 UI raw A'),
+      ('w13-ui-raw-b', 'W13-UI-RAW-B', 'W13 UI raw B'),
+    ]) {
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: product.$1,
+        code: product.$2,
+        name: product.$3,
+        stock: 0,
+        cost: 2,
+      ));
+    }
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ManufacturingPage)));
+    await tester.tap(find.text(tr.text('new_bom')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final deleteButtons = find.byIcon(Icons.delete_outline);
+    expect(deleteButtons, findsOneWidget);
+    final button = tester.widget<IconButton>(deleteButtons);
+    expect(button.onPressed, isNull);
+    await tester.tap(deleteButtons);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byType(IconButton), findsWidgets);
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
+
+    final productFields = find.byType(TextFormField);
+    await tester.tap(productFields.at(0));
+    await tester.enterText(productFields.at(0), 'W13 UI finished');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W13 UI finished').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final componentField = find.byType(TextFormField).at(1);
+    await tester.tap(componentField);
+    await tester.enterText(componentField, 'W13 UI raw A');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W13 UI raw A').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final quantityFields = find.byType(TextField);
+    await tester.enterText(quantityFields.last, '2');
+
+    await tester.tap(find.text(tr.text('add_component')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final updatedFields = find.byType(TextFormField);
+    final secondComponent = updatedFields.last;
+    await tester.tap(secondComponent);
+    await tester.enterText(secondComponent, 'W13 UI raw B');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W13 UI raw B').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final allQtyFields = find.byType(TextField);
+    await tester.enterText(allQtyFields.last, '5');
+
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(store.inventory.billsOfMaterials, hasLength(1));
+    final saved = store.inventory.billsOfMaterials.single;
+    expect(saved.outputProductId, 'w13-ui-fg');
+    expect(saved.components, hasLength(1));
+    expect(saved.components.single.productId, 'w13-ui-raw-a');
+    expect(saved.components.single.quantity, 2);
+  });
+
+  // AUD-T01C-W13-MFG-014-PERMISSIONS
+  // AUD-T01C-W13-MFG-015-PERMISSIONS
+  // AUD-T01C-W13-MFG-013-PERMISSIONS
+  testWidgets('users without manufacturing permission cannot enter component editing',
+      (tester) async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-ui-component-viewer',
+        fullName: 'W13 UI Viewer',
+        username: 'w13-ui-component-viewer',
+        passwordHash: '',
+        roleId: 'w13-ui-component-viewer',
+      ),
+      currentRole: 'w13-ui-component-viewer',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('No access to manufacturing tools'), findsOneWidget);
+    expect(store.inventory.billsOfMaterials, isEmpty);
+  });
+}
+
+  // AUD-T01C-W13-MFG-013-PHYSICAL_READS_WRITES
+  // AUD-T01C-W13-MFG-013-CROSS_MODULE
+  testWidgets('order details read persisted recipe and costs without changing stock postings',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-detail-raw',
+      code: 'W13-DETAIL-RAW',
+      name: 'W13 detail component',
+      stock: 0,
+      cost: 6,
+    ));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w13-detail-output',
+      code: 'W13-DETAIL-OUTPUT',
+      name: 'W13 detail output',
+      stock: 0,
+      cost: 0,
+    ));
+    final raw = await store.inventory.createWarehouse(name: 'W13 detail raw warehouse');
+    final finished = await store.inventory.createWarehouse(name: 'W13 detail finished warehouse');
+    await store.inventory.adjustStock(
+      productId: 'w13-detail-raw',
+      warehouseId: raw.id,
+      quantityDelta: 10,
+      reason: 'Known detail fixture stock',
+    );
+    final bom = await store.inventory.createBillOfMaterials(
+      name: 'W13 detail recipe',
+      outputProductId: 'w13-detail-output',
+      outputQuantity: 2,
+      components: const [
+        BillOfMaterialsLine(
+          productId: 'w13-detail-raw',
+          productName: '',
+          quantity: 3,
+          unitCost: 0,
+        ),
+      ],
+    );
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 2,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final order = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 2,
+    );
+    final db = SqliteMigrationManager.database!;
+    final movementCountBefore = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+      variables: [Variable<String>(order.id), const Variable<String>('')],
+    ).getSingle();
+    final rawBefore = await store.inventory.stockForWarehouse('w13-detail-raw', raw.id);
+    final outputBefore =
+        await store.inventory.stockForWarehouse('w13-detail-output', finished.id);
+
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Manufacturing orders'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(order.orderNo));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W13 detail recipe'), findsWidgets);
+    expect(find.text('W13 detail output'), findsWidgets);
+    expect(find.text('W13 detail raw warehouse'), findsWidgets);
+    expect(find.text('W13 detail finished warehouse'), findsWidgets);
+    expect(find.text('W13 detail component'), findsWidgets);
+    expect(find.textContaining('3.00'), findsOneWidget);
+    expect(await store.inventory.stockForWarehouse('w13-detail-raw', raw.id), rawBefore);
+    expect(await store.inventory.stockForWarehouse('w13-detail-output', finished.id), outputBefore);
+    final movementCountAfter = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+      variables: [Variable<String>(order.id), const Variable<String>('')],
+    ).getSingle();
+    expect(movementCountAfter.data['n'], movementCountBefore.data['n']);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  });
