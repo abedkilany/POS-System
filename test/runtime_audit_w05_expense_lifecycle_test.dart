@@ -33,7 +33,7 @@ void main() {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-draft-edit', title: 'Monthly rent', amount: 93.40));
       final saved = store.commerce.expenses.singleWhere((e) => e.id == 'w05-draft-edit');
       expect(saved.title, 'Monthly rent'); expect(saved.amount, 93.40);
-      expect(await _rows('expenses', "id='w05-draft-edit' AND expense_status='Draft'"), 1);
+      expect(await _rows('expenses', "id='w05-draft-edit' AND expense_status='Draft' AND amount=93.4"), 1);
       expect(await _rows('journal_entries', "reference_type='expense' AND reference_id='w05-draft-edit'"), 0);
     });
 
