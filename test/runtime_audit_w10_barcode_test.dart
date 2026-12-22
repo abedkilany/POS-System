@@ -488,6 +488,35 @@ void main() {
     expect(triple.length, greaterThan(single.length));
   });
 
+  // AUD-T01C-W10-BARCODE-028 checks barcode-label printing authorization.
+  testWidgets('barcode label printing is disabled without product view permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-label-no-view', code: 'W10-LABEL-NO-VIEW',
+      name: 'W10 Restricted Label', stock: 0, price: 5)
+      .copyWith(barcode: '5555555555550'));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(id: 'w10-label-reader',
+        fullName: 'W10 label reader', username: 'w10-label-reader',
+        passwordHash: '', roleId: 'w10-label-no-role'),
+      currentRole: 'w10-label-no-role', permissions: <String>{},
+      rememberLogin: false);
+    await tester.pumpWidget(_localized(BarcodeLabelsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(
+      tester.element(find.byType(BarcodeLabelsPage)));
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final printButton = tester.widget<FilledButton>(find.widgetWithText(
+      FilledButton, '${tr.text('print_barcodes')} (1)'));
+    expect(printButton.onPressed, isNull);
+  });
+
   // AUD-T01C-W10-BARCODE-026 covers trimmed output, empty-value filtering and one-shot handling.
   testWidgets('barcode scanner returns the first trimmed nonempty detection once',
       (tester) async {
