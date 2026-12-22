@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d0cf0ad0a4fb10b702338e205887bca1a2ce4cdb",
+  "latestCommit": "04e6bacb1736a15f5edff6db31e0ea9ceaea40fb",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -622,6 +622,17 @@
       "independentExpectedBehavior": "Repeated dashboard builds over the same store revision retain the same $20 sales/$12 profit summary and do not change the cached revision.",
       "fixtureSetup": "Phase 5 SQLite AppStore; $4 unit-cost product, received five units, two-unit $10 credit sale; dashboard cache read through LocalDatabaseService.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT020-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT020-RESTART startup cache reload restores persisted dashboard totals",
+      "assertionEvidence": "Builds the dashboard from the SQLite sale fixture, loads the serialized dashboard snapshot via a fresh loadCachedSummary call, and checks persisted revision, sales, profit and reference time.",
+      "independentExpectedBehavior": "The startup cache loader restores the same persisted $20/$12 dashboard totals and revision for the store/date.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with received five-unit purchase and two-unit $10 sale; cache persisted by DashboardSnapshotService and retrieved through loadCachedSummary.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -792,10 +803,6 @@
     {
       "functionId": "RPT-020",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "RPT-020",
-      "axis": "restart"
     },
     {
       "functionId": "RPT-021",
