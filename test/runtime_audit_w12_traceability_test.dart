@@ -430,8 +430,6 @@ void main() {
     expect(find.textContaining('Quantity: 4'), findsOneWidget);
   });
 
-}
-
   testWidgets('AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated',
       (tester) async {
     // AUD-T01C-W12-INV030-PERMISSIONS
@@ -449,6 +447,9 @@ void main() {
     // AUD-T01C-W12-INV032-PERMISSIONS
     // AUD-T01C-W12-INV032-CALCULATION
     // AUD-T01C-W12-INV032-REVERSAL
+    // AUD-T01C-W12-INV030-RESTART
+    // AUD-T01C-W12-INV031-RESTART
+    // AUD-T01C-W12-INV032-RESTART
     final store = await support.readyPhase5SqliteStore();
     final product = support.phase5Product(
       id: 'w12-draft-product',
@@ -525,6 +526,52 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), '2');
     await tester.pumpAndSettle();
     expect(find.textContaining('Total: 2'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    await restarted.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-transfer-restarted',
+        fullName: 'W12 Transfer Restarted',
+        username: 'w12-transfer-restarted',
+        passwordHash: '',
+        roleId: 'w12-transfer-restarted',
+      ),
+      currentRole: 'W12 Transfer Restarted',
+      permissions: <String>{AppPermission.inventoryWarehousesManage},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: WarehouseTransferPage(store: restarted)),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('(0)'), findsOneWidget);
+    expect(find.textContaining('Total: 0'), findsOneWidget);
+    expect(await _matchingRows(
+      'warehouse_transfer_orders',
+      "deleted_at = ''",
+      const <Variable<Object>>[],
+    ), 0);
+    expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
+
+    await tester.tap(find.text(product.name).first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(1), '2');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Total: 2'), findsOneWidget);
     await tester.enterText(find.byType(TextField).at(1), '6');
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FilledButton).first);
@@ -534,17 +581,18 @@ void main() {
       "deleted_at = ''",
       const <Variable<Object>>[],
     ), 0);
-    expect(await _warehouseQuantity(store, product.id, source.id), 5);
+    expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
 
     await tester.tap(find.byIcon(Icons.delete_outline).first);
     await tester.pumpAndSettle();
     expect(find.textContaining('(0)'), findsOneWidget);
     expect(find.textContaining('Total: 0'), findsOneWidget);
     expect(find.text(product.name), findsOneWidget);
-    expect(await _warehouseQuantity(store, product.id, source.id), 5);
+    expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
     expect(await _matchingRows(
       'warehouse_transfer_orders',
       "deleted_at = ''",
       const <Variable<Object>>[],
     ), 0);
   });
+}
