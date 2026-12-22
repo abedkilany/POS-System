@@ -33,6 +33,7 @@ void main() {
   });
 
   tearDown(() async {
+    AccountingService.setMutationListener(null);
     await support.shutdownPhase5SqliteStoreForTesting();
   });
 
@@ -502,5 +503,32 @@ void main() {
     await expectLater(SaleShortcutSettings.defaults().save(), throwsA(anything));
     await db.customStatement('DROP TRIGGER w15_fail_shortcut_reset');
     expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6');
+  });
+
+  test('AUD-T01C-W15-019 drawer link and unlink mutations enter the accounting sync delta',
+    // Pair case IDs: AUD-T01C-W15-082, AUD-T01C-W15-083
+    () async {
+    await store.sync.ensureLoaded();
+    Future<void> syncCapture = Future<void>.value();
+    AccountingService.setMutationListener(() {
+      store.notifyListeners();
+      syncCapture = store.sync.recordPhase8AccountingMutationForSync();
+    });
+    await AccountingService.createCashLocation(name: 'Sync drawer', type: 'cash_drawer', code: 'W15-SYNC-DRAWER');
+    await syncCapture;
+    final db = SqliteMigrationManager.database!;
+    final drawerId = (await db.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-SYNC-DRAWER'").getSingle()).data['id'].toString();
+
+    await AccountingService.linkCashDrawerToDevice(cashLocationId: drawerId, deviceId: 'device-sync-w15');
+    await syncCapture;
+    final linkedDelta = store.sync.changes.lastWhere((change) => change.entityType == 'cash_accounting_delta');
+    final linkedRows = (linkedDelta.payload['collections'] as Map)['cashLocations'] as List;
+    expect(linkedRows.any((row) => row['id'] == drawerId && row['device_id'] == 'device-sync-w15'), isTrue);
+
+    await AccountingService.unlinkCashDrawerFromDevice(deviceId: 'device-sync-w15');
+    await syncCapture;
+    final unlinkedDelta = store.sync.changes.lastWhere((change) => change.entityType == 'cash_accounting_delta');
+    final unlinkedRows = (unlinkedDelta.payload['collections'] as Map)['cashLocations'] as List;
+    expect(unlinkedRows.any((row) => row['id'] == drawerId && row['device_id'] == ''), isTrue);
   });
 }
