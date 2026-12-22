@@ -112,3 +112,4 @@
 - W01 checkpoint `1ecfbc2` (test `612decb`): 107/117, 10 remaining. Added held-cart restore persistence-failure injection; contract asserts the stored held cart survives remount and active cart remains empty. `NOT_RUN`.
 - W01 checkpoint `86cb842` (test `444dcbf`): 109/117, 8 remaining. Added two hold callbacks before either dialog completes, asserting one persisted held cart with one line; partial/unaccepted.
 - Earlier status note about W06 starting was inaccurate: the new-agent launch was blocked by the current concurrency cap. W06 branch/worktree remain provisioned but no tests have been written yet; I will correct this by starting its first batch directly in the next activity.
+- W01 checkpoint `ff740e4` (test `b4dc318`): 110/117, 7 remaining. Added SQLite-trigger failure during quick-grid save with prior persisted layout unchanged and stock preserved; `NOT_RUN`.
