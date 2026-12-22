@@ -97,3 +97,4 @@
 - W02 checkpoint `e1beade` (test `63afe7c`): 102/111, 9 remaining. Corrected duplicate case IDs and added direct view-only UI permission assertions for PUR015/016/017.
 - W03 semantic review has a remaining concern: ACC-006/ACC-020 retry claims currently double-dispatch the button callback and assert one confirmation dialog, but do not confirm/persist an operation then assert replay leaves one journal/period. Returned for removal or stronger real workflow retry evidence; W03 worker was notified.
 - W01 checkpoint `081d984` (test `76d7743`): 103/117, 14 remaining. Added two named hold/restore cycles with one line per restore and unchanged stock, mapped to SAL-002 retry/idempotency.
+- Current first-wave partial totals: W01 103/117 (14 remaining), W02 99/111 (12 remaining); W04 is active in its first trace-and-test batch. W03 remains 96/96 structurally but 2 retry/idempotency claims are pending manager acceptance.
