@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e9b2f3e7cc6106924d361eb0aeb895c21eca041d",
+  "latestCommit": "7fb5d6b78fa0a74574f0118c31e293e0b0168554",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1188,6 +1188,19 @@
       "independentExpectedBehavior": "foundation initialization migrates designated legacy default labels to canonical Arabic values",
       "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W03-ACC-020-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "failed period insert leaves no partial accounting-period row",
+      "assertionEvidence": "SQLite trigger aborts the accounting_periods INSERT; service call throws and the matching row count remains zero",
+      "independentExpectedBehavior": "a failed period INSERT leaves no partially stored accounting period",
+      "fixtureSetup": "Fresh NativeDatabase.memory with an intentional BEFORE INSERT RAISE(ABORT) trigger on one test-specific period name; query accounting_periods after the failure.",
+      "relatedRiskIds": [
+        "R19"
+      ]
     }
   ],
   "remainingPairs": [
@@ -1295,11 +1308,6 @@
       "functionId": "ACC-020",
       "axis": "retry_idempotency",
       "reason": "No repeated request/replay assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-020",
-      "axis": "failure_atomicity",
-      "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
     },
     {
       "functionId": "ACC-020",
