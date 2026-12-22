@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f87760b4b97d215c1840e63c0d56446a3a183c7b",
+  "latestCommit": "5ae7c0d9616cfe7fa44bf09d307685c2ef1c7ce5",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1795,6 +1795,17 @@
       "independentExpectedBehavior": "A barcode scanned in the scanner route is transferred into the product editor input.",
       "fixtureSetup": "ProductsPage Add Product dialog with a stubbed MobileScannerPlatform capture.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-BARCODE-028",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode label printing is disabled without product view permission",
+      "assertionEvidence": "After selecting a valid barcode target under an empty-permission session, the print-label action is expected to remain disabled.",
+      "independentExpectedBehavior": "Users without product view permission cannot print product barcode labels.",
+      "fixtureSetup": "BarcodeLabelsPage with a valid product barcode and no-permission AppUser session.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1809,10 +1820,6 @@
     {
       "functionId": "BAR-001",
       "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "permissions"
     },
     {
       "functionId": "BAR-002",
@@ -1899,6 +1906,11 @@
       "status": "UNVERIFIED",
       "functionId": "PRD-019",
       "description": "productCostSnapshotForProduct appears to resolve inventory quantity/cost without an explicit products-view permission guard; authored no-permission test expects denial and was not run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "BAR-002",
+      "description": "BarcodeLabelsPage print action appears gated only by selection count, without an explicit product-view permission check; authored no-permission test expects the action disabled and was not run."
     }
   ],
   "status": "PARTIAL",
