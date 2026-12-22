@@ -4,7 +4,10 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -218,6 +221,83 @@ void main() {
               change.operation == 'approve',
         ),
         isTrue,
+      );
+    });
+
+    test('Direct approval failure and retry do not mutate local transfer state',
+        () async {
+      // AUD-T01C-W20-007: fake control-plane failure boundary and local commit.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      final host = fixture.store;
+      const requestingDeviceId = 'W20-RETRY-CLIENT';
+      var callCount = 0;
+      final requestBodies = <Map<String, dynamic>>[];
+      final client = MockClient((request) async {
+        callCount += 1;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/sync/host-transfer/approve');
+        requestBodies.add(
+          jsonDecode(request.body) as Map<String, dynamic>,
+        );
+        return callCount == 1
+            ? http.Response('fixture unavailable', 503)
+            : http.Response('{"ok":true}', 200);
+      });
+      addTearDown(client.close);
+      final service = DirectControlPlaneService(host, client: client);
+      const settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'http://control-plane.test',
+      );
+
+      final failed =
+          await service.approveHostTransfer(settings, requestingDeviceId);
+      expect(failed.ok, isFalse);
+      expect(failed.message, contains('503'));
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      expect(
+        host.sync.pendingChanges.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
+      );
+
+      final retried =
+          await service.approveHostTransfer(settings, requestingDeviceId);
+      expect(retried.ok, isTrue);
+      expect(callCount, 2);
+      for (final body in requestBodies) {
+        expect(body['storeId'], 'ST-W20TEST');
+        expect(body['branchId'], 'BR-W20TEST');
+        expect(body['requestingDeviceId'], requestingDeviceId);
+        expect(body['approvedByHostDeviceId'], host.sync.deviceId);
+      }
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isNull,
+      );
+      expect(
+        host.sync.pendingChanges.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
+      );
+
+      await host.sync.approveHostTransfer(requestingDeviceId);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        requestingDeviceId,
+      );
+      expect(
+        host.sync.pendingChanges.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.entityId == requestingDeviceId,
+        ),
+        isNotEmpty,
       );
     });
 
