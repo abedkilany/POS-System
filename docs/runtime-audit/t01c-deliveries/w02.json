@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "404573aad5ae6290a6406fb9c517b55942214b00",
+  "latestCommit": "bad992e244da066fdc1861e00c2cc84adf5eec83",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1065,6 +1065,28 @@
       "independentExpectedBehavior": "Purchase viewing alone does not grant permission to duplicate a purchase into a new draft.",
       "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-061",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "replaying draft deletion preserves one durable delete event",
+      "assertionEvidence": "Two delete calls leave the draft soft-deleted, stock at zero, and exactly one purchase/delete sync event.",
+      "independentExpectedBehavior": "Repeating deletion of a deleted draft is a no-op and must not emit duplicate durable delete events.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a one-line unreceived draft; invoke public delete API twice and query persisted purchase, sync, and inventory state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-062",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "The edited draft has at least one durable purchase/update sync event after the successful update and rejected stale replay.",
+      "independentExpectedBehavior": "A committed draft edit is recorded for synchronization.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a one-line draft; apply one valid versioned edit, reject stale replay, then inspect sync events and durable purchase state.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1087,14 +1109,6 @@
     {
       "functionId": "PUR-002",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-002",
-      "axis": "sync"
-    },
-    {
-      "functionId": "PUR-003",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "PUR-003",
