@@ -26,6 +26,7 @@ import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
 import 'package:ventio/features/reports/reports_snapshot_service.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
+import 'support/test_business_session_context.dart';
 
 Future<VentioDriftDatabase> _openW07Database() async {
   final database = VentioDriftDatabase(NativeDatabase.memory());
@@ -1812,6 +1813,117 @@ void main() {
         'SELECT COUNT(*) AS n FROM fixed_asset_depreciation',
       ).getSingle();
       expect(rows.data['n'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-open-drawer-');
+      final file = File('${directory.path}/drawer.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      await AccountingService.createCashLocation(
+        name: 'W07 persistent drawer',
+        type: 'cash_drawer',
+        code: 'W07-RESTART-DRAWER',
+      );
+      final location = await database.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'W07-RESTART-DRAWER' AND deleted_at = ''",
+      ).getSingle();
+      const authorization = TestBusinessSessionContext();
+      await AccountingService.openCashDrawer(
+        authorization: authorization,
+        drawerNo: 'W07-RESTART-SHIFT',
+        openingBalance: 45,
+        cashLocationId: location.data['id'].toString(),
+        openedBy: 'w07-report-test',
+        deviceId: authorization.deviceId,
+      );
+      final firstReport = await AccountingService.listOpenCashDrawersReport();
+      expect(firstReport, hasLength(1));
+      await database.close();
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+
+      final restoredReport = await AccountingService.listOpenCashDrawersReport();
+      expect(restoredReport, hasLength(1));
+      expect(restoredReport.single.name, 'W07-RESTART-SHIFT');
+      expect(restoredReport.single.debit, 45);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT017-RESTART report summary survives SQLite process restart',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-op-report-');
+      final file = File('${directory.path}/operational.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      final reference = DateTime.utc(2026, 6, 30, 12);
+      final sale = Sale(
+        id: 'w07-operational-restart-sale',
+        invoiceNo: 'W07-OP-RESTART',
+        customerName: 'W07 persisted report customer',
+        date: reference,
+        status: 'Paid',
+        discount: 0,
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'w07-op-product',
+            productName: 'W07 operational item',
+            quantity: 2,
+            unitPrice: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      await BusinessSqliteStore.upsertEntityPayload(
+        database,
+        BusinessSqliteStore.salesKey,
+        sale.toJson(),
+      );
+      final first = await BusinessSqliteStore.buildReportsSummary(
+        database,
+        reference: reference,
+      );
+      expect(first['todaySales'], 20);
+      await database.close();
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      final restored = await BusinessSqliteStore.buildReportsSummary(
+        database,
+        reference: reference,
+      );
+      expect(restored['todaySales'], 20);
+      expect(restored['monthSales'], 20);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-AUX079-RETRY repeated dashboard requests return one cached result',
+    () async {
+      addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+      final fixture = await _w07StoreWithSale();
+      const dashboard = DashboardSnapshotService();
+      final first = await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      final second = await dashboard.buildState(fixture.store, now: fixture.sale.date);
+      expect(second.todaySalesTotal, first.todaySalesTotal);
+      expect(second.todayProfitTotal, first.todayProfitTotal);
+      final cached = await dashboard.loadCachedSummary(
+        storeId: fixture.store.runtime.identity.storeId,
+      );
+      expect(cached?.summary['todayInvoiceCount'], 1);
     },
   );
 }
