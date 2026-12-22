@@ -106,11 +106,15 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-001 covers invalid boundary rejection;
-  // AUD-T01C-W10-PRICE-077 covers failure atomicity.
+  // AUD-T01C-W10-PRICE-077 covers default-price failure atomicity;
+  // AUD-T01C-W10-PRICE-083 covers named wholesale-price failure atomicity.
   test('invalid price inputs leave both price and history unchanged', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-invalid-price', code: 'W10-INVALID', stock: 0, price: 20));
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-invalid-price', priceListId: 'wholesale', amount: 15,
+      currencyCode: 'USD');
     final price = store.catalog.defaultProductPriceFor('w10-invalid-price')!;
     final beforeHistory = await store.catalog.productPriceHistoryForProduct(
       'w10-invalid-price');
@@ -118,11 +122,16 @@ void main() {
       await expectLater(store.catalog.setDefaultProductBasePrice(
         productId: 'w10-invalid-price', unitId: 'base', amount: amount,
         currencyCode: 'USD'), throwsArgumentError);
+      await expectLater(store.catalog.setProductBasePriceForList(
+        productId: 'w10-invalid-price', priceListId: 'wholesale', amount: amount,
+        currencyCode: 'USD'), throwsArgumentError);
     }
     expect(store.catalog.defaultProductPriceFor('w10-invalid-price')!.id,
         price.id);
     expect(store.catalog.defaultProductPriceFor('w10-invalid-price')!.baseAmount,
         20);
+    expect(store.catalog.productPriceFor('w10-invalid-price', 'wholesale')!
+        .baseAmount, 15);
     expect((await store.catalog.productPriceHistoryForProduct(
       'w10-invalid-price')).length, beforeHistory.length);
   });
