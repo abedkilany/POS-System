@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2c47f4ed7567e701f433059efbcb18f44ae3cde2",
+  "latestCommit": "195767cdd2a57566765bab035b646b024f916a41",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -810,76 +810,181 @@
       "independentExpectedBehavior": "Concurrent reversal calls cannot double-restore raw or output quantities.",
       "fixtureSetup": "Completed order with two original movements.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-AUX-073-NORMAL",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Creates legacy active duplicates and proves the newest timestamp/tie-break ID remains after foundation initialization.",
+      "independentExpectedBehavior": "For one current product-cost snapshot, the newest active row is retained; ties resolve to the lexically greatest ID.",
+      "fixtureSetup": "Two active cost rows for one product, equal update times, costs 2 and 5.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-AUX-073-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Asserts two blank/whitespace product-ID snapshots remain outside active-row normalization.",
+      "independentExpectedBehavior": "Rows without a usable product ID are outside per-product deduplication.",
+      "fixtureSetup": "Two legacy rows with blank/whitespace product IDs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-AUX-073-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Queries active/deleted rows and sqlite_master index after normalization.",
+      "independentExpectedBehavior": "Initialization deletes only superseded active rows and creates its unique partial index.",
+      "fixtureSetup": "Legacy duplicate active rows, one tombstone, and two blank product-ID rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-AUX-073-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Reads normalized ProductCost snapshots through LocalDatabaseService repository API.",
+      "independentExpectedBehavior": "Repository consumers see the one retained current snapshot at average cost 5.",
+      "fixtureSetup": "Same SQLite-backed repository used by the initialized store.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-AUX-073-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Runs foundation initialization twice and verifies current active count stays one.",
+      "independentExpectedBehavior": "Repeating the same schema normalization does not delete further rows or duplicate indexes.",
+      "fixtureSetup": "Normalized current row and created partial unique index.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-AUX-073-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "normalization failure rolls back and overlapping foundation retries converge",
+      "assertionEvidence": "Runs two foundation initializations concurrently after injecting then removing a failure and checks one active row.",
+      "independentExpectedBehavior": "Overlapping startup normalization attempts converge to one active row.",
+      "fixtureSetup": "Two duplicate active snapshots; concurrent initializeFoundation calls after recovery.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-AUX-073-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "normalization failure rolls back and overlapping foundation retries converge",
+      "assertionEvidence": "Abort trigger during duplicate deletion leaves both source rows and no partial unique index.",
+      "independentExpectedBehavior": "A failed normalization transaction preserves every original cost row and index state.",
+      "fixtureSetup": "Two active duplicates; temporary BEFORE DELETE trigger raises ABORT.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-AUX-073-REVERSAL",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Asserts the deleted historical ProductCost row is retained while active duplicate is removed.",
+      "independentExpectedBehavior": "Normalization preserves historical tombstones needed for audit/reversal history.",
+      "fixtureSetup": "Two active rows plus one deleted historical row for same product.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-AUX-081-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Zero actual output is rejected while the zero-cost input batch remains cost zero.",
+      "independentExpectedBehavior": "Invalid completion input cannot trigger a cost repair or consume the batch.",
+      "fixtureSetup": "Open order with zero-cost 0.5-unit count batch; actual quantity 0.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-AUX-081-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Viewer completion is denied and the input batch remains at cost zero.",
+      "independentExpectedBehavior": "Unauthorized completion cannot start automatic cost repair.",
+      "fixtureSetup": "Open order and empty-permission user; zero-cost input batch.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-AUX-081-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Replays finish after concurrent successful completion and confirms revaluation count remains one.",
+      "independentExpectedBehavior": "Repeated completion does not repair or value the same zero-cost batch twice.",
+      "fixtureSetup": "One order whose zero-cost input was repaired in successful completion.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-AUX-081-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Runs same-order finish requests concurrently and asserts one repair/revaluation and one output quantity.",
+      "independentExpectedBehavior": "Concurrent completion requests must not double-consume or double-revalue the input.",
+      "fixtureSetup": "One order, one zero-cost input batch, two simultaneous finish requests.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-AUX-081-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Injected journal abort leaves batch unit cost zero and manufacturing order in_progress.",
+      "independentExpectedBehavior": "Failure in the owning transaction rolls back the repair and completion together.",
+      "fixtureSetup": "Temporary manufacturing journal trigger aborts completion transaction.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-AUX-081-REVERSAL",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "After reversal, raw batch balance returns to 0.5 and finished stock to zero; repaired cost remains 2.",
+      "independentExpectedBehavior": "Reversing production restores its consumed stock without erasing the corrected historical batch cost.",
+      "fixtureSetup": "Completed order after automatic repair of a zero-cost physical batch.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-AUX-081-SYNC",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Queries exactly one manufacturing order completion sync event.",
+      "independentExpectedBehavior": "Successful repaired completion is emitted once to durable sync history.",
+      "fixtureSetup": "One order completed after failed and successful retry.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "AUX-073",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-073",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-081",
       "axis": "restart"
     },
     {
       "functionId": "AUX-081",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-081",
-      "axis": "sync"
+      "axis": "restart"
     },
     {
       "functionId": "MFG-001",
