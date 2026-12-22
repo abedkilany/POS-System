@@ -2245,3 +2245,48 @@ void main() {
         '1');
     expect(await store.inventory.totalStockFromSqlite(_productId), 10);
   });
+
+  testWidgets('AUD-T01C-W01-0055 failed restore preserves held cart record',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 failed restore');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    const key = 'sale_held_carts_v1';
+    final heldBefore = await LocalDatabaseService.getString(key);
+    expect(heldBefore, isNotNull);
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TRIGGER w01_fail_held_restore
+      BEFORE INSERT ON local_key_values
+      WHEN NEW.key = 'sale_held_carts_v1'
+      BEGIN SELECT RAISE(ABORT, 'injected held-cart restore failure'); END;
+    ''');
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W01 failed restore'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final restoreError = tester.takeException();
+    await db.customStatement('DROP TRIGGER w01_fail_held_restore');
+    expect(restoreError, isNotNull);
+    expect(await LocalDatabaseService.getString(key), heldBefore);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
+    expect(find.text('W01 failed restore'), findsNothing);
+    expect(find.textContaining('items: 0'), findsOneWidget);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+  });
