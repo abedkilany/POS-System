@@ -479,6 +479,81 @@ void main() {
       );
     });
 
+    test('AUD-T01C-W16 security records rehydrate after a new AppStore initialize', () async {
+      // AUD-T01C-W16-SEC-004-RESTART: newly created staff account rehydrates.
+      // AUD-T01C-W16-SEC-005-RESTART: edited user fields rehydrate from SQLite.
+      // AUD-T01C-W16-SEC-006-RESTART: deleted user stays absent after rehydration.
+      // AUD-T01C-W16-SEC-007-RESTART: created role survives new AppStore initialization.
+      // AUD-T01C-W16-SEC-008-RESTART: edited role values survive rehydration.
+      // AUD-T01C-W16-SEC-009-RESTART: deleted unassigned role stays absent.
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.addOrUpdateRole(const UserRole(
+        id: 'w16-restart-role',
+        name: 'Before Restart',
+        permissions: {AppPermission.salesView},
+      ));
+      await _authorize(store, SensitiveAction.usersManage);
+      const keptUser = AppUser(
+        id: 'w16-restart-kept-user',
+        fullName: 'Before Restart',
+        username: 'w16_restart_kept',
+        passwordHash: '',
+        roleId: 'w16-restart-role',
+      );
+      await store.security.addOrUpdateUser(keptUser, password: 'RestartPass123');
+      await store.security.addOrUpdateUser(keptUser.copyWith(fullName: 'After Restart'));
+      const deletedUser = AppUser(
+        id: 'w16-restart-deleted-user',
+        fullName: 'Delete Before Restart',
+        username: 'w16_restart_deleted',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      await store.security.addOrUpdateUser(deletedUser, password: 'RestartPass123');
+      await _authorize(store, SensitiveAction.usersManage);
+      await store.security.deleteUser(deletedUser.id);
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.addOrUpdateRole(
+        store.security.roleById('w16-restart-role')!
+            .copyWith(name: 'After Restart', permissions: {AppPermission.salesCreate}),
+      );
+      await store.security.addOrUpdateRole(const UserRole(
+        id: 'w16-restart-deleted-role',
+        name: 'Delete Before Restart',
+        permissions: {AppPermission.salesView},
+      ));
+      await _authorize(store, SensitiveAction.rolesManage);
+      await store.security.deleteRole('w16-restart-deleted-role');
+
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.security.users.singleWhere((item) => item.id == keptUser.id).fullName, 'After Restart');
+        expect(restarted.security.users.any((item) => item.id == deletedUser.id), isFalse);
+        expect(restarted.security.roleById('w16-restart-role')!.name, 'After Restart');
+        expect(restarted.security.roleById('w16-restart-role')!.permissions, {AppPermission.salesCreate});
+        expect(restarted.security.roleById('w16-restart-deleted-role'), isNull);
+        final durableSyncIds = await SqliteMigrationManager.database!.customSelect(
+          'SELECT entity_id FROM pending_sync_changes WHERE entity_id IN (?, ?, ?, ?)',
+          variables: <Variable<Object>>[
+            Variable<String>(keptUser.id),
+            Variable<String>(deletedUser.id),
+            Variable<String>('w16-restart-role'),
+            Variable<String>('w16-restart-deleted-role'),
+          ],
+        ).get();
+        expect(durableSyncIds.map((row) => row.data['entity_id']), containsAll([
+          keptUser.id,
+          deletedUser.id,
+          'w16-restart-role',
+          'w16-restart-deleted-role',
+        ]));
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
+    });
+
     test('AUD-T01C-W16-SEC-004 regular account cannot create users without permission', () async {
       await _authorize(store, SensitiveAction.rolesManage);
       await store.security.addOrUpdateRole(const UserRole(
