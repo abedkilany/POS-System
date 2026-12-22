@@ -1408,4 +1408,64 @@ void main() {
       expect(after.single.data['purchases_total'], before.single.data['purchases_total']);
     },
   );
+
+  test(
+    'AUD-T01C-W07-AUX083-RESTART rebuilt report totals survive SQLite reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-report-');
+      final file = File('${directory.path}/reports.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      final saleDate = DateTime.utc(2026, 6, 30, 12);
+      final sale = Sale(
+        id: 'w07-restart-sale',
+        invoiceNo: 'W07-RESTART-INV',
+        customerName: 'W07 restart customer',
+        date: saleDate,
+        status: 'Paid',
+        discount: 0,
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'w07-restart-product',
+            productName: 'W07 restart product',
+            quantity: 2,
+            unitPrice: 10,
+            unitCost: 4,
+          ),
+        ],
+      );
+      await BusinessSqliteStore.upsertEntityPayload(
+        database,
+        BusinessSqliteStore.salesKey,
+        sale.toJson(),
+      );
+      await BusinessSqliteStore.refreshDailyMetrics(database);
+      final first = await BusinessSqliteStore.buildReportsSummary(
+        database,
+        reference: saleDate,
+      );
+      expect(first['todaySales'], 20);
+      await database.close();
+
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      final restored = await BusinessSqliteStore.buildReportsSummary(
+        database,
+        reference: saleDate,
+      );
+      expect(restored['todaySales'], 20);
+      expect(restored['monthSales'], 20);
+      final metric = await database.customSelect(
+        'SELECT sales_total, sales_profit, sales_count FROM daily_metrics WHERE metric_date = ?',
+        variables: <Variable<Object>>[Variable<String>('2026-06-30')],
+      ).getSingle();
+      expect(metric.data['sales_total'], 20);
+      expect(metric.data['sales_profit'], 12);
+      expect(metric.data['sales_count'], 1);
+    },
+  );
 }
