@@ -93,3 +93,5 @@
 - W01 checkpoint `96477a1` (test `f28d7e4`): 101/117, 16 remaining. Added concurrent deletion of two held-cart rows and durable empty storage assertion.
 - W03 worker has completed its 96/96 assignment on `audit/t01c/m01/w03` through `393ee02` (test commit reference `162d85b`); delivery remains `NOT_RUN`. Manager acceptance remains pending full engineering review of assertions and potential defects.
 - W04 Cash & cheques (125) launched in the next wave on its isolated branch/worktree with GPT-6 Luna High. W05–W08 remain queued and their branches/worktrees are provisioned.
+- W01 checkpoint `1bb04ce` (test `3b09aca`): 102/117, 15 remaining. Added repeated restore callback with one cart line, one consumed held row and unchanged stock.
+- W02 checkpoint `e1beade` (test `63afe7c`): 102/111, 9 remaining. Corrected duplicate case IDs and added direct view-only UI permission assertions for PUR015/016/017.
