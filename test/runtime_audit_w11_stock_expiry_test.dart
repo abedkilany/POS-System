@@ -97,6 +97,9 @@ void main() {
     );
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-007-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-006-RESTART
+// Assigned case IDs: AUD-T01C-W11-INV-007-RESTART
   test('AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -232,6 +235,16 @@ void main() {
     );
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-008-INVALID_BOUNDARY
+// Assigned case IDs: AUD-T01C-W11-INV-008-PERMISSIONS
+// Assigned case IDs: AUD-T01C-W11-INV-008-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-008-SYNC
+// Assigned case IDs: AUD-T01C-W11-INV-010-RETRY_IDEMPOTENCY
+// Assigned case IDs: AUD-T01C-W11-INV-010-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-010-CALCULATION
+// Assigned case IDs: AUD-T01C-W11-INV-008-CROSS_MODULE
+// Assigned case IDs: AUD-T01C-W11-INV-008-RESTART
+// Assigned case IDs: AUD-T01C-W11-INV-010-RESTART
   test('AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -397,6 +410,10 @@ void main() {
     expect(restartedBatchState.$2, 'active');
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-001-CONCURRENCY
+// Assigned case IDs: AUD-T01C-W11-INV-001-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-001-SYNC
+// Assigned case IDs: AUD-T01C-W11-INV-001-RESTART
   test('AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -437,6 +454,7 @@ void main() {
     });
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-004-RESTART
   test('AUD-T01C-W11-INV004-RESTART: manual stock correction survives SQLite reopen',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -482,6 +500,11 @@ void main() {
     expect(reopenedState.$3, warehouse.id);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-002-NORMAL
+// Assigned case IDs: AUD-T01C-W11-INV-002-PHYSICAL_READS_WRITES
+// Assigned case IDs: AUD-T01C-W11-INV-002-CROSS_MODULE
+// Assigned case IDs: AUD-T01C-W11-INV-002-RETRY_IDEMPOTENCY
+// Assigned case IDs: AUD-T01C-W11-INV-002-RESTART
   test('AUD-T01C-W11-INV002-SALE-WAREHOUSE: configured warehouse drives sale stock',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -543,6 +566,8 @@ void main() {
     expect(persistedWarehouse, warehouse.id);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-002-PERMISSIONS
+// Assigned case IDs: AUD-T01C-W11-INV-002-FAILURE_ATOMICITY
   test('AUD-T01C-W11-INV002-PERMISSION: sale warehouse setting requires settings access',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -566,6 +591,8 @@ void main() {
     expect(store.inventory.saleWarehouseId, before);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-003-CONCURRENCY
+// Assigned case IDs: AUD-T01C-W11-INV-003-RESTART
   test('AUD-T01C-W11-INV003-COSTING: concurrent costing transitions retain one head',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -598,6 +625,7 @@ void main() {
     expect(reopenedMethod, InventoryCostingMethod.fifo);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-003-PERMISSIONS
   test('AUD-T01C-W11-INV003-PERMISSION: costing transition rejects unprivileged user',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -626,6 +654,11 @@ void main() {
     expect(store.catalog.costingMethodHistory.length, historyBefore);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-005-PERMISSIONS
+// Assigned case IDs: AUD-T01C-W11-INV-005-RETRY_IDEMPOTENCY
+// Assigned case IDs: AUD-T01C-W11-INV-005-CONCURRENCY
+// Assigned case IDs: AUD-T01C-W11-INV-005-SYNC
+// Assigned case IDs: AUD-T01C-W11-INV-005-RESTART
   test('AUD-T01C-W11-INV005-EDIT: permission and version race protect adjustment',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -749,6 +782,11 @@ void main() {
     expect(afterRestart.$2, 2);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-009-PERMISSIONS
+// Assigned case IDs: AUD-T01C-W11-INV-009-CONCURRENCY
+// Assigned case IDs: AUD-T01C-W11-INV-009-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-009-SYNC
+// Assigned case IDs: AUD-T01C-W11-INV-009-RESTART
   test('AUD-T01C-W11-INV009-ADJUST-RACE: batch stock cannot be overdrawn concurrently',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -864,6 +902,12 @@ void main() {
     expect(reopenedStock, 1);
   });
 
+// Assigned case IDs: AUD-T01C-W11-AUX-015-NORMAL
+// Assigned case IDs: AUD-T01C-W11-AUX-015-CALCULATION
+// Assigned case IDs: AUD-T01C-W11-AUX-015-PHYSICAL_READS_WRITES
+// Assigned case IDs: AUD-T01C-W11-AUX-015-CROSS_MODULE
+// Assigned case IDs: AUD-T01C-W11-AUX-015-RETRY_IDEMPOTENCY
+// Assigned case IDs: AUD-T01C-W11-AUX-015-RESTART
   test('AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -949,6 +993,14 @@ void main() {
     expect(persistedAfterRestart.$2, 4);
   });
 
+// Assigned case IDs: AUD-T01C-W11-INV-011-INVALID_BOUNDARY
+// Assigned case IDs: AUD-T01C-W11-INV-011-PERMISSIONS
+// Assigned case IDs: AUD-T01C-W11-INV-011-PHYSICAL_READS_WRITES
+// Assigned case IDs: AUD-T01C-W11-INV-011-RETRY_IDEMPOTENCY
+// Assigned case IDs: AUD-T01C-W11-INV-011-CONCURRENCY
+// Assigned case IDs: AUD-T01C-W11-INV-011-FAILURE_ATOMICITY
+// Assigned case IDs: AUD-T01C-W11-INV-011-SYNC
+// Assigned case IDs: AUD-T01C-W11-INV-011-RESTART
   test('AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent',
       () async {
     final store = await support.readyPhase5SqliteStore();
