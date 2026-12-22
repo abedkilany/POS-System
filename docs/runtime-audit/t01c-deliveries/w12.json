@@ -1804,7 +1804,43 @@
       "axis": "invalid_boundary"
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    {
+      "functionId": "AUX-064",
+      "axis": "sync",
+      "status": "REMAINING_CONTRACT_UNSPECIFIED",
+      "blocker": "Startup invokes the migration and reconciliation, but the migration posting path exposes no sync event or queue call. The indexed obligation requires a sync boundary, yet it does not specify the expected remote payload/event or whether accounting audit rows are the sync source. A behavioral assertion would otherwise invent the contract.",
+      "evidence": [
+        "lib/data/app_store_startup_migrations.dart:111-120",
+        "lib/core/services/accounting_service_inventory_setup.dart:196-207",
+        "lib/core/services/accounting_service_inventory_setup.dart:333-361",
+        "lib/core/services/accounting_service_voucher_posting.dart:447-459",
+        "lib/core/services/accounting_service_accounting_helpers.dart:149-183"
+      ]
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal",
+      "status": "REMAINING_NO_REVERSAL_ENTRY_POINT",
+      "blocker": "The backfill is a one-time startup conversion. Its repository exposes no reverse or compensation operation, and the adjustment table stores the applied delta without a reversal link/status. No owner-specified expected inverse operation or restoration policy exists in the reachable contract.",
+      "evidence": [
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-197",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:285-333",
+        "lib/core/storage/sqlite/ventio_drift_database_methods_03.dart:328-342",
+        "lib/core/services/local_database_service_impl_01.dart:205-214"
+      ]
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary",
+      "status": "REMAINING_NO_REACHABLE_INVALID_INPUT",
+      "blocker": "Removal is private UI state mutation invoked only for a currently rendered cart row. The user-facing flow cannot supply an index; no public API or documented behavior specifies how a stale/out-of-range index should be rejected or handled. Existing behavioral coverage verifies valid removal and restart reset only.",
+      "evidence": [
+        "lib/features/inventory/warehouse_transfer_page.dart:144-148",
+        "lib/features/inventory/warehouse_transfer_page.dart:561-624"
+      ]
+    }
+  ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
 }
