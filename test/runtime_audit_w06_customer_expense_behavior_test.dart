@@ -305,4 +305,73 @@ void main() {
       expect(events, hasLength(1));
     },
   );
+
+  test(
+    'AUD-T01C-W06-CUS003-PERMISSIONS view-only role cannot delete customer',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-denied-delete', 'W06 Denied Delete'),
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w06-delete-reader',
+          fullName: 'W06 delete reader',
+          username: 'w06-delete-reader',
+          passwordHash: '',
+          roleId: 'w06-delete-reader-role',
+        ),
+        currentRole: 'W06 customer view only',
+        permissions: const <String>{AppPermission.customersView},
+        rememberLogin: false,
+      );
+
+      await expectLater(
+        store.commerce.deleteCustomer('w06-denied-delete'),
+        throwsStateError,
+      );
+      expect(await _customerRows("WHERE id = 'w06-denied-delete' AND deleted_at = ''"), 1);
+      final deleteEvents = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = 'w06-denied-delete' AND operation = 'delete'",
+      ).get();
+      expect(deleteEvents, isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS003-FAILURE_ATOMICITY aborted customer tombstone preserves live row and event history',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-delete-abort', 'W06 Delete Abort'),
+      );
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w06_abort_customer_delete
+        BEFORE UPDATE ON customers
+        WHEN NEW.id = 'w06-delete-abort' AND NEW.deleted_at <> OLD.deleted_at
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W06 customer delete failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.deleteCustomer('w06-delete-abort'),
+          throwsA(anything),
+        );
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w06_abort_customer_delete',
+        );
+      }
+      expect(await _customerRows("WHERE id = 'w06-delete-abort' AND deleted_at = ''"), 1);
+      expect(await _customerRows("WHERE id = 'w06-delete-abort' AND deleted_at <> ''"), 0);
+      expect(
+        store.commerce.customers.singleWhere((item) => item.id == 'w06-delete-abort').deletedAt,
+        isNull,
+      );
+      final deleteEvents = await database.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = 'w06-delete-abort' AND operation = 'delete'",
+      ).get();
+      expect(deleteEvents, isEmpty);
+    },
+  );
 }
