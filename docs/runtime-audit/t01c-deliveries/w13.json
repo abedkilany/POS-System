@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "087ea8e5067b3f4a6e910eedd07d1632a5a134e2",
+  "latestCommit": "6cdf8d476da5f4a19ff34afe404f527b530f6db7",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1052,6 +1052,39 @@
       "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
       "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-009-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-009-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-MFG-009-REVERSAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1126,18 +1159,6 @@
     {
       "functionId": "MFG-009",
       "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "reversal"
     },
     {
       "functionId": "MFG-009",
