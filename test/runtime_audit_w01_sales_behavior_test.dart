@@ -897,6 +897,10 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     var tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
     expect(find.widgetWithText(TextButton, tr.text('clear_cart')), findsNothing);
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text(tr.text('hold_cart')), findsNothing);
+    expect(find.textContaining('Restore ('), findsNothing);
 
     await tester.tap(find.text('Coffee').first);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
