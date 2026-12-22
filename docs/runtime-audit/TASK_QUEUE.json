@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
-  "currentPhase": "T01a",
+  "latestObservedRemoteHead": "e3d33ad",
+  "currentPhase": "T01b",
   "items": [
     {
       "id": "T01A-SEC",
@@ -363,32 +363,37 @@
       "id": "T01A-CLOSURE",
       "phase": "T01a",
       "scope": "independent full-count and evidence-link review",
-      "status": "PENDING_INDEPENDENT_SEMANTIC_AUDIT",
-      "note": "All 383 functions were source-reviewed; current evidence audit: 0 unsupported approved classifications, but 265 applicability cells remain pending and 298 unknown cells remain open under OD-001–OD-022."
+      "status": "CLOSED_STATIC",
+      "note": "Independent static closure audit: zero pending applicability, zero unresolved unknowns, zero unsupported/missing-evidence dispositions, zero dangling references, zero structural inconsistencies. Runtime correctness not assessed."
     },
     {
       "id": "T01B-LEGACY-600",
       "phase": "T01b",
       "scope": "review all 600 old declarations, content, mappings, and classification",
-      "status": "READY_AFTER_T01A_AUDIT"
+      "status": "IN_PROGRESS_CONTENT_REVIEW_COMPLETE_MAPPING_PENDING",
+      "reviewedCases": 600,
+      "unreviewedCases": 0,
+      "mappedCasesPendingSemanticReview": 347,
+      "unlinkedCasesPendingDisposition": 253
     },
     {
       "id": "T01B-AUTHORED-374",
       "phase": "T01b",
       "scope": "inventory and preserve authored runtime-audit scenarios; map them in coverage matrix",
-      "status": "READY_AFTER_T01A_AUDIT"
+      "status": "IN_PROGRESS_AFTER_LEGACY_MAPPING",
+      "scenarioCount": 374
     },
     {
       "id": "T01B-COVERAGE-GAPS",
       "phase": "T01b",
       "scope": "produce precise coverage matrix and T01c-ready gap list without implementing T01c",
-      "status": "READY_AFTER_T01A_AUDIT"
+      "status": "IN_PROGRESS_AFTER_LEGACY_MAPPING"
     },
     {
       "id": "T01-IND-CLOSURE",
       "phase": "T01a+T01b",
       "scope": "independent acceptance review",
-      "status": "BLOCKED_ON_T01B_COVERAGE_GAPS"
+      "status": "PENDING_T01B"
     }
   ],
   "excluded": [

@@ -304,3 +304,12 @@ Verified latest branch HEAD `969c9080d252172bc0dbacd44479ae4c641383b3`. Independ
 - Dispositioned all 298 previously OPEN unknown cells individually as scoped PARTIAL findings, preserving their source links; combined with 33 prior resolutions, OPEN is 0. No runtime result is claimed.
 - PRD-009 remains the original F-ID, scoped to the source-backed category/unit service/API route; brand UI absence is a gap. CSH-006 remains the original F-ID and is service/API callable, with no separate direct-expense menu entry in the inspected UI.
 - T01a independent semantic audit is still pending; T01b remains gated.
+
+
+## T01a static closure audit — 2026-01-08
+
+The independent static audit recomputed all 4,596 applicability cells from the canonical ledger: 3,428 REQUIRED, 1,168 N/A, 0 PENDING. It verified 331 resolved individual unknown cells, no missing reason/evidence, all function-to-case references present, and a successful structural validator run. T01a is `CLOSED_STATIC`; this is not a runtime correctness or test PASS claim.
+
+## T01b legacy content batch — 2026-01-08
+
+All 600 legacy declaration bodies were statically located and inventoried with exact source lines, assertion/verification snippets, classification, and content hashes in `LEGACY_CASE_REVIEW.json`. Initial types: 451 behavioral, 144 Source Contracts, 4 integration, 1 supporting. All remain `NOT_RUN`. Semantic review of 347 existing mappings and individual disposition of 253 unlinked cases remain open; risk/requirement mapping and review of the 374 authored scenarios remain in queue.

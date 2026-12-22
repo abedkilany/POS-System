@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkpoint": "T01A-OWNER-POLICY-APPLIED-PENDING-INDEPENDENT-AUDIT",
+  "checkpoint": "T01A-CLOSED-STATIC-T01B-LEGACY-REVIEW-IN-PROGRESS",
   "updatedAt": "2026-01-08",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
-  "workCommit": "267575cf2a4b3019fc75b581b9bfd659ca0cc5a8",
-  "phase": "T01a",
-  "nextTask": "Run independent T01a static semantic audit, then start T01b legacy content and mapping review.",
+  "latestObservedRemoteHead": "e3d33ad",
+  "workCommit": "e3d33ad",
+  "phase": "T01b",
+  "nextTask": "Complete semantic review of 347 existing function mappings; disposition and map 253 previously unlinked cases; map actual risks/requirements; review all 374 authored T01c scenarios and compile coverage gaps.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",
@@ -58,15 +58,17 @@
   "changedApplicationOrTests": false,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01A-OWNER-POLICY-APPLICATION",
-    "functionsTouched": 383,
-    "dispositionsCertified": 265,
-    "pendingApplicability": 0,
-    "note": "Owner policies applied; exact counts recomputed from canonical obligation rows. Independent semantic closure audit remains required."
+    "id": "T01B-LEGACY-CONTENT-INVENTORY",
+    "legacyCasesReviewed": 600,
+    "legacyCasesUnreviewed": 0,
+    "mappingCasesReviewed": 0,
+    "mappingCasesPending": 600,
+    "authoredAuditScenarios": 374,
+    "execution": "NOT_RUN",
+    "note": "All 600 definitions and bodies were statically inventoried with assertion evidence and source locations; semantic mapping review remains in progress."
   },
   "currentProgress": {
-    "functions": 383,
-    "applicabilitySlots": 4596,
+    "T01a": "CLOSED_STATIC",
     "applicability": {
       "REQUIRED": 3428,
       "N/A": 1168,
@@ -77,7 +79,13 @@
       "RESOLVED": 331
     },
     "ownerDecisionsOpen": 0,
-    "ownerDecisionsResolvedPolicy": 22,
-    "staticValidation": "STRUCTURAL_OK; semantic closure audit pending; execution not assessed"
+    "legacyCases": {
+      "contentReviewed": 600,
+      "unreviewed": 0,
+      "linkedForSemanticReview": 347,
+      "unlinkedForDisposition": 253,
+      "executionNotRun": 600
+    },
+    "authoredAuditScenarios": 374
   }
 }
