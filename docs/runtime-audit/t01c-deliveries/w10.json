@@ -1456,17 +1456,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "BAR-004",
-      "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-BARCODE-012",
-      "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
-      "assertionEvidence": "Decrementing a selected row from quantity one removes it from selection and reduces printable count to zero.",
-      "independentExpectedBehavior": "A label target with zero requested copies is not counted as a selected print row.",
-      "fixtureSetup": "SQLite product with a barcode, selected in BarcodeLabelsPage, then quantity field set to one and minus tapped.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "PRD-013",
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W10-PRICE-077",
@@ -1512,17 +1501,6 @@
     },
     {
       "functionId": "BAR-002",
-      "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-BARCODE-013",
-      "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode print settings reject a missing required date",
-      "assertionEvidence": "Confirming print settings with no valid production or expiry date displays the invalid-date message and keeps the settings dialog open.",
-      "independentExpectedBehavior": "Invalid required label dates block submission and leave the user in the settings dialog.",
-      "fixtureSetup": "BarcodeLabelsPage with one selected barcode target and empty date defaults.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "BAR-002",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W10-BARCODE-014",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
@@ -1552,6 +1530,17 @@
       "assertionEvidence": "A whitespace-only barcode makes no Clipboard.setData call and shows no copied-success message.",
       "independentExpectedBehavior": "A blank barcode is not copied or reported as a successful copy.",
       "fixtureSetup": "Editable product whose barcode contains only whitespace and mocked platform clipboard channel.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-012",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
+      "assertionEvidence": "Decrementing a selected row from quantity one removes it from selection and reduces printable count to zero.",
+      "independentExpectedBehavior": "A label target with zero requested copies is not counted as a selected print row.",
+      "fixtureSetup": "SQLite product with a barcode, selected in BarcodeLabelsPage, then quantity field set to one and minus tapped.",
       "relatedRiskIds": []
     }
   ],
@@ -1723,6 +1712,10 @@
     {
       "functionId": "PRD-025",
       "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "invalid_boundary"
     }
   ],
   "potentialDefects": [
