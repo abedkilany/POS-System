@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0f79f79da098bc1e860d5250b051e4bdea75b1cf",
+  "latestCommit": "4c243b97c189971d5f724a84ac9404a377d3f017",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -1095,6 +1095,83 @@
       "independentExpectedBehavior": "A user without accounting-view permission cannot access all-assets depreciation through the accounting UI.",
       "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT010-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT010-BOUNDARY cash movement report is empty without movements",
+      "assertionEvidence": "No posted cash/bank journal movements are seeded; the movement report returns no rows.",
+      "independentExpectedBehavior": "No cash/bank postings yield an empty movement report.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with standard accounts and no journal entries.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT011-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT011-BOUNDARY drawer variance report is empty without closed sessions",
+      "assertionEvidence": "With no cash-drawer sessions the variance report returns no rows.",
+      "independentExpectedBehavior": "No closed sessions means there is no drawer variance to display.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no cash drawer sessions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT012-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT012-BOUNDARY transfer audit report is empty without transfers",
+      "assertionEvidence": "With no cash transfers persisted, the transfer audit query returns no rows.",
+      "independentExpectedBehavior": "No transfer records produce an empty transfer audit.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no cash transfers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT015-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT015-BOUNDARY manufacturing waste report is empty without waste",
+      "assertionEvidence": "With no completed manufacturing or waste rows the waste report returns no rows.",
+      "independentExpectedBehavior": "No waste events produce no waste report entries.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no manufacturing waste events.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT022-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT022-BOUNDARY open drawer report is empty without open sessions",
+      "assertionEvidence": "With no cash drawer session rows the open-drawer report returns no rows.",
+      "independentExpectedBehavior": "An empty drawer-session set produces no open drawer result.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no open sessions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT023-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT023-BOUNDARY chart rejects an account with an empty code",
+      "assertionEvidence": "Attempts account creation with whitespace-only code, expects ArgumentError, and queries that no matching account was inserted.",
+      "independentExpectedBehavior": "A chart account requires a nonblank code and invalid input leaves no row.",
+      "fixtureSetup": "Fresh initialized SQLite DB; createAccount called with valid type/balance and whitespace code.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-RPT023-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT023-CROSS used chart account cannot be removed from its journal",
+      "assertionEvidence": "Persists balanced journal lines using a new expense account, attempts deletion, expects StateError, and checks deleted_at stays blank.",
+      "independentExpectedBehavior": "An account referenced by a posted journal cannot be removed from the chart.",
+      "fixtureSetup": "Fresh SQLite DB; new expense and revenue accounts with balanced posted journal referencing the expense account.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1123,24 +1200,8 @@
       "axis": "sync"
     },
     {
-      "functionId": "RPT-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-011",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-012",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "RPT-012",
       "axis": "restart"
-    },
-    {
-      "functionId": "RPT-015",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "RPT-017",
@@ -1176,19 +1237,7 @@
     },
     {
       "functionId": "RPT-022",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-022",
       "axis": "restart"
-    },
-    {
-      "functionId": "RPT-023",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-023",
-      "axis": "cross_module"
     },
     {
       "functionId": "AUX-079",
