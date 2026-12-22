@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "94106557028c11a4b4ee93c4a5e099238eb03d0f",
+  "latestCommit": "9df3e6ed3c0d50a2e73008d793da3b41fdacd777",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -418,8 +418,8 @@
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W03-ACC-004-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
-      "assertionEvidence": "delete after a posted line throws; row remains non-deleted and active",
+      "testDeclaration": "account activation persists and posted-history deletion is refused",
+      "assertionEvidence": "deleteAccount throws for an account with posted journal history; the account remains active and its SQL row remains undeleted",
       "independentExpectedBehavior": "account history prevents destructive deletion",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
       "relatedRiskIds": [
@@ -699,8 +699,8 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W03-ACC-004-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
-      "assertionEvidence": "delete throws and the active historical account remains stored",
+      "testDeclaration": "account activation persists and posted-history deletion is refused",
+      "assertionEvidence": "rejected deleteAccount leaves the historical account active and undeleted",
       "independentExpectedBehavior": "rejected deletion does not remove or deactivate the account",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
       "relatedRiskIds": [
