@@ -342,3 +342,8 @@ A follow-up audit found 148 authored scenarios whose own scopes explicitly descr
 ## Partial unknown disposition wording correction
 
 The 298 scoped partial unknown-cell dispositions were retained as resolved under the owner-approved evidence policy. Their explanatory text was normalized so it no longer says to leave the same cell open. Remaining unverified behavior stays listed as a T01c obligation. A validator guard now checks the disposition count, owner policy marker, and absence of contradictory wording. No runtime behavior is claimed.
+
+
+## Function-level applicability summary correction
+
+All 383 functions have the normal applicability axis marked REQUIRED in the canonical obligations ledger. The registry's function-level summary still showed the stale initial value PENDING, despite all 4,596 axis slots being adjudicated. It now records function applicability as REQUIRED and review status as ADJUDICATED. The static validator now checks this summary against the closed T01a state. No execution result is implied.
