@@ -1,0 +1,176 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/core/sync_unified/lan_sync_transport_adapter.dart';
+import 'package:ventio/core/sync_unified/sync_contracts.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
+
+class _LocalLanStartBoundary extends LanSyncService {
+  _LocalLanStartBoundary(super.store, {this.failStart = false});
+
+  final bool failStart;
+  final List<int> requestedPorts = <int>[];
+
+  @override
+  Future<void> startHost({int port = 8787}) async {
+    requestedPorts.add(port);
+    if (failStart) throw StateError('fixture start failure');
+  }
+}
+
+Future<({AppStore store, Directory directory, VentioDriftDatabase db})>
+    _storeWithRole(DeviceRole role) async {
+  final directory = await Directory.systemTemp.createTemp('audit-w19-pair-');
+  final db = VentioDriftDatabase(NativeDatabase(File(
+      '${directory.path}${Platform.pathSeparator}pairing.sqlite')));
+  await db.initializeFoundation();
+  await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+  final identity = AppIdentity.defaults(
+    deviceId: 'DV-W19-PAIR',
+    platform: AppPlatformType.web,
+  ).copyWith(
+    storeId: 'ST-W19-PAIR',
+    branchId: 'BR-W19-PAIR',
+    deviceId: role == DeviceRole.host ? 'DV-W19-HOST' : 'DV-W19-CLIENT',
+    deviceName: 'W19 isolated fixture',
+    deviceRole: role,
+    syncMode: SyncMode.lanOnly,
+    activeSyncTransport: 'lan',
+  );
+  await LocalDatabaseService.setString(
+      'app_identity_v1', jsonEncode(identity.toJson()));
+  await LocalDatabaseService.flushPendingWrites();
+  final store = AppStore();
+  await store.runtime.initialize();
+  return (store: store, directory: directory, db: db);
+}
+
+void _disposeFixture(AppStore store, Directory directory) {
+  addTearDown(() async {
+    store.dispose();
+    await LocalDatabaseService.flushPendingWrites();
+    await LocalDatabaseService.resetForTesting();
+    await directory.delete(recursive: true);
+  });
+}
+
+LanSyncSettings _hostSettings({
+  String secret = '',
+  DateTime? expiry,
+}) =>
+    LanSyncSettings(
+      host: '127.0.0.1',
+      port: 18787,
+      autoSyncEnabled: true,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      secret: secret,
+      pairingCodeExpiresAt: expiry,
+    );
+
+void main() {
+  tearDown(() async {
+    await LocalDatabaseService.flushPendingWrites();
+    LocalDatabaseService.clearInMemoryStoreForTesting();
+  });
+
+  test('LAN pairing code generation saves a local code and expiry', () async {
+    final fixture = await _storeWithRole(DeviceRole.host);
+    final store = fixture.store;
+    _disposeFixture(store, fixture.directory);
+    await _hostSettings().save();
+    final boundary = _LocalLanStartBoundary(store);
+    final adapter = LanSyncTransportAdapter(
+      service: boundary,
+      settings: _hostSettings(),
+    );
+    final before = DateTime.now();
+
+    final result = await adapter.createPairingCode(ttlMinutes: 8);
+
+    final after = DateTime.now();
+    final saved = LanSyncSettings.load();
+    final rows = await fixture.db.customSelect(
+      'SELECT value FROM local_key_values WHERE key = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(LanSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(result.ok, isTrue);
+    expect(
+        result.code, matches(RegExp(r'^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$')));
+    expect(result.contract?.code, result.code);
+    expect(result.contract?.transport, 'lan');
+    expect(result.contract?.storeId, 'ST-W19-PAIR');
+    expect(result.contract?.hostDeviceId, 'DV-W19-HOST');
+    expect(result.expiresAt, isNotNull);
+    expect(result.expiresAt!.isAfter(before), isTrue);
+    expect(result.expiresAt!.isBefore(after.add(const Duration(minutes: 9))),
+        isTrue);
+    expect(saved.secret, result.code);
+    expect(saved.pairingCodeExpiresAt, result.expiresAt);
+    expect(rows, hasLength(1));
+    final stored = jsonDecode(rows.single.read<String>('value'))
+        as Map<String, dynamic>;
+    expect(stored['secret'], result.code);
+    expect(
+        stored['pairingCodeExpiresAt'], result.expiresAt!.toIso8601String());
+    expect(boundary.requestedPorts, <int>[18787]);
+  });
+
+  test('LAN pairing code generation refuses a Client before host start',
+      () async {
+    final fixture = await _storeWithRole(DeviceRole.client);
+    final store = fixture.store;
+    _disposeFixture(store, fixture.directory);
+    await _hostSettings(secret: 'old-local-secret').save();
+    final boundary = _LocalLanStartBoundary(store);
+    final adapter = LanSyncTransportAdapter(
+      service: boundary,
+      settings: _hostSettings(),
+    );
+
+    final result = await adapter.createPairingCode();
+
+    expect(result.ok, isFalse);
+    expect(result.code, isEmpty);
+    expect(result.error.code, UnifiedSyncErrorCode.forbiddenRole);
+    expect(boundary.requestedPorts, isEmpty);
+    expect(LanSyncSettings.load().secret, 'old-local-secret');
+  });
+
+  test('failed local host-start boundary leaves saved pairing config intact',
+      () async {
+    final fixture = await _storeWithRole(DeviceRole.host);
+    final store = fixture.store;
+    _disposeFixture(store, fixture.directory);
+    final priorExpiry = DateTime.now().add(const Duration(minutes: 3));
+    await _hostSettings(
+      secret: 'prior-local-code',
+      expiry: priorExpiry,
+    ).save();
+    final boundary = _LocalLanStartBoundary(store, failStart: true);
+    final adapter = LanSyncTransportAdapter(
+      service: boundary,
+      settings: _hostSettings(),
+    );
+
+    final result = await adapter.createPairingCode();
+
+    final after = LanSyncSettings.load();
+    expect(result.ok, isFalse);
+    expect(result.code, isEmpty);
+    expect(result.message, contains('fixture start failure'));
+    expect(boundary.requestedPorts, <int>[18787]);
+    expect(after.secret, 'prior-local-code');
+    expect(after.pairingCodeExpiresAt, priorExpiry);
+  });
+}
