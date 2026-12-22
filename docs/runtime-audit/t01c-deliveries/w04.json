@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c10742ca7ac9be3179d2fb2964e4b29e3d973e24",
+  "latestCommit": "5627219e8984f3e7d0d300d37f9717137cd5445f",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -575,6 +575,17 @@
     },
     {
       "functionId": "ACC-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-010-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent payment account creation retries keep one account record",
+      "assertionEvidence": "Two simultaneous identical create calls are asserted to leave one payment-account row and one active default.",
+      "independentExpectedBehavior": "Concurrent duplicate account setup should leave one active default and no duplicate account record.",
+      "fixtureSetup": "Fresh SQLite; launch two identical createPaymentAccount requests together and query persisted payment_accounts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W04-ACC-010-CROSS_MODULE",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -582,6 +593,17 @@
       "assertionEvidence": "The payment account is stored with account_id acc_cash and requested default flag 1.",
       "independentExpectedBehavior": "Payment account setup should retain its linked accounting account identity.",
       "fixtureSetup": "Fresh SQLite foundation; create payment account linked to acc_cash and read it back from payment_accounts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-010-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The invalid linked account raises StateError and SQL finds zero matching payment-account rows.",
+      "independentExpectedBehavior": "Failed validation of a linked accounting account must not leave a partially created payment-account row.",
+      "fixtureSetup": "Fresh SQLite; call createPaymentAccount with nonexistent account ID, catch StateError and query the named row.",
       "relatedRiskIds": []
     },
     {
@@ -604,6 +626,17 @@
       "assertionEvidence": "A SQL read of the created payment account returns account_id acc_cash and default flag 1.",
       "independentExpectedBehavior": "Successful payment-account creation persists the account link and requested default selection.",
       "fixtureSetup": "Fresh in-memory SQLite; create one default payment account linked to acc_cash and read it back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-010-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent payment account creation retries keep one account record",
+      "assertionEvidence": "Two simultaneous identical requests are expected to leave one account row by name and one active default of type card.",
+      "independentExpectedBehavior": "A retried creation of one payment-account request should not create duplicates and should retain one default.",
+      "fixtureSetup": "Fresh SQLite; concurrently call createPaymentAccount twice with same name/type/account/default and query row and default counts.",
       "relatedRiskIds": []
     },
     {
@@ -684,6 +717,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "ACC-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-012-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cleared and bounced cheque states survive SQLite reopen",
+      "assertionEvidence": "After reopening, the settled cheque remains cleared.",
+      "independentExpectedBehavior": "A committed cheque settlement must survive database restart as cleared.",
+      "fixtureSetup": "Temporary file-backed SQLite; create one pending issued cheque and one pending received cheque, settle and bounce them, close/reopen and query both rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "ACC-013",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W04-ACC-013-CONCURRENCY",
@@ -703,6 +747,17 @@
       "assertionEvidence": "After bounceCheque, SQL reads bounced and the reason; a subsequent settle request preserves bounced status.",
       "independentExpectedBehavior": "A pending cheque can become bounced once with its reason; later settle requests leave it unchanged.",
       "fixtureSetup": "In-memory SQLite foundation; create received cheque, bounce it, attempt settle, and query persisted status/notes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-013-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cleared and bounced cheque states survive SQLite reopen",
+      "assertionEvidence": "After reopening, the bounced cheque remains bounced and retains its NSF reason.",
+      "independentExpectedBehavior": "A committed cheque bounce must survive database restart with its recorded reason.",
+      "fixtureSetup": "Temporary file-backed SQLite; create one pending issued cheque and one pending received cheque, settle and bounce them, close/reopen and query both rows.",
       "relatedRiskIds": []
     },
     {
@@ -1056,6 +1111,61 @@
       "independentExpectedBehavior": "A repeated concurrent request to reverse one cash reference should append a single opposite cash movement.",
       "fixtureSetup": "Fresh in-memory SQLite with open drawer; post one $6 deposit then concurrently call CashReversalService.reverseReference twice and query ledger rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-CSH-010-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "The report returns expected cash 60, counted cash 57 and difference -3.",
+      "independentExpectedBehavior": "With no movements after a $60 opening, counted-minus-expected is 57-60=-3.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-CSH-010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "The report result joins the cash location and returns its saved name alongside the session totals.",
+      "independentExpectedBehavior": "A shift report should identify the cash location associated with its session.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "A zero report limit is clamped to one and still returns the sole eligible closed shift.",
+      "independentExpectedBehavior": "A report page limit below one must not cause an unbounded or empty result when one closed shift exists.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-CSH-010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "Report data is read back from the persisted closed session row and includes its fields.",
+      "independentExpectedBehavior": "A closed shift report should return the stored close snapshot.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-011-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "shift report PDF summary and detail outputs follow requested mode",
+      "assertionEvidence": "A detailed shift report with an empty movement list still returns a valid PDF header.",
+      "independentExpectedBehavior": "A closed shift with no movements must still produce a printable report instead of throwing.",
+      "fixtureSetup": "Construct a closed shift report session with an empty CashLedgerTransaction list; invoke CashShiftReportPdfService.buildShiftPdf in detailed mode.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1153,27 +1263,7 @@
     },
     {
       "functionId": "CSH-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "CSH-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-010",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "CSH-010",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "CSH-010",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "CSH-011",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "CSH-011",
@@ -1253,18 +1343,6 @@
     },
     {
       "functionId": "ACC-010",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-010",
       "axis": "restart"
     },
     {
@@ -1301,10 +1379,6 @@
     },
     {
       "functionId": "ACC-012",
-      "axis": "restart"
-    },
-    {
-      "functionId": "ACC-012",
       "axis": "sync"
     },
     {
@@ -1318,10 +1392,6 @@
     {
       "functionId": "ACC-013",
       "axis": "reversal"
-    },
-    {
-      "functionId": "ACC-013",
-      "axis": "restart"
     },
     {
       "functionId": "ACC-013",
@@ -1364,7 +1434,8 @@
     "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
     "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
     "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
-    "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN."
+    "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN.",
+    "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
