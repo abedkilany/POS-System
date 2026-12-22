@@ -858,6 +858,13 @@ void main() {
 
     await tester.tap(find.text('Coffee').first);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('clear_cart')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('clear')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('items: 0'), findsOneWidget);
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'W01 restricted cart');
@@ -894,5 +901,121 @@ void main() {
     expect(restoreButton.onPressed, isNull);
     expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('AUD-T01C-W01-0022 editing a sale return rebuilds quantity and ledger delta',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final edited = await store.commerce.editSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+      returnedQuantities: const <String, double>{_productId: 2},
+    );
+    // Two units returned from a three-unit, $10 sale leave one unit and $10 due.
+    expect(edited.items.single.quantity, 2);
+    expect(edited.version, note.version + 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 9);
+    await store.accounting.refreshFromSqlite();
+    expect(store.accounting.accountBalance('customer', _customerId), 10);
+
+    final beforeInvalid = await _businessSnapshot();
+    await expectLater(
+      store.commerce.editSaleReturn(
+        creditNoteId: note.id,
+        expectedVersion: edited.version,
+        returnedQuantities: const <String, double>{_productId: 4},
+      ),
+      throwsArgumentError,
+    );
+    expect(await _businessSnapshot(), beforeInvalid);
+    await expectLater(
+      store.commerce.editSaleReturn(
+        creditNoteId: note.id,
+        expectedVersion: note.version,
+        returnedQuantities: const <String, double>{_productId: 1},
+      ),
+      throwsStateError,
+    );
+    expect(await _businessSnapshot(), beforeInvalid);
+  });
+
+  test('AUD-T01C-W01-0023 concurrent sale-return edits accept one note version',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    Future<bool> editTo(double quantity) async {
+      try {
+        await store.commerce.editSaleReturn(
+          creditNoteId: note.id,
+          expectedVersion: note.version,
+          returnedQuantities: <String, double>{_productId: quantity},
+        );
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait(<Future<bool>>[editTo(2), editTo(3)]);
+    expect(outcomes.where((accepted) => accepted).length, 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId),
+        store.commerce.creditNotes.singleWhere((item) => item.id == note.id)
+                    .items.single.quantity ==
+                2
+            ? 9
+            : 10);
+    expect(
+      store.commerce.creditNotes.singleWhere((item) => item.id == note.id).version,
+      note.version + 1,
+    );
+  });
+
+  test('AUD-T01C-W01-0024 failed sale-return edit rolls back before retry',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    final note = await store.commerce.returnSale(
+      sale.id,
+      returnedQuantities: const <String, double>{_productId: 1},
+    );
+    final db = SqliteMigrationManager.database!;
+    final before = await _businessSnapshot();
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w01_fail_sale_return_edit
+      BEFORE INSERT ON journal_entries
+      WHEN NEW.reference_type = 'sale_return'
+        AND NEW.reference_id LIKE '%:sale_return_edit:%'
+      BEGIN SELECT RAISE(ABORT, 'injected sale-return edit failure'); END
+    ''');
+    try {
+      await expectLater(
+        store.commerce.editSaleReturn(
+          creditNoteId: note.id,
+          expectedVersion: note.version,
+          returnedQuantities: const <String, double>{_productId: 2},
+        ),
+        throwsA(anything),
+      );
+      expect(await _businessSnapshot(), before);
+      expect(await store.inventory.totalStockFromSqlite(_productId), 8);
+    } finally {
+      await db.customStatement('DROP TRIGGER w01_fail_sale_return_edit');
+    }
+    final edited = await store.commerce.editSaleReturn(
+      creditNoteId: note.id,
+      expectedVersion: note.version,
+      returnedQuantities: const <String, double>{_productId: 2},
+    );
+    expect(edited.items.single.quantity, 2);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 9);
   });
 }
