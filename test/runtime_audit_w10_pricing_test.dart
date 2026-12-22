@@ -27,7 +27,7 @@ Widget _saleHarness(Widget child) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  // AUD-T01C-W10-PRICE-003 covers physical price rows; PRICE-004 covers replay.
+  // AUD-T01C-W10-PRICE-003 covers physical price rows; AUD-T01C-W10-PRICE-004 covers replay.
   test('base and named price tiers persist independently and identical replay is a no-op', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -88,8 +88,8 @@ void main() {
       'w10-invalid-price')).length, beforeHistory.length);
   });
 
-  // AUD-T01C-W10-PRICE-013 covers override storage; PRICE-014 covers update/replay;
-  // PRICE-015 covers durable deactivation; PRICE-016 covers repeated removal.
+  // AUD-T01C-W10-PRICE-013 covers override storage; AUD-T01C-W10-PRICE-014 covers update/replay;
+  // AUD-T01C-W10-PRICE-015 covers durable deactivation; AUD-T01C-W10-PRICE-016 covers repeated removal.
   test('currency override update and removal preserve the base tier', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -121,7 +121,7 @@ void main() {
   });
 
   // AUD-T01C-W10-PRICE-025/026 cover supplier persistence/concurrent writes;
-  // PRICE-027 covers a missing supplier-price deletion boundary.
+  // AUD-T01C-W10-PRICE-027 covers a missing supplier-price deletion boundary.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -193,7 +193,7 @@ void main() {
       productId: 'w10-denied-price', supplierId: 'supplier-a')!.cost, 2);
   });
 
-  // AUD-T01C-W10-PRICE-021 covers invalid limit boundary; PRICE-028 covers
+  // AUD-T01C-W10-PRICE-021 covers invalid limit boundary; AUD-T01C-W10-PRICE-028 covers
   // SQLite history reads and no-write behavior.
   test('price history applies bounded result limits without changing history', () async {
     final store = await support.readyPhase5SqliteStore();
@@ -232,7 +232,7 @@ void main() {
     expect(snapshot.hasInventory, isTrue);
   });
 
-  // AUD-T01C-W10-PRICE-009 covers independent arithmetic; PRICE-010 covers SQLite state.
+  // AUD-T01C-W10-PRICE-009 covers independent arithmetic; AUD-T01C-W10-PRICE-010 covers SQLite state.
   test('bulk adjustment arithmetic updates retail product fields and leaves wholesale untouched', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -279,7 +279,7 @@ void main() {
       entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
   });
 
-  // AUD-T01C-W10-PRICE-007/017 cover concurrent list/unit writes; PRICE-008/018
+  // AUD-T01C-W10-PRICE-007/017 cover concurrent list/unit writes; AUD-T01C-W10-PRICE-008/018
   // cover reloading the durable product/list state.
   test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
     final store = await support.readyPhase5SqliteStore();
