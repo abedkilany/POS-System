@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3f5ff760a7630ae18afb2f5f6ea27927094a74a4",
+  "latestCommit": "b1c17fa9e04ab71ba619d26d030e2fb707c3f825",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -824,6 +824,21 @@
       "independentExpectedBehavior": "Per-device permanent-delete and pending-wipe state persists after restart.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W20-007",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "Direct approval failure and retry do not mutate local transfer state",
+      "assertionEvidence": [
+        "A fake 503 approval response returns failure while the local approved-device key remains absent and the local transfer outbox remains empty.",
+        "A retry receiving a fake 200 still leaves local approval untouched until the separate local approveHostTransfer API is called; then only the specified client is approved locally.",
+        "Both stubbed HTTP requests carry the fixture store, branch, target client and current Host device IDs."
+      ],
+      "independentExpectedBehavior": "A failed remote approval attempt must not partially apply local Host-transfer approval; local approval is committed through the local domain API only after the caller receives an accepted result.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -858,10 +873,6 @@
     {
       "functionId": "SYS-019",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-019",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-019",
@@ -1210,7 +1221,8 @@
   "notes": [
     "Tests were authored and statically reviewed only; no tests, analyzer, build, app or Actions were executed.",
     "Each test uses a unique temporary SQLite database, mocked SharedPreferences and mocked secure storage. AppStores are prepared and disposed before database shutdown/reopen.",
-    "The Host-transfer tests exercise local AppStore behavior only; no Direct or LAN control-plane result is inferred.",
+    "The Host-transfer tests exercise local AppStore behavior and injected fake HTTP responses only; no Direct or LAN control-plane success is asserted.",
+    "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "Device access tests cover local per-device lifecycle state and token isolation only. They do not claim remote revocation, wipe acknowledgment, or permanent deletion by an external service.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
