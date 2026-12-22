@@ -1,0 +1,1158 @@
+{
+  "workerId": "W09",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "a65c709ebb3882d56e642abd2b4b231f07e71429",
+  "exactAssignedPairs": [
+    {
+      "functionId": "PRD-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "PRD-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-001",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "rejects negative opening stock and preserves the catalog",
+      "assertionEvidence": "A product with stock -0.01 is rejected; no catalog object or SQLite product row is created.",
+      "independentExpectedBehavior": "A product with stock -0.01 is rejected; no catalog object or SQLite product row is created.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-001",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W09-002",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "opening stock is the requested physical quantity",
+      "assertionEvidence": "A new product seeded with 3.25 units leaves 3.25 units in warehouse inventory and the catalog view.",
+      "independentExpectedBehavior": "A new product seeded with 3.25 units leaves 3.25 units in warehouse inventory and the catalog view.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-015",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent product creates retain both distinct IDs",
+      "assertionEvidence": "Two concurrent product creates with distinct IDs/codes both remain present with their independently specified prices.",
+      "independentExpectedBehavior": "Two concurrent product creates with distinct IDs/codes both remain present with their independently specified prices.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-003",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product edit is denied before changing saved values",
+      "assertionEvidence": "A user without product edit/manage permission cannot change price; both cached and SQLite values remain 10.",
+      "independentExpectedBehavior": "A user without product edit/manage permission cannot change price; both cached and SQLite values remain 10.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-012",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "repeating product edits keeps one durable product row",
+      "assertionEvidence": "Applying the same product edit twice leaves exactly one SQLite product row with the specified name and price.",
+      "independentExpectedBehavior": "Applying the same product edit twice leaves exactly one SQLite product row with the specified name and price.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-016",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent product edits retain each independent update",
+      "assertionEvidence": "Two concurrent edits of separate products preserve both expected SQLite prices.",
+      "independentExpectedBehavior": "Two concurrent edits of separate products preserve both expected SQLite prices.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-004",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product deletion rejects referenced products atomically",
+      "assertionEvidence": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
+      "independentExpectedBehavior": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-005",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product deletion requires a delete permission",
+      "assertionEvidence": "A user with no product permission cannot delete an otherwise unreferenced product.",
+      "independentExpectedBehavior": "A user with no product permission cannot delete an otherwise unreferenced product.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-004",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "product deletion rejects referenced products atomically",
+      "assertionEvidence": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
+      "independentExpectedBehavior": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-013",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "repeated product deletion remains a single tombstone",
+      "assertionEvidence": "Deleting the same unreferenced product twice leaves one durable row with a non-empty deletion timestamp.",
+      "independentExpectedBehavior": "Deleting the same unreferenced product twice leaves one durable row with a non-empty deletion timestamp.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-006",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create normalizes names and rejects duplicates",
+      "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-011",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent duplicate catalog creates leave one item",
+      "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-007",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create persists category brand and unit rows",
+      "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-014",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replaying catalog rename preserves linked values",
+      "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-006",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create normalizes names and rejects duplicates",
+      "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-007",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create persists category brand and unit rows",
+      "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-011",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent duplicate catalog creates leave one item",
+      "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-007",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create persists category brand and unit rows",
+      "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-014",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replaying catalog rename preserves linked values",
+      "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-006",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create normalizes names and rejects duplicates",
+      "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-007",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create persists category brand and unit rows",
+      "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-011",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent duplicate catalog creates leave one item",
+      "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-007",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog create persists category brand and unit rows",
+      "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W09-014",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replaying catalog rename preserves linked values",
+      "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-008",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog rename propagates by type and persists",
+      "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W09-010",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog writes require catalog management permission",
+      "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W09-009",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "replacing a used category and unit updates product refs",
+      "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "PRD-002",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-002",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "reversal",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-004",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-007",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "normal",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "permissions",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "physical_reads_writes",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-009",
+      "axis": "sync",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-010",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "invalid_boundary",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "retry_idempotency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "normal",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "invalid_boundary",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "permissions",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "calculation",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "physical_reads_writes",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "cross_module",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "retry_idempotency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "sync",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "normal",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "invalid_boundary",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "permissions",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "physical_reads_writes",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "cross_module",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "retry_idempotency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "concurrency",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "failure_atomicity",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "restart",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "sync",
+      "reason": "No complete behavioral assertion exists in the worker test file yet."
+    }
+  ],
+  "potentialDefects": [
+    "PRD-009 scope remains unresolved for brand replace/delete; the assignment is not covered because the traced operation supports category/unit while the registry description retains brand replacement/deletion."
+  ],
+  "historicalPartialUnknownDispositions": [],
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "execution": "NOT_RUN"
+}
