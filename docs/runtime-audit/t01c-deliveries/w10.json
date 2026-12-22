@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0a523765e9e5f4ac5ccd57557337fdd543928646",
+  "latestCommit": "602c26a3bc71ba76eb56f43eb9c6ab659da6e345",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1575,6 +1575,17 @@
       "independentExpectedBehavior": "Repeating deletion of an already removed supplier-price row does not recreate or disturb other rows.",
       "fixtureSetup": "SQLite product with two supplier prices; one price is deleted twice.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-083",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "invalid price inputs leave both price and history unchanged",
+      "assertionEvidence": "Negative, NaN and infinite wholesale amounts are rejected while the existing wholesale amount remains 15 and shared price history remains unchanged.",
+      "independentExpectedBehavior": "Rejected named price-list writes do not partially replace existing tier values or append history.",
+      "fixtureSetup": "SQLite product with retail 20 USD and wholesale 15 USD before attempts to write invalid default and wholesale values.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1673,10 +1684,6 @@
     {
       "functionId": "BAR-005",
       "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PRD-014",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "PRD-014",
