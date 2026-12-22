@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4a75d392ce80f52c4f66642ccee66b34539eb197",
+  "latestCommit": "a3dd417fe2b1004cd212829ed7d3e9504851edfe",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1861,6 +1861,17 @@
       "independentExpectedBehavior": "Users without product management permission cannot invoke product-editor barcode scanning.",
       "fixtureSetup": "ProductsPage under a no-permission AppUser session with product editor entry disabled.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W10-BARCODE-034",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "After missing-barcode generation, the AppStore sync change collection contains an update for that product ID.",
+      "independentExpectedBehavior": "Generated barcode changes are represented in the product synchronization stream.",
+      "fixtureSetup": "Confirmed missing-barcode generation followed by filtering AppStore sync changes for the generated product.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1883,10 +1894,6 @@
     {
       "functionId": "BAR-003",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "sync"
     },
     {
       "functionId": "BAR-004",
