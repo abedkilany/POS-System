@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8fffb241da906dc1447d7c4cc9ba3661cd538dfa",
+  "latestCommit": "39a807745f569cdd3184e542ea91a04db0294908",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -331,6 +331,17 @@
       "independentExpectedBehavior": "When local pairing policy reports the active-device limit reached, LAN pairing is refused before host-start boundary work and existing pairing configuration remains unchanged.",
       "fixtureSetup": "Temporary SQLite-backed Host AppStore, persisted LAN settings/host registry and AccountAuthCache scalar fixture, plus a fake local startHost boundary. No entitlement endpoint or network request is made.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-021",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W19-LAN-PAIRING-CODE-REOPEN",
+      "testPath": "test/runtime_audit_w19_lan_pairing_behavior_test.dart",
+      "testDeclaration": "LAN pairing code generation saves a local code and expiry",
+      "assertionEvidence": "After the actual LAN adapter generates a code through a fake local startHost boundary, dispose the AppStore and local database, reopen the same temporary SQLite file with fresh database and AppStore instances, then reload and assert the exact secret, expiry, setupComplete, and Host mode.",
+      "independentExpectedBehavior": "Locally generated LAN pairing state persists across local database/AppStore reopen, including the code validity deadline and Host configuration.",
+      "fixtureSetup": "Temporary SQLite file reopened by fresh VentioDriftDatabase and AppStore; the host-start boundary is an in-process fake that opens no socket. No peer/service is contacted.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -352,7 +363,6 @@
     "SYS-021.cross_module",
     "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
-    "SYS-021.restart",
     "SYS-022.physical_reads_writes",
     "SYS-022.cross_module",
     "SYS-022.retry_idempotency",
@@ -416,7 +426,8 @@
     "Concurrent Direct settings save coverage checks local same-key serialization and the final persisted value only; it does not establish how simultaneous UI drafts are resolved or which writer wins.",
     "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available.",
     "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange.",
-    "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit."
+    "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit.",
+    "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
