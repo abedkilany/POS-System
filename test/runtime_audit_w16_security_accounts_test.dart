@@ -75,6 +75,7 @@ void main() {
       // AUD-T01C-W16-SEC-003-CROSS: local auth and security account remain consistent.
       expect(store.security.activeUser, isNotNull);
       await store.security.logout();
+      await store.security.logout();
       expect(store.security.activeUser, isNull);
       expect(await store.security.login('owner', 'OwnerPass123'), isTrue);
     });
@@ -211,7 +212,22 @@ void main() {
       expect((await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!)).any((item) => item.id == user.id), isFalse);
     });
 
+    test('AUD-T01C-W16-SEC-006 invalid deletion targets leave administrator intact', () async {
+      await _authorize(store, SensitiveAction.usersManage);
+      await expectLater(store.security.deleteUser('w16-missing-user'), throwsStateError);
+      await _authorize(store, SensitiveAction.usersManage);
+      await expectLater(store.security.deleteUser(store.security.storeOwnerUser!.id), throwsStateError);
+      expect(store.security.storeOwnerUser, isNotNull);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .any((item) => item.isSystem && item.roleId == 'admin'),
+        isTrue,
+      );
+    });
+
     test('AUD-T01C-W16-SEC-007 and SEC-008 role permissions are normalized on create and edit', () async {
+      // AUD-T01C-W16-SEC-007-RETRY: replay create/edit does not duplicate the stable ID.
+      // AUD-T01C-W16-SEC-008-RETRY: repeat the identical role edit safely.
       // AUD-T01C-W16-SEC-007-PHYSICAL: created role fields are read from SQLite.
       await _authorize(store, SensitiveAction.rolesManage);
       const role = UserRole(id: 'w16-role', name: '  Clerk ', permissions: {AppPermission.salesView, 'not.a.permission'});
@@ -220,9 +236,11 @@ void main() {
       expect(store.security.roleById(role.id)!.permissions, {AppPermission.salesView});
       await _authorize(store, SensitiveAction.rolesManage);
       await store.security.addOrUpdateRole(role.copyWith(name: 'Senior Clerk', permissions: {AppPermission.salesView, AppPermission.salesCreate}));
+      await store.security.addOrUpdateRole(role.copyWith(name: 'Senior Clerk', permissions: {AppPermission.salesView, AppPermission.salesCreate}));
       final persisted = (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!)).singleWhere((item) => item.id == role.id);
       expect(persisted.name, 'Senior Clerk');
       expect(persisted.permissions, {AppPermission.salesView, AppPermission.salesCreate});
+      expect(store.security.roles.where((item) => item.id == role.id), hasLength(1));
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
