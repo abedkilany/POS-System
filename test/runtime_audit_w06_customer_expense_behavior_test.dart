@@ -139,6 +139,19 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W06-CUS003-INVALID_BOUNDARY deleting unknown customer is a durable no-op',
+    () async {
+      await store.commerce.deleteCustomer('w06-never-created');
+      expect(await _customerRows("WHERE id = 'w06-never-created'"), 0);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = 'w06-never-created'",
+      ).get();
+      expect(events, isEmpty);
+      expect(store.commerce.customers.any((item) => item.id == 'w06-never-created'), isFalse);
+    },
+  );
+
+  test(
     'AUD-T01C-W06-CUS001-FAILURE_ATOMICITY injected customer insert failure leaves durable state unchanged',
     () async {
       final database = SqliteMigrationManager.database!;
@@ -348,6 +361,38 @@ void main() {
         (item) => item.id == 'w06-edit-abort',
       );
       expect(cached.name, 'W06 Stable Customer');
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS002-RESTART edited customer fields survive a fresh AppStore restart',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-restart-edit', 'W06 Before Restart Edit'),
+      );
+      await store.commerce.addOrUpdateCustomer(
+        Customer(
+          id: 'w06-restart-edit',
+          name: 'W06 After Restart Edit',
+          phone: '555-after-restart',
+          address: 'Updated before restart',
+        ),
+      );
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      store = AppStore();
+      await store.runtime.initialize();
+
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w06-restart-edit')],
+      ).getSingle();
+      expect(row.read<String>('name'), 'W06 After Restart Edit');
+      expect(row.read<String>('phone'), '555-after-restart');
+      expect(
+        store.commerce.customers.singleWhere((item) => item.id == 'w06-restart-edit').address,
+        'Updated before restart',
+      );
     },
   );
 
