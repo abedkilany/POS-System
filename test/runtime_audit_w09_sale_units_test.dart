@@ -380,4 +380,37 @@ void main() {
     expect(store.catalog.productById(first.id)!.saleUnits, isEmpty);
     expect(store.catalog.productById(second.id)!.saleUnits, isEmpty);
   });
+
+  // T01c claim cases: AUD-T01C-W09-039-PRD027-invalid-boundary (PRD-027.invalid_boundary)
+  testWidgets(
+    'AUD-T01C-W09-039 absent sale unit has no removable form action',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'w09-no-sale-unit',
+        code: 'W09-NO-SALE-UNIT',
+        stock: 0,
+      );
+      await store.catalog.addOrUpdateProduct(product);
+      await tester.pumpWidget(_wrapProducts(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+      await tester.tap(find.byTooltip(tr.text('edit')).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.ensureVisible(find.text(tr.text('sale_units')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(find.text(tr.text('no_extra_sale_units')), findsOneWidget);
+      final dialog = find.byType(AlertDialog).last;
+      expect(
+        find.descendant(of: dialog, matching: find.byIcon(Icons.delete_outline)),
+        findsNothing,
+      );
+      expect(store.catalog.productById(product.id)!.saleUnits, isEmpty);
+    },
+  );
 }
