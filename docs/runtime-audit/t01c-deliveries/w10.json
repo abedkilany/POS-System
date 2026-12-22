@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cb343f0ebe1181afe6179564c68e29f2e916b871",
+  "latestCommit": "0affea37e7e99398ff33b81d7b15200913f34993",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1245,6 +1245,61 @@
       "independentExpectedBehavior": "Users without product data view permission cannot read supplier purchase prices.",
       "fixtureSetup": "SQLite AppStore with two supplier purchase rows and a session with no permissions.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-PRICE-054",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "ProductsPage opens field chooser, applies Name and Wholesale, and previews W10 Price List with its selected value.",
+      "independentExpectedBehavior": "Selected price-list fields and product are represented in the preview.",
+      "fixtureSetup": "SQLite AppStore product with wholesale tier explicitly set to 7 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-055",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "Applying an empty field selection leaves chooser open and displays 0/8 fields.",
+      "independentExpectedBehavior": "Empty field selection cannot be applied to the price-list preview.",
+      "fixtureSetup": "ProductsPage with one product and empty initial selection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-056",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "Preview selected wholesale field displays USD 7.00 from the catalog price tier.",
+      "independentExpectedBehavior": "Price list view reads the catalog\u2019s wholesale tier value.",
+      "fixtureSetup": "SQLite AppStore product with wholesale tier 7 USD and ProductsPage preview.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-060",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list action is unavailable to a user without product view permission",
+      "assertionEvidence": "ProductsPage under no product-view permissions exposes no price-list action.",
+      "independentExpectedBehavior": "Users without product-view permission cannot access price-list output.",
+      "fixtureSetup": "SQLite AppStore ProductsPage with a no-permission session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-061",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "price list preview requires a field and reads selected tier values",
+      "assertionEvidence": "ProductsPage loads the persisted product and price-list row from SQLite and renders wholesale USD 7.00.",
+      "independentExpectedBehavior": "Price list preview uses persisted product and tier rows.",
+      "fixtureSetup": "SQLite AppStore product/price row plus ProductsPage preview.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1307,26 +1362,6 @@
     {
       "functionId": "PRD-021",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "cross_module"
     },
     {
       "functionId": "PRD-023",
