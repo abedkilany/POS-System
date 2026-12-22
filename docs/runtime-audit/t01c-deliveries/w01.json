@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b4dc3181602e670d1211bbce65fa9cbb71877e9b",
+  "latestCommit": "c690369769c34143e1657b50b2ba3718a6cb5347",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1793,28 +1793,60 @@
       "fixtureSetup": "Fresh SQLite AppStore with a known persisted quick-grid mapping; a BEFORE INSERT trigger injects failure during a user-driven edit/save operation.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-014-0059-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0059 view-only role cannot edit quick-grid layout'",
+      "assertionEvidence": "A sales.view-only role taps edit_layout; no edit mode/save action should open and the persisted quick-grid mapping must remain unchanged.",
+      "independentExpectedBehavior": "A role lacking the sales edit capability cannot alter quick-grid configuration.",
+      "fixtureSetup": "Fresh SQLite AppStore; a session with only sales.view is applied to the active SalesPage while the named control is attempted directly.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-016-0060-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0060 view-only role cannot change cart quantity'",
+      "assertionEvidence": "With sales.view but no sales.create permission, tapping increase_qty leaves the active line at quantity one and stock at 10.",
+      "independentExpectedBehavior": "A view-only user cannot change active sale-cart quantity.",
+      "fixtureSetup": "Fresh SQLite AppStore; a session with only sales.view is applied to the active SalesPage while the named control is attempted directly.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-017-0061-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0061 view-only role cannot remove cart line'",
+      "assertionEvidence": "With sales.view but no sales.create permission, tapping delete leaves the Coffee cart line present at quantity one and stock at 10.",
+      "independentExpectedBehavior": "A view-only user cannot remove an active sale-cart line.",
+      "fixtureSetup": "Fresh SQLite AppStore; a session with only sales.view is applied to the active SalesPage while the named control is attempted directly.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W01-SAL-018-0062-PERMISSIONS",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0062 view-only role cannot delete held cart'",
+      "assertionEvidence": "With sales.view but no sales.create permission, tapping delete in the already-open held-cart dialog leaves the held row and stock unchanged.",
+      "independentExpectedBehavior": "A view-only user cannot delete a held sale cart.",
+      "fixtureSetup": "Fresh SQLite AppStore; a session with only sales.view is applied to the active SalesPage while the named control is attempted directly.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
     {
       "functionId": "SAL-013",
       "axis": "calculation"
-    },
-    {
-      "functionId": "SAL-014",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-016",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-017",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-018",
-      "axis": "permissions"
     },
     {
       "functionId": "SAL-019",
@@ -1825,11 +1857,13 @@
       "axis": "calculation"
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    "Tests 0059-0062 encode denied actions for a sales.view-only session. The current UI callbacks appear not to guard quick-grid edit, cart quantity change, cart-line removal, or held-cart deletion; these contracts are NOT_RUN and may expose missing permission checks."
+  ],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 110,
-  "remainingPairCount": 7,
+  "writtenPairCount": 114,
+  "remainingPairCount": 3,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
