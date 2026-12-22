@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f0cccf6b6f16f28a13b308a9635092faafb29c0c",
+  "latestCommit": "f7ffbd58bdb1a6497be8ed38966acaa01d89ca56",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1707,6 +1707,17 @@
       "independentExpectedBehavior": "Concurrent deletion requests for separate supplier-price rows both complete without retaining a stale active row.",
       "fixtureSetup": "SQLite product with two separate supplier-price records before parallel delete calls.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-092",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "overlapping supplier CSV imports preserve both independent rows",
+      "assertionEvidence": "Two CSV picker requests overlap and resolve with different supplier rows; after product save both supplier prices remain available with costs 3 and 4.",
+      "independentExpectedBehavior": "Concurrent CSV imports for separate suppliers do not lose either imported row.",
+      "fixtureSetup": "Product form with two known suppliers and a queued FilePicker stub completing two CSV selections independently.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1812,10 +1823,6 @@
     },
     {
       "functionId": "PRD-024",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-025",
       "axis": "concurrency"
     },
     {
