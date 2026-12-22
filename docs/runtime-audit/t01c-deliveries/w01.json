@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "444dcbfa278235a100c9da77ea41f7b2c8f89524",
+  "latestCommit": "b4dc3181602e670d1211bbce65fa9cbb71877e9b",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1781,6 +1781,18 @@
       "fixtureSetup": "Fresh SQLite AppStore; one active Coffee line; the actual hold callback is invoked twice before either dialog completes, then both dialogs are confirmed.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W01-SAL-014-0058-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0058 failed quick-grid save keeps prior mapping'",
+      "assertionEvidence": "A SQLite trigger aborts the quick-grid configuration write; after the error, persisted storage must exactly match the previous W01 stable mapping and stock stays 10.",
+      "independentExpectedBehavior": "A failed quick-grid configuration save cannot partially overwrite the previously committed mapping or mutate inventory.",
+      "fixtureSetup": "Fresh SQLite AppStore with a known persisted quick-grid mapping; a BEFORE INSERT trigger injects failure during a user-driven edit/save operation.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1791,10 +1803,6 @@
     {
       "functionId": "SAL-014",
       "axis": "permissions"
-    },
-    {
-      "functionId": "SAL-014",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SAL-016",
@@ -1820,8 +1828,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 109,
-  "remainingPairCount": 8,
+  "writtenPairCount": 110,
+  "remainingPairCount": 7,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
