@@ -90,3 +90,4 @@
 - W02 checkpoint `c7dc211` (tests `7482402`): 99/111, 12 remaining. Added PDF empty/replay/profile outputs and duplicate purchase boundary/context. Remaining: PUR-001 retry, PUR-011/015–018 restart, PUR-014 calculation, permission pairs for 015–018 and PUR-017 cross-module. Partial/unaccepted.
 - W03 delivery now covers 96/96 with same-company master-data transfer and a different-company isolation contract test; structural pair/declaration checks pass. Semantic review of the new isolation expectation and app behavior remains pending.
 - Structural review of W02 `c7dc211` found duplicate case IDs `AUD-T01C-W02-101` (three PUR-014 axes) and `AUD-T01C-W02-104` (PUR-014/PUR-019 cross-module); returned for unique per-claim IDs before acceptance.
+- W01 checkpoint `96477a1` (test `f28d7e4`): 101/117, 16 remaining. Added concurrent deletion of two held-cart rows and durable empty storage assertion.
