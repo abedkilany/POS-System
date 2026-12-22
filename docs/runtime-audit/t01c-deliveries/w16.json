@@ -3,7 +3,7 @@
   "workerId": "W16",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "139d71fbde95ea32d56e3e180ede7d22d5f95f06",
+  "latestCommit": "4cfd3ebcd61aaada1f639148768c283e0b6b5f02",
   "exactAssignedPairs": [
     {
       "functionId": "SEC-001",
@@ -458,17 +458,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "SEC-001",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W16-SEC-001-ATOMIC",
-      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
-      "testDeclaration": "repeat bootstrap is rejected without writes",
-      "assertionEvidence": "Runtime identity and durable user records match pre-call snapshots.",
-      "independentExpectedBehavior": "A precondition rejection cannot partially change identity or users.",
-      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "SEC-002",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W16-SEC-002-INVALID",
@@ -498,6 +487,17 @@
       "testDeclaration": "logout clears active session",
       "assertionEvidence": "Logout clears active user; subsequent correct credentials authenticate the same account.",
       "independentExpectedBehavior": "Logout must clear the session without deleting or invalidating the user account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-SEC-003-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "logout clears active session",
+      "assertionEvidence": "Call logout twice, then authenticate the unchanged user successfully.",
+      "independentExpectedBehavior": "Repeating logout must not corrupt account credentials or prevent later authentication.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -547,6 +547,17 @@
     },
     {
       "functionId": "SEC-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W16-SEC-005-SYNC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "edited user fields are persisted",
+      "assertionEvidence": "Read matching pending_sync_changes payload and assert operation update plus normalized latest fields.",
+      "independentExpectedBehavior": "A user edit creates a durable update event with the latest serialized account fields.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-005",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W16-SEC-005-CROSS",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -569,6 +580,28 @@
     },
     {
       "functionId": "SEC-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-SEC-006-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "invalid deletion targets leave administrator intact",
+      "assertionEvidence": "Missing user and protected sole system administrator deletion both throw; admin row remains.",
+      "independentExpectedBehavior": "Deleting a nonexistent account or the protected system admin must be rejected without removing the admin.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W16-SEC-006-SYNC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "deleting a user removes the database row",
+      "assertionEvidence": "Read matching pending_sync_changes and assert delete operation payload names the deleted user.",
+      "independentExpectedBehavior": "A user delete produces a durable delete event with the deleted entity payload.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-006",
       "axis": "cross_module",
       "caseId": "AUD-T01C-W16-SEC-006-CROSS",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -586,6 +619,50 @@
       "testDeclaration": "role permissions are normalized on create and edit",
       "assertionEvidence": "Read role from SQLite after create/edit and verify stored name and known permission set.",
       "independentExpectedBehavior": "Role changes must persist the chosen known permissions and normalized name.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W16-SEC-007-SYNC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "role permissions are normalized on create and edit",
+      "assertionEvidence": "Read pending role update and verify the persisted update payload.",
+      "independentExpectedBehavior": "Role writes must enqueue a durable pending sync payload for the role ID.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-SEC-007-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "role permissions are normalized on create and edit",
+      "assertionEvidence": "Create and replay role upserts with same ID; one durable role remains.",
+      "independentExpectedBehavior": "Replaying a role upsert with the same ID must not create duplicate roles.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W16-SEC-008-SYNC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "role permissions are normalized on create and edit",
+      "assertionEvidence": "Read pending role update event and assert it includes the latest name/permission payload.",
+      "independentExpectedBehavior": "A role edit creates a durable sync event carrying its final selected permissions.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-SEC-008-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "role permissions are normalized on create and edit",
+      "assertionEvidence": "Apply the same role edit twice and assert one role with the same final permissions.",
+      "independentExpectedBehavior": "Repeating the same role edit must preserve one role and the same chosen permissions.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -645,6 +722,28 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "AUX-008",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W16-AUX-008-NORMAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "account dashboard shows cached identity and disables unsafe recovery",
+      "assertionEvidence": "Widget renders store, login name and store ID; identity-recovery action is disabled while local data exists.",
+      "independentExpectedBehavior": "Store account overview should render supplied account identity and prevent recovery when local data makes the action unsafe.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-AUX-008-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "account dashboard shows cached identity and disables unsafe recovery",
+      "assertionEvidence": "Empty store name/slug and subscription status render fallback values without throwing.",
+      "independentExpectedBehavior": "Missing optional account fields must use safe display fallbacks.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "AUX-080",
       "axis": "normal",
       "caseId": "AUD-T01C-W16-AUX-080-NORMAL",
@@ -687,17 +786,6 @@
       "independentExpectedBehavior": "Repeated migration must preserve the original secure credentials.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
-    },
-    {
-      "functionId": "AUX-080",
-      "axis": "failure_atomicity",
-      "caseId": "AUD-T01C-W16-AUX-080-ATOMIC",
-      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
-      "testDeclaration": "invalid cache JSON is preserved without secret writes",
-      "assertionEvidence": "Malformed parse leaves original string and all secure token keys unchanged.",
-      "independentExpectedBehavior": "Invalid input must not partially rewrite the legacy cache or secure token values.",
-      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
-      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -708,6 +796,10 @@
     {
       "functionId": "SEC-001",
       "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "SEC-001",
@@ -724,10 +816,6 @@
     {
       "functionId": "SEC-002",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SEC-003",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "SEC-003",
@@ -758,14 +846,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "SEC-005",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SEC-006",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "SEC-006",
       "axis": "retry_idempotency"
     },
@@ -782,14 +862,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "SEC-006",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SEC-007",
-      "axis": "retry_idempotency"
-    },
-    {
       "functionId": "SEC-007",
       "axis": "concurrency"
     },
@@ -802,14 +874,6 @@
       "axis": "restart"
     },
     {
-      "functionId": "SEC-007",
-      "axis": "sync"
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "retry_idempotency"
-    },
-    {
       "functionId": "SEC-008",
       "axis": "concurrency"
     },
@@ -820,10 +884,6 @@
     {
       "functionId": "SEC-008",
       "axis": "restart"
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "sync"
     },
     {
       "functionId": "SEC-009",
@@ -964,14 +1024,6 @@
     {
       "functionId": "SEC-014",
       "axis": "sync"
-    },
-    {
-      "functionId": "AUX-008",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-008",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "AUX-008",
@@ -1024,6 +1076,10 @@
     {
       "functionId": "AUX-080",
       "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-080",
@@ -1041,6 +1097,7 @@
       "remainingAxes": [
         "retry_idempotency",
         "concurrency",
+        "failure_atomicity",
         "restart"
       ],
       "description": "Only repeated setup rejection is testable with the prebuilt admin fixture. A clean first-admin path, first-run write interruption and setup restart need a deterministic pristine session/store fixture.",
@@ -1061,7 +1118,6 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-003",
       "remainingAxes": [
-        "retry_idempotency",
         "concurrency",
         "failure_atomicity"
       ],
@@ -1084,8 +1140,7 @@
         "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
-        "sync"
+        "restart"
       ],
       "description": "Owner remote profile/password synchronization, remote/local partial failure, retry, concurrent updates, restart and outbox effects are unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:117-183"
@@ -1094,12 +1149,10 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-006",
       "remainingAxes": [
-        "invalid_boundary",
         "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
-        "sync"
+        "restart"
       ],
       "description": "Deletion invalid-ID/system-user boundaries, concurrent delete, injected failure rollback, restart and outbox behavior are unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:193-235"
@@ -1108,11 +1161,9 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-007",
       "remainingAxes": [
-        "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
-        "sync"
+        "restart"
       ],
       "description": "Role physical persistence is covered; retry, concurrent edit, injected rollback, restart and sync delivery are not asserted.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
@@ -1121,11 +1172,9 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-008",
       "remainingAxes": [
-        "retry_idempotency",
         "concurrency",
         "failure_atomicity",
-        "restart",
-        "sync"
+        "restart"
       ],
       "description": "No role-edit behavioral test is included for replay, concurrent conflict, persistence failure, restart or sync; request replay semantics are unspecified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
@@ -1217,13 +1266,11 @@
       "status": "UNVERIFIED",
       "functionId": "AUX-008",
       "remainingAxes": [
-        "normal",
-        "invalid_boundary",
         "permissions",
         "physical_reads_writes",
         "cross_module"
       ],
-      "description": "Account dashboard widget read, invalid input and permission behavior are not tested; W16 coverage is limited to underlying account credentials.",
+      "description": "Account overview and empty-value fallback are covered; durable source hydration and permission-specific account controls are not tested.",
       "sourceEvidence": "lib/features/account/store_account_dashboard_page.dart:1-310"
     },
     {
@@ -1248,6 +1295,7 @@
       "functionId": "AUX-080",
       "remainingAxes": [
         "concurrency",
+        "failure_atomicity",
         "reversal",
         "restart"
       ],
