@@ -18,11 +18,11 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
-| W17 | 95 | Partial delivery accepted: 6 claims, 89 remaining |
+| W17 | 95 | Partial delivery accepted: 8 claims, 87 remaining |
 | W18 | 94 | Partial delivery accepted: 6 claims, 88 remaining |
 | W19 | 90 | Partial delivery accepted: 1 claim, 89 remaining |
 | W20 | 120 | Partial delivery accepted: 16 claims, 104 remaining |
-| W21 | 110 | Dispatched |
+| W21 | 110 | Returned for correction: 3 of 29 first-pass claims need narrower evidence |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
 | W24 | 108 | Dispatched in next available slot |
@@ -47,10 +47,11 @@ Available delegation concurrency is three worker agents alongside the manager. T
 
 ### Batch 3 checkpoint
 
-- W17 extended its isolated backup tests with concurrent creation rejection and invalid recovery-key failure behavior. The two added claims cover `SYS-028.concurrency` and `SYS-028.failure_atomicity`; W17 now has 6/95 claims and 89 remaining. Test commit `0915592`; delivery commit `5f953c3`; follow-up merged at `f8c4f37`.
+- W17 added concurrent creation rejection, invalid-key failure behavior, Host/Client auto-backup gating, and same-day due-check idempotency. The latest two add `AUX-026.invalid_boundary` and `AUX-026.retry_idempotency`; W17 now has 8/95 claims and 87 remaining. Latest test commit `e6b1e56`; delivery commit `5380994`; follow-up merged at `7bd628f`.
 - W20 added unique temporary SQLite files per case, actual close/reopen for persistence claims, and complete tracked AppStore teardown. Static review accepted the 16/120 exact-pair claims; 104 remain. Test commit `3ed192b`; final delivery commit `6a63e06`; merged at `6b09809` and both branches pushed.
 - W22 remains accepted at 2/85, merged at `5aad0f0`.
 - W23 partial handoff accepted after reviewing real SQLite-backed audit-chain verification and repeat-read-only behavior. Claims: 2/61; 59 remain. Test commit `82ed5ec`; delivery commit `e9e31f6`; merged at `412b2b0` and pushed both branches.
-- W21 and W24 are active.
+- W21's first handoff recorded 29/110 claims. Manager review returned the in-memory provider-settings physical-write claims and the retry test's failure-atomicity claim; corrected partition and evidence are pending. No W21 files integrated.
+- W24 is active.
 
-Accepted partial delivery total: 33 exact pairs across W17, W18, W19, W20, W22, and W23. M03 still has 730 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 35 exact pairs across W17, W18, W19, W20, W22, and W23. M03 still has 728 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
