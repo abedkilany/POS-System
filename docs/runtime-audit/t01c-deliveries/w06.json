@@ -2,7 +2,7 @@
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "62ec21bb3379b8c94b18f713e877b17c3a5e6451",
+  "latestCommit": "71d3055286247d20be0c8c93e051ebf52352d796",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -628,6 +628,17 @@
       "independentExpectedBehavior": "Deleting an unknown customer ID must not manufacture a tombstone or transport event.",
       "fixtureSetup": "Fresh SQLite/AppStore fixture; call the public customer delete operation with a unique absent ID and inspect row, sync event, and cache.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W06-CUS004-CALC",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS004-CALC unallocated customer receipt reduces receivable by the received amount",
+      "assertionEvidence": "A standalone 30 receipt is entirely unallocated, writes a 30 credit customer subledger movement, and produces a posted journal whose independent debit and credit totals are both 30.",
+      "independentExpectedBehavior": "Receiving 30 from a customer on account must reduce the customer receivable by 30 and balance cash debit 30 against receivable credit 30, even when no invoice allocation is supplied.",
+      "fixtureSetup": "Fresh Phase 5 SQLite/AppStore store; seed one open cash drawer, create a direct 30 cash receipt for a unique customer with no allocations, then inspect the returned voucher, account_transactions, and posted journal rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -642,10 +653,6 @@
     {
       "functionId": "CUS-004",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "CUS-004",
-      "axis": "calculation"
     },
     {
       "functionId": "CUS-004",
