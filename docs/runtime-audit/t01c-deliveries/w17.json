@@ -501,17 +501,6 @@
       "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
       "relatedRiskIds": [],
       "functionId": "SYS-029",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W17-DRIVE-SECRET-BOUNDARY",
-      "testDeclaration": "Drive schedule persists while OAuth credentials stay in secure storage",
-      "assertionEvidence": "Read the settings through GoogleDriveBackupService after save and independently inspect local scalar and secure-storage destinations for corresponding fields.",
-      "independentExpectedBehavior": "The settings service must coordinate the ordinary local settings store and secure credential store without placing credential values in the ordinary store."
-    },
-    {
-      "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
-      "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
-      "relatedRiskIds": [],
-      "functionId": "SYS-029",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W17-DRIVE-BLANK-SECRET",
       "testDeclaration": "saving blank Drive credentials clears only local secret material",
@@ -533,7 +522,7 @@
       "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
       "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
       "relatedRiskIds": [],
-      "functionId": "SYS-030",
+      "functionId": "SYS-031",
       "axis": "normal",
       "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT",
       "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
@@ -544,7 +533,7 @@
       "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
       "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
       "relatedRiskIds": [],
-      "functionId": "SYS-030",
+      "functionId": "SYS-031",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT",
       "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
@@ -555,7 +544,7 @@
       "testPath": "test/runtime_audit_w17_drive_configuration_test.dart",
       "fixtureSetup": "Call readyPhase5SqliteStore to create an isolated SQLite-backed AppStore and mock secure-storage channel; use fixed settings/tokens and never initiate OAuth, Drive HTTP, upload or download.",
       "relatedRiskIds": [],
-      "functionId": "SYS-030",
+      "functionId": "SYS-031",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W17-DRIVE-DISCONNECT-REPLAY",
       "testDeclaration": "Drive disconnect clears local authorization but retains configuration",
@@ -565,24 +554,236 @@
   ],
   "remainingPairs": [
     {
-      "functionId": "AUX-012",
-      "axis": "concurrency"
+      "functionId": "SYS-027",
+      "axis": "permissions"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-027",
       "axis": "cross_module"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-027",
       "axis": "failure_atomicity"
     },
     {
-      "functionId": "AUX-012",
+      "functionId": "SYS-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-028",
       "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-028",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-033",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-041",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-042",
+      "axis": "restart"
     },
     {
       "functionId": "AUX-012",
       "axis": "normal"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "invalid_boundary"
     },
     {
       "functionId": "AUX-012",
@@ -594,11 +795,23 @@
     },
     {
       "functionId": "AUX-012",
-      "axis": "restart"
+      "axis": "cross_module"
     },
     {
       "functionId": "AUX-012",
       "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-012",
+      "axis": "restart"
     },
     {
       "functionId": "AUX-012",
@@ -606,18 +819,6 @@
     },
     {
       "functionId": "AUX-026",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-026",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-026",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-026",
       "axis": "normal"
     },
     {
@@ -626,11 +827,31 @@
     },
     {
       "functionId": "AUX-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-026",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-026",
       "axis": "restart"
     },
     {
       "functionId": "AUX-027",
-      "axis": "concurrency"
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "physical_reads_writes"
     },
     {
       "functionId": "AUX-027",
@@ -638,246 +859,18 @@
     },
     {
       "functionId": "AUX-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-027",
       "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-027",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "restart"
-    },
-    {
-      "functionId": "AUX-027",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-027",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-028",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-029",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-030",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-031",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-032",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-033",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "restart"
-    },
-    {
-      "functionId": "SYS-041",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "SYS-042",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SYS-042",
       "axis": "restart"
     }
   ],
