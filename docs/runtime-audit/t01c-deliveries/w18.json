@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "dc78dd4c4a9612f46b5db572b89f04971de2dd98",
+  "latestCommit": "4bf5d66b08b520b84987ddee82f37753ab82f443",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -612,6 +612,28 @@
       "testDeclaration": "SQL views read only the currently attached isolated SQLite file",
       "assertionEvidence": "Both actual temporary SQLite files exist; the query returns distinct values from each, and the first database still contains its original marker after the service is attached to the second.",
       "independentExpectedBehavior": "File-backed database reads must remain isolated so selecting another SQLite file does not replace or leak data into the first file."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_edge_behavior_test.dart",
+      "fixture": "Each case uses a fresh temporary directory and a real file-backed VentioDriftDatabase with one deterministic fixture row. Shutdown and reopen operate only on that local SQLite file.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-REPEAT-CLOSE",
+      "testDeclaration": "repeated graceful close is idempotent and keeps committed state",
+      "assertionEvidence": "The first shutdown closes the attached database; a second call with no attached database completes and leaves manager state uninitialized; a fresh connection reads the originally committed row value.",
+      "independentExpectedBehavior": "Repeating a completed shutdown request must not fail, reopen stale state, or lose committed SQLite data."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_edge_behavior_test.dart",
+      "fixture": "Each case uses a fresh temporary directory and a real file-backed VentioDriftDatabase with one deterministic fixture row. Shutdown and reopen operate only on that local SQLite file.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-ZERO-ATTEMPTS",
+      "testDeclaration": "zero checkpoint attempts still closes and leaves WAL state recoverable",
+      "assertionEvidence": "Shutdown with maxAttempts set to zero clears the manager and closes the connection; after reopen the latest committed value is readable and PRAGMA integrity_check reports ok.",
+      "independentExpectedBehavior": "At the zero-attempt boundary, shutdown must still close safely and preserve SQLite committed state for normal recovery on the next open."
     }
   ],
   "remainingPairs": [
@@ -897,14 +919,6 @@
     },
     {
       "functionId": "AUX-058",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "AUX-058",
       "axis": "concurrency"
     }
   ],
@@ -914,7 +928,8 @@
     "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
     "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
     "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
-    "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted."
+    "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
+    "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
