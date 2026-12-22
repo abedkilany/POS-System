@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "567adb0c1b8264e96f2093a5c114f56fb29ee2e1",
+  "latestCommit": "1160e156651c2dc7824b013314bcc294957a2d5d",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -828,6 +828,174 @@
       "independentExpectedBehavior": "foundation defaults remain connected across chart and role settings",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-001-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the created account is queried after closing the first Drift database and opening the same SQLite file again",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-002-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the updated account name is read after a physical database close/reopen",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-003-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the inactive state is read from the reopened database",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-004-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the deleted unused account retains deleted_at after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R17"
+      ]
+    },
+    {
+      "functionId": "ACC-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-005-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the sales_revenue account-role assignment is resolved after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-006-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the posted manual journal replacement is present and posted after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-007-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the edit replacement id is read as a posted entry after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R24"
+      ]
+    },
+    {
+      "functionId": "ACC-014",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-014-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the accounting period closed after journal edit is still closed after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R19"
+      ]
+    },
+    {
+      "functionId": "ACC-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-015-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "cost center and branch records are present after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-016-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "default VAT setting reads 7.5 after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": [
+        "R26"
+      ]
+    },
+    {
+      "functionId": "ACC-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-020-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "the created accounting period exists as closed after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-021",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-021-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "W03-R-CC cost center exists after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-ACC-022-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "W03-R-BR branch exists after reopening",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W03-AUX-074-RESTART",
+      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "testDeclaration": "accounting records survive a real SQLite close and reopen",
+      "assertionEvidence": "seeded acc_cash and all resolvable account roles are present after reopen and foundation initialization",
+      "independentExpectedBehavior": "Persisted accounting state remains readable and unchanged after the database connection is closed, reopened from the same SQLite file, and foundation initialization completes.",
+      "fixtureSetup": "Temporary file-backed SQLite database, create/update/delete/post operations, close database through SqliteMigrationManager, reopen same file and read via real service/SQL APIs.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -843,11 +1011,6 @@
     },
     {
       "functionId": "ACC-001",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
-    },
-    {
-      "functionId": "ACC-001",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
@@ -860,11 +1023,6 @@
       "functionId": "ACC-002",
       "axis": "concurrency",
       "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-002",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-002",
@@ -885,11 +1043,6 @@
       "functionId": "ACC-003",
       "axis": "concurrency",
       "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-003",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-003",
@@ -918,18 +1071,8 @@
     },
     {
       "functionId": "ACC-004",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
-    },
-    {
-      "functionId": "ACC-004",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
-    },
-    {
-      "functionId": "ACC-005",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-006",
@@ -940,11 +1083,6 @@
       "functionId": "ACC-006",
       "axis": "concurrency",
       "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-006",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-006",
@@ -968,11 +1106,6 @@
     },
     {
       "functionId": "ACC-007",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
-    },
-    {
-      "functionId": "ACC-007",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
@@ -980,11 +1113,6 @@
       "functionId": "ACC-014",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-014",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-014",
@@ -1003,11 +1131,6 @@
     },
     {
       "functionId": "ACC-015",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
-    },
-    {
-      "functionId": "ACC-015",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
@@ -1015,11 +1138,6 @@
       "functionId": "ACC-016",
       "axis": "concurrency",
       "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-016",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-016",
@@ -1053,11 +1171,6 @@
     },
     {
       "functionId": "ACC-020",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
-    },
-    {
-      "functionId": "ACC-020",
       "axis": "sync",
       "reason": "No sync queue/transport observation is asserted by this isolated in-memory fixture."
     },
@@ -1070,11 +1183,6 @@
       "functionId": "ACC-021",
       "axis": "concurrency",
       "reason": "No competing operation or race assertion targets this exact function."
-    },
-    {
-      "functionId": "ACC-021",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-021",
@@ -1095,11 +1203,6 @@
       "functionId": "ACC-022",
       "axis": "failure_atomicity",
       "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
-    },
-    {
-      "functionId": "ACC-022",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     },
     {
       "functionId": "ACC-022",
@@ -1125,11 +1228,6 @@
       "functionId": "AUX-074",
       "axis": "reversal",
       "reason": "No reverse/cancel entry consequence is asserted for this function."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "restart",
-      "reason": "No process/database close and reopen persistence scenario is asserted."
     }
   ],
   "potentialDefects": [
