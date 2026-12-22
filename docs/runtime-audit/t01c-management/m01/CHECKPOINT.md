@@ -170,3 +170,6 @@
 - Latest W06/W07/W08 static checks show exact partitions, unique IDs and no missing declaration strings. Structural total: 615/863 before semantic acceptance.
 - W08 advanced to 36/131 (95 remaining), adding QUO-003 deletion boundary/permission/retry/concurrency/failure/restart/sync contracts; test `45be1fa1de2e3785df1414798ccfc34d79d108d2`, delivery `ee9d6f16175fb53c02b3f313c348eef1813e7411`, `NOT_RUN`.
 - Structural total across W01–W08 is 622/863 before acceptance.
+- W06 reached 20/109 (89 remaining): CUS004 receipt reversal contract and CUS006 balance projection with independent debit-minus-credit expected total; test `622cf8c407302315ec322d6b664667ff052dc7f5`, delivery `29d949593b0ab015f7c9b707dc34daf0198a8fd8`, `NOT_RUN`.
+- W07 reached 76/91 (15 remaining), adding open-drawer/report snapshot reopen and repeated dashboard request checks; test `4ef6b2d2162439389c7f11a173bf5cd03b980545`, delivery `55aa143`, `NOT_RUN`.
+- Static check confirms W06/W07/W08 have exact pair partitions, unique IDs and all declarations mapped. Structural total: 627/863 before acceptance.
