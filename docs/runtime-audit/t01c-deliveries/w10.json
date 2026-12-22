@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7df26ad2f127b40d11035209ba12f10baf2a148c",
+  "latestCommit": "cb343f0ebe1181afe6179564c68e29f2e916b871",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1223,6 +1223,28 @@
       "independentExpectedBehavior": "Label quantity is bounded at 999.",
       "fixtureSetup": "BarcodeLabelsPage selected product with quantity editor.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-052",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier purchase price comparison is scoped to product and requires view permission",
+      "assertionEvidence": "Missing-product query returns empty history while valid product comparison contains independent costs 3 and 8.",
+      "independentExpectedBehavior": "Missing product yields no history; valid product results remain product-scoped.",
+      "fixtureSetup": "SQLite AppStore product with two supplier purchases at 8 and 3 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-053",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "supplier purchase price comparison is scoped to product and requires view permission",
+      "assertionEvidence": "After applying a no-permission session, purchase price history read is expected to throw StateError.",
+      "independentExpectedBehavior": "Users without product data view permission cannot read supplier purchase prices.",
+      "fixtureSetup": "SQLite AppStore with two supplier purchase rows and a session with no permissions.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1285,14 +1307,6 @@
     {
       "functionId": "PRD-021",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-022",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-022",
-      "axis": "permissions"
     },
     {
       "functionId": "PRD-023",
@@ -1519,7 +1533,12 @@
     {
       "status": "UNVERIFIED",
       "functionId": "PRD-016",
-      "description": "setProductPriceOverride appears to store negative/non-finite amounts without an explicit range check; authored boundary/atomicity tests expect rejection. Tests were not run."
+      "description": "setProductPriceOverride appears to persist negative/non-finite amounts without an explicit range check; authored boundary/atomicity tests expect rejection and were not run."
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-022",
+      "description": "purchasePriceHistoryForProduct appears to return supplier costs without an explicit view-permission guard; authored permission test expects denial and was not run."
     }
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
