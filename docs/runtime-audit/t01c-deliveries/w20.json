@@ -2,7 +2,7 @@
   "workerId": "W20",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e090dec477b59bd4f48aa5b79119b97ab9b8f844",
+  "latestCommit": "4b8aa5c3f30250c8f2fc2912bc5498f06b52a338",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-018",
@@ -1000,6 +1000,46 @@
       "independentExpectedBehavior": "Local Host removal blocks the selected device while preserving sync admission for an unrelated active paired device.",
       "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W20-013",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+      "assertionEvidence": [
+        "Wrong and cross-device token acknowledgements receive HTTP 401; a matching device A token receives HTTP 200 with wipeConfirmed=true.",
+        "The ACK route keeps device A and device B in wipe-pending state instead of treating receipt as permanent deletion."
+      ],
+      "independentExpectedBehavior": "A wipe acknowledgement must be validated against that device\u2019s current local token and remain separate from permanent device-record deletion.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-025",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W20-013",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+      "assertionEvidence": [
+        "Rejected stale and foreign token acknowledgements leave both devices wipe-pending and neither device marked deleted."
+      ],
+      "independentExpectedBehavior": "An invalid wipe acknowledgement must not partially alter any device lifecycle state.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-026",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W20-013",
+      "testPath": "test/runtime_audit_w20_host_device_behavior_test.dart",
+      "testDeclaration": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+      "assertionEvidence": [
+        "A valid wipe acknowledgement for device A confirms receipt but leaves A and B records undeleted; the same result holds after DB reopen and ACK replay."
+      ],
+      "independentExpectedBehavior": "Receiving a wipe acknowledgement must not permanently delete device records or other target state before the explicit permanent-delete action.",
+      "fixtureSetup": "Each test creates a unique temporary SQLite file with mocked SharedPreferences and isolated mocked secure storage. Restart claims close/checkpoint the database, reset LocalDatabaseService state, reopen a new Drift database handle on the same file, and initialize a new AppStore. No production data, LAN peer, or external Direct control-plane endpoint is used.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1101,15 +1141,7 @@
     },
     {
       "functionId": "SYS-025",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-025",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-025",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-026",
@@ -1122,10 +1154,6 @@
     {
       "functionId": "SYS-026",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "SYS-026",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "SYS-044",
@@ -1338,7 +1366,7 @@
     "The fake approval adapter test validates request routing/body and local state ownership across 503 and 200 stub responses. A stub response does not establish external service behavior.",
     "The non-Host approval test verifies local role gating before an injected HTTP request and unchanged identity after reopen; it does not establish server policy.",
     "Concurrent activation and approval cases exercise local transfer state transitions only; no peer propagation or external service acceptance is asserted.",
-    "Device access tests cover local per-device lifecycle state and token rotation. The LAN request test binds only an ephemeral local Host listener and verifies local admission/wipe responses; it does not claim external peer or service success.",
+    "Device access tests cover local per-device lifecycle state and token rotation. LAN request/ack tests use only an ephemeral local Host listener and verify local admission, acknowledgement, and wipe-state boundaries; no external service or peer completion is claimed.",
     "Further obligations remain as listed in remainingPairs; monitoring and automatic external repair/polling behavior is not claimed."
   ]
 }
