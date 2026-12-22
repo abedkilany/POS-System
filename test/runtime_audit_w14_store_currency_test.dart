@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -12,7 +14,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  test('AUD-T01C-W14-SET-002-R-01 profile fields survive a SQLite reload',
+  test('profile fields survive same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     final next = store.runtime.profile.copyWith(
@@ -48,7 +50,7 @@ void main() {
     expect(saved.city, 'Beirut');
   });
 
-  test('AUD-T01C-W14-SET-003-R-01 branch configuration persists by identity',
+  test('branch configuration survives same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     const branch = OrganizationBranch(
@@ -73,7 +75,7 @@ void main() {
     expect(store.runtime.profile.branches.single.phone, '+961 1 555 022');
   });
 
-  test('AUD-T01C-W14-SET-004-R-01 legal details and AUD-T01C-W14-SET-005-R-01 branding persist',
+  test('legal details and branding survive same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(
@@ -99,7 +101,7 @@ void main() {
     expect(saved.logoMimeType, 'image/png');
   });
 
-  test('AUD-T01C-W14-SET-006-R-01 AUD-T01C-W14-SET-007-R-01 AUD-T01C-W14-SET-022-R-01 currency, defaults, and FX history persist',
+  test('currency, defaults, and FX history survive same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     final effectiveAt = DateTime.utc(2026, 6, 1);
@@ -166,7 +168,7 @@ void main() {
     expect((change.payload['exchangeRates'] as List).single['rate'], 90000);
   });
 
-  test('AUD-T01C-W14-SET-008-R-01 numbering defaults survive persistence',
+  test('numbering defaults survive same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(
@@ -188,7 +190,7 @@ void main() {
     expect(numbering.returnPrefix, 'RT-26-');
   });
 
-  test('AUD-T01C-W14-SET-020-R-01 and AUD-T01C-W14-SET-020-S-01 branch creation syncs and reloads once',
+  test('AUD-T01C-W14-SET-020-S-01 branch creation syncs and reloads once',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.sync.ensureLoaded();
@@ -530,7 +532,7 @@ void main() {
     },
   );
 
-  test('AUD-T01C-W14-SET-001-R-01 store identity is stable after reload',
+  test('store identity is stable after same-store reload',
       () async {
     final store = await support.readyPhase5SqliteStore();
     final storeId = store.runtime.identity.storeId;
@@ -893,6 +895,85 @@ void main() {
           isEmpty);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
+    },
+  );
+
+
+  test(
+    'AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore',
+    () async {
+      final original = await support.readyPhase5SqliteStore();
+      final originalIdentity = original.runtime.identity.copyWith(
+        storeId: 'audit-w14-reopen-store',
+        branchId: 'audit-w14-reopen-branch',
+        deviceToken: 'audit-w14-reopen-token',
+      );
+      const branch = OrganizationBranch(
+        id: 'audit-w14-reopen-profile-branch', name: 'Reopened Annex',
+        code: 'REOPEN', address: '18 Cedar Road', phone: '555-118');
+      await original.runtime.updateStoreProfile(
+        original.runtime.profile.copyWith(
+          name: 'Reopened Market',
+          legalName: 'Reopened Legal SAL',
+          logoDataBase64: 'cmVvcGVuLWxvZ28=',
+          logoFileName: 'reopened.png',
+          branches: const <OrganizationBranch>[branch],
+          baseCurrency: 'USD',
+          currencies: const <FinancialCurrency>[
+            FinancialCurrency(code: 'USD', name: 'US Dollar', symbol: r'$',
+                decimalPlaces: 2, cashDecimalPlaces: 2, isBase: true),
+            FinancialCurrency(code: 'LBP', name: 'Lebanese Pound', symbol: 'LBP',
+                decimalPlaces: 0, cashDecimalPlaces: 0),
+          ],
+          exchangeRates: <CurrencyExchangeRate>[
+            CurrencyExchangeRate(
+              id: 'audit-w14-reopen-rate', fromCurrency: 'USD',
+              toCurrency: 'LBP', rate: 91000,
+              effectiveAt: DateTime.utc(2026, 1, 1)),
+          ],
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'REOPEN-',
+          ),
+          defaultProductCurrency: 'LBP',
+          defaultSaleInvoiceCurrency: 'LBP',
+          defaultSalePaymentCurrency: 'USD',
+        ),
+      );
+      await original.runtime.updateIdentityDuringSetup(originalIdentity);
+      await original.runtime.prepareForShutdown();
+      await SqliteMigrationManager.shutdown();
+
+      final status =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(status.sqliteFoundationReady, isTrue);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(
+        SqliteMigrationManager.database!,
+      );
+      await LocalDatabaseService.initialize();
+      final reopened = AppStore();
+      try {
+        await reopened.runtime.initialize();
+
+        expect(reopened.runtime.profile.name, 'Reopened Market');
+        expect(reopened.runtime.profile.legalName, 'Reopened Legal SAL');
+        expect(reopened.runtime.profile.logoFileName, 'reopened.png');
+        expect(reopened.runtime.profile.branches.single.code, 'REOPEN');
+        expect(reopened.runtime.profile.baseCurrency, 'USD');
+        expect(reopened.runtime.profile.currencyByCode('LBP').code, 'LBP');
+        expect(reopened.runtime.profile.exchangeRateForDate('USD', 'LBP',
+            effectiveAt: DateTime.utc(2026, 1, 2))?.rate, 91000);
+        expect(reopened.runtime.profile.documentNumbering.invoicePrefix,
+            'REOPEN-');
+        expect(reopened.runtime.profile.defaultProductCurrency, 'LBP');
+        expect(reopened.runtime.profile.defaultSaleInvoiceCurrency, 'LBP');
+        expect(reopened.runtime.profile.defaultSalePaymentCurrency, 'USD');
+        expect(reopened.runtime.identity.storeId, 'audit-w14-reopen-store');
+        expect(reopened.runtime.identity.branchId, 'audit-w14-reopen-branch');
+        expect(reopened.runtime.identity.deviceToken, 'audit-w14-reopen-token');
+      } finally {
+        await reopened.runtime.prepareForShutdown();
+        reopened.dispose();
+      }
     },
   );
 
