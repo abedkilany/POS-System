@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8694ce0",
+  "latestCommit": "762d443",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1161,6 +1161,138 @@
       "independentExpectedBehavior": "Traceability integrity details require inventory-movement read permission.",
       "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV030-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV030-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV030-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that a quantity above the fixture\u2019s available stock is rejected without persisting a transfer order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that a quantity above the fixture\u2019s available stock is rejected without persisting a transfer order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV030-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV030-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that direct SQLite row counts confirm the draft did not create a durable order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that direct SQLite row counts confirm the draft did not create a durable order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV031-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV031-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV031-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that direct SQLite row counts confirm the draft did not create a durable order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that direct SQLite row counts confirm the draft did not create a durable order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV031-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV032-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV032-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV032-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1334,26 +1466,6 @@
     },
     {
       "functionId": "INV-030",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-030",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-030",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-030",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-030",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "INV-030",
       "axis": "restart"
     },
     {
@@ -1363,10 +1475,6 @@
     {
       "functionId": "INV-031",
       "axis": "calculation"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "cross_module"
     },
     {
       "functionId": "INV-031",
@@ -1374,35 +1482,11 @@
     },
     {
       "functionId": "INV-031",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "restart"
-    },
-    {
-      "functionId": "INV-031",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "INV-032",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-032",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-032",
       "axis": "restart"
     },
     {
       "functionId": "INV-032",
-      "axis": "reversal"
+      "axis": "restart"
     }
   ],
   "potentialDefects": [],
