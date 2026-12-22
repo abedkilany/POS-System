@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "63afe7c3895ab7d23c14af44d384355d2fd9ad7c",
+  "latestCommit": "49900589ddee59492c016ab112702e76dd50918d",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1571,6 +1571,17 @@
       "independentExpectedBehavior": "Removing a purchase line is unavailable without purchase management permission.",
       "fixtureSetup": "SQLite-backed AppStore with persisted source draft and purchase-view-only role; open detail and inspect absent edit route and line delete controls.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-116",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "With two catalog-backed product rows in the transient purchase form, removing one removes only the fixture product and leaves the distinct catalog product row; removing that row then empties the form.",
+      "independentExpectedBehavior": "A draft-line removal targets the selected catalog product line and does not remove a different product.",
+      "fixtureSetup": "SQLite-backed AppStore with two seeded catalog products and purchase dialog; add both, remove the first line, inspect remaining product identity, then remove the remaining line.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1593,10 +1604,6 @@
     {
       "functionId": "PUR-016",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "cross_module"
     },
     {
       "functionId": "PUR-017",
