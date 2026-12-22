@@ -36,6 +36,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-002 remembered login persists normalized credentials', () async {
+      // AUD-T01C-W16-SEC-002-PHYSICAL: the SQLite row is read after login.
       await store.security.logout();
       expect(await store.security.login(' OWNER ', 'OwnerPass123', remember: true), isTrue);
       expect(store.security.activeUser?.username, 'owner');
@@ -56,6 +57,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-004 invalid and duplicate user writes are rejected atomically', () async {
+      // AUD-T01C-W16-SEC-004-ATOMIC: both memory and SQLite remain unchanged.
       final before = store.security.users.length;
       await _authorize(store, SensitiveAction.usersManage);
       await expectLater(
@@ -95,6 +97,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-005 edited user fields are persisted', () async {
+      // AUD-T01C-W16-SEC-005-PHYSICAL: verify through the durable SQLite store.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-edit-user', fullName: 'Before', username: 'w16_before', passwordHash: '', roleId: 'admin');
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
@@ -106,6 +109,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-006 deleting a user removes the database row', () async {
+      // AUD-T01C-W16-SEC-006-CROSS: cached and durable account state agree.
       await _authorize(store, SensitiveAction.usersManage);
       const user = AppUser(id: 'w16-delete-user', fullName: 'Delete Me', username: 'w16_delete', passwordHash: '', roleId: 'admin');
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
@@ -129,6 +133,8 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role', () async {
+      // AUD-T01C-W16-SEC-009-PHYSICAL: rejected deletion leaves the durable row.
+      // AUD-T01C-W16-SEC-009-CROSS: a role referenced by a user cannot be removed.
       await _authorize(store, SensitiveAction.rolesManage);
       await expectLater(store.security.deleteRole('admin'), throwsStateError);
       await store.security.addOrUpdateRole(const UserRole(id: 'w16-assigned-role', name: 'Assigned', permissions: {}));
@@ -184,6 +190,7 @@ void main() {
     });
 
     test('AUD-T01C-W16-SEC-010 permission reset rejects invalid targets and accepts valid reset', () async {
+      // AUD-T01C-W16-SEC-010-PHYSICAL: the new credential works through login.
       expect(await store.security.applySupportPasswordResetToLocalUser(username: 'missing', newPassword: 'ValidPass123'), isFalse);
       expect(await store.security.applySupportPasswordResetToLocalUser(username: 'owner', newPassword: 'short'), isFalse);
       expect(await store.security.applySupportPasswordResetToLocalUser(username: ' OWNER ', newPassword: 'ResetPass123'), isTrue);
@@ -217,6 +224,8 @@ void main() {
     });
 
     test('AUD-T01C-W16-AUX-080 migration moves legacy tokens to secure storage once', () async {
+      // AUD-T01C-W16-AUX-080-PHYSICAL: tokens are fetched from secure storage.
+      // AUD-T01C-W16-AUX-080-RETRY: a second migration keeps the same token values.
       final legacy = <String, Object?>{
         'mode': 'account',
         'accountId': 'w16-legacy-account',
