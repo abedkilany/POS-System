@@ -343,4 +343,238 @@ void main() {
       expect(events.single.read<String>('payload_json'), contains(quote.id));
     },
   );
+
+  test(
+    'AUD-T01C-W08-DLV002-INVALID_BOUNDARY marking an unknown delivery note returns argument error',
+    () async {
+      final store = await _storeWithQuoteStock();
+      await expectLater(store.commerce.markDeliveryNoteDelivered('w08-no-delivery-note'), throwsArgumentError);
+      expect(await _count("SELECT COUNT(*) AS n FROM delivery_notes WHERE id = 'w08-no-delivery-note'"), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV002-PERMISSIONS view-only role cannot mark delivery note delivered',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Deliver Permission Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w08-deliver-reader', fullName: 'W08 delivery reader', username: 'w08-deliver-reader',
+          passwordHash: '', roleId: 'w08-deliver-reader-role',
+        ),
+        currentRole: 'W08 delivery reader', permissions: const <String>{AppPermission.salesView}, rememberLogin: false,
+      );
+      await expectLater(store.commerce.markDeliveryNoteDelivered(note.id), throwsStateError);
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status FROM delivery_notes WHERE id = ?', variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).getSingle();
+      expect(row.read<String>('status'), 'Draft');
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV002-CONCURRENCY concurrent delivery confirmations produce one transition event',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Deliver Race Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await Future.wait<void>(<Future<void>>[
+        store.commerce.markDeliveryNoteDelivered(note.id),
+        store.commerce.markDeliveryNoteDelivered(note.id),
+      ]);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'deliver'",
+        variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).get();
+      expect(events, hasLength(1));
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status FROM delivery_notes WHERE id = ?', variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).getSingle();
+      expect(row.read<String>('status'), 'Delivered');
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV002-FAILURE_ATOMICITY failed delivery transition preserves draft state',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Deliver Abort Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w08_abort_delivery_transition BEFORE UPDATE ON delivery_notes
+        WHEN NEW.id = '${note.id}' AND NEW.status = 'Delivered'
+        BEGIN SELECT RAISE(ABORT, 'injected W08 deliver failure'); END
+      ''');
+      try {
+        await expectLater(store.commerce.markDeliveryNoteDelivered(note.id), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w08_abort_delivery_transition');
+      }
+      final row = await database.customSelect(
+        'SELECT status FROM delivery_notes WHERE id = ?', variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).getSingle();
+      expect(row.read<String>('status'), 'Draft');
+      expect(store.commerce.deliveryNotes.singleWhere((item) => item.id == note.id).status, 'Draft');
+      expect(await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'deliver'", <Object>[note.id]), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV002-RESTART delivered note status survives new AppStore initialization',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Deliver Restart Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.commerce.markDeliveryNoteDelivered(note.id);
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      final reopened = AppStore();
+      await reopened.runtime.initialize();
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status FROM delivery_notes WHERE id = ?', variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).getSingle();
+      expect(row.read<String>('status'), 'Delivered');
+      expect(reopened.commerce.deliveryNotes.singleWhere((item) => item.id == note.id).isDelivered, isTrue);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV002-SYNC delivery transition writes one sync event',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Deliver Sync Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.commerce.markDeliveryNoteDelivered(note.id);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'deliver'",
+        variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).get();
+      expect(events, hasLength(1));
+      expect(events.single.read<String>('payload_json'), contains('Delivered'));
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-INVALID_BOUNDARY deleting unknown delivery note is a no-op',
+    () async {
+      final store = await _storeWithQuoteStock();
+      await store.commerce.deleteDeliveryNote('w08-absent-delivery-note');
+      expect(await _count("SELECT COUNT(*) AS n FROM delivery_notes WHERE id = 'w08-absent-delivery-note'"), 0);
+      expect(await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = 'w08-absent-delivery-note'"), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-PERMISSIONS view-only role cannot delete delivery note',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Delete Delivery Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w08-delivery-delete-reader', fullName: 'W08 delivery delete reader',
+          username: 'w08-delivery-delete-reader', passwordHash: '', roleId: 'w08-delivery-delete-reader-role',
+        ),
+        currentRole: 'W08 delivery reader', permissions: const <String>{AppPermission.salesView}, rememberLogin: false,
+      );
+      await expectLater(store.commerce.deleteDeliveryNote(note.id), throwsStateError);
+      final row = await SqliteMigrationManager.database!.customSelect(
+        'SELECT deleted_at FROM delivery_notes WHERE id = ?', variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).getSingle();
+      expect(row.read<String>('deleted_at'), '');
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-CONCURRENCY concurrent delivery deletes persist one tombstone event',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Delete Delivery Race Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await Future.wait<void>(<Future<void>>[
+        store.commerce.deleteDeliveryNote(note.id),
+        store.commerce.deleteDeliveryNote(note.id),
+      ]);
+      expect(await _count('SELECT COUNT(*) AS n FROM delivery_notes WHERE id = ? AND deleted_at <> \'\'', <Object>[note.id]), 1);
+      expect(await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'delete'", <Object>[note.id]), 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-FAILURE_ATOMICITY failed delivery deletion retains live note',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Delete Delivery Abort Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w08_abort_delivery_delete BEFORE UPDATE ON delivery_notes
+        WHEN NEW.id = '${note.id}' AND NEW.deleted_at <> OLD.deleted_at
+        BEGIN SELECT RAISE(ABORT, 'injected W08 delivery delete failure'); END
+      ''');
+      try {
+        await expectLater(store.commerce.deleteDeliveryNote(note.id), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS w08_abort_delivery_delete');
+      }
+      expect(await _count('SELECT COUNT(*) AS n FROM delivery_notes WHERE id = ? AND deleted_at = \'\'', <Object>[note.id]), 1);
+      expect(store.commerce.deliveryNotes.singleWhere((item) => item.id == note.id).isDeleted, isFalse);
+      expect(await _count("SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'delete'", <Object>[note.id]), 0);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-RESTART deleted delivery note remains tombstoned after restart',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Delete Delivery Restart Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.commerce.deleteDeliveryNote(note.id);
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      final reopened = AppStore();
+      await reopened.runtime.initialize();
+      expect(await _count('SELECT COUNT(*) AS n FROM delivery_notes WHERE id = ? AND deleted_at <> \'\'', <Object>[note.id]), 1);
+      expect(reopened.commerce.deliveryNotes.singleWhere((item) => item.id == note.id).isDeleted, isTrue);
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-DLV003-SYNC delivery deletion persists one tombstone payload',
+    () async {
+      final store = await _storeWithQuoteStock();
+      final sale = await store.commerce.createSale(
+        customerName: 'W08 Delete Delivery Sync Customer', paymentMethod: 'Credit', paymentStatus: 'credit', items: _quoteLines,
+      );
+      final note = await store.commerce.createDeliveryNoteFromSale(sale.id);
+      await store.commerce.deleteDeliveryNote(note.id);
+      final events = await SqliteMigrationManager.database!.customSelect(
+        "SELECT operation, payload_json FROM sync_events WHERE entity_type = 'delivery_note' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(note.id)],
+      ).get();
+      expect(events, hasLength(1));
+      expect(events.single.read<String>('payload_json'), contains(note.id));
+    },
+  );
 }
