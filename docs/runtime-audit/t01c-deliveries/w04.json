@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5627219e8984f3e7d0d300d37f9717137cd5445f",
+  "latestCommit": "fd20d00c7f0796bdb16e415a1a315c4496c7cc95",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -853,10 +853,10 @@
       "axis": "cross_module",
       "caseId": "AUD-T01C-W04-CSH-001-CROSS_MODULE",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
-      "assertionEvidence": "A shortage close writes a cash_reconciliation journal entry for the exact session ID.",
-      "independentExpectedBehavior": "A physical drawer shortage should be posted to the accounting journal under the same shift reference.",
-      "fixtureSetup": "Fresh in-memory SQLite; open a shift at 100 and close at 93; query linked reconciliation journal rows.",
+      "testDeclaration": "drawer opening funding posts linked cash transfer from vault",
+      "assertionEvidence": "Opening the drawer at $75 from a $200 vault leaves drawer/vault balances 75/125, creates a $75 transfer to the drawer, and links two cash-ledger legs.",
+      "independentExpectedBehavior": "Opening funding transfers the counted $75 from vault to drawer, conserving total cash: 200 = 125 + 75.",
+      "fixtureSetup": "Fresh SQLite with new drawer and vault; set vault to $200, open shift with $75 funding from vault, query both balances, transfer and ledger legs.",
       "relatedRiskIds": []
     },
     {
@@ -1102,6 +1102,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-006",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-CSH-006-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash expense reversal restores posted state and appends inverse ledger",
+      "assertionEvidence": "Reversal returns 1; operation is reversed with reason; ledger has one in and one out $10 leg; original and reversal journals are present; drawer returns to $100.",
+      "independentExpectedBehavior": "Canceling the posted $10 expense should reverse its document and balanced journal/ledger effects and restore cash from 90 to 100.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; post a $10 cash expense then call CashReversalService.reverseReference and query operation, journal, ledger and location.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-007",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W04-CSH-007-CONCURRENCY",
@@ -1110,6 +1121,28 @@
       "assertionEvidence": "Two concurrent reverse requests return a summed result of one; SQL shows one original and one row linked by reversal_of_id.",
       "independentExpectedBehavior": "A repeated concurrent request to reverse one cash reference should append a single opposite cash movement.",
       "fixtureSetup": "Fresh in-memory SQLite with open drawer; post one $6 deposit then concurrently call CashReversalService.reverseReference twice and query ledger rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-008-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history clamps zero page size and returns one matching movement",
+      "assertionEvidence": "A zero page size returns the one matching movement rather than causing an invalid SQL limit; count independently returns one.",
+      "independentExpectedBehavior": "A requested page size below one should be safely clamped and still permit cash-history retrieval.",
+      "fixtureSetup": "Fresh SQLite with open drawer and one appended receipt movement; call CashLedgerService.list(limit:0) and count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-008-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After database reopen, CashLedgerService.list for the shift returns all three persisted movements.",
+      "independentExpectedBehavior": "Cash history should continue to expose committed operation movements after restart.",
+      "fixtureSetup": "File-backed SQLite; post deposit/withdrawal/expense, close and reopen database, then list cash history for the session.",
       "relatedRiskIds": []
     },
     {
@@ -1166,6 +1199,17 @@
       "independentExpectedBehavior": "A closed shift with no movements must still produce a printable report instead of throwing.",
       "fixtureSetup": "Construct a closed shift report session with an empty CashLedgerTransaction list; invoke CashShiftReportPdfService.buildShiftPdf in detailed mode.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-012-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash receipt PDF is produced for the selected ledger transaction",
+      "assertionEvidence": "The PDF builder returns a valid PDF header for both a populated receipt and a sparse zero-amount transaction with empty optional fields.",
+      "independentExpectedBehavior": "Receipt output generation must handle empty optional receipt data without crashing.",
+      "fixtureSetup": "Construct one populated and one sparse CashLedgerTransaction and invoke CashReceiptPdfService.buildReceiptPdf for each.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1215,10 +1259,6 @@
     },
     {
       "functionId": "CSH-006",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "CSH-006",
       "axis": "sync"
     },
     {
@@ -1232,10 +1272,6 @@
     {
       "functionId": "CSH-007",
       "axis": "sync"
-    },
-    {
-      "functionId": "CSH-008",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "CSH-008",
@@ -1248,10 +1284,6 @@
     {
       "functionId": "CSH-008",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "CSH-008",
-      "axis": "restart"
     },
     {
       "functionId": "CSH-008",
@@ -1272,10 +1304,6 @@
     {
       "functionId": "CSH-011",
       "axis": "calculation"
-    },
-    {
-      "functionId": "CSH-012",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "CSH-012",
@@ -1435,7 +1463,8 @@
     "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
     "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
     "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN.",
-    "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows."
+    "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows.",
+    "CashReversalService reverses the journal with adjustCashLocationBalance=false, and CashLedgerService refreshes session expected cash without visibly applying the inverse to cash_locations.current_balance. The explicit balance-restore assertion is NOT_RUN."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
