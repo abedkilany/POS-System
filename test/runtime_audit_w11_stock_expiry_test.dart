@@ -1,12 +1,16 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/native.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/core/services/unified_batch_phase4_closure_service.dart';
 import 'package:ventio/features/maintenance/product_cost_repair_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/product_costing.dart';
+import 'package:ventio/models/product.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/stock_movement.dart';
@@ -697,6 +701,7 @@ void main() {
   });
 
 // Assigned case IDs: AUD-T01C-W11-INV-004-RESTART
+  // Assigned case IDs: AUD-T01C-W11-AUX-063-RESTART
   test('AUD-T01C-W11-INV004-RESTART: manual stock correction survives SQLite reopen',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -718,6 +723,10 @@ void main() {
       reason: 'restart proof opening count',
       operationReferenceId: 'AUD-T01C-W11-INV004-RESTART',
     );
+    final closedAtBeforeRestart = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value FROM migration_meta WHERE key = 'unified_batch_phase4_closed_at'",
+    ).getSingle();
 
     final reopenedState = await _afterSqliteRestart(store, (reopened) async {
       final movement = await SqliteMigrationManager.database!.customSelect(
@@ -729,17 +738,24 @@ void main() {
           Variable<String>('AUD-T01C-W11-INV004-RESTART'),
         ],
       ).getSingle();
+      final closedAtAfterRestart = await SqliteMigrationManager.database!
+          .customSelect(
+        "SELECT value FROM migration_meta WHERE key = 'unified_batch_phase4_closed_at'",
+      ).getSingle();
       return (
         await reopened.inventory.totalStockFromSqlite(
           'w11-restart-adjustment-product',
         ),
         movement.read<double>('quantity'),
         movement.read<String>('warehouse_id'),
+        closedAtAfterRestart.read<String>('value'),
       );
     });
     expect(reopenedState.$1, 6);
     expect(reopenedState.$2, 6);
     expect(reopenedState.$3, warehouse.id);
+    expect(closedAtBeforeRestart.read<String>('value'), isNotEmpty);
+    expect(reopenedState.$4, closedAtBeforeRestart.read<String>('value'));
   });
 
 // Assigned case IDs: AUD-T01C-W11-INV-002-NORMAL
@@ -1511,5 +1527,81 @@ void main() {
     );
     expect(reviewedAfterRestart.isReviewed, isTrue);
     expect(reviewedAfterRestart.reviewNote, 'verified count');
+  });
+
+  // Assigned case IDs: AUD-T01C-W11-AUX-063-CONCURRENCY
+  test('AUD-T01C-W11-AUX063-CUTOVER-RACE: concurrent closure creates one cutover',
+      () async {
+    final db = VentioDriftDatabase(NativeDatabase.memory());
+    await db.initializeFoundation();
+    addTearDown(db.close);
+    const storeId = 'w11-phase4-concurrent-store';
+    const productId = 'w11-phase4-concurrent-product';
+    final product = Product(
+      id: productId,
+      name: 'W11 cutover product',
+      code: 'W11-CUTOVER',
+      price: 10,
+      cost: 2.5,
+      usdCost: 2.5,
+      stock: 0,
+      category: 'W11',
+      trackStock: true,
+      expiryTrackingEnabled: false,
+      storeId: storeId,
+      branchId: 'main',
+      createdAt: DateTime.utc(2026, 6, 12),
+      updatedAt: DateTime.utc(2026, 6, 12),
+    );
+    await BusinessSqliteStore.upsertEntityPayloads(
+      db,
+      BusinessSqliteStore.productsKey,
+      <Map<String, dynamic>>[product.toJson()],
+    );
+    await db.customStatement(
+      '''
+      INSERT INTO warehouse_inventory
+        (id, store_id, branch_id, warehouse_id, product_id, quantity,
+         created_at, updated_at, device_id, last_modified_by_device_id,
+         sync_status, version)
+      VALUES (?, ?, 'main', 'main', ?, 5, '2026-06-12T00:00:00.000Z',
+              '2026-06-12T00:00:00.000Z', 'w11-device', 'w11-device',
+              'pending', 1)
+      ''',
+      <Object?>['$storeId::main::$productId', storeId, productId],
+    );
+    final service = UnifiedBatchPhase4ClosureService(db);
+    final closedAt = DateTime.utc(2026, 6, 12, 1);
+    await Future.wait(<Future<dynamic>>[
+      service.close(
+        storeId: storeId,
+        branchId: 'main',
+        deviceId: 'w11-device',
+        closedAt: closedAt,
+      ),
+      service.close(
+        storeId: storeId,
+        branchId: 'main',
+        deviceId: 'w11-device',
+        closedAt: closedAt,
+      ),
+    ]);
+    final cutovers = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM unified_batch_cutovers WHERE store_id = ?',
+      variables: const <Variable<Object>>[Variable<String>(storeId)],
+    ).getSingle();
+    expect((cutovers.data['n'] as num).toInt(), 1);
+    final balances = await db.customSelect(
+      '''
+      SELECT COALESCE(SUM(quantity), 0) AS quantity
+      FROM inventory_batch_balances
+      WHERE store_id = ? AND warehouse_id = 'main' AND product_id = ?
+      ''',
+      variables: const <Variable<Object>>[
+        Variable<String>(storeId),
+        Variable<String>(productId),
+      ],
+    ).getSingle();
+    expect((balances.data['quantity'] as num).toDouble(), 5);
   });
 }
