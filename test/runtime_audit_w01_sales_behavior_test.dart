@@ -1526,3 +1526,31 @@ void main() {
     }
   });
 }
+
+  testWidgets('AUD-T01C-W01-0037 invoice history is denied without sales view permission',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await _postCreditSale(store);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-no-sales-view',
+        fullName: 'W01 no sales view',
+        username: 'w01-no-sales-view',
+        passwordHash: '',
+        roleId: 'w01-no-sales-view-role',
+      ),
+      currentRole: 'w01-no-sales-view-role',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text(tr.text('no_access_sales_data')), findsOneWidget);
+    expect(find.text(tr.text('recent_invoices')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
