@@ -1519,4 +1519,189 @@ void main() {
     'AUD-T01C-W07-AUX083-PERM persisted report summary is not exposed without report permission',
     _w07ExpectReportsPageAccessDenied,
   );
+
+  test(
+    'AUD-T01C-W07-ACC017-CONCURRENT competing identical asset codes commit only one acquisition',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetAccountId = await _w07AssetAccount();
+      Future<bool> createAttempt() async {
+        try {
+          await AccountingService.createFixedAsset(
+            code: 'W07-FA-017-RACE',
+            name: 'W07 competing asset',
+            category: 'equipment',
+            acquisitionDate: DateTime.utc(2026, 1, 1),
+            purchaseValue: 50,
+            assetAccountId: assetAccountId,
+            paymentAccountId: 'acc_cash',
+          );
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      final outcomes = await Future.wait<bool>(<Future<bool>>[
+        createAttempt(),
+        createAttempt(),
+      ]);
+      expect(outcomes.where((created) => created), hasLength(1));
+      final persisted = await database.customSelect(
+        '''SELECT
+             (SELECT COUNT(*) FROM fixed_assets WHERE code = 'W07-FA-017-RACE') AS assets,
+             (SELECT COUNT(*) FROM journal_entries WHERE reference_type = 'fixed_asset'
+               AND reference_no = 'W07-FA-017-RACE') AS journals''',
+      ).getSingle();
+      expect(persisted.data['assets'], 1);
+      expect(persisted.data['journals'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC017-RETRY repeated asset code cannot duplicate acquisition posting',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetAccountId = await _w07AssetAccount();
+      Future<void> create() => AccountingService.createFixedAsset(
+            code: 'W07-FA-017-RETRY',
+            name: 'W07 repeated request asset',
+            category: 'equipment',
+            acquisitionDate: DateTime.utc(2026, 1, 1),
+            purchaseValue: 50,
+            assetAccountId: assetAccountId,
+            paymentAccountId: 'acc_cash',
+          );
+      await create();
+      await expectLater(create(), throwsA(isA<Object>()));
+      final persisted = await database.customSelect(
+        '''SELECT
+             (SELECT COUNT(*) FROM fixed_assets WHERE code = 'W07-FA-017-RETRY') AS assets,
+             (SELECT COUNT(*) FROM journal_entries WHERE reference_type = 'fixed_asset'
+               AND reference_no = 'W07-FA-017-RETRY') AS journals''',
+      ).getSingle();
+      expect(persisted.data['assets'], 1);
+      expect(persisted.data['journals'], 1);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC019-NORMAL all-assets depreciation posts each eligible installment',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final assetId = await _w07CreateAsset(
+        database,
+        code: 'W07-FA-019-NORMAL',
+        value: 120,
+        lifeMonths: 3,
+      );
+      final posted = await AccountingService.runDepreciationForAllAssets(
+        throughDate: DateTime.utc(2026, 2, 28),
+      );
+      expect(posted, 2);
+      final rows = await database.customSelect(
+        '''SELECT period_key, amount, accumulated_after, book_value_after
+           FROM fixed_asset_depreciation WHERE asset_id = ? ORDER BY period_key''',
+        variables: <Variable<Object>>[Variable<String>(assetId)],
+      ).get();
+      expect(rows, hasLength(2));
+      expect(rows.map((row) => row.data['period_key']).toList(),
+          <String>['2026-01', '2026-02']);
+      expect(rows.map((row) => (row.data['amount'] as num).toDouble()).toList(),
+          <double>[40, 40]);
+      expect(
+        rows.map((row) => (row.data['book_value_after'] as num).toDouble()).toList(),
+        <double>[80, 40],
+      );
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-ACC017-PERM fixed asset workflow is hidden without accounting permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-ACC018-PERM per-asset depreciation is hidden without accounting permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-ACC019-PERM all-assets depreciation is hidden without accounting permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  test(
+    'AUD-T01C-W07-ACC017-RESTART fixed asset record survives SQLite reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-asset-restart-');
+      final file = File('${directory.path}/assets.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      final assetId = await _w07CreateAsset(
+        database,
+        code: 'W07-FA-017-RESTART',
+        value: 300,
+        lifeMonths: 12,
+      );
+      await database.close();
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+
+      final row = await database.customSelect(
+        'SELECT code, purchase_value, status FROM fixed_assets WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(assetId)],
+      ).getSingle();
+      expect(row.data['code'], 'W07-FA-017-RESTART');
+      expect((row.data['purchase_value'] as num).toDouble(), 300);
+      expect(row.data['status'], 'active');
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-ACC019-RESTART all-assets retry remains empty after SQLite reopen',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('w07-depr-restart-');
+      final file = File('${directory.path}/depreciation.sqlite');
+      var database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      addTearDown(() async {
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      await _w07CreateAsset(
+        database,
+        code: 'W07-FA-019-RESTART',
+        value: 100,
+        lifeMonths: 2,
+      );
+      final cutoff = DateTime.utc(2026, 1, 31);
+      expect(
+        await AccountingService.runDepreciationForAllAssets(throughDate: cutoff),
+        1,
+      );
+      await database.close();
+      database = VentioDriftDatabase(NativeDatabase(file));
+      await database.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(database);
+      expect(
+        await AccountingService.runDepreciationForAllAssets(throughDate: cutoff),
+        0,
+      );
+      final rows = await database.customSelect(
+        'SELECT COUNT(*) AS n FROM fixed_asset_depreciation',
+      ).getSingle();
+      expect(rows.data['n'], 1);
+    },
+  );
 }
