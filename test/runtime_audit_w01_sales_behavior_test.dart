@@ -1327,6 +1327,13 @@ void main() {
     expect(find.textContaining('Restore (2)'), findsOneWidget);
     await tester.tap(find.textContaining('Restore (2)'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('close')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W01 Durable'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    await tester.tap(find.textContaining('Restore (2)'));
+    await tester.pumpAndSettle();
     final deleteRow = find.ancestor(
       of: find.text('W01 delete after restart'),
       matching: find.byType(ListTile),
@@ -1338,7 +1345,11 @@ void main() {
     expect(find.text('W01 delete after restart'), findsNothing);
     await tester.tap(find.text(tr.text('close')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
     expect(find.textContaining('Restore (1)'), findsOneWidget);
+    await tester.tap(find.byTooltip(tr.text('delete')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('items: 0'), findsOneWidget);
     await tester.tap(find.textContaining('Restore (1)'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('W01 durable held'));
