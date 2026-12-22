@@ -117,4 +117,37 @@ void main() {
       await directory.delete(recursive: true);
     }
   });
+
+  test('concurrent write scripts preserve each committed increment', () async {
+    final directory = await Directory.systemTemp.createTemp('t01c_w18_race_');
+    final file = File('${directory.path}/isolated.sqlite');
+    VentioDriftDatabase? db;
+    try {
+      db = await _openIsolatedDatabase(file);
+      await db.customStatement(
+        'ALTER TABLE audit_fixture ADD COLUMN counter INTEGER NOT NULL DEFAULT 0',
+      );
+
+      await Future.wait(<Future<List<SqlEditorResult>>>[
+        DatabaseSqlEditorService.runScript(
+          'UPDATE audit_fixture SET counter = counter + 1 WHERE id = 1',
+          allowWrites: true,
+        ),
+        DatabaseSqlEditorService.runScript(
+          'UPDATE audit_fixture SET counter = counter + 1 WHERE id = 1',
+          allowWrites: true,
+        ),
+      ]);
+
+      final row = await db.customSelect(
+        'SELECT counter FROM audit_fixture WHERE id = 1',
+      ).getSingle();
+      expect(row.data['counter'], 2);
+    } finally {
+      if (db != null && identical(SqliteMigrationManager.database, db)) {
+        await SqliteMigrationManager.shutdown(maxAttempts: 1);
+      }
+      await directory.delete(recursive: true);
+    }
+  });
 }
