@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "90642e2ccc748d5e77025b9f71abc1f1efee44b5",
+  "latestCommit": "2219c1b57425cc5c5c2d97e339aa99c258596dd5",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -960,6 +960,17 @@
     },
     {
       "functionId": "AUX-018",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-AUX-018-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "After migration survives restart, reversing the created receipt voucher returns one, marks it reversed and appends one opposite ledger row.",
+      "independentExpectedBehavior": "A migrated voucher should retain normal reversal behavior after migration and restart.",
+      "fixtureSetup": "File-backed SQLite with legacy receipt migration; restart, ensure no duplicate replay, reverse receipt_voucher and query voucher/ledger state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
       "axis": "sync",
       "caseId": "AUD-T01C-W04-AUX-018-SYNC",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -978,6 +989,39 @@
       "assertionEvidence": "Two concurrent legacy ledger backfill calls and a later rerun leave exactly one RC-W04 cash-ledger row.",
       "independentExpectedBehavior": "Concurrent or repeated compatibility materialization should not duplicate a legacy receipt movement.",
       "fixtureSetup": "Fresh SQLite with one legacy paymentReceived account transaction and one cash location; concurrently run PaymentVoucherService.backfillLegacyCashLedger and count resulting rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-AUX-071-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history backfill failure leaves no orphan ledger row",
+      "assertionEvidence": "Missing cash drawer causes compatibility backfill failure; no cash-ledger row for the source receipt is persisted.",
+      "independentExpectedBehavior": "Compatibility repair should fail atomically instead of creating an orphan ledger entry.",
+      "fixtureSetup": "Fresh SQLite with one legacy receipt and no cash locations; attempt PaymentVoucherService.backfillLegacyCashLedger and query ledger.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-AUX-071-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "After concurrent legacy history materialization, closing/reopening the file-backed database and rerunning leaves one visible history row.",
+      "independentExpectedBehavior": "Materialized legacy cash history should survive restart and remain idempotent.",
+      "fixtureSetup": "Temporary file-backed SQLite with one legacy receipt and drawer; backfill concurrently, reopen DB, rerun backfill and query history.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-AUX-071-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "materialized legacy cash history can be reversed without moving live balance",
+      "assertionEvidence": "The reversal returns one, ledger contains original and opposite $11 movement, and the live drawer remains $100.",
+      "independentExpectedBehavior": "Reversing a historical cash-history row appends an inverse without moving already-posted live cash a second time.",
+      "fixtureSetup": "Fresh SQLite with $100 drawer and legacy $11 receipt row; materialize then reverse its legacy_account_transaction reference.",
       "relatedRiskIds": []
     },
     {
@@ -1099,6 +1143,17 @@
       "assertionEvidence": "Closing with counted cash -0.01 throws ArgumentError.",
       "independentExpectedBehavior": "A cash count below zero is invalid and must be rejected.",
       "fixtureSetup": "Fresh SQLite with a valid open drawer session; request close with counted cash -0.01.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "Closing the shift with an empty permission set throws StateError and leaves the session open with no counted_cash value.",
+      "independentExpectedBehavior": "A user without cash management permission cannot close a drawer session.",
+      "fixtureSetup": "Fresh in-memory SQLite with one open $50 drawer; attempt close with empty permissions and query persisted session.",
       "relatedRiskIds": []
     },
     {
@@ -1411,6 +1466,17 @@
     },
     {
       "functionId": "CSH-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-008-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history backfill failure leaves no orphan ledger row",
+      "assertionEvidence": "Backfill of a legacy cash receipt with no available drawer throws and no ledger row or history item is present afterward.",
+      "independentExpectedBehavior": "An unresolved legacy cash movement must not be partially materialized into cash history.",
+      "fixtureSetup": "Fresh SQLite with a legacy paymentReceived row but no cash location; call backfillLegacyCashLedger, catch failure and query ledger/history.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-008",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W04-CSH-008-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -1516,10 +1582,6 @@
     },
     {
       "functionId": "CSH-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-002",
       "axis": "reversal"
     },
     {
@@ -1529,10 +1591,6 @@
     {
       "functionId": "CSH-008",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-008",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "CSH-009",
@@ -1627,24 +1685,8 @@
       "axis": "permissions"
     },
     {
-      "functionId": "AUX-018",
-      "axis": "reversal"
-    },
-    {
       "functionId": "AUX-071",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-071",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "AUX-071",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-071",
-      "axis": "restart"
     }
   ],
   "potentialDefects": [
