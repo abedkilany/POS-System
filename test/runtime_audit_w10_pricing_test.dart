@@ -282,7 +282,8 @@ void main() {
 
   // AUD-T01C-W10-PRICE-070 covers supplier-price CSV import;
   // AUD-T01C-W10-PRICE-071 checks the saved SQLite row;
-  // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse.
+  // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse;
+  // AUD-T01C-W10-PRICE-073 checks invalid-row rejection.
   testWidgets('supplier price CSV import preserves amount metadata and reaches purchase comparison',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1100);
@@ -296,6 +297,9 @@ void main() {
     final priorPicker = FilePicker.platform;
     FilePicker.platform = _W10CsvPicker(
       'supplier,cost,currency,sku,min,lead,note\n'
+      'W10 Unknown Supplier,1,USD,SKU-X,1,1,unknown supplier\n'
+      'W10 CSV Supplier,-2,USD,SKU-N,1,1,negative cost\n'
+      'W10 CSV Supplier,not-money,USD,SKU-M,1,1,malformed cost\n'
       'W10 CSV Supplier,12.5,LBP,SKU-W10,2,5,keep cool');
     addTearDown(() => FilePicker.platform = priorPicker);
 
@@ -341,6 +345,7 @@ void main() {
     expect(stored.data['lead_time_days'], 5);
     expect(stored.data['notes'], 'keep cool');
     final comparison = store.commerce.supplierPriceComparisonForProduct(product.id);
+    expect(comparison, hasLength(1));
     expect(comparison.single.unitCost, 12.5);
     expect(comparison.single.currency, 'LBP');
   });
