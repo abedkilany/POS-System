@@ -59,3 +59,4 @@
 - Structural recheck remains clean for W01–W03: unique IDs, exact manifest partition, declarations present and `NOT_RUN`.
 - W02 corrected its PUR-019 permission evidence: duplicate button is visible but invocation is a no-op for view-only user; test now taps and asserts no form/row creation. Commits `0fdc8e6` / `46bd7e5`; count remains 62/111.
 - W01 checkpoint `4e11e6a` (test `8316974`): 80/117, 37 remaining. Added held-cart delete with an independent active draft preserved, mapped to SAL-018 invalid boundary. Partial/unaccepted.
+- W01 checkpoint `7f7ed29` (test `7fa6334`): 82/117, 35 remaining. Added empty-cart hold boundary and generated PDF content through the share channel. Partial/unaccepted; review pending.
