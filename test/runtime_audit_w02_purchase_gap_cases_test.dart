@@ -102,6 +102,7 @@ void main() {
       ),
       isTrue,
     );
+    final persistedDraft = await _draft(store);
     await store.security.addOrUpdateRole(
       const UserRole(
         id: 'audit-w02-read-only-role',
@@ -130,7 +131,11 @@ void main() {
         isTrue);
 
     await expectLater(_draft(store), throwsStateError);
-    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    await expectLater(
+      store.commerce.receivePurchase(persistedDraft.id),
+      throwsStateError,
+    );
+    expect(await _rowCount('purchases', '1 = 1', const []), 1);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
@@ -226,6 +231,193 @@ void main() {
       throwsStateError,
     );
     expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
+  });
+
+  test('concurrent receipt of one draft posts its stock and journal once',
+      () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+
+    await Future.wait(<Future<void>>[
+      store.commerce.receivePurchase(draft.id),
+      store.commerce.receivePurchase(draft.id),
+    ]);
+
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(draft.id);
+    expect(persisted, isNotNull);
+    expect(persisted!.status, 'Received');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_type = 'purchase' AND reference_id = ? AND status = 'posted' AND deleted_at = ''",
+        <Object>[draft.id],
+      ),
+      1,
+    );
+    expect(
+      await _rowCount(
+        'stock_movements',
+        "movement_type = 'purchase_receive' AND reference_id = ? AND deleted_at = ''",
+        <Object>[draft.id],
+      ),
+      1,
+    );
+  });
+
+  test('received purchase cancellation reverses physical stock and is replay safe',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+
+    await store.commerce.cancelPurchase(
+      purchase.id,
+      reason: 'W02 cancellation replay fixture',
+    );
+    final afterCancel = await SqliteMigrationManager.database!.customSelect(
+      'SELECT status, reversal_applied FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final cancellationJournalCount = await _rowCount(
+      'journal_entries',
+      "reference_id = ? AND status = 'posted' AND deleted_at = ''",
+      <Object>[purchase.id],
+    );
+    expect(afterCancel.read<String>('status'), 'Cancelled');
+    expect(afterCancel.read<int>('reversal_applied'), 1);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+
+    await store.commerce.cancelPurchase(
+      purchase.id,
+      reason: 'retry of same cancellation',
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_id = ? AND status = 'posted' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      cancellationJournalCount,
+    );
+  });
+
+  test('partial purchase return reduces available units and preserves source',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final sourceLine = purchase.items.single;
+    final returned = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: purchase.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: sourceLine.lineId,
+          productId: _productId,
+          productName: sourceLine.productName,
+          quantity: 2,
+          unitCost: sourceLine.unitCost,
+        ),
+      ],
+      reason: 'W02 partial supplier return',
+    );
+
+    expect(returned.isPurchaseReturn, isTrue);
+    expect(returned.sourcePurchaseId, purchase.id);
+    expect(returned.subtotal, 12);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 3);
+    final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(sourceOnDisk!.status, 'Received');
+    expect(sourceOnDisk.items.single.quantity, 5);
+  });
+
+  test('received purchase edit retains payment and blocks underfunded reduction',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 4,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'partial',
+      paymentMethod: 'Bank transfer',
+      paidAmount: 10,
+    );
+    final changed = await store.commerce.updatePurchaseDraft(
+      purchaseId: purchase.id,
+      expectedVersion: purchase.version,
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+    );
+    expect(changed.isReceived, isTrue);
+    expect(changed.paidAmount, 10);
+    expect(changed.balanceDue, 20);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 5);
+
+    await expectLater(
+      store.commerce.updatePurchaseDraft(
+        purchaseId: purchase.id,
+        expectedVersion: changed.version,
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 1,
+            unitCost: 6,
+          ),
+        ],
+      ),
+      throwsStateError,
+    );
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(persisted!.items.single.quantity, 5);
+    expect(persisted.paidAmount, 10);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 5);
   });
 
   test('purchase settlement replay with same key posts only one supplier payment',
