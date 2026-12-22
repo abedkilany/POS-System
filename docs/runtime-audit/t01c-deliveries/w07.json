@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c279a8165f22fd970223a1dab19906cb537780c4",
+  "latestCommit": "2283d3f5867ab6119676f116aab7cecb6835142e",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -567,6 +567,17 @@
       "independentExpectedBehavior": "A zero quantity difference creates no variance report row.",
       "fixtureSetup": "Phase 5 SQLite store; one $7 product at quantity 5; approved inventory count records the same quantity.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC018-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-RESTART persisted depreciation remains idempotent after reopen",
+      "assertionEvidence": "Runs one $120/3-month asset installment on a file-backed SQLite database, closes/reopens the same file, confirms the persisted $40 installment and $80 book value, and verifies a repeated run posts zero rows.",
+      "independentExpectedBehavior": "A persisted January installment survives process/database reopen and is not posted a second time for the same period.",
+      "fixtureSetup": "Temporary file-backed SQLite, fixed asset acquired 2026-01-01 for $120 with 3-month life, depreciation cutoff 2026-01-31; manager is rebound to reopened database before read/retry.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -609,10 +620,6 @@
     {
       "functionId": "ACC-018",
       "axis": "reversal"
-    },
-    {
-      "functionId": "ACC-018",
-      "axis": "restart"
     },
     {
       "functionId": "ACC-018",
