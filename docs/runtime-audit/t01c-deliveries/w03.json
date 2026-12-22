@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b13993de4a7425f29ed29b73447682679f8e49ae",
+  "latestCommit": "1e463710b73f23a679faa9f4c7bd7e89881c99a4",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1493,25 +1493,42 @@
       "independentExpectedBehavior": "failed foundation default seeding is recovered safely by retrying initialization, with no partial accounting defaults retained",
       "fixtureSetup": "For UI replay, real AppStore and AccountingPage with the active authorized session; invoke the same mounted mutation control callback twice and assert a single confirmation dialog. For foundation recovery, isolated NativeDatabase.memory with an aborting seed trigger, SQL state reads, trigger removal, then repeated actual initialization.",
       "relatedRiskIds": []
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "ACC-015",
       "axis": "sync",
-      "reason": "Created cost-center and branch rows are persisted locally, but a behavioral full_store export probe contains neither master-data collection. The snapshot catalog and create workflow expose no sync/import path for these rows, so the required sync behavior remains unsupported."
+      "caseId": "AUD-T01C-W03-ACC-015-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "same-company client receives host cost center and accounting branch",
+      "assertionEvidence": "the host creates both shared master-data rows; full_store payload and second-store client assertions require these records to appear after import",
+      "independentExpectedBehavior": "Authorized devices paired to the same company must receive the host-created shared accounting master data after the supported sync snapshot import.",
+      "fixtureSetup": "SQLite host AppStore creates cost-center and accounting-branch rows and exports full_store chunks; host is shut down; fresh client AppStore with matching store/branch identity and host device imports the serialized snapshot; assert client SQLite rows and snapshot collections.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-021",
       "axis": "sync",
-      "reason": "The created cost center is present in SQLite, but a behavioral full_store export probe contains no costCenters collection. No public sync/import path for this master-data table is available, so this pair remains unclosed."
+      "caseId": "AUD-T01C-W03-ACC-021-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "same-company client receives host cost center and accounting branch",
+      "assertionEvidence": "the host-created cost-center code/name must be in the exported collection and visible in the paired client SQLite database after snapshot import",
+      "independentExpectedBehavior": "Authorized devices paired to the same company must receive the host-created shared accounting master data after the supported sync snapshot import.",
+      "fixtureSetup": "SQLite host AppStore creates cost-center and accounting-branch rows and exports full_store chunks; host is shut down; fresh client AppStore with matching store/branch identity and host device imports the serialized snapshot; assert client SQLite rows and snapshot collections.",
+      "relatedRiskIds": []
     },
     {
       "functionId": "ACC-022",
       "axis": "sync",
-      "reason": "The created branch is present in SQLite, but a behavioral full_store export probe contains no accountingBranches collection. No public sync/import path for this master-data table is available, so this pair remains unclosed."
+      "caseId": "AUD-T01C-W03-ACC-022-SYNC",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "same-company client receives host cost center and accounting branch",
+      "assertionEvidence": "the host-created accounting-branch code/name must be in the exported collection and visible in the paired client SQLite database after snapshot import",
+      "independentExpectedBehavior": "Authorized devices paired to the same company must receive the host-created shared accounting master data after the supported sync snapshot import.",
+      "fixtureSetup": "SQLite host AppStore creates cost-center and accounting-branch rows and exports full_store chunks; host is shut down; fresh client AppStore with matching store/branch identity and host device imports the serialized snapshot; assert client SQLite rows and snapshot collections.",
+      "relatedRiskIds": []
     }
   ],
+  "remainingPairs": [],
   "potentialDefects": [
     {
       "functionId": "ACC-006",
@@ -1522,6 +1539,11 @@
       "functionId": "ACC-020",
       "axis": "retry_idempotency",
       "description": "Potential duplicate accounting period after rapid repeated UI callback dispatch: the period-create dialog path has no visible in-flight request identity or guard. The new contract test asserts one confirmation dialog; execution is NOT_RUN, so whether the callback sequence opens parallel dialogs remains unverified."
+    },
+    {
+      "functionId": "ACC-015/ACC-021/ACC-022",
+      "axis": "sync",
+      "description": "Potential required master-data synchronization gap: locally persisted cost-center and branch rows are absent from both the full_store export collections and the phase8 accounting delta collection map; the new same-company host/client contract test asserts delivery after import. Execution is NOT_RUN."
     }
   ],
   "status": "PARTIAL_WRITTEN",
