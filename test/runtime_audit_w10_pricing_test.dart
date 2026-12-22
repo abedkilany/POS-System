@@ -383,7 +383,8 @@ void main() {
     reloaded.dispose();
   });
 
-  // AUD-T01C-W10-PRICE-052/053 cover missing-product and read-permission boundaries.
+  // AUD-T01C-W10-PRICE-052 covers missing-product boundaries; AUD-T01C-W10-PRICE-053 covers
+  // read-permission boundaries.
   test('supplier purchase price comparison is scoped to product and requires view permission', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
