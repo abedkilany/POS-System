@@ -85,10 +85,15 @@ void main() {
 
   test('LAN pairing code generation saves a local code and expiry', () async {
     final fixture = await _storeWithRole(DeviceRole.host);
-    final store = fixture.store;
-    _disposeFixture(store, fixture.directory);
+    var activeStore = fixture.store;
+    addTearDown(() async {
+      activeStore.dispose();
+      await LocalDatabaseService.flushPendingWrites();
+      await LocalDatabaseService.resetForTesting();
+      await fixture.directory.delete(recursive: true);
+    });
     await _hostSettings().save();
-    final boundary = _LocalLanStartBoundary(store);
+    final boundary = _LocalLanStartBoundary(activeStore);
     final adapter = LanSyncTransportAdapter(
       service: boundary,
       settings: _hostSettings(),
@@ -125,6 +130,21 @@ void main() {
     expect(
         stored['pairingCodeExpiresAt'], result.expiresAt!.toIso8601String());
     expect(boundary.requestedPorts, <int>[18787]);
+
+    activeStore.dispose();
+    await LocalDatabaseService.flushPendingWrites();
+    await LocalDatabaseService.resetForTesting();
+    final reopenedDb = VentioDriftDatabase(NativeDatabase(File(
+        '${fixture.directory.path}${Platform.pathSeparator}pairing.sqlite')));
+    await reopenedDb.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDb);
+    activeStore = AppStore();
+    await activeStore.runtime.initialize();
+    final reloaded = LanSyncSettings.load();
+    expect(reloaded.secret, result.code);
+    expect(reloaded.pairingCodeExpiresAt, result.expiresAt);
+    expect(reloaded.setupComplete, isTrue);
+    expect(reloaded.isHost, isTrue);
   });
 
   test('LAN pairing code generation refuses a Client before host start',
