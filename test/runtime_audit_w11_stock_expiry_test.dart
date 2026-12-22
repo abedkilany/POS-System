@@ -11,6 +11,7 @@ import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/stock_movement.dart';
 import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/warehouse.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -684,7 +685,51 @@ void main() {
     expect(persistedWarehouse, warehouse.id);
   });
 
-// Assigned case IDs: AUD-T01C-W11-INV-002-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-002-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-002-CONCURRENCY
+  test('AUD-T01C-W11-INV002-BOUNDARY: unknown selection falls back to default warehouse',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-sale-fallback-product',
+        code: 'W11-SALE-FALLBACK',
+        stock: 0,
+      ),
+    );
+    await store.inventory.adjustStock(
+      productId: 'w11-sale-fallback-product',
+      warehouseId: Warehouse.defaultId,
+      quantityDelta: 2,
+      reason: 'default warehouse sale fallback fixture',
+      operationReferenceId: 'AUD-T01C-W11-INV002-FALLBACK-OPEN',
+    );
+    await Future.wait(<Future<void>>[
+      store.inventory.setSaleWarehouseId('missing-sales-warehouse'),
+      store.inventory.setSaleWarehouseId('missing-sales-warehouse'),
+    ]);
+    expect(store.inventory.saleWarehouseId, 'missing-sales-warehouse');
+    final sale = await store.commerce.createSale(
+      customerName: 'W11 fallback customer',
+      paymentMethod: 'Credit',
+      paymentStatus: 'credit',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: 'w11-sale-fallback-product',
+          productName: 'W11 fallback product',
+          quantity: 1,
+          unitPrice: 10,
+        ),
+      ],
+    );
+    expect(sale.warehouseId, Warehouse.defaultId);
+    expect(
+      await store.inventory.totalStockFromSqlite('w11-sale-fallback-product'),
+      1,
+    );
+  });
+
+  // Assigned case IDs: AUD-T01C-W11-INV-002-PERMISSIONS
 // Assigned case IDs: AUD-T01C-W11-INV-002-FAILURE_ATOMICITY
   test('AUD-T01C-W11-INV002-PERMISSION: sale warehouse setting requires settings access',
       () async {
@@ -743,7 +788,37 @@ void main() {
     expect(reopenedMethod, InventoryCostingMethod.fifo);
   });
 
-// Assigned case IDs: AUD-T01C-W11-INV-003-PERMISSIONS
+  // Assigned case IDs: AUD-T01C-W11-INV-003-FAILURE_ATOMICITY
+  test('AUD-T01C-W11-INV003-ATOMICITY: failed costing transition preserves method',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    final db = SqliteMigrationManager.database!;
+    final beforeCount = store.catalog.costingMethodHistory.length;
+    await db.customStatement('''
+      CREATE TRIGGER w11_costing_history_abort
+      BEFORE INSERT ON costing_method_history
+      WHEN NEW.method = 'fifo'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected costing history failure');
+      END
+    ''');
+    await expectLater(
+      store.inventory.setInventoryCostingMethod(
+        InventoryCostingMethod.fifo,
+        reason: 'injected persistence failure',
+      ),
+      throwsA(anything),
+    );
+    await db.customStatement('DROP TRIGGER w11_costing_history_abort');
+    expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.batch);
+    expect(store.catalog.costingMethodHistory.length, beforeCount);
+    final fifoRows = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM costing_method_history WHERE method = 'fifo' AND deleted_at = ''",
+    ).getSingle();
+    expect((fifoRows.data['n'] as num).toInt(), 0);
+  });
+
+  // Assigned case IDs: AUD-T01C-W11-INV-003-PERMISSIONS
   test('AUD-T01C-W11-INV003-PERMISSION: costing transition rejects unprivileged user',
       () async {
     final store = await support.readyPhase5SqliteStore();
