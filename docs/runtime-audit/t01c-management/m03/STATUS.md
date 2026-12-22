@@ -19,9 +19,9 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | Worker | Assigned gaps | State |
 | --- | ---: | --- |
 | W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |
-| W18 | 94 | Partial delivery accepted: 52 claims, 42 remaining |
-| W19 | 90 | Partial delivery accepted: 27 claims, 63 remaining |
-| W20 | 120 | Partial delivery accepted: 51 claims, 69 remaining |
+| W18 | 94 | Partial delivery accepted: 53 claims, 41 remaining |
+| W19 | 90 | Partial delivery accepted: 28 claims, 62 remaining |
+| W20 | 120 | Partial delivery accepted: 53 claims, 67 remaining |
 | W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
@@ -115,5 +115,8 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W18 added deletion and restoration of an application key through the real file-backed database service; repeated deletion stays absent after reopen, restoration writes the exact value, and SQLite integrity remains sound. Accepted SYS-039.normal/physical_reads_writes/retry_idempotency/reversal/restart. Test `6ea981b`; delivery `7adac22`.
 - W19 strengthened LAN pairing contract-to-settings mapping by matching the returned pairing code, transport, Store/branch, Host and expiry to locally persisted settings. Accepted SYS-021.cross_module. Test `16a896f`; delivery `fc36c20`. No listener or peer success is claimed.
 - W20 added deletion replay for one pending device while verifying another device's distinct wipe token and pending state survive reopen. Accepted SYS-026.retry_idempotency. Test `ae989ff`; delivery `00d1f30`. No client wipe completion is claimed.
+- W20 added Client-side authorization guards for Direct suspend and revoke: both commands stop before the HTTP fake, preserve local device flags and outbox state, and remain unchanged after reopen. Accepted SYS-024/025.permissions. Test `e69a87b`; delivery `680c13c`. No remote policy is claimed.
+- W18 added concurrent typed customer edits through the database service. The resulting single row matches one complete submitted name/address pair and SQLite integrity remains valid. Accepted SYS-011.concurrency. Test `4318ad0`; delivery `f192d54`.
+- W19 added concurrent Direct claims against a deterministic local same-Store response; both calls converge on one coherent client identity and one persisted settings row. Accepted SYS-014.concurrency. Test `ad2d0da`; delivery `348f972`. No remote acceptance or peer behavior is claimed.
 
-Accepted partial delivery total: 256 exact pairs across all eight workers. M03 still has 507 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 259 exact pairs across all eight workers. M03 still has 504 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
