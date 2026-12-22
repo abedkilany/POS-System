@@ -57,3 +57,4 @@
 - W03 has 18 pairs remaining and was asked to continue direct permission/replay/sync/failure behavior attempts rather than close the assignment with those gaps.
 - W01 checkpoint `afd5435`: 79/117, 38 remaining. Added zero-quantity cart boundary, catalog-to-quick-tile path, physical stock preservation and quantity boundary evidence. Structural checks pass; semantic review pending.
 - Structural recheck remains clean for W01–W03: unique IDs, exact manifest partition, declarations present and `NOT_RUN`.
+- W02 corrected its PUR-019 permission evidence: duplicate button is visible but invocation is a no-op for view-only user; test now taps and asserts no form/row creation. Commits `0fdc8e6` / `46bd7e5`; count remains 62/111.
