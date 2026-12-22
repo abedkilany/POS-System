@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2d3f119300063eb093a25cb930e2583988206379",
+  "latestCommit": "cb4116eac988125ac214e575025e06428a0cd3d1",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -822,6 +822,72 @@
       "independentExpectedBehavior": "After setting the default sale invoice currency to LBP, the active LBP override of 1,800,000 converts to USD 20 at 90,000 LBP/USD; changing the default back to USD selects stored USD 10 base price. Both expected values are independently calculated.",
       "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-003-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale freezes the configured branch list at posting; a later profile edit removing that branch leaves the snapshot branch unchanged.",
+      "independentExpectedBehavior": "A posted sale freezes the configured branch list at posting; a later profile edit removing that branch leaves the snapshot branch unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-004-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale preserves the configured legal and trade names after the current profile is later edited.",
+      "independentExpectedBehavior": "A posted sale preserves the configured legal and trade names after the current profile is later edited.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-005-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale preserves the logo file metadata that was configured at posting.",
+      "independentExpectedBehavior": "A posted sale preserves the logo file metadata that was configured at posting.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-008-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "The posted document snapshot preserves the invoice prefix present at posting after the live profile changes.",
+      "independentExpectedBehavior": "The posted document snapshot preserves the invoice prefix present at posting after the live profile changes.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-020-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A branch created in store settings is present in a subsequently posted sale snapshot.",
+      "independentExpectedBehavior": "A branch created in store settings is present in a subsequently posted sale snapshot.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-022-X-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale snapshot retains the sale invoice currency default that was active when the sale was created.",
+      "independentExpectedBehavior": "A posted sale snapshot retains the sale invoice currency default that was active when the sale was created.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -855,10 +921,6 @@
     },
     {
       "functionId": "SET-003",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-003",
       "axis": "retry_idempotency"
     },
     {
@@ -867,19 +929,11 @@
     },
     {
       "functionId": "SET-004",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-004",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-004",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-005",
@@ -907,19 +961,11 @@
     },
     {
       "functionId": "SET-008",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SET-008",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-008",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-020",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-020",
@@ -943,5 +989,5 @@
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "2d3f119300063eb093a25cb930e2583988206379"
+  "latestTestCommit": "cb4116eac988125ac214e575025e06428a0cd3d1"
 }
