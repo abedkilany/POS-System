@@ -2,7 +2,7 @@
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "71d3055286247d20be0c8c93e051ebf52352d796",
+  "latestCommit": "622cf8c407302315ec322d6b664667ff052dc7f5",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -639,6 +639,28 @@
       "independentExpectedBehavior": "Receiving 30 from a customer on account must reduce the customer receivable by 30 and balance cash debit 30 against receivable credit 30, even when no invoice allocation is supplied.",
       "fixtureSetup": "Fresh Phase 5 SQLite/AppStore store; seed one open cash drawer, create a direct 30 cash receipt for a unique customer with no allocations, then inspect the returned voucher, account_transactions, and posted journal rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-004",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W06-CUS004-REVERSAL",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS004-REVERSAL reversing unallocated receipt restores customer balance",
+      "assertionEvidence": "The 22.50 receipt becomes reversed and exactly two active customer subledger movements net to zero debit minus credit.",
+      "independentExpectedBehavior": "Reversing a customer receipt must restore the customer ledger to its pre-receipt balance while retaining the voucher as reversed history.",
+      "fixtureSetup": "Fresh SQLite/AppStore fixture, one seeded open cash drawer, create an unallocated 22.50 receipt, reverse through PaymentVoucherService, then inspect the voucher and active account transaction rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-006",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W06-CUS006-CALC",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS006-CALC customer ledger projection equals independently summed debit minus credit",
+      "assertionEvidence": "A 36.25 customer receipt appears as one credit in the AppStore ledger projection; both cached balance and an independent SQLite SUM(debit-credit) equal -36.25.",
+      "independentExpectedBehavior": "Customer ledger balance is independently the sum of debit minus credit; a 36.25 credit receipt against a zero starting balance yields -36.25.",
+      "fixtureSetup": "Fresh AppStore/SQLite fixture; call the public account settlement port for a unique customer using noncash bank transfer, then compare its read projection to durable transaction rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -657,10 +679,6 @@
     {
       "functionId": "CUS-004",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "CUS-004",
-      "axis": "reversal"
     },
     {
       "functionId": "CUS-004",
@@ -685,10 +703,6 @@
     {
       "functionId": "CUS-006",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CUS-006",
-      "axis": "calculation"
     },
     {
       "functionId": "CUS-007",
