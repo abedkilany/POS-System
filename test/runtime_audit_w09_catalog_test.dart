@@ -7,6 +7,19 @@ import 'package:ventio/models/catalog_item.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
+Future<int> _syncEventCount(String entityType, String entityId, String operation) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM sync_events '
+    'WHERE entity_type = ? AND entity_id = ? AND operation = ?',
+    variables: <Variable<Object>>[
+      Variable<String>(entityType),
+      Variable<String>(entityId),
+      Variable<String>(operation),
+    ],
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
 void main() {
   late AppStore store;
 
@@ -53,6 +66,34 @@ void main() {
     expect(store.catalog.productById(product.id)!.stock, closeTo(3.25, 0.000001));
   });
 
+  test('AUD-T01C-W09-015 concurrent product creates retain both distinct IDs',
+      () async {
+    final first = support.phase5Product(
+      id: 'w09-concurrent-product-a',
+      code: 'W09-CONCURRENT-A',
+      stock: 0,
+      price: 8,
+    );
+    final second = support.phase5Product(
+      id: 'w09-concurrent-product-b',
+      code: 'W09-CONCURRENT-B',
+      stock: 0,
+      price: 11,
+    );
+    await Future.wait(<Future<void>>[
+      store.catalog.addOrUpdateProduct(first),
+      store.catalog.addOrUpdateProduct(second),
+    ]);
+
+    expect(store.catalog.productById(first.id)!.price, 8);
+    expect(store.catalog.productById(second.id)!.price, 11);
+    final row = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n FROM products WHERE id IN "
+      "('w09-concurrent-product-a', 'w09-concurrent-product-b')",
+    ).getSingle();
+    expect((row.data['n'] as num).toInt(), 2);
+  });
+
   test('AUD-T01C-W09-003 product edit is denied before changing saved values',
       () async {
     final product = support.phase5Product(
@@ -84,6 +125,40 @@ void main() {
       "SELECT price FROM products WHERE id = 'w09-permission-product'",
     ).getSingle();
     expect((rows.data['price'] as num).toDouble(), 10);
+  });
+
+  test('AUD-T01C-W09-016 concurrent product edits retain each independent update',
+      () async {
+    final first = support.phase5Product(
+      id: 'w09-concurrent-edit-a',
+      code: 'W09-CONCURRENT-EDIT-A',
+      stock: 0,
+      price: 8,
+    );
+    final second = support.phase5Product(
+      id: 'w09-concurrent-edit-b',
+      code: 'W09-CONCURRENT-EDIT-B',
+      stock: 0,
+      price: 11,
+    );
+    await store.catalog.addOrUpdateProduct(first);
+    await store.catalog.addOrUpdateProduct(second);
+    await Future.wait(<Future<void>>[
+      store.catalog.addOrUpdateProduct(first.copyWith(price: 13)),
+      store.catalog.addOrUpdateProduct(second.copyWith(price: 17)),
+    ]);
+
+    final rows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id, price FROM products WHERE id IN "
+      "('w09-concurrent-edit-a', 'w09-concurrent-edit-b')",
+    ).get();
+    expect(rows.length, 2);
+    final amountById = <String, double>{
+      for (final row in rows)
+        row.data['id'] as String: (row.data['price'] as num).toDouble(),
+    };
+    expect(amountById['w09-concurrent-edit-a'], 13);
+    expect(amountById['w09-concurrent-edit-b'], 17);
   });
 
   test('AUD-T01C-W09-004 product deletion rejects referenced products atomically',
@@ -213,6 +288,9 @@ void main() {
       ).getSingle();
       expect(row.data['id'], entry.$2);
     }
+    expect(await _syncEventCount('category', 'w09-persist-category', 'create'), 1);
+    expect(await _syncEventCount('brand', 'w09-persist-brand', 'create'), 1);
+    expect(await _syncEventCount('unit', 'w09-persist-unit', 'create'), 1);
   });
 
   test('AUD-T01C-W09-010 catalog writes require catalog management permission',
@@ -292,6 +370,138 @@ void main() {
         isFalse);
   });
 
+  test('AUD-T01C-W09-011 concurrent duplicate catalog creates leave one item',
+      () async {
+    Future<bool> attempt(Future<void> Function() operation) async {
+      try {
+        await operation();
+        return true;
+      } on ArgumentError {
+        return false;
+      }
+    }
+
+    final results = await Future.wait(<Future<bool>>[
+      attempt(() => store.catalog.addOrUpdateCategory(
+            CatalogItem(id: 'w09-race-cat-a', nameEn: 'Race category', nameAr: ''),
+          )),
+      attempt(() => store.catalog.addOrUpdateCategory(
+            CatalogItem(id: 'w09-race-cat-b', nameEn: ' race category ', nameAr: ''),
+          )),
+      attempt(() => store.catalog.addOrUpdateBrand(
+            CatalogItem(id: 'w09-race-brand-a', nameEn: 'Race brand', nameAr: ''),
+          )),
+      attempt(() => store.catalog.addOrUpdateBrand(
+            CatalogItem(id: 'w09-race-brand-b', nameEn: ' race brand ', nameAr: ''),
+          )),
+      attempt(() => store.catalog.addOrUpdateUnit(
+            CatalogItem(id: 'w09-race-unit-a', nameEn: 'Race unit', nameAr: ''),
+          )),
+      attempt(() => store.catalog.addOrUpdateUnit(
+            CatalogItem(id: 'w09-race-unit-b', nameEn: ' race unit ', nameAr: ''),
+          )),
+    ]);
+
+    expect(results.where((accepted) => accepted).length, 3);
+    expect(
+      store.catalog.categories.where(
+        (item) => item.nameEn.trim().toLowerCase() == 'race category',
+      ).length,
+      1,
+    );
+    expect(
+      store.catalog.brands.where(
+        (item) => item.nameEn.trim().toLowerCase() == 'race brand',
+      ).length,
+      1,
+    );
+    expect(
+      store.catalog.units.where(
+        (item) => item.nameEn.trim().toLowerCase() == 'race unit',
+      ).length,
+      1,
+    );
+  });
+
+  test('AUD-T01C-W09-012 repeating product edits keeps one durable product row',
+      () async {
+    final product = support.phase5Product(
+      id: 'w09-repeat-edit',
+      code: 'W09-REPEAT-EDIT',
+      stock: 0,
+      price: 12,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    final edit = product.copyWith(name: 'Renamed once', price: 15);
+    await store.catalog.addOrUpdateProduct(edit);
+    await store.catalog.addOrUpdateProduct(edit);
+
+    final row = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n, name, price FROM products WHERE id = 'w09-repeat-edit'",
+    ).getSingle();
+    expect((row.data['n'] as num).toInt(), 1);
+    expect(row.data['name'], 'Renamed once');
+    expect((row.data['price'] as num).toDouble(), 15);
+  });
+
+  test('AUD-T01C-W09-013 repeated product deletion remains a single tombstone',
+      () async {
+    final product = support.phase5Product(
+      id: 'w09-repeat-delete',
+      code: 'W09-REPEAT-DELETE',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.deleteProduct(product.id);
+    await store.catalog.deleteProduct(product.id);
+
+    final row = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n, deleted_at FROM products WHERE id = 'w09-repeat-delete'",
+    ).getSingle();
+    expect((row.data['n'] as num).toInt(), 1);
+    expect(row.data['deleted_at'], isNotEmpty);
+  });
+
+  test('AUD-T01C-W09-014 replaying catalog rename preserves linked values',
+      () async {
+    final category =
+        CatalogItem(id: 'w09-replay-category', nameEn: 'Before', nameAr: '');
+    final brand =
+        CatalogItem(id: 'w09-replay-brand', nameEn: 'Before brand', nameAr: '');
+    final unit =
+        CatalogItem(id: 'w09-replay-unit', nameEn: 'Before unit', nameAr: '');
+    await store.catalog.addOrUpdateCategory(category);
+    await store.catalog.addOrUpdateBrand(brand);
+    await store.catalog.addOrUpdateUnit(unit);
+    final product = support
+        .phase5Product(
+          id: 'w09-replay-product',
+          code: 'W09-REPLAY',
+          stock: 0,
+        )
+        .copyWith(
+          category: category.nameEn,
+          brand: brand.nameEn,
+          unit: unit.nameEn,
+        );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'After'));
+    await store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'After'));
+    await store.catalog.addOrUpdateBrand(brand.copyWith(nameEn: 'After brand'));
+    await store.catalog.addOrUpdateBrand(brand.copyWith(nameEn: 'After brand'));
+    await store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'After unit'));
+    await store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'After unit'));
+
+    final saved = store.catalog.productById(product.id)!;
+    expect(saved.category, 'After');
+    expect(saved.brand, 'After brand');
+    expect(saved.unit, 'After unit');
+    final rows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n FROM products WHERE id = 'w09-replay-product'",
+    ).getSingle();
+    expect((rows.data['n'] as num).toInt(), 1);
+  });
+
   test('AUD-T01C-W09-008 catalog rename propagates by type and persists',
       () async {
     final category =
@@ -336,6 +546,9 @@ void main() {
     ).getSingle();
     expect(brandRow.data['name_en'], 'Mill C');
     expect(unitRow.data['name_en'], 'Carton');
+    expect(await _syncEventCount('category', category.id, 'update'), 1);
+    expect(await _syncEventCount('brand', brand.id, 'update'), 1);
+    expect(await _syncEventCount('unit', unit.id, 'update'), 1);
   });
 
   test('AUD-T01C-W09-009 replacing a used category and unit updates product refs',
@@ -400,5 +613,8 @@ void main() {
     expect(unitRow.data['deleted_at'], isNotEmpty);
     expect(productRow.data['category'], newCategory.nameEn);
     expect(productRow.data['unit'], newUnit.nameEn);
+    expect(await _syncEventCount('category', oldCategory.id, 'delete'), 1);
+    expect(await _syncEventCount('unit', oldUnit.id, 'delete'), 1);
+    expect(await _syncEventCount('product', product.id, 'update'), 2);
   });
 }
