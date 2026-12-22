@@ -441,7 +441,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('AUD-T01C-W01-0010 quick grid selection persists across page remount',
+  testWidgets('AUD-T01C-W01-0010 quick tile adds, changes quantity, and removes cart line',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -846,7 +846,7 @@ void main() {
     expect(settled.balanceDue, 20);
   });
 
-  testWidgets('AUD-T01C-W01-0021 clear cart is absent when empty and denied without sales access',
+  testWidgets('AUD-T01C-W01-0021 hold, restore, and clear cart honor empty and restricted boundaries',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -1070,5 +1070,71 @@ void main() {
     expect(find.text('Coffee'), findsOneWidget);
     expect(find.textContaining('30.00'), findsWidgets);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AUD-T01C-W01-0026 held-cart restore is disabled for a restricted seller',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 protected');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-restore-denied',
+        fullName: 'W01 restore denied',
+        username: 'w01-restore-denied',
+        passwordHash: '',
+        roleId: 'w01-restore-denied-role',
+      ),
+      currentRole: 'w01-restore-denied-role',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final restore = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, 'Restore (1)'),
+    );
+    expect(restore.onPressed, isNull);
+    expect(find.text('W01 protected'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('AUD-T01C-W01-0027 restricted seller cannot issue sale cash refund',
+      () async {
+    final store = await _openSalesFixture();
+    final sale = await _postCreditSale(store);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w01-refund-denied',
+        fullName: 'W01 refund denied',
+        username: 'w01-refund-denied',
+        passwordHash: '',
+        roleId: 'w01-refund-denied-role',
+      ),
+      currentRole: 'w01-refund-denied-role',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    final beforeDeniedRefund = await _businessSnapshot();
+    await expectLater(
+      store.commerce.refundSaleCash(
+        saleId: sale.id,
+        amount: 1,
+        idempotencyKey: 'w01-restricted-refund',
+      ),
+      throwsStateError,
+    );
+    expect(await _businessSnapshot(), beforeDeniedRefund);
   });
 }
