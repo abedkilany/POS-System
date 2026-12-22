@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f585169db6ba3852dd5a20d0dea5004659e0cd9c",
+  "latestCommit": "22c6a171d6fab4ea3f3bc2b277304261677e963a",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -691,6 +691,28 @@
       "independentExpectedBehavior": "Editing a supplier return changes the inventory projection consistently with the return record.",
       "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-024",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "created purchase draft has a durable purchase sync event",
+      "assertionEvidence": "SQLite sync_events has a purchase/create event tied to the new draft ID; draft leaves physical stock at zero.",
+      "independentExpectedBehavior": "Persisting a draft records the operation for sync while leaving inventory untouched until receipt.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with one seeded product; create a credit draft and query sync_events by entity_type/entity_id.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-025",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "partial purchase return reduces available units and preserves source",
+      "assertionEvidence": "SQLite sync_events contains the create_return operation for the linked return ID.",
+      "independentExpectedBehavior": "A created purchase return is represented in the durable synchronization event log.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; receive five source units, authorize return workflow, return two linked units, query event by return ID.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -705,10 +727,6 @@
     {
       "functionId": "PUR-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-001",
-      "axis": "sync"
     },
     {
       "functionId": "PUR-002",
@@ -765,10 +783,6 @@
     {
       "functionId": "PUR-007",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-007",
-      "axis": "sync"
     },
     {
       "functionId": "PUR-008",
