@@ -61,4 +61,4 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W24 partial handoff accepted after reviewing isolated file-backed backup/restore/reset behavior, actual close/reopen durability, authorized and denied sensitive actions, and target-scoped sync queue recovery. Claims: 27/108; 81 remain. Test commit `13176b2`; delivery commit `d54acf0`; merged at `bc2af76` and pushed both branches.
 - W24 is active.
 
-Accepted partial delivery total: 104 exact pairs across all eight workers. M03 still has 659 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 108 exact pairs across all eight workers. M03 still has 655 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
