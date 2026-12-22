@@ -435,3 +435,7 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Recomputed counts directly from all 4,596 matrix rows. The correct current totals are 999 REQUIRED rows planned and 2,429 gaps (29.14% planned coverage). A previous checkpoint summary was six planned rows too high; corrected checkpoint and queue summaries to the matrix count.
 - Rewrote `COVERAGE_MATRIX.md` with current coverage percentages for all 12 approved axes and 18 function groups.
 - Extended the static validator to recompute planned rows and require `planned + gaps = 3,428`.
+
+## Resume point
+
+T01c remains open with 2,429 gaps. Continue the INV workflow queue item in this order: INV-005 remaining permission/retry/concurrency/restart/sync, INV-006/007 remaining concurrency/restart/sync and permission boundaries, INV-015 restart, then INV-018 permission/cross-module/concurrency/reversal/restart/sync. Keep execution status `NOT_RUN`; do not advance to T02.

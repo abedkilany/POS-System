@@ -6,7 +6,7 @@
   "latestObservedRemoteHead": "2af01cdd11e81a84b0a30ed5b82c02110ba32046",
   "workCommit": "2af01cdd11e81a84b0a30ed5b82c02110ba32046",
   "phase": "T01c-in-progress",
-  "nextTask": "Continue behavioral test implementation by functional batch; next batch: inventory count/transfer/waste workflows and mapped REQUIRED rows. All authored cases remain NOT_RUN.",
+  "nextTask": "Continue the INV section: cover remaining INV-005 permission/retry/concurrency/restart/sync requirements; INV-006/007 concurrency/restart/sync and remaining permission boundaries; INV-015 restart; then INV-018 permissions/cross-module/concurrency/reversal/restart/sync. Preserve NOT_RUN and do not advance to T02.",
   "completedBatches": [
     "ACC-journal-cash-cheque",
     "ACC-complete-source-review",

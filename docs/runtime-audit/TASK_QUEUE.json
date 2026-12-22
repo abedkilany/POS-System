@@ -417,9 +417,16 @@
       "id": "T01C-INV-INVENTORY-WORKFLOWS",
       "phase": "T01c",
       "group": "INV",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "scope": "inventory count, transfer, waste/loss, and batch trace workflows",
-      "next": true
+      "next": true,
+      "nextTaskDetails": [
+        "INV-005 remaining permission/retry/concurrency/restart/sync",
+        "INV-006/007 remaining concurrency/restart/sync and permission boundaries",
+        "INV-015 restart",
+        "INV-018 permission/cross-module/concurrency/reversal/restart/sync"
+      ],
+      "remainingGapRowsAtStart": 2429
     },
     {
       "id": "T01C-INV-COUNT-APPROVAL-CALCULATION",
@@ -567,5 +574,6 @@
     "plannedNotRun": 999,
     "remainingGaps": 2429,
     "sourceContractOnlyAuthored": 148
-  }
+  },
+  "nextTask": "T01C-INV-INVENTORY-WORKFLOWS"
 }
