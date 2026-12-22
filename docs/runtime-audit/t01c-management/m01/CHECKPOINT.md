@@ -53,3 +53,5 @@
 - W03 reports correction at test `9df3e6e` / metadata `df02b7b` for ACC-004 declaration/evidence; current count remains 78/96, 18 remaining. Manager structural recheck is pending after that update.
 - Latest static recheck: W01 76/117 (41 remaining), W02 61/111 (50 remaining), W03 78/96 (18 remaining). All three have unique case IDs, exact assigned/claimed/remaining partitions, literal declarations and `execution=NOT_RUN`.
 - W01 checkpoint `105f1ee` adds a direct restricted invoice-history access case for SAL-012 permissions. W03 metadata `c3206fd` corrected the three stale declaration references; structural check is clear.
+- W02 checkpoint advanced to delivery `de61e90`: 62/111, 49 remaining. Added racing posted-return edits and concurrent supplier settlements with one winning version/voucher; partial/unaccepted.
+- W03 has 18 pairs remaining and was asked to continue direct permission/replay/sync/failure behavior attempts rather than close the assignment with those gaps.
