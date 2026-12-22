@@ -226,7 +226,7 @@ void main() {
     expect(persistedLines.single.read<double>('unit_cost'), 6);
   });
 
-  // AUD-T01C-W02-041 through AUD-T01C-W02-044.
+  // AUD-T01C-W02-041 through AUD-T01C-W02-043.
   testWidgets('duplicate purchase creates a separate editable draft',
       (tester) async {
     final store = await _readyStore();
@@ -275,6 +275,11 @@ void main() {
     expect(duplicate.items.single.productId, source.items.single.productId);
     expect(duplicate.items.single.quantity, source.items.single.quantity);
     expect(duplicate.subtotal, source.subtotal);
+    expect(await _rowCount('purchases', '1 = 1', const []), 2);
+    expect(
+      await _rowCount('purchase_items', 'purchase_id = ?', <Object>[duplicate.id]),
+      1,
+    );
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
