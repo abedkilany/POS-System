@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "46a098eea62ddf3bb5a2425869fcd36cf2b7f703",
+  "latestCommit": "9607c01e28f243ab44b3197ab89e18bfefc5709e",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -1117,17 +1117,84 @@
       "independentExpectedBehavior": "After store recreation, the edit remains price 21 and the deleted product remains soft-deleted.",
       "fixtureSetup": "Phase 5 isolated SQLite harness; one product edited from price 9 to 21 and one unreferenced product deleted before creating a new AppStore instance.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-013-PRD003-concurrency",
+      "scenarioId": "AUD-T01C-W09-013",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "repeated product deletion remains a single tombstone",
+      "assertionEvidence": "Two simultaneous delete requests on the same unreferenced product leave exactly one soft-deleted SQLite row.",
+      "independentExpectedBehavior": "Two simultaneous delete requests on the same unreferenced product leave exactly one soft-deleted SQLite row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-021-PRD005-concurrency",
+      "scenarioId": "AUD-T01C-W09-021",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog renames retain distinct values",
+      "assertionEvidence": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "independentExpectedBehavior": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-021-PRD008-concurrency",
+      "scenarioId": "AUD-T01C-W09-021",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog renames retain distinct values",
+      "assertionEvidence": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "independentExpectedBehavior": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-021-PRD011-concurrency",
+      "scenarioId": "AUD-T01C-W09-021",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog renames retain distinct values",
+      "assertionEvidence": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "independentExpectedBehavior": "Concurrent renames of separate categories, brands and units preserve each item\u2019s requested name.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-022-PRD006-concurrency",
+      "scenarioId": "AUD-T01C-W09-022",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog deletions leave a live item",
+      "assertionEvidence": "Concurrent deletion of separate category items leaves both requested tombstones and preserves an unrelated live category; the same invariant holds for units.",
+      "independentExpectedBehavior": "Concurrent deletion of separate category items leaves both requested tombstones and preserves an unrelated live category; the same invariant holds for units.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W09-022-PRD012-concurrency",
+      "scenarioId": "AUD-T01C-W09-022",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "concurrent catalog deletions leave a live item",
+      "assertionEvidence": "Concurrent deletion of separate category items leaves both requested tombstones and preserves an unrelated live category; the same invariant holds for units.",
+      "independentExpectedBehavior": "Concurrent deletion of separate category items leaves both requested tombstones and preserves an unrelated live category; the same invariant holds for units.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness with uniquely keyed catalog items; concurrent Future.wait operations against distinct catalog records.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "PRD-002",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-003",
-      "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1147,17 +1214,7 @@
     },
     {
       "functionId": "PRD-005",
-      "axis": "concurrency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-005",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-006",
-      "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1168,11 +1225,6 @@
     {
       "functionId": "PRD-007",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-008",
-      "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1222,22 +1274,12 @@
     },
     {
       "functionId": "PRD-011",
-      "axis": "concurrency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-011",
       "axis": "failure_atomicity",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
       "functionId": "PRD-012",
       "axis": "retry_idempotency",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-012",
-      "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
