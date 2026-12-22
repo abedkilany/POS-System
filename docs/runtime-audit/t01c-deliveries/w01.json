@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "cb1a88cba96703323b748f856dd8b0e2169e771c",
+  "latestCommit": "fb1e0cd5815de60906023eaa3b46f686cd641eb5",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1469,6 +1469,78 @@
       "fixtureSetup": "A posted credit sale is closed and reopened through the persisted SQLite fixture; the invoice is fetched from the reopened AppStore.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-SAL-013-0040-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF'",
+      "assertionEvidence": "The print platform receives one rendered invoice PDF with the posted sale invoice number as the print-job name.",
+      "independentExpectedBehavior": "Printing a posted invoice sends a valid PDF payload to the print workflow.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-013-0040-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF'",
+      "assertionEvidence": "The full persisted sales, stock and ledger snapshot is identical before and after invoice printing.",
+      "independentExpectedBehavior": "Printing a sale invoice does not mutate business records.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-013",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-013-0040-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF'",
+      "assertionEvidence": "The sale invoice and store profile are rendered through the PDF service and delivered to the printing platform.",
+      "independentExpectedBehavior": "Sales invoice data crosses into the PDF print workflow with the invoice number preserved.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W01-SAL-020-0039-NORMAL",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0039 printing a sale return delivers a valid credit-note PDF'",
+      "assertionEvidence": "The print platform receives one rendered credit-note PDF with the credit-note number as the print-job name.",
+      "independentExpectedBehavior": "Printing a sale return sends a valid PDF payload for the posted credit note.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W01-SAL-020-0039-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0039 printing a sale return delivers a valid credit-note PDF'",
+      "assertionEvidence": "The full persisted sales, return, inventory and ledger snapshot is identical before and after credit-note printing.",
+      "independentExpectedBehavior": "Printing a credit note does not mutate business records.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W01-SAL-020-0039-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "test('AUD-T01C-W01-0039 printing a sale return delivers a valid credit-note PDF'",
+      "assertionEvidence": "The persisted credit note is rendered through the PDF service and delivered to the printing platform under its credit-note number.",
+      "independentExpectedBehavior": "Sales return data crosses into the PDF print workflow with its return identifier preserved.",
+      "fixtureSetup": "Fresh SQLite AppStore; sale or credit note posted from a known fixture; the real print service is exercised through a mocked printing platform that invokes PDF layout and completion callbacks.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
@@ -1513,10 +1585,6 @@
       "axis": "calculation"
     },
     {
-      "functionId": "SAL-013",
-      "axis": "cross_module"
-    },
-    {
       "functionId": "SAL-014",
       "axis": "permissions"
     },
@@ -1590,30 +1658,18 @@
     },
     {
       "functionId": "SAL-020",
-      "axis": "normal"
-    },
-    {
-      "functionId": "SAL-020",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "SAL-020",
       "axis": "calculation"
-    },
-    {
-      "functionId": "SAL-020",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "SAL-020",
-      "axis": "cross_module"
     }
   ],
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 83,
-  "remainingPairCount": 34,
+  "writtenPairCount": 88,
+  "remainingPairCount": 30,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
