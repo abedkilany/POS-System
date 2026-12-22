@@ -1,8 +1,9 @@
+claims 10 remaining 99 assigned 109
 {
   "workerId": "W06",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "31844de1ce4f80d21bdea0af8678313dfef28322",
+  "latestCommit": "1d335bc3888eb87858e4b8829952ef7c8c3990f9",
   "exactAssignedPairs": [
     {
       "functionId": "CUS-001",
@@ -507,6 +508,50 @@
       "independentExpectedBehavior": "An aborted customer save must not leave a partial row, cached object, or sync event.",
       "fixtureSetup": "Fresh isolated SQLite/AppStore fixture with a one-ID BEFORE INSERT abort trigger; remove trigger in finally and inspect persisted/cached state.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W06-CUS002-SYNC",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS002-SYNC customer edit persists normalized values and one update event",
+      "assertionEvidence": "After editing an existing customer, SQL reread contains the normalized new name/phone/address and exactly one customer/update event for that ID.",
+      "independentExpectedBehavior": "A valid edit replaces all requested customer fields and persists one update event describing the changed identity.",
+      "fixtureSetup": "Fresh isolated Phase 5 SQLite/AppStore; create a baseline customer then edit the same ID and query customers/sync_events directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W06-CUS002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS002-CONCURRENCY concurrent edits persist one complete customer value set",
+      "assertionEvidence": "Two concurrent edits with distinct name/phone/address tuples leave a durable row matching one complete submitted tuple, never a mixed field set.",
+      "independentExpectedBehavior": "A race between complete edits may choose either winner, but all persisted fields must come from one submitted version.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore; create one customer, dispatch two complete edits via Future.wait, then read all edited columns from SQLite.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W06-CUS002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS002-FAILURE_ATOMICITY failed customer update retains prior durable and cached values",
+      "assertionEvidence": "A trigger aborts the update; after removal, SQLite and the AppStore cache are expected to retain the original customer fields.",
+      "independentExpectedBehavior": "An aborted edit must leave the prior persisted and in-memory customer record intact.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore with a unique customer and a scoped BEFORE UPDATE trigger; remove trigger in finally and reread stored/cached fields.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CUS-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W06-CUS003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w06_customer_expense_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W06-CUS003-CONCURRENCY simultaneous customer deletes leave one tombstone and delete event",
+      "assertionEvidence": "Two concurrent deleteCustomer calls leave exactly one soft-deleted row and one durable delete event.",
+      "independentExpectedBehavior": "Racing deletes of the same customer must converge on one tombstone and one logical delete event.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore; create one customer, dispatch simultaneous deletes and query the tombstone and event by unique ID.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -520,19 +565,7 @@
     },
     {
       "functionId": "CUS-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "CUS-002",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "CUS-002",
       "axis": "restart"
-    },
-    {
-      "functionId": "CUS-002",
-      "axis": "sync"
     },
     {
       "functionId": "CUS-003",
@@ -541,10 +574,6 @@
     {
       "functionId": "CUS-003",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CUS-003",
-      "axis": "concurrency"
     },
     {
       "functionId": "CUS-003",
@@ -928,6 +957,16 @@
       "functionId": "CUS-001",
       "area": "failure_atomicity",
       "details": "Source flow mutates the in-memory customer list and sync queue before asynchronous persistence; injected failure may leave cache state changed. The contract test is unexecuted."
+    },
+    {
+      "functionId": "CUS-002",
+      "area": "failure_atomicity",
+      "details": "addOrUpdateCustomer updates the in-memory list before its asynchronous SQL save; an injected failure may leave cached fields changed even when SQLite rolls back. The contract test is unexecuted."
+    },
+    {
+      "functionId": "CUS-003",
+      "area": "concurrency",
+      "details": "two concurrent deleteCustomer calls may append more than one delete event or leave cache/event state inconsistent. The contract test is unexecuted."
     }
   ],
   "status": "PARTIAL_WRITTEN",
