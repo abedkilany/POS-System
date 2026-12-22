@@ -374,4 +374,50 @@ void main() {
       expect(events, isEmpty);
     },
   );
+
+  test(
+    'AUD-T01C-W08-SUP001-RESTART created supplier survives a fresh AppStore restart',
+    () async {
+      await store.commerce.addOrUpdateSupplier(_supplier('w08-supplier-restart-create', 'W08 Restart Supplier'));
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      store = AppStore();
+      await store.runtime.initialize();
+      expect(await _supplierRows("WHERE id = 'w08-supplier-restart-create' AND deleted_at = ''"), 1);
+      expect(
+        store.commerce.suppliers.singleWhere((item) => item.id == 'w08-supplier-restart-create').name,
+        'W08 Restart Supplier',
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-SUP003-REVERSAL re-adding deleted supplier reactivates the same identity',
+    () async {
+      await store.commerce.addOrUpdateSupplier(_supplier('w08-supplier-restore', 'W08 Supplier Before Delete'));
+      await store.commerce.deleteSupplier('w08-supplier-restore');
+      expect(await _supplierRows("WHERE id = 'w08-supplier-restore' AND deleted_at <> ''"), 1);
+      await store.commerce.addOrUpdateSupplier(_supplier('w08-supplier-restore', 'W08 Supplier Restored'));
+      expect(await _supplierRows("WHERE id = 'w08-supplier-restore'"), 1);
+      expect(await _supplierRows("WHERE id = 'w08-supplier-restore' AND deleted_at = ''"), 1);
+      expect(store.commerce.suppliers.singleWhere((item) => item.id == 'w08-supplier-restore').name, 'W08 Supplier Restored');
+    },
+  );
+
+  test(
+    'AUD-T01C-W08-SUP003-RESTART supplier tombstone survives AppStore restart',
+    () async {
+      await store.commerce.addOrUpdateSupplier(_supplier('w08-supplier-restart-delete', 'W08 Restart Delete Supplier'));
+      await store.commerce.deleteSupplier('w08-supplier-restart-delete');
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      store = AppStore();
+      await store.runtime.initialize();
+      expect(await _supplierRows("WHERE id = 'w08-supplier-restart-delete' AND deleted_at <> ''"), 1);
+      expect(
+        store.commerce.suppliers.singleWhere((item) => item.id == 'w08-supplier-restart-delete').isDeleted,
+        isTrue,
+      );
+    },
+  );
 }
