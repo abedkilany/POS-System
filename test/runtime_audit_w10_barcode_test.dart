@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -261,5 +262,67 @@ void main() {
     expect(tester.widget<TextField>(expiry).controller!.text, '2025-12-31');
     expect(tester.widget<SwitchListTile>(find.widgetWithText(
       SwitchListTile, tr.text('barcode_show_price'))).value, isTrue);
+  });
+
+  // AUD-T01C-W10-BARCODE-015 covers trimmed clipboard copy and success feedback.
+  testWidgets('copy product barcode trims the value and reports success',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-copy-barcode', code: 'W10-COPY', name: 'W10 Copy Barcode',
+      stock: 0, price: 5).copyWith(barcode: '  5555555555550  '));
+    final copied = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied.add((call.arguments as Map<Object?, Object?>)['text'] as String);
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(
+      SystemChannels.platform, null));
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.byTooltip(tr.text('edit')).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('copy_barcode')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(copied, ['5555555555550']);
+    expect(find.text(tr.text('barcode_copied')), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-BARCODE-016 covers blank clipboard-source rejection.
+  testWidgets('copy product barcode ignores a blank barcode', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-copy-empty-barcode', code: 'W10-COPY-EMPTY',
+      name: 'W10 Empty Barcode', stock: 0, price: 5)
+      .copyWith(barcode: '   '));
+    final copied = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied.add('called');
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(
+      SystemChannels.platform, null));
+    await tester.pumpWidget(_localized(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.byTooltip(tr.text('edit')).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip(tr.text('copy_barcode')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(copied, isEmpty);
+    expect(find.text(tr.text('barcode_copied')), findsNothing);
   });
 }
