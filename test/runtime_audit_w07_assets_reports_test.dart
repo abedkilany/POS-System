@@ -7,6 +7,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/features/reports/reports_page.dart';
+import 'package:ventio/models/journal_entry.dart';
 import 'package:ventio/models/user_role.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -446,6 +447,70 @@ void main() {
       expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
       expect(find.text(tr.text('balance_sheet')), findsNothing);
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT005-BOUNDARY reversed tax-report range has no period activity',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final report = await AccountingService.taxReport(
+        from: DateTime.utc(2026, 6, 2),
+        to: DateTime.utc(2026, 6, 1),
+      );
+      expect(report.outputTax, 0);
+      expect(report.inputTax, 0);
+      expect(report.netTaxPayable, 0);
+      expect(report.payableAccountMovement, 0);
+      expect(report.from, DateTime.utc(2026, 6, 2));
+      expect(report.to, DateTime.utc(2026, 6, 1));
+    },
+  );
+
+  test(
+    'AUD-T01C-W07-RPT007-BOUNDARY journal list excludes entries outside a reversed date range',
+    () async {
+      final database = await _openW07Database();
+      addTearDown(database.close);
+      final revenue = await AccountingService.createAccount(
+        code: 'W079920',
+        name: 'W07 report boundary revenue',
+        type: 'revenue',
+        normalBalance: 'credit',
+      );
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: DateTime.utc(2026, 6, 1),
+          referenceType: 'w07_report_boundary',
+          referenceId: 'w07-boundary-entry',
+          referenceNo: 'W07-BOUNDARY-1',
+          description: 'Report date boundary fixture',
+          lines: <JournalLineDraft>[
+            const JournalLineDraft(
+              accountId: 'acc_cash',
+              debit: 25,
+              credit: 0,
+            ),
+            JournalLineDraft(
+              accountId: revenue.id,
+              debit: 0,
+              credit: 25,
+            ),
+          ],
+        ),
+      );
+      final rows = await AccountingService.listJournalEntrySummaries(
+        from: DateTime.utc(2026, 6, 2),
+        to: DateTime.utc(2026, 6, 1),
+        search: 'W07-BOUNDARY-1',
+      );
+      expect(rows, isEmpty);
+      final unbounded = await AccountingService.listJournalEntrySummaries(
+        search: 'W07-BOUNDARY-1',
+      );
+      expect(unbounded, hasLength(1));
+      expect(unbounded.single.referenceNo, 'W07-BOUNDARY-1');
     },
   );
 }
