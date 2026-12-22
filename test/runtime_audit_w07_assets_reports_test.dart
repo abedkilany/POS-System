@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_aging_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
@@ -175,6 +176,41 @@ Future<void> _w07ExpectReportsPageAccessDenied(WidgetTester tester) async {
   await tester.pumpAndSettle();
   final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
   expect(find.text(tr.text('no_access_reports')), findsOneWidget);
+  expect(tester.takeException(), isNull);
+}
+
+Future<void> _w07ExpectDashboardPageHidden(WidgetTester tester) async {
+  addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+  final store = await support.readyPhase5SqliteStore();
+  final currentUser = store.security.activeUser!;
+  final limitedPermissions = Set<String>.from(AppPermission.all)
+    ..remove(AppPermission.dashboardView);
+  await store.security.applySessionUser(
+    activeUser: currentUser,
+    currentRole: 'w07-limited-dashboard-reader',
+    permissions: limitedPermissions,
+    rememberLogin: false,
+  );
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: MainShell(
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+        store: store,
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey<String>('DashboardPage')), findsNothing);
   expect(tester.takeException(), isNull);
 }
 
@@ -1154,6 +1190,11 @@ void main() {
     _w07ExpectAccountingPageAccessDenied,
   );
 
+  testWidgets(
+    'AUD-T01C-W07-RPT020-PERM dashboard access is hidden without dashboard permission',
+    _w07ExpectDashboardPageHidden,
+  );
+
   test(
     'AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely',
     () async {
@@ -1467,5 +1508,15 @@ void main() {
       expect(metric.data['sales_profit'], 12);
       expect(metric.data['sales_count'], 1);
     },
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-AUX079-PERM dashboard refresh page is unavailable without dashboard permission',
+    _w07ExpectDashboardPageHidden,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-AUX083-PERM persisted report summary is not exposed without report permission',
+    _w07ExpectReportsPageAccessDenied,
   );
 }
