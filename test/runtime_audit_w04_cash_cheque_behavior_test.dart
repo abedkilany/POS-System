@@ -408,6 +408,46 @@ void main() {
       expect(row.read<String>('status'), 'pending');
     });
 
+    test('posted deposit withdrawal and cash expense survive SQLite reopen', () async {
+      final directory = await Directory.systemTemp.createTemp('w04-cash-restart-');
+      final file = File('${directory.path}/cash.sqlite');
+      var db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      await _seedDrawer(db, balance: 100);
+      final service = CashOperationService(db,
+        authorization: TestBusinessSessionContext());
+      await service.deposit(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 20, idempotencyKey: 'w04-reopen-deposit');
+      await service.withdrawal(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 10, idempotencyKey: 'w04-reopen-withdrawal');
+      await service.expense(cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 5, idempotencyKey: 'w04-reopen-expense');
+      await db.close();
+      db = VentioDriftDatabase(NativeDatabase(file));
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+        await directory.delete(recursive: true);
+      });
+      final rows = await db.customSelect('''
+        SELECT operation_type,amount FROM cash_operations
+        WHERE idempotency_key LIKE 'w04-reopen-%' ORDER BY operation_type
+        ''').get();
+      expect(rows, hasLength(3));
+      expect(rows.map((r) => r.read<double>('amount')).toSet(), <double>{5,10,20});
+      final location = await db.customSelect(
+        "SELECT current_balance FROM cash_locations WHERE id='w04-drawer'").getSingle();
+      expect(location.read<double>('current_balance'), 105);
+      final ledger = await db.customSelect("""
+        SELECT COUNT(*) AS n FROM cash_ledger_transactions
+        WHERE reference_id IN (SELECT id FROM cash_operations WHERE idempotency_key LIKE 'w04-reopen-%')
+        """).getSingle();
+      expect(ledger.read<int>('n'), 3);
+    });
+
     test('cheque status survives closing and reopening the SQLite database', () async {
       final directory = await Directory.systemTemp.createTemp('w04-cheque-restart-');
       final file = File('${directory.path}/cash.sqlite');
