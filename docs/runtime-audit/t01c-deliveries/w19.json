@@ -213,17 +213,6 @@
     },
     {
       "functionId": "SYS-022",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W19-DIRECT-PAIRING-REQUEST",
-      "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
-      "testDeclaration": "Direct pairing maps a fake response and sends the local Host request",
-      "assertionEvidence": "Inspect the captured POST URI/body and assert store ID, branch ID, host device ID/name, direct transport, TTL, local recovery key, generated code format, and nonempty generated public key. The assertions stop at the intercepted application request.",
-      "independentExpectedBehavior": "The app sends the pairing inputs expected from its local Host state to the configured Direct API path; nothing is inferred about server acceptance.",
-      "fixtureSetup": "Local MockClient intercepts all HTTP; no service is contacted. Host identity is stored in a temporary isolated SQLite file and device key material uses a mocked secure-storage channel.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SYS-022",
       "axis": "permissions",
       "caseId": "AUD-T01C-W19-DIRECT-PAIRING-CLIENT-DENIED",
       "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
@@ -270,6 +259,7 @@
     "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
     "SYS-021.restart",
+    "SYS-022.physical_reads_writes",
     "SYS-022.cross_module",
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
@@ -329,7 +319,7 @@
     "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
     "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
     "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
-    "Direct pairing tests capture request construction, Client gating, response mapping, and a synthetic HTTP conflict. No external API success, pairing acceptance, Direct peer connection, real device key service, or provider state is asserted."
+    "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
