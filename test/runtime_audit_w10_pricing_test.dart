@@ -1,10 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
+import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/supplier_product_price.dart';
 import 'package:ventio/models/user_role.dart';
+import 'package:ventio/data/app_store.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _saleHarness(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: Scaffold(body: child),
+    );
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
@@ -146,5 +164,103 @@ void main() {
     expect(store.catalog.defaultProductPriceFor('w10-denied-price')!.baseAmount,
         6);
     expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
+  });
+
+  test('bulk adjustment arithmetic updates retail product fields and leaves wholesale untouched', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-bulk-retail', code: 'W10-BULK-R', stock: 2, price: 100));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-bulk-wholesale', code: 'W10-BULK-W', stock: 2, price: 100));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-bulk-retail', unitId: 'base', amount: 100,
+      currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-bulk-retail', priceListId: 'wholesale', amount: 75,
+      currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-bulk-wholesale', priceListId: 'wholesale', amount: 40,
+      currencyCode: 'USD');
+
+    final retailResult = await store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-bulk-retail'], priceListId: 'retail',
+      percentage: 10, increase: true);
+    final wholesaleResult = await store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-bulk-wholesale'], priceListId: 'wholesale',
+      percentage: 25, increase: false);
+
+    expect(retailResult.updatedCount, 1);
+    expect(wholesaleResult.updatedCount, 1);
+    expect(store.catalog.productPriceFor('w10-bulk-retail', 'retail')!.baseAmount,
+        110);
+    expect(store.catalog.productPriceFor('w10-bulk-retail', 'wholesale')!.baseAmount,
+        75);
+    expect(store.catalog.products.singleWhere((item) =>
+        item.id == 'w10-bulk-retail').originalPrice, 110);
+    expect(store.catalog.productPriceFor('w10-bulk-wholesale', 'wholesale')!
+        .baseAmount, 30);
+    expect(store.catalog.products.singleWhere((item) =>
+        item.id == 'w10-bulk-wholesale').originalPrice, 100);
+    final persistedBulk = await SqliteMigrationManager.database!.customSelect(
+      "SELECT base_amount FROM product_prices "
+      "WHERE product_id = 'w10-bulk-wholesale' AND price_list_id = 'wholesale' "
+      "AND unit_id = 'base'").getSingle();
+    expect(persistedBulk.data['base_amount'], 30);
+    final retailHistory = await store.catalog.productPriceHistoryForProduct(
+      'w10-bulk-retail');
+    expect(retailHistory.any((entry) => entry.batchId == retailResult.batchId &&
+      entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
+  });
+
+  test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-reload', code: 'W10-RELOAD', stock: 0, price: 20));
+    await Future.wait(<Future<void>>[
+      store.catalog.setProductBasePriceForList(productId: 'w10-reload',
+        priceListId: 'retail', amount: 20, currencyCode: 'USD'),
+      store.catalog.setProductBasePriceForList(productId: 'w10-reload',
+        priceListId: 'wholesale', amount: 15, currencyCode: 'USD'),
+      store.catalog.setProductBasePriceForList(productId: 'w10-reload',
+        priceListId: 'wholesale_bulk', amount: 12, currencyCode: 'USD'),
+    ]);
+
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    expect(restarted.catalog.productPriceFor('w10-reload', 'retail')!.baseAmount,
+        20);
+    expect(restarted.catalog.productPriceFor('w10-reload', 'wholesale')!.baseAmount,
+        15);
+    expect(restarted.catalog.productPriceFor('w10-reload', 'wholesale_bulk')!
+        .baseAmount, 12);
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
+  });
+
+  testWidgets('bulk-adjusted retail tier appears in the sales cart', (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-bulk-sale', code: 'W10-BULK-SALE', name: 'W10 Bulk Sale',
+      stock: 8, price: 100, cost: 40));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-bulk-sale', unitId: 'base', amount: 100,
+      currencyCode: 'USD');
+    await store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-bulk-sale'], priceListId: 'retail',
+      percentage: 10, increase: true);
+
+    await tester.pumpWidget(_saleHarness(SalesPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.widgetWithText(ChoiceChip, tr.text('retail_price')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W10 Bulk Sale').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final displayAmount = formatUsdReferenceAmount(110, store.runtime.profile);
+    expect(find.textContaining('W10-BULK-SALE • $displayAmount'), findsOneWidget);
   });
 }
