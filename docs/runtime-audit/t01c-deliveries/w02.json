@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f36c02950f1801449908a751d196adc4d2479417",
+  "latestCommit": "d982ae04c338281f80025ea317148cc128b3e343",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1142,6 +1142,83 @@
       "independentExpectedBehavior": "Cash-box access alone does not authorize posting a supplier cash refund.",
       "fixtureSetup": "SQLite-backed AppStore with an open cash drawer and linked purchase/return fixture; persist a custom cash-box-only role/user and open CashPage as that user, then inspect refund action and durable cash rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-069",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Submitting a zero-quantity new line through the purchase line dialog leaves no editable line entry before the valid line is added.",
+      "independentExpectedBehavior": "A purchase line with quantity zero cannot be added to the transient draft.",
+      "fixtureSetup": "SQLite-backed AppStore with a catalog product and supplier; use PurchasesPage dialog to attempt zero quantity, then add a valid two-unit line and inspect form and durable draft state.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-070",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The added line uses the selected catalog product id/name and persists that identity with quantity two and unit cost six.",
+      "independentExpectedBehavior": "A new purchase line retains the identity and values of the catalog product selected in the form.",
+      "fixtureSetup": "SQLite-backed AppStore with a seeded catalog product, supplier, and purchase dialog; choose the catalog product and inspect line plus persisted purchase item.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-071",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The line added to the unsaved dialog is removed before any purchase row exists; the form shows no product line and purchase count remains zero.",
+      "independentExpectedBehavior": "Removing a line added in the same transient draft restores the no-line form state.",
+      "fixtureSetup": "SQLite-backed AppStore and purchase dialog; add a valid product line, remove it, then inspect form line state and durable purchase count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-072",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The unsaved quantity/cost edit and edit-back sequence leaves zero purchase rows and stock zero before the separate save operation.",
+      "independentExpectedBehavior": "Editing a transient line does not persist a purchase or receive inventory before the user saves the purchase form.",
+      "fixtureSetup": "SQLite-backed AppStore with an open purchase dialog; edit an existing transient line and inspect purchase/item rows and stock before separate save.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-073",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After editing quantity and cost, the row remains attached to the original catalog product and the saved item preserves that product identity.",
+      "independentExpectedBehavior": "Editing line amount values does not change the selected catalog product identity.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product selected into purchase dialog; update quantity/cost and inspect product identity in form and saved purchase row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-068",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The edit from 2×6 to 3×7 is then reversed to 2×6; the visible quantity and total return to 2 and 12.",
+      "independentExpectedBehavior": "Editing a transient line back to its starting values restores the independently calculated original line amount.",
+      "fixtureSetup": "Purchase dialog with a selected catalog product line; change quantity and cost, then edit back and assert form values and totals before save.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-074",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After removing the edited transient row, adding the same catalog product again restores one line with the original quantity and cost.",
+      "independentExpectedBehavior": "A removed transient line can be independently re-added to restore the intended purchase form contents.",
+      "fixtureSetup": "Purchase dialog with a catalog-backed line; remove the line, re-add the product, then save and inspect the single persisted item and stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1239,19 +1316,7 @@
     },
     {
       "functionId": "PUR-015",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-015",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-015",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-015",
-      "axis": "reversal"
     },
     {
       "functionId": "PUR-015",
@@ -1260,18 +1325,6 @@
     {
       "functionId": "PUR-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "reversal"
     },
     {
       "functionId": "PUR-016",
@@ -1292,10 +1345,6 @@
     {
       "functionId": "PUR-017",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "reversal"
     },
     {
       "functionId": "PUR-017",
