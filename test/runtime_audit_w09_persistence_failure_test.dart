@@ -29,6 +29,19 @@ Future<void> _failSaleUnitDeleteFor(String productId) async {
   ''');
 }
 
+Future<void> _expectInjectedFailure(Future<void> Function() operation) async {
+  try {
+    await expectLater(operation(), throwsA(anything));
+  } finally {
+    await SqliteMigrationManager.database!.customStatement(
+      'DROP TRIGGER IF EXISTS w09_injected_write_failure',
+    );
+    await SqliteMigrationManager.database!.customStatement(
+      'DROP TRIGGER IF EXISTS w09_injected_sale_unit_delete_failure',
+    );
+  }
+}
+
 void main() {
   late AppStore store;
 
@@ -50,9 +63,8 @@ void main() {
     await store.catalog.addOrUpdateProduct(product);
     await _failInsertFor('products', product.id);
 
-    await expectLater(
-      store.catalog.addOrUpdateProduct(product.copyWith(price: 19)),
-      throwsA(anything),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateProduct(product.copyWith(price: 19)),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT price FROM products WHERE id = 'w09-fail-edit-product'",
@@ -71,7 +83,7 @@ void main() {
     await store.catalog.addOrUpdateProduct(product);
     await _failInsertFor('products', product.id);
 
-    await expectLater(store.catalog.deleteProduct(product.id), throwsA(anything));
+    await _expectInjectedFailure(() => store.catalog.deleteProduct(product.id));
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT deleted_at FROM products WHERE id = 'w09-fail-delete-product'",
     ).getSingle();
@@ -83,11 +95,10 @@ void main() {
       () async {
     const id = 'w09-fail-create-category';
     await _failInsertFor('catalog_categories', id);
-    await expectLater(
-      store.catalog.addOrUpdateCategory(
-        const CatalogItem(id: id, nameEn: 'Failure category', nameAr: ''),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateCategory(
+        CatalogItem(id: id, nameEn: 'Failure category', nameAr: ''),
       ),
-      throwsA(anything),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       'SELECT COUNT(*) AS n FROM catalog_categories WHERE id = ?',
@@ -103,9 +114,8 @@ void main() {
         CatalogItem(id: 'w09-fail-edit-category', nameEn: 'Before', nameAr: '');
     await store.catalog.addOrUpdateCategory(category);
     await _failInsertFor('catalog_categories', category.id);
-    await expectLater(
-      store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'After')),
-      throwsA(anything),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'After')),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT name_en FROM catalog_categories WHERE id = 'w09-fail-edit-category'",
@@ -138,13 +148,12 @@ void main() {
     await store.catalog.addOrUpdateProduct(product);
     await _failInsertFor('catalog_categories', old.id);
 
-    await expectLater(
-      store.catalog.replaceAndDeleteCatalogItem(
+    await _expectInjectedFailure(
+      () => store.catalog.replaceAndDeleteCatalogItem(
         type: 'category',
         item: old,
         replacement: replacement,
       ),
-      throwsA(anything),
     );
     final productRow = await SqliteMigrationManager.database!.customSelect(
       "SELECT category FROM products WHERE id = 'w09-fail-replace-category-product'",
@@ -161,11 +170,10 @@ void main() {
   test('AUD-T01C-W09-033 brand create SQLite failure leaves no row', () async {
     const id = 'w09-fail-create-brand';
     await _failInsertFor('catalog_brands', id);
-    await expectLater(
-      store.catalog.addOrUpdateBrand(
-        const CatalogItem(id: id, nameEn: 'Failure brand', nameAr: ''),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateBrand(
+        CatalogItem(id: id, nameEn: 'Failure brand', nameAr: ''),
       ),
-      throwsA(anything),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       'SELECT COUNT(*) AS n FROM catalog_brands WHERE id = ?',
@@ -181,9 +189,8 @@ void main() {
         CatalogItem(id: 'w09-fail-edit-brand', nameEn: 'Before brand', nameAr: '');
     await store.catalog.addOrUpdateBrand(brand);
     await _failInsertFor('catalog_brands', brand.id);
-    await expectLater(
-      store.catalog.addOrUpdateBrand(brand.copyWith(nameEn: 'After brand')),
-      throwsA(anything),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateBrand(brand.copyWith(nameEn: 'After brand')),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT name_en FROM catalog_brands WHERE id = 'w09-fail-edit-brand'",
@@ -195,11 +202,10 @@ void main() {
   test('AUD-T01C-W09-035 unit create SQLite failure leaves no row', () async {
     const id = 'w09-fail-create-unit';
     await _failInsertFor('catalog_units', id);
-    await expectLater(
-      store.catalog.addOrUpdateUnit(
-        const CatalogItem(id: id, nameEn: 'Failure unit', nameAr: ''),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateUnit(
+        CatalogItem(id: id, nameEn: 'Failure unit', nameAr: ''),
       ),
-      throwsA(anything),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       'SELECT COUNT(*) AS n FROM catalog_units WHERE id = ?',
@@ -215,9 +221,8 @@ void main() {
         CatalogItem(id: 'w09-fail-edit-unit', nameEn: 'Before unit', nameAr: '');
     await store.catalog.addOrUpdateUnit(unit);
     await _failInsertFor('catalog_units', unit.id);
-    await expectLater(
-      store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'After unit')),
-      throwsA(anything),
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'After unit')),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT name_en FROM catalog_units WHERE id = 'w09-fail-edit-unit'",
@@ -247,13 +252,12 @@ void main() {
     await store.catalog.addOrUpdateProduct(product);
     await _failInsertFor('catalog_units', old.id);
 
-    await expectLater(
-      store.catalog.replaceAndDeleteCatalogItem(
+    await _expectInjectedFailure(
+      () => store.catalog.replaceAndDeleteCatalogItem(
         type: 'unit',
         item: old,
         replacement: replacement,
       ),
-      throwsA(anything),
     );
     final productRow = await SqliteMigrationManager.database!.customSelect(
       "SELECT unit FROM products WHERE id = 'w09-fail-replace-unit-product'",
@@ -288,11 +292,10 @@ void main() {
     await store.catalog.addOrUpdateProduct(product);
     await _failSaleUnitDeleteFor(productId);
 
-    await expectLater(
-      store.catalog.addOrUpdateProduct(
+    await _expectInjectedFailure(
+      () => store.catalog.addOrUpdateProduct(
         product.copyWith(saleUnits: const <ProductSaleUnit>[]),
       ),
-      throwsA(anything),
     );
     final row = await SqliteMigrationManager.database!.customSelect(
       'SELECT COUNT(*) AS n FROM product_sale_units WHERE product_id = ?',
