@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
@@ -154,6 +155,10 @@ void main() {
       expect(settings.peerDeviceId, 'DV-W19-SYNC-HOST');
       expect(settings.setupComplete, isTrue);
       expect(settings.isConfigured, isTrue);
+      final syncState = SyncDeviceStateStore.load(store.runtime.identity);
+      expect(syncState.activeTransport, 'direct');
+      expect(syncState.deviceId, 'DV-W19-SYNC-HOST');
+      expect(syncState.storeId, 'ST-W19-SYNC');
       final rows = await db.customSelect(
         'SELECT value FROM local_key_values WHERE key = ?',
         variables: <Variable<Object>>[
