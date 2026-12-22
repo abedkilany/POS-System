@@ -1,0 +1,272 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/purchase.dart';
+import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+const _productId = 'audit-w02-gap-product';
+const _supplierId = 'audit-w02-gap-supplier';
+
+Future<AppStore> _readyStore() async {
+  final store = await support.readyPhase5SqliteStore();
+  await store.catalog.addOrUpdateProduct(
+    support.phase5Product(
+      id: _productId,
+      code: 'AUD-W02-GAP',
+      stock: 0,
+      price: 17,
+      cost: 6,
+    ),
+  );
+  return store;
+}
+
+const _twoUnits = <PurchaseItem>[
+  PurchaseItem(
+    productId: _productId,
+    productName: 'W02 fixture product',
+    quantity: 2,
+    unitCost: 6,
+  ),
+];
+
+Future<int> _rowCount(String table, String where, List<Object> values) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM $table WHERE $where',
+    variables: values.map((value) => Variable<Object>(value)).toList(),
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+Future<Purchase> _draft(AppStore store) => store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: false,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('purchase draft rejects invalid line sets without writing a document',
+      () async {
+    final store = await _readyStore();
+    final before = await _rowCount('purchases', '1 = 1', const []);
+
+    await expectLater(
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[],
+        receiveNow: false,
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'not-in-catalog',
+            productName: 'Missing',
+            quantity: 1,
+            unitCost: 6,
+          ),
+        ],
+        receiveNow: false,
+      ),
+      throwsArgumentError,
+    );
+
+    expect(await _rowCount('purchases', '1 = 1', const []), before);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(await _rowCount('journal_entries', '1 = 1', const []), 0);
+  });
+
+  test('purchase management permission is enforced before draft persistence',
+      () async {
+    final store = await _readyStore();
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-read-only-role',
+        name: 'W02 purchase read only',
+        permissions: <String>{AppPermission.purchasesView},
+      ),
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-reader',
+        fullName: 'W02 reader',
+        username: 'audit_w02_reader',
+        passwordHash: '',
+        roleId: 'audit-w02-read-only-role',
+      ),
+      password: 'AuditW02Read123',
+    );
+    expect(await store.security.login('audit_w02_reader', 'AuditW02Read123'),
+        isTrue);
+
+    await expectLater(_draft(store), throwsStateError);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
+  test('concurrent purchase creation reserves unique identities and receipts',
+      () async {
+    final store = await _readyStore();
+    final purchases = await Future.wait(<Future<Purchase>>[
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: _twoUnits,
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+      ),
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: _twoUnits,
+        receiveNow: true,
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+      ),
+    ]);
+
+    expect(purchases.map((purchase) => purchase.id).toSet(), hasLength(2));
+    expect(purchases.map((purchase) => purchase.purchaseNo).toSet(), hasLength(2));
+    expect(await store.inventory.totalStockFromSqlite(_productId), 4);
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_type = 'purchase' AND status = 'posted' AND deleted_at = ''",
+        const [],
+      ),
+      2,
+    );
+    expect(
+      await _rowCount('purchase_items', 'product_id = ?', const [_productId]),
+      2,
+    );
+  });
+
+  test('draft edit uses version compare and persists replacement line values',
+      () async {
+    final store = await _readyStore();
+    final draft = await _draft(store);
+    final updated = await store.commerce.updatePurchaseDraft(
+      purchaseId: draft.id,
+      expectedVersion: draft.version,
+      supplierId: 'audit-w02-updated-supplier',
+      supplierName: 'Updated supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 3,
+          unitCost: 7,
+        ),
+      ],
+      paymentStatus: 'partial',
+      paymentMethod: 'Bank transfer',
+      paidAmount: 5,
+    );
+
+    expect(updated.version, draft.version + 1);
+    expect(updated.supplierId, 'audit-w02-updated-supplier');
+    expect(updated.subtotal, 21);
+    expect(updated.paidAmount, 5);
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT supplier_id, version, payment_status, paid_amount FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).getSingle();
+    expect(persisted.read<String>('supplier_id'), 'audit-w02-updated-supplier');
+    expect(persisted.read<int>('version'), draft.version + 1);
+    expect(persisted.read<String>('payment_status'), 'partial');
+    expect(persisted.read<double>('paid_amount'), 5);
+    final lines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(draft.id)],
+    ).get();
+    expect(lines, hasLength(1));
+    expect(lines.single.read<double>('quantity'), 3);
+    expect(lines.single.read<double>('unit_cost'), 7);
+
+    await expectLater(
+      store.commerce.updatePurchaseDraft(
+        purchaseId: draft.id,
+        expectedVersion: draft.version,
+        supplierId: _supplierId,
+        supplierName: 'Stale edit',
+        items: _twoUnits,
+      ),
+      throwsStateError,
+    );
+    expect(await _rowCount('purchase_items', 'purchase_id = ?', [draft.id]), 1);
+  });
+
+  test('purchase settlement replay with same key posts only one supplier payment',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    const key = 'audit-w02-payment-replay';
+    final first = await store.commerce.settlePurchasePayment(
+      purchaseId: purchase.id,
+      amount: 5,
+      paymentMethod: 'Bank transfer',
+      idempotencyKey: key,
+      date: DateTime.utc(2026, 7, 4),
+    );
+    final replay = await store.commerce.settlePurchasePayment(
+      purchaseId: purchase.id,
+      amount: 5,
+      paymentMethod: 'Bank transfer',
+      idempotencyKey: key,
+      date: DateTime.utc(2026, 7, 4),
+    );
+
+    expect(first.paidAmount, 5);
+    expect(first.balanceDue, 7);
+    expect(replay.paidAmount, 5);
+    expect(replay.balanceDue, 7);
+    expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1);
+    expect(
+      await _rowCount(
+        'payment_allocations',
+        "reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''",
+        <Object>[purchase.id],
+      ),
+      1,
+    );
+  });
+}
