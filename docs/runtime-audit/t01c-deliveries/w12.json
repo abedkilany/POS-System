@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "913464a",
+  "latestCommit": "fcef6e8",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1317,6 +1317,39 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "INV-028",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV028-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that the stored two-unit adjustment is displayed with the independently expected positive quantity.",
+      "independentExpectedBehavior": "For the fixed fixture, the stored two-unit adjustment is displayed with the independently expected positive quantity.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV028-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that an unmatched search query returns no movement rows.",
+      "independentExpectedBehavior": "For the fixed fixture, an unmatched search query returns no movement rows.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV028-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that a user without movement-view permission sees no history search controls or movement rows.",
+      "independentExpectedBehavior": "For the fixed fixture, a user without movement-view permission sees no history search controls or movement rows.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "INV-030",
       "axis": "calculation",
       "caseId": "AUD-T01C-W12-INV030-CALCULATION",
@@ -1533,18 +1566,6 @@
     {
       "functionId": "INV-027",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-028",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-028",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-028",
-      "axis": "permissions"
     },
     {
       "functionId": "INV-029",
