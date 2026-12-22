@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b46c62db5a99c8ee315ddf2c606dc603600570e0",
+  "latestCommit": "8802456d5add24cee4c317617c3eacbe64168492",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1828,6 +1828,17 @@
       "independentExpectedBehavior": "Generated missing-barcode values persist after application store reload.",
       "fixtureSetup": "Confirmed barcode generation persisted to SQLite and fresh AppStore initialization.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-BARCODE-031",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "copy product barcode trims the value and reports success",
+      "assertionEvidence": "A mocked SystemChannels.platform handler observes Clipboard.setData carrying the trimmed barcode value.",
+      "independentExpectedBehavior": "Copy action writes the expected barcode text to the platform clipboard boundary.",
+      "fixtureSetup": "ProductsPage editor with whitespace-padded barcode and a mock platform method-call handler.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1874,10 +1885,6 @@
     {
       "functionId": "BAR-004",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PRD-014",
