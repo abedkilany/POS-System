@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c2cb65dea9f320ff9e855c3feae2f5b331d2f028",
+  "latestCommit": "d0cf0ad0a4fb10b702338e205887bca1a2ce4cdb",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -600,6 +600,28 @@
       "independentExpectedBehavior": "A nonexistent asset cannot produce a depreciation installment.",
       "fixtureSetup": "Fresh in-memory SQLite; no asset or schedule rows; through date 2026-03-31.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-RPT017-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals",
+      "assertionEvidence": "Builds reports snapshot twice around a real $20 credit sale and verifies both read values agree and daily_metrics remains one row with the independently computed $12 profit and count one.",
+      "independentExpectedBehavior": "Repeated summary retrieval for the same stable revision returns the same operational sales and profit without duplicating persisted daily totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore, $4 unit-cost product, received five-unit purchase, two-unit $10 sale; query persisted daily_metrics before and after repeated summaryFor call.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-RPT020-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary",
+      "assertionEvidence": "Builds the dashboard twice around a real sale; compares today sales/profit and persisted dashboard cache summary and revision across both reads.",
+      "independentExpectedBehavior": "Repeated dashboard builds over the same store revision retain the same $20 sales/$12 profit summary and do not change the cached revision.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; $4 unit-cost product, received five units, two-unit $10 credit sale; dashboard cache read through LocalDatabaseService.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -729,10 +751,6 @@
     },
     {
       "functionId": "RPT-017",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "RPT-017",
       "axis": "failure_atomicity"
     },
     {
@@ -770,10 +788,6 @@
     {
       "functionId": "RPT-020",
       "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-020",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "RPT-020",
