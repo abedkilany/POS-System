@@ -416,4 +416,24 @@ void main() {
     expect(String.fromCharCodes(shownPrice.take(8)), startsWith('%PDF-'));
     expect(hiddenPrice.length, isNot(shownPrice.length));
   });
+
+  // AUD-T01C-W10-BARCODE-023 covers copy-count expansion in the output.
+  test('barcode PDF output expands for each requested label copy', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w10-label-copy-count', code: 'W10-LABEL-COPIES',
+      name: 'W10 Label Copies', stock: 0, price: 5)
+      .copyWith(barcode: '5555555555550');
+    final single = await BarcodeLabelPdfService.buildPdf(
+      items: <BarcodeLabelItem>[
+        BarcodeLabelItem(product: product, quantity: 1)],
+      profile: store.runtime.profile);
+    final triple = await BarcodeLabelPdfService.buildPdf(
+      items: <BarcodeLabelItem>[
+        BarcodeLabelItem(product: product, quantity: 3)],
+      profile: store.runtime.profile);
+    expect(String.fromCharCodes(single.take(8)), startsWith('%PDF-'));
+    expect(String.fromCharCodes(triple.take(8)), startsWith('%PDF-'));
+    expect(triple.length, greaterThan(single.length));
+  });
 }
