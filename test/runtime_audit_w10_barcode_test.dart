@@ -394,4 +394,26 @@ void main() {
     }
     expect(documents.first.length, isNot(documents.last.length));
   });
+
+  // AUD-T01C-W10-BARCODE-022 covers print-option propagation into the PDF.
+  test('show-price label setting changes the generated barcode PDF', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w10-label-price-option', code: 'W10-LABEL-PRICE',
+      name: 'W10 Label Price', stock: 0, price: 10)
+      .copyWith(barcode: '5555555555550');
+    final item = BarcodeLabelItem(
+      product: product, quantity: 1, price: 10, priceCurrency: 'USD');
+    final hiddenPrice = await BarcodeLabelPdfService.buildPdf(
+      items: <BarcodeLabelItem>[item], profile: store.runtime.profile,
+      options: const BarcodeLabelPrintOptions(showPrice: false));
+    final shownPrice = await BarcodeLabelPdfService.buildPdf(
+      items: <BarcodeLabelItem>[item], profile: store.runtime.profile,
+      options: const BarcodeLabelPrintOptions(showPrice: true));
+    expect(hiddenPrice, isNotEmpty);
+    expect(shownPrice, isNotEmpty);
+    expect(String.fromCharCodes(hiddenPrice.take(8)), startsWith('%PDF-'));
+    expect(String.fromCharCodes(shownPrice.take(8)), startsWith('%PDF-'));
+    expect(hiddenPrice.length, isNot(shownPrice.length));
+  });
 }
