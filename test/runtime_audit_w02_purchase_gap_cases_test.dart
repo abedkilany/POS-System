@@ -107,8 +107,23 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
+  // AUD-T01C-W02-026.
+  test('concurrent draft creation persists distinct unreceived purchases',
+      () async {
+    final store = await _readyStore();
+    final created = await Future.wait(<Future<Purchase>>[
+      _draft(store),
+      _draft(store),
+    ]);
+
+    expect(created.map((purchase) => purchase.id).toSet(), hasLength(2));
+    expect(created.map((purchase) => purchase.purchaseNo).toSet(), hasLength(2));
+    expect(await _rowCount('purchases', 'status = ?', const ['Draft']), 2);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-003, AUD-T01C-W02-014, AUD-T01C-W02-017,
-  // AUD-T01C-W02-018, and AUD-T01C-W02-021.
+  // AUD-T01C-W02-018, AUD-T01C-W02-021, and AUD-T01C-W02-027.
   test('purchase management permission is enforced before draft persistence',
       () async {
     final store = await _readyStore();
@@ -119,6 +134,25 @@ void main() {
       receiveNow: true,
       paymentStatus: 'credit',
       paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final returnBeforeRestrictedLogin = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: received.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: received.items.single.lineId,
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 1,
+          unitCost: 6,
+        ),
+      ],
     );
     expect(
       await store.security.authorizeSensitiveAction(
@@ -186,6 +220,16 @@ void main() {
       throwsStateError,
     );
     await expectLater(
+      store.commerce.editPurchaseReturn(
+        purchaseId: returnBeforeRestrictedLogin.id,
+        expectedVersion: returnBeforeRestrictedLogin.version,
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: returnBeforeRestrictedLogin.items,
+      ),
+      throwsStateError,
+    );
+    await expectLater(
       store.commerce.settlePurchasePayment(
         purchaseId: received.id,
         amount: 1,
@@ -194,8 +238,8 @@ void main() {
       ),
       throwsStateError,
     );
-    expect(await _rowCount('purchases', '1 = 1', const []), 2);
-    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    expect(await _rowCount('purchases', '1 = 1', const []), 3);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 1);
   });
 
   // AUD-T01C-W02-006.
@@ -238,7 +282,7 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-004 and AUD-T01C-W02-005.
+  // AUD-T01C-W02-004, AUD-T01C-W02-005, and AUD-T01C-W02-029.
   test('draft edit uses version compare and persists replacement line values',
       () async {
     final store = await _readyStore();
@@ -285,9 +329,19 @@ void main() {
       store.commerce.updatePurchaseDraft(
         purchaseId: draft.id,
         expectedVersion: draft.version,
-        supplierId: _supplierId,
-        supplierName: 'Stale edit',
-        items: _twoUnits,
+        supplierId: 'audit-w02-updated-supplier',
+        supplierName: 'Updated supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 3,
+            unitCost: 7,
+          ),
+        ],
+        paymentStatus: 'partial',
+        paymentMethod: 'Bank transfer',
+        paidAmount: 5,
       ),
       throwsStateError,
     );
@@ -383,6 +437,27 @@ void main() {
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
   });
 
+  // AUD-T01C-W02-028.
+  test('cancel rejects an unknown purchase without writing financial rows',
+      () async {
+    final store = await _readyStore();
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+
+    await expectLater(
+      store.commerce.cancelPurchase('missing-w02-purchase'),
+      throwsArgumentError,
+    );
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('journal_entries', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   test('concurrent receipt of one draft posts its stock and journal once',
       () async {
     final store = await _readyStore();
@@ -415,7 +490,7 @@ void main() {
     );
   });
 
-  // AUD-T01C-W02-008.
+  // AUD-T01C-W02-008 and AUD-T01C-W02-031.
   test('received purchase cancellation reverses physical stock and is replay safe',
       () async {
     final store = await _readyStore();
@@ -459,6 +534,12 @@ void main() {
       ),
       cancellationJournalCount,
     );
+    final events = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).get();
+    expect(events.map((event) => event.read<String>('operation')),
+        contains('cancel'));
   });
 
   // AUD-T01C-W02-025.
@@ -518,7 +599,7 @@ void main() {
   });
 
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
-  // and AUD-T01C-W02-023.
+  // AUD-T01C-W02-023, and AUD-T01C-W02-030.
   test('editing a posted purchase return reposts its changed quantity',
       () async {
     final store = await _readyStore();
@@ -586,6 +667,27 @@ void main() {
     expect(edited.version, initialReturn.version + 1);
     expect(edited.subtotal, 18);
     expect(edited.items.single.quantity, 3);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await expectLater(
+      store.commerce.editPurchaseReturn(
+        purchaseId: edited.id,
+        expectedVersion: edited.version,
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[],
+      ),
+      throwsArgumentError,
+    );
+    final returnAfterRejectedEdit =
+        await store.commerce.reloadPurchaseFromSqlite(edited.id);
+    expect(returnAfterRejectedEdit!.items.single.quantity, 3);
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
     final sourceAfterEdit =
         await store.commerce.reloadPurchaseFromSqlite(source.id);
