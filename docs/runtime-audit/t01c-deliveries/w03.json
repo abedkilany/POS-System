@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "90eb8823d227e3274e1fb83c0fd7f105d47c15bc",
+  "latestCommit": "e9b2f3e7cc6106924d361eb0aeb895c21eca041d",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -418,7 +418,7 @@
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W03-ACC-004-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
       "assertionEvidence": "delete after a posted line throws; row remains non-deleted and active",
       "independentExpectedBehavior": "account history prevents destructive deletion",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; direct service API calls and SQL reads of resulting rows.",
@@ -699,7 +699,7 @@
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W03-ACC-004-FAILURE_ATOMICITY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "account activation is persisted and deleting a posted account is refused",
+      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
       "assertionEvidence": "delete throws and the active historical account remains stored",
       "independentExpectedBehavior": "rejected deletion does not remove or deactivate the account",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
@@ -802,17 +802,6 @@
       "testDeclaration": "cost center and branch creation persist independently and reject duplicate codes",
       "assertionEvidence": "retrying the same accounting-branch code throws and persistent count remains one",
       "independentExpectedBehavior": "repeated branch creation does not duplicate data",
-      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W03-AUX-074-CROSS_MODULE",
-      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
-      "assertionEvidence": "after foundation reinitialization, account rows and role map remain stable and every configured role validates against an account",
-      "independentExpectedBehavior": "foundation defaults remain connected across chart and role settings",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation; actual service API calls and direct reads of affected ledger/setting rows.",
       "relatedRiskIds": []
     },
@@ -985,17 +974,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "ACC-001",
-      "axis": "cross_module",
-      "caseId": "AUD-T01C-W03-ACC-001-CROSS_MODULE",
-      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "account creation validates before writing and normalizes accepted data",
-      "assertionEvidence": "newly created postable expense account is referenced by a successful posted journal and both stored lines are read back",
-      "independentExpectedBehavior": "a valid newly created ledger account can participate in balanced journal posting",
-      "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "ACC-002",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W03-ACC-002-CONCURRENCY",
@@ -1024,9 +1002,9 @@
       "axis": "concurrency",
       "caseId": "AUD-T01C-W03-ACC-004-CONCURRENCY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
-      "assertionEvidence": "two concurrent delete calls for one unused account leave one durable deleted row",
-      "independentExpectedBehavior": "racing delete requests cannot create duplicate account rows",
+      "testDeclaration": "account deletion racing with a journal post leaves no posted row on a deleted account",
+      "assertionEvidence": "concurrent delete/post calls finish with either one soft-deleted account and no posted line or one active account and one posted line; no posted journal references a deleted account",
+      "independentExpectedBehavior": "the account-use check and delete transition must not leave a posted journal linked to a deleted account",
       "fixtureSetup": "Fresh NativeDatabase.memory initialized with SQLite foundation, real accounting service operations, controlled concurrent Futures and direct persisted state reads.",
       "relatedRiskIds": [
         "R17"
@@ -1144,9 +1122,9 @@
       "axis": "concurrency",
       "caseId": "AUD-T01C-W03-ACC-003-CONCURRENCY",
       "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "concurrent account activation preserves posted-history deletion protection",
-      "assertionEvidence": "two concurrent inactive updates complete and listing the account afterward returns one inactive account",
-      "independentExpectedBehavior": "concurrent identical activation requests converge to one persisted state",
+      "testDeclaration": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "assertionEvidence": "deactivation and downstream journal post are launched together; persisted outcome is either inactive account/no journal or active account/one posted journal, with no posted journal on an inactive account",
+      "independentExpectedBehavior": "shared account status and posted journal state resolve to one valid serialized outcome across the concurrent operations",
       "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
       "relatedRiskIds": [
         "R17"
@@ -1210,17 +1188,6 @@
       "independentExpectedBehavior": "foundation initialization migrates designated legacy default labels to canonical Arabic values",
       "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
       "relatedRiskIds": []
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "reversal",
-      "caseId": "AUD-T01C-W03-AUX-074-REVERSAL",
-      "testPath": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "testDeclaration": "foundation migration restores designated Arabic labels on legacy accounting defaults",
-      "assertionEvidence": "re-running foundation initialization repairs legacy default labels on the persisted seed records",
-      "independentExpectedBehavior": "reinitialization recovers canonical default accounting data after legacy values are present",
-      "fixtureSetup": "Fresh SQLite foundation; real direct service/database operations; persisted state read with SQL or AccountingService after operation.",
-      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1228,6 +1195,11 @@
       "functionId": "ACC-001",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "cross_module",
+      "reason": "The created account is consumed by another accounting service only; no separate business module consumes it in this fixture."
     },
     {
       "functionId": "ACC-001",
@@ -1272,7 +1244,7 @@
     {
       "functionId": "ACC-006",
       "axis": "retry_idempotency",
-      "reason": "The suite repeats the generic manual-journal reversal route, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request has been established."
+      "reason": "The suite repeats generic manual-journal reversal, not createManualJournalEntry itself; no idempotency key/contract for replaying a post request is established."
     },
     {
       "functionId": "ACC-006",
@@ -1356,8 +1328,18 @@
     },
     {
       "functionId": "AUX-074",
+      "axis": "cross_module",
+      "reason": "The fixture checks accounting seed tables and accounting roles only, not a separate business module."
+    },
+    {
+      "functionId": "AUX-074",
       "axis": "failure_atomicity",
       "reason": "No failed request is paired with reads proving all affected state stayed unchanged."
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "reversal",
+      "reason": "Default-label repair/reinitialization is recovery, not a demonstrated reversal/compensation path for a business operation."
     }
   ],
   "potentialDefects": [],
