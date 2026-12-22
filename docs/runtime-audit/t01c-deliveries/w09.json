@@ -401,640 +401,698 @@
     {
       "functionId": "PRD-001",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-001",
+      "caseId": "AUD-T01C-W09-001-PRD001-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "rejects negative opening stock and preserves the catalog",
       "assertionEvidence": "A product with stock -0.01 is rejected; no catalog object or SQLite product row is created.",
       "independentExpectedBehavior": "A product with stock -0.01 is rejected; no catalog object or SQLite product row is created.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-001"
     },
     {
       "functionId": "PRD-001",
       "axis": "calculation",
-      "caseId": "AUD-T01C-W09-002",
+      "caseId": "AUD-T01C-W09-002-PRD001-calculation",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "opening stock is the requested physical quantity",
       "assertionEvidence": "A new product seeded with 3.25 units leaves 3.25 units in warehouse inventory and the catalog view.",
       "independentExpectedBehavior": "A new product seeded with 3.25 units leaves 3.25 units in warehouse inventory and the catalog view.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-002"
     },
     {
       "functionId": "PRD-001",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W09-015",
+      "caseId": "AUD-T01C-W09-015-PRD001-concurrency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "concurrent product creates retain both distinct IDs",
       "assertionEvidence": "Two concurrent product creates with distinct IDs/codes both remain present with their independently specified prices.",
       "independentExpectedBehavior": "Two concurrent product creates with distinct IDs/codes both remain present with their independently specified prices.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-015"
     },
     {
       "functionId": "PRD-002",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-003",
+      "caseId": "AUD-T01C-W09-003-PRD002-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "product edit is denied before changing saved values",
       "assertionEvidence": "A user without product edit/manage permission cannot change price; both cached and SQLite values remain 10.",
       "independentExpectedBehavior": "A user without product edit/manage permission cannot change price; both cached and SQLite values remain 10.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-003"
     },
     {
       "functionId": "PRD-002",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W09-012",
+      "caseId": "AUD-T01C-W09-012-PRD002-retry-idempotency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "repeating product edits keeps one durable product row",
       "assertionEvidence": "Applying the same product edit twice leaves exactly one SQLite product row with the specified name and price.",
       "independentExpectedBehavior": "Applying the same product edit twice leaves exactly one SQLite product row with the specified name and price.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-012"
     },
     {
       "functionId": "PRD-002",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W09-016",
+      "caseId": "AUD-T01C-W09-016-PRD002-concurrency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "concurrent product edits retain each independent update",
       "assertionEvidence": "Two concurrent edits of separate products preserve both expected SQLite prices.",
       "independentExpectedBehavior": "Two concurrent edits of separate products preserve both expected SQLite prices.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-016"
     },
     {
       "functionId": "PRD-003",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-004",
+      "caseId": "AUD-T01C-W09-004-PRD003-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "product deletion rejects referenced products atomically",
       "assertionEvidence": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
       "independentExpectedBehavior": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-004"
     },
     {
       "functionId": "PRD-003",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-005",
+      "caseId": "AUD-T01C-W09-005-PRD003-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "product deletion requires a delete permission",
       "assertionEvidence": "A user with no product permission cannot delete an otherwise unreferenced product.",
       "independentExpectedBehavior": "A user with no product permission cannot delete an otherwise unreferenced product.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-005"
     },
     {
       "functionId": "PRD-003",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-004",
+      "caseId": "AUD-T01C-W09-004-PRD003-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "product deletion rejects referenced products atomically",
       "assertionEvidence": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
       "independentExpectedBehavior": "After inventory movement references a product, deletion is rejected and its SQLite deleted_at remains empty.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-004"
     },
     {
       "functionId": "PRD-003",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W09-013",
+      "caseId": "AUD-T01C-W09-013-PRD003-retry-idempotency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "repeated product deletion remains a single tombstone",
       "assertionEvidence": "Deleting the same unreferenced product twice leaves one durable row with a non-empty deletion timestamp.",
       "independentExpectedBehavior": "Deleting the same unreferenced product twice leaves one durable row with a non-empty deletion timestamp.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-013"
     },
     {
       "functionId": "PRD-004",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-006",
+      "caseId": "AUD-T01C-W09-006-PRD004-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create normalizes names and rejects duplicates",
       "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-006"
     },
     {
       "functionId": "PRD-004",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD004-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-004",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W09-011",
+      "caseId": "AUD-T01C-W09-011-PRD004-concurrency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "concurrent duplicate catalog creates leave one item",
       "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-011"
     },
     {
       "functionId": "PRD-004",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD004-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-004",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-007",
+      "caseId": "AUD-T01C-W09-007-PRD004-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create persists category brand and unit rows",
       "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-007"
     },
     {
       "functionId": "PRD-005",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD005-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-005",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD005-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-005",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W09-014",
+      "caseId": "AUD-T01C-W09-014-PRD005-retry-idempotency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replaying catalog rename preserves linked values",
       "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-014"
     },
     {
       "functionId": "PRD-005",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD005-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-005",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD005-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-006",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-009",
+      "caseId": "AUD-T01C-W09-009-PRD006-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-009"
     },
     {
       "functionId": "PRD-006",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD006-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-006",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-009",
+      "caseId": "AUD-T01C-W09-009-PRD006-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-009"
     },
     {
       "functionId": "PRD-006",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD006-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-006",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-009",
+      "caseId": "AUD-T01C-W09-009-PRD006-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-009"
     },
     {
       "functionId": "PRD-007",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-006",
+      "caseId": "AUD-T01C-W09-006-PRD007-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create normalizes names and rejects duplicates",
       "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-006"
     },
     {
       "functionId": "PRD-007",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD007-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-007",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-007",
+      "caseId": "AUD-T01C-W09-007-PRD007-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create persists category brand and unit rows",
       "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-007"
     },
     {
       "functionId": "PRD-007",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W09-011",
+      "caseId": "AUD-T01C-W09-011-PRD007-concurrency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "concurrent duplicate catalog creates leave one item",
       "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-011"
     },
     {
       "functionId": "PRD-007",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD007-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-007",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-007",
+      "caseId": "AUD-T01C-W09-007-PRD007-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create persists category brand and unit rows",
       "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-007"
     },
     {
       "functionId": "PRD-008",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD008-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-008",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD008-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-008",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W09-014",
+      "caseId": "AUD-T01C-W09-014-PRD008-retry-idempotency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replaying catalog rename preserves linked values",
       "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-014"
     },
     {
       "functionId": "PRD-008",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD008-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-008",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD008-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-010",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-006",
+      "caseId": "AUD-T01C-W09-006-PRD010-invalid-boundary",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create normalizes names and rejects duplicates",
       "assertionEvidence": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "independentExpectedBehavior": "Duplicate case/whitespace-normalized category names and blank brand/unit names are rejected.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-006"
     },
     {
       "functionId": "PRD-010",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD010-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-010",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-007",
+      "caseId": "AUD-T01C-W09-007-PRD010-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create persists category brand and unit rows",
       "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-007"
     },
     {
       "functionId": "PRD-010",
       "axis": "concurrency",
-      "caseId": "AUD-T01C-W09-011",
+      "caseId": "AUD-T01C-W09-011-PRD010-concurrency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "concurrent duplicate catalog creates leave one item",
       "assertionEvidence": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "independentExpectedBehavior": "Paired concurrent creates using equivalent normalized names yield exactly one accepted create per catalog type and one stored matching item.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-011"
     },
     {
       "functionId": "PRD-010",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD010-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-010",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-007",
+      "caseId": "AUD-T01C-W09-007-PRD010-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog create persists category brand and unit rows",
       "assertionEvidence": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "independentExpectedBehavior": "Successful category, brand and unit creates can each be read from their respective SQLite table; create sync event is present.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-007"
     },
     {
       "functionId": "PRD-011",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD011-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-011",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD011-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-011",
       "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W09-014",
+      "caseId": "AUD-T01C-W09-014-PRD011-retry-idempotency",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replaying catalog rename preserves linked values",
       "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-014"
     },
     {
       "functionId": "PRD-011",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD011-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-011",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-008",
+      "caseId": "AUD-T01C-W09-008-PRD011-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog rename propagates by type and persists",
       "assertionEvidence": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "independentExpectedBehavior": "A category/brand/unit rename updates linked product values and persisted names; update sync events are recorded.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-008"
     },
     {
       "functionId": "PRD-012",
       "axis": "permissions",
-      "caseId": "AUD-T01C-W09-010",
+      "caseId": "AUD-T01C-W09-010-PRD012-permissions",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog writes require catalog management permission",
       "assertionEvidence": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "independentExpectedBehavior": "A user lacking catalogManage cannot create or edit catalog items or replace/delete category/unit items.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-010"
     },
     {
       "functionId": "PRD-012",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-009",
+      "caseId": "AUD-T01C-W09-009-PRD012-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-009"
     },
     {
       "functionId": "PRD-012",
       "axis": "restart",
-      "caseId": "AUD-T01C-W09-019",
+      "caseId": "AUD-T01C-W09-019-PRD012-restart",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "catalog changes survive AppStore recreation",
       "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-019"
     },
     {
       "functionId": "PRD-012",
       "axis": "sync",
-      "caseId": "AUD-T01C-W09-009",
+      "caseId": "AUD-T01C-W09-009-PRD012-sync",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-009"
     },
     {
       "functionId": "PRD-026",
       "axis": "normal",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD026-normal",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-026",
       "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD026-invalid-boundary",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-026",
       "axis": "calculation",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD026-calculation",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-026",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD026-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-026",
       "axis": "cross_module",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD026-cross-module",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-027",
       "axis": "normal",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD027-normal",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     },
     {
       "functionId": "PRD-027",
       "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W09-018",
+      "caseId": "AUD-T01C-W09-018-PRD027-physical-reads-writes",
       "testPath": "test/runtime_audit_w09_sale_units_test.dart",
       "testDeclaration": "sale-unit create validates conversion and saves its price",
       "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
-      "relatedRiskIds": []
+      "relatedRiskIds": [],
+      "scenarioId": "AUD-T01C-W09-018"
     }
   ],
   "remainingPairs": [
