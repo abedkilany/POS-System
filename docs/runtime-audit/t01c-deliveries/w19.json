@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "60e63a2d20fe21636c0b2f41d0a2eb0ae9dfdee5",
+  "latestCommit": "4da1cf04270a96ee7fcfc173efd06c0c74b0cf3e",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -103,12 +103,12 @@
       "testPath": "test/runtime_audit_w19_sync_configuration_test.dart",
       "testDeclaration": "Direct sync configuration persists and reloads its complete local state",
       "assertionEvidence": [
-        "LocalDatabaseService contains serialized settings at DirectSyncSettings.storageKey after save",
-        "Reloaded settings retain API URL, paired Host ID, setup/auto-sync flags, ICE policy, pool size and STUN/TURN entries",
-        "isConfigured is true only for the persisted complete setup fixture"
+        "DirectSyncSettings.save writes a serialized settings value; the test queries local_key_values in an isolated file-backed SQLite database and asserts the exact storage key and Host ID.",
+        "After LocalDatabaseService.resetForTesting closes the database, the test opens the same isolated SQLite file and DirectSyncSettings.load restores endpoint, peer ID, setup/auto-sync flags, ICE policy, pool size and STUN/TURN values.",
+        "Every persisted value is compared with independent fixture constants; no external transport or service is contacted."
       ],
-      "independentExpectedBehavior": "Saving configuration writes a durable local settings record that reloads with the same independently specified endpoint, peer, transport options, and enabled state; the serialized values are directly asserted against fixture constants.",
-      "fixtureSetup": "Use LocalDatabaseService.useInMemoryStoreForTesting with an isolated empty store, save a fixed DirectSyncSettings fixture, inspect the scalar storage record, and reload through DirectSyncSettings.load. No external transport is contacted.",
+      "independentExpectedBehavior": "The local settings write must be present in SQLite under DirectSyncSettings.storageKey and survive closing and reopening the isolated database; the reloaded setup must match independent fixture values.",
+      "fixtureSetup": "Create a temporary directory and file-backed NativeDatabase at settings.sqlite, initialize the Ventio schema, attach it through LocalDatabaseService.useSqliteDatabaseForTesting, save a fixed DirectSyncSettings fixture, query local_key_values, reset/close the service, reopen the same file with a new database object, then reload settings. Teardown resets the service and removes the temporary directory.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
     }
