@@ -14,7 +14,7 @@ The eight branches and worktrees were created from the preparation HEAD:
 
 | Worker | Branch | Assignment gaps | State |
 | --- | --- | ---: | --- |
-| W09 | `audit/t01c/m02/w09` | 98 | partial delivery pushed; 43 claims, 55 remaining; not accepted |
+| W09 | `audit/t01c/m02/w09` | 98 | partially accepted/integrated: 43 claims, 55 remaining; execution NOT_RUN |
 | W10 | `audit/t01c/m02/w10` | 134 | partial delivery pushed; 25 claims, 109 remaining; not accepted |
 | W11 | `audit/t01c/m02/w11` | 86 | partial delivery pushed; 29 claims and 58 remaining in committed metadata; review found one out-of-assignment claim INV-008/physical_reads_writes, correction pending |
 | W12 | `audit/t01c/m02/w12` | 121 | queued |
@@ -23,4 +23,4 @@ The eight branches and worktrees were created from the preparation HEAD:
 | W15 | `audit/t01c/m02/w15` | 80 | queued |
 | W16 | `audit/t01c/m02/w16` | 107 | queued |
 
-Only W09-W11 were dispatched in this batch. Their branches have been pushed as checkpoints; none is accepted. W10 has a provisional manifest-count mismatch (17 claims + 120 remaining vs 134 assigned), and W09 delivery metadata is pending. W11 was asked to continue from 4/86. Next action: review new worker commits for behavioral evidence, exact assigned pair accounting, unique scenario IDs and delivery completeness; request corrections before integrating any accepted commit.
+Only W09-W11 were dispatched in this batch. Their branches have been pushed as checkpoints. W09 partial batch is accepted and integrated; W10 and W11 remain under correction/expansion. W10 has a provisional manifest-count mismatch (17 claims + 120 remaining vs 134 assigned), and W09 delivery metadata is pending. W11 was asked to continue from 4/86. Next action: review new worker commits for behavioral evidence, exact assigned pair accounting, unique scenario IDs and delivery completeness; request corrections before integrating any accepted commit.
