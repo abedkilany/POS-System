@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d341195f08e13bed1025482d6fdf91474547b9d0",
+  "latestCommit": "d047803ba31b9ee4add3e2d41398729cff9f1c63",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1520,6 +1520,17 @@
       "independentExpectedBehavior": "A failed bulk adjustment does not partially update targeted price tiers or history.",
       "fixtureSetup": "SQLite product with retail 1000 USD and wholesale 700 USD before a maximum finite percentage increase.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-079",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent price list PDF builds return separate documents for their inputs",
+      "assertionEvidence": "Two PriceListPdfService.build calls for different products, titles and prices run concurrently and each returns a nonempty PDF artifact with PDF signature; artifacts differ.",
+      "independentExpectedBehavior": "Concurrent price-list document requests each complete and produce independent documents for their respective inputs.",
+      "fixtureSetup": "Two distinct in-memory products with different retail values passed to concurrent price-list PDF builds.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1574,10 +1585,6 @@
     {
       "functionId": "PRD-021",
       "axis": "restart"
-    },
-    {
-      "functionId": "PRD-023",
-      "axis": "concurrency"
     },
     {
       "functionId": "PRD-024",
