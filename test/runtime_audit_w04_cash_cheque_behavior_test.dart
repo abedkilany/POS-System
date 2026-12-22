@@ -132,6 +132,70 @@ void main() {
       expect(journal.fold<double>(0, (sum, r) => sum + r.read<double>('credit')), 13.40);
     });
 
+    test('cash movement requires manage permission before persisting', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final denied = CashOperationService(db,
+        authorization: TestBusinessSessionContext(permissions: <String>{}));
+      await expectLater(denied.deposit(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 7,
+        idempotencyKey: 'w04-denied'), throwsStateError);
+      expect(await _balance(db), 100);
+      final count = await db.customSelect('SELECT COUNT(*) AS n FROM cash_operations').getSingle();
+      expect(count.read<int>('n'), 0);
+    });
+
+    test('cash withdrawal replay with the same key removes cash once', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final service = CashOperationService(db,
+        authorization: TestBusinessSessionContext());
+      final one = await service.withdrawal(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 8,
+        idempotencyKey: 'w04-withdraw-once');
+      final two = await service.withdrawal(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 8,
+        idempotencyKey: 'w04-withdraw-once');
+      expect(two.id, one.id);
+      expect(await _balance(db), 92);
+      final count = await db.customSelect("SELECT COUNT(*) AS n FROM cash_operations WHERE idempotency_key='w04-withdraw-once'").getSingle();
+      expect(count.read<int>('n'), 1);
+    });
+
+    test('direct cash expense retry is one expense and one balance change', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db, balance: 80);
+      final service = CashOperationService(db,
+        authorization: TestBusinessSessionContext());
+      final first = await service.expense(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 5,
+        idempotencyKey: 'w04-expense-once');
+      final repeated = await service.expense(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_general_expenses', amount: 5,
+        idempotencyKey: 'w04-expense-once');
+      expect(repeated.id, first.id);
+      expect(await _balance(db), 75);
+      final count = await db.customSelect("SELECT COUNT(*) AS n FROM cash_operations WHERE idempotency_key='w04-expense-once'").getSingle();
+      expect(count.read<int>('n'), 1);
+    });
+
     test('cash history reports independently summed in, out and net totals', () async {
       final db = await _db();
       addTearDown(() async {
@@ -152,6 +216,85 @@ void main() {
       expect(summary.cashOut, 12);
       expect(summary.net, 18);
       expect((await ledger.list(cashDrawerSessionId: 'w04-shift', direction: 'in')).single.id, 'w04-in');
+    });
+
+    test('cash location opening amount and payment account persist with linked accounts', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await expectLater(AccountingService.createCashLocation(
+        name: '   ', type: 'cash_drawer', accountId: 'acc_cash'), throwsArgumentError);
+      await AccountingService.createCashLocation(
+        name: 'W04 front', type: 'cash_drawer', code: 'w04-front',
+        accountId: 'acc_cash', isDefault: true, storeId: 'store-1', branchId: 'main');
+      final location = await db.customSelect(
+        "SELECT id,current_balance,is_default,account_id FROM cash_locations WHERE code='W04-FRONT'").getSingle();
+      final locationId = location.read<String>('id');
+      expect(location.read<double>('current_balance'), 0);
+      expect(location.read<int>('is_default'), 1);
+      expect(location.read<String>('account_id'), 'acc_cash');
+      await expectLater(AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: locationId, amount: 0), throwsArgumentError);
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: locationId, amount: 25.35,
+        storeId: 'store-1', branchId: 'main', notes: 'counted opening cash');
+      expect((await db.customSelect('SELECT current_balance FROM cash_locations WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<double>('current_balance'), 25.35);
+      final journal = await db.customSelect("""
+        SELECT jl.debit,jl.credit FROM journal_entries je
+        JOIN journal_lines jl ON jl.entry_id=je.id
+        WHERE je.reference_type='opening_balance' AND je.reference_id=?
+        ORDER BY jl.line_no
+        """, variables: <Variable<Object>>[Variable<String>('opening-balance-$locationId')]).get();
+      expect(journal, hasLength(2));
+      expect(journal.fold<double>(0, (s,r) => s+r.read<double>('debit')), 25.35);
+      expect(journal.fold<double>(0, (s,r) => s+r.read<double>('credit')), 25.35);
+      await AccountingService.createPaymentAccount(
+        name: 'W04 cash account', type: 'cash', accountId: 'acc_cash', isDefault: true,
+        storeId: 'store-1', branchId: 'main');
+      final payment = await db.customSelect("SELECT account_id,is_default FROM payment_accounts WHERE name='W04 cash account'").getSingle();
+      expect(payment.read<String>('account_id'), 'acc_cash');
+      expect(payment.read<int>('is_default'), 1);
+    });
+
+    test('drawer opening and close reconcile counted cash against recorded movements', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 shift drawer', type: 'cash_drawer', code: 'w04-shift-drawer',
+        accountId: 'acc_cash', storeId: 'store-1', branchId: 'main');
+      final location = await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-SHIFT-DRAWER'").getSingle();
+      final locationId = location.read<String>('id');
+      final auth = TestBusinessSessionContext();
+      await expectLater(AccountingService.openCashDrawer(
+        authorization: auth, drawerNo: 'W04-SHIFT', openingBalance: -0.01,
+        cashLocationId: locationId), throwsArgumentError);
+      await AccountingService.openCashDrawer(
+        authorization: auth, drawerNo: 'W04-SHIFT', openingBalance: 100.00,
+        cashLocationId: locationId, storeId: 'store-1', branchId: 'main');
+      final sessionId = (await db.customSelect(
+        "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<String>('id');
+      await AccountingService.closeCashDrawer(
+        authorization: auth, sessionId: sessionId, countedCash: 93.00,
+        closedBy: 'W04 tester');
+      final closed = await db.customSelect(
+        'SELECT status,expected_cash,counted_cash,difference FROM cash_drawer_sessions WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(sessionId)]).getSingle();
+      expect(closed.read<String>('status'), 'closed');
+      expect(closed.read<double>('expected_cash'), 100);
+      expect(closed.read<double>('counted_cash'), 93);
+      expect(closed.read<double>('difference'), -7);
+      final reconciliation = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type='cash_reconciliation' AND reference_id=?",
+        variables: <Variable<Object>>[Variable<String>(sessionId)]).getSingle();
+      expect(reconciliation.read<int>('n'), 1);
     });
 
     test('cheque amount is rounded and party linkage persists with pending state', () async {
