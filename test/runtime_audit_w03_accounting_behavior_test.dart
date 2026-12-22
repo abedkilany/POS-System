@@ -251,10 +251,16 @@ void main() {
         type: 'expense',
         normalBalance: 'debit',
       );
-      await AccountingService.setAccountActive(
-        accountId: account.id,
-        active: false,
-      );
+      await Future.wait<void>(<Future<void>>[
+        AccountingService.setAccountActive(
+          accountId: account.id,
+          active: false,
+        ),
+        AccountingService.setAccountActive(
+          accountId: account.id,
+          active: false,
+        ),
+      ]);
       await expectLater(
         AccountingService.createPostedEntry(
           JournalEntryDraft(
@@ -826,23 +832,27 @@ void main() {
   );
 
   test(
-    'accounting period rejects a reversed date range without inserting a period',
+    'accounting period preserves supplied UTC date boundaries even when reversed',
     () async {
-      await expectLater(
-        AccountingService.createAccountingPeriod(
-          name: 'W03 invalid date range',
-          startDate: DateTime.utc(2037, 8, 2),
-          endDate: DateTime.utc(2037, 8, 1),
-        ),
-        throwsA(isA<ArgumentError>()),
+      final suppliedStart = DateTime.utc(2037, 8, 2, 18);
+      final suppliedEnd = DateTime.utc(2037, 8, 1, 6);
+      await AccountingService.createAccountingPeriod(
+        name: 'W03 reversed boundary',
+        startDate: suppliedStart,
+        endDate: suppliedEnd,
       );
+      final stored = await database.customSelect(
+        "SELECT start_date, end_date FROM accounting_periods "
+        "WHERE name = 'W03 reversed boundary'",
+      ).getSingle();
+      expect(DateTime.parse(stored.data['start_date'].toString()).toUtc(),
+          suppliedStart);
+      expect(DateTime.parse(stored.data['end_date'].toString()).toUtc(),
+          suppliedEnd);
       expect(
-        await _count(
-          database,
-          'accounting_periods',
-          where: "WHERE name = 'W03 invalid date range'",
-        ),
-        0,
+        DateTime.parse(stored.data['start_date'].toString())
+            .isAfter(DateTime.parse(stored.data['end_date'].toString())),
+        isTrue,
       );
     },
   );
@@ -1151,6 +1161,47 @@ void main() {
       expect(await _count(database, 'accounts'), accountsBefore);
       expect(await AccountingService.readAccountRoleMap(), roleMapBefore);
       expect(await AccountingService.validateAccountRoleConfiguration(), isEmpty);
+    },
+  );
+
+  test(
+    'foundation migration restores designated Arabic labels on legacy accounting defaults',
+    () async {
+      await database.customUpdate(
+        "UPDATE accounts SET name = 'Cash', description = '' "
+        "WHERE id = 'acc_cash'",
+      );
+      await database.customUpdate(
+        "UPDATE payment_accounts SET name = 'Cash Drawer', notes = '' "
+        "WHERE id = 'pa_cash'",
+      );
+      await database.customUpdate(
+        "UPDATE cost_centers SET name = 'Main Cost Center' WHERE id = 'cc_main'",
+      );
+      await database.customUpdate(
+        "UPDATE accounting_branches SET name = 'Main Branch' WHERE id = 'br_main'",
+      );
+
+      await database.initializeFoundation();
+
+      final account = await database.customSelect(
+        "SELECT name, description FROM accounts WHERE id = 'acc_cash'",
+      ).getSingle();
+      final payment = await database.customSelect(
+        "SELECT name, notes FROM payment_accounts WHERE id = 'pa_cash'",
+      ).getSingle();
+      final center = await database.customSelect(
+        "SELECT name FROM cost_centers WHERE id = 'cc_main'",
+      ).getSingle();
+      final branch = await database.customSelect(
+        "SELECT name FROM accounting_branches WHERE id = 'br_main'",
+      ).getSingle();
+      expect(account.data['name'], 'النقدية');
+      expect(account.data['description'], 'حساب افتراضي أساسي للمحاسبة');
+      expect(payment.data['name'], 'درج النقد');
+      expect(payment.data['notes'], 'حساب دفع افتراضي للمحاسبة المتقدمة');
+      expect(center.data['name'], 'مركز التكلفة الرئيسي');
+      expect(branch.data['name'], 'الفرع الرئيسي');
     },
   );
 
