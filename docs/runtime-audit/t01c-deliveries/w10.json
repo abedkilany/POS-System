@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5ae7c0d9616cfe7fa44bf09d307685c2ef1c7ce5",
+  "latestCommit": "b46c62db5a99c8ee315ddf2c606dc603600570e0",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1806,6 +1806,28 @@
       "independentExpectedBehavior": "Users without product view permission cannot print product barcode labels.",
       "fixtureSetup": "BarcodeLabelsPage with a valid product barcode and no-permission AppUser session.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-BARCODE-029",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "After the first successful generation, confirming generation again leaves the previously generated barcode unchanged.",
+      "independentExpectedBehavior": "Retrying missing-barcode generation does not replace existing valid barcode values.",
+      "fixtureSetup": "ProductsPage barcode generator with one eligible missing-barcode product, followed by two confirmed generation attempts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-BARCODE-030",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "A fresh AppStore initialization returns the same generated barcode for the product ID.",
+      "independentExpectedBehavior": "Generated missing-barcode values persist after application store reload.",
+      "fixtureSetup": "Confirmed barcode generation persisted to SQLite and fresh AppStore initialization.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1836,14 +1858,6 @@
     {
       "functionId": "BAR-003",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "BAR-003",
