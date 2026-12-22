@@ -3,7 +3,7 @@
   "workerId": "W13",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "71fada0cbca8d5bddb93986718c65f8966c62b13",
+  "latestCommit": "087ea8e5067b3f4a6e910eedd07d1632a5a134e2",
   "exactAssignedPairs": [
     {
       "functionId": "MFG-001",
@@ -1019,6 +1019,39 @@
       "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
       "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-009-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-009-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-009-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1092,14 +1125,6 @@
     },
     {
       "functionId": "MFG-009",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "MFG-009",
       "axis": "physical_reads_writes"
     },
     {
@@ -1109,10 +1134,6 @@
     {
       "functionId": "MFG-009",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "MFG-009",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "MFG-009",
