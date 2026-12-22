@@ -1346,6 +1346,85 @@ void main() {
       expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
     });
 
+    test('concurrent permanent deletions retain each device and its own token',
+        () async {
+      // AUD-T01C-W20-019: concurrent target-scoped permanent-delete writes.
+      final fixture = await _readyW20Store(role: DeviceRole.host);
+      addTearDown(fixture.close);
+      await SyncDeviceAccessStore.markWipePending(
+        'device-A',
+        deviceToken: 'token-A-concurrent',
+      );
+      await SyncDeviceAccessStore.markWipePending(
+        'device-B',
+        deviceToken: 'token-B-concurrent',
+      );
+
+      await Future.wait<void>(<Future<void>>[
+        SyncDeviceAccessStore.markDeleted(
+          'device-A',
+          deviceToken: 'token-A-concurrent',
+        ),
+        SyncDeviceAccessStore.markDeleted(
+          'device-B',
+          deviceToken: 'token-B-concurrent',
+        ),
+      ]);
+
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isFalse);
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-A',
+          'token-A-concurrent',
+        ),
+        isTrue,
+      );
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-B',
+          'token-B-concurrent',
+        ),
+        isTrue,
+      );
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-A',
+          'token-B-concurrent',
+        ),
+        isFalse,
+      );
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-B',
+          'token-A-concurrent',
+        ),
+        isFalse,
+      );
+
+      await fixture.reopen();
+      expect(SyncDeviceAccessStore.isDeleted('device-A'), isTrue);
+      expect(SyncDeviceAccessStore.isDeleted('device-B'), isTrue);
+      expect(SyncDeviceAccessStore.isWipePending('device-A'), isFalse);
+      expect(SyncDeviceAccessStore.isWipePending('device-B'), isFalse);
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-A',
+          'token-A-concurrent',
+        ),
+        isTrue,
+      );
+      expect(
+        SyncDeviceAccessStore.deletedTokenMatches(
+          'device-B',
+          'token-B-concurrent',
+        ),
+        isTrue,
+      );
+    });
+
     test('device suspension, wipe-pending, and deletion transitions persist independently by device',
         () async {
       final fixture = await _readyW20Store(role: DeviceRole.host);
