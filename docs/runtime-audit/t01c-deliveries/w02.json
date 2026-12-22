@@ -1637,20 +1637,34 @@
       "independentExpectedBehavior": "A supplier cash refund completed through the cash page remains durable across app/database restart.",
       "fixtureSetup": "SQLite-backed AppStore with open cash drawer, source purchase and one-unit linked return; use CashPage refund dialog, close and reopen the validated database with a fresh AppStore, then re-query linked cash rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-122",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "The same Save callback is dispatched twice for one duplicate template; assertions expect exactly one new draft (two total rows including the source) and one new item row.",
+      "independentExpectedBehavior": "A repeated dispatch of one user submission should create one draft, not duplicate purchase/item side effects.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage with one source draft; duplicate it, invoke the same real save callback twice before pumping completion, then inspect purchase and item counts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-123",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "workstation cart clear requires purchase management grant",
+      "assertionEvidence": "The assertion expects a logged-in purchases-view-only role to see clear-cart disabled, with no purchase row or stock mutation.",
+      "independentExpectedBehavior": "Only an authorized purchase manager can clear purchase workstation cart contents.",
+      "fixtureSetup": "SQLite-backed AppStore with a logged-in role lacking purchases.manage; pump PurchaseWorkstationPage and inspect clear-button callback plus durable purchase and stock rows.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
-      "functionId": "PUR-001",
-      "axis": "retry_idempotency"
-    },
-    {
       "functionId": "PUR-014",
       "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-018",
-      "axis": "permissions"
     }
   ],
   "potentialDefects": [
