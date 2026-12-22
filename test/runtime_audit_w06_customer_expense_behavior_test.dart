@@ -228,6 +228,49 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W06-CUS002-PERMISSIONS view-only role cannot edit customer',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-denied-edit', 'W06 Protected Customer'),
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w06-edit-reader',
+          fullName: 'W06 edit reader',
+          username: 'w06-edit-reader',
+          passwordHash: '',
+          roleId: 'w06-edit-reader-role',
+        ),
+        currentRole: 'W06 customer view only',
+        permissions: const <String>{AppPermission.customersView},
+        rememberLogin: false,
+      );
+
+      await expectLater(
+        store.commerce.addOrUpdateCustomer(
+          Customer(
+            id: 'w06-denied-edit',
+            name: 'W06 Unauthorized Change',
+            phone: '555-forbidden',
+            address: 'Forbidden address',
+          ),
+        ),
+        throwsStateError,
+      );
+      final saved = await SqliteMigrationManager.database!.customSelect(
+        'SELECT name, phone, address FROM customers WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w06-denied-edit')],
+      ).getSingle();
+      expect(saved.read<String>('name'), 'W06 Protected Customer');
+      expect(saved.read<String>('phone'), '555-w06-denied-edit');
+      expect(
+        store.commerce.customers.singleWhere((item) => item.id == 'w06-denied-edit').name,
+        'W06 Protected Customer',
+      );
+    },
+  );
+
+  test(
     'AUD-T01C-W06-CUS002-CONCURRENCY concurrent edits persist one complete customer value set',
     () async {
       await store.commerce.addOrUpdateCustomer(
@@ -355,6 +398,33 @@ void main() {
         "SELECT operation FROM sync_events WHERE entity_type = 'customer' AND entity_id = 'w06-denied-delete' AND operation = 'delete'",
       ).get();
       expect(deleteEvents, isEmpty);
+    },
+  );
+
+  test(
+    'AUD-T01C-W06-CUS003-REVERSAL restoring a tombstoned customer reactivates same identity',
+    () async {
+      await store.commerce.addOrUpdateCustomer(
+        _customer('w06-restore-customer', 'W06 Restore Customer'),
+      );
+      await store.commerce.deleteCustomer('w06-restore-customer');
+      expect(await _customerRows("WHERE id = 'w06-restore-customer' AND deleted_at <> ''"), 1);
+
+      await store.commerce.addOrUpdateCustomer(
+        Customer(
+          id: 'w06-restore-customer',
+          name: 'W06 Restored Customer',
+          phone: '555-restored',
+          address: 'Restored address',
+        ),
+      );
+
+      expect(await _customerRows("WHERE id = 'w06-restore-customer' AND deleted_at = ''"), 1);
+      expect(await _customerRows("WHERE id = 'w06-restore-customer'"), 1);
+      expect(
+        store.commerce.customers.singleWhere((item) => item.id == 'w06-restore-customer').name,
+        'W06 Restored Customer',
+      );
     },
   );
 
