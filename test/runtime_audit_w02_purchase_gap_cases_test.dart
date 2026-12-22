@@ -1357,6 +1357,87 @@ void main() {
     expect(sourceAfterEdit!.items.single.quantity, 5);
   });
 
+  // AUD-T01C-W02-065.
+  test('concurrent posted return edits accept only the current version',
+      () async {
+    final store = await _readyStore();
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final sourceLine = source.items.single;
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    final returned = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: source.id,
+      items: <PurchaseItem>[
+        PurchaseItem(
+          sourceLineId: sourceLine.lineId,
+          productId: _productId,
+          productName: sourceLine.productName,
+          quantity: 1,
+          unitCost: sourceLine.unitCost,
+        ),
+      ],
+      reason: 'W02 concurrent return edit',
+    );
+    final expectedVersion = returned.version;
+
+    Future<bool> editAtVersion(double quantity) async {
+      try {
+        await store.commerce.editPurchaseReturn(
+          purchaseId: returned.id,
+          expectedVersion: expectedVersion,
+          supplierId: _supplierId,
+          supplierName: 'W02 supplier',
+          items: <PurchaseItem>[
+            PurchaseItem(
+              lineId: returned.items.single.lineId,
+              sourceLineId: sourceLine.lineId,
+              productId: _productId,
+              productName: sourceLine.productName,
+              quantity: quantity,
+              unitCost: sourceLine.unitCost,
+            ),
+          ],
+        );
+        return true;
+      } on StateError {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait<bool>(<Future<bool>>[
+      editAtVersion(2),
+      editAtVersion(3),
+    ]);
+    expect(outcomes.where((committed) => committed), hasLength(1));
+    expect(outcomes.where((committed) => !committed), hasLength(1));
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(returned.id);
+    expect(persisted!.version, expectedVersion + 1);
+    expect(<double>{2, 3}, contains(persisted.items.single.quantity));
+    expect(
+      await store.inventory.totalStockFromSqlite(_productId),
+      5 - persisted.items.single.quantity,
+    );
+  });
+
   // AUD-T01C-W02-009 and AUD-T01C-W02-010.
   test('received purchase edit retains payment and blocks underfunded reduction',
       () async {
