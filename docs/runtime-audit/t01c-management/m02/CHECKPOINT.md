@@ -15,7 +15,7 @@
 | Worker | Scope | Assigned | Reviewed/integrated | Remaining | State |
 | --- | --- | ---: | ---: | ---: | --- |
 | W09 | Catalog master data | 98 | 98 | 0 | Written and reviewed; delivery remains NOT_RUN |
-| W10 | Prices and barcode | 134 | 121 | 13 | Active; incremental batches continue |
+| W10 | Prices and barcode | 134 | 121 | 13 | Partial; 13 price-sync contract gaps documented for architect review |
 | W11 | Stock and expiry | 86 | 73 | 13 | Partial; 13 source-backed contract/entry-point blockers documented |
 | W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; 3 source-backed contract blockers remain for architect review |
 | W13 | Manufacturing and costing | 102 | 102 | 0 | Written and reviewed; execution NOT_RUN |
