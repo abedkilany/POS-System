@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "51ae33310fd9c650ded1055771dc435eb82cf958",
+  "latestCommit": "74b16a2c35383d9afae8240b285d5af5cb0b3dcc",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1641,6 +1641,17 @@
       "independentExpectedBehavior": "Users without product view permission cannot read inventory valuation and purchase-cost snapshot data.",
       "fixtureSetup": "SQLite product, nonempty warehouse inventory and a session with an empty permission set.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-BARCODE-019",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "concurrent barcode label builds return independent documents",
+      "assertionEvidence": "Two concurrent label PDF builds for distinct products, barcodes, currencies and copy counts each return valid PDF artifacts with different byte lengths.",
+      "independentExpectedBehavior": "Parallel print requests return separate label documents reflecting different inputs.",
+      "fixtureSetup": "Two in-memory products and concurrent BarcodeLabelPdfService.buildPdf calls with copy counts one and two.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1667,10 +1678,6 @@
     {
       "functionId": "BAR-002",
       "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "concurrency"
     },
     {
       "functionId": "BAR-002",
