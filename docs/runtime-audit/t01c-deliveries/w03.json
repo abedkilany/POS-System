@@ -3,7 +3,7 @@
   "workerId": "W03",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "47461f16b7dc38d05489fec16ca31f55eb114cb1",
+  "latestCommit": "94106557028c11a4b4ee93c4a5e099238eb03d0f",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-001",
@@ -1306,6 +1306,28 @@
       "independentExpectedBehavior": "the created accounting period record is serialized for synchronization",
       "fixtureSetup": "Isolated SQLite AppStore via existing test support; execute service API calls then export the real cash_accounting UnifiedSnapshot section and inspect decoded collection rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-001",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-ACC-001-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "a separately created postable chart account is assigned to a cash location and that exact location is consumed by CashOperationService.deposit; the exported cash-operation row references the linked location",
+      "independentExpectedBehavior": "a new ledger account can be used by the separate cash-operation module through a cash location",
+      "fixtureSetup": "SQLite AppStore from test support; create default and explicit-account cash locations; call the actual CashOperationService.deposit; export and decode cash_accounting snapshot.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-074",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W03-AUX-074-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w03_accounting_sync_test.dart",
+      "testDeclaration": "accounting mutations are present in the exported cash/accounting sync snapshot",
+      "assertionEvidence": "the cash location with no explicit account uses the seeded cash account role as its parent; a cash-domain deposit succeeds through CashOperationService",
+      "independentExpectedBehavior": "foundation-seeded accounting roles are consumed by the cash module across the accounting/cash boundary",
+      "fixtureSetup": "SQLite AppStore from test support; create default and explicit-account cash locations; call the actual CashOperationService.deposit; export and decode cash_accounting snapshot.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1313,11 +1335,6 @@
       "functionId": "ACC-001",
       "axis": "permissions",
       "reason": "No unauthorized AppStore/widget context is exercised for this operation; direct service fixtures do not prove the UI permission gate."
-    },
-    {
-      "functionId": "ACC-001",
-      "axis": "cross_module",
-      "reason": "The created account is consumed by another accounting service only; no separate business module consumes it in this fixture."
     },
     {
       "functionId": "ACC-002",
@@ -1362,7 +1379,7 @@
     {
       "functionId": "ACC-015",
       "axis": "sync",
-      "reason": "The sync test covers the cash_accounting snapshot collections, but no behavior assertion includes the created cost center/accounting branch in a sync snapshot."
+      "reason": "The sync test covers cash_accounting snapshot collections, but no behavior assertion includes the created cost center/accounting branch in a sync snapshot."
     },
     {
       "functionId": "ACC-020",
@@ -1393,11 +1410,6 @@
       "functionId": "ACC-022",
       "axis": "sync",
       "reason": "No behavioral snapshot assertion includes the created accounting branch; only cash/accounting tables are covered by the new sync fixture."
-    },
-    {
-      "functionId": "AUX-074",
-      "axis": "cross_module",
-      "reason": "The fixture checks accounting seed tables and accounting roles only, not a separate business module."
     },
     {
       "functionId": "AUX-074",
