@@ -324,3 +324,16 @@ All 600 legacy declaration bodies were statically located and inventoried with e
 - Identified two byte-identical duplicate declaration pairs (LEG-436/438 and LEG-437/439).
 - Produced 2160 REQUIRED function-axis coverage gaps in `T01C_GAPS.csv`; 1,268 required slots have planned test cases, all NOT_RUN.
 - T01c is marked READY_FOR_EXECUTION; no test, build, analyzer, app, or Actions workflow was run.
+
+
+## Coverage classification correction
+
+A follow-up audit found 148 authored scenarios whose own scopes explicitly describe source-contract-only checks. These were being counted as behavioral planned coverage. They are now separately classified and excluded from behavioral coverage unless another behavioral case independently supports the same function-axis.
+
+- 392 coverage rows had one or more source-contract IDs reclassified.
+- 296 REQUIRED rows lost their only behavioral/authored link and moved to T01c gaps.
+- 96 other affected rows retain an independent planned behavioral case.
+- Corrected planned rows: 972 of 3,428 REQUIRED.
+- Corrected T01c gap rows: 2,456, made up of 2,065 without any case link, 370 with source-contract-only cases, and 21 with supporting-only cases.
+- A static-validator guard now rejects source-contract-only IDs in behavioral coverage and verifies the gap row set.
+- All test declarations remain NOT_RUN. No application code or tests were changed, and no tests, analyzer, build, app, or Actions were run.
