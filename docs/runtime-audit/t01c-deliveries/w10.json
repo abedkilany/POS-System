@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "0affea37e7e99398ff33b81d7b15200913f34993",
+  "latestCommit": "b3cb2fba33e466cb17a07b38f4651e8b3df616a1",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -735,7 +735,7 @@
       "caseId": "AUD-T01C-W10-BARCODE-002",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
       "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
-      "assertionEvidence": "Deleted blank-code product remains blank; generated code\u2019s check digit is independently recomputed.",
+      "assertionEvidence": "Deleted blank-code product remains blank; generated code’s check digit is independently recomputed.",
       "independentExpectedBehavior": "Deleted product is not changed; generated EAN-13 check digit matches weighted body sum.",
       "fixtureSetup": "BarcodeLabelsPage with active blank, active coded, and deleted blank products.",
       "relatedRiskIds": []
@@ -1275,7 +1275,7 @@
       "testPath": "test/runtime_audit_w10_pricing_test.dart",
       "testDeclaration": "price list preview requires a field and reads selected tier values",
       "assertionEvidence": "Preview selected wholesale field displays USD 7.00 from the catalog price tier.",
-      "independentExpectedBehavior": "Price list view reads the catalog\u2019s wholesale tier value.",
+      "independentExpectedBehavior": "Price list view reads the catalog’s wholesale tier value.",
       "fixtureSetup": "SQLite AppStore product with wholesale tier 7 USD and ProductsPage preview.",
       "relatedRiskIds": []
     },
@@ -1299,6 +1299,50 @@
       "assertionEvidence": "ProductsPage loads the persisted product and price-list row from SQLite and renders wholesale USD 7.00.",
       "independentExpectedBehavior": "Price list preview uses persisted product and tier rows.",
       "fixtureSetup": "SQLite AppStore product/price row plus ProductsPage preview.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-PRICE-062",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "After saving a product with Add to quick products enabled, the first quick-grid slot contains its product ID.",
+      "independentExpectedBehavior": "A saved product selected for quick products is assigned to an available quick-grid slot.",
+      "fixtureSetup": "ProductsPage form creates W10 Quick Product in the SQLite AppStore and enables quick products.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-063",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "The quick-grid JSON stored in LocalDatabaseService contains the product ID and short name in the first slot.",
+      "independentExpectedBehavior": "The quick-grid assignment is written to persistent local storage with its product identity and display name.",
+      "fixtureSetup": "ProductsPage save flow followed by reading sale_quick_product_pages_v1 from LocalDatabaseService.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-PRICE-064",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "After the catalog form saves the item, SalesPage renders W10 Quick Product in the sales grid.",
+      "independentExpectedBehavior": "A catalog product assigned to quick products becomes selectable in the sales interface.",
+      "fixtureSetup": "Same SQLite AppStore passed first to ProductsPage and then to SalesPage.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-065",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "adding a product to quick products stores it for the sales grid",
+      "assertionEvidence": "The stored quick-grid label for a 17-character product name is exactly 14 characters and equals W10 Quick Prod.",
+      "independentExpectedBehavior": "Quick-grid labels respect the 14-character display limit without changing the underlying product name.",
+      "fixtureSetup": "ProductsPage saves W10 Quick Product and the test inspects the persisted quick-grid slot.",
       "relatedRiskIds": []
     }
   ],
@@ -1377,23 +1421,7 @@
     },
     {
       "functionId": "PRD-024",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PRD-024",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-024",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-024",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "PRD-024",
-      "axis": "cross_module"
     },
     {
       "functionId": "PRD-024",
@@ -1576,6 +1604,6 @@
       "description": "purchasePriceHistoryForProduct appears to return supplier costs without an explicit view-permission guard; authored permission test expects denial and was not run."
     }
   ],
-  "status": "PARTIAL_REVIEW_REQUIRED",
+  "status": "PARTIAL",
   "execution": "NOT_RUN"
 }
