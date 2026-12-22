@@ -2005,3 +2005,37 @@ void main() {
     expect(credit, 14);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0048 replayed held-cart deletion removes one row once',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 replay delete');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    final deleteAction = tester
+        .widget<IconButton>(find.byTooltip(tr.text('delete')))
+        .onPressed!;
+    deleteAction();
+    deleteAction();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W01 replay delete'), findsNothing);
+    expect(find.textContaining('Restore (1)'), findsNothing);
+    await tester.tap(find.text(tr.text('close')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await LocalDatabaseService.flushPendingWrites();
+    expect(await LocalDatabaseService.getString('sale_held_carts_v1'), '[]');
+    expect(tester.takeException(), isNull);
+  });
