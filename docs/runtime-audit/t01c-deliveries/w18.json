@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "2c58d997f58d63bb1f52745c6c9a453f2e330b6e",
+  "latestCommit": "82435d4460ac3290329c635750615f1be8c8f8cb",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -524,6 +524,17 @@
       "independentExpectedBehavior": "The app runtime and database service shutdown boundary must preserve a committed application value across close.",
       "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
       "relatedRiskIds": []
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart",
+      "fixture": "Two independent Drift connections use one SQLite file under a fresh temporary directory. A read transaction holds a WAL snapshot while the managed connection commits another value; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-BUSY-CHECKPOINT",
+      "testDeclaration": "busy shutdown checkpoint closes safely and preserves committed WAL data",
+      "assertionEvidence": "A separate open reader holds a transaction during shutdown; the manager clears its database and records a checkpoint StateError. After releasing the reader, a fresh connection reads the committed value and PRAGMA integrity_check returns ok.",
+      "independentExpectedBehavior": "A failed bounded WAL checkpoint must still close the managed database safely without losing committed data or corrupting the reopened SQLite file."
     }
   ],
   "remainingPairs": [
@@ -846,16 +857,12 @@
     {
       "functionId": "AUX-058",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-058",
-      "axis": "failure_atomicity"
     }
   ],
   "potentialDefects": [
     "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
-    "Startup and graceful-shutdown tests use isolated test SQLite files, not production files; execution remains NOT_RUN.",
-    "SQL editor transaction failure and concurrency cases are authored but unexecuted."
+    "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
+    "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
