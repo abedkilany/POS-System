@@ -116,6 +116,68 @@ Future<({ApplicationSession store, Sale sale, VentioDriftDatabase database})>
   return (store: store, sale: sale, database: database);
 }
 
+Future<void> _w07ExpectAccountingPageAccessDenied(WidgetTester tester) async {
+  addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+  final store = await support.readyPhase5SqliteStore();
+  final currentUser = store.security.activeUser!;
+  final limitedPermissions = Set<String>.from(AppPermission.all)
+    ..remove(AppPermission.accountingView);
+  await store.security.applySessionUser(
+    activeUser: currentUser,
+    currentRole: 'w07-limited-accounting-reader',
+    permissions: limitedPermissions,
+    rememberLogin: false,
+  );
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: AccountingPage(store: store),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final tr = AppLocalizations.of(tester.element(find.byType(AccountingPage)));
+  expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
+  expect(tester.takeException(), isNull);
+}
+
+Future<void> _w07ExpectReportsPageAccessDenied(WidgetTester tester) async {
+  addTearDown(support.shutdownPhase5SqliteStoreForTesting);
+  final store = await support.readyPhase5SqliteStore();
+  final currentUser = store.security.activeUser!;
+  final limitedPermissions = Set<String>.from(AppPermission.all)
+    ..remove(AppPermission.reportsView);
+  await store.security.applySessionUser(
+    activeUser: currentUser,
+    currentRole: 'w07-limited-report-reader',
+    permissions: limitedPermissions,
+    rememberLogin: false,
+  );
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: ReportsPage(store: store),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
+  expect(find.text(tr.text('no_access_reports')), findsOneWidget);
+  expect(tester.takeException(), isNull);
+}
+
 void main() {
   tearDown(SqliteMigrationManager.resetForTesting);
 
@@ -1005,5 +1067,90 @@ void main() {
       expect(after.single.data['sales_profit'], before.single.data['sales_profit']);
       expect(after.single.data['sales_count'], before.single.data['sales_count']);
     },
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT001-PERM trial balance is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT002-PERM income statement is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT006-PERM general ledger is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT007-PERM journal report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT008-PERM customer aging is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT009-PERM supplier aging is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT010-PERM cash movement report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT011-PERM drawer variance report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT012-PERM transfer audit report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT014-PERM manufacturing cost report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT015-PERM manufacturing waste report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT021-PERM cash balance report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT022-PERM open cash drawer report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT023-PERM chart of accounts is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT016-PERM inventory count report is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT018-PERM operational summary printing is gated by report permission',
+    _w07ExpectReportsPageAccessDenied,
+  );
+
+  testWidgets(
+    'AUD-T01C-W07-RPT019-PERM accounting report printing is gated by accounting view permission',
+    _w07ExpectAccountingPageAccessDenied,
   );
 }
