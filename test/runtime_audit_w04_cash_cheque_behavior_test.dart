@@ -6,6 +6,7 @@ import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/cash_operation_service.dart';
 import 'package:ventio/core/services/cash_ledger_service.dart';
 import 'package:ventio/core/services/cash_phase7_migration_service.dart';
+import 'package:ventio/core/services/cash_reversal_service.dart';
 import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -430,6 +431,34 @@ void main() {
       final bounced = await db.customSelect('SELECT status,notes FROM cheques WHERE id=?', variables: <Variable<Object>>[Variable<String>(bounceId)]).getSingle();
       expect(bounced.read<String>('status'), 'bounced');
       expect(bounced.read<String>('notes'), contains('Bounced: NSF'));
+    });
+
+    test('concurrent reversal requests append one opposite cash movement', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final operation = await CashOperationService(db,
+        authorization: TestBusinessSessionContext()).deposit(
+        cashLocationId: 'w04-drawer', cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital', amount: 6,
+        idempotencyKey: 'w04-reversal-target');
+      final reversal = CashReversalService(db);
+      final results = await Future.wait(<Future<int>>[
+        reversal.reverseReference(referenceType: 'cash_deposit', referenceId: operation.id,
+          reason: 'duplicate correction'),
+        reversal.reverseReference(referenceType: 'cash_deposit', referenceId: operation.id,
+          reason: 'duplicate correction'),
+      ]);
+      final rows = await db.customSelect(
+        'SELECT direction,amount,reversal_of_id FROM cash_ledger_transactions WHERE reference_type IN ('cash_deposit','cash_deposit_reversal') AND reference_id=?',
+        variables: <Variable<Object>>[Variable<String>(operation.id)]).get();
+      expect(rows.where((r) => r.read<String>('reversal_of_id').isEmpty), hasLength(1));
+      expect(rows.where((r) => r.read<String>('reversal_of_id').isNotEmpty), hasLength(1));
+      expect(rows.first.read<double>('amount'), 6);
+      expect(results.fold<int>(0, (sum, n) => sum + n), 1);
     });
 
     test('cash materialization rerun preserves stable transaction count', () async {
