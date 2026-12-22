@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "34a2bf1",
+  "latestCommit": "3d7e14d",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -847,6 +847,156 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W05-029",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-029] expense refund is capped at independent cash overpayment and posts opposite accounting lines",
+      "assertionEvidence": "A real refund call returns 20 on an independently seeded 20 overpayment; assert cash balance and balanced debit/credit lines both reflect 20.",
+      "independentExpectedBehavior": "80.00 expense, cash-paid ledger total 100.00, independent overpayment allowance 20.00, refund request 27.00.",
+      "fixtureSetup": "80.00 expense, cash-paid ledger total 100.00, independent overpayment allowance 20.00, refund request 27.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W05-030",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-030] refund request with nonpositive amount has no cash or journal effect",
+      "assertionEvidence": "A zero refund request returns 0 and leaves cash balance and refund journal count unchanged.",
+      "independentExpectedBehavior": "Actual refundable overpayment exists, but requested amount is exactly zero.",
+      "fixtureSetup": "Actual refundable overpayment exists, but requested amount is exactly zero.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W05-029",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-029] expense refund is capped at independent cash overpayment and posts opposite accounting lines",
+      "assertionEvidence": "Request 27.00 against independent 20.00 entitlement returns 20; journal debit and credit totals each equal 20.",
+      "independentExpectedBehavior": "Fixture math is total cash paid 100.00 less expense obligation 80.00; maximum refund is 20.00.",
+      "fixtureSetup": "Fixture math is total cash paid 100.00 less expense obligation 80.00; maximum refund is 20.00.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W05-029",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-029] expense refund is capped at independent cash overpayment and posts opposite accounting lines",
+      "assertionEvidence": "Read back one expense_refund ledger row, one posted refund journal, and cash location balance 20 after refund.",
+      "independentExpectedBehavior": "Seed cash balance 0 after 100.00 paid, then refund the independently derived 20.00 overpayment.",
+      "fixtureSetup": "Seed cash balance 0 after 100.00 paid, then refund the independently derived 20.00 overpayment.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W05-029",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-029] expense refund is capped at independent cash overpayment and posts opposite accounting lines",
+      "assertionEvidence": "Actual refund increases drawer cash to 20 and writes balanced journal debiting cash and crediting the original expense account.",
+      "independentExpectedBehavior": "Expense debit originated from an 80.00 expense; overpayment return is 20.00 cash in and 20.00 expense credit.",
+      "fixtureSetup": "Expense debit originated from an 80.00 expense; overpayment return is 20.00 cash in and 20.00 expense credit.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-031",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-031] repeating the same refund key returns one committed refund",
+      "assertionEvidence": "Invoke same refund twice with one key; assert both return 15 but only one ledger row, one journal and cash balance 15.",
+      "independentExpectedBehavior": "Independent refund entitlement 20.00; same 15.00 request and idempotency key is submitted twice.",
+      "fixtureSetup": "Independent refund entitlement 20.00; same 15.00 request and idempotency key is submitted twice.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W05-032",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-032] refund journal and ledger roll back together when refund ledger insert fails",
+      "assertionEvidence": "Injected ledger trigger abort causes exception; drawer balance remains 0 and no refund ledger or journal row persists.",
+      "independentExpectedBehavior": "20.00 refund is eligible; trigger aborts only its deterministic refund ledger insert inside the service operation.",
+      "fixtureSetup": "20.00 refund is eligible; trigger aborts only its deterministic refund ledger insert inside the service operation.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W05-033",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-033] reversing a refund restores drawer cash and retains refund audit rows",
+      "assertionEvidence": "Reverse actual 20.00 refund; assert cash returns to 0 and original plus inverse refund ledger rows remain.",
+      "independentExpectedBehavior": "One 20.00 refund transaction for the 20.00 overpayment is reversed by reference.",
+      "fixtureSetup": "One 20.00 refund transaction for the 20.00 overpayment is reversed by reference.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-034",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-034] concurrent retries of one refund key preserve a single capped refund",
+      "assertionEvidence": "Two concurrent identical refund-key calls are expected to return 20 each while persisting only one ledger row and one 20 cash increase.",
+      "independentExpectedBehavior": "Two overlapping 20.00 refund requests share the same expense ID and key against a 20.00 entitlement.",
+      "fixtureSetup": "Two overlapping 20.00 refund requests share the same expense ID and key against a 20.00 entitlement.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-035",
+      "testPath": "test/runtime_audit_w05_expense_refund_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-035] refund ledger and journal survive reopening the SQLite file",
+      "assertionEvidence": "After closing and reopening file-backed SQLite, assert refund cash balance 20, one refund ledger row and one posted journal.",
+      "independentExpectedBehavior": "File-backed isolated SQLite fixture with 80.00 expense, 100.00 cash paid and 20.00 actual refund.",
+      "fixtureSetup": "File-backed isolated SQLite fixture with 80.00 expense, 100.00 cash paid and 20.00 actual refund.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "remainingPairs": [
@@ -962,58 +1112,8 @@
     },
     {
       "functionId": "EXP-009",
-      "axis": "calculation",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "concurrency",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "cross_module",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "failure_atomicity",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for failure_atomicity; a deterministic failure is not injected inside the operation followed by checks that all business effects rolled back. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "invalid_boundary",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for invalid_boundary; the assigned boundary input or state is not exercised through this operation with post-rejection state checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "normal",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for normal; there is no normal-path assertion covering the operation result and its persisted business outcome. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
       "axis": "permissions",
       "reason": "Open: refunding expense cash has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "physical_reads_writes",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for physical_reads_writes; the operation lacks an assertion of the exact persisted row or side-effect records it should write/read. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "restart",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for restart; the affected data is not reopened from a fresh database/store instance and re-read after the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "retry_idempotency",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for retry_idempotency; the same business request is not replayed through the operation with persisted duplicate-effect checks. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-009",
-      "axis": "reversal",
-      "reason": "Open: refunding expense cash has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-009",
