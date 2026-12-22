@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W08",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "2081bdfbe954425b13711afaff97fb42d4c50890",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SUP-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SUP-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W08-SUP001-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-INVALID_BOUNDARY blank supplier name writes no row",
+      "assertionEvidence": "A whitespace-only supplier name raises ArgumentError, with no durable supplier row or in-memory supplier.",
+      "independentExpectedBehavior": "Supplier names must be nonblank; invalid creates must not change business state.",
+      "fixtureSetup": "Fresh SQLite/AppStore fixture; call public supplier create API with unique ID and blank name; query SQL and store collection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-SUP001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-PERMISSIONS view-only role cannot create supplier",
+      "assertionEvidence": "A session with suppliers.view only is rejected; no supplier SQL row or cached entity appears.",
+      "independentExpectedBehavior": "Creating supplier master data requires suppliers.manage and denied requests must have no side effects.",
+      "fixtureSetup": "Apply view-only AppUser session to fresh AppStore; invoke public supplier create and inspect SQL/cache.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W08-SUP001-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-PHYSICAL_READS_WRITES supplier creation is durable and discoverable",
+      "assertionEvidence": "The created supplier is found by ID in SQLite with the submitted identity and contact fields, and appears in the public store collection.",
+      "independentExpectedBehavior": "A successful supplier creation persists a retrievable row and hydrates the active collection.",
+      "fixtureSetup": "Fresh SQLite/AppStore fixture; create one supplier through commerce API; query durable row and collection.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-SUP001-SYNC",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-SYNC supplier create persists one sync payload",
+      "assertionEvidence": "Exactly one supplier create sync event is persisted and its JSON payload contains the supplier name.",
+      "independentExpectedBehavior": "A successful supplier create must be represented once in the sync outbox/event log with the created data.",
+      "fixtureSetup": "Create one supplier and query sync_events by entity type and ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W08-SUP001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-CONCURRENCY concurrent same-name creates keep one supplier identity",
+      "assertionEvidence": "Two concurrent creates with a case-insensitive duplicate name produce one accepted result and one active durable row.",
+      "independentExpectedBehavior": "At most one active supplier may own a normalized unique name under concurrent creation.",
+      "fixtureSetup": "Fresh isolated SQLite/AppStore; concurrently dispatch two supplier creates with distinct IDs and same normalized name, then query SQL.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W08-SUP001-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP001-FAILURE_ATOMICITY rejected supplier insert leaves no row or event",
+      "assertionEvidence": "A trigger-aborted insert leaves zero durable rows, no cache entry, and no supplier sync event.",
+      "independentExpectedBehavior": "A failed create must leave no partial supplier state or sync record.",
+      "fixtureSetup": "Install an ID-scoped SQLite BEFORE INSERT abort trigger; call public create; drop trigger in finally; inspect row/cache/event.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W08-SUP002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-PERMISSIONS view-only role cannot edit supplier",
+      "assertionEvidence": "A view-only session is rejected and the original durable supplier name and phone remain unchanged.",
+      "independentExpectedBehavior": "Supplier edits require suppliers.manage and a denied edit must preserve the existing supplier.",
+      "fixtureSetup": "Create supplier, apply view-only role, attempt a changed public supplier update, then query SQLite.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W08-SUP002-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-PHYSICAL_READS_WRITES supplier edit updates durable contact fields",
+      "assertionEvidence": "One supplier row remains with the independently specified updated name and phone after editing.",
+      "independentExpectedBehavior": "A successful supplier edit persists all supplied contact fields without duplicating identity.",
+      "fixtureSetup": "Create then update one supplier ID using the public commerce API; select durable fields and count rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W08-SUP002-SYNC",
+      "testPath": "test/runtime_audit_w08_supplier_behavior_test.dart",
+      "testDeclaration": "AUD-T01C-W08-SUP002-SYNC supplier edit records one update payload",
+      "assertionEvidence": "The supplier event sequence is exactly create then update, with the update payload containing the changed name.",
+      "independentExpectedBehavior": "An edit must append one update event representing the new supplier fields.",
+      "fixtureSetup": "Create and update one supplier; query sync_events ordered by row insertion for that ID.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SUP-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SUP-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SUP-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SUP-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SUP-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "QUO-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "DLV-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "DLV-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-029",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-060",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-062",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-068",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "functionId": "SUP-001",
+      "area": "failure_atomicity",
+      "details": "The AppStore mutates its in-memory supplier collection and records sync change before awaiting durable save. The unexecuted trigger contract checks no partial cache/event state."
+    }
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
