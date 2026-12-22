@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "04987b6703792adc0d61c8be28ecb8ac817eeb89",
+  "latestCommit": "8fa7f9cf5e8b9b00cc4913cdb2197e23c8d8efb7",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1476,6 +1476,17 @@
       "independentExpectedBehavior": "A label target with zero requested copies is not counted as a selected print row.",
       "fixtureSetup": "SQLite product with a barcode, selected in BarcodeLabelsPage, then quantity field set to one and minus tapped.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-013",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings reject a missing required date",
+      "assertionEvidence": "Confirming print settings with no valid production or expiry date displays the invalid-date message and keeps the settings dialog open.",
+      "independentExpectedBehavior": "Invalid required label dates block submission and leave the user in the settings dialog.",
+      "fixtureSetup": "BarcodeLabelsPage with one selected barcode target and empty date defaults.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1662,10 +1673,6 @@
     {
       "functionId": "BAR-005",
       "axis": "normal"
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "BAR-005",
