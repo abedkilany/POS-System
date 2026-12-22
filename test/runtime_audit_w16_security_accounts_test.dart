@@ -26,6 +26,15 @@ Future<bool> _authorize(AppStore store, String action) =>
       password: 'OwnerPass123',
     );
 
+Future<void> _reopenValidatedSqlite() async {
+  final status = await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+  expect(status.sqliteFoundationReady, isTrue);
+  await LocalDatabaseService.useSqliteDatabaseForTesting(
+    SqliteMigrationManager.database!,
+  );
+  await LocalDatabaseService.initialize();
+}
+
 void main() {
   group('W16 account behavior', () {
     late AppStore store;
@@ -525,6 +534,8 @@ void main() {
       await _authorize(store, SensitiveAction.rolesManage);
       await store.security.deleteRole('w16-restart-deleted-role');
 
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
       final restarted = AppStore();
       try {
         await restarted.runtime.initialize();
@@ -534,7 +545,7 @@ void main() {
         expect(restarted.security.roleById('w16-restart-role')!.permissions, {AppPermission.salesCreate});
         expect(restarted.security.roleById('w16-restart-deleted-role'), isNull);
         final durableSyncIds = await SqliteMigrationManager.database!.customSelect(
-          'SELECT entity_id FROM pending_sync_changes WHERE entity_id IN (?, ?, ?, ?)',
+          'SELECT entity_id, operation, payload_json FROM pending_sync_changes WHERE entity_id IN (?, ?, ?, ?) ORDER BY sequence',
           variables: <Variable<Object>>[
             Variable<String>(keptUser.id),
             Variable<String>(deletedUser.id),
@@ -548,6 +559,26 @@ void main() {
           'w16-restart-role',
           'w16-restart-deleted-role',
         ]));
+        final keptUserUpdate = durableSyncIds
+            .where((row) => row.data['entity_id'] == keptUser.id && row.data['operation'] == 'update')
+            .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+            .last;
+        final deletedUserEvent = durableSyncIds
+            .where((row) => row.data['entity_id'] == deletedUser.id && row.data['operation'] == 'delete')
+            .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+            .single;
+        final roleUpdate = durableSyncIds
+            .where((row) => row.data['entity_id'] == 'w16-restart-role' && row.data['operation'] == 'update')
+            .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+            .last;
+        final deletedRoleEvent = durableSyncIds
+            .where((row) => row.data['entity_id'] == 'w16-restart-deleted-role' && row.data['operation'] == 'delete')
+            .map((row) => jsonDecode(row.data['payload_json'] as String) as Map)
+            .single;
+        expect(keptUserUpdate['fullName'], 'After Restart');
+        expect(deletedUserEvent['username'], 'w16_restart_deleted');
+        expect(roleUpdate['name'], 'After Restart');
+        expect(deletedRoleEvent['name'], 'Delete Before Restart');
       } finally {
         await restarted.runtime.prepareForShutdown();
         restarted.dispose();
@@ -675,6 +706,7 @@ void main() {
       // AUD-T01C-W16-AUX-061-PHYSICAL: startup clears saved session flags but preserves user data.
       // AUD-T01C-W16-AUX-061-INVALID: completed bootstrap keeps the remembered login.
       // AUD-T01C-W16-AUX-061-CROSS: Direct settings and security session restoration interact.
+      final ownerId = store.security.storeOwnerUser!.id;
       expect(store.security.rememberLogin, isTrue);
       final clientIdentity = store.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
@@ -692,6 +724,8 @@ void main() {
         setupComplete: false,
       ).save();
 
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
       final restarted = AppStore();
       try {
         await restarted.runtime.initialize();
@@ -711,17 +745,20 @@ void main() {
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       await LocalDatabaseService.setString(
         'active_user_v1',
-        store.security.storeOwnerUser!.id,
+        ownerId,
       );
       await const DirectSyncSettings(
         apiBaseUrl: 'https://w16.example.invalid',
         peerDeviceId: 'w16-host-device',
         setupComplete: true,
       ).save();
+      await LocalDatabaseService.flushPendingWrites();
+      await LocalDatabaseService.resetForTesting();
+      await _reopenValidatedSqlite();
       final completedRestart = AppStore();
       try {
         await completedRestart.runtime.initialize();
-        expect(completedRestart.security.activeUser?.id, store.security.storeOwnerUser!.id);
+        expect(completedRestart.security.activeUser?.id, ownerId);
       } finally {
         await completedRestart.runtime.prepareForShutdown();
         completedRestart.dispose();
