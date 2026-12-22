@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f900212757bb1bea7842322cb225ceaa26967b40",
+  "latestCommit": "dbfbffe7ed788607b5ad9bb4d621e95853033656",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -937,20 +937,166 @@
       "independentExpectedBehavior": "Supplier price deletion creates a durable delete sync event.",
       "fixtureSetup": "SQLite AppStore supplier-a create/update followed by deletion.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W10-PRICE-037",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "default and named price tiers round to configured currency precision",
+      "assertionEvidence": "Default 1.237 USD stores as 1.24 USD.",
+      "independentExpectedBehavior": "USD uses two decimals; independently rounded 1.237 is 1.24.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W10-PRICE-038",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "default and named price tiers round to configured currency precision",
+      "assertionEvidence": "Wholesale 8.123 USD stores as 8.12 USD.",
+      "independentExpectedBehavior": "The named tier rounds to two decimal places.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-036",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "No-permission session rejects bulk retail adjustment and product remains at retail 6.",
+      "independentExpectedBehavior": "Bulk pricing requires product edit/manage permission.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-039",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent bulk price adjustments retain independent product outcomes",
+      "assertionEvidence": "Launches +10% for price 10 and -25% for price 20 concurrently; checks 11 and 15.",
+      "independentExpectedBehavior": "Independent arithmetic yields 10*1.1=11 and 20*0.75=15.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-040",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "concurrent disjoint tier writes survive a fresh AppStore reload",
+      "assertionEvidence": "Bulk increases wholesale_bulk 12 by 10%, then a new store reads 13.2.",
+      "independentExpectedBehavior": "Bulk-adjusted amount persists across fresh store initialization.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-032",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "invalid currency override amounts do not replace a valid override",
+      "assertionEvidence": "Negative, NaN, and infinity values are expected to throw ArgumentError.",
+      "independentExpectedBehavior": "Currency overrides must be finite and nonnegative.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-033",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Launches EUR and GBP override writes concurrently and verifies both amounts.",
+      "independentExpectedBehavior": "Concurrent writes to separate currency keys retain both overrides.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-034",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "A new AppStore reloads the EUR override as inactive after removal.",
+      "independentExpectedBehavior": "Override inactive state persists for a newly initialized store.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-043",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "invalid currency override amounts do not replace a valid override",
+      "assertionEvidence": "Rejected invalid update attempts are followed by checks for original amount 5 in memory and SQLite.",
+      "independentExpectedBehavior": "Rejected override input must not partially mutate stored amount.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-042",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Removing a missing price ID leaves the actual EUR override active.",
+      "independentExpectedBehavior": "Missing deletion target leaves existing override unchanged.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-036",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "No-permission session rejects removal and existing EUR override remains active.",
+      "independentExpectedBehavior": "Unauthorized override removal is blocked.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W10-PRICE-041",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "EUR and GBP overrides are deactivated concurrently; both are verified inactive.",
+      "independentExpectedBehavior": "Concurrent removal of separate override keys retains both outcomes.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-PRICE-035",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "New AppStore reads the deactivated EUR override after removal.",
+      "independentExpectedBehavior": "Inactive override state survives fresh store initialization.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-044",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Removal request for a missing key leaves the actual EUR override active.",
+      "independentExpectedBehavior": "Missing delete target does not partially deactivate an unrelated override.",
+      "fixtureSetup": "Real SQLite AppStore and deterministic fixture documented in the linked test.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
     {
       "functionId": "PRD-013",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PRD-013",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-014",
-      "axis": "calculation"
     },
     {
       "functionId": "PRD-014",
@@ -962,19 +1108,7 @@
     },
     {
       "functionId": "PRD-015",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-015",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-015",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-015",
@@ -982,43 +1116,7 @@
     },
     {
       "functionId": "PRD-016",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-016",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-016",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-016",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PRD-016",
       "axis": "sync"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "PRD-017",
-      "axis": "restart"
     },
     {
       "functionId": "PRD-017",
@@ -1333,7 +1431,13 @@
       "axis": "physical_reads_writes"
     }
   ],
-  "potentialDefects": [],
+  "potentialDefects": [
+    {
+      "status": "UNVERIFIED",
+      "functionId": "PRD-016",
+      "description": "setProductPriceOverride appears to store negative/non-finite amounts without an explicit range check; authored boundary/atomicity tests expect rejection. Tests were not run."
+    }
+  ],
   "status": "PARTIAL_REVIEW_REQUIRED",
   "execution": "NOT_RUN"
 }
