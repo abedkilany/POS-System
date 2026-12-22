@@ -719,6 +719,39 @@ void main() {
       entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
   });
 
+  // AUD-T01C-W10-PRICE-078 covers all-or-nothing behavior for overflowing bulk adjustments.
+  test('overflowing bulk price adjustment leaves all targeted prices unchanged', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-bulk-overflow', code: 'W10-BULK-OVERFLOW', stock: 0,
+      price: 1000));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-bulk-overflow', unitId: 'base', amount: 1000,
+      currencyCode: 'USD');
+    await store.catalog.setProductBasePriceForList(
+      productId: 'w10-bulk-overflow', priceListId: 'wholesale', amount: 700,
+      currencyCode: 'USD');
+    final beforeHistory = await store.catalog.productPriceHistoryForProduct(
+      'w10-bulk-overflow');
+    await expectLater(store.catalog.bulkAdjustProductPrices(
+      productIds: const ['w10-bulk-overflow'], priceListId: 'retail',
+      percentage: double.maxFinite, increase: true), throwsArgumentError);
+    expect(store.catalog.productPriceFor('w10-bulk-overflow', 'retail')!
+        .baseAmount, 1000);
+    expect(store.catalog.productPriceFor('w10-bulk-overflow', 'wholesale')!
+        .baseAmount, 700);
+    expect(await store.catalog.productPriceHistoryForProduct(
+      'w10-bulk-overflow'), beforeHistory);
+    final rows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT price_list_id, base_amount FROM product_prices "
+      "WHERE product_id = 'w10-bulk-overflow'").get();
+    expect(rows.length, 2);
+    expect(rows.singleWhere((row) => row.data['price_list_id'] == 'retail')
+        .data['base_amount'], 1000);
+    expect(rows.singleWhere((row) => row.data['price_list_id'] == 'wholesale')
+        .data['base_amount'], 700);
+  });
+
   // AUD-T01C-W10-PRICE-039 checks simultaneous distinct bulk targets.
   test('concurrent bulk price adjustments retain independent product outcomes', () async {
     final store = await support.readyPhase5SqliteStore();
