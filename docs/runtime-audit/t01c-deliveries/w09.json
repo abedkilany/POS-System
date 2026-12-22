@@ -2,7 +2,7 @@
   "workerId": "W09",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "a65c709ebb3882d56e642abd2b4b231f07e71429",
+  "latestCommit": "9537b092057d1700d3876ad1679d2fdf63a448ff",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-001",
@@ -543,6 +543,17 @@
     },
     {
       "functionId": "PRD-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-004",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-007",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
@@ -587,6 +598,17 @@
     },
     {
       "functionId": "PRD-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-005",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-008",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
@@ -626,6 +648,17 @@
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
       "relatedRiskIds": []
     },
@@ -686,6 +719,17 @@
     },
     {
       "functionId": "PRD-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-007",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-007",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
@@ -725,6 +769,17 @@
       "testDeclaration": "replaying catalog rename preserves linked values",
       "assertionEvidence": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
       "independentExpectedBehavior": "Repeating identical category/brand/unit renames leaves product references at the intended names and one persisted product row.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
       "relatedRiskIds": []
     },
@@ -785,6 +840,17 @@
     },
     {
       "functionId": "PRD-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-010",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-007",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
@@ -829,6 +895,17 @@
     },
     {
       "functionId": "PRD-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-011",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-008",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
@@ -862,12 +939,100 @@
     },
     {
       "functionId": "PRD-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W09-019",
+      "testPath": "test/runtime_audit_w09_catalog_test.dart",
+      "testDeclaration": "catalog changes survive AppStore recreation",
+      "assertionEvidence": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "independentExpectedBehavior": "After SQLite-backed catalog/product changes and tombstones, a newly initialized AppStore reads the product references, renamed brand and deleted category/unit state.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-012",
       "axis": "sync",
       "caseId": "AUD-T01C-W09-009",
       "testPath": "test/runtime_audit_w09_catalog_test.dart",
       "testDeclaration": "replacing a used category and unit updates product refs",
       "assertionEvidence": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
       "independentExpectedBehavior": "Missing replacement leaves product category intact; valid replacements update product category/unit and persist tombstones, references and delete sync events.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-026",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-027",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W09-018",
+      "testPath": "test/runtime_audit_w09_sale_units_test.dart",
+      "testDeclaration": "sale-unit create validates conversion and saves its price",
+      "assertionEvidence": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
+      "independentExpectedBehavior": "Conversion 0 blocks save; conversion 6 and price 48 persist as an extra sale unit and its unit price; selling two units yields 12 base units and subtotal 96.",
       "fixtureSetup": "Phase 5 isolated SQLite AppStore harness; deterministic W09 fixture IDs, quantities and prices; role permissions set explicitly for denial cases.",
       "relatedRiskIds": []
     }
@@ -909,11 +1074,6 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-004",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-005",
       "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
@@ -924,11 +1084,6 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-005",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-006",
       "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
@@ -936,11 +1091,6 @@
     {
       "functionId": "PRD-006",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-006",
-      "axis": "restart",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -949,11 +1099,6 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-007",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-008",
       "axis": "concurrency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
@@ -961,11 +1106,6 @@
     {
       "functionId": "PRD-008",
       "axis": "failure_atomicity",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-008",
-      "axis": "restart",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1004,11 +1144,6 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-010",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-011",
       "axis": "invalid_boundary",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
@@ -1024,11 +1159,6 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-011",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-012",
       "axis": "retry_idempotency",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
@@ -1039,38 +1169,8 @@
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
-      "functionId": "PRD-012",
-      "axis": "restart",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "normal",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "invalid_boundary",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
       "functionId": "PRD-026",
       "axis": "permissions",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "calculation",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "physical_reads_writes",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-026",
-      "axis": "cross_module",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1100,22 +1200,12 @@
     },
     {
       "functionId": "PRD-027",
-      "axis": "normal",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
       "axis": "invalid_boundary",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
       "functionId": "PRD-027",
       "axis": "permissions",
-      "reason": "No complete behavioral assertion exists in the worker test file yet."
-    },
-    {
-      "functionId": "PRD-027",
-      "axis": "physical_reads_writes",
       "reason": "No complete behavioral assertion exists in the worker test file yet."
     },
     {
@@ -1150,7 +1240,7 @@
     }
   ],
   "potentialDefects": [
-    "PRD-009 scope remains unresolved for brand replace/delete; the assignment is not covered because the traced operation supports category/unit while the registry description retains brand replacement/deletion."
+    "PRD-009 scope remains unresolved for brand replace/delete; the assignment includes a rejected brand operation because the traced handler supports category/unit while the registry description retains brand replacement/deletion."
   ],
   "historicalPartialUnknownDispositions": [],
   "status": "PARTIAL_REVIEW_REQUIRED",
