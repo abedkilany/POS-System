@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4318ad0582fcbaf9584d5a1f0e8b25078e1b1860",
+  "latestCommit": "afe73dc7c9731a093918fc7cf9a4191651c81634",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -964,6 +964,28 @@
       "testDeclaration": "concurrent typed row edits leave one complete committed version",
       "assertionEvidence": "After both writes complete, SQL reads exactly one row for the id; its name/address pair equals either complete submitted version, never a mixed pair, and PRAGMA integrity_check reports ok.",
       "independentExpectedBehavior": "Concurrent row edits must leave a structurally valid database with one complete committed row version and no torn fields or duplicate ids."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase with two typed customers. LocalDatabaseService applies the selected-list deletion; LocalDatabaseService.adminEntries and BusinessSqliteStore.queryCustomers observe the result before and after closing/reopening the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-CROSS-MODULE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "A deletion written through LocalDatabaseService leaves the omitted customer visible as a tombstone in adminEntries while BusinessSqliteStore.queryCustomers excludes it from active results after reopen.",
+      "independentExpectedBehavior": "The app database write path and the active business query must agree on deleted-row status while the admin diagnostic view preserves the tombstone."
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase with two typed customers. LocalDatabaseService applies the selected-list deletion; LocalDatabaseService.adminEntries and BusinessSqliteStore.queryCustomers observe the result before and after closing/reopening the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-RESTART",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "After reset closes the first SQLite connection, a fresh connection still sees the deleted_at marker and the active query continues to return only the retained customer.",
+      "independentExpectedBehavior": "A committed row deletion must remain excluded from active queries after the database closes and reopens."
     }
   ],
   "remainingPairs": [
@@ -997,19 +1019,11 @@
     },
     {
       "functionId": "SYS-012",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-012",
       "axis": "concurrency"
     },
     {
       "functionId": "SYS-012",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SYS-012",
-      "axis": "restart"
     },
     {
       "functionId": "SYS-034",
@@ -1150,7 +1164,8 @@
     "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
     "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted.",
     "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
-    "Concurrent typed-row edit behavior is authored against an isolated file but remains unexecuted; winning version ordering is deliberately unspecified."
+    "Concurrent typed-row edit behavior is authored against an isolated file but remains unexecuted; winning version ordering is deliberately unspecified.",
+    "Typed-row delete visibility across app query, admin snapshot and reopen is authored against an isolated SQLite file but remains unexecuted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
