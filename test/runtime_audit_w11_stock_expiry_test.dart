@@ -362,6 +362,8 @@ void main() {
   });
 
   // Assigned case IDs: AUD-T01C-W11-INV-008-INVALID_BOUNDARY
+  // Assigned case IDs: AUD-T01C-W11-INV-008-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-008-REVERSAL
   // Assigned case IDs: AUD-T01C-W11-INV-008-CROSS_MODULE
 // Assigned case IDs: AUD-T01C-W11-INV-008-PERMISSIONS
 // Assigned case IDs: AUD-T01C-W11-INV-008-FAILURE_ATOMICITY
@@ -599,6 +601,61 @@ void main() {
 // Assigned case IDs: AUD-T01C-W11-INV-001-FAILURE_ATOMICITY
 // Assigned case IDs: AUD-T01C-W11-INV-001-SYNC
 // Assigned case IDs: AUD-T01C-W11-INV-001-RESTART
+  // Assigned case IDs: AUD-T01C-W11-INV-008-CONCURRENCY
+  // Assigned case IDs: AUD-T01C-W11-INV-008-REVERSAL
+  test('AUD-T01C-W11-INV008-STATUS-RACE: concurrent batch status writes converge',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w11-status-race-product',
+        code: 'W11-STATUS-RACE',
+        stock: 0,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W11 status race warehouse',
+      code: 'W11-STR',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w11-status-race-product',
+      warehouseId: warehouse.id,
+      quantityDelta: 2,
+      reason: 'status race batch fixture',
+      operationReferenceId: 'AUD-T01C-W11-INV008-STATUS-OPEN',
+    );
+    final db = SqliteMigrationManager.database!;
+    final batch = await db.customSelect(
+      "SELECT id, version FROM inventory_batches WHERE source_id = 'AUD-T01C-W11-INV008-STATUS-OPEN' AND deleted_at = '' LIMIT 1",
+    ).getSingle();
+    final batchId = batch.read<String>('id');
+    final versionBefore = batch.read<int>('version');
+    await Future.wait(<Future<void>>[
+      store.inventory.setExpiryBatchStatus(batchId, 'blocked'),
+      store.inventory.setExpiryBatchStatus(batchId, 'blocked'),
+    ]);
+    final blocked = await db.customSelect(
+      'SELECT status, version FROM inventory_batches WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    expect(blocked.read<String>('status'), 'blocked');
+    expect(blocked.read<int>('version'), versionBefore + 2);
+    expect(
+      await _count(
+        'sync_events',
+        "entity_type = 'inventory_batch' AND entity_id = ? AND operation = 'status'",
+        <Variable<Object>>[Variable<String>(batchId)],
+      ),
+      2,
+    );
+    await store.inventory.setExpiryBatchStatus(batchId, 'active');
+    final restored = await db.customSelect(
+      'SELECT status FROM inventory_batches WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    expect(restored.read<String>('status'), 'active');
+  });
+
   test('AUD-T01C-W11-INV001-CREATE-RACE: duplicate warehouse creation is atomic',
       () async {
     final store = await support.readyPhase5SqliteStore();
