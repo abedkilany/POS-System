@@ -3,7 +3,7 @@
   "workerId": "W16",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "4cfd3ebcd61aaada1f639148768c283e0b6b5f02",
+  "latestCommit": "d3fc11f9612156b77ea6d1af86f11c60269f3565",
   "exactAssignedPairs": [
     {
       "functionId": "SEC-001",
@@ -514,17 +514,6 @@
     },
     {
       "functionId": "SEC-004",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W16-SEC-004-RETRY",
-      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
-      "testDeclaration": "repeat user upsert has one durable identity",
-      "assertionEvidence": "Applying same stable user ID twice leaves one user in cache and SQLite.",
-      "independentExpectedBehavior": "Replaying an upsert for one stable account ID must not create duplicate rows.",
-      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SEC-004",
       "axis": "concurrency",
       "caseId": "AUD-T01C-W16-SEC-004-CONCURRENCY",
       "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
@@ -634,17 +623,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "SEC-007",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W16-SEC-007-RETRY",
-      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
-      "testDeclaration": "role permissions are normalized on create and edit",
-      "assertionEvidence": "Create and replay role upserts with same ID; one durable role remains.",
-      "independentExpectedBehavior": "Replaying a role upsert with the same ID must not create duplicate roles.",
-      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "SEC-008",
       "axis": "sync",
       "caseId": "AUD-T01C-W16-SEC-008-SYNC",
@@ -652,17 +630,6 @@
       "testDeclaration": "role permissions are normalized on create and edit",
       "assertionEvidence": "Read pending role update event and assert it includes the latest name/permission payload.",
       "independentExpectedBehavior": "A role edit creates a durable sync event carrying its final selected permissions.",
-      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "SEC-008",
-      "axis": "retry_idempotency",
-      "caseId": "AUD-T01C-W16-SEC-008-RETRY",
-      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
-      "testDeclaration": "role permissions are normalized on create and edit",
-      "assertionEvidence": "Apply the same role edit twice and assert one role with the same final permissions.",
-      "independentExpectedBehavior": "Repeating the same role edit must preserve one role and the same chosen permissions.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -740,6 +707,50 @@
       "testDeclaration": "account dashboard shows cached identity and disables unsafe recovery",
       "assertionEvidence": "Empty store name/slug and subscription status render fallback values without throwing.",
       "independentExpectedBehavior": "Missing optional account fields must use safe display fallbacks.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W16-AUX-061-RESTART",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
+      "assertionEvidence": "New AppStore startup with Direct client config and incomplete setup clears active and remembered session.",
+      "independentExpectedBehavior": "Startup must put a client behind the connection gate when first Direct bootstrap has not completed.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-AUX-061-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
+      "assertionEvidence": "Equivalent completed Direct setup preserves remembered active user on new AppStore startup.",
+      "independentExpectedBehavior": "Completed setup must not invalidate a valid remembered session.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-AUX-061-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
+      "assertionEvidence": "After startup, session flags are cleared while the durable owner row still exists.",
+      "independentExpectedBehavior": "Session invalidation must clear saved auth state without deleting the local owner account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-AUX-061-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "incomplete direct bootstrap clears remembered login on restart",
+      "assertionEvidence": "Persisted client/Direct settings affect restoration of the independent local security session.",
+      "independentExpectedBehavior": "An incomplete sync bootstrap must gate authentication restoration while preserving account data.",
       "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
       "relatedRiskIds": []
     },
@@ -827,6 +838,10 @@
     },
     {
       "functionId": "SEC-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-004",
       "axis": "restart"
     },
     {
@@ -863,6 +878,10 @@
     },
     {
       "functionId": "SEC-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-007",
       "axis": "concurrency"
     },
     {
@@ -872,6 +891,10 @@
     {
       "functionId": "SEC-007",
       "axis": "restart"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "retry_idempotency"
     },
     {
       "functionId": "SEC-008",
@@ -1035,22 +1058,6 @@
     },
     {
       "functionId": "AUX-008",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "AUX-061",
-      "axis": "normal"
-    },
-    {
-      "functionId": "AUX-061",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "AUX-061",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "AUX-061",
       "axis": "cross_module"
     },
     {
@@ -1128,9 +1135,10 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-004",
       "remainingAxes": [
+        "retry_idempotency",
         "restart"
       ],
-      "description": "The concurrent duplicate-name and SQLite-abort regression cases are authored but NOT_RUN, so their outcomes are unverified; restart is also not exercised.",
+      "description": "The concurrent duplicate-name and SQLite-abort regression cases are authored but NOT_RUN, so outcomes are unverified. Replayed upsert outbox event cardinality and restart are not asserted.",
       "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:62-191"
     },
     {
@@ -1161,22 +1169,24 @@
       "status": "UNVERIFIED",
       "functionId": "SEC-007",
       "remainingAxes": [
+        "retry_idempotency",
         "concurrency",
         "failure_atomicity",
         "restart"
       ],
-      "description": "Role physical persistence is covered; retry, concurrent edit, injected rollback, restart and sync delivery are not asserted.",
+      "description": "Role physical persistence and one update outbox payload are covered; exact replay event cardinality, concurrent edit, injected rollback and restart are not asserted.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
     },
     {
       "status": "UNVERIFIED",
       "functionId": "SEC-008",
       "remainingAxes": [
+        "retry_idempotency",
         "concurrency",
         "failure_atomicity",
         "restart"
       ],
-      "description": "No role-edit behavioral test is included for replay, concurrent conflict, persistence failure, restart or sync; request replay semantics are unspecified.",
+      "description": "Role edit physical/sync payload behavior is exercised with repeated calls, but exact replay event cardinality, concurrent conflict, persistence failure and restart remain unverified.",
       "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
     },
     {
@@ -1277,17 +1287,13 @@
       "status": "UNVERIFIED",
       "functionId": "AUX-061",
       "remainingAxes": [
-        "normal",
-        "invalid_boundary",
-        "physical_reads_writes",
-        "cross_module",
         "retry_idempotency",
         "concurrency",
         "failure_atomicity",
         "restart",
         "sync"
       ],
-      "description": "Startup invalidation of remembered login after incomplete Direct bootstrap requires a restart fixture for that exact identity/settings state; no behavior test authored.",
+      "description": "Incomplete and completed Direct startup session paths are covered. Concurrent startup, injected persistence failure, sync event behavior and retry remain unverified.",
       "sourceEvidence": "lib/data/app_store_startup_migrations.dart:48-70"
     },
     {
