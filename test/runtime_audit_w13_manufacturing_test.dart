@@ -64,6 +64,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-W13-MFG-001-SYNC
+  // AUD-T01C-W13-MFG-001-RESTART
   // AUD-T01C-W13-MFG-004-NORMAL
   // AUD-T01C-W13-MFG-004-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-004-PERMISSIONS
@@ -84,6 +85,13 @@ void main() {
     // units in the recipe gives $10.50 per finished unit.
     expect(bom.unitCost, 10.5);
     expect(store.inventory.billsOfMaterials.single.id, bom.id);
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedBom = restarted.inventory.billsOfMaterials
+        .singleWhere((item) => item.id == bom.id);
+    expect(reloadedBom.unitCost, 10.5);
+    expect(reloadedBom.components.single.productName, 'Raw material W13');
     expect(
       await _rowCount(
         'sync_events',
@@ -294,6 +302,7 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-002-CALCULATION
+  // AUD-T01C-W13-MFG-002-RESTART
   // AUD-T01C-W13-MFG-002-SYNC
   test('editing a recipe recalculates a new component cost from the current catalog row',
       () async {
@@ -338,6 +347,14 @@ void main() {
     expect(line.data['product_id'], 'w13-edited-raw');
     expect(line.data['quantity'], 5);
     expect(line.data['unit_cost'], 4);
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedBom = restarted.inventory.billsOfMaterials
+        .singleWhere((item) => item.id == bom.id);
+    expect(reloadedBom.name, 'W13 revised recipe');
+    expect(reloadedBom.components.single.productId, 'w13-edited-raw');
+    expect(reloadedBom.unitCost, 5);
     expect(
       await _rowCount(
         'sync_events',
@@ -470,6 +487,9 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-003-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-003-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-003-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-003-RESTART
   // AUD-T01C-W13-MFG-003-CONCURRENCY
   // AUD-T01C-W13-MFG-003-SYNC check an idempotent tombstone and the delete event.
   test('deleting a recipe twice leaves one durable tombstone and one event',
@@ -477,6 +497,29 @@ void main() {
     final store = await support.readyPhase5SqliteStore();
     await _seedProducts(store);
     final bom = await _makeBom(store);
+    await store.inventory.deleteBillOfMaterials('w13-missing-bom-id');
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_recipe_delete
+      BEFORE INSERT ON bill_of_materials
+      WHEN NEW.id = '${bom.id}' AND NEW.deleted_at <> ''
+      BEGIN SELECT RAISE(ABORT, 'W13 injected recipe delete failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.deleteBillOfMaterials(bom.id),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected recipe delete failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_recipe_delete');
+    }
+    expect(store.inventory.billsOfMaterials.single.isDeleted, isFalse);
+    expect(await _rowCount(
+      'bill_of_materials',
+      'id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+    ), 1);
 
     await Future.wait(<Future<void>>[
       store.inventory.deleteBillOfMaterials(bom.id),
@@ -503,11 +546,17 @@ void main() {
       ),
       1,
     );
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(restarted.inventory.billsOfMaterials
+        .singleWhere((item) => item.id == bom.id).isDeleted, isTrue);
   });
 
   // AUD-T01C-W13-MFG-005-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-005-PERMISSIONS
   // AUD-T01C-W13-MFG-005-SYNC
+  // AUD-T01C-W13-MFG-005-RESTART
   // staged orders preserve valid warehouse references and reject bad quantities.
   test('manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order',
       () async {
@@ -561,6 +610,13 @@ void main() {
     expect(order.rawMaterialsWarehouseId, raw.id);
     expect(order.finishedGoodsWarehouseId, finished.id);
     expect(order.notes, 'staged order');
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedOrder = restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id);
+    expect(reloadedOrder.status, 'in_progress');
+    expect(reloadedOrder.quantity, 4);
     expect(
       await _rowCount(
         'manufacturing_orders',
@@ -584,6 +640,7 @@ void main() {
   // AUD-T01C-W13-MFG-006-PHYSICAL_READS_WRITES
   // AUD-T01C-W13-MFG-006-CROSS_MODULE
   // AUD-T01C-W13-MFG-006-SYNC check edits to an open order only.
+  // AUD-T01C-W13-MFG-006-RESTART
   test('open order edit updates its recipe, warehouses and saved quantity atomically',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -668,6 +725,14 @@ void main() {
     expect(persisted.data['bom_id'], otherBom.id);
     expect(persisted.data['quantity'], 5);
     expect(persisted.data['notes'], 'changed work order');
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final reloadedOrder = restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id);
+    expect(reloadedOrder.bomId, otherBom.id);
+    expect(reloadedOrder.quantity, 5);
+    expect(reloadedOrder.notes, 'changed work order');
     expect(
       await _rowCount(
         'sync_events',
@@ -735,6 +800,8 @@ void main() {
   // AUD-T01C-W13-MFG-007-CONCURRENCY
   // AUD-T01C-W13-MFG-007-FAILURE_ATOMICITY
   // AUD-T01C-W13-MFG-007-SYNC validate tombstones and retained posted orders.
+  // AUD-T01C-W13-MFG-007-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-007-RESTART
   test('open order delete is idempotent and completed order is retained for audit',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -748,6 +815,7 @@ void main() {
       quantityDelta: 5,
       reason: 'W13 completed-order retention fixture',
     );
+    await store.inventory.deleteManufacturingOrder('w13-missing-order-id');
     final open = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
       quantity: 1,
@@ -810,6 +878,11 @@ void main() {
         .singleWhere((item) => item.id == open.id);
     await store.inventory.deleteManufacturingOrder(open.id);
     expect(tombstone.isDeleted, isTrue);
+    final restarted = AppStore();
+    await restarted.runtime.initialize(hydrateHeavyData: false);
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == open.id).isDeleted, isTrue);
     expect(
       await _rowCount(
         'sync_events',
@@ -842,9 +915,13 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-008-PERMISSIONS
-  // AUD-T01C-W13-MFG-010-CALCULATION
+  // AUD-T01C-W13-MFG-008-RESTART
   // AUD-T01C-W13-MFG-010-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-010-PERMISSIONS
+  // AUD-T01C-W13-MFG-010-CALCULATION
+  // AUD-T01C-W13-MFG-010-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-010-RESTART
+  // AUD-T01C-W13-MFG-010-SYNC
   // AUD-T01C-W13-MFG-010-CONCURRENCY
   // assert production against raw/finished stock and the ledger's independent totals.
   test('completion posts hand-calculated material cost, stock and reverses once',
@@ -930,6 +1007,16 @@ void main() {
       1,
     );
 
+    final completedReload = AppStore();
+    await completedReload.runtime.initialize(hydrateHeavyData: false);
+    await completedReload.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final completedAfterReload = completedReload.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id);
+    expect(completedAfterReload.status, 'completed');
+    expect(completedAfterReload.totalMaterialCost, 42);
+    expect(await completedReload.inventory.stockForWarehouse(_rawId, raw.id), 4);
+    expect(await completedReload.inventory.stockForWarehouse(_outputId, finished.id), 4);
+
     await expectLater(
       store.inventory.reverseManufacturingOrder(
         orderId: order.id,
@@ -968,6 +1055,30 @@ void main() {
       permissions: Set<String>.from(AppPermission.all),
       rememberLogin: false,
     );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_manufacturing_reversal
+      BEFORE INSERT ON stock_movements
+      WHEN NEW.reference_id = '${order.id}' AND NEW.reversal_of_movement_id <> ''
+      BEGIN SELECT RAISE(ABORT, 'W13 injected reversal failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.reverseManufacturingOrder(
+          orderId: order.id,
+          reason: 'Injected reversal failure',
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected reversal failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_manufacturing_reversal');
+    }
+    expect(store.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id).status, 'completed');
+    expect(await store.inventory.totalStockFromSqlite(_rawId), 4);
+    expect(await store.inventory.totalStockFromSqlite(_outputId), 4);
+
     final concurrentReversals = await Future.wait(
       <Future<ManufacturingOrder>>[
         store.inventory.reverseManufacturingOrder(
@@ -1001,6 +1112,21 @@ void main() {
       ),
       2,
     );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update' AND payload_json LIKE ?",
+        <Variable<Object>>[Variable<String>(order.id), const Variable<String>('%reversed%')],
+      ),
+      1,
+    );
+    final reversedReload = AppStore();
+    await reversedReload.runtime.initialize(hydrateHeavyData: false);
+    await reversedReload.runtime.ensureHeavyDataLoaded(failOnError: true);
+    expect(reversedReload.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id).status, 'reversed');
+    expect(await reversedReload.inventory.totalStockFromSqlite(_rawId), 10);
+    expect(await reversedReload.inventory.totalStockFromSqlite(_outputId), 0);
   });
 }
 
@@ -1242,9 +1368,7 @@ void main() {
     );
   });
 
-  // AUD-T01C-W13-MFG-010-FAILURE_ATOMICITY
-  // AUD-T01C-W13-MFG-010-RESTART
-  // AUD-T01C-W13-MFG-010-SYNC
+  // Completion failure rollback is behavior coverage beyond W13 exact assigned claims.
   test('completion database failure rolls back inventory and retry posts one durable completion event',
       () async {
     final store = await support.readyPhase5SqliteStore();
