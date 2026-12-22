@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "04e6bacb1736a15f5edff6db31e0ea9ceaea40fb",
+  "latestCommit": "8bf00e0b7c08c50de2fb4f6dd87b981808206f4f",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -633,6 +633,17 @@
       "independentExpectedBehavior": "The startup cache loader restores the same persisted $20/$12 dashboard totals and revision for the store/date.",
       "fixtureSetup": "Phase 5 SQLite AppStore with received five-unit purchase and two-unit $10 sale; cache persisted by DashboardSnapshotService and retrieved through loadCachedSummary.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-RPT017-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-ATOMIC failed metrics rebuild retains the previous report rows",
+      "assertionEvidence": "After seeding real SQLite sale and purchase metrics, a trigger aborts daily_metrics insertion during refresh; the test checks the previous metrics row and all values remain intact.",
+      "independentExpectedBehavior": "A failed report read-model rebuild cannot delete the previously committed daily totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with persisted sale and purchase; snapshot current metrics; deterministic BEFORE INSERT abort trigger on daily_metrics; refresh invoked through BusinessSqliteStore.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -759,10 +770,6 @@
     {
       "functionId": "RPT-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-017",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "RPT-017",
