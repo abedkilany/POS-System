@@ -2,7 +2,7 @@
   "workerId": "W07",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "acd4754a472111764e85da6c059c41e788c6fcad",
+  "latestCommit": "3e8f8efeb345de799ccba7d32955cebad9a82b1a",
   "exactAssignedPairs": [
     {
       "functionId": "ACC-017",
@@ -512,6 +512,39 @@
       "independentExpectedBehavior": "A posted journal outside a reversed range is excluded, while the same journal remains available without date filters.",
       "fixtureSetup": "Fresh in-memory SQLite; explicit revenue account and balanced cash/revenue journal; fixture date is before the requested range start.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT003-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT003-BOUNDARY balance sheet excludes a later journal date",
+      "assertionEvidence": "Persists a balanced cash/revenue journal dated June 1 then reads balance sheet as of May 31; checks assets, liabilities, equity and difference are zero.",
+      "independentExpectedBehavior": "The later journal must not affect a balance sheet whose cutoff is the preceding day.",
+      "fixtureSetup": "Fresh in-memory SQLite; explicit revenue account and $30 balanced journal on 2026-06-01; report cutoff 2026-05-31 23:59:59.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT008-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT008-BOUNDARY customer aging excludes a receivable after the cutoff",
+      "assertionEvidence": "Persists an $80 customer receivable invoice on June 1 and checks customer aging as of May 31 returns no rows, open documents or total.",
+      "independentExpectedBehavior": "A receivable dated after the as-of cutoff cannot appear in historical customer aging.",
+      "fixtureSetup": "Fresh in-memory SQLite; configured customer receivable account; balanced receivable/revenue journal with customer party metadata on 2026-06-01; cutoff 2026-05-31.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT009-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT009-BOUNDARY supplier aging excludes a payable after the cutoff",
+      "assertionEvidence": "Persists a $90 supplier payable invoice on June 1 and checks supplier aging as of May 31 returns no rows, open documents or total.",
+      "independentExpectedBehavior": "A payable dated after the as-of cutoff cannot appear in historical supplier aging.",
+      "fixtureSetup": "Fresh in-memory SQLite; configured supplier payable account; balanced expense/payable journal with supplier party metadata on 2026-06-01; cutoff 2026-05-31.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -592,10 +625,6 @@
       "axis": "permissions"
     },
     {
-      "functionId": "RPT-003",
-      "axis": "invalid_boundary"
-    },
-    {
       "functionId": "RPT-006",
       "axis": "permissions"
     },
@@ -605,15 +634,7 @@
     },
     {
       "functionId": "RPT-008",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "RPT-008",
       "axis": "permissions"
-    },
-    {
-      "functionId": "RPT-009",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "RPT-009",
