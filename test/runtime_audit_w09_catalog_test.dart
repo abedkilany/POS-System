@@ -673,7 +673,7 @@ void main() {
     }
   });
 
-  // T01c claim cases: AUD-T01C-W09-022-PRD006-concurrency (PRD-006.concurrency), AUD-T01C-W09-022-PRD012-concurrency (PRD-012.concurrency)
+  // T01c claim cases: AUD-T01C-W09-022-PRD006-concurrency (PRD-006.concurrency), AUD-T01C-W09-022-PRD012-concurrency (PRD-012.concurrency), AUD-T01C-W09-022-PRD012-retry-idempotency (PRD-012.retry_idempotency)
   test('AUD-T01C-W09-022 concurrent catalog deletions leave a live item',
       () async {
     final categories = <CatalogItem>[
@@ -699,6 +699,14 @@ void main() {
       store.catalog.replaceAndDeleteCatalogItem(type: 'unit', item: units[0]),
       store.catalog.replaceAndDeleteCatalogItem(type: 'unit', item: units[1]),
     ]);
+    await store.catalog.replaceAndDeleteCatalogItem(
+      type: 'category',
+      item: categories[0],
+    );
+    await store.catalog.replaceAndDeleteCatalogItem(
+      type: 'unit',
+      item: units[0],
+    );
 
     expect(store.catalog.categories.singleWhere((item) => item.id == categories[0].id).isDeleted,
         isTrue);
@@ -712,6 +720,29 @@ void main() {
         isTrue);
     expect(store.catalog.units.singleWhere((item) => item.id == units[2].id).isDeleted,
         isFalse);
+  });
+
+  // T01c claim cases: AUD-T01C-W09-024-PRD011-invalid-boundary (PRD-011.invalid_boundary)
+  test('AUD-T01C-W09-024 invalid unit rename does not change the saved unit',
+      () async {
+    final unit =
+        CatalogItem(id: 'w09-invalid-unit-edit', nameEn: 'Stable unit', nameAr: '');
+    await store.catalog.addOrUpdateUnit(unit);
+
+    await expectLater(
+      store.catalog.addOrUpdateUnit(
+        unit.copyWith(nameEn: ' ', nameAr: '\t'),
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn,
+      'Stable unit',
+    );
+    final row = await SqliteMigrationManager.database!.customSelect(
+      "SELECT name_en FROM catalog_units WHERE id = 'w09-invalid-unit-edit'",
+    ).getSingle();
+    expect(row.data['name_en'], 'Stable unit');
   });
 
   // T01c claim cases: AUD-T01C-W09-008-PRD005-physical-reads-writes (PRD-005.physical_reads_writes), AUD-T01C-W09-008-PRD005-sync (PRD-005.sync), AUD-T01C-W09-008-PRD008-physical-reads-writes (PRD-008.physical_reads_writes), AUD-T01C-W09-008-PRD008-sync (PRD-008.sync), AUD-T01C-W09-008-PRD011-physical-reads-writes (PRD-011.physical_reads_writes), AUD-T01C-W09-008-PRD011-sync (PRD-011.sync)
