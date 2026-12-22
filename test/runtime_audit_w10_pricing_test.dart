@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -48,6 +49,41 @@ class _W10CsvPicker extends FilePicker {
           bytes: Uint8List.fromList(utf8.encode(csv)),
         ),
       ]);
+}
+
+class _W10ConcurrentCsvPicker extends FilePicker {
+  final requests = <Completer<FilePickerResult?>>[];
+
+  FilePickerResult _result(String csv) => FilePickerResult(<PlatformFile>[
+        PlatformFile(
+          name: 'w10_supplier_prices.csv',
+          size: utf8.encode(csv).length,
+          bytes: Uint8List.fromList(utf8.encode(csv)),
+        ),
+      ]);
+
+  void completeRequest(int index, String csv) =>
+      requests[index].complete(_result(csv));
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = true,
+    int compressionQuality = 30,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) {
+    final request = Completer<FilePickerResult?>();
+    requests.add(request);
+    return request.future;
+  }
 }
 
 Widget _saleHarness(Widget child) => MaterialApp(
@@ -428,6 +464,57 @@ void main() {
         .single.unitCost, 12.5);
     await reloaded.runtime.prepareForShutdown();
     reloaded.dispose();
+  });
+
+  // AUD-T01C-W10-PRICE-092 covers overlapping supplier-price CSV imports.
+  testWidgets('overlapping supplier CSV imports preserve both independent rows',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1100);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.commerce.addOrUpdateSupplier(Supplier(
+      id: 'w10-overlap-a', name: 'W10 Overlap A', phone: '',
+      address: '', notes: ''));
+    await store.commerce.addOrUpdateSupplier(Supplier(
+      id: 'w10-overlap-b', name: 'W10 Overlap B', phone: '',
+      address: '', notes: ''));
+    final priorPicker = FilePicker.platform;
+    final picker = _W10ConcurrentCsvPicker();
+    FilePicker.platform = picker;
+    addTearDown(() => FilePicker.platform = priorPicker);
+    await tester.pumpWidget(_saleHarness(ProductsPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ProductsPage)));
+    await tester.tap(find.text(tr.text('add_product')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final nameField = find.byWidgetPredicate((widget) =>
+        widget is TextFormField &&
+        widget.decoration?.labelText?.startsWith(tr.text('product_name')) == true);
+    await tester.ensureVisible(nameField);
+    await tester.enterText(nameField, 'W10 Overlap Product');
+    await tester.tap(find.text(tr.text('generate_barcode')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final csvButton = find.text(tr.text('csv'));
+    await tester.ensureVisible(csvButton);
+    await tester.tap(csvButton);
+    await tester.tap(csvButton);
+    expect(picker.requests, hasLength(2));
+    picker.completeRequest(0,
+      'supplier,cost,currency,sku\nW10 Overlap A,3,USD,SKU-A');
+    picker.completeRequest(1,
+      'supplier,cost,currency,sku\nW10 Overlap B,4,LBP,SKU-B');
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.ensureVisible(find.text(tr.text('save')));
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final product = store.catalog.products
+        .singleWhere((item) => item.name == 'W10 Overlap Product');
+    expect(store.commerce.supplierProductPriceFor(
+      productId: product.id, supplierId: 'w10-overlap-a')!.cost, 3);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: product.id, supplierId: 'w10-overlap-b')!.cost, 4);
   });
 
   // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012 covers override;
