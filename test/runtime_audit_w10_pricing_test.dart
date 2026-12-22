@@ -313,6 +313,34 @@ void main() {
     reloaded.dispose();
   });
 
+  // AUD-T01C-W10-PRICE-091 covers concurrent supplier-price deletions.
+  test('concurrent supplier price deletions remove both independent rows', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-concurrent-delete', code: 'W10-CONCURRENT-DELETE',
+      stock: 0, price: 10));
+    final first = SupplierProductPrice(id: 'w10-delete-a',
+      productId: 'w10-concurrent-delete', supplierId: 'w10-delete-supplier-a',
+      cost: 3, currency: 'USD');
+    final second = SupplierProductPrice(id: 'w10-delete-b',
+      productId: 'w10-concurrent-delete', supplierId: 'w10-delete-supplier-b',
+      cost: 4, currency: 'USD');
+    await Future.wait(<Future<void>>[
+      store.commerce.addOrUpdateSupplierProductPrice(first),
+      store.commerce.addOrUpdateSupplierProductPrice(second),
+    ]);
+    await Future.wait(<Future<void>>[
+      store.commerce.deleteSupplierProductPrice(first.id),
+      store.commerce.deleteSupplierProductPrice(second.id),
+    ]);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-concurrent-delete',
+      supplierId: 'w10-delete-supplier-a'), isNull);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-concurrent-delete',
+      supplierId: 'w10-delete-supplier-b'), isNull);
+  });
+
   // AUD-T01C-W10-PRICE-070 covers supplier-price CSV import;
   // AUD-T01C-W10-PRICE-071 checks the saved SQLite row;
   // AUD-T01C-W10-PRICE-072 checks purchase-comparison reuse;
