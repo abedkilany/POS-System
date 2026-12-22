@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/services/local_database_service.dart';
@@ -186,6 +187,69 @@ void main() {
       expect(completed.single.userContent, 'Retry this isolated question.');
       expect(completed.single.assistantContent, 'Recovered answer.');
       expect(completed.single.assistantStatus, 'complete');
+    });
+
+    test('concurrent retries target the same persisted exchange row', () async {
+      final pending = await history.beginExchange(
+        store,
+        userContent: 'One exchange retried concurrently.',
+      );
+      await history.failExchange(
+        store,
+        exchangeId: pending.exchangeId,
+        friendlyMessage: 'Temporary provider failure.',
+      );
+
+      final retries = await Future.wait<AssistantPendingExchange?>([
+        history.retryExchange(store, exchangeId: pending.exchangeId),
+        history.retryExchange(store, exchangeId: pending.exchangeId),
+      ]);
+      expect(retries.map((retry) => retry?.exchangeId).toSet(),
+          <String>{pending.exchangeId});
+      final row = await db.customSelect(
+        'SELECT COUNT(*) AS turnCount, user_content AS userContent, '
+        'assistant_status AS status FROM assistant_chat_turns WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(pending.exchangeId),
+        ],
+      ).getSingle();
+      expect(row.data['turnCount'], 1);
+      expect(row.data['userContent'], 'One exchange retried concurrently.');
+      expect(row.data['status'], 'pending');
+    });
+
+    test('retry restores failed exchange state when conversation touch fails',
+        () async {
+      final pending = await history.beginExchange(
+        store,
+        userContent: 'Keep failure state if retry persistence is interrupted.',
+      );
+      await history.failExchange(
+        store,
+        exchangeId: pending.exchangeId,
+        friendlyMessage: 'Original failure state.',
+      );
+      await db.customStatement('''
+        CREATE TRIGGER fail_assistant_conversation_touch
+        BEFORE UPDATE ON assistant_conversations
+        BEGIN
+          SELECT RAISE(ABORT, 'injected conversation-touch failure');
+        END
+      ''');
+
+      await expectLater(
+        history.retryExchange(store, exchangeId: pending.exchangeId),
+        throwsA(anything),
+      );
+      final row = await db.customSelect(
+        'SELECT assistant_content AS content, assistant_status AS status '
+        'FROM assistant_chat_turns WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(pending.exchangeId),
+        ],
+      ).getSingle();
+      expect(row.data['content'], 'Original failure state.');
+      expect(row.data['status'], 'failed');
     });
 
     test('concurrent exchanges in one conversation retain both prompts', () async {
