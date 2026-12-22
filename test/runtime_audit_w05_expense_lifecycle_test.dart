@@ -389,6 +389,48 @@ void main() {
       expect(await _rows('cash_ledger_transactions', "reference_type='expense' AND reference_id='w05-delete-sync'"),0);
     });
 
+    test('[AUD-T01C-W05-072] edit draft permission denial preserves the original value', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store,'w05-edit-draft-denied',amount:80));
+      final actor=store.security.activeUser!;
+      await store.security.applySessionUser(activeUser:actor.copyWith(deniedPermissions:<String>{AppPermission.expensesManage}),currentRole:'Admin',permissions:Set<String>.from(AppPermission.all),rememberLogin:true);
+      await expectLater(store.commerce.addOrUpdateExpense(_draft(store,'w05-edit-draft-denied',amount:95)),throwsStateError);
+      expect(await _rows('expenses',"id='w05-edit-draft-denied' AND expense_status='Draft' AND amount=80"),1);
+    });
+
+    test('[AUD-T01C-W05-073] expense refund permission denial leaves no refund transaction', () async {
+      final actor=store.security.activeUser!;
+      await store.security.applySessionUser(activeUser:actor.copyWith(deniedPermissions:<String>{AppPermission.expensesManage}),currentRole:'Admin',permissions:Set<String>.from(AppPermission.all),rememberLogin:true);
+      await expectLater(store.commerce.refundExpenseCash(expenseId:'w05-denied-refund',amount:10),throwsStateError);
+      expect(await _rows('cash_ledger_transactions',"type='expense_refund' AND reference_id LIKE 'w05-denied-refund:%'"),0);
+      expect(await _rows('journal_entries',"reference_type='expense_refund' AND reference_id LIKE 'w05-denied-refund:%'"),0);
+    });
+
+    test('[AUD-T01C-W05-074] retrying a concurrent identical bulk batch leaves only one posted set', () async {
+      final batch=<Expense>[_draft(store,'w05-bulk-race-a',amount:12),_draft(store,'w05-bulk-race-b',amount:18)];
+      Future<bool> post() async { try { await store.commerce.createAndPostExpensesBulk(batch); return true; } on StateError { return false; } }
+      final results=await Future.wait(<Future<bool>>[post(),post()]);
+      expect(results.where((ok)=>ok).length,1);
+      expect(await _rows('expenses',"id IN ('w05-bulk-race-a','w05-bulk-race-b') AND expense_status='Posted'"),2);
+      expect(await _rows('journal_entries',"reference_type='expense' AND reference_id IN ('w05-bulk-race-a','w05-bulk-race-b') AND status='posted'"),2);
+    });
+
+    test('[AUD-T01C-W05-078] editing a draft leaves cash and accounting modules unchanged', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store,'w05-edit-cross-module',amount:80));
+      await store.commerce.addOrUpdateExpense(_draft(store,'w05-edit-cross-module',amount:95));
+      expect(await _rows('journal_entries',"reference_type='expense' AND reference_id='w05-edit-cross-module'"),0);
+      expect(await _rows('cash_operations',"idempotency_key LIKE 'expense:w05-edit-cross-module%'"),0);
+      expect(await _rows('cash_ledger_transactions',"reference_type='expense' AND reference_id='w05-edit-cross-module'"),0);
+      expect(await _rows('expenses',"id='w05-edit-cross-module' AND amount=95"),1);
+    });
+
+    test('[AUD-T01C-W05-079] deleting an unposted draft has no reversal record', () async {
+      await store.commerce.addOrUpdateExpense(_draft(store,'w05-draft-no-reverse'));
+      await store.commerce.deleteDraftExpense('w05-draft-no-reverse');
+      expect(await _rows('journal_entries',"reversed_entry_id IN (SELECT id FROM journal_entries WHERE reference_type='expense' AND reference_id='w05-draft-no-reverse')"),0);
+      expect(await _rows('account_transactions',"reference_id='w05-draft-no-reverse' AND transaction_type IN ('cancel','paymentReversal')"),0);
+      expect(await _rows('cash_ledger_transactions',"reference_type='expense' AND reference_id='w05-draft-no-reverse'"),0);
+    });
+
     test('[AUD-T01C-W05-014] cancelling an already cancelled expense is idempotent', () async {
       await store.commerce.addOrUpdateExpense(_draft(store, 'w05-cancel-repeat'));
       await store.commerce.postExpense('w05-cancel-repeat', paidInCash: false);
