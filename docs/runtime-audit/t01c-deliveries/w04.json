@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "05300eaf4b8abc94f0f5b0503bb696378a1ea404",
+  "latestCommit": "7bbb200125d0c11dc9f4048acc9e03a7984e40e3",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -520,6 +520,17 @@
     },
     {
       "functionId": "ACC-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-009-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent opening balance retries keep one journal reference",
+      "assertionEvidence": "After two simultaneous $18.50 opening attempts, SQL finds exactly one opening journal and location balance 18.50.",
+      "independentExpectedBehavior": "Concurrent attempts to initialize one location must not duplicate the opening journal or opening balance.",
+      "fixtureSetup": "Fresh SQLite and new location; concurrently call recordOpeningCashLocationBalance twice for same location, then query journal count and balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W04-ACC-009-INVALID_BOUNDARY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -538,6 +549,17 @@
       "assertionEvidence": "The location balance and the two opening-balance journal lines are read from SQLite after service completion.",
       "independentExpectedBehavior": "The opening cash operation should write both the new balance and its journal entry durably.",
       "fixtureSetup": "Fresh in-memory SQLite; create a new cash location, post an opening balance, and query both affected tables.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-009-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A second opening-balance call for the same location throws StateError; persisted balance remains 25.35 and the journal still has the original two balanced lines.",
+      "independentExpectedBehavior": "A location can have one opening-balance posting; retry must not duplicate initial cash.",
+      "fixtureSetup": "Fresh SQLite; create location, post $25.35 opening amount, repeat identical posting and query balance/journal.",
       "relatedRiskIds": []
     },
     {
@@ -1084,14 +1106,6 @@
     {
       "functionId": "ACC-009",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-009",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-009",
-      "axis": "concurrency"
     },
     {
       "functionId": "ACC-009",
