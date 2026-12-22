@@ -1,0 +1,1218 @@
+{
+  "workerId": "W10",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "c9c038e646687ac90febdb6108a483993eb59db5",
+  "exactAssignedPairs": [
+    {
+      "functionId": "PRD-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "sync"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "physical_reads_writes"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "PRD-013",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-PRICE-001",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Reads retail=14, wholesale=11, and wholesale_bulk=9 after saving those explicit fixture values.",
+      "independentExpectedBehavior": "The three independent tiers retain their supplied values.",
+      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-PRICE-002",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "invalid price inputs leave both price and history unchanged",
+      "assertionEvidence": "Rejects -0.01, NaN, and positive infinity and checks price and history count remain unchanged.",
+      "independentExpectedBehavior": "Invalid or non-finite amounts must be rejected without changing the accepted 20 USD price or history.",
+      "fixtureSetup": "SQLite AppStore product with accepted 20 USD base price.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-003",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "Denied products-edit session rejects default base price mutation and retains 6 USD.",
+      "independentExpectedBehavior": "An explicit permission denial blocks price mutation.",
+      "fixtureSetup": "SQLite AppStore product and session with explicit denied productsEdit.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-001",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Direct SELECT checks three price-list rows, amount 11 and normalized currency USD.",
+      "independentExpectedBehavior": "The SQLite rows reflect the explicit retail/wholesale/bulk values and canonical currency.",
+      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-001",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Reapplies the same normalized wholesale value and verifies history row count does not increase.",
+      "independentExpectedBehavior": "Replaying an unchanged value creates no additional history entry.",
+      "fixtureSetup": "SQLite AppStore product with three directly assigned price tiers.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-PRICE-004",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Reads separately stored wholesale and wholesale_bulk values after direct assignment.",
+      "independentExpectedBehavior": "Each named tier retains its own supplied amount.",
+      "fixtureSetup": "SQLite AppStore product with wholesale=11 and wholesale_bulk=9 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-005",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Direct SELECT confirms a wholesale SQLite row with amount 11 and currency USD.",
+      "independentExpectedBehavior": "Persisted list price matches its directly supplied value.",
+      "fixtureSetup": "SQLite AppStore product with wholesale=11 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-006",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "base and named price tiers persist independently and identical replay is a no-op",
+      "assertionEvidence": "Repeats the same normalized wholesale amount and asserts no extra history.",
+      "independentExpectedBehavior": "An identical replay leaves history length stable.",
+      "fixtureSetup": "SQLite AppStore product with existing wholesale=11 USD.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-PRICE-007",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "product price writes reject a denied products-edit session before changing durable state",
+      "assertionEvidence": "Denied products-edit session rejects EUR override creation and confirms no override exists.",
+      "independentExpectedBehavior": "Denied price-edit permission prevents currency override creation.",
+      "fixtureSetup": "SQLite AppStore base price and denied productsEdit session.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-008",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Direct SELECT verifies the EUR override amount is 8.5 and persists as inactive after removal.",
+      "independentExpectedBehavior": "The saved override and its deactivation are reflected in SQLite.",
+      "fixtureSetup": "SQLite AppStore retail price and EUR override.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-009",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Updates one EUR override row, then removal is repeated; assertions verify same ID and inactive state.",
+      "independentExpectedBehavior": "An update keeps the override identity and repeated removal leaves it inactive.",
+      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-PRICE-010",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Reads override row after removal and verifies amount remains 8.5 while is_active=0.",
+      "independentExpectedBehavior": "Removal persists as inactive without altering the stored amount.",
+      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W10-PRICE-011",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "currency override update and removal preserve the base tier",
+      "assertionEvidence": "Calls remove twice and verifies the override remains inactive and the retail base stays 10.",
+      "independentExpectedBehavior": "Repeating removal is idempotent and does not affect the base tier.",
+      "fixtureSetup": "SQLite AppStore retail price with an EUR override.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-BAR-001",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "Confirms missing active product receives a 13-digit barcode and the product instance updates.",
+      "independentExpectedBehavior": "Confirmed generation fills the missing active product barcode.",
+      "fixtureSetup": "BarcodeLabelsPage with one missing active product and one existing-code product.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BAR-002",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "Checks a deleted product with blank barcode remains blank; checks generated final digit against weighted body sum.",
+      "independentExpectedBehavior": "Deleted products are skipped; generated EAN-13 check digit matches independent weighted-sum rule.",
+      "fixtureSetup": "BarcodeLabelsPage with active missing, active existing, and deleted missing products.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W10-BAR-003",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode generation control is disabled without product management permission",
+      "assertionEvidence": "Widget assertion checks generate action has no callback for a session lacking product management permission.",
+      "independentExpectedBehavior": "Unauthorized session cannot invoke missing-barcode generation.",
+      "fixtureSetup": "BarcodeLabelsPage with a read-only session and blank barcode.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-BAR-004",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "Direct SELECT verifies generated barcode persisted in products row.",
+      "independentExpectedBehavior": "Generated barcode is durably written with the product.",
+      "fixtureSetup": "SQLite AppStore plus confirmed BarcodeLabelsPage generation.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "PRD-013",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-015",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-021",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-023",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PRD-025",
+      "axis": "sync"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "physical_reads_writes"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "execution": "NOT_RUN"
+}
