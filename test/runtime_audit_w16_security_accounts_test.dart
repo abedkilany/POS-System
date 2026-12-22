@@ -437,6 +437,7 @@ void main() {
       // AUD-T01C-W16-AUX-061-RESTART: initialize a new store from persisted incomplete bootstrap state.
       // AUD-T01C-W16-AUX-061-PHYSICAL: startup clears saved session flags but preserves user data.
       // AUD-T01C-W16-AUX-061-INVALID: completed bootstrap keeps the remembered login.
+      // AUD-T01C-W16-AUX-061-CROSS: Direct settings and security session restoration interact.
       expect(store.security.rememberLogin, isTrue);
       final clientIdentity = store.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
