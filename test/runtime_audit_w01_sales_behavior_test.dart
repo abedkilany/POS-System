@@ -2078,3 +2078,40 @@ void main() {
     expect(await LocalDatabaseService.getString('sale_held_carts_v1'), '[]');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0050 concurrent held-cart restore consumes one cart once',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    await tester.tap(find.text('Coffee').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'W01 race restore');
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.textContaining('Restore (1)'));
+    await tester.pumpAndSettle();
+    final row = find.ancestor(
+      of: find.text('W01 race restore'),
+      matching: find.byType(ListTile),
+    ).first;
+    final restoreAction = tester.widget<ListTile>(row).onTap!;
+    restoreAction();
+    restoreAction();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.textContaining('W01-COFFEE'), findsOneWidget);
+    expect(tester.widget<TextFormField>(find.byType(TextFormField).first).initialValue,
+        '1');
+    expect(find.textContaining('Restore (1)'), findsNothing);
+    await LocalDatabaseService.flushPendingWrites();
+    expect(await LocalDatabaseService.getString('sale_held_carts_v1'), '[]');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 10);
+    expect(tester.takeException(), isNull);
+  });
