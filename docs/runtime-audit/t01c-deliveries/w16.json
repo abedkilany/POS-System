@@ -1,0 +1,1260 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W16",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "139d71fbde95ea32d56e3e180ede7d22d5f95f06",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SEC-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SEC-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-SEC-001-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "repeat bootstrap is rejected without writes",
+      "assertionEvidence": "Second bootstrap throws StateError; existing identity remains unchanged.",
+      "independentExpectedBehavior": "Initial-admin setup must reject a second active administrator and leave the original identity intact.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-SEC-001-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "repeat bootstrap is rejected without writes",
+      "assertionEvidence": "Durable user rows before and after rejected bootstrap are equal.",
+      "independentExpectedBehavior": "Rejected setup must leave durable administrator records unchanged.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-001-ATOMIC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "repeat bootstrap is rejected without writes",
+      "assertionEvidence": "Runtime identity and durable user records match pre-call snapshots.",
+      "independentExpectedBehavior": "A precondition rejection cannot partially change identity or users.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-SEC-002-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "invalid login boundaries preserve session",
+      "assertionEvidence": "Unknown and wrong credentials return false; current active user ID is unchanged.",
+      "independentExpectedBehavior": "Invalid credentials must not authenticate or replace the current session.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-SEC-002-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "remembered login persists normalized credentials",
+      "assertionEvidence": "Normalized login activates matching account and updates that user’s login timestamp.",
+      "independentExpectedBehavior": "Authentication and local account/session state must refer to the same normalized user.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-SEC-003-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "logout clears active session",
+      "assertionEvidence": "Logout clears active user; subsequent correct credentials authenticate the same account.",
+      "independentExpectedBehavior": "Logout must clear the session without deleting or invalidating the user account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-SEC-004-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "invalid and duplicate user writes are rejected atomically",
+      "assertionEvidence": "Blank names and duplicate normalized usernames throw; cached and DB counts stay unchanged.",
+      "independentExpectedBehavior": "Invalid names and duplicate usernames must be rejected without account mutation.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-SEC-004-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "repeat user upsert has one durable identity",
+      "assertionEvidence": "Applying same stable user ID twice leaves one user in cache and SQLite.",
+      "independentExpectedBehavior": "Replaying an upsert for one stable account ID must not create duplicate rows.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W16-SEC-004-CONCURRENCY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "concurrent duplicate usernames produce one account",
+      "assertionEvidence": "Competing create calls for one normalized username yield one accepted account and one row.",
+      "independentExpectedBehavior": "Concurrent user creation must preserve uniqueness of normalized usernames.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-SEC-004-FAILURE",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "failed durable create leaves no in-memory user",
+      "assertionEvidence": "A SQLite trigger aborts the target insert; assert exception and target absent in cache and DB.",
+      "independentExpectedBehavior": "A failed durable account write must not leave a memory-only account.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-SEC-005-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "edited user fields are persisted",
+      "assertionEvidence": "After editing user in security domain, SQLite read returns normalized name and username.",
+      "independentExpectedBehavior": "The account edit must keep the security view and durable user representation consistent.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-SEC-006-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "deleting a user removes the database row",
+      "assertionEvidence": "Deleted ID is absent from BusinessSqliteStore.readUsers.",
+      "independentExpectedBehavior": "Successful account deletion must remove the target durable row.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-SEC-006-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "deleting a user removes the database row",
+      "assertionEvidence": "Security-domain account list and durable SQLite list both omit deleted ID.",
+      "independentExpectedBehavior": "The security domain and persistence layer must agree after deletion.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-SEC-007-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "role permissions are normalized on create and edit",
+      "assertionEvidence": "Read role from SQLite after create/edit and verify stored name and known permission set.",
+      "independentExpectedBehavior": "Role changes must persist the chosen known permissions and normalized name.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-SEC-009-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "cannot delete an assigned role or built-in admin role",
+      "assertionEvidence": "Deleting Admin or referenced role throws and role remains in state.",
+      "independentExpectedBehavior": "Built-in and referenced roles cannot be deleted while protected constraints hold.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-SEC-009-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "cannot delete an assigned role or built-in admin role",
+      "assertionEvidence": "SQLite still contains the referenced role after rejected deletion.",
+      "independentExpectedBehavior": "Rejected role deletion must not remove the durable row.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W16-SEC-009-CROSS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "cannot delete an assigned role or built-in admin role",
+      "assertionEvidence": "A user referencing the role prevents role deletion.",
+      "independentExpectedBehavior": "Role deletion must honor references from the user-account domain.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-SEC-010-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "permission reset rejects invalid targets and accepts valid reset",
+      "assertionEvidence": "New password authenticates while previous password does not.",
+      "independentExpectedBehavior": "Successful reset must replace the stored credential used by subsequent authentication.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W16-SEC-012-PERMISSIONS",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "owner password change replaces local credential",
+      "assertionEvidence": "Authorize SensitiveAction.storeOwnerCredentials before attempted changes.",
+      "independentExpectedBehavior": "Owner credential changes require the matching sensitive-action authorization.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W16-AUX-080-NORMAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "migration moves legacy tokens to secure storage once",
+      "assertionEvidence": "Migrate legacy account JSON and load all three token values through secure storage/cache.",
+      "independentExpectedBehavior": "A valid legacy cache retains its tokens when migrated to secure storage.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W16-AUX-080-INVALID",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "invalid cache JSON is preserved without secret writes",
+      "assertionEvidence": "Malformed JSON stays unchanged and secure token keys remain empty.",
+      "independentExpectedBehavior": "Malformed legacy cache must not be guessed or partially migrated.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W16-AUX-080-PHYSICAL",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "migration moves legacy tokens to secure storage once",
+      "assertionEvidence": "Tokens are absent from ordinary JSON and present in secure storage.",
+      "independentExpectedBehavior": "Secret values must be removed from ordinary cache JSON and moved to protected storage.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W16-AUX-080-RETRY",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "migration moves legacy tokens to secure storage once",
+      "assertionEvidence": "Two migrations retain the same three token values.",
+      "independentExpectedBehavior": "Repeated migration must preserve the original secure credentials.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W16-AUX-080-ATOMIC",
+      "testPath": "test/runtime_audit_w16_security_accounts_test.dart",
+      "testDeclaration": "invalid cache JSON is preserved without secret writes",
+      "assertionEvidence": "Malformed parse leaves original string and all secure token keys unchanged.",
+      "independentExpectedBehavior": "Invalid input must not partially rewrite the legacy cache or secure token values.",
+      "fixtureSetup": "Admin W16 SQLite fixture from phase5_manufacturing_transfer_test.dart:readyPhase5SqliteStore.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SEC-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SEC-014",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-061",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-080",
+      "axis": "restart"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-001",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "restart"
+      ],
+      "description": "Only repeated setup rejection is testable with the prebuilt admin fixture. A clean first-admin path, first-run write interruption and setup restart need a deterministic pristine session/store fixture.",
+      "sourceEvidence": "lib/core/services/store_bootstrap_service.dart:16-95"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-002",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity"
+      ],
+      "description": "Invalid login is covered; replay, controlled concurrency, storage failure and rate-limit timing lack a deterministic auth clock/fault seam.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:70-217"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-003",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity"
+      ],
+      "description": "Local logout is covered; retry/concurrency, local persistence failure, control-plane logout, restart and sync outcomes are unverified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:219-270"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-004",
+      "remainingAxes": [
+        "restart"
+      ],
+      "description": "The concurrent duplicate-name and SQLite-abort regression cases are authored but NOT_RUN, so their outcomes are unverified; restart is also not exercised.",
+      "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:62-191"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-005",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Owner remote profile/password synchronization, remote/local partial failure, retry, concurrent updates, restart and outbox effects are unverified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:117-183"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-006",
+      "remainingAxes": [
+        "invalid_boundary",
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Deletion invalid-ID/system-user boundaries, concurrent delete, injected failure rollback, restart and outbox behavior are unverified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:193-235"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-007",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Role physical persistence is covered; retry, concurrent edit, injected rollback, restart and sync delivery are not asserted.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-008",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "No role-edit behavioral test is included for replay, concurrent conflict, persistence failure, restart or sync; request replay semantics are unspecified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-009",
+      "remainingAxes": [
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Protected delete and user-role linkage are covered; invalid ID, concurrent delete, write failure, restart, retry and sync are unverified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:451-498"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-010",
+      "remainingAxes": [
+        "permissions",
+        "cross_module",
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart"
+      ],
+      "description": "Direct local support-reset behavior is covered, but remote reset-token authentication/permissions, cross-plane failure atomicity, retry, concurrency and restart are not driven through the UI/API boundary.",
+      "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:332-350; lib/features/security/login_gate_page_methods_02.dart:95-145"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-011",
+      "remainingAxes": [
+        "permissions",
+        "retry_idempotency",
+        "concurrency"
+      ],
+      "description": "Only malformed recovery input is covered. Valid identity recovery, authorized online flow, retries and competing recovery requests require control-plane fixtures.",
+      "sourceEvidence": "lib/core/services/store_bootstrap_service.dart:136-271"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-012",
+      "remainingAxes": [
+        "cross_module",
+        "retry_idempotency",
+        "concurrency",
+        "restart"
+      ],
+      "description": "Sensitive authorization and local password replacement are covered; remote update, remote/local partial failure, retry, concurrency and restart remain unverified.",
+      "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:4-60"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-013",
+      "remainingAxes": [
+        "invalid_boundary",
+        "permissions",
+        "physical_reads_writes",
+        "cross_module",
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart"
+      ],
+      "description": "Online registration UI behavior is not exercised; it needs pristine setup state and controllable registration/cache/recovery HTTP sequence.",
+      "sourceEvidence": "lib/features/security/login_gate_page_methods_02.dart:154-234"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "SEC-014",
+      "remainingAxes": [
+        "normal",
+        "permissions",
+        "physical_reads_writes",
+        "cross_module",
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Suspended device resume UI is not exercised; sync-engine host/client transport and durable suspension state need controllable fixtures.",
+      "sourceEvidence": "lib/features/security/login_gate_page_methods_01.dart:430-544"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "AUX-008",
+      "remainingAxes": [
+        "normal",
+        "invalid_boundary",
+        "permissions",
+        "physical_reads_writes",
+        "cross_module"
+      ],
+      "description": "Account dashboard widget read, invalid input and permission behavior are not tested; W16 coverage is limited to underlying account credentials.",
+      "sourceEvidence": "lib/features/account/store_account_dashboard_page.dart:1-310"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "AUX-061",
+      "remainingAxes": [
+        "normal",
+        "invalid_boundary",
+        "physical_reads_writes",
+        "cross_module",
+        "retry_idempotency",
+        "concurrency",
+        "failure_atomicity",
+        "restart",
+        "sync"
+      ],
+      "description": "Startup invalidation of remembered login after incomplete Direct bootstrap requires a restart fixture for that exact identity/settings state; no behavior test authored.",
+      "sourceEvidence": "lib/data/app_store_startup_migrations.dart:48-70"
+    },
+    {
+      "status": "UNVERIFIED",
+      "functionId": "AUX-080",
+      "remainingAxes": [
+        "concurrency",
+        "reversal",
+        "restart"
+      ],
+      "description": "Concurrent migration, interruption during secure writes, injected secure-storage failure, reversal and process restart are unverified.",
+      "sourceEvidence": "lib/core/services/account_auth_service.dart:246-273"
+    }
+  ],
+  "status": "PARTIAL_WRITTEN",
+  "execution": "NOT_RUN"
+}
