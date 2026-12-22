@@ -260,6 +260,24 @@ void main() {
       expect(failed.single.assistantStatus, 'failed');
       expect(failed.single.userContent, 'Retry this isolated question.');
 
+      await SqliteMigrationManager.shutdown(maxAttempts: 1);
+      db = VentioDriftDatabase(
+        NativeDatabase(File('${directory.path}/chat.sqlite')),
+      );
+      await db.initializeFoundation();
+      SqliteMigrationManager.useDatabaseForTesting(db);
+      final invalidRetry = await history.retryExchange(
+        store,
+        exchangeId: 'missing-assistant-exchange',
+      );
+      expect(invalidRetry, isNull);
+      final failedAfterReopen = await history.loadConversation(
+        store,
+        conversationId: pending.conversationId,
+      );
+      expect(failedAfterReopen, hasLength(1));
+      expect(failedAfterReopen.single.assistantStatus, 'failed');
+
       final retry = await history.retryExchange(
         store,
         exchangeId: pending.exchangeId,
@@ -504,6 +522,13 @@ void main() {
           ),
           isEmpty,
         );
+        expect(
+          await history.retryExchange(
+            sameStoreOtherUser,
+            exchangeId: original.exchangeId,
+          ),
+          isNull,
+        );
         final otherUserExchange = await history.beginExchange(
           sameStoreOtherUser,
           userContent: 'Other user prompt.',
@@ -532,6 +557,13 @@ void main() {
             conversationId: original.conversationId,
           ),
           isEmpty,
+        );
+        expect(
+          await history.retryExchange(
+            differentStore,
+            exchangeId: original.exchangeId,
+          ),
+          isNull,
         );
         expect(await history.listConversations(store), hasLength(1));
       } finally {
