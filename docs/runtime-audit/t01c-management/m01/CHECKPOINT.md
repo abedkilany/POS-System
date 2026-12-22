@@ -141,3 +141,5 @@
 - W06 manager-authored customer batch advanced to 17/109 (92 remaining): edit restart and unknown-customer delete boundary added. Remote test commit `62ec21bb3379b8c94b18f713e877b17c3a5e6451`; delivery `2c3c51ea3ae40739f1c99874fb540fb43a1995e0`, `NOT_RUN`.
 - W07 latest asset batch reached 21/91 (70 remaining), adding acquisition rollback on audit-trigger failure and missing-asset depreciation rejection; delivery `052bc19`, test `c2cb65dea9f320ff9e855c3feae2f5b331d2f028`, `NOT_RUN`. Structural check confirms unique IDs and declarations.
 - Latest known total structural claims across W01–W07: 480/863 (W01 114, W02 110, W03 96, W04 64, W05 58, W06 17, W07 21), before semantic non-acceptance. W08 remains unlaunched while worker slots are full.
+- W05 advanced to 65/83 (18 remaining) with unique claim IDs and exact literal test declarations. Added file-backed/fresh-AppStore reopen coverage for draft create/edit/delete, bulk posting, posted edit, cancellation, and credit settlement. All remain `NOT_RUN`.
+- Revised structural total across W01–W07 is 487/863 before semantic acceptance (W01 114, W02 110, W03 96, W04 64, W05 65, W06 17, W07 21).
