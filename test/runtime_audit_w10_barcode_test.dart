@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/barcode_label_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/barcode/barcode_labels_page.dart';
 import 'package:ventio/features/products/products_page.dart';
@@ -347,5 +348,38 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text(tr.text('camera_scanner_not_supported')), findsOneWidget);
     expect(find.text(tr.text('camera_scanner_not_supported_desc')), findsOneWidget);
+  });
+
+  // AUD-T01C-W10-BARCODE-019 covers concurrent label PDF requests.
+  test('concurrent barcode label builds return independent documents', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final firstProduct = support.phase5Product(
+      id: 'w10-label-pdf-a', code: 'W10-LABEL-PDF-A',
+      name: 'W10 Label PDF A', stock: 0, price: 10)
+      .copyWith(barcode: '5555555555550');
+    final secondProduct = support.phase5Product(
+      id: 'w10-label-pdf-b', code: 'W10-LABEL-PDF-B',
+      name: 'W10 Label PDF B', stock: 0, price: 20)
+      .copyWith(barcode: '4006381333931');
+    final documents = await Future.wait(<Future<List<int>>>[
+      BarcodeLabelPdfService.buildPdf(
+        items: <BarcodeLabelItem>[
+          BarcodeLabelItem(product: firstProduct, quantity: 1,
+            price: 10, priceCurrency: 'USD')],
+        profile: store.runtime.profile,
+        options: const BarcodeLabelPrintOptions(showPrice: true)),
+      BarcodeLabelPdfService.buildPdf(
+        items: <BarcodeLabelItem>[
+          BarcodeLabelItem(product: secondProduct, quantity: 2,
+            price: 20, priceCurrency: 'LBP')],
+        profile: store.runtime.profile,
+        options: const BarcodeLabelPrintOptions(showPrice: true)),
+    ]);
+    expect(documents, hasLength(2));
+    for (final bytes in documents) {
+      expect(bytes, isNotEmpty);
+      expect(String.fromCharCodes(bytes.take(8)), startsWith('%PDF-'));
+    }
+    expect(documents.first.length, isNot(documents.last.length));
   });
 }
