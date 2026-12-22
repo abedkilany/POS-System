@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "a1e2d7536d5477e436e2f0cb174a21f3b561e61c",
+  "latestCommit": "5035838d24e550093652b2d6def91c255d6c38e8",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -265,6 +265,17 @@
       "independentExpectedBehavior": "A foreign Store claim is rejected before either the client identity or its previous Direct settings are mutated.",
       "fixtureSetup": "Temporary SQLite-backed Client AppStore, preexisting local Direct settings, fake secure-storage channel, and in-process MockClient returning only a deterministic foreign-Store payload.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-040",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W19-SYNC-CONFIG-MANAGE-DENIED",
+      "testPath": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+      "testDeclaration": "sync-view-only session cannot persist Direct sync configuration",
+      "assertionEvidence": "Apply a session with sync.view but no sync.manage permission, then invoke the same AppStore.sync.updateAppIdentityLocalOnly operation used by sync settings save. Assert StateError, unchanged active transport, byte-for-byte unchanged app identity and Direct settings values, and the prior API URL.",
+      "independentExpectedBehavior": "A session without sync.manage cannot persist a Direct sync transport change; rejection occurs before identity or Direct settings mutation.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore with a restricted in-process user session and preexisting local Direct settings. No UI, transport, or external service is launched.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -294,7 +305,6 @@
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
     "SYS-022.restart",
-    "SYS-040.permissions",
     "SYS-040.cross_module",
     "SYS-040.concurrency",
     "SYS-040.sync",
@@ -350,7 +360,8 @@
     "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
     "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
     "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write.",
-    "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup."
+    "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup.",
+    "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
