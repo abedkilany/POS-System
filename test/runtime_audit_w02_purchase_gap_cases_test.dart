@@ -586,6 +586,179 @@ void main() {
     );
   });
 
+  // AUD-T01C-W02-117 through AUD-T01C-W02-119.
+  testWidgets('unsaved purchase line operations do not survive AppStore restart',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    await tester.tap(find.text(tr.text('new_purchase')).first);
+    await tester.pumpAndSettle();
+    final supplierField = find.byWidgetPredicate(
+      (widget) =>
+          widget is DropdownButtonFormField<String> &&
+          widget.decoration.labelText == tr.text('supplier'),
+    );
+    await tester.tap(supplierField.last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W02 supplier').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(tr.text('search_product')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W02 fixture product').last);
+    await tester.pumpAndSettle();
+    final quantity = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('quantity'),
+    ).last;
+    final cost = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('unit_cost'),
+    ).last;
+    await tester.enterText(quantity, '2');
+    await tester.enterText(cost, '6');
+    await tester.tap(find.text(tr.text('add_product_to_purchase')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(tr.text('edit')).last);
+    await tester.pumpAndSettle();
+    final editQuantity = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('quantity'),
+    ).last;
+    final editCost = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextFormField &&
+          widget.decoration?.labelText == tr.text('unit_cost'),
+    ).last;
+    await tester.enterText(editQuantity, '3');
+    await tester.enterText(editCost, '7');
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsNothing);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final reopened = await _restartW02StoreFromExistingSqlite();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+    });
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: reopened),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final reopenedTr =
+        AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    expect(find.text(reopenedTr.text('no_purchases_yet')), findsOneWidget);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
+  // AUD-T01C-W02-120.
+  testWidgets('cleared workstation cart remains empty after AppStore restart',
+      (tester) async {
+    final store = await _readyStore();
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchaseWorkstationPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('W02 fixture product').first);
+    await tester.pumpAndSettle();
+    final fields = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(fields.at(0), '3');
+    await tester.enterText(fields.at(1), '6');
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byIcon(Icons.add),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final clearLabel = AppLocalizations.of(
+      tester.element(find.byType(PurchaseWorkstationPage)),
+    ).text('clear_cart');
+    await tester.tap(find.byTooltip(clearLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, clearLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    final reopened = await _restartW02StoreFromExistingSqlite();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+    });
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchaseWorkstationPage(store: reopened),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await reopened.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-075.
   testWidgets('purchase history denies a user without view permission',
       (tester) async {
