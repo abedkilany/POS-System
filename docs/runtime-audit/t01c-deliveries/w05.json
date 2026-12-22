@@ -1,0 +1,802 @@
+{
+  "workerId": "W05",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "857e2f9b46c60e4d9b1dbf18531b64ebb3036c3f",
+  "exactAssignedPairs": [
+    {
+      "functionId": "EXP-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "normal"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "concurrency"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "EXP-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W05-001",
+      "testPath": "test/runtime_audit_w05_expense_transactions_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-001] expense rejects zero, negative, NaN and infinity without writes",
+      "assertionEvidence": "`expectLater(AccountingService.recordExpense(...), throwsA(anything))` for zero, negative, NaN, infinity; then assert cash stays 100 and no expense journal/cash operation exists.",
+      "independentExpectedBehavior": "Isolated SQLite store with an open drawer at 100 and fixed invalid amounts. The limits are zero and below; non-finite values are excluded before posting.",
+      "fixtureSetup": "Isolated SQLite store with an open drawer at 100 and fixed invalid amounts. The limits are zero and below; non-finite values are excluded before posting.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-002",
+      "testPath": "test/runtime_audit_w05_expense_transactions_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-002] cash post is one durable journal and cash movement under concurrent replay",
+      "assertionEvidence": "`Future.wait` concurrently submits the same expense twice; assert balance 62.75, exactly one idempotency-key cash operation and one active journal, with debit/credit totals each 37.25.",
+      "independentExpectedBehavior": "Independent SQLite fixture with 100 opening cash and one 37.25 posted expense; expected cash is 100 minus 37.25.",
+      "fixtureSetup": "Independent SQLite fixture with 100 opening cash and one 37.25 posted expense; expected cash is 100 minus 37.25.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W05-009",
+      "testPath": "test/runtime_audit_w05_expense_transactions_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-009] posted expense and cash balance survive closing and reopening the SQLite file",
+      "assertionEvidence": "After close/reopen of the same SQLite file, assert drawer balance 62.75, expense status Posted and one posted journal for the original ID.",
+      "independentExpectedBehavior": "File-backed isolated SQLite database; 100 opening cash, one 37.25 cash expense, close database, construct a fresh database against same file.",
+      "fixtureSetup": "File-backed isolated SQLite database; 100 opening cash, one 37.25 cash expense, close database, construct a fresh database against same file.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W05-005",
+      "testPath": "test/runtime_audit_w05_expense_transactions_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-005] exact credit settlement retry persists one withdrawal and leaves the expected balance",
+      "assertionEvidence": "The same actual cash-withdrawal call and idempotency key execute twice; assert one operation, cash 85 and remaining payable 22.25 from the original 37.25 credit.",
+      "independentExpectedBehavior": "Credit expense 37.25 against an open drawer at 100; settle 15 twice with identical key. Independent expected payable is 37.25 minus 15.",
+      "fixtureSetup": "Credit expense 37.25 against an open drawer at 100; settle 15 twice with identical key. Independent expected payable is 37.25 minus 15.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "EXP-001",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "failure_atomicity",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-001",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "cross_module",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "failure_atomicity",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-002",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "failure_atomicity",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "reversal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-003",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "reversal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-004",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "reversal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-005",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "cross_module",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "failure_atomicity",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "reversal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-006",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-007",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "normal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "cross_module",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "failure_atomicity",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "reversal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "restart",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-009",
+      "axis": "sync",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "cross_module",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "normal",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "invalid_boundary",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "permissions",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "calculation",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "physical_reads_writes",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "cross_module",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "retry_idempotency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "concurrency",
+      "reason": "Not claimed: no W05 test declaration currently exercises this assigned function-axis pair through its complete behavioral workflow with expected state asserted. Existing tests and source observations do not close it; the pair remains open for correction."
+    }
+  ],
+  "potentialDefects": [],
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "execution": "NOT_RUN"
+}
