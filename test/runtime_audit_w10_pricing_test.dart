@@ -27,7 +27,7 @@ Widget _saleHarness(Widget child) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  // AUD-T01C-W10-PRICE-003 covers physical price rows; AUD-T01C-W10-PRICE-004 covers replay.
+  // AUD-T01C-W10-PRICE-003 covers physical rows; AUD-T01C-W10-PRICE-004 and AUD-T01C-W10-PRICE-006 cover replay.
   test('base and named price tiers persist independently and identical replay is a no-op', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -120,7 +120,7 @@ void main() {
     expect(persistedRemoved.data['is_active'], 0);
   });
 
-  // AUD-T01C-W10-PRICE-025/026 cover supplier persistence/concurrent writes;
+  // AUD-T01C-W10-PRICE-025 covers supplier persistence; AUD-T01C-W10-PRICE-026 covers concurrent writes;
   // AUD-T01C-W10-PRICE-027 covers a missing supplier-price deletion boundary.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
@@ -160,7 +160,8 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
   });
 
-  // AUD-T01C-W10-PRICE-002/012/023/024 cover denied product, override, supplier
+  // AUD-T01C-W10-PRICE-002 covers denied product; AUD-T01C-W10-PRICE-012, AUD-T01C-W10-PRICE-023, AUD-T01C-W10-PRICE-024
+  // cover denied override, supplier
   // price update, and supplier price removal actions.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
     final store = await support.readyPhase5SqliteStore();
@@ -279,8 +280,8 @@ void main() {
       entry.oldAmount == 100 && entry.newAmount == 110), isTrue);
   });
 
-  // AUD-T01C-W10-PRICE-007/017 cover concurrent list/unit writes; AUD-T01C-W10-PRICE-008/018
-  // cover reloading the durable product/list state.
+  // AUD-T01C-W10-PRICE-007 covers concurrent list writes; AUD-T01C-W10-PRICE-017 covers unit writes;
+  // AUD-T01C-W10-PRICE-008 and AUD-T01C-W10-PRICE-018 cover fresh-store reload.
   test('concurrent disjoint tier writes survive a fresh AppStore reload', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -310,7 +311,7 @@ void main() {
     restarted.dispose();
   });
 
-  // AUD-T01C-W10-PRICE-005/011 link catalog bulk price changes to sales selection.
+  // AUD-T01C-W10-PRICE-005 links catalog bulk changes to sales; AUD-T01C-W10-PRICE-011 covers cart value.
   testWidgets('bulk-adjusted retail tier appears in the sales cart', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
@@ -338,7 +339,7 @@ void main() {
     expect(find.textContaining('W10-BULK-SALE • $displayAmount'), findsOneWidget);
   });
 
-  // AUD-T01C-W10-PRICE-019/020 link override activation/removal to sale repricing.
+  // AUD-T01C-W10-PRICE-019 links override activation to sales; AUD-T01C-W10-PRICE-020 covers removal.
   testWidgets('sale reads an active currency override and returns to base price when it is removed',
       (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
