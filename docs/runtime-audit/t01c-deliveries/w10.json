@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "368973b709637d14f4fa34ea889a25028e8b4a65",
+  "latestCommit": "37877fcd9e9085c4b374d365b2185075e495d7a6",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1762,6 +1762,17 @@
       "independentExpectedBehavior": "Generated product barcode avoids reusing an already occupied barcode.",
       "fixtureSetup": "Catalog seeded with an existing product barcode before opening the new product editor and generating a code.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-BARCODE-025",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "product editor generates and saves a unique valid barcode",
+      "assertionEvidence": "After editor generation and save, a fresh AppStore initialization reads the same barcode for the generated product ID.",
+      "independentExpectedBehavior": "A generated product barcode remains associated with its product after application store reload.",
+      "fixtureSetup": "ProductsPage-generated barcode persisted to SQLite, followed by creation and initialization of another AppStore.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1824,10 +1835,6 @@
     {
       "functionId": "BAR-004",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "restart"
     },
     {
       "functionId": "BAR-004",
