@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "38381e6dd7254cde46a7f74c24762414ee360045",
+  "latestCommit": "43b598647bbfd63f9a7b8a6907158078aea1a425",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -1076,6 +1076,39 @@
       "independentExpectedBehavior": "A failed costing transition must roll back its persisted history update and leave current method unchanged.",
       "fixtureSetup": "Trigger a deterministic SQLite abort on FIFO costing_method_history insert.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W11-INV-006-REVERSAL",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "A waste movement is selected from persisted stock history, reversed, and its reversal row is checked to reference the original waste ID with positive quantity 2.",
+      "independentExpectedBehavior": "A posted waste event can be reversed by a distinct movement restoring the exact disposed quantity.",
+      "fixtureSetup": "Record a two-unit waste from seven units, then reverse its persisted movement and inspect the linked reversal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-WASTE-RACE: separate waste actions post independently",
+      "assertionEvidence": "Two overlapping one-unit waste calls both persist, total stock moves from 7 to 5, and two waste movements exist.",
+      "independentExpectedBehavior": "Two independent concurrent waste actions each apply their requested quantity without lost updates.",
+      "fixtureSetup": "Seed seven units and issue two concurrent distinct one-unit waste calls with different reasons.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-006-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-WASTE-RACE: separate waste actions post independently",
+      "assertionEvidence": "Each of the two persisted waste movements has a corresponding stock_movement sync event.",
+      "independentExpectedBehavior": "Each committed waste movement appears in local sync history.",
+      "fixtureSetup": "Join sync_events against the two waste movement IDs after concurrent calls.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1090,18 +1123,6 @@
     {
       "functionId": "INV-006",
       "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-006",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-006",
-      "axis": "reversal"
-    },
-    {
-      "functionId": "INV-006",
-      "axis": "sync"
     },
     {
       "functionId": "INV-008",
