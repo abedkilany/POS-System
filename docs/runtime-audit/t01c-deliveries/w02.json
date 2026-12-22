@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "6fc75f884446576b707c69fa55801f0d55ab5b0e",
+  "latestCommit": "63713f14c6e74831d1c3264d74e01750ff5d7daf",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -1384,6 +1384,28 @@
       "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
       "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-091",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "After a successful five-unit received edit and rejected underfunded reduction, a valid edit back to four units restores stock to four and keeps the original $10 paid amount.",
+      "independentExpectedBehavior": "A received purchase edit back to four six-dollar units restores 24 total cost, $10 payment and $14 payable without losing inventory units.",
+      "fixtureSetup": "SQLite-backed AppStore with four received units at $6 and $10 already paid; edit to five, reject an edit below paid value, then commit an edit back to four and inspect stock/payment/balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-094",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent received purchase edits accept one versioned replacement",
+      "assertionEvidence": "Two concurrent received edits with the same version produce one Purchase result and one StateError; version increments once and durable stock equals the winning quantity.",
+      "independentExpectedBehavior": "A received purchase cannot accept two concurrent inventory-affecting edits from one version.",
+      "fixtureSetup": "SQLite-backed AppStore with a four-unit received credit purchase; issue two public quantity edits concurrently against one expected version and inspect durable version, item quantity and stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1482,14 +1504,6 @@
     {
       "functionId": "PUR-019",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "PUR-020",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-020",
-      "axis": "reversal"
     }
   ],
   "potentialDefects": [],
