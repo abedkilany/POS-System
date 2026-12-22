@@ -120,6 +120,8 @@ void main() {
     expect(persistedRemoved.data['is_active'], 0);
   });
 
+  // AUD-T01C-W10-PRICE-025/026 cover supplier persistence/concurrent writes;
+  // PRICE-027 covers a missing supplier-price deletion boundary.
   test('supplier price update retains a history step and deleting one supplier does not delete another', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
@@ -130,8 +132,10 @@ void main() {
     final b = SupplierProductPrice(id: 'w10-supplier-b',
       productId: 'w10-supplier-product', supplierId: 'supplier-b', cost: 4,
       currency: 'USD');
-    await store.commerce.addOrUpdateSupplierProductPrice(a);
-    await store.commerce.addOrUpdateSupplierProductPrice(b);
+    await Future.wait(<Future<void>>[
+      store.commerce.addOrUpdateSupplierProductPrice(a),
+      store.commerce.addOrUpdateSupplierProductPrice(b),
+    ]);
     await store.commerce.addOrUpdateSupplierProductPrice(a.copyWith(cost: 3.5));
 
     final updated = store.commerce.supplierProductPriceFor(
@@ -141,6 +145,14 @@ void main() {
     expect(updated.priceHistory.last.newCost, 3.5);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+    await store.commerce.deleteSupplierProductPrice('w10-no-such-supplier-price');
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
+    final persistedSupplierPrice = await SqliteMigrationManager.database!
+        .customSelect("SELECT cost, currency FROM supplier_product_prices "
+            "WHERE id = 'w10-supplier-a'").getSingle();
+    expect(persistedSupplierPrice.data['cost'], 3.5);
+    expect(persistedSupplierPrice.data['currency'], 'USD');
     await store.commerce.deleteSupplierProductPrice(a.id);
     expect(store.commerce.supplierProductPriceFor(
       productId: 'w10-supplier-product', supplierId: 'supplier-a'), isNull);
@@ -148,12 +160,16 @@ void main() {
       productId: 'w10-supplier-product', supplierId: 'supplier-b')!.cost, 4);
   });
 
-  // AUD-T01C-W10-PRICE-002 and PRICE-012 cover denied base and override writes.
+  // AUD-T01C-W10-PRICE-002/012/023/024 cover denied product, override, supplier
+  // price update, and supplier price removal actions.
   test('product price writes reject a denied products-edit session before changing durable state', () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(support.phase5Product(
       id: 'w10-denied-price', code: 'W10-DENIED', stock: 0, price: 6));
     final price = store.catalog.defaultProductPriceFor('w10-denied-price')!;
+    final supplierPrice = SupplierProductPrice(id: 'w10-denied-supplier-price',
+      productId: 'w10-denied-price', supplierId: 'supplier-a', cost: 2);
+    await store.commerce.addOrUpdateSupplierProductPrice(supplierPrice);
     await store.security.applySessionUser(
       activeUser: const AppUser(id: 'w10-readonly', fullName: 'W10 readonly',
         username: 'w10-readonly', passwordHash: '', roleId: 'w10-no-role',
@@ -166,9 +182,53 @@ void main() {
     await expectLater(store.catalog.setProductPriceOverride(
       productPriceId: price.id, currencyCode: 'EUR', amount: 88),
       throwsStateError);
+    await expectLater(store.commerce.addOrUpdateSupplierProductPrice(
+      supplierPrice.copyWith(cost: 3)), throwsStateError);
+    await expectLater(store.commerce.deleteSupplierProductPrice(
+      supplierPrice.id), throwsStateError);
     expect(store.catalog.defaultProductPriceFor('w10-denied-price')!.baseAmount,
         6);
     expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
+    expect(store.commerce.supplierProductPriceFor(
+      productId: 'w10-denied-price', supplierId: 'supplier-a')!.cost, 2);
+  });
+
+  // AUD-T01C-W10-PRICE-021 covers invalid history limit boundary and SQLite read.
+  test('price history applies bounded result limits without changing history', () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w10-history', code: 'W10-HISTORY', stock: 0, price: 7));
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-history', unitId: 'base', amount: 8,
+      currencyCode: 'USD');
+    await store.catalog.setDefaultProductBasePrice(
+      productId: 'w10-history', unitId: 'base', amount: 9,
+      currencyCode: 'USD');
+    final all = await store.catalog.productPriceHistoryForProduct('w10-history');
+    final bounded = await store.catalog.productPriceHistoryForProduct(
+      'w10-history', limit: 0);
+    expect(all.length, greaterThanOrEqualTo(2));
+    expect(bounded, hasLength(1));
+    expect(bounded.single.newAmount, 9);
+    expect((await store.catalog.productPriceHistoryForProduct('w10-history'))
+        .length, all.length);
+  });
+
+  // AUD-T01C-W10-PRICE-022 covers inventory-to-catalog persisted cost projection.
+  test('cost snapshot reads inventory batch quantity and unit cost from SQLite', () async {
+    final store = await support.readyPhase5SqliteStore();
+    final product = support.phase5Product(
+      id: 'w10-cost-snapshot', code: 'W10-COST', stock: 0, cost: 7);
+    await store.catalog.addOrUpdateProduct(product);
+    final warehouse = await store.inventory.createWarehouse(name: 'W10 Snapshot');
+    await store.inventory.adjustStock(productId: product.id,
+      warehouseId: warehouse.id, quantityDelta: 4, reason: 'seed W10 snapshot');
+    final snapshot = await store.catalog.productCostSnapshotForProduct(
+      product, warehouseId: warehouse.id);
+    expect(snapshot.productId, product.id);
+    expect(snapshot.inventoryQuantity, 4);
+    expect(snapshot.currentInventoryUnitCost, closeTo(7, 0.000001));
+    expect(snapshot.hasInventory, isTrue);
   });
 
   // AUD-T01C-W10-PRICE-009 covers independent arithmetic; PRICE-010 covers SQLite state.
