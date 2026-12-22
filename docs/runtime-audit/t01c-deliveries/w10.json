@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d047803ba31b9ee4add3e2d41398729cff9f1c63",
+  "latestCommit": "5cf705d411355e5d0cf0c4e7af6f8129036ebf22",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1531,6 +1531,17 @@
       "independentExpectedBehavior": "Concurrent price-list document requests each complete and produce independent documents for their respective inputs.",
       "fixtureSetup": "Two distinct in-memory products with different retail values passed to concurrent price-list PDF builds.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PRD-024",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W10-PRICE-080",
+      "testPath": "test/runtime_audit_w10_pricing_test.dart",
+      "testDeclaration": "quick product assignment recovers from malformed saved grid data",
+      "assertionEvidence": "With malformed quick-grid JSON prewritten, saving a product with quick products enabled yields valid JSON containing exactly one slot for that product.",
+      "independentExpectedBehavior": "Corrupt previous quick-grid state does not prevent a requested product assignment from being saved consistently.",
+      "fixtureSetup": "SQLite AppStore and LocalDatabaseService seeded with malformed quick-grid JSON before product creation.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1593,10 +1604,6 @@
     {
       "functionId": "PRD-024",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "PRD-024",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "PRD-025",
