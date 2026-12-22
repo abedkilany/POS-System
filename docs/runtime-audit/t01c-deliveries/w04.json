@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "9a37acf45c7627201da46b0dbb492f938efac6e0",
+  "latestCommit": "5728b6bdbd14d1e1fe5c8ee99d4ba1f728dcdff9",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -564,6 +564,28 @@
     },
     {
       "functionId": "ACC-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The payment account is stored with account_id acc_cash and requested default flag 1.",
+      "independentExpectedBehavior": "Payment account setup should retain its linked accounting account identity.",
+      "fixtureSetup": "Fresh SQLite foundation; create payment account linked to acc_cash and read it back from payment_accounts.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A payment-account create call with missing-account throws StateError and leaves zero matching rows.",
+      "independentExpectedBehavior": "Payment account metadata must not persist with a nonexistent accounting account link.",
+      "fixtureSetup": "Fresh SQLite; call createPaymentAccount with absent account ID and query payment_accounts by requested name.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-010",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-010-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -571,6 +593,17 @@
       "assertionEvidence": "A SQL read of the created payment account returns account_id acc_cash and default flag 1.",
       "independentExpectedBehavior": "Successful payment-account creation persists the account link and requested default selection.",
       "fixtureSetup": "Fresh in-memory SQLite; create one default payment account linked to acc_cash and read it back.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-011-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cheque create retries do not duplicate the cheque number",
+      "assertionEvidence": "After simultaneous creates, the SQL count for cheque number W04-REPLAY is asserted to equal one.",
+      "independentExpectedBehavior": "Concurrent duplicate creation requests should not leave duplicate cheques for one external cheque number.",
+      "fixtureSetup": "Fresh SQLite; submit two identical createCheque requests concurrently, then query the cheque table by number.",
       "relatedRiskIds": []
     },
     {
@@ -604,6 +637,17 @@
       "assertionEvidence": "After closing and reopening the file-backed SQLite database, the cheque remains present with party cust-restart, amount 31.40 and pending status.",
       "independentExpectedBehavior": "A created cheque must remain durably available after the database is reopened.",
       "fixtureSetup": "Create a temporary file-backed SQLite database, initialize the foundation, insert one cheque through AccountingService, close, reopen and query the record.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-011-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cheque create retries do not duplicate the cheque number",
+      "assertionEvidence": "Two concurrent identical createCheque requests for W04-REPLAY are expected to leave one cheque row.",
+      "independentExpectedBehavior": "A retried cheque creation should not create duplicate business records for the same cheque number.",
+      "fixtureSetup": "Fresh SQLite; launch two identical AccountingService.createCheque requests together and count rows by cheque number.",
       "relatedRiskIds": []
     },
     {
@@ -1165,15 +1209,7 @@
     },
     {
       "functionId": "ACC-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "ACC-010",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-010",
-      "axis": "cross_module"
     },
     {
       "functionId": "ACC-010",
@@ -1198,14 +1234,6 @@
     {
       "functionId": "ACC-011",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-011",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "ACC-011",
-      "axis": "concurrency"
     },
     {
       "functionId": "ACC-011",
@@ -1306,7 +1334,8 @@
   ],
   "potentialDefects": [
     "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
-    "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action."
+    "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
+    "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
