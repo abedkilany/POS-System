@@ -25,7 +25,7 @@ The M03 integration branch and worker branches W17–W24 were created from the v
 | W21 | 110 | Partial delivery accepted: 28 claims, 82 remaining |
 | W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |
 | W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |
-| W24 | 108 | Dispatched in next available slot |
+| W24 | 108 | Partial delivery accepted: 27 claims, 81 remaining |
 
 Available delegation concurrency is three worker agents alongside the manager. The delegation interface does not expose a per-worker model selector, so GPT-6 Luna High availability/selection is unverified. No worker result is accepted yet. No tests, analyzer, build, app, or GitHub Actions have been run.
 
@@ -54,6 +54,7 @@ Available delegation concurrency is three worker agents alongside the manager. T
 - W23 partial handoff accepted after reviewing real SQLite-backed audit-chain verification and repeat-read-only behavior. Claims: 2/61; 59 remain. Test commit `82ed5ec`; delivery commit `e9e31f6`; merged at `412b2b0` and pushed both branches.
 - W21's first handoff recorded 29/110 claims. Manager review returned the in-memory provider-settings physical-write claims and the retry test's failure-atomicity claim. The worker removed those three unsupported claims and supplied a valid 26/110 partition; static review accepted it. Test commit `4cfbc72`; corrected delivery commit `ddffde9`; merged at `5bf85d3`.
 - W21 added a concurrency retry case against the same SQLite exchange and an injected trigger failure in conversation-touch persistence. The test asserts the failed exchange remains unchanged, supporting retry concurrency and failure atomicity. Claims now 28/110; 82 remain. Test commit `3e762e0`; delivery commit `5fc2f84`; merged at `f5a3c68`.
+- W24 partial handoff accepted after reviewing isolated file-backed backup/restore/reset behavior, actual close/reopen durability, authorized and denied sensitive actions, and target-scoped sync queue recovery. Claims: 27/108; 81 remain. Test commit `13176b2`; delivery commit `d54acf0`; merged at `bc2af76` and pushed both branches.
 - W24 is active.
 
-Accepted partial delivery total: 70 exact pairs across W17–W23. M03 still has 693 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
+Accepted partial delivery total: 97 exact pairs across all eight workers. M03 still has 666 assigned pairs without an accepted claim. All execution remains `NOT_RUN`.
