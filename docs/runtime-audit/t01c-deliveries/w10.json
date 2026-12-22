@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d3eb362aa79a16aaa6de94e7380368970d80f835",
+  "latestCommit": "b4cbabe259187b0b1a1cf8ccaaa65738eb59b2d1",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1504,7 +1504,7 @@
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W10-BARCODE-014",
       "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode print settings load saved dates and price option",
+      "testDeclaration": "barcode print settings load saved dates and price option after store reload",
       "assertionEvidence": "When the options dialog is opened, production date, expiry date and show-price switch match values previously written in SharedPreferences.",
       "independentExpectedBehavior": "Barcode label print options are initialized from their persisted user settings.",
       "fixtureSetup": "SharedPreferences with explicit print-date and show-price values plus one selected barcode label.",
@@ -1674,6 +1674,17 @@
       "independentExpectedBehavior": "A supplier-price deletion is durable across application store reinitialization and does not remove other suppliers.",
       "fixtureSetup": "Two supplier prices for one product, deletion of one record, then a new AppStore initialization.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W10-BARCODE-020",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings load saved dates and price option after store reload",
+      "assertionEvidence": "After saving print settings in SharedPreferences and initializing a fresh AppStore, the label settings dialog loads the saved dates and show-price value.",
+      "independentExpectedBehavior": "Remembered barcode label options remain available after application store restart.",
+      "fixtureSetup": "SharedPreferences seeded with date and price options, persisted product in SQLite, and fresh AppStore initialization before opening print settings.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1712,10 +1723,6 @@
     {
       "functionId": "BAR-002",
       "axis": "permissions"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "restart"
     },
     {
       "functionId": "BAR-002",
