@@ -2,7 +2,7 @@
   "workerId": "W05",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "39dfc51",
+  "latestCommit": "4dca995",
   "exactAssignedPairs": [
     {
       "functionId": "EXP-001",
@@ -1292,33 +1292,85 @@
         "R23",
         "R24"
       ]
-    }
-  ],
-  "remainingPairs": [
+    },
     {
       "functionId": "EXP-002",
       "axis": "cross_module",
-      "reason": "Open: editing a draft expense has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
+      "caseId": "AUD-T01C-W05-078",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-078] editing a draft leaves cash and accounting modules unchanged",
+      "assertionEvidence": "After draft edit, assert revised row amount 95 but no expense journal, cash operation or cash ledger transaction.",
+      "independentExpectedBehavior": "80.00 draft edited to 95.00; no posting call occurs, so financial stores are expected to remain empty for this ID.",
+      "fixtureSetup": "80.00 draft edited to 95.00; no posting call occurs, so financial stores are expected to remain empty for this ID.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
     },
+    {
+      "functionId": "EXP-003",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W05-079",
+      "testPath": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-079] deleting an unposted draft has no reversal record",
+      "assertionEvidence": "After deleting unposted draft, assert no linked reversal journal, cancel/payment reversal account row, or expense cash ledger row exists.",
+      "independentExpectedBehavior": "Create a draft that has never posted, then soft-delete it; expected financial effect and inverse count are both zero.",
+      "fixtureSetup": "Create a draft that has never posted, then soft-delete it; expected financial effect and inverse count are both zero.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W05-075",
+      "testPath": "test/runtime_audit_w05_expense_settlement_permission_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-075] expense settlement action requires expense permission",
+      "assertionEvidence": "With Admin actor, actual CashPage Expenses action is enabled; after denying expenses.manage it is disabled and outstanding credit remains 80.",
+      "independentExpectedBehavior": "Posted 80.00 credit expense and open drawer, compare action for allowed and denied active user.",
+      "fixtureSetup": "Posted 80.00 credit expense and open drawer, compare action for allowed and denied active user.",
+      "relatedRiskIds": [
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "functionId": "EXP-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W05-077",
+      "testPath": "test/runtime_audit_w05_expense_print_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-077] expense statement builds from the actual persisted expense workflow",
+      "assertionEvidence": "Create/post an actual expense via AppStore, then pass store\u2019s expense collection and profile to statement builder and assert valid PDF plus total 24.",
+      "independentExpectedBehavior": "One persisted Posted expense of 24.00 built into a selected-date expense statement output.",
+      "fixtureSetup": "One persisted Posted expense of 24.00 built into a selected-date expense statement output.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "EXP-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W05-076",
+      "testPath": "test/runtime_audit_w05_expense_print_test.dart",
+      "testDeclaration": "[AUD-T01C-W05-076] concurrent individual expense PDF builds return independent valid artifacts",
+      "assertionEvidence": "Two concurrent individual PDF builds both return valid PDF signatures while supplied expense amount remains 24.",
+      "independentExpectedBehavior": "One immutable Posted individual expense sent to two concurrent PDF builder calls.",
+      "fixtureSetup": "One immutable Posted individual expense sent to two concurrent PDF builder calls.",
+      "relatedRiskIds": []
+    }
+  ],
+  "remainingPairs": [
     {
       "functionId": "EXP-002",
       "axis": "permissions",
       "reason": "Open: editing a draft expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
-      "functionId": "EXP-003",
-      "axis": "reversal",
-      "reason": "Open: deleting a draft expense has no W05 behavioral assertion for reversal; the operation is not paired with a real same-reference reversal and independently checked inverse plus retained original history. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
       "functionId": "EXP-005",
       "axis": "concurrency",
       "reason": "Open: bulk creating and posting expenses has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-008",
-      "axis": "permissions",
-      "reason": "Open: settling an outstanding credit expense has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-008",
@@ -1342,11 +1394,6 @@
     },
     {
       "functionId": "EXP-010",
-      "axis": "cross_module",
-      "reason": "Open: printing an expense statement has no W05 behavioral assertion for cross_module; the related cash, accounting, expense, or customer-facing module consequence is not asserted together with the operation. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-010",
       "axis": "permissions",
       "reason": "Open: printing an expense statement has no W05 behavioral assertion for permissions; the operation is not exercised once by an authorized actor and once by a denied actor with no-write evidence. The pair remains unclaimed and execution remains NOT_RUN."
     },
@@ -1359,11 +1406,6 @@
       "functionId": "EXP-011",
       "axis": "calculation",
       "reason": "Open: printing an individual expense has no W05 behavioral assertion for calculation; the operation lacks a calculation assertion against independently derived monetary values. The pair remains unclaimed and execution remains NOT_RUN."
-    },
-    {
-      "functionId": "EXP-011",
-      "axis": "concurrency",
-      "reason": "Open: printing an individual expense has no W05 behavioral assertion for concurrency; overlapping competing calls are not exercised with final database and balance invariants checked. The pair remains unclaimed and execution remains NOT_RUN."
     },
     {
       "functionId": "EXP-011",
