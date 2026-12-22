@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "d2ba0f2434778e135c7f142f081d8aeea122ea2a",
+  "latestCommit": "151744dc84b7e3e39f53eab90ffac2740782f2ae",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -977,6 +977,28 @@
       "independentExpectedBehavior": "Same posted-return edit request cannot apply a second stock or return mutation.",
       "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-051",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "View-only role is denied refundPurchaseReturnCash for an existing return with a refundable entitlement.",
+      "independentExpectedBehavior": "Cash refund collection on a supplier return requires supplier payment permission.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product/supplier and open cash drawer; create a one-unit linked purchase return; exercise refund API or restricted role; inspect cash ledger, posted journal and sync status.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-054",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase return cash refund settles the supplier refund entitlement",
+      "assertionEvidence": "SQLite cash_ledger_transactions contains one supplier_refund/in row with sync_status pending after refund.",
+      "independentExpectedBehavior": "The supplier cash refund is persisted with pending sync state.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product/supplier and open cash drawer; create a one-unit linked purchase return; exercise refund API or restricted role; inspect cash ledger, posted journal and sync status.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1078,15 +1100,7 @@
     },
     {
       "functionId": "PUR-012",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-012",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-012",
-      "axis": "sync"
     },
     {
       "functionId": "PUR-013",
