@@ -306,6 +306,40 @@ void main() {
       expect((await ledger.list(cashDrawerSessionId: 'w04-shift', direction: 'in')).single.id, 'w04-in');
     });
 
+    test('drawer open replay and negative close preserve one open session', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCashLocation(
+        name: 'W04 guard drawer', type: 'cash_drawer', code: 'w04-guard-drawer',
+        accountId: 'acc_cash', storeId: 'store-1', branchId: 'main');
+      final locationId = (await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code='W04-GUARD-DRAWER'").getSingle()).read<String>('id');
+      final auth = TestBusinessSessionContext();
+      await AccountingService.openCashDrawer(
+        authorization: auth, drawerNo: 'W04-GUARD', openingBalance: 50,
+        cashLocationId: locationId);
+      await expectLater(AccountingService.openCashDrawer(
+        authorization: auth, drawerNo: 'W04-GUARD', openingBalance: 50,
+        cashLocationId: locationId), throwsStateError);
+      final sessionId = (await db.customSelect(
+        "SELECT id FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle()).read<String>('id');
+      await expectLater(AccountingService.closeCashDrawer(
+        authorization: auth, sessionId: sessionId, countedCash: -0.01), throwsArgumentError);
+      final open = await db.customSelect(
+        'SELECT status,counted_cash FROM cash_drawer_sessions WHERE id=?',
+        variables: <Variable<Object>>[Variable<String>(sessionId)]).getSingle();
+      expect(open.read<String>('status'), 'open');
+      expect(open.data['counted_cash'], isNull);
+      final count = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_drawer_sessions WHERE cash_location_id=? AND status='open'",
+        variables: <Variable<Object>>[Variable<String>(locationId)]).getSingle();
+      expect(count.read<int>('n'), 1);
+    });
+
     test('cash location opening amount and payment account persist with linked accounts', () async {
       final db = await _db();
       addTearDown(() async {
