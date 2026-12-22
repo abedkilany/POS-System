@@ -514,6 +514,7 @@ void main() {
       // AUD-T01C-W16-AUX-080-NORMAL: valid cache values migrate and remain readable.
       // AUD-T01C-W16-AUX-080-PHYSICAL: tokens are fetched from secure storage.
       // AUD-T01C-W16-AUX-080-RETRY: a second migration keeps the same token values.
+      // AUD-T01C-W16-AUX-080-CONCURRENCY: simultaneous startup migrations preserve token values.
       final legacy = <String, Object?>{
         'mode': 'account',
         'accountId': 'w16-legacy-account',
@@ -526,7 +527,10 @@ void main() {
         'refreshToken': 'legacy-refresh-token',
       };
       await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
-      await AccountAuthCache.migrateLegacySecrets();
+      await Future.wait([
+        AccountAuthCache.migrateLegacySecrets(),
+        AccountAuthCache.migrateLegacySecrets(),
+      ]);
       await AccountAuthCache.migrateLegacySecrets();
       final safeJson = jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
       expect(safeJson.containsKey('adminToken'), isFalse);
