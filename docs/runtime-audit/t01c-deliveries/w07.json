@@ -1284,6 +1284,41 @@
     }
   ],
   "potentialDefects": [],
-  "status": "IN_PROGRESS",
-  "execution": "NOT_RUN"
+  "status": "READY_FOR_MANAGER_REVIEW",
+  "execution": "NOT_RUN",
+  "remainingNotes": [
+    {
+      "pairs": [
+        "ACC-017.reversal",
+        "ACC-018.reversal",
+        "ACC-019.reversal"
+      ],
+      "reason": "Fixed-asset and depreciation reversal semantics are not specified by an owned workflow contract; no reversal API behavior is assumed."
+    },
+    {
+      "pairs": [
+        "ACC-017.sync",
+        "ACC-018.sync",
+        "ACC-019.sync"
+      ],
+      "reason": "The source audit marks fixed-asset/depreciation sync mapping unresolved; no sync claim is made without an approved mapping."
+    },
+    {
+      "pairs": [
+        "RPT-018.invalid_boundary",
+        "RPT-018.physical_reads_writes",
+        "RPT-019.invalid_boundary",
+        "RPT-019.calculation",
+        "RPT-019.physical_reads_writes"
+      ],
+      "reason": "These obligations validate print/PDF output values and boundaries; the worker has no behavioral PDF decoding/capture oracle, so source assertions are not counted."
+    },
+    {
+      "pairs": [
+        "RPT-020.failure_atomicity",
+        "AUX-079.failure_atomicity"
+      ],
+      "reason": "Dashboard cache/report generation has no owned deterministic failure-injection boundary for proving cache-write atomicity; no failure claim is made."
+    }
+  ]
 }
