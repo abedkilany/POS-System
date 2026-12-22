@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "e62cb71f919ab8079a3f1df9053146844eb44b03",
+  "latestCommit": "9a37acf45c7627201da46b0dbb492f938efac6e0",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -652,6 +652,17 @@
     },
     {
       "functionId": "AUX-018",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-AUX-018-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "phase seven missing cash location blocks receipt migration atomically",
+      "assertionEvidence": "Migration reports a blocking missing cash location and run status blocked; no receipt voucher or cash-ledger row for the legacy receipt is inserted.",
+      "independentExpectedBehavior": "Without a resolvable cash location, migration must stop before partially materializing a receipt or cash movement.",
+      "fixtureSetup": "Fresh SQLite containing one legacy cash receipt account_transaction but no cash location; run CashPhase7MigrationService and query run, voucher and ledger tables.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
       "axis": "retry_idempotency",
       "caseId": "AUD-T01C-W04-AUX-018-RETRY_IDEMPOTENCY",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -1263,10 +1274,6 @@
     {
       "functionId": "AUX-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-018",
