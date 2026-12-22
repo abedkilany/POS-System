@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b6872a4a2ed57f283e1fc5e50a19748403eb3c58",
+  "latestCommit": "90642e2ccc748d5e77025b9f71abc1f1efee44b5",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -762,6 +762,17 @@
     },
     {
       "functionId": "ACC-011",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-011-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "A zero cheque amount throws ArgumentError and SQL finds zero W04-BAD rows before a valid cheque is created.",
+      "independentExpectedBehavior": "Rejected cheque creation must not leave an invalid cheque row.",
+      "fixtureSetup": "Fresh SQLite; createCheques with amount zero, query row count by bad cheque number, then create a positive cheque.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-011",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-011-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -806,6 +817,17 @@
     },
     {
       "functionId": "ACC-012",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-012-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After a cleared cheque receives a bounce request, status remains cleared and notes remain empty.",
+      "independentExpectedBehavior": "A disallowed transition from cleared state must leave the cheque unchanged.",
+      "fixtureSetup": "Fresh SQLite; create pending issued cheque, settle it, request bounce, then query status and notes.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-012",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -835,6 +857,17 @@
       "assertionEvidence": "Concurrent bounce requests leave one bounced state with one reason marker, and a subsequent settlement call cannot change it.",
       "independentExpectedBehavior": "Concurrent requests should not duplicate cheque state effects or allow a bounced cheque to become cleared.",
       "fixtureSetup": "Fresh SQLite; create pending received cheque; issue two simultaneous bounce calls and then settle, query final row.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-013-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After a bounced cheque receives a settlement request, status remains bounced and its recorded reason is preserved.",
+      "independentExpectedBehavior": "A disallowed transition from bounced state must not change status or remove reason.",
+      "fixtureSetup": "Fresh SQLite; create pending received cheque, bounce it, request settlement, then query status and notes.",
       "relatedRiskIds": []
     },
     {
@@ -923,6 +956,17 @@
       "assertionEvidence": "A later migration report contains zero created vouchers and ledger rows; only one receipt voucher and one ledger row exist and location balance remains 321.",
       "independentExpectedBehavior": "Rerunning migration should not duplicate the legacy receipt or move historical cash again.",
       "fixtureSetup": "Fresh initialized in-memory SQLite with one default active cash drawer and one legacy $50 customer paymentReceived row; launch two migration runs together, then run once more and query vouchers, cash ledger and live balance.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-AUX-018-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "The full-store snapshot includes the receipt voucher created by migration from a legacy cash receipt.",
+      "independentExpectedBehavior": "Migrated voucher data should be present in the outbound snapshot with the corresponding cash/accounting state.",
+      "fixtureSetup": "Isolated SQLite AppStore with a default cash location and legacy paymentReceived transaction; run migration then export full-store snapshot and inspect receiptVouchers.",
       "relatedRiskIds": []
     },
     {
@@ -1055,6 +1099,28 @@
       "assertionEvidence": "Closing with counted cash -0.01 throws ArgumentError.",
       "independentExpectedBehavior": "A cash count below zero is invalid and must be rejected.",
       "fixtureSetup": "Fresh SQLite with a valid open drawer session; request close with counted cash -0.01.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-002-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "A repeated close call for the already-closed session throws StateError; session close fields and one reconciliation journal remain the saved result.",
+      "independentExpectedBehavior": "Closing one shift twice should not post two close transitions or two reconciliation entries.",
+      "fixtureSetup": "Fresh in-memory SQLite; open and close one shift with shortage, retry close, then query close row and journal count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-002-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "The exported cashDrawerSessions collection contains the session with status closed and counted_cash 23.",
+      "independentExpectedBehavior": "A closed drawer session and its final count must be included in the full-store snapshot.",
+      "fixtureSetup": "Initialize isolated SQLite AppStore; open shift, post cash events, reverse one movement, close at 23, export full_store and inspect snapshot session item.",
       "relatedRiskIds": []
     },
     {
@@ -1312,6 +1378,17 @@
     },
     {
       "functionId": "CSH-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-007-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash reversal survives SQLite reopen with original and inverse rows",
+      "assertionEvidence": "After reopen the cash operation remains reversed and two ledger rows remain, one linked by reversal_of_id.",
+      "independentExpectedBehavior": "A committed reversal must persist with its source and one inverse movement through restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; post $6 deposit, reverse it, close/reopen and query operation and cash-ledger rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-007",
       "axis": "sync",
       "caseId": "AUD-T01C-W04-CSH-007-SYNC",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -1319,6 +1396,17 @@
       "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
       "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
       "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "Two concurrent backfill calls leave one ledger row, and CashLedgerService.list finds its materialized legacy receipt by reference search.",
+      "independentExpectedBehavior": "Concurrent cash-history compatibility materialization should expose one visible history item without duplicates.",
+      "fixtureSetup": "Fresh SQLite with one legacy cash receipt and open drawer; concurrently backfill, then query ledger count and list history by RC-W04 search.",
       "relatedRiskIds": []
     },
     {
@@ -1432,31 +1520,15 @@
     },
     {
       "functionId": "CSH-002",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "CSH-002",
       "axis": "reversal"
     },
     {
-      "functionId": "CSH-002",
-      "axis": "sync"
-    },
-    {
       "functionId": "CSH-007",
       "axis": "permissions"
     },
     {
-      "functionId": "CSH-007",
-      "axis": "restart"
-    },
-    {
       "functionId": "CSH-008",
       "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-008",
-      "axis": "concurrency"
     },
     {
       "functionId": "CSH-008",
@@ -1520,10 +1592,6 @@
     },
     {
       "functionId": "ACC-011",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-011",
       "axis": "reversal"
     },
     {
@@ -1536,10 +1604,6 @@
     },
     {
       "functionId": "ACC-012",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "ACC-012",
       "axis": "reversal"
     },
     {
@@ -1549,10 +1613,6 @@
     {
       "functionId": "ACC-013",
       "axis": "permissions"
-    },
-    {
-      "functionId": "ACC-013",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "ACC-013",
@@ -1569,10 +1629,6 @@
     {
       "functionId": "AUX-018",
       "axis": "reversal"
-    },
-    {
-      "functionId": "AUX-018",
-      "axis": "sync"
     },
     {
       "functionId": "AUX-071",
