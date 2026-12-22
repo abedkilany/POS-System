@@ -1,0 +1,967 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/manufacturing.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+const _rawId = 'w13-raw-material';
+const _outputId = 'w13-finished-good';
+
+Future<void> _seedProducts(AppStore store) async {
+  await store.catalog.addOrUpdateProduct(
+    support.phase5Product(
+      id: _rawId,
+      code: 'W13-RAW',
+      name: 'Raw material W13',
+      stock: 0,
+      cost: 7,
+    ),
+  );
+  await store.catalog.addOrUpdateProduct(
+    support.phase5Product(
+      id: _outputId,
+      code: 'W13-FG',
+      name: 'Finished good W13',
+      stock: 0,
+      cost: 0,
+    ),
+  );
+}
+
+Future<BillOfMaterials> _makeBom(
+  AppStore store, {
+  String name = 'W13 recipe',
+  double outputQuantity = 2,
+  double componentQuantity = 3,
+}) =>
+    store.inventory.createBillOfMaterials(
+      name: name,
+      outputProductId: _outputId,
+      outputQuantity: outputQuantity,
+      components: <BillOfMaterialsLine>[
+        BillOfMaterialsLine(
+          productId: _rawId,
+          productName: 'untrusted fixture name',
+          quantity: componentQuantity,
+          unitCost: 0.01,
+        ),
+      ],
+    );
+
+Future<int> _rowCount(String table, String where, List<Variable<Object>> vars) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM $table WHERE $where',
+    variables: vars,
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // AUD-T01C-W13-MFG-001-SYNC
+  // AUD-T01C-W13-MFG-004-NORMAL
+  // AUD-T01C-W13-MFG-004-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-004-PERMISSIONS
+  // AUD-T01C-W13-MFG-004-PHYSICAL_READS_WRITES
+  // AUD-T01C-W13-MFG-004-CROSS_MODULE
+  test('recipe creation snapshots current component name and hand-calculated cost',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+
+    final bom = await _makeBom(store);
+
+    expect(bom.outputProductName, 'Finished good W13');
+    expect(bom.components.single.productName, 'Raw material W13');
+    expect(bom.components.single.quantity, 3);
+    expect(bom.components.single.unitCost, 7);
+    // Three raw units at $7 each cost $21. Dividing by the two finished
+    // units in the recipe gives $10.50 per finished unit.
+    expect(bom.unitCost, 10.5);
+    expect(store.inventory.billsOfMaterials.single.id, bom.id);
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'bill_of_materials' AND entity_id = ? AND operation = 'create'",
+        <Variable<Object>>[Variable<String>(bom.id)],
+      ),
+      1,
+    );
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, product_name, quantity, unit_cost '
+      'FROM bill_of_materials_lines WHERE bom_id = ?',
+      variables: <Variable<Object>>[Variable<String>(bom.id)],
+    ).getSingle();
+    expect(persisted.data['product_id'], _rawId);
+    expect(persisted.data['product_name'], 'Raw material W13');
+    expect(persisted.data['quantity'], 3);
+    expect(persisted.data['unit_cost'], 7);
+
+    final persistedBomCountBeforeEstimate = await _rowCount(
+      'bill_of_materials',
+      'id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+    );
+    final estimate = await store.inventory.estimateBillOfMaterialsSnapshot(bom);
+    expect(estimate.unitCost, 10.5);
+    expect(bom.components.single.unitCost, 7);
+    expect(
+      await _rowCount(
+        'bill_of_materials',
+        'id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+      ),
+      persistedBomCountBeforeEstimate,
+    );
+    final zeroOutput = bom.copyWith(outputQuantity: 0);
+    expect(await store.inventory.estimateBillOfMaterialsUnitCost(zeroOutput), 0);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-cost-viewer',
+        fullName: 'W13 Cost Viewer',
+        username: 'w13-cost-viewer',
+        passwordHash: '',
+        roleId: 'w13-cost-reader',
+      ),
+      currentRole: 'w13-cost-reader',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    expect(await store.inventory.estimateBillOfMaterialsUnitCost(bom), 10.5);
+  });
+
+  // AUD-T01C-W13-MFG-001-PERMISSIONS
+  // AUD-T01C-W13-MFG-002-PERMISSIONS
+  // AUD-T01C-W13-MFG-002-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-003-PERMISSIONS
+  test('recipe edits and deletion enforce permission and reject invalid boundaries',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final before = bom.toJson();
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-create-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-create-viewer',
+        passwordHash: '',
+        roleId: 'w13-create-read-only',
+      ),
+      currentRole: 'w13-create-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.createBillOfMaterials(
+        name: 'Denied recipe create',
+        outputProductId: _outputId,
+        outputQuantity: 1,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(productId: _rawId, productName: '', quantity: 1),
+        ],
+      ),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+
+    await expectLater(
+      store.inventory.updateBillOfMaterials(
+        id: bom.id,
+        name: 'W13 invalid recipe',
+        outputProductId: _outputId,
+        outputQuantity: 0,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(productId: _rawId, productName: '', quantity: 3),
+        ],
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      store.inventory.updateBillOfMaterials(
+        id: bom.id,
+        name: 'W13 invalid component',
+        outputProductId: _outputId,
+        outputQuantity: 2,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(productId: _rawId, productName: '', quantity: 0),
+        ],
+      ),
+      throwsArgumentError,
+    );
+    expect(store.inventory.billsOfMaterials.single.toJson(), before);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-viewer',
+        passwordHash: '',
+        roleId: 'w13-read-only',
+      ),
+      currentRole: 'w13-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.updateBillOfMaterials(
+        id: bom.id,
+        name: 'Denied recipe edit',
+        outputProductId: _outputId,
+        outputQuantity: 2,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(productId: _rawId, productName: '', quantity: 3),
+        ],
+      ),
+      throwsStateError,
+    );
+    await expectLater(store.inventory.deleteBillOfMaterials(bom.id),
+        throwsStateError);
+    expect(store.inventory.billsOfMaterials.single.toJson(), before);
+    expect(
+      await _rowCount(
+        'bill_of_materials',
+        'id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+      ),
+      1,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-001-CONCURRENCY pins distinct concurrent recipe commits.
+  test('two concurrent recipe writes persist separately and recalculate components from products',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw2 = support.phase5Product(
+      id: 'w13-raw-second',
+      code: 'W13-RAW-2',
+      name: 'Second raw material',
+      stock: 0,
+      cost: 4,
+    );
+    await store.catalog.addOrUpdateProduct(raw2);
+
+    final results = await Future.wait(<Future<BillOfMaterials>>[
+      _makeBom(store, name: 'W13 concurrent A'),
+      store.inventory.createBillOfMaterials(
+        name: 'W13 concurrent B',
+        outputProductId: _outputId,
+        outputQuantity: 4,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'w13-raw-second',
+            productName: 'stale name',
+            quantity: 5,
+            unitCost: 900,
+          ),
+        ],
+      ),
+    ]);
+
+    expect(results.map((bom) => bom.id).toSet(), hasLength(2));
+    expect(results.map((bom) => bom.name).toSet(),
+        {'W13 concurrent A', 'W13 concurrent B'});
+    final byName = {for (final bom in results) bom.name: bom};
+    expect(byName['W13 concurrent A']!.components.single.lineCost, 21);
+    expect(byName['W13 concurrent B']!.components.single.lineCost, 20);
+    expect(byName['W13 concurrent B']!.unitCost, 5);
+    expect(
+      await _rowCount(
+        'bill_of_materials',
+        "name IN ('W13 concurrent A', 'W13 concurrent B') AND deleted_at = ''",
+        const <Variable<Object>>[],
+      ),
+      2,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-002-CALCULATION
+  // AUD-T01C-W13-MFG-002-PHYSICAL_READS_WRITES
+  // AUD-T01C-W13-MFG-002-CROSS_MODULE
+  // AUD-T01C-W13-MFG-002-SYNC
+  test('editing a recipe recalculates a new component cost from the current catalog row',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final newRaw = support.phase5Product(
+      id: 'w13-edited-raw',
+      code: 'W13-EDIT-RAW',
+      name: 'Edited raw material',
+      stock: 0,
+      cost: 4,
+    );
+    await store.catalog.addOrUpdateProduct(newRaw);
+    final bom = await _makeBom(store);
+
+    final updated = await store.inventory.updateBillOfMaterials(
+      id: bom.id,
+      name: 'W13 revised recipe',
+      outputProductId: _outputId,
+      outputQuantity: 4,
+      components: const <BillOfMaterialsLine>[
+        BillOfMaterialsLine(
+          productId: 'w13-edited-raw',
+          productName: 'untrusted incoming name',
+          quantity: 5,
+          unitCost: 1000,
+        ),
+      ],
+    );
+
+    // Five units from the seeded $4 catalog snapshot cost $20; spread over
+    // four output units, the revised recipe is $5 per output unit.
+    expect(updated.components.single.productName, 'Edited raw material');
+    expect(updated.components.single.quantity, 5);
+    expect(updated.components.single.unitCost, 4);
+    expect(updated.unitCost, 5);
+    final line = await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, quantity, unit_cost FROM bill_of_materials_lines '
+      'WHERE bom_id = ?',
+      variables: <Variable<Object>>[Variable<String>(bom.id)],
+    ).getSingle();
+    expect(line.data['product_id'], 'w13-edited-raw');
+    expect(line.data['quantity'], 5);
+    expect(line.data['unit_cost'], 4);
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'bill_of_materials' AND entity_id = ? AND operation = 'update'",
+        <Variable<Object>>[Variable<String>(bom.id)],
+      ),
+      1,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-002-FAILURE_ATOMICITY
+  test('a recipe line write failure rolls back both the recipe and its prior component rows',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w13-update-fail-raw',
+        code: 'W13-UPDATE-FAIL',
+        name: 'Failure target raw',
+        stock: 0,
+        cost: 9,
+      ),
+    );
+    final bom = await _makeBom(store);
+    final before = bom.toJson();
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_recipe_line
+      BEFORE INSERT ON bill_of_materials_lines
+      WHEN NEW.product_id = 'w13-update-fail-raw'
+      BEGIN SELECT RAISE(ABORT, 'W13 injected recipe line failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.updateBillOfMaterials(
+          id: bom.id,
+          name: 'W13 failed update',
+          outputProductId: _outputId,
+          outputQuantity: 4,
+          components: const <BillOfMaterialsLine>[
+            BillOfMaterialsLine(
+              productId: 'w13-update-fail-raw',
+              productName: '',
+              quantity: 5,
+            ),
+          ],
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected recipe line failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_recipe_line');
+    }
+    expect(store.inventory.billsOfMaterials.single.toJson(), before);
+    final line = await db.customSelect(
+      'SELECT product_id, quantity, unit_cost FROM bill_of_materials_lines '
+      'WHERE bom_id = ?',
+      variables: <Variable<Object>>[Variable<String>(bom.id)],
+    ).getSingle();
+    expect(line.data['product_id'], _rawId);
+    expect(line.data['quantity'], 3);
+    expect(line.data['unit_cost'], 7);
+  });
+
+  // AUD-T01C-W13-MFG-003-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-003-CONCURRENCY
+  // AUD-T01C-W13-MFG-003-SYNC check an idempotent tombstone and the delete event.
+  test('deleting a recipe twice leaves one durable tombstone and one event',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+
+    await Future.wait(<Future<void>>[
+      store.inventory.deleteBillOfMaterials(bom.id),
+      store.inventory.deleteBillOfMaterials(bom.id),
+    ]);
+    final deleted = store.inventory.billsOfMaterials.single;
+    await store.inventory.deleteBillOfMaterials(bom.id);
+
+    expect(deleted.isDeleted, isTrue);
+    expect(store.inventory.billsOfMaterials.single.deletedAt, deleted.deletedAt);
+    expect(
+      await _rowCount(
+        'bill_of_materials',
+        'id = ? AND deleted_at <> ?',
+        <Variable<Object>>[Variable<String>(bom.id), const Variable<String>('')],
+      ),
+      1,
+    );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'bill_of_materials' AND entity_id = ? AND operation = 'delete'",
+        <Variable<Object>>[Variable<String>(bom.id)],
+      ),
+      1,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-005-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-005-PERMISSIONS
+  // AUD-T01C-W13-MFG-005-SYNC
+  // AUD-T01C-W13-MFG-005-CONCURRENCY check
+  // staged orders preserve valid warehouse references and reject bad quantities.
+  test('manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 finished');
+
+    await expectLater(
+      store.inventory.startManufacturingOrder(bomId: bom.id, quantity: 0),
+      throwsArgumentError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-order-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-order-viewer',
+        passwordHash: '',
+        roleId: 'w13-order-read-only',
+      ),
+      currentRole: 'w13-order-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.startManufacturingOrder(bomId: bom.id, quantity: 4),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 4,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+      notes: '  staged order  ',
+    );
+    expect(order.status, 'in_progress');
+    expect(order.quantity, 4);
+    expect(order.rawMaterialsWarehouseId, raw.id);
+    expect(order.finishedGoodsWarehouseId, finished.id);
+    expect(order.notes, 'staged order');
+    expect(
+      await _rowCount(
+        'manufacturing_orders',
+        'id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+      ),
+      1,
+    );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'create'",
+        <Variable<Object>>[Variable<String>(order.id)],
+      ),
+      1,
+    );
+    final concurrent = await Future.wait(<Future<ManufacturingOrder>>[
+      store.inventory.startManufacturingOrder(
+        bomId: bom.id,
+        quantity: 2,
+        rawMaterialsWarehouseId: raw.id,
+        finishedGoodsWarehouseId: finished.id,
+      ),
+      store.inventory.startManufacturingOrder(
+        bomId: bom.id,
+        quantity: 3,
+        rawMaterialsWarehouseId: raw.id,
+        finishedGoodsWarehouseId: finished.id,
+      ),
+    ]);
+    expect(concurrent.map((item) => item.id).toSet(), hasLength(2));
+    expect(concurrent.map((item) => item.quantity).toSet(), {2.0, 3.0});
+    expect(
+      await _rowCount(
+        'manufacturing_orders',
+        "bom_id = ? AND deleted_at = ''",
+        <Variable<Object>>[Variable<String>(bom.id)],
+      ),
+      3,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-006-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-006-PERMISSIONS
+  // AUD-T01C-W13-MFG-006-PHYSICAL_READS_WRITES
+  // AUD-T01C-W13-MFG-006-CROSS_MODULE
+  // AUD-T01C-W13-MFG-006-SYNC check edits to an open order only.
+  test('open order edit updates its recipe, warehouses and saved quantity atomically',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final otherBom = await _makeBom(store, name: 'W13 second recipe', outputQuantity: 4);
+    final raw = await store.inventory.createWarehouse(name: 'W13 raw edit');
+    final finished = await store.inventory.createWarehouse(name: 'W13 finished edit');
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 2,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-edit-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-edit-viewer',
+        passwordHash: '',
+        roleId: 'w13-edit-read-only',
+      ),
+      currentRole: 'w13-edit-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.updateManufacturingOrder(
+        id: order.id,
+        bomId: bom.id,
+        quantity: 4,
+        rawMaterialsWarehouseId: raw.id,
+        rawMaterialsWarehouseName: raw.name,
+        finishedGoodsWarehouseId: finished.id,
+        finishedGoodsWarehouseName: finished.name,
+      ),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.updateManufacturingOrder(
+        id: order.id,
+        bomId: bom.id,
+        quantity: 0,
+        rawMaterialsWarehouseId: raw.id,
+        rawMaterialsWarehouseName: raw.name,
+        finishedGoodsWarehouseId: finished.id,
+        finishedGoodsWarehouseName: finished.name,
+      ),
+      throwsArgumentError,
+    );
+    expect(store.inventory.manufacturingOrders.single.quantity, 2);
+
+    final updated = await store.inventory.updateManufacturingOrder(
+      id: order.id,
+      bomId: otherBom.id,
+      quantity: 5,
+      rawMaterialsWarehouseId: raw.id,
+      rawMaterialsWarehouseName: raw.name,
+      finishedGoodsWarehouseId: finished.id,
+      finishedGoodsWarehouseName: finished.name,
+      notes: 'changed work order',
+    );
+    expect(updated.bomId, otherBom.id);
+    expect(updated.quantity, 5);
+    expect(updated.notes, 'changed work order');
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT bom_id, quantity, notes FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(persisted.data['bom_id'], otherBom.id);
+    expect(persisted.data['quantity'], 5);
+    expect(persisted.data['notes'], 'changed work order');
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+        <Variable<Object>>[Variable<String>(order.id)],
+      ),
+      1,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-006-FAILURE_ATOMICITY asserts memory and SQLite remain
+  // aligned when the authoritative write fails before commit.
+  test('a rejected open-order update preserves both the cached and durable order',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 failure raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 failure output');
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 2,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_open_order_edit
+      BEFORE INSERT ON manufacturing_orders
+      WHEN NEW.id = '${order.id}' AND NEW.quantity = 7
+      BEGIN SELECT RAISE(ABORT, 'W13 injected order edit failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.updateManufacturingOrder(
+          id: order.id,
+          bomId: bom.id,
+          quantity: 7,
+          rawMaterialsWarehouseId: raw.id,
+          rawMaterialsWarehouseName: raw.name,
+          finishedGoodsWarehouseId: finished.id,
+          finishedGoodsWarehouseName: finished.name,
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected order edit failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_open_order_edit');
+    }
+    final persisted = await db.customSelect(
+      'SELECT quantity FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(persisted.data['quantity'], 2);
+    expect(
+      store.inventory.manufacturingOrders
+          .singleWhere((item) => item.id == order.id)
+          .quantity,
+      2,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-007-PERMISSIONS
+  // AUD-T01C-W13-MFG-007-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-007-CONCURRENCY
+  // AUD-T01C-W13-MFG-007-FAILURE_ATOMICITY
+  // AUD-T01C-W13-MFG-007-SYNC validate tombstones and retained posted orders.
+  test('open order delete is idempotent and completed order is retained for audit',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 raw delete');
+    final finished = await store.inventory.createWarehouse(name: 'W13 finished delete');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 5,
+      reason: 'W13 completed-order retention fixture',
+    );
+    final open = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-delete-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-delete-viewer',
+        passwordHash: '',
+        roleId: 'w13-delete-read-only',
+      ),
+      currentRole: 'w13-delete-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(store.inventory.deleteManufacturingOrder(open.id),
+        throwsStateError);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w13_reject_order_delete
+      BEFORE INSERT ON manufacturing_orders
+      WHEN NEW.id = '${open.id}' AND NEW.deleted_at <> ''
+      BEGIN SELECT RAISE(ABORT, 'W13 injected order delete failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.deleteManufacturingOrder(open.id),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W13 injected order delete failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w13_reject_order_delete');
+    }
+    expect(
+      store.inventory.manufacturingOrders
+          .singleWhere((item) => item.id == open.id)
+          .isDeleted,
+      isFalse,
+    );
+    await Future.wait(<Future<void>>[
+      store.inventory.deleteManufacturingOrder(open.id),
+      store.inventory.deleteManufacturingOrder(open.id),
+    ]);
+    final tombstone = store.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == open.id);
+    await store.inventory.deleteManufacturingOrder(open.id);
+    expect(tombstone.isDeleted, isTrue);
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'delete'",
+        <Variable<Object>>[Variable<String>(open.id)],
+      ),
+      1,
+    );
+
+    final another = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: another.id,
+      actualQuantity: 1,
+    );
+    await expectLater(
+      store.inventory.deleteManufacturingOrder(completed.id),
+      throwsStateError,
+    );
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT status, deleted_at FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(completed.id)],
+    ).getSingle();
+    expect(persisted.data['status'], 'completed');
+    expect(persisted.data['deleted_at'], '');
+  });
+
+  // AUD-T01C-W13-MFG-008-PERMISSIONS
+  // AUD-T01C-W13-MFG-010-INVALID_BOUNDARY
+  // AUD-T01C-W13-MFG-010-PERMISSIONS
+  // AUD-T01C-W13-MFG-010-CONCURRENCY
+  // AUD-T01C-W13-MFG-010-RETRY_IDEMPOTENCY
+  // AUD-T01C-W13-MFG-010-REVERSAL
+  // assert production against raw/finished stock and the ledger's independent totals.
+  test('completion posts hand-calculated material cost, stock and reverses once',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final raw = await store.inventory.createWarehouse(name: 'W13 costed raw');
+    final finished = await store.inventory.createWarehouse(name: 'W13 costed output');
+    await store.inventory.adjustStock(
+      productId: _rawId,
+      warehouseId: raw.id,
+      quantityDelta: 10,
+      reason: 'Known W13 raw stock',
+    );
+    final bom = await _makeBom(store, outputQuantity: 2, componentQuantity: 3);
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 4,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-completion-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-completion-viewer',
+        passwordHash: '',
+        roleId: 'w13-completion-read-only',
+      ),
+      currentRole: 'w13-completion-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.finishManufacturingOrder(
+        orderId: order.id,
+        actualQuantity: 4,
+      ),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final completed = await store.inventory.finishManufacturingOrder(
+      orderId: order.id,
+      actualQuantity: 4,
+    );
+
+    // Four units are twice the recipe's two-unit output. Six raw units at
+    // the independently seeded $7 reference cost total $42; per output this
+    // is $10.50. The starting raw balance is ten, so four remain.
+    expect(completed.status, 'completed');
+    expect(completed.totalMaterialCost, 42);
+    expect(completed.actualUnitCost, 10.5);
+    expect(await store.inventory.totalStockFromSqlite(_rawId), 4);
+    expect(await store.inventory.totalStockFromSqlite(_outputId), 4);
+    final movements = await SqliteMigrationManager.database!.customSelect(
+      'SELECT movement_type, quantity, unit_cost FROM stock_movements '
+      'WHERE movement_group_id = ? AND deleted_at = ? ORDER BY movement_type',
+      variables: <Variable<Object>>[
+        Variable<String>(order.id),
+        const Variable<String>(''),
+      ],
+    ).get();
+    expect(movements, hasLength(2));
+    expect(movements.map((row) => row.data['movement_type']),
+        containsAll(<String>['manufacturing_consume', 'manufacturing_produce']));
+    expect(
+      await _rowCount(
+        'journal_entries',
+        "reference_type = 'manufacturing_order' AND reference_id = ? AND deleted_at = ''",
+        <Variable<Object>>[Variable<String>(order.id)],
+      ),
+      1,
+    );
+
+    await expectLater(
+      store.inventory.reverseManufacturingOrder(
+        orderId: order.id,
+        reason: '  ',
+      ),
+      throwsArgumentError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-reversal-viewer',
+        fullName: 'W13 Viewer',
+        username: 'w13-reversal-viewer',
+        passwordHash: '',
+        roleId: 'w13-reversal-read-only',
+      ),
+      currentRole: 'w13-reversal-read-only',
+      permissions: <String>{},
+      rememberLogin: false,
+    );
+    await expectLater(
+      store.inventory.reverseManufacturingOrder(
+        orderId: order.id,
+        reason: 'Denied reverse',
+      ),
+      throwsStateError,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w13-admin',
+        fullName: 'W13 Admin',
+        username: 'w13-admin',
+        passwordHash: '',
+        roleId: 'Admin',
+      ),
+      currentRole: 'Admin',
+      permissions: Set<String>.from(AppPermission.all),
+      rememberLogin: false,
+    );
+    final concurrentReversals = await Future.wait(
+      <Future<ManufacturingOrder>>[
+        store.inventory.reverseManufacturingOrder(
+          orderId: order.id,
+          reason: 'W13 reversal for independent ledger check',
+        ),
+        store.inventory.reverseManufacturingOrder(
+          orderId: order.id,
+          reason: 'Duplicate concurrent request',
+        ),
+      ],
+    );
+    final replay = await store.inventory.reverseManufacturingOrder(
+      orderId: order.id,
+      reason: 'Duplicate request',
+    );
+    expect(concurrentReversals.map((item) => item.status),
+        everyElement('reversed'));
+    expect(replay.status, 'reversed');
+    expect(await store.inventory.totalStockFromSqlite(_rawId), 10);
+    expect(await store.inventory.totalStockFromSqlite(_outputId), 0);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        'reference_id = ? AND reversal_of_movement_id <> ? AND deleted_at = ?',
+        <Variable<Object>>[
+          Variable<String>(order.id),
+          const Variable<String>(''),
+          const Variable<String>(''),
+        ],
+      ),
+      2,
+    );
+  });
+}
