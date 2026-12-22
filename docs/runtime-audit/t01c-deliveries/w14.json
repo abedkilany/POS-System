@@ -2,7 +2,7 @@
   "workerId": "W14",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "bec1d24d78ebf8dfb361fcfa32377708791375f3",
+  "latestCommit": "2d3f119300063eb093a25cb930e2583988206379",
   "exactAssignedPairs": [
     {
       "functionId": "SET-001",
@@ -723,6 +723,105 @@
       "independentExpectedBehavior": "Concurrent snapshots are reloaded; sale invoice default follows the whole snapshot winner.",
       "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-002-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Missing store name in persisted settings recovers to the built-in Ventio profile name.",
+      "independentExpectedBehavior": "Missing store name in persisted settings recovers to the built-in Ventio profile name.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-003-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Blank branch names are omitted from the recovered branch list while a nonblank branch remains.",
+      "independentExpectedBehavior": "Blank branch names are omitted from the recovered branch list while a nonblank branch remains.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-004-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Omitted legal details recover as empty strings rather than malformed nulls.",
+      "independentExpectedBehavior": "Omitted legal details recover as empty strings rather than malformed nulls.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-005-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Omitted logo metadata recovers safely with empty values.",
+      "independentExpectedBehavior": "Omitted logo metadata recovers safely with empty values.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-007-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "A nonpositive legacy USD/LBP rate recovers to the defined default 89,500.",
+      "independentExpectedBehavior": "A nonpositive legacy USD/LBP rate recovers to the defined default 89,500.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-008-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Empty numbering configuration recovers the standard INV- invoice prefix.",
+      "independentExpectedBehavior": "Empty numbering configuration recovers the standard INV- invoice prefix.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-020-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "A blank-name branch is excluded from persisted settings while valid branch remains.",
+      "independentExpectedBehavior": "A blank-name branch is excluded from persisted settings while valid branch remains.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-022-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "invalid persisted profile values fall back safely",
+      "assertionEvidence": "Unknown base and default currency values fall back to supported USD; price precision is capped at six digits.",
+      "independentExpectedBehavior": "Unknown base and default currency values fall back to supported USD; price precision is capped at six digits.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-022-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "financial default currency selects the pricing override",
+      "assertionEvidence": "After setting the default sale invoice currency to LBP, the active LBP override of 1,800,000 converts to USD 20 at 90,000 LBP/USD; changing the default back to USD selects stored USD 10 base price. Both expected values are independently calculated.",
+      "independentExpectedBehavior": "After setting the default sale invoice currency to LBP, the active LBP override of 1,800,000 converts to USD 20 at 90,000 LBP/USD; changing the default back to USD selects stored USD 10 base price. Both expected values are independently calculated.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -748,19 +847,11 @@
     },
     {
       "functionId": "SET-002",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-002",
       "axis": "retry_idempotency"
     },
     {
       "functionId": "SET-002",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-003",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SET-003",
@@ -776,10 +867,6 @@
     },
     {
       "functionId": "SET-004",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-004",
       "axis": "cross_module"
     },
     {
@@ -789,10 +876,6 @@
     {
       "functionId": "SET-004",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-005",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "SET-005",
@@ -816,10 +899,6 @@
     },
     {
       "functionId": "SET-007",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-007",
       "axis": "retry_idempotency"
     },
     {
@@ -828,10 +907,6 @@
     },
     {
       "functionId": "SET-008",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-008",
       "axis": "cross_module"
     },
     {
@@ -844,10 +919,6 @@
     },
     {
       "functionId": "SET-020",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-020",
       "axis": "cross_module"
     },
     {
@@ -857,14 +928,6 @@
     {
       "functionId": "SET-020",
       "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "SET-022",
-      "axis": "cross_module"
     },
     {
       "functionId": "SET-022",
@@ -880,5 +943,5 @@
   ],
   "status": "PARTIAL_REVIEW_REQUIRED",
   "execution": "NOT_RUN",
-  "latestTestCommit": "bec1d24d78ebf8dfb361fcfa32377708791375f3"
+  "latestTestCommit": "2d3f119300063eb093a25cb930e2583988206379"
 }
