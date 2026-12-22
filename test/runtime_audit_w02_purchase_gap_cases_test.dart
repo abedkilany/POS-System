@@ -1548,6 +1548,51 @@ void main() {
     expect(syncRows, isNotEmpty);
   });
 
+  // AUD-T01C-W02-066.
+  test('concurrent supplier settlements cannot exceed invoice balance',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    Future<bool> settle(String key) async {
+      try {
+        await store.commerce.settlePurchasePayment(
+          purchaseId: purchase.id,
+          amount: 8,
+          paymentMethod: 'Bank transfer',
+          idempotencyKey: key,
+        );
+        return true;
+      } on StateError {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait<bool>(<Future<bool>>[
+      settle('w02-concurrent-payment-a'),
+      settle('w02-concurrent-payment-b'),
+    ]);
+    expect(outcomes.where((accepted) => accepted), hasLength(1));
+    expect(outcomes.where((accepted) => !accepted), hasLength(1));
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(persisted!.paidAmount, 8);
+    expect(persisted.balanceDue, 4);
+    expect(
+      await _rowCount(
+        'payment_vouchers',
+        "voucher_type = 'payment' AND deleted_at = ''",
+        const <Object>[],
+      ),
+      1,
+    );
+  });
+
   // AUD-T01C-W02-044.
   test('purchase invoice print service returns a PDF document', () async {
     final store = await _readyStore();
