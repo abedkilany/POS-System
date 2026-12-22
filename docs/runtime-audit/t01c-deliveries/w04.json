@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "b24df95e192611294c1503e3702596b1a0fb9f0f",
+  "latestCommit": "f297c179ce49316684affd44e946517f86662ea9",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -663,6 +663,17 @@
     },
     {
       "functionId": "CSH-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "An authorization context with no permissions gets StateError before the drawer session is opened.",
+      "independentExpectedBehavior": "Opening a cash drawer requires the cash management permission.",
+      "fixtureSetup": "Fresh SQLite with one cash location; attempt to open with empty permissions, then open with allowed session and query the shift.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
       "axis": "physical_reads_writes",
       "caseId": "AUD-T01C-W04-CSH-001-PHYSICAL_READS_WRITES",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -670,6 +681,50 @@
       "assertionEvidence": "The new shift is found in SQLite and then persisted closed with expected cash, counted cash and difference fields; one reconciliation journal is linked to it.",
       "independentExpectedBehavior": "Opening creates durable shift state; closing persists final count and a linked shortage adjustment.",
       "fixtureSetup": "Fresh in-memory SQLite with cash location linked to acc_cash; open then close and query session and journal tables.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-001-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "A second open attempt for the same location throws StateError; the database still has one open session.",
+      "independentExpectedBehavior": "Repeating open on an already-open drawer must not create another active session.",
+      "fixtureSetup": "Fresh SQLite with one cash location; open once, retry opening same location and count open sessions.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "After invalid negative close, session status is still open and counted_cash remains null.",
+      "independentExpectedBehavior": "A rejected close must not partially change the session state.",
+      "fixtureSetup": "Fresh SQLite with one open drawer; attempt negative count then query persisted session status/count.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "Closing with counted cash -0.01 throws ArgumentError.",
+      "independentExpectedBehavior": "A cash count below zero is invalid and must be rejected.",
+      "fixtureSetup": "Fresh SQLite with a valid open drawer session; request close with counted cash -0.01.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "With valid authorization, a zero deposit throws ArgumentError; a separate denied request also leaves the drawer at 100 and cash_operations empty.",
+      "independentExpectedBehavior": "Invalid deposit amount or denied request should leave all cash state unchanged.",
+      "fixtureSetup": "Fresh SQLite with open drawer; use a permitted service for zero deposit and an empty-permission service for deposit, then query balance and operations.",
       "relatedRiskIds": []
     },
     {
@@ -703,6 +758,17 @@
       "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
       "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
       "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-004-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "An empty-permission context cannot withdraw; balance stays 100 and no cash operation row is written.",
+      "independentExpectedBehavior": "Withdrawal requires cash management permission.",
+      "fixtureSetup": "Fresh SQLite with open drawer; invoke withdrawal with empty permission set and query balance/operations.",
       "relatedRiskIds": []
     },
     {
@@ -762,6 +828,28 @@
     },
     {
       "functionId": "CSH-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-006-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "A permitted $101 expense from a $100 drawer throws StateError; balance remains 100 and no operation row is written.",
+      "independentExpectedBehavior": "An unfunded cash expense should leave cash and operation records unchanged.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; call expense for $101 and query drawer balance and cash_operations.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-006-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "An empty-permission context cannot record an expense; balance stays 100 and no cash operation row is written.",
+      "independentExpectedBehavior": "Direct cash expense requires cash management permission.",
+      "fixtureSetup": "Fresh SQLite with open drawer; invoke expense with empty permission set and query balance/operations.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "CSH-006",
       "axis": "restart",
       "caseId": "AUD-T01C-W04-CSH-006-RESTART",
       "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
@@ -797,14 +885,6 @@
   "remainingPairs": [
     {
       "functionId": "CSH-001",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-001",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "CSH-001",
       "axis": "concurrency"
     },
     {
@@ -814,10 +894,6 @@
     {
       "functionId": "CSH-001",
       "axis": "sync"
-    },
-    {
-      "functionId": "CSH-002",
-      "axis": "invalid_boundary"
     },
     {
       "functionId": "CSH-002",
@@ -833,10 +909,6 @@
     },
     {
       "functionId": "CSH-002",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "CSH-002",
       "axis": "reversal"
     },
     {
@@ -849,15 +921,7 @@
     },
     {
       "functionId": "CSH-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "CSH-003",
       "axis": "sync"
-    },
-    {
-      "functionId": "CSH-004",
-      "axis": "permissions"
     },
     {
       "functionId": "CSH-004",
@@ -873,15 +937,7 @@
     },
     {
       "functionId": "CSH-006",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "CSH-006",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "CSH-006",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "CSH-006",
