@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "22c6a171d6fab4ea3f3bc2b277304261677e963a",
+  "latestCommit": "24abf2691398d5391567f23e9c47e1e786ed4466",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -713,6 +713,72 @@
       "independentExpectedBehavior": "A created purchase return is represented in the durable synchronization event log.",
       "fixtureSetup": "Fresh SQLite-backed AppStore; receive five source units, authorize return workflow, return two linked units, query event by return ID.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-026",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft creation persists distinct unreceived purchases",
+      "assertionEvidence": "Two concurrent draft calls produce two unique IDs/numbers, two durable draft rows and zero stock.",
+      "independentExpectedBehavior": "Independent draft requests create distinct unreceived documents without changing physical inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-027",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A view-only role is denied editPurchaseReturn on a valid persisted return.",
+      "independentExpectedBehavior": "A user without return edit permissions cannot edit a purchase return.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-028",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cancel rejects an unknown purchase without writing financial rows",
+      "assertionEvidence": "Cancelling a missing ID throws ArgumentError and writes no purchase, journal or stock rows.",
+      "independentExpectedBehavior": "A nonexistent purchase cannot be cancelled and creates no durable accounting or inventory effect.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-029",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "Replaying the identical draft edit with its old version is rejected; row count and newer values remain unchanged.",
+      "independentExpectedBehavior": "Retry of an already applied versioned update cannot duplicate the update.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-030",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "An empty replacement return line list raises ArgumentError and the stored three-unit return and stock remain unchanged.",
+      "independentExpectedBehavior": "A return cannot be edited to contain no lines; rejection preserves the prior return and inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-031",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "SQLite sync_events contains a purchase/cancel operation for the cancelled source purchase.",
+      "independentExpectedBehavior": "Cancellation persists its business change to the synchronization event log.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -722,15 +788,7 @@
     },
     {
       "functionId": "PUR-001",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "PUR-001",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-002",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "PUR-002",
@@ -762,10 +820,6 @@
     },
     {
       "functionId": "PUR-006",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-006",
       "axis": "calculation"
     },
     {
@@ -777,20 +831,8 @@
       "axis": "restart"
     },
     {
-      "functionId": "PUR-006",
-      "axis": "sync"
-    },
-    {
       "functionId": "PUR-007",
       "axis": "restart"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "PUR-008",
-      "axis": "permissions"
     },
     {
       "functionId": "PUR-008",
