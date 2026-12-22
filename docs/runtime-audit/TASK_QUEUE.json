@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "branch": "audit/test-registry-v1",
   "targetBaseline": "02b8cef554d2caf26b485b6813e366963d97ee49",
-  "latestObservedRemoteHead": "0a8adff935bdc07a57df73bd4d5dc8baa9a9b095",
+  "latestObservedRemoteHead": "0662fb29becfe6b3e2527d595c46de52756e6b53",
   "currentPhase": "T01c-in-progress",
   "items": [
     {
@@ -504,6 +504,19 @@
       "reusedBehavioralScenarios": 2,
       "coverageRowsPlanned": 3,
       "remainingGapRowsAfterBatch": 2433,
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "T01C-RPT-CASH-BANK-CALCULATION",
+      "phase": "T01c",
+      "group": "RPT",
+      "status": "PLANNED_NOT_RUN",
+      "newTests": 0,
+      "improvedTests": 0,
+      "newScenarios": 0,
+      "reusedBehavioralScenarios": 1,
+      "coverageRowsPlanned": 1,
+      "remainingGapRowsAfterBatch": 2432,
       "execution": "NOT_RUN"
     }
   ],

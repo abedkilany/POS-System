@@ -34807,7 +34807,7 @@
           "RPT-010"
         ],
         "riskIds": [],
-        "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered.",
+        "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered. Exact independent expectations are $30 inflow, $8 outflow, and $22 closing cash from seeded posted journal lines.",
         "execution": "NOT_RUN",
         "review": "AUTHORED_T01C_SCENARIO_PRESERVED"
       },
@@ -74237,11 +74237,15 @@
         "functionId": "RPT-010",
         "axis": "calculation",
         "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
+        "caseIds": [
+          "AUD-RPT-CASH-BANK"
+        ],
+        "behavioralOrAuthoredCaseIds": [
+          "AUD-RPT-CASH-BANK"
+        ],
         "sourceContractCaseIds": [],
         "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
+        "coverageStatus": "PLANNED_NOT_RUN"
       },
       {
         "functionId": "RPT-010",
@@ -93677,7 +93681,7 @@
   },
   "t01cGapList": {
     "readyForExecution": true,
-    "gapCount": 2433,
+    "gapCount": 2432,
     "definition": "Each REQUIRED applicability slot with no linked behavioral legacy assertion or preserved authored AUD scenario. Source contracts and supporting-only cases do not count as behavioral coverage. All referenced cases remain NOT_RUN.",
     "gaps": [
       {
@@ -107831,16 +107835,6 @@
         "coverageStatus": "NO_CASE_LINK"
       },
       {
-        "functionId": "RPT-010",
-        "axis": "calculation",
-        "applicability": "REQUIRED",
-        "caseIds": [],
-        "behavioralOrAuthoredCaseIds": [],
-        "sourceContractCaseIds": [],
-        "supportingCaseIds": [],
-        "coverageStatus": "NO_CASE_LINK"
-      },
-      {
         "functionId": "RPT-011",
         "axis": "invalid_boundary",
         "applicability": "REQUIRED",
@@ -115421,8 +115415,8 @@
         "coverageStatus": "NO_CASE_LINK"
       }
     ],
-    "coverageRows": 2433,
-    "behavioralOrAuthoredPlannedRows": 995,
+    "coverageRows": 2432,
+    "behavioralOrAuthoredPlannedRows": 996,
     "sourceContractOnlyAuthoredCases": 148,
     "sourceContractOnlyRowsMoved": 392
   }

@@ -12105,7 +12105,7 @@
         "RPT-010"
       ],
       "riskIds": [],
-      "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered.",
+      "scope": "SQLite report test verifies cash-account inflow, outflow and net from posted journal lines with independent offset accounts. UI filters, date range and printing remain uncovered. Exact independent expectations are $30 inflow, $8 outflow, and $22 closing cash from seeded posted journal lines.",
       "sourceCommit": "02b8cef554d2caf26b485b6813e366963d97ee49",
       "review": "PENDING",
       "execution": "NOT_RUN"

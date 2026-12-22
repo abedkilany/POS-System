@@ -3,8 +3,8 @@
   "checkpoint": "T01C-IN-PROGRESS",
   "updatedAt": "2026-12-22",
   "branch": "audit/test-registry-v1",
-  "latestObservedRemoteHead": "27310a4832116282ec66c2fc48f1c1905416d6e3",
-  "workCommit": "27310a4832116282ec66c2fc48f1c1905416d6e3",
+  "latestObservedRemoteHead": "0662fb29becfe6b3e2527d595c46de52756e6b53",
+  "workCommit": "0662fb29becfe6b3e2527d595c46de52756e6b53",
   "phase": "T01c-in-progress",
   "nextTask": "Continue behavioral test implementation by functional batch; next batch: inventory count/transfer/waste workflows and mapped REQUIRED rows. All authored cases remain NOT_RUN.",
   "completedBatches": [
@@ -31,7 +31,8 @@
     "T01C-INV-WASTE-NEGATIVE-PERMISSION",
     "T01C-INV-WASTE-REVERSAL",
     "T01C-INV-ADJUSTMENT-EDIT",
-    "T01C-RPT-CASHFLOW-AND-DRAWER-READS"
+    "T01C-RPT-CASHFLOW-AND-DRAWER-READS",
+    "T01C-RPT-CASH-BANK-CALCULATION"
   ],
   "baseline": {
     "functions": 383,
@@ -62,17 +63,17 @@
       "NOT_RUN": 974
     }
   },
-  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=378 source_contract_only=148 risk_ids=67 t01c_gaps=2433 execution=NOT_RUN",
+  "staticValidation": "T01_CLOSURE_STATIC_OK functions=383 applicability=4596 pending=0 unknown_open=0 legacy_reviewed=600 unclassified=0 authored=378 source_contract_only=148 risk_ids=67 t01c_gaps=2432 execution=NOT_RUN",
   "changedApplicationOrTests": true,
   "testsOrBuildsRun": false,
   "currentBatch": {
-    "id": "T01C-RPT-CASHFLOW-AND-DRAWER-READS",
+    "id": "T01C-RPT-CASH-BANK-CALCULATION",
     "newTests": 0,
     "improvedTests": 0,
     "newScenarios": 0,
-    "reusedBehavioralScenarios": 2,
-    "coveragePlannedRows": 1001,
-    "t01cGapRows": 2433,
+    "reusedBehavioralScenarios": 1,
+    "coveragePlannedRows": 1002,
+    "t01cGapRows": 2432,
     "partialUnknowns": 298,
     "execution": "NOT_RUN"
   },
@@ -105,8 +106,8 @@
       "execution": "NOT_RUN",
       "sourceContractOnly": 148
     },
-    "coverageGaps": 2433,
-    "behavioralOrAuthoredPlannedRows": 1001,
+    "coverageGaps": 2432,
+    "behavioralOrAuthoredPlannedRows": 1002,
     "functionApplicabilitySummary": {
       "REQUIRED": 383,
       "ADJUDICATED": 383

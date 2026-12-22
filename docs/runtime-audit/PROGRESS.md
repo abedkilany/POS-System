@@ -403,3 +403,8 @@ Updated TASK_QUEUE.json to remove stale owner-blocked and pre-correction counts.
 - Reused `AUD-CASHFLOW-RECONCILIATION` for RPT-004 calculation and invalid-boundary rows. The existing case independently asserts cash-flow classifications and totals and includes journal entries before, inside, and after the selected period.
 - Reused `AUD-RPT-DRAWER-VARIANCE` for RPT-011 physical reads/writes; it opens/closes the isolated SQLite drawer and checks the persisted shortage and counted values.
 - No tests or scenarios were added. Planned behavioral rows are now 1,001; actionable REQUIRED gaps are 2,433. All cases remain `NOT_RUN`.
+
+## 2026-12-22 — Cash/bank movement report calculation link
+
+- Reused `AUD-RPT-CASH-BANK` for RPT-010 calculation. Its SQLite journal fixture independently expects $30 inflow, $8 outflow, and $22 closing cash.
+- Planned behavioral rows are now 1,002; actionable REQUIRED gaps are 2,432. No test was added or run.
