@@ -3,7 +3,7 @@
   "workerId": "W11",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "6e8538e39ac5a8249ac4e5e97d8f67433a9aa9c8",
+  "latestCommit": "86d4c8516037d8e8bb1789d0770996f761d21d79",
   "exactAssignedPairs": [
     {
       "functionId": "INV-001",
@@ -922,6 +922,127 @@
       "independentExpectedBehavior": "Repaired source-backed costs survive restart.",
       "fixtureSetup": "Repair corrupted purchase-backed batch then reopen SQLite.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W11-INV-007-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "A missing waste movement ID throws ArgumentError and leaves stock at 5 before any reversal.",
+      "independentExpectedBehavior": "Reversing a non-existent waste movement is rejected without changing inventory.",
+      "fixtureSetup": "Create seven units and two-unit waste; call reverse with unknown ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-007-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "A session with no permissions receives StateError and stock remains 5.",
+      "independentExpectedBehavior": "Waste reversal requires inventory waste permission.",
+      "fixtureSetup": "Create a persisted waste movement, switch to empty permissions, attempt reversal.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "Two concurrent reversal attempts yield exactly one successful reversal and one persisted reversal row.",
+      "independentExpectedBehavior": "Concurrent reversals of one waste group must not duplicate restored stock or reversal records.",
+      "fixtureSetup": "Manager launches two overlapping reverseWasteLossGroup calls against the same movement.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-007-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "Exactly one sync event has entity_type stock_movement and operation reverse_waste.",
+      "independentExpectedBehavior": "Committed waste reversal is emitted once into the persisted sync event stream.",
+      "fixtureSetup": "After concurrent reversal, query event rows for reverse_waste.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W11-INV-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Unknown expiry movement ID throws ArgumentError and stock remains 3 before valid reversal.",
+      "independentExpectedBehavior": "A missing expiry adjustment cannot be reversed and has no inventory effect.",
+      "fixtureSetup": "After a two-unit batch decrease, attempt reverse with unknown ID.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W11-INV-010-PERMISSIONS",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Unprivileged reversal throws StateError and stock remains 3.",
+      "independentExpectedBehavior": "A session without correction permission cannot reverse expiry batch stock.",
+      "fixtureSetup": "Switch to empty permissions and attempt reversal of the persisted adjustment.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-INV-010-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Two overlapping reversal attempts yield exactly one success, one reversal row, and final stock 5.",
+      "independentExpectedBehavior": "Only one reversal may win for a batch adjustment under concurrent replay.",
+      "fixtureSetup": "Manager launches two concurrent reversals of the same two-unit expiry adjustment.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W11-INV-010-SYNC",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "assertionEvidence": "Exactly one sync event has entity_type stock_movement and operation reverse_expiry_batch.",
+      "independentExpectedBehavior": "Committed expiry reversal is represented once in local sync history.",
+      "fixtureSetup": "Query sync events for the successfully reversed adjustment.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-033",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W11-INV-033-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-INV006-007-REVERSAL: waste reversal restores stock once",
+      "assertionEvidence": "The movement object surfaced in stock history contains disposal reason, category and warehouse; test reads the persisted record before reversal.",
+      "independentExpectedBehavior": "Waste history/detail read returns its recorded reason, category and warehouse from actual store.",
+      "fixtureSetup": "Create waste movement against a named warehouse and inspect loaded stock history item.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W11-AUX-015-CONCURRENCY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "assertionEvidence": "Two concurrent repair runs together report one repaired batch and one posted revaluation; second sees source-correct values.",
+      "independentExpectedBehavior": "Concurrent repairs must not double-revalue a single purchase-backed cost correction.",
+      "fixtureSetup": "Corrupt one five-unit purchase batch and launch two ProductCostRepairService.repair calls.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "AUX-015",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W11-AUX-015-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "testDeclaration": "AUD-T01C-W11-AUX015-ATOMICITY: failed repair preserves source values",
+      "assertionEvidence": "Injected abort on batch cost update leaves batch cost 9 and product_cost average 4 after repair throws.",
+      "independentExpectedBehavior": "If authoritative batch repair fails, related product and financial changes must roll back.",
+      "fixtureSetup": "Corrupt one purchase batch and install a SQLite trigger that aborts its repair UPDATE.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -962,22 +1083,6 @@
       "axis": "sync"
     },
     {
-      "functionId": "INV-007",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-007",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-007",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-007",
-      "axis": "sync"
-    },
-    {
       "functionId": "INV-008",
       "axis": "retry_idempotency"
     },
@@ -994,28 +1099,8 @@
       "axis": "retry_idempotency"
     },
     {
-      "functionId": "INV-010",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-010",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-010",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-010",
-      "axis": "sync"
-    },
-    {
       "functionId": "INV-033",
       "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-033",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "INV-034",
@@ -1032,14 +1117,6 @@
     {
       "functionId": "AUX-015",
       "axis": "permissions"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "AUX-015",
-      "axis": "failure_atomicity"
     },
     {
       "functionId": "AUX-015",
