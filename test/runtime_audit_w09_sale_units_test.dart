@@ -6,6 +6,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/products/products_page.dart';
+import 'package:ventio/features/sales/domain/sale_cart.dart';
 import 'package:ventio/models/catalog_item.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -100,6 +101,10 @@ void main() {
       expect(saleUnit.name, 'Case of six');
       expect(saleUnit.conversionToBase, 6);
       expect(saleUnit.originalPrice, 48);
+      final cart = SaleCart()..add(product, saleUnit);
+      cart.changeQuantity(0, 2);
+      expect(cart.items.single.baseQuantity, 12);
+      expect(cart.subtotal, 96);
       expect(
         store.catalog.defaultProductPriceFor(product.id, unitId: saleUnit.id)!
             .baseAmount,
