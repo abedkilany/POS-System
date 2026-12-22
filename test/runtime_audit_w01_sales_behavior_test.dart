@@ -2039,3 +2039,42 @@ void main() {
     expect(await LocalDatabaseService.getString('sale_held_carts_v1'), '[]');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AUD-T01C-W01-0049 racing held-cart deletions preserve both removals',
+      (tester) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await _openSalesFixture();
+    await tester.pumpWidget(_salesHost(store));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    for (final name in <String>['W01 race one', 'W01 race two']) {
+      await tester.tap(find.text('Coffee').first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(TextButton, tr.text('hold')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, name);
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.textContaining('Restore (2)'));
+    await tester.pumpAndSettle();
+    final deleteActions = tester
+        .widgetList<IconButton>(find.byTooltip(tr.text('delete')))
+        .map((button) => button.onPressed!)
+        .toList();
+    expect(deleteActions, hasLength(2));
+    deleteActions[0]();
+    deleteActions[1]();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(tr.text('close')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await LocalDatabaseService.flushPendingWrites();
+    expect(find.text('W01 race one'), findsNothing);
+    expect(find.text('W01 race two'), findsNothing);
+    expect(find.textContaining('Restore (2)'), findsNothing);
+    expect(await LocalDatabaseService.getString('sale_held_carts_v1'), '[]');
+    expect(tester.takeException(), isNull);
+  });
