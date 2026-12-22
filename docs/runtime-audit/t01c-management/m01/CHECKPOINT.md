@@ -165,3 +165,6 @@
 - Structural total across W01–W08 is now 605/863 before semantic acceptance.
 - W04 completed a final partial handoff on its branch at `6f2ccb8083a785034a64110f2c8625eaf325bad2`: 97/125, 28 remaining, exact partition, no duplicates, `NOT_RUN`; local/remote test bytes match and `git diff --check` was clean. It is not accepted complete.
 - With W04's worker slot released, W06 has now launched on its existing branch/worktree with GPT-6 Luna High to continue the remaining 91 assigned pairs; its current manager-authored baseline is 18/109. W06 will cover customer payments/statements and expense catalog behavior without executing tests.
+- W07 advanced to 73/91 (18 remaining), adding report empty-state boundaries and chart-of-accounts invalid-code/used-account protection; test `4c243b97c189971d5f724a84ac9404a377d3f017`, delivery `f115fa5`, `NOT_RUN`.
+- W08 advanced to 29/131 (102 remaining), adding supplier create/delete restart and same-ID delete/restore contracts; test `549c0b22ed23b618a062ebe708f90029671172af`, delivery `a1844130acc9d026a68e35cbb8470371bc40d609`, `NOT_RUN`.
+- Latest W06/W07/W08 static checks show exact partitions, unique IDs and no missing declaration strings. Structural total: 615/863 before semantic acceptance.
