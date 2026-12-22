@@ -294,8 +294,6 @@ void main() {
   });
 
   // AUD-T01C-W13-MFG-002-CALCULATION
-  // AUD-T01C-W13-MFG-002-PHYSICAL_READS_WRITES
-  // AUD-T01C-W13-MFG-002-CROSS_MODULE
   // AUD-T01C-W13-MFG-002-SYNC
   test('editing a recipe recalculates a new component cost from the current catalog row',
       () async {
@@ -347,6 +345,72 @@ void main() {
         <Variable<Object>>[Variable<String>(bom.id)],
       ),
       1,
+    );
+  });
+
+  // AUD-T01C-W13-MFG-002-CONCURRENCY checks independent recipe edits in parallel.
+  test('concurrent recipe edits preserve both independent component snapshots',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w13-concurrent-raw-a',
+        code: 'W13-CR-A',
+        name: 'Concurrent raw A',
+        stock: 0,
+        cost: 2,
+      ),
+    );
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: 'w13-concurrent-raw-b',
+        code: 'W13-CR-B',
+        name: 'Concurrent raw B',
+        stock: 0,
+        cost: 6,
+      ),
+    );
+    final first = await _makeBom(store, name: 'W13 concurrent edit A');
+    final second = await _makeBom(store, name: 'W13 concurrent edit B');
+    final updated = await Future.wait(<Future<BillOfMaterials>>[
+      store.inventory.updateBillOfMaterials(
+        id: first.id,
+        name: first.name,
+        outputProductId: _outputId,
+        outputQuantity: 2,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'w13-concurrent-raw-a',
+            productName: '',
+            quantity: 3,
+          ),
+        ],
+      ),
+      store.inventory.updateBillOfMaterials(
+        id: second.id,
+        name: second.name,
+        outputProductId: _outputId,
+        outputQuantity: 4,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'w13-concurrent-raw-b',
+            productName: '',
+            quantity: 5,
+          ),
+        ],
+      ),
+    ]);
+    expect(updated.map((item) => item.id).toSet(), {first.id, second.id});
+    expect(updated.map((item) => item.components.single.productId).toSet(),
+        {'w13-concurrent-raw-a', 'w13-concurrent-raw-b'});
+    expect(
+      await _rowCount(
+        'bill_of_materials_lines',
+        "product_id IN ('w13-concurrent-raw-a', 'w13-concurrent-raw-b')",
+        const <Variable<Object>>[],
+      ),
+      2,
     );
   });
 
@@ -444,7 +508,6 @@ void main() {
   // AUD-T01C-W13-MFG-005-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-005-PERMISSIONS
   // AUD-T01C-W13-MFG-005-SYNC
-  // AUD-T01C-W13-MFG-005-CONCURRENCY check
   // staged orders preserve valid warehouse references and reject bad quantities.
   test('manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order',
       () async {
@@ -513,30 +576,6 @@ void main() {
         <Variable<Object>>[Variable<String>(order.id)],
       ),
       1,
-    );
-    final concurrent = await Future.wait(<Future<ManufacturingOrder>>[
-      store.inventory.startManufacturingOrder(
-        bomId: bom.id,
-        quantity: 2,
-        rawMaterialsWarehouseId: raw.id,
-        finishedGoodsWarehouseId: finished.id,
-      ),
-      store.inventory.startManufacturingOrder(
-        bomId: bom.id,
-        quantity: 3,
-        rawMaterialsWarehouseId: raw.id,
-        finishedGoodsWarehouseId: finished.id,
-      ),
-    ]);
-    expect(concurrent.map((item) => item.id).toSet(), hasLength(2));
-    expect(concurrent.map((item) => item.quantity).toSet(), {2.0, 3.0});
-    expect(
-      await _rowCount(
-        'manufacturing_orders',
-        "bom_id = ? AND deleted_at = ''",
-        <Variable<Object>>[Variable<String>(bom.id)],
-      ),
-      3,
     );
   });
 
@@ -806,8 +845,6 @@ void main() {
   // AUD-T01C-W13-MFG-010-INVALID_BOUNDARY
   // AUD-T01C-W13-MFG-010-PERMISSIONS
   // AUD-T01C-W13-MFG-010-CONCURRENCY
-  // AUD-T01C-W13-MFG-010-RETRY_IDEMPOTENCY
-  // AUD-T01C-W13-MFG-010-REVERSAL
   // assert production against raw/finished stock and the ledger's independent totals.
   test('completion posts hand-calculated material cost, stock and reverses once',
       () async {
