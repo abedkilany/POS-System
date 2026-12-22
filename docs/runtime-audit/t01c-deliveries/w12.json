@@ -3,7 +3,7 @@
   "workerId": "W12",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7619724",
+  "latestCommit": "037ece6",
   "exactAssignedPairs": [
     {
       "functionId": "INV-012",
@@ -1317,6 +1317,138 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "INV-025",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV025-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that concurrent report builds return valid PDF documents and do not mutate stock.",
+      "independentExpectedBehavior": "For the fixed print fixture, concurrent report builds return valid PDF documents and do not mutate stock.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV025-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that the inventory PDF builder returns a valid PDF header for a report with no rows.",
+      "independentExpectedBehavior": "For the fixed print fixture, the inventory PDF builder returns a valid PDF header for a report with no rows.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV025-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that the warehouse print action is absent when only general inventory-view permission is granted.",
+      "independentExpectedBehavior": "For the fixed print fixture, the warehouse print action is absent when only general inventory-view permission is granted.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV025-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that repeated PDF generation does not add stock movements.",
+      "independentExpectedBehavior": "For the fixed print fixture, repeated PDF generation does not add stock movements.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV026-CALCULATION",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that the independently folded base quantity for the order is three units.",
+      "independentExpectedBehavior": "For the fixed print fixture, the independently folded base quantity for the order is three units.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV026-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that concurrent PDF generation returns valid documents without extra rows.",
+      "independentExpectedBehavior": "For the fixed print fixture, concurrent PDF generation returns valid documents without extra rows.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV026-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that printing leaves the transfer document and its source/destination stock effects intact.",
+      "independentExpectedBehavior": "For the fixed print fixture, printing leaves the transfer document and its source/destination stock effects intact.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV026-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that an empty transfer document still produces a valid printable PDF.",
+      "independentExpectedBehavior": "For the fixed print fixture, an empty transfer document still produces a valid printable PDF.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV026-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that the transfer-print flow is only reachable through the warehouse-management-gated transfer page.",
+      "independentExpectedBehavior": "For the fixed print fixture, the transfer-print flow is only reachable through the warehouse-management-gated transfer page.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV026-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that PDF generation leaves persisted order and movement row counts unchanged.",
+      "independentExpectedBehavior": "For the fixed print fixture, PDF generation leaves persisted order and movement row counts unchanged.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV026-RESTART",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that a PDF can be generated from the transfer order reloaded after AppStore restart.",
+      "independentExpectedBehavior": "For the fixed print fixture, a PDF can be generated from the transfer order reloaded after AppStore restart.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV026-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that repeated PDF generation leaves the original order count unchanged.",
+      "independentExpectedBehavior": "For the fixed print fixture, repeated PDF generation leaves the original order count unchanged.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "INV-028",
       "axis": "calculation",
       "caseId": "AUD-T01C-W12-INV028-CALCULATION",
@@ -1560,54 +1692,6 @@
     {
       "functionId": "AUX-072",
       "axis": "reversal"
-    },
-    {
-      "functionId": "INV-025",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-025",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-025",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-025",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "restart"
-    },
-    {
-      "functionId": "INV-026",
-      "axis": "retry_idempotency"
     },
     {
       "functionId": "INV-027",
