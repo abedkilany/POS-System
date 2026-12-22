@@ -457,6 +457,7 @@ void main() {
   });
 
   // T01c claim cases: AUD-T01C-W09-013-PRD003-retry-idempotency (PRD-003.retry_idempotency)
+  // T01c claim cases: AUD-T01C-W09-013-PRD003-retry-idempotency (PRD-003.retry_idempotency), AUD-T01C-W09-013-PRD003-concurrency (PRD-003.concurrency)
   test('AUD-T01C-W09-013 repeated product deletion remains a single tombstone',
       () async {
     final product = support.phase5Product(
@@ -465,8 +466,10 @@ void main() {
       stock: 0,
     );
     await store.catalog.addOrUpdateProduct(product);
-    await store.catalog.deleteProduct(product.id);
-    await store.catalog.deleteProduct(product.id);
+    await Future.wait(<Future<void>>[
+      store.catalog.deleteProduct(product.id),
+      store.catalog.deleteProduct(product.id),
+    ]);
 
     final row = await SqliteMigrationManager.database!.customSelect(
       "SELECT COUNT(*) AS n, deleted_at FROM products WHERE id = 'w09-repeat-delete'",
@@ -625,6 +628,90 @@ void main() {
     } finally {
       restarted.dispose();
     }
+  });
+
+  // T01c claim cases: AUD-T01C-W09-021-PRD005-concurrency (PRD-005.concurrency), AUD-T01C-W09-021-PRD008-concurrency (PRD-008.concurrency), AUD-T01C-W09-021-PRD011-concurrency (PRD-011.concurrency)
+  test('AUD-T01C-W09-021 concurrent catalog renames retain distinct values',
+      () async {
+    final categoryA =
+        CatalogItem(id: 'w09-race-edit-category-a', nameEn: 'Category A', nameAr: '');
+    final categoryB =
+        CatalogItem(id: 'w09-race-edit-category-b', nameEn: 'Category B', nameAr: '');
+    final brandA =
+        CatalogItem(id: 'w09-race-edit-brand-a', nameEn: 'Brand A', nameAr: '');
+    final brandB =
+        CatalogItem(id: 'w09-race-edit-brand-b', nameEn: 'Brand B', nameAr: '');
+    final unitA =
+        CatalogItem(id: 'w09-race-edit-unit-a', nameEn: 'Unit A', nameAr: '');
+    final unitB =
+        CatalogItem(id: 'w09-race-edit-unit-b', nameEn: 'Unit B', nameAr: '');
+    await store.catalog.addOrUpdateCategory(categoryA);
+    await store.catalog.addOrUpdateCategory(categoryB);
+    await store.catalog.addOrUpdateBrand(brandA);
+    await store.catalog.addOrUpdateBrand(brandB);
+    await store.catalog.addOrUpdateUnit(unitA);
+    await store.catalog.addOrUpdateUnit(unitB);
+
+    await Future.wait(<Future<void>>[
+      store.catalog.addOrUpdateCategory(categoryA.copyWith(nameEn: 'Category A updated')),
+      store.catalog.addOrUpdateCategory(categoryB.copyWith(nameEn: 'Category B updated')),
+      store.catalog.addOrUpdateBrand(brandA.copyWith(nameEn: 'Brand A updated')),
+      store.catalog.addOrUpdateBrand(brandB.copyWith(nameEn: 'Brand B updated')),
+      store.catalog.addOrUpdateUnit(unitA.copyWith(nameEn: 'Unit A updated')),
+      store.catalog.addOrUpdateUnit(unitB.copyWith(nameEn: 'Unit B updated')),
+    ]);
+
+    for (final pair in <(List<CatalogItem>, String, String)>[
+      (store.catalog.categories, categoryA.id, 'Category A updated'),
+      (store.catalog.categories, categoryB.id, 'Category B updated'),
+      (store.catalog.brands, brandA.id, 'Brand A updated'),
+      (store.catalog.brands, brandB.id, 'Brand B updated'),
+      (store.catalog.units, unitA.id, 'Unit A updated'),
+      (store.catalog.units, unitB.id, 'Unit B updated'),
+    ]) {
+      expect(pair.$1.singleWhere((item) => item.id == pair.$2).nameEn, pair.$3);
+    }
+  });
+
+  // T01c claim cases: AUD-T01C-W09-022-PRD006-concurrency (PRD-006.concurrency), AUD-T01C-W09-022-PRD012-concurrency (PRD-012.concurrency)
+  test('AUD-T01C-W09-022 concurrent catalog deletions leave a live item',
+      () async {
+    final categories = <CatalogItem>[
+      CatalogItem(id: 'w09-delete-cat-a', nameEn: 'Delete category A', nameAr: ''),
+      CatalogItem(id: 'w09-delete-cat-b', nameEn: 'Delete category B', nameAr: ''),
+      CatalogItem(id: 'w09-delete-cat-keep', nameEn: 'Keep category', nameAr: ''),
+    ];
+    final units = <CatalogItem>[
+      CatalogItem(id: 'w09-delete-unit-a', nameEn: 'Delete unit A', nameAr: ''),
+      CatalogItem(id: 'w09-delete-unit-b', nameEn: 'Delete unit B', nameAr: ''),
+      CatalogItem(id: 'w09-delete-unit-keep', nameEn: 'Keep unit', nameAr: ''),
+    ];
+    for (final item in categories) {
+      await store.catalog.addOrUpdateCategory(item);
+    }
+    for (final item in units) {
+      await store.catalog.addOrUpdateUnit(item);
+    }
+
+    await Future.wait(<Future<void>>[
+      store.catalog.replaceAndDeleteCatalogItem(type: 'category', item: categories[0]),
+      store.catalog.replaceAndDeleteCatalogItem(type: 'category', item: categories[1]),
+      store.catalog.replaceAndDeleteCatalogItem(type: 'unit', item: units[0]),
+      store.catalog.replaceAndDeleteCatalogItem(type: 'unit', item: units[1]),
+    ]);
+
+    expect(store.catalog.categories.singleWhere((item) => item.id == categories[0].id).isDeleted,
+        isTrue);
+    expect(store.catalog.categories.singleWhere((item) => item.id == categories[1].id).isDeleted,
+        isTrue);
+    expect(store.catalog.categories.singleWhere((item) => item.id == categories[2].id).isDeleted,
+        isFalse);
+    expect(store.catalog.units.singleWhere((item) => item.id == units[0].id).isDeleted,
+        isTrue);
+    expect(store.catalog.units.singleWhere((item) => item.id == units[1].id).isDeleted,
+        isTrue);
+    expect(store.catalog.units.singleWhere((item) => item.id == units[2].id).isDeleted,
+        isFalse);
   });
 
   // T01c claim cases: AUD-T01C-W09-008-PRD005-physical-reads-writes (PRD-005.physical_reads_writes), AUD-T01C-W09-008-PRD005-sync (PRD-005.sync), AUD-T01C-W09-008-PRD008-physical-reads-writes (PRD-008.physical_reads_writes), AUD-T01C-W09-008-PRD008-sync (PRD-008.sync), AUD-T01C-W09-008-PRD011-physical-reads-writes (PRD-011.physical_reads_writes), AUD-T01C-W09-008-PRD011-sync (PRD-011.sync)
