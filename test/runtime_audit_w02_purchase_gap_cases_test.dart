@@ -351,11 +351,20 @@ void main() {
   });
 
   // AUD-T01C-W02-003, AUD-T01C-W02-014, AUD-T01C-W02-017,
-  // AUD-T01C-W02-018, AUD-T01C-W02-021, and AUD-T01C-W02-027.
+  // AUD-T01C-W02-018, AUD-T01C-W02-021, AUD-T01C-W02-027,
+  // and AUD-T01C-W02-045.
   test('purchase management permission is enforced before draft persistence',
       () async {
     final store = await _readyStore();
     final received = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    final receivedForFullReturn = await store.commerce.createPurchase(
       supplierId: _supplierId,
       supplierName: 'W02 supplier',
       items: _twoUnits,
@@ -441,6 +450,10 @@ void main() {
       throwsStateError,
     );
     await expectLater(
+      store.commerce.returnPurchase(receivedForFullReturn.id),
+      throwsStateError,
+    );
+    await expectLater(
       store.commerce.createPurchaseReturn(
         sourcePurchaseId: received.id,
         items: <PurchaseItem>[
@@ -503,8 +516,8 @@ void main() {
       throwsStateError,
     );
     expect(await settlementEvidence(), financeBeforeDeniedSettlement);
-    expect(await _rowCount('purchases', '1 = 1', const []), 3);
-    expect(await store.inventory.totalStockFromSqlite(_productId), 1);
+    expect(await _rowCount('purchases', '1 = 1', const []), 4);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 3);
   });
 
   // AUD-T01C-W02-006.
@@ -812,6 +825,76 @@ void main() {
         contains('cancel'));
   });
 
+  // AUD-T01C-W02-046 through AUD-T01C-W02-048.
+  test('full purchase return reverses payable, stock, and replay once',
+      () async {
+    final store = await _readyStore();
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.returnPurchase(
+      purchase.id,
+      reason: 'W02 full return replay fixture',
+    );
+
+    final returned = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(returned!.status, 'Returned');
+    expect(returned.reversalApplied, isTrue);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    final supplierRows = await SqliteMigrationManager.database!.customSelect(
+      "SELECT debit, credit FROM account_transactions WHERE account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(_supplierId),
+        Variable<String>(purchase.id),
+      ],
+    ).get();
+    expect(supplierRows, hasLength(1));
+    expect(supplierRows.single.read<double>('debit'), 12);
+    expect(supplierRows.single.read<double>('credit'), 0);
+
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.returnPurchase(
+      purchase.id,
+      reason: 'retry of same full return',
+    );
+    final afterReplay = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(afterReplay!.status, 'Returned');
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await _rowCount(
+        'account_transactions',
+        "account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
+        <Object>[_supplierId, purchase.id],
+      ),
+      1,
+    );
+    final events = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).get();
+    expect(events, hasLength(1));
+    expect(events.map((event) => event.read<String>('operation')),
+        contains('return'));
+  });
+
   // AUD-T01C-W02-025.
   test('partial purchase return reduces available units and preserves source',
       () async {
@@ -869,7 +952,7 @@ void main() {
   });
 
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
-  // AUD-T01C-W02-023, and AUD-T01C-W02-030.
+  // AUD-T01C-W02-023, AUD-T01C-W02-030, and AUD-T01C-W02-049.
   test('editing a posted purchase return reposts its changed quantity',
       () async {
     final store = await _readyStore();
@@ -962,6 +1045,36 @@ void main() {
     final returnAfterRejectedEdit =
         await store.commerce.reloadPurchaseFromSqlite(edited.id);
     expect(returnAfterRejectedEdit!.items.single.quantity, 3);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await expectLater(
+      store.commerce.editPurchaseReturn(
+        purchaseId: edited.id,
+        expectedVersion: initialReturn.version,
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: <PurchaseItem>[
+          PurchaseItem(
+            lineId: initialReturn.items.single.lineId,
+            sourceLineId: sourceLine.lineId,
+            productId: _productId,
+            productName: sourceLine.productName,
+            quantity: 3,
+            unitCost: sourceLine.unitCost,
+          ),
+        ],
+      ),
+      throwsStateError,
+    );
+    final returnAfterReplay =
+        await store.commerce.reloadPurchaseFromSqlite(edited.id);
+    expect(returnAfterReplay!.items.single.quantity, 3);
     expect(await store.inventory.totalStockFromSqlite(_productId), 2);
     final sourceAfterEdit =
         await store.commerce.reloadPurchaseFromSqlite(source.id);
