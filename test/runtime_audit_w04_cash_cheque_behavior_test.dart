@@ -196,6 +196,91 @@ void main() {
       expect(count.read<int>('n'), 1);
     });
 
+    test('cash transfer atomically moves value once across two cash locations', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      for (final row in <List<Object>>[
+        <Object>['w04-from', 'W04-FROM', 100.0],
+        <Object>['w04-to', 'W04-TO', 20.0],
+      ]) {
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id,code,name,type,account_id,current_balance,created_at,updated_at,store_id,branch_id)
+          VALUES (?,?,?,'cash_drawer','acc_cash',?,?,?,'store-1','main')
+          ''', variables: <Variable<Object>>[
+          Variable<String>(row[0] as String),
+          Variable<String>(row[1] as String),
+          Variable<String>('location ${row[1]}'),
+          Variable<double>(row[2] as double),
+          const Variable<String>(_now),
+          const Variable<String>(_now),
+        ]);
+      }
+      final auth = TestBusinessSessionContext();
+      final outcomes = await Future.wait(<Future<String>>[
+        AccountingService.createCashTransfer(
+          authorization: auth, fromLocationId: 'w04-from', toLocationId: 'w04-to',
+          amount: 30, transferKind: 'vault_transfer', idempotencyKey: 'w04-transfer-once',
+          storeId: 'store-1', branchId: 'main', notifyChange: false),
+        AccountingService.createCashTransfer(
+          authorization: auth, fromLocationId: 'w04-from', toLocationId: 'w04-to',
+          amount: 30, transferKind: 'vault_transfer', idempotencyKey: 'w04-transfer-once',
+          storeId: 'store-1', branchId: 'main', notifyChange: false),
+      ]);
+      final one = outcomes.first;
+      final two = outcomes.last;
+      expect(two, one);
+      final from = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-from'").getSingle()).read<double>('current_balance');
+      final to = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-to'").getSingle()).read<double>('current_balance');
+      expect(from, 70);
+      expect(to, 50);
+      final legs = await db.customSelect(
+        "SELECT direction,amount FROM cash_ledger_transactions WHERE reference_type='cash_transfer' AND reference_id=?",
+        variables: <Variable<Object>>[Variable<String>(one)]).get();
+      expect(legs, hasLength(2));
+      expect(legs.map((r) => r.read<String>('direction')).toSet(), <String>{'in','out'});
+      expect(legs.every((r) => r.read<double>('amount') == 30), isTrue);
+    });
+
+    test('cash transfer rejects an unauthorised and unfunded request without partial writes', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      for (final row in <List<Object>>[
+        <Object>['w04-from', 'W04-FROM', 10.0],
+        <Object>['w04-to', 'W04-TO', 20.0],
+      ]) {
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id,code,name,type,account_id,current_balance,created_at,updated_at,store_id,branch_id)
+          VALUES (?,?,?,'cash_drawer','acc_cash',?,?,?,'store-1','main')
+          ''', variables: <Variable<Object>>[
+          Variable<String>(row[0] as String), Variable<String>(row[1] as String),
+          Variable<String>('location ${row[1]}'), Variable<double>(row[2] as double),
+          const Variable<String>(_now), const Variable<String>(_now),
+        ]);
+      }
+      await expectLater(AccountingService.createCashTransfer(
+        authorization: TestBusinessSessionContext(permissions: <String>{}),
+        fromLocationId: 'w04-from', toLocationId: 'w04-to', amount: 5,
+        idempotencyKey: 'w04-transfer-denied', notifyChange: false), throwsStateError);
+      await expectLater(AccountingService.createCashTransfer(
+        authorization: TestBusinessSessionContext(),
+        fromLocationId: 'w04-from', toLocationId: 'w04-to', amount: 11,
+        idempotencyKey: 'w04-transfer-unfunded', notifyChange: false), throwsStateError);
+      final from = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-from'").getSingle()).read<double>('current_balance');
+      final to = (await db.customSelect("SELECT current_balance FROM cash_locations WHERE id='w04-to'").getSingle()).read<double>('current_balance');
+      expect(from, 10);
+      expect(to, 20);
+      final count = await db.customSelect('SELECT COUNT(*) AS n FROM cash_transfers').getSingle();
+      expect(count.read<int>('n'), 0);
+    });
+
     test('cash history reports independently summed in, out and net totals', () async {
       final db = await _db();
       addTearDown(() async {
@@ -367,7 +452,10 @@ void main() {
         Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
       ]);
       final service = PaymentVoucherService(db);
-      await service.backfillLegacyCashLedger();
+      await Future.wait(<Future<void>>[
+        service.backfillLegacyCashLedger(),
+        service.backfillLegacyCashLedger(),
+      ]);
       final once = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
       await service.backfillLegacyCashLedger();
       final twice = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
