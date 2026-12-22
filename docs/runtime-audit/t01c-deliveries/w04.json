@@ -3,7 +3,7 @@
   "workerId": "W04",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "7bbb200125d0c11dc9f4048acc9e03a7984e40e3",
+  "latestCommit": "60f7ffcdb59ce24ad90e70291d9df9b788f93aae",
   "exactAssignedPairs": [
     {
       "functionId": "CSH-001",
@@ -871,6 +871,17 @@
       "relatedRiskIds": []
     },
     {
+      "functionId": "CSH-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-005-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer balances and ledger survive SQLite reopen",
+      "assertionEvidence": "After reopening SQLite, source and destination balances are 86 and 34, the $14 transfer is posted, and two ledger legs remain.",
+      "independentExpectedBehavior": "A completed $14 transfer from balances $100 and $20 leaves 86 and 34 and persists through restart.",
+      "fixtureSetup": "Temporary file-backed SQLite with source/destination balances 100 and 20; create a transfer, close/reopen database and query balances, transfer and ledger rows.",
+      "relatedRiskIds": []
+    },
+    {
       "functionId": "CSH-006",
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W04-CSH-006-FAILURE_ATOMICITY",
@@ -962,10 +973,6 @@
     {
       "functionId": "CSH-004",
       "axis": "sync"
-    },
-    {
-      "functionId": "CSH-005",
-      "axis": "restart"
     },
     {
       "functionId": "CSH-005",
