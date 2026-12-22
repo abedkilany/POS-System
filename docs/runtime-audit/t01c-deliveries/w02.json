@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "24abf2691398d5391567f23e9c47e1e786ed4466",
+  "latestCommit": "f3f130a8db4747b2395550a49fec4fa02472dc24",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -779,6 +779,28 @@
       "independentExpectedBehavior": "Cancellation persists its business change to the synchronization event log.",
       "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-032",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "After adding one product and confirming clear, the cart row disappears from the UI.",
+      "independentExpectedBehavior": "Clearing a populated workstation cart empties transient line state.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore seeded with a product; widget test pumps PurchaseWorkstationPage, adds a cart line, confirms clear, and inspects UI and database/inventory.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-033",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "No purchase row is persisted and stock remains zero after add-to-cart then clear-cart.",
+      "independentExpectedBehavior": "Clearing the unsaved cart leaves business records and inventory unchanged.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore seeded with a product; widget test pumps PurchaseWorkstationPage, adds a cart line, confirms clear, and inspects UI and database/inventory.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1048,19 +1070,11 @@
     },
     {
       "functionId": "PUR-018",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-018",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-018",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-018",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PUR-018",
