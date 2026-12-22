@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "526fda1860ea0ea157fb0854f828fe92093d9c6a",
+  "latestCommit": "5032a361b87615f7b806f6f673dbac4a605a8801",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -199,6 +199,50 @@
       "independentExpectedBehavior": "A Client cannot generate a LAN Host pairing code; the transport boundary is not called and prior pairing settings remain intact.",
       "fixtureSetup": "Temporary isolated SQLite-backed Client AppStore and local fake startHost boundary. No host listener or network is used.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-022",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W19-DIRECT-PAIRING-REQUEST",
+      "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
+      "testDeclaration": "Direct pairing maps a fake response and sends the local Host request",
+      "assertionEvidence": "Call DirectPeerPairingService with an isolated Host store and in-process MockClient; capture the app request and return a synthetic response. Assert the service maps the returned pairing code/expiry/host identifiers into the result. No remote service is reached or validated.",
+      "independentExpectedBehavior": "The app forms a Direct pairing request for the seeded Host and maps a synthetic valid response into the corresponding local result object.",
+      "fixtureSetup": "Temporary SQLite-backed Host AppStore, in-process MockClient, and isolated secure-storage method-channel map for generated device identity.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-022",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W19-DIRECT-PAIRING-REQUEST",
+      "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
+      "testDeclaration": "Direct pairing maps a fake response and sends the local Host request",
+      "assertionEvidence": "Inspect the captured POST URI/body and assert store ID, branch ID, host device ID/name, direct transport, TTL, local recovery key, generated code format, and nonempty generated public key. The assertions stop at the intercepted application request.",
+      "independentExpectedBehavior": "The app sends the pairing inputs expected from its local Host state to the configured Direct API path; nothing is inferred about server acceptance.",
+      "fixtureSetup": "Local MockClient intercepts all HTTP; no service is contacted. Host identity is stored in a temporary isolated SQLite file and device key material uses a mocked secure-storage channel.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W19-DIRECT-PAIRING-CLIENT-DENIED",
+      "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
+      "testDeclaration": "Direct pairing denies a Client without issuing a control-plane request",
+      "assertionEvidence": "Run createPairingCode from a Client AppStore; assert failure, empty code, and zero calls to the MockClient.",
+      "independentExpectedBehavior": "A Client cannot create a Direct Host pairing code and the app does not send a pairing request.",
+      "fixtureSetup": "Temporary SQLite-backed Client store and in-process MockClient counter; no remote request is possible.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W19-DIRECT-PAIRING-CONFLICT",
+      "testPath": "test/runtime_audit_w19_direct_pairing_behavior_test.dart",
+      "testDeclaration": "Direct pairing reports a synthetic conflict response as failure",
+      "assertionEvidence": "Intercept the app POST and return a deterministic synthetic HTTP 409 with a fixture conflict message; assert the result is unsuccessful and exposes no pairing code.",
+      "independentExpectedBehavior": "A conflict response from the fake boundary is surfaced as a failed pairing attempt with no usable code; no real provider state is inferred.",
+      "fixtureSetup": "Temporary SQLite-backed Host store with an in-process MockClient that returns only a synthetic 409; no outside service is contacted.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -226,10 +270,6 @@
     "SYS-021.retry_idempotency",
     "SYS-021.concurrency",
     "SYS-021.restart",
-    "SYS-022.normal",
-    "SYS-022.invalid_boundary",
-    "SYS-022.permissions",
-    "SYS-022.physical_reads_writes",
     "SYS-022.cross_module",
     "SYS-022.retry_idempotency",
     "SYS-022.concurrency",
@@ -288,7 +328,8 @@
     "No runtime observations were made because execution is prohibited.",
     "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
     "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
-    "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition."
+    "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
+    "Direct pairing tests capture request construction, Client gating, response mapping, and a synthetic HTTP conflict. No external API success, pairing acceptance, Direct peer connection, real device key service, or provider state is asserted."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
