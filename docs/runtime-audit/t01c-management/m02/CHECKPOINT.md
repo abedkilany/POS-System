@@ -1,6 +1,6 @@
 # M02 checkpoint
 
-- Date: 2025-04-20 (UTC date from task context)
+- Date: 2026-12-22 UTC
 - Manager branch: `audit/t01c/m02/integration`
 - Preparation base: `audit/t01c/preparation` at `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3`
 - Pinned audit baseline: `578b9281841d620c112d2af5b7b497e1e48a6f8c` (ancestor of preparation HEAD)
