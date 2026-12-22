@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/store_profile.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -241,4 +242,189 @@ void main() {
     expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
         isEmpty);
   });
+
+  test(
+    'AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-w14-no-settings',
+          fullName: 'No settings user',
+          username: 'audit-w14-no-settings',
+          passwordHash: '',
+          roleId: 'audit-w14-no-settings-role',
+        ),
+        currentRole: 'audit-w14-no-settings-role',
+        permissions: <String>{},
+        rememberLogin: false,
+      );
+      final before = store.runtime.profile;
+
+      await expectLater(
+        store.runtime.updateStoreProfile(before.copyWith(name: 'Denied name')),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(before.copyWith(
+          branches: const [OrganizationBranch(
+            id: 'denied-branch', name: 'Denied', code: 'NOPE',
+            address: '', phone: '')],
+        )),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(
+          before.copyWith(legalName: 'Denied legal name')),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(
+          before.copyWith(logoFileName: 'denied.png')),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(
+          before.copyWith(baseCurrency: 'LBP')),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(
+          before.copyWith(usdToLbpRate: 99000)),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(before.copyWith(
+          documentNumbering: const DocumentNumberingSettings(
+            invoicePrefix: 'DENIED-',
+          ),
+        )),
+        throwsStateError,
+      );
+      await expectLater(
+        store.runtime.updateStoreProfile(before.copyWith(
+          branches: const [OrganizationBranch(
+            id: 'denied-create', name: 'Created', code: 'NEW',
+            address: '', phone: '')],
+        )),
+        throwsStateError,
+      );
+
+      expect(store.runtime.profile.name, before.name);
+      expect(store.runtime.profile.branches, before.branches);
+      expect(store.runtime.profile.legalName, before.legalName);
+      expect(store.runtime.profile.logoFileName, before.logoFileName);
+      expect(store.runtime.profile.baseCurrency, before.baseCurrency);
+      expect(store.runtime.profile.usdToLbpRate, before.usdToLbpRate);
+      expect(store.runtime.profile.documentNumbering.invoicePrefix,
+          before.documentNumbering.invoicePrefix);
+      expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
+          isEmpty);
+    },
+  );
+
+  test('AUD-T01C-W14-SET-006-I-01 currency input bounds are normalized', () {
+    final currency = FinancialCurrency.fromJson(const <String, dynamic>{
+      'code': ' lbp ',
+      'name': '  Lebanese Pound  ',
+      'symbol': '  LBP  ',
+      'decimalPlaces': 99,
+      'cashDecimalPlaces': -2,
+      'roundingMethod': 'unknown',
+    });
+
+    expect(currency.code, 'LBP');
+    expect(currency.name, 'Lebanese Pound');
+    expect(currency.symbol, 'LBP');
+    expect(currency.decimalPlaces, 6);
+    expect(currency.cashDecimalPlaces, 0);
+    expect(currency.roundingMethod, 'nearest');
+  });
+
+
+  test(
+    'AUD-T01C-W14-SET-006-X-01 AUD-T01C-W14-SET-007-X-01 configured currency rate changes sale posting',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(
+          baseCurrency: 'USD',
+          currency: 'USD',
+          currencies: const <FinancialCurrency>[
+            FinancialCurrency(
+              code: 'USD', name: 'US Dollar', symbol: r'$',
+              decimalPlaces: 2, cashDecimalPlaces: 2),
+            FinancialCurrency(
+              code: 'LBP', name: 'Lebanese Pound', symbol: 'LBP',
+              decimalPlaces: 0, cashDecimalPlaces: 0),
+          ],
+          exchangeRates: <CurrencyExchangeRate>[
+            CurrencyExchangeRate(
+              id: 'audit-w14-sale-usd-lbp',
+              fromCurrency: 'USD',
+              toCurrency: 'LBP',
+              rate: 90000,
+              effectiveAt: DateTime.utc(2020),
+              source: 'W14 fixed fixture',
+            ),
+          ],
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-w14-fx-sale-item',
+        code: 'AUD-W14-FX-ITEM',
+        stock: 1,
+        price: 10,
+        cost: 4,
+      ));
+
+      final sale = await store.commerce.createSale(
+        customerName: 'W14 exchange-rate customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        invoiceCurrency: 'LBP',
+        paymentCurrency: 'LBP',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'audit-w14-fx-sale-item',
+            productName: 'W14 exchange-rate item',
+            quantity: 1,
+            unitPrice: 10,
+          ),
+        ],
+      );
+
+      // Independent oracle: one item at USD 10 times the configured
+      // 90,000 LBP/USD gives LBP 900,000, with zero discount.
+      expect(sale.invoiceCurrency, 'LBP');
+      expect(sale.total, 900000);
+      expect(sale.baseCurrency, 'USD');
+      expect(sale.baseAmount, 10);
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final initial = store.runtime.profile;
+      final profileA = initial.copyWith(name: 'Concurrent Store A');
+      final profileB = initial.copyWith(baseCurrency: 'LBP');
+
+      await Future.wait<void>(<Future<void>>[
+        store.runtime.updateStoreProfile(profileA),
+        store.runtime.updateStoreProfile(profileB),
+      ]);
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      final saved = store.runtime.profile;
+      final isA = saved.name == 'Concurrent Store A';
+      final isB = saved.baseCurrency == 'LBP';
+      expect(isA != isB, isTrue,
+          reason: 'one complete serialized profile update must win; fields from concurrent snapshots must not combine');
+      expect(isA ? saved.baseCurrency : saved.name,
+          isA ? initial.baseCurrency : initial.name);
+    },
+  );
+
 }
