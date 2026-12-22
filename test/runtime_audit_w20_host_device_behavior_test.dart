@@ -592,6 +592,105 @@ void main() {
       );
     });
 
+    test('client without sync permission preserves approved transfer for an authorized owner',
+        () async {
+      // AUD-T01C-W20-018: authorization denial leaves one safe retry path.
+      final fixture = await _readyW20Store(role: DeviceRole.client);
+      addTearDown(fixture.close);
+      final clientStore = fixture.store;
+      final deviceId = clientStore.runtime.identity.deviceId;
+      await LocalDatabaseService.setString(
+        'host_transfer_approved_device_v1',
+        deviceId,
+      );
+      expect(
+        await clientStore.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'AdminPass123',
+        ),
+        isTrue,
+      );
+      final limitedPermissions = Set<String>.from(AppPermission.all)
+        ..remove(AppPermission.syncManage);
+      await clientStore.security.addOrUpdateRole(
+        UserRole(
+          id: 'w20-transfer-limited',
+          name: 'W20 transfer limited',
+          permissions: limitedPermissions,
+        ),
+      );
+      expect(
+        await clientStore.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'AdminPass123',
+        ),
+        isTrue,
+      );
+      await clientStore.security.addOrUpdateUser(
+        const AppUser(
+          id: 'w20-transfer-limited-user',
+          fullName: 'W20 Transfer Limited',
+          username: 'w20-transfer-limited',
+          passwordHash: '',
+          roleId: 'w20-transfer-limited',
+        ),
+        password: 'LimitedPass123',
+      );
+      expect(
+        await clientStore.security.login(
+          'w20-transfer-limited',
+          'LimitedPass123',
+        ),
+        isTrue,
+      );
+
+      await expectLater(
+        clientStore.sync.activateApprovedHostTransfer(),
+        throwsA(isA<StateError>()),
+      );
+      expect(clientStore.runtime.identity.deviceRole, DeviceRole.client);
+      expect(clientStore.runtime.identity.hostDeviceId, 'W20-HOST');
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        deviceId,
+      );
+      expect(
+        clientStore.sync.changes.where(
+          (change) => change.entityType == 'host_transfer',
+        ),
+        isEmpty,
+      );
+
+      expect(await clientStore.security.login('admin', 'AdminPass123'), isTrue);
+      await clientStore.sync.activateApprovedHostTransfer();
+      expect(clientStore.runtime.identity.deviceRole, DeviceRole.host);
+      expect(clientStore.runtime.identity.deviceId, deviceId);
+      expect(clientStore.runtime.identity.hostDeviceId, isEmpty);
+      expect(
+        LocalDatabaseService.getString('host_transfer_approved_device_v1'),
+        isEmpty,
+      );
+      expect(
+        clientStore.sync.changes.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED',
+        ).length,
+        1,
+      );
+
+      final reopened = await fixture.reopen();
+      expect(reopened.runtime.identity.deviceRole, DeviceRole.host);
+      expect(reopened.runtime.identity.deviceId, deviceId);
+      expect(reopened.runtime.identity.hostDeviceId, isEmpty);
+      expect(
+        reopened.sync.changes.where(
+          (change) => change.entityType == 'host_transfer' &&
+              change.operation == 'HOST_CHANGED',
+        ).length,
+        1,
+      );
+    });
+
     test('client activates only an approved local transfer and persists Host role',
         () async {
       // AUD-T01C-W20-004 seeds the already-approved precondition locally; it
