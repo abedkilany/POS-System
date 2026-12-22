@@ -2,7 +2,7 @@
   "workerId": "W18",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "c6aa12ce3e4367b000a24b74b7648a2b67e0e856",
+  "latestCommit": "385bc70a6925720e3153eb0d3a5ae829e2181d65",
   "exactAssignedPairs": [
     {
       "functionId": "SYS-009",
@@ -436,6 +436,17 @@
       "testDeclaration": "write scripts roll back partial failure and successful retries survive reopen",
       "assertionEvidence": "After successful writes, the manager shuts down, a new VentioDriftDatabase opens the same temp file, and exact labels are checked.",
       "independentExpectedBehavior": "Committed SQL changes must survive a clean database close and reopening of the same file."
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-CONCURRENT",
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "testDeclaration": "concurrent write scripts preserve each committed increment",
+      "assertionEvidence": "Two concurrent UPDATE transactions increment the same persisted counter; the final database read must be exactly 2.",
+      "independentExpectedBehavior": "Both successful serialized writes must be reflected in durable state; neither increment may be lost.",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase with two seeded records; an integer counter is added to a test-only table.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -582,10 +593,6 @@
     {
       "functionId": "SYS-036",
       "axis": "cross_module"
-    },
-    {
-      "functionId": "SYS-036",
-      "axis": "concurrency"
     },
     {
       "functionId": "SYS-036",
