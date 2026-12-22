@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "8802456d5add24cee4c317617c3eacbe64168492",
+  "latestCommit": "aed8572d8ab85c70d87aa5d284502037a6008c87",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1839,6 +1839,17 @@
       "independentExpectedBehavior": "Copy action writes the expected barcode text to the platform clipboard boundary.",
       "fixtureSetup": "ProductsPage editor with whitespace-padded barcode and a mock platform method-call handler.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W10-BARCODE-032",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "assertionEvidence": "The barcode generated for the missing-code product is resolved by the SQLite sales barcode lookup to the same product ID.",
+      "independentExpectedBehavior": "A newly generated product barcode is available to sales-side barcode resolution.",
+      "fixtureSetup": "Confirmed missing-barcode generation followed by LocalDatabaseService.findSaleBarcodeProductFromSqlite using the generated value.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -1861,10 +1872,6 @@
     {
       "functionId": "BAR-003",
       "axis": "concurrency"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "cross_module"
     },
     {
       "functionId": "BAR-003",
