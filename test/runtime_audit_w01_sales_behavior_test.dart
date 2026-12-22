@@ -1324,7 +1324,6 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
     final reopened = await _reopenPersistedSalesStore();
-    addTearDown(() => _closeReopenedSalesStore(reopened));
     await tester.pumpWidget(_salesHost(reopened));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
@@ -1357,6 +1356,17 @@ void main() {
     await tester.tap(find.byTooltip(tr.text('delete')));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.textContaining('items: 0'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await _closeReopenedSalesStore(reopened);
+    final afterDeleteRestart = await _reopenPersistedSalesStore();
+    addTearDown(() => _closeReopenedSalesStore(afterDeleteRestart));
+    await tester.pumpWidget(_salesHost(afterDeleteRestart));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+    expect(find.text('W01 delete after restart'), findsNothing);
+    expect(find.textContaining('Restore (1)'), findsOneWidget);
     await tester.tap(find.textContaining('Restore (1)'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('W01 durable held'));
