@@ -2,7 +2,7 @@
   "workerId": "W02",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "f3f130a8db4747b2395550a49fec4fa02472dc24",
+  "latestCommit": "ae4d92d4ee08c050db3b1f612fac4b8de64e5cef",
   "exactAssignedPairs": [
     {
       "functionId": "PUR-001",
@@ -801,6 +801,83 @@
       "independentExpectedBehavior": "Clearing the unsaved cart leaves business records and inventory unchanged.",
       "fixtureSetup": "Isolated SQLite-backed AppStore seeded with a product; widget test pumps PurchaseWorkstationPage, adds a cart line, confirms clear, and inspects UI and database/inventory.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-034",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The user selects a catalog product and adds a two-unit line to the purchase dialog.",
+      "independentExpectedBehavior": "Adding a valid product line places the selected product and quantity into the purchase draft form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-035",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Two units at cost 6 persist with a total of 12.",
+      "independentExpectedBehavior": "Line total is independently 2\u00d76=12.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-036",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Saved draft has exactly one SQLite purchase_items row with quantity 2 and unit cost 6; no stock is received.",
+      "independentExpectedBehavior": "Persisted line values match the final draft and draft creation does not change inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-037",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The line editor changes the selected line from two units at 6 to three units at 7 in the active form.",
+      "independentExpectedBehavior": "Editing a draft line updates its quantity and unit cost in the form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-038",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Three units at cost 7 display an independently expected line total of 21.",
+      "independentExpectedBehavior": "Edited line total is independently 3\u00d77=21.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-039",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Delete icon removes the currently displayed product line from the form.",
+      "independentExpectedBehavior": "Removing a selected line empties its row from the draft form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-040",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Only the new two-unit line is written to the final draft; deleted/edited transient line is absent and stock remains zero.",
+      "independentExpectedBehavior": "Persisting after removal writes only the remaining line and leaves inventory untouched.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -974,23 +1051,11 @@
     },
     {
       "functionId": "PUR-015",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-015",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-015",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-015",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-015",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PUR-015",
@@ -1006,19 +1071,11 @@
     },
     {
       "functionId": "PUR-016",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-016",
       "axis": "invalid_boundary"
     },
     {
       "functionId": "PUR-016",
       "axis": "permissions"
-    },
-    {
-      "functionId": "PUR-016",
-      "axis": "calculation"
     },
     {
       "functionId": "PUR-016",
@@ -1038,10 +1095,6 @@
     },
     {
       "functionId": "PUR-017",
-      "axis": "normal"
-    },
-    {
-      "functionId": "PUR-017",
       "axis": "invalid_boundary"
     },
     {
@@ -1051,10 +1104,6 @@
     {
       "functionId": "PUR-017",
       "axis": "calculation"
-    },
-    {
-      "functionId": "PUR-017",
-      "axis": "physical_reads_writes"
     },
     {
       "functionId": "PUR-017",
