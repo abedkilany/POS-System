@@ -2,7 +2,7 @@
   "workerId": "W19",
   "managerId": "M03",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5032a361b87615f7b806f6f673dbac4a605a8801",
+  "latestCommit": "a1e2d7536d5477e436e2f0cb174a21f3b561e61c",
   "exactAssignedPairs": [
     "SYS-013.physical_reads_writes",
     "SYS-013.cross_module",
@@ -232,6 +232,39 @@
       "independentExpectedBehavior": "A conflict response from the fake boundary is surfaced as a failed pairing attempt with no usable code; no real provider state is inferred.",
       "fixtureSetup": "Temporary SQLite-backed Host store with an in-process MockClient that returns only a synthetic 409; no outside service is contacted.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W19-DIRECT-CLAIM-ROUTE",
+      "testPath": "test/runtime_audit_w19_direct_pairing_claim_behavior_test.dart",
+      "testDeclaration": "same-store Direct claim updates client identity and provisional settings",
+      "assertionEvidence": "Pass a synthetic same-store claim response through DirectPeerPairingService; assert the app updates the client AppIdentity and separately saves DirectSyncSettings with the configured API URL, expected Host ID, and setupComplete=false.",
+      "independentExpectedBehavior": "A matching synthetic Direct claim response updates local client identity and the Direct transport bootstrap configuration together, while leaving setup provisional until snapshot import.",
+      "fixtureSetup": "Temporary SQLite-backed Client AppStore, locally mocked secure-storage channel for device key creation, and in-process MockClient. No control-plane service is reached.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W19-DIRECT-CLAIM-ROUTE",
+      "testPath": "test/runtime_audit_w19_direct_pairing_claim_behavior_test.dart",
+      "testDeclaration": "same-store Direct claim updates client identity and provisional settings",
+      "assertionEvidence": "After the claim, independently read the updated app_identity_v1 value and query local_key_values for DirectSyncSettings.storageKey; decode and assert the persisted peer Device ID.",
+      "independentExpectedBehavior": "The accepted local claim writes the client Host association and provisional Direct settings to the isolated SQLite-backed local store. The fake response does not establish remote pairing success.",
+      "fixtureSetup": "Temporary SQLite file, in-process MockClient response, and isolated mocked secure storage. No network is used.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "SYS-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W19-DIRECT-CLAIM-FOREIGN-STORE",
+      "testPath": "test/runtime_audit_w19_direct_pairing_claim_behavior_test.dart",
+      "testDeclaration": "foreign-store Direct claim leaves client identity and settings unchanged",
+      "assertionEvidence": "Return a synthetic claim payload for another Store; assert the operation is rejected and both app_identity_v1 and the preexisting DirectSyncSettings serialization remain byte-for-byte unchanged.",
+      "independentExpectedBehavior": "A foreign Store claim is rejected before either the client identity or its previous Direct settings are mutated.",
+      "fixtureSetup": "Temporary SQLite-backed Client AppStore, preexisting local Direct settings, fake secure-storage channel, and in-process MockClient returning only a deterministic foreign-Store payload.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
@@ -241,10 +274,7 @@
     "SYS-013.concurrency",
     "SYS-013.failure_atomicity",
     "SYS-013.restart",
-    "SYS-014.physical_reads_writes",
-    "SYS-014.cross_module",
     "SYS-014.concurrency",
-    "SYS-014.failure_atomicity",
     "SYS-014.restart",
     "SYS-015.concurrency",
     "SYS-016.invalid_boundary",
@@ -319,7 +349,8 @@
     "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
     "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
     "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
-    "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write."
+    "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write.",
+    "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup."
   ],
   "status": "PARTIAL_WRITTEN",
   "execution": "NOT_RUN"
