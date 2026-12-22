@@ -2,7 +2,7 @@
   "workerId": "W10",
   "managerId": "M02",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "5cf705d411355e5d0cf0c4e7af6f8129036ebf22",
+  "latestCommit": "1b5d6bcfe2f5f42742043436ecf618af602991d4",
   "exactAssignedPairs": [
     {
       "functionId": "PRD-013",
@@ -1214,17 +1214,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "BAR-002",
-      "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-BARCODE-011",
-      "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode label selection enables printing and clamps quantity to 999",
-      "assertionEvidence": "Entering quantity 1000 results in bounded controller value 999 and leaves selection count one.",
-      "independentExpectedBehavior": "Label quantity is bounded at 999.",
-      "fixtureSetup": "BarcodeLabelsPage selected product with quantity editor.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "PRD-022",
       "axis": "invalid_boundary",
       "caseId": "AUD-T01C-W10-PRICE-052",
@@ -1478,28 +1467,6 @@
       "relatedRiskIds": []
     },
     {
-      "functionId": "BAR-005",
-      "axis": "invalid_boundary",
-      "caseId": "AUD-T01C-W10-BARCODE-013",
-      "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode print settings reject a missing required date",
-      "assertionEvidence": "Confirming print settings with no valid production or expiry date displays the invalid-date message and keeps the settings dialog open.",
-      "independentExpectedBehavior": "Invalid required label dates block submission and leave the user in the settings dialog.",
-      "fixtureSetup": "BarcodeLabelsPage with one selected barcode target and empty date defaults.",
-      "relatedRiskIds": []
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "physical_reads_writes",
-      "caseId": "AUD-T01C-W10-BARCODE-014",
-      "testPath": "test/runtime_audit_w10_barcode_test.dart",
-      "testDeclaration": "barcode print settings load saved dates and price option",
-      "assertionEvidence": "When the options dialog is opened, production date, expiry date and show-price switch match values previously written in SharedPreferences.",
-      "independentExpectedBehavior": "Barcode label print options are initialized from their persisted user settings.",
-      "fixtureSetup": "SharedPreferences with explicit print-date and show-price values plus one selected barcode label.",
-      "relatedRiskIds": []
-    },
-    {
       "functionId": "PRD-013",
       "axis": "failure_atomicity",
       "caseId": "AUD-T01C-W10-PRICE-077",
@@ -1542,9 +1509,153 @@
       "independentExpectedBehavior": "Corrupt previous quick-grid state does not prevent a requested product assignment from being saved consistently.",
       "fixtureSetup": "SQLite AppStore and LocalDatabaseService seeded with malformed quick-grid JSON before product creation.",
       "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-013",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings reject a missing required date",
+      "assertionEvidence": "Confirming print settings with no valid production or expiry date displays the invalid-date message and keeps the settings dialog open.",
+      "independentExpectedBehavior": "Invalid required label dates block submission and leave the user in the settings dialog.",
+      "fixtureSetup": "BarcodeLabelsPage with one selected barcode target and empty date defaults.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W10-BARCODE-014",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "barcode print settings load saved dates and price option",
+      "assertionEvidence": "When the options dialog is opened, production date, expiry date and show-price switch match values previously written in SharedPreferences.",
+      "independentExpectedBehavior": "Barcode label print options are initialized from their persisted user settings.",
+      "fixtureSetup": "SharedPreferences with explicit print-date and show-price values plus one selected barcode label.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W10-BARCODE-015",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "copy product barcode trims the value and reports success",
+      "assertionEvidence": "The product editor sends the trimmed barcode to the platform clipboard and shows copied feedback.",
+      "independentExpectedBehavior": "Copying a nonblank barcode copies its trimmed value and confirms the action.",
+      "fixtureSetup": "Editable product with surrounding whitespace in its barcode and mocked platform clipboard channel.",
+      "relatedRiskIds": []
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W10-BARCODE-016",
+      "testPath": "test/runtime_audit_w10_barcode_test.dart",
+      "testDeclaration": "copy product barcode ignores a blank barcode",
+      "assertionEvidence": "A whitespace-only barcode makes no Clipboard.setData call and shows no copied-success message.",
+      "independentExpectedBehavior": "A blank barcode is not copied or reported as a successful copy.",
+      "fixtureSetup": "Editable product whose barcode contains only whitespace and mocked platform clipboard channel.",
+      "relatedRiskIds": []
     }
   ],
   "remainingPairs": [
+    {
+      "functionId": "BAR-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "normal"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "BAR-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "BAR-005",
+      "axis": "physical_reads_writes"
+    },
     {
       "functionId": "PRD-014",
       "axis": "failure_atomicity"
@@ -1575,14 +1686,10 @@
     },
     {
       "functionId": "PRD-020",
-      "axis": "retry_idempotency"
+      "axis": "restart"
     },
     {
       "functionId": "PRD-020",
-      "axis": "restart"
-    },
-    {
-      "functionId": "PRD-021",
       "axis": "retry_idempotency"
     },
     {
@@ -1598,15 +1705,15 @@
       "axis": "restart"
     },
     {
-      "functionId": "PRD-024",
-      "axis": "permissions"
+      "functionId": "PRD-021",
+      "axis": "retry_idempotency"
     },
     {
       "functionId": "PRD-024",
       "axis": "concurrency"
     },
     {
-      "functionId": "PRD-025",
+      "functionId": "PRD-024",
       "axis": "permissions"
     },
     {
@@ -1614,107 +1721,7 @@
       "axis": "concurrency"
     },
     {
-      "functionId": "BAR-001",
-      "axis": "normal"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "invalid_boundary"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "BAR-001",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "permissions"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "calculation"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "physical_reads_writes"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "BAR-002",
-      "axis": "restart"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "failure_atomicity"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "restart"
-    },
-    {
-      "functionId": "BAR-003",
-      "axis": "sync"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "cross_module"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "retry_idempotency"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "concurrency"
-    },
-    {
-      "functionId": "BAR-004",
-      "axis": "restart"
-    },
-    {
-      "functionId": "BAR-005",
-      "axis": "normal"
-    },
-    {
-      "functionId": "BAR-005",
+      "functionId": "PRD-025",
       "axis": "permissions"
     }
   ],
