@@ -2,7 +2,7 @@
   "workerId": "W01",
   "managerId": "M01",
   "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
-  "latestCommit": "3b09acae8d24cd7fb4056a3711289c7641b0df5d",
+  "latestCommit": "76d7743a92249704b9d8d7d579168dff9a8cd748",
   "exactAssignedPairs": [
     {
       "functionId": "SAL-001",
@@ -1697,13 +1697,21 @@
       "fixtureSetup": "One held cart is persisted through SalesPage; its actual ListTile restore callback is invoked twice back-to-back with a fresh active cart.",
       "relatedRiskIds": [],
       "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SAL-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W01-SAL-002-0051-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "testDeclaration": "testWidgets('AUD-T01C-W01-0051 repeated hold and restore keeps one cart line'",
+      "assertionEvidence": "The same named Coffee cart is held/restored twice in sequence; each cycle has exactly one held row, and each restore returns one line at quantity one with stock unchanged.",
+      "independentExpectedBehavior": "Repeated hold/restore cycles for the same one-unit draft do not duplicate its line or consume inventory before posting.",
+      "fixtureSetup": "Fresh SQLite AppStore and SalesPage; two consecutive real UI hold/restore cycles use the same cart name and one Coffee line.",
+      "relatedRiskIds": [],
+      "execution": "NOT_RUN"
     }
   ],
   "remainingPairs": [
-    {
-      "functionId": "SAL-002",
-      "axis": "retry_idempotency"
-    },
     {
       "functionId": "SAL-002",
       "axis": "concurrency"
@@ -1764,8 +1772,8 @@
   "potentialDefects": [],
   "status": "PARTIAL_REVIEW_PENDING",
   "execution": "NOT_RUN",
-  "writtenPairCount": 102,
-  "remainingPairCount": 15,
+  "writtenPairCount": 103,
+  "remainingPairCount": 14,
   "reviewNotes": [
     "No tests, analyzer, build, or application were run as required.",
     "Static source/schema inspection and git diff whitespace check only.",
