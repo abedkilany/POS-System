@@ -16,5 +16,23 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action accepts a flushed audit record",
     "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier."
+  },
+  {
+    "requirement_id": "AUX-003.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+    "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
+    "reason": "Runs the bounded maintenance health check and asserts that its production report contains the SQLite, audit, business-reference, inventory, and accounting checks."
+  },
+  {
+    "requirement_id": "AUX-003.cross_module",
+    "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+    "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
+    "reason": "Confirms the health report includes the independently named business, inventory, and accounting checks in the operation result."
+  },
+  {
+    "requirement_id": "AUX-003.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+    "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
+    "reason": "Reads six source tables directly before and after the read-only health check and requires the persisted row counts to remain identical."
   }
 ]
