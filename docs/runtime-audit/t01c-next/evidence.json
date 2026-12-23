@@ -25262,6 +25262,1870 @@
           "declaration_sha256": "506b285f5c3f96a4f8b10ad069316473532f9c66674d61eb30a67ca61f485662"
         }
       }
+    },
+    {
+      "manager": "M01",
+      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "requirement_id": "RPT-008.calculation",
+      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+      "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 34,
+      "end_line": 139,
+      "assertions": [
+        {
+          "line": 106,
+          "expression": "expect(report.total, 40)"
+        },
+        {
+          "line": 107,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 108,
+          "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+        },
+        {
+          "line": 110,
+          "expression": "expect(report.rows.single.current, 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(report.rows.single.days1To30, 40)"
+        },
+        {
+          "line": 112,
+          "expression": "expect(report.rows.single.days31To60, 0)"
+        },
+        {
+          "line": 113,
+          "expression": "expect(report.openDocuments, hasLength(1))"
+        },
+        {
+          "line": 114,
+          "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+        },
+        {
+          "line": 115,
+          "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(report.openDocuments.single.openAmount, 40)"
+        },
+        {
+          "line": 129,
+          "expression": "expect(persisted, hasLength(3))"
+        },
+        {
+          "line": 130,
+          "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+        },
+        {
+          "line": 135,
+          "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+        },
+        {
+          "line": 137,
+          "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+        }
+      ],
+      "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "requirement_id": "RPT-008.calculation",
+          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+          "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+          "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 34,
+          "end_line": 139,
+          "assertions": [
+            {
+              "line": 106,
+              "expression": "expect(report.total, 40)"
+            },
+            {
+              "line": 107,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 108,
+              "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+            },
+            {
+              "line": 109,
+              "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+            },
+            {
+              "line": 110,
+              "expression": "expect(report.rows.single.current, 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(report.rows.single.days1To30, 40)"
+            },
+            {
+              "line": 112,
+              "expression": "expect(report.rows.single.days31To60, 0)"
+            },
+            {
+              "line": 113,
+              "expression": "expect(report.openDocuments, hasLength(1))"
+            },
+            {
+              "line": 114,
+              "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+            },
+            {
+              "line": 115,
+              "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(report.openDocuments.single.openAmount, 40)"
+            },
+            {
+              "line": 129,
+              "expression": "expect(persisted, hasLength(3))"
+            },
+            {
+              "line": 130,
+              "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+            },
+            {
+              "line": 135,
+              "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+            },
+            {
+              "line": 137,
+              "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+            }
+          ],
+          "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "requirement_id": "RPT-008.normal",
+      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+      "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 34,
+      "end_line": 139,
+      "assertions": [
+        {
+          "line": 106,
+          "expression": "expect(report.total, 40)"
+        },
+        {
+          "line": 107,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 108,
+          "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+        },
+        {
+          "line": 110,
+          "expression": "expect(report.rows.single.current, 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(report.rows.single.days1To30, 40)"
+        },
+        {
+          "line": 112,
+          "expression": "expect(report.rows.single.days31To60, 0)"
+        },
+        {
+          "line": 113,
+          "expression": "expect(report.openDocuments, hasLength(1))"
+        },
+        {
+          "line": 114,
+          "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+        },
+        {
+          "line": 115,
+          "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(report.openDocuments.single.openAmount, 40)"
+        },
+        {
+          "line": 129,
+          "expression": "expect(persisted, hasLength(3))"
+        },
+        {
+          "line": 130,
+          "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+        },
+        {
+          "line": 135,
+          "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+        },
+        {
+          "line": 137,
+          "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+        }
+      ],
+      "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "requirement_id": "RPT-008.normal",
+          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+          "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+          "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 34,
+          "end_line": 139,
+          "assertions": [
+            {
+              "line": 106,
+              "expression": "expect(report.total, 40)"
+            },
+            {
+              "line": 107,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 108,
+              "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+            },
+            {
+              "line": 109,
+              "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+            },
+            {
+              "line": 110,
+              "expression": "expect(report.rows.single.current, 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(report.rows.single.days1To30, 40)"
+            },
+            {
+              "line": 112,
+              "expression": "expect(report.rows.single.days31To60, 0)"
+            },
+            {
+              "line": 113,
+              "expression": "expect(report.openDocuments, hasLength(1))"
+            },
+            {
+              "line": 114,
+              "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+            },
+            {
+              "line": 115,
+              "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(report.openDocuments.single.openAmount, 40)"
+            },
+            {
+              "line": 129,
+              "expression": "expect(persisted, hasLength(3))"
+            },
+            {
+              "line": 130,
+              "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+            },
+            {
+              "line": 135,
+              "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+            },
+            {
+              "line": 137,
+              "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+            }
+          ],
+          "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "requirement_id": "RPT-008.physical_reads_writes",
+      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+      "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 34,
+      "end_line": 139,
+      "assertions": [
+        {
+          "line": 106,
+          "expression": "expect(report.total, 40)"
+        },
+        {
+          "line": 107,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 108,
+          "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+        },
+        {
+          "line": 110,
+          "expression": "expect(report.rows.single.current, 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(report.rows.single.days1To30, 40)"
+        },
+        {
+          "line": 112,
+          "expression": "expect(report.rows.single.days31To60, 0)"
+        },
+        {
+          "line": 113,
+          "expression": "expect(report.openDocuments, hasLength(1))"
+        },
+        {
+          "line": 114,
+          "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+        },
+        {
+          "line": 115,
+          "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(report.openDocuments.single.openAmount, 40)"
+        },
+        {
+          "line": 129,
+          "expression": "expect(persisted, hasLength(3))"
+        },
+        {
+          "line": 130,
+          "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+        },
+        {
+          "line": 135,
+          "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+        },
+        {
+          "line": 137,
+          "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+        }
+      ],
+      "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "requirement_id": "RPT-008.physical_reads_writes",
+          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+          "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+          "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 34,
+          "end_line": 139,
+          "assertions": [
+            {
+              "line": 106,
+              "expression": "expect(report.total, 40)"
+            },
+            {
+              "line": 107,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 108,
+              "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+            },
+            {
+              "line": 109,
+              "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+            },
+            {
+              "line": 110,
+              "expression": "expect(report.rows.single.current, 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(report.rows.single.days1To30, 40)"
+            },
+            {
+              "line": 112,
+              "expression": "expect(report.rows.single.days31To60, 0)"
+            },
+            {
+              "line": 113,
+              "expression": "expect(report.openDocuments, hasLength(1))"
+            },
+            {
+              "line": 114,
+              "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+            },
+            {
+              "line": 115,
+              "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(report.openDocuments.single.openAmount, 40)"
+            },
+            {
+              "line": 129,
+              "expression": "expect(persisted, hasLength(3))"
+            },
+            {
+              "line": 130,
+              "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+            },
+            {
+              "line": 135,
+              "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+            },
+            {
+              "line": 137,
+              "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+            }
+          ],
+          "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+      "requirement_id": "ACC-005.cross_module",
+      "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
+      "selector": "receipt posting consumes the configured receivable account role",
+      "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 82,
+      "assertions": [
+        {
+          "line": 69,
+          "expression": "expect(lines, hasLength(2))"
+        },
+        {
+          "line": 74,
+          "expression": "expect(cashLine.read<double>('debit'), 23.45)"
+        },
+        {
+          "line": 75,
+          "expression": "expect(cashLine.read<double>('credit'), 0)"
+        },
+        {
+          "line": 76,
+          "expression": "expect(receivableLine.read<double>('debit'), 0)"
+        },
+        {
+          "line": 77,
+          "expression": "expect(receivableLine.read<double>('credit'), 23.45)"
+        },
+        {
+          "line": 78,
+          "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('debit')), 23.45)"
+        },
+        {
+          "line": 80,
+          "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('credit')), 23.45)"
+        }
+      ],
+      "declaration_sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+          "requirement_id": "ACC-005.cross_module",
+          "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+          "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
+          "selector": "receipt posting consumes the configured receivable account role",
+          "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 82,
+          "assertions": [
+            {
+              "line": 69,
+              "expression": "expect(lines, hasLength(2))"
+            },
+            {
+              "line": 74,
+              "expression": "expect(cashLine.read<double>('debit'), 23.45)"
+            },
+            {
+              "line": 75,
+              "expression": "expect(cashLine.read<double>('credit'), 0)"
+            },
+            {
+              "line": 76,
+              "expression": "expect(receivableLine.read<double>('debit'), 0)"
+            },
+            {
+              "line": 77,
+              "expression": "expect(receivableLine.read<double>('credit'), 23.45)"
+            },
+            {
+              "line": 78,
+              "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('debit')), 23.45)"
+            },
+            {
+              "line": 80,
+              "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('credit')), 23.45)"
+            }
+          ],
+          "declaration_sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+      "requirement_id": "SUP-004.retry_idempotency",
+      "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase settlement replay with same key posts only one supplier payment",
+      "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 2698,
+      "end_line": 2743,
+      "assertions": [
+        {
+          "line": 2725,
+          "expression": "expect(first.paidAmount, 5)"
+        },
+        {
+          "line": 2726,
+          "expression": "expect(first.balanceDue, 7)"
+        },
+        {
+          "line": 2727,
+          "expression": "expect(replay.paidAmount, 5)"
+        },
+        {
+          "line": 2728,
+          "expression": "expect(replay.balanceDue, 7)"
+        },
+        {
+          "line": 2729,
+          "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
+        },
+        {
+          "line": 2730,
+          "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
+        },
+        {
+          "line": 2742,
+          "expression": "expect(syncRows, isNotEmpty)"
+        }
+      ],
+      "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "PARTIAL",
+        "reason": "Existing witness posts an allocated purchase settlement, but SUP-004 is the unallocated supplier-account route. Preserve the fixture as separate purchase evidence.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+          "requirement_id": "SUP-004.retry_idempotency",
+          "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+          "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+          "selector": "purchase settlement replay with same key posts only one supplier payment",
+          "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 2698,
+          "end_line": 2743,
+          "assertions": [
+            {
+              "line": 2725,
+              "expression": "expect(first.paidAmount, 5)"
+            },
+            {
+              "line": 2726,
+              "expression": "expect(first.balanceDue, 7)"
+            },
+            {
+              "line": 2727,
+              "expression": "expect(replay.paidAmount, 5)"
+            },
+            {
+              "line": 2728,
+              "expression": "expect(replay.balanceDue, 7)"
+            },
+            {
+              "line": 2729,
+              "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
+            },
+            {
+              "line": 2730,
+              "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
+            },
+            {
+              "line": 2742,
+              "expression": "expect(syncRows, isNotEmpty)"
+            }
+          ],
+          "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "requirement_id": "MFG-001.normal",
+      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 51,
+      "end_line": 110,
+      "assertions": [
+        {
+          "line": 76,
+          "expression": "expect(bom.name, 'Bracket assembly')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(bom.notes, 'two raw inputs')"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bom.outputProductId, _finishedId)"
+        },
+        {
+          "line": 79,
+          "expression": "expect(bom.outputProductName, 'Assembly')"
+        },
+        {
+          "line": 80,
+          "expression": "expect(bom.outputQuantity, 2)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        },
+        {
+          "line": 86,
+          "expression": "expect(bom.unitCost, 14.5)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+        },
+        {
+          "line": 91,
+          "expression": "expect(saved.toJson(), bom.toJson())"
+        },
+        {
+          "line": 92,
+          "expression": "expect(await _activeBomCount(bom.id), 1)"
+        },
+        {
+          "line": 101,
+          "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        }
+      ],
+      "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "requirement_id": "MFG-001.normal",
+          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+          "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+          "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 51,
+          "end_line": 110,
+          "assertions": [
+            {
+              "line": 76,
+              "expression": "expect(bom.name, 'Bracket assembly')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(bom.notes, 'two raw inputs')"
+            },
+            {
+              "line": 78,
+              "expression": "expect(bom.outputProductId, _finishedId)"
+            },
+            {
+              "line": 79,
+              "expression": "expect(bom.outputProductName, 'Assembly')"
+            },
+            {
+              "line": 80,
+              "expression": "expect(bom.outputQuantity, 2)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            },
+            {
+              "line": 86,
+              "expression": "expect(bom.unitCost, 14.5)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+            },
+            {
+              "line": 91,
+              "expression": "expect(saved.toJson(), bom.toJson())"
+            },
+            {
+              "line": 92,
+              "expression": "expect(await _activeBomCount(bom.id), 1)"
+            },
+            {
+              "line": 101,
+              "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            }
+          ],
+          "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "requirement_id": "MFG-001.calculation",
+      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 51,
+      "end_line": 110,
+      "assertions": [
+        {
+          "line": 76,
+          "expression": "expect(bom.name, 'Bracket assembly')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(bom.notes, 'two raw inputs')"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bom.outputProductId, _finishedId)"
+        },
+        {
+          "line": 79,
+          "expression": "expect(bom.outputProductName, 'Assembly')"
+        },
+        {
+          "line": 80,
+          "expression": "expect(bom.outputQuantity, 2)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        },
+        {
+          "line": 86,
+          "expression": "expect(bom.unitCost, 14.5)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+        },
+        {
+          "line": 91,
+          "expression": "expect(saved.toJson(), bom.toJson())"
+        },
+        {
+          "line": 92,
+          "expression": "expect(await _activeBomCount(bom.id), 1)"
+        },
+        {
+          "line": 101,
+          "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        }
+      ],
+      "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "requirement_id": "MFG-001.calculation",
+          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+          "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+          "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 51,
+          "end_line": 110,
+          "assertions": [
+            {
+              "line": 76,
+              "expression": "expect(bom.name, 'Bracket assembly')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(bom.notes, 'two raw inputs')"
+            },
+            {
+              "line": 78,
+              "expression": "expect(bom.outputProductId, _finishedId)"
+            },
+            {
+              "line": 79,
+              "expression": "expect(bom.outputProductName, 'Assembly')"
+            },
+            {
+              "line": 80,
+              "expression": "expect(bom.outputQuantity, 2)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            },
+            {
+              "line": 86,
+              "expression": "expect(bom.unitCost, 14.5)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+            },
+            {
+              "line": 91,
+              "expression": "expect(saved.toJson(), bom.toJson())"
+            },
+            {
+              "line": 92,
+              "expression": "expect(await _activeBomCount(bom.id), 1)"
+            },
+            {
+              "line": 101,
+              "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            }
+          ],
+          "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "requirement_id": "MFG-001.physical_reads_writes",
+      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 51,
+      "end_line": 110,
+      "assertions": [
+        {
+          "line": 76,
+          "expression": "expect(bom.name, 'Bracket assembly')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(bom.notes, 'two raw inputs')"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bom.outputProductId, _finishedId)"
+        },
+        {
+          "line": 79,
+          "expression": "expect(bom.outputProductName, 'Assembly')"
+        },
+        {
+          "line": 80,
+          "expression": "expect(bom.outputQuantity, 2)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        },
+        {
+          "line": 86,
+          "expression": "expect(bom.unitCost, 14.5)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+        },
+        {
+          "line": 91,
+          "expression": "expect(saved.toJson(), bom.toJson())"
+        },
+        {
+          "line": 92,
+          "expression": "expect(await _activeBomCount(bom.id), 1)"
+        },
+        {
+          "line": 101,
+          "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        }
+      ],
+      "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "requirement_id": "MFG-001.physical_reads_writes",
+          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+          "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+          "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 51,
+          "end_line": 110,
+          "assertions": [
+            {
+              "line": 76,
+              "expression": "expect(bom.name, 'Bracket assembly')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(bom.notes, 'two raw inputs')"
+            },
+            {
+              "line": 78,
+              "expression": "expect(bom.outputProductId, _finishedId)"
+            },
+            {
+              "line": 79,
+              "expression": "expect(bom.outputProductName, 'Assembly')"
+            },
+            {
+              "line": 80,
+              "expression": "expect(bom.outputQuantity, 2)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            },
+            {
+              "line": 86,
+              "expression": "expect(bom.unitCost, 14.5)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+            },
+            {
+              "line": 91,
+              "expression": "expect(saved.toJson(), bom.toJson())"
+            },
+            {
+              "line": 92,
+              "expression": "expect(await _activeBomCount(bom.id), 1)"
+            },
+            {
+              "line": 101,
+              "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            }
+          ],
+          "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "requirement_id": "MFG-001.cross_module",
+      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 51,
+      "end_line": 110,
+      "assertions": [
+        {
+          "line": 76,
+          "expression": "expect(bom.name, 'Bracket assembly')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(bom.notes, 'two raw inputs')"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bom.outputProductId, _finishedId)"
+        },
+        {
+          "line": 79,
+          "expression": "expect(bom.outputProductName, 'Assembly')"
+        },
+        {
+          "line": 80,
+          "expression": "expect(bom.outputQuantity, 2)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        },
+        {
+          "line": 86,
+          "expression": "expect(bom.unitCost, 14.5)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+        },
+        {
+          "line": 91,
+          "expression": "expect(saved.toJson(), bom.toJson())"
+        },
+        {
+          "line": 92,
+          "expression": "expect(await _activeBomCount(bom.id), 1)"
+        },
+        {
+          "line": 101,
+          "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+        }
+      ],
+      "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "requirement_id": "MFG-001.cross_module",
+          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+          "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+          "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 51,
+          "end_line": 110,
+          "assertions": [
+            {
+              "line": 76,
+              "expression": "expect(bom.name, 'Bracket assembly')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(bom.notes, 'two raw inputs')"
+            },
+            {
+              "line": 78,
+              "expression": "expect(bom.outputProductId, _finishedId)"
+            },
+            {
+              "line": 79,
+              "expression": "expect(bom.outputProductName, 'Assembly')"
+            },
+            {
+              "line": 80,
+              "expression": "expect(bom.outputQuantity, 2)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            },
+            {
+              "line": 86,
+              "expression": "expect(bom.unitCost, 14.5)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+            },
+            {
+              "line": 91,
+              "expression": "expect(saved.toJson(), bom.toJson())"
+            },
+            {
+              "line": 92,
+              "expression": "expect(await _activeBomCount(bom.id), 1)"
+            },
+            {
+              "line": 101,
+              "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+            }
+          ],
+          "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "requirement_id": "MFG-001.failure_atomicity",
+      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
+      "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 112,
+      "end_line": 142,
+      "assertions": [
+        {
+          "line": 121,
+          "expression": "expectLater( store.inventory.createBillOfMaterials( name: 'Failure probe', outputProductId: _finishedId, outputQuantity: 1, components: const [ BillOfMaterialsLine(productId: _rawAId, productName: '', quantity: 1), ], ), throwsA(predicate<Object>((error) => error.toString().contains('m02-w1 injected BOM line failure'))), )"
+        },
+        {
+          "line": 133,
+          "expression": "expect(await BusinessSqliteStore.readBillOfMaterials(db), isEmpty)"
+        },
+        {
+          "line": 134,
+          "expression": "expect(store.inventory.billsOfMaterials, isEmpty)"
+        },
+        {
+          "line": 135,
+          "expression": "expect(store.sync.changes.where((event) => event.entityType == 'bill_of_materials'), isEmpty)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(await db.customSelect( \"SELECT id FROM sync_events WHERE entity_type = 'bill_of_materials'\", ).get(), isEmpty)"
+        }
+      ],
+      "declaration_sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "requirement_id": "MFG-001.failure_atomicity",
+          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+          "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
+          "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 112,
+          "end_line": 142,
+          "assertions": [
+            {
+              "line": 121,
+              "expression": "expectLater( store.inventory.createBillOfMaterials( name: 'Failure probe', outputProductId: _finishedId, outputQuantity: 1, components: const [ BillOfMaterialsLine(productId: _rawAId, productName: '', quantity: 1), ], ), throwsA(predicate<Object>((error) => error.toString().contains('m02-w1 injected BOM line failure'))), )"
+            },
+            {
+              "line": 133,
+              "expression": "expect(await BusinessSqliteStore.readBillOfMaterials(db), isEmpty)"
+            },
+            {
+              "line": 134,
+              "expression": "expect(store.inventory.billsOfMaterials, isEmpty)"
+            },
+            {
+              "line": 135,
+              "expression": "expect(store.sync.changes.where((event) => event.entityType == 'bill_of_materials'), isEmpty)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(await db.customSelect( \"SELECT id FROM sync_events WHERE entity_type = 'bill_of_materials'\", ).get(), isEmpty)"
+            }
+          ],
+          "declaration_sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+      "requirement_id": "MFG-002.cross_module",
+      "witness_ref": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+      "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
+      "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
+      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 85,
+      "assertions": [
+        {
+          "line": 66,
+          "expression": "expect(updated.components.single.productName, 'Catalog component')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(updated.components.single.unitCost, 11)"
+        },
+        {
+          "line": 68,
+          "expression": "expect(updated.unitCost, 16.5)"
+        },
+        {
+          "line": 80,
+          "expression": "expect(row.read<String>('product_id'), componentId)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(row.read<String>('product_name'), 'Catalog component')"
+        },
+        {
+          "line": 82,
+          "expression": "expect(row.read<double>('unit_cost'), 11)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(row.read<double>('quantity'), 3)"
+        },
+        {
+          "line": 84,
+          "expression": "expect(row.read<double>('output_quantity'), 2)"
+        }
+      ],
+      "declaration_sha256": "9c0e07ece23e902450ea5f3d9b1009af96751a4a54d72505b61b701db6ae52ce",
+      "worker": "M02-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real recipe update consumes the catalog component’s new cost 11 while ignoring the stale submitted cost of 1. Independent SQLite component quantity 3 and recipe output quantity 2 support the expected assembly unit cost 16.50.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+          "requirement_id": "MFG-002.cross_module",
+          "witness_ref": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+          "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
+          "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
+          "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 85,
+          "assertions": [
+            {
+              "line": 66,
+              "expression": "expect(updated.components.single.productName, 'Catalog component')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(updated.components.single.unitCost, 11)"
+            },
+            {
+              "line": 68,
+              "expression": "expect(updated.unitCost, 16.5)"
+            },
+            {
+              "line": 80,
+              "expression": "expect(row.read<String>('product_id'), componentId)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(row.read<String>('product_name'), 'Catalog component')"
+            },
+            {
+              "line": 82,
+              "expression": "expect(row.read<double>('unit_cost'), 11)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(row.read<double>('quantity'), 3)"
+            },
+            {
+              "line": 84,
+              "expression": "expect(row.read<double>('output_quantity'), 2)"
+            }
+          ],
+          "declaration_sha256": "9c0e07ece23e902450ea5f3d9b1009af96751a4a54d72505b61b701db6ae52ce",
+          "worker": "M02-W2"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "7ef04aa6acdab23579390c0eae22338952315690",
+      "requirement_id": "MFG-005.concurrency",
+      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+      "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+      "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+      "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 16,
+      "end_line": 89,
+      "assertions": [
+        {
+          "line": 63,
+          "expression": "expect(started.map((order) => order.id).toSet(), hasLength(2))"
+        },
+        {
+          "line": 66,
+          "expression": "expect(observed, hasLength(2))"
+        },
+        {
+          "line": 67,
+          "expression": "expect( observed.map((order) => (order.quantity, order.notes, order.status)).toSet(), { (2.0, 'first concurrent start', 'in_progress'), (5.0, 'second concurrent start', 'in_progress'), }, )"
+        },
+        {
+          "line": 79,
+          "expression": "expect(relevantEvents, hasLength(2))"
+        },
+        {
+          "line": 80,
+          "expression": "expect( relevantEvents.map((event) => (event.payload['quantity'] as num, event.payload['notes'] as String, event.payload['status'] as String)).toSet(), { (2, 'first concurrent start', 'in_progress'), (5, 'second concurrent start', 'in_progress'), }, )"
+        }
+      ],
+      "declaration_sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
+      "worker": "M02-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "7ef04aa6acdab23579390c0eae22338952315690",
+          "requirement_id": "MFG-005.concurrency",
+          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+          "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+          "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+          "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 16,
+          "end_line": 89,
+          "assertions": [
+            {
+              "line": 63,
+              "expression": "expect(started.map((order) => order.id).toSet(), hasLength(2))"
+            },
+            {
+              "line": 66,
+              "expression": "expect(observed, hasLength(2))"
+            },
+            {
+              "line": 67,
+              "expression": "expect( observed.map((order) => (order.quantity, order.notes, order.status)).toSet(), { (2.0, 'first concurrent start', 'in_progress'), (5.0, 'second concurrent start', 'in_progress'), }, )"
+            },
+            {
+              "line": 79,
+              "expression": "expect(relevantEvents, hasLength(2))"
+            },
+            {
+              "line": 80,
+              "expression": "expect( relevantEvents.map((event) => (event.payload['quantity'] as num, event.payload['notes'] as String, event.payload['status'] as String)).toSet(), { (2, 'first concurrent start', 'in_progress'), (5, 'second concurrent start', 'in_progress'), }, )"
+            }
+          ],
+          "declaration_sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
+          "worker": "M02-W3"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "7ef04aa6acdab23579390c0eae22338952315690",
+      "requirement_id": "SET-013.restart",
+      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+      "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 30,
+      "assertions": [
+        {
+          "line": 15,
+          "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+        },
+        {
+          "line": 19,
+          "expression": "expect(status.sqliteFoundationReady, isTrue)"
+        },
+        {
+          "line": 29,
+          "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+        }
+      ],
+      "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+      "worker": "M02-W3",
+      "architect_review": {
+        "status": "PARTIAL",
+        "reason": "Original witness changes the application language. The exact indexed function configures keyboard shortcuts and requires its own persisted input mapping.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "7ef04aa6acdab23579390c0eae22338952315690",
+          "requirement_id": "SET-013.restart",
+          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+          "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+          "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+          "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 30,
+          "assertions": [
+            {
+              "line": 15,
+              "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+            },
+            {
+              "line": 19,
+              "expression": "expect(status.sqliteFoundationReady, isTrue)"
+            },
+            {
+              "line": 29,
+              "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+            }
+          ],
+          "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+          "worker": "M02-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "requirement_id": "AUX-051.cross_module",
+      "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+      "selector": "assistant PDF export writes a PDF to the selected report file",
+      "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 36,
+      "end_line": 86,
+      "assertions": [
+        {
+          "line": 74,
+          "expression": "expect(picker.requestedNames, ['sales-summary.pdf'])"
+        },
+        {
+          "line": 75,
+          "expression": "expect(picker.requestedExtensions, [['pdf']])"
+        },
+        {
+          "line": 76,
+          "expression": "expect(await output.exists(), isTrue)"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bytes.length, greaterThan(1000))"
+        },
+        {
+          "line": 80,
+          "expression": "expect(pdf, startsWith('%PDF-'))"
+        },
+        {
+          "line": 81,
+          "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+        }
+      ],
+      "declaration_sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
+      "worker": "M03-W1",
+      "architect_review": {
+        "status": "PARTIAL",
+        "reason": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+          "requirement_id": "AUX-051.cross_module",
+          "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+          "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+          "selector": "assistant PDF export writes a PDF to the selected report file",
+          "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 36,
+          "end_line": 86,
+          "assertions": [
+            {
+              "line": 74,
+              "expression": "expect(picker.requestedNames, ['sales-summary.pdf'])"
+            },
+            {
+              "line": 75,
+              "expression": "expect(picker.requestedExtensions, [['pdf']])"
+            },
+            {
+              "line": 76,
+              "expression": "expect(await output.exists(), isTrue)"
+            },
+            {
+              "line": 78,
+              "expression": "expect(bytes.length, greaterThan(1000))"
+            },
+            {
+              "line": 80,
+              "expression": "expect(pdf, startsWith('%PDF-'))"
+            },
+            {
+              "line": 81,
+              "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+            }
+          ],
+          "declaration_sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
+          "worker": "M03-W1"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "requirement_id": "SYS-006.normal",
+      "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+      "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 46,
+      "end_line": 97,
+      "assertions": [
+        {
+          "line": 55,
+          "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+        },
+        {
+          "line": 81,
+          "expression": "expect(service.rebuildCalls, 1)"
+        },
+        {
+          "line": 82,
+          "expression": "expect(result.ok, isTrue)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+        },
+        {
+          "line": 84,
+          "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+        },
+        {
+          "line": 85,
+          "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+        },
+        {
+          "line": 91,
+          "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+        }
+      ],
+      "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "requirement_id": "SYS-006.normal",
+          "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+          "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+          "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 46,
+          "end_line": 97,
+          "assertions": [
+            {
+              "line": 55,
+              "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+            },
+            {
+              "line": 81,
+              "expression": "expect(service.rebuildCalls, 1)"
+            },
+            {
+              "line": 82,
+              "expression": "expect(result.ok, isTrue)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+            },
+            {
+              "line": 84,
+              "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+            },
+            {
+              "line": 85,
+              "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+            },
+            {
+              "line": 91,
+              "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+            }
+          ],
+          "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "requirement_id": "SYS-006.sync",
+      "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+      "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 46,
+      "end_line": 97,
+      "assertions": [
+        {
+          "line": 55,
+          "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+        },
+        {
+          "line": 81,
+          "expression": "expect(service.rebuildCalls, 1)"
+        },
+        {
+          "line": 82,
+          "expression": "expect(result.ok, isTrue)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+        },
+        {
+          "line": 84,
+          "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+        },
+        {
+          "line": 85,
+          "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+        },
+        {
+          "line": 91,
+          "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+        }
+      ],
+      "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "requirement_id": "SYS-006.sync",
+          "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+          "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+          "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 46,
+          "end_line": 97,
+          "assertions": [
+            {
+              "line": 55,
+              "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+            },
+            {
+              "line": 81,
+              "expression": "expect(service.rebuildCalls, 1)"
+            },
+            {
+              "line": 82,
+              "expression": "expect(result.ok, isTrue)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+            },
+            {
+              "line": 84,
+              "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+            },
+            {
+              "line": 85,
+              "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+            },
+            {
+              "line": 91,
+              "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+            }
+          ],
+          "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+      "requirement_id": "AUX-042.calculation",
+      "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+      "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 10,
+      "end_line": 61,
+      "assertions": [
+        {
+          "line": 51,
+          "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
+        }
+      ],
+      "declaration_sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+          "requirement_id": "AUX-042.calculation",
+          "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+          "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+          "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+          "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 10,
+          "end_line": 61,
+          "assertions": [
+            {
+              "line": 51,
+              "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
+            }
+          ],
+          "declaration_sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
+          "worker": "M03-W3"
+        }
+      }
     }
   ],
   "architect_decisions": {
@@ -38288,6 +40152,972 @@
           }
         ],
         "declaration_sha256": "506b285f5c3f96a4f8b10ad069316473532f9c66674d61eb30a67ca61f485662"
+      }
+    },
+    "RPT-008.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+      "case": {
+        "manager": "M01",
+        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "requirement_id": "RPT-008.calculation",
+        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 34,
+        "end_line": 139,
+        "assertions": [
+          {
+            "line": 106,
+            "expression": "expect(report.total, 40)"
+          },
+          {
+            "line": 107,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 108,
+            "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+          },
+          {
+            "line": 109,
+            "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+          },
+          {
+            "line": 110,
+            "expression": "expect(report.rows.single.current, 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(report.rows.single.days1To30, 40)"
+          },
+          {
+            "line": 112,
+            "expression": "expect(report.rows.single.days31To60, 0)"
+          },
+          {
+            "line": 113,
+            "expression": "expect(report.openDocuments, hasLength(1))"
+          },
+          {
+            "line": 114,
+            "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+          },
+          {
+            "line": 115,
+            "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(report.openDocuments.single.openAmount, 40)"
+          },
+          {
+            "line": 129,
+            "expression": "expect(persisted, hasLength(3))"
+          },
+          {
+            "line": 130,
+            "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+          },
+          {
+            "line": 135,
+            "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+          },
+          {
+            "line": 137,
+            "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+          }
+        ],
+        "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+        "worker": "M01-W1"
+      }
+    },
+    "RPT-008.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+      "case": {
+        "manager": "M01",
+        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "requirement_id": "RPT-008.normal",
+        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 34,
+        "end_line": 139,
+        "assertions": [
+          {
+            "line": 106,
+            "expression": "expect(report.total, 40)"
+          },
+          {
+            "line": 107,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 108,
+            "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+          },
+          {
+            "line": 109,
+            "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+          },
+          {
+            "line": 110,
+            "expression": "expect(report.rows.single.current, 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(report.rows.single.days1To30, 40)"
+          },
+          {
+            "line": 112,
+            "expression": "expect(report.rows.single.days31To60, 0)"
+          },
+          {
+            "line": 113,
+            "expression": "expect(report.openDocuments, hasLength(1))"
+          },
+          {
+            "line": 114,
+            "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+          },
+          {
+            "line": 115,
+            "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(report.openDocuments.single.openAmount, 40)"
+          },
+          {
+            "line": 129,
+            "expression": "expect(persisted, hasLength(3))"
+          },
+          {
+            "line": 130,
+            "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+          },
+          {
+            "line": 135,
+            "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+          },
+          {
+            "line": 137,
+            "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+          }
+        ],
+        "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+        "worker": "M01-W1"
+      }
+    },
+    "RPT-008.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
+      "case": {
+        "manager": "M01",
+        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "requirement_id": "RPT-008.physical_reads_writes",
+        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 34,
+        "end_line": 139,
+        "assertions": [
+          {
+            "line": 106,
+            "expression": "expect(report.total, 40)"
+          },
+          {
+            "line": 107,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 108,
+            "expression": "expect(report.rows.single.partyId, 'w1-customer')"
+          },
+          {
+            "line": 109,
+            "expression": "expect(report.rows.single.partyName, 'W1 Customer')"
+          },
+          {
+            "line": 110,
+            "expression": "expect(report.rows.single.current, 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(report.rows.single.days1To30, 40)"
+          },
+          {
+            "line": 112,
+            "expression": "expect(report.rows.single.days31To60, 0)"
+          },
+          {
+            "line": 113,
+            "expression": "expect(report.openDocuments, hasLength(1))"
+          },
+          {
+            "line": 114,
+            "expression": "expect(report.openDocuments.single.number, 'w1-new-invoice')"
+          },
+          {
+            "line": 115,
+            "expression": "expect(report.openDocuments.single.originalAmount, 60)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(report.openDocuments.single.openAmount, 40)"
+          },
+          {
+            "line": 129,
+            "expression": "expect(persisted, hasLength(3))"
+          },
+          {
+            "line": 130,
+            "expression": "expect(persisted.map((row) => row.data['reference_id']).toList(), <String>[ 'w1-old-invoice', 'w1-new-invoice', 'w1-receipt-120', ])"
+          },
+          {
+            "line": 135,
+            "expression": "expect(persisted.every((row) => row.data['status'] == 'posted'), isTrue)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(persisted.map((row) => row.data['debit']).toList(), <int>[100, 60, 0])"
+          },
+          {
+            "line": 137,
+            "expression": "expect(persisted.map((row) => row.data['credit']).toList(), <int>[0, 0, 120])"
+          }
+        ],
+        "declaration_sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+        "worker": "M01-W1"
+      }
+    },
+    "ACC-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
+      "case": {
+        "manager": "M01",
+        "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+        "requirement_id": "ACC-005.cross_module",
+        "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
+        "selector": "receipt posting consumes the configured receivable account role",
+        "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 82,
+        "assertions": [
+          {
+            "line": 69,
+            "expression": "expect(lines, hasLength(2))"
+          },
+          {
+            "line": 74,
+            "expression": "expect(cashLine.read<double>('debit'), 23.45)"
+          },
+          {
+            "line": 75,
+            "expression": "expect(cashLine.read<double>('credit'), 0)"
+          },
+          {
+            "line": 76,
+            "expression": "expect(receivableLine.read<double>('debit'), 0)"
+          },
+          {
+            "line": 77,
+            "expression": "expect(receivableLine.read<double>('credit'), 23.45)"
+          },
+          {
+            "line": 78,
+            "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('debit')), 23.45)"
+          },
+          {
+            "line": 80,
+            "expression": "expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('credit')), 23.45)"
+          }
+        ],
+        "declaration_sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
+        "worker": "M01-W2"
+      }
+    },
+    "SUP-004.retry_idempotency": {
+      "status": "PARTIAL",
+      "reason": "Existing witness posts an allocated purchase settlement, but SUP-004 is the unallocated supplier-account route. Preserve the fixture as separate purchase evidence.",
+      "case": {
+        "manager": "M01",
+        "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+        "requirement_id": "SUP-004.retry_idempotency",
+        "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase settlement replay with same key posts only one supplier payment",
+        "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 2698,
+        "end_line": 2743,
+        "assertions": [
+          {
+            "line": 2725,
+            "expression": "expect(first.paidAmount, 5)"
+          },
+          {
+            "line": 2726,
+            "expression": "expect(first.balanceDue, 7)"
+          },
+          {
+            "line": 2727,
+            "expression": "expect(replay.paidAmount, 5)"
+          },
+          {
+            "line": 2728,
+            "expression": "expect(replay.balanceDue, 7)"
+          },
+          {
+            "line": 2729,
+            "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
+          },
+          {
+            "line": 2730,
+            "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
+          },
+          {
+            "line": 2742,
+            "expression": "expect(syncRows, isNotEmpty)"
+          }
+        ],
+        "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
+        "worker": "M01-W3"
+      }
+    },
+    "MFG-001.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+      "case": {
+        "manager": "M02",
+        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "requirement_id": "MFG-001.normal",
+        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+        "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+        "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 51,
+        "end_line": 110,
+        "assertions": [
+          {
+            "line": 76,
+            "expression": "expect(bom.name, 'Bracket assembly')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(bom.notes, 'two raw inputs')"
+          },
+          {
+            "line": 78,
+            "expression": "expect(bom.outputProductId, _finishedId)"
+          },
+          {
+            "line": 79,
+            "expression": "expect(bom.outputProductName, 'Assembly')"
+          },
+          {
+            "line": 80,
+            "expression": "expect(bom.outputQuantity, 2)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          },
+          {
+            "line": 86,
+            "expression": "expect(bom.unitCost, 14.5)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+          },
+          {
+            "line": 91,
+            "expression": "expect(saved.toJson(), bom.toJson())"
+          },
+          {
+            "line": 92,
+            "expression": "expect(await _activeBomCount(bom.id), 1)"
+          },
+          {
+            "line": 101,
+            "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          }
+        ],
+        "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+        "worker": "M02-W1"
+      }
+    },
+    "MFG-001.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+      "case": {
+        "manager": "M02",
+        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "requirement_id": "MFG-001.calculation",
+        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+        "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+        "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 51,
+        "end_line": 110,
+        "assertions": [
+          {
+            "line": 76,
+            "expression": "expect(bom.name, 'Bracket assembly')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(bom.notes, 'two raw inputs')"
+          },
+          {
+            "line": 78,
+            "expression": "expect(bom.outputProductId, _finishedId)"
+          },
+          {
+            "line": 79,
+            "expression": "expect(bom.outputProductName, 'Assembly')"
+          },
+          {
+            "line": 80,
+            "expression": "expect(bom.outputQuantity, 2)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          },
+          {
+            "line": 86,
+            "expression": "expect(bom.unitCost, 14.5)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+          },
+          {
+            "line": 91,
+            "expression": "expect(saved.toJson(), bom.toJson())"
+          },
+          {
+            "line": 92,
+            "expression": "expect(await _activeBomCount(bom.id), 1)"
+          },
+          {
+            "line": 101,
+            "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          }
+        ],
+        "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+        "worker": "M02-W1"
+      }
+    },
+    "MFG-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+      "case": {
+        "manager": "M02",
+        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "requirement_id": "MFG-001.physical_reads_writes",
+        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+        "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+        "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 51,
+        "end_line": 110,
+        "assertions": [
+          {
+            "line": 76,
+            "expression": "expect(bom.name, 'Bracket assembly')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(bom.notes, 'two raw inputs')"
+          },
+          {
+            "line": 78,
+            "expression": "expect(bom.outputProductId, _finishedId)"
+          },
+          {
+            "line": 79,
+            "expression": "expect(bom.outputProductName, 'Assembly')"
+          },
+          {
+            "line": 80,
+            "expression": "expect(bom.outputQuantity, 2)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          },
+          {
+            "line": 86,
+            "expression": "expect(bom.unitCost, 14.5)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+          },
+          {
+            "line": 91,
+            "expression": "expect(saved.toJson(), bom.toJson())"
+          },
+          {
+            "line": 92,
+            "expression": "expect(await _activeBomCount(bom.id), 1)"
+          },
+          {
+            "line": 101,
+            "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          }
+        ],
+        "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+        "worker": "M02-W1"
+      }
+    },
+    "MFG-001.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
+      "case": {
+        "manager": "M02",
+        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "requirement_id": "MFG-001.cross_module",
+        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+        "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+        "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 51,
+        "end_line": 110,
+        "assertions": [
+          {
+            "line": 76,
+            "expression": "expect(bom.name, 'Bracket assembly')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(bom.notes, 'two raw inputs')"
+          },
+          {
+            "line": 78,
+            "expression": "expect(bom.outputProductId, _finishedId)"
+          },
+          {
+            "line": 79,
+            "expression": "expect(bom.outputProductName, 'Assembly')"
+          },
+          {
+            "line": 80,
+            "expression": "expect(bom.outputQuantity, 2)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(bom.components.map((line) => (line.productId, line.productName, line.quantity, line.unitCost)), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          },
+          {
+            "line": 86,
+            "expression": "expect(bom.unitCost, 14.5)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(store.inventory.billsOfMaterials.single.id, bom.id)"
+          },
+          {
+            "line": 91,
+            "expression": "expect(saved.toJson(), bom.toJson())"
+          },
+          {
+            "line": 92,
+            "expression": "expect(await _activeBomCount(bom.id), 1)"
+          },
+          {
+            "line": 101,
+            "expression": "expect(lines.map((line) => ( line.read<String>('product_id'), line.read<String>('product_name'), line.read<double>('quantity'), line.read<double>('unit_cost'), )), [ (_rawAId, 'Steel plate', 3.0, 7.0), (_rawBId, 'Fastener kit', 2.0, 4.0), ])"
+          }
+        ],
+        "declaration_sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+        "worker": "M02-W1"
+      }
+    },
+    "MFG-001.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
+      "case": {
+        "manager": "M02",
+        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "requirement_id": "MFG-001.failure_atomicity",
+        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+        "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
+        "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 112,
+        "end_line": 142,
+        "assertions": [
+          {
+            "line": 121,
+            "expression": "expectLater( store.inventory.createBillOfMaterials( name: 'Failure probe', outputProductId: _finishedId, outputQuantity: 1, components: const [ BillOfMaterialsLine(productId: _rawAId, productName: '', quantity: 1), ], ), throwsA(predicate<Object>((error) => error.toString().contains('m02-w1 injected BOM line failure'))), )"
+          },
+          {
+            "line": 133,
+            "expression": "expect(await BusinessSqliteStore.readBillOfMaterials(db), isEmpty)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(store.inventory.billsOfMaterials, isEmpty)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(store.sync.changes.where((event) => event.entityType == 'bill_of_materials'), isEmpty)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM sync_events WHERE entity_type = 'bill_of_materials'\", ).get(), isEmpty)"
+          }
+        ],
+        "declaration_sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+        "worker": "M02-W1"
+      }
+    },
+    "MFG-002.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real recipe update consumes the catalog component’s new cost 11 while ignoring the stale submitted cost of 1. Independent SQLite component quantity 3 and recipe output quantity 2 support the expected assembly unit cost 16.50.",
+      "case": {
+        "manager": "M02",
+        "head": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+        "requirement_id": "MFG-002.cross_module",
+        "witness_ref": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+        "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
+        "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
+        "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 85,
+        "assertions": [
+          {
+            "line": 66,
+            "expression": "expect(updated.components.single.productName, 'Catalog component')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(updated.components.single.unitCost, 11)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(updated.unitCost, 16.5)"
+          },
+          {
+            "line": 80,
+            "expression": "expect(row.read<String>('product_id'), componentId)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(row.read<String>('product_name'), 'Catalog component')"
+          },
+          {
+            "line": 82,
+            "expression": "expect(row.read<double>('unit_cost'), 11)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(row.read<double>('quantity'), 3)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(row.read<double>('output_quantity'), 2)"
+          }
+        ],
+        "declaration_sha256": "9c0e07ece23e902450ea5f3d9b1009af96751a4a54d72505b61b701db6ae52ce",
+        "worker": "M02-W2"
+      }
+    },
+    "MFG-005.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
+      "case": {
+        "manager": "M02",
+        "head": "7ef04aa6acdab23579390c0eae22338952315690",
+        "requirement_id": "MFG-005.concurrency",
+        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+        "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+        "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+        "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 16,
+        "end_line": 89,
+        "assertions": [
+          {
+            "line": 63,
+            "expression": "expect(started.map((order) => order.id).toSet(), hasLength(2))"
+          },
+          {
+            "line": 66,
+            "expression": "expect(observed, hasLength(2))"
+          },
+          {
+            "line": 67,
+            "expression": "expect( observed.map((order) => (order.quantity, order.notes, order.status)).toSet(), { (2.0, 'first concurrent start', 'in_progress'), (5.0, 'second concurrent start', 'in_progress'), }, )"
+          },
+          {
+            "line": 79,
+            "expression": "expect(relevantEvents, hasLength(2))"
+          },
+          {
+            "line": 80,
+            "expression": "expect( relevantEvents.map((event) => (event.payload['quantity'] as num, event.payload['notes'] as String, event.payload['status'] as String)).toSet(), { (2, 'first concurrent start', 'in_progress'), (5, 'second concurrent start', 'in_progress'), }, )"
+          }
+        ],
+        "declaration_sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
+        "worker": "M02-W3"
+      }
+    },
+    "SET-013.restart": {
+      "status": "PARTIAL",
+      "reason": "Original witness changes the application language. The exact indexed function configures keyboard shortcuts and requires its own persisted input mapping.",
+      "case": {
+        "manager": "M02",
+        "head": "7ef04aa6acdab23579390c0eae22338952315690",
+        "requirement_id": "SET-013.restart",
+        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+        "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+        "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+        "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 30,
+        "assertions": [
+          {
+            "line": 15,
+            "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+          },
+          {
+            "line": 19,
+            "expression": "expect(status.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 29,
+            "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+          }
+        ],
+        "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+        "worker": "M02-W3"
+      }
+    },
+    "AUX-051.cross_module": {
+      "status": "PARTIAL",
+      "reason": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
+      "case": {
+        "manager": "M03",
+        "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+        "requirement_id": "AUX-051.cross_module",
+        "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+        "selector": "assistant PDF export writes a PDF to the selected report file",
+        "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 36,
+        "end_line": 86,
+        "assertions": [
+          {
+            "line": 74,
+            "expression": "expect(picker.requestedNames, ['sales-summary.pdf'])"
+          },
+          {
+            "line": 75,
+            "expression": "expect(picker.requestedExtensions, [['pdf']])"
+          },
+          {
+            "line": 76,
+            "expression": "expect(await output.exists(), isTrue)"
+          },
+          {
+            "line": 78,
+            "expression": "expect(bytes.length, greaterThan(1000))"
+          },
+          {
+            "line": 80,
+            "expression": "expect(pdf, startsWith('%PDF-'))"
+          },
+          {
+            "line": 81,
+            "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+          }
+        ],
+        "declaration_sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
+        "worker": "M03-W1"
+      }
+    },
+    "SYS-006.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
+      "case": {
+        "manager": "M03",
+        "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "requirement_id": "SYS-006.normal",
+        "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+        "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+        "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 46,
+        "end_line": 97,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+          },
+          {
+            "line": 81,
+            "expression": "expect(service.rebuildCalls, 1)"
+          },
+          {
+            "line": 82,
+            "expression": "expect(result.ok, isTrue)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+          },
+          {
+            "line": 91,
+            "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+          }
+        ],
+        "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+        "worker": "M03-W2"
+      }
+    },
+    "SYS-006.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
+      "case": {
+        "manager": "M03",
+        "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "requirement_id": "SYS-006.sync",
+        "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+        "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+        "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 46,
+        "end_line": 97,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
+          },
+          {
+            "line": 81,
+            "expression": "expect(service.rebuildCalls, 1)"
+          },
+          {
+            "line": 82,
+            "expression": "expect(result.ok, isTrue)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
+          },
+          {
+            "line": 91,
+            "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
+          }
+        ],
+        "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+        "worker": "M03-W2"
+      }
+    },
+    "AUX-042.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
+      "case": {
+        "manager": "M03",
+        "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+        "requirement_id": "AUX-042.calculation",
+        "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+        "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+        "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+        "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 10,
+        "end_line": 61,
+        "assertions": [
+          {
+            "line": 51,
+            "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
+          }
+        ],
+        "declaration_sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
+        "worker": "M03-W3"
       }
     },
     "MFG-002.calculation": {
