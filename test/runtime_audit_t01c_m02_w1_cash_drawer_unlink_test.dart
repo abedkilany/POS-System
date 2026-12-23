@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('M02-W1 Settings unlink clears the linked drawer assignment', (tester) async {
-    tester.view.physicalSize = const Size(1000, 900);
+    tester.view.physicalSize = const Size(1440, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -103,11 +103,6 @@ void main() {
       expect(linkedBefore.read<String>('branch_id'), branchId);
     });
 
-    final unlinkCommitted = Completer<void>();
-    AccountingService.setMutationListener(() {
-      store.notifyListeners();
-      if (!unlinkCommitted.isCompleted) unlinkCommitted.complete();
-    });
     await tester.runAsync(() async {
       await _applyActor(store, const {AppPermission.settingsView}, 'm02-w1-drawer-viewer');
     });
@@ -134,8 +129,15 @@ void main() {
     await _openDeviceSettings(tester, store);
     final enabledUnlink = find.widgetWithText(OutlinedButton, 'Unlink drawer');
     expect(tester.widget<OutlinedButton>(enabledUnlink).onPressed, isNotNull);
-    await tester.tap(enabledUnlink);
-    await tester.runAsync(() => unlinkCommitted.future.timeout(const Duration(seconds: 5)));
+    await tester.ensureVisible(enabledUnlink);
+    final unlinkCommitted = Completer<void>();
+    AccountingService.setMutationListener(() {
+      if (!unlinkCommitted.isCompleted) unlinkCommitted.complete();
+    });
+    await tester.runAsync(() async {
+      await tester.tap(enabledUnlink);
+      await unlinkCommitted.future.timeout(const Duration(seconds: 5));
+    });
     await tester.pumpAndSettle();
 
     await tester.runAsync(() async {
