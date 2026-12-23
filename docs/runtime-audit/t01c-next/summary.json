@@ -1,7 +1,7 @@
 {
   "repository": "abedkilany/POS-System",
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+  "architect_source": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
   "execution": "NOT_RUN",
   "mandatory_keys": 3428,
   "before": {
@@ -11,44 +11,45 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 1022,
-    "ACCEPTED_NOT_RUN": 1560,
-    "BLOCKED": 41,
-    "MISSING": 805
+    "PARTIAL": 1015,
+    "ACCEPTED_NOT_RUN": 1567,
+    "BLOCKED": 42,
+    "MISSING": 804
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 45.5076,
-  "newly_accepted": 248,
+  "accepted_percent_after": 45.7118,
+  "newly_accepted": 255,
   "reopened_or_unanchored": 11,
-  "net_change": 237,
-  "open_mandatory": 1868,
-  "open_historical_planning": 640,
+  "net_change": 244,
+  "open_mandatory": 1861,
+  "open_historical_planning": 634,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 15,
   "candidate_review": {
     "ACCEPTED_NOT_RUN": 241,
-    "PARTIAL": 9,
-    "DUPLICATE": 1
+    "PARTIAL": 8,
+    "DUPLICATE": 1,
+    "PENDING": 6
   },
   "reanchored_baseline_keys": 374,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M02": 71,
-    "M01": 124,
+    "M01": 131,
     "M03": 53
   },
   "remaining_by_responsibility": {
     "M02": 510,
-    "M01": 775,
+    "M01": 768,
     "M03": 583
   },
-  "accepted_distinct_witnesses_now": 715,
+  "accepted_distinct_witnesses_now": 718,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 96,
+  "new_distinct_accepted_witnesses": 99,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 15,
+  "worker_authored_distinct_declarations": 16,
   "worker_authored_distinct_accepted": 14,
   "managers": {
     "m01": {
@@ -88,9 +89,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 8,
       "accepted_authored_declarations": 8,
-      "independently_new_accepted": 124,
+      "independently_new_accepted": 131,
       "newly_opened_again": 1,
-      "remaining": 775,
+      "remaining": 768,
       "lanes": {
         "M01-W3": {
           "still_open": 260,
@@ -102,13 +103,13 @@
           "BLOCKED": 2
         },
         "M01-W1": {
-          "still_open": 255,
+          "still_open": 248,
           "assigned": 299,
-          "PARTIAL": 167,
-          "MISSING": 84,
-          "newly_accepted": 44,
-          "ACCEPTED_NOT_RUN": 44,
-          "BLOCKED": 4
+          "PARTIAL": 160,
+          "MISSING": 83,
+          "newly_accepted": 51,
+          "ACCEPTED_NOT_RUN": 51,
+          "BLOCKED": 5
         },
         "M01-W2": {
           "still_open": 259,
@@ -279,7 +280,7 @@
         "ACCEPTED_NOT_RUN": 4
       },
       "closed_in_ledger": 4,
-      "open_lane_keys": 255,
+      "open_lane_keys": 248,
       "authored_declarations": 2,
       "accepted_authored_declarations": 2
     },
@@ -287,21 +288,23 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w2",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "assigned_keys": 299,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
-        "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart"
+        "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+        "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart"
       ],
-      "claimed": 6,
+      "claimed": 11,
       "candidate_review": {
         "ACCEPTED_NOT_RUN": 4,
-        "PARTIAL": 2
+        "PARTIAL": 1,
+        "PENDING": 6
       },
       "closed_in_ledger": 4,
       "open_lane_keys": 259,
-      "authored_declarations": 2,
+      "authored_declarations": 3,
       "accepted_authored_declarations": 2
     },
     "M01-W3": {

@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+  "architect_source": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -25889,9 +25889,9 @@
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "ACC-005.cross_module",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
       "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -25985,9 +25985,9 @@
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "RPT-009.reversal",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
       "selector": "supplier aging preserves a payable until its reversal date",
       "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -26023,9 +26023,9 @@
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "RPT-009.calculation",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -26135,121 +26135,63 @@
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "RPT-009.cross_module",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
-      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-      "selector": "supplier aging allocates a later payment FIFO across open purchases",
-      "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
+      "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
+      "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 13,
-      "end_line": 112,
+      "line": 15,
+      "end_line": 73,
       "assertions": [
         {
-          "line": 86,
-          "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+          "line": 65,
+          "expression": "expect(expectedPurchaseAmount, 60)"
         },
         {
-          "line": 101,
-          "expression": "expect(report.total, 130)"
-        },
-        {
-          "line": 102,
+          "line": 66,
           "expression": "expect(report.rows, hasLength(1))"
         },
         {
-          "line": 103,
-          "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+          "line": 67,
+          "expression": "expect(report.rows.single.partyId, 'm01w2-aging-supplier')"
         },
         {
-          "line": 104,
-          "expression": "expect(report.rows.single.days61To90, 50)"
+          "line": 68,
+          "expression": "expect(report.total, 40)"
         },
         {
-          "line": 105,
-          "expression": "expect(report.rows.single.days31To60, 80)"
+          "line": 69,
+          "expression": "expect(report.openDocuments, hasLength(1))"
         },
         {
-          "line": 106,
-          "expression": "expect(report.openDocuments, hasLength(2))"
+          "line": 70,
+          "expression": "expect(report.openDocuments.single.id, purchase.id)"
         },
         {
-          "line": 110,
-          "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+          "line": 71,
+          "expression": "expect(report.openDocuments.single.originalAmount, 60)"
         },
         {
-          "line": 111,
-          "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+          "line": 72,
+          "expression": "expect(report.openDocuments.single.openAmount, 40)"
         }
       ],
-      "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "declaration_sha256": "0294f7225c49fdc731f57e9618e69c127362fbaaf6ea0244816fadf8b68c499e",
       "worker": "M01-W2",
       "architect_review": {
-        "status": "PARTIAL",
-        "reason": "The fixture drives the accounting aging computation from direct journal seeds. It does not exercise posting through the independent supplier/purchase module boundary.",
-        "reviewed_case": {
-          "manager": "M01",
-          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
-          "requirement_id": "RPT-009.cross_module",
-          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
-          "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-          "selector": "supplier aging allocates a later payment FIFO across open purchases",
-          "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
-          "structural_issues": [],
-          "notes": null,
-          "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 13,
-          "end_line": 112,
-          "assertions": [
-            {
-              "line": 86,
-              "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
-            },
-            {
-              "line": 101,
-              "expression": "expect(report.total, 130)"
-            },
-            {
-              "line": 102,
-              "expression": "expect(report.rows, hasLength(1))"
-            },
-            {
-              "line": 103,
-              "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
-            },
-            {
-              "line": 104,
-              "expression": "expect(report.rows.single.days61To90, 50)"
-            },
-            {
-              "line": 105,
-              "expression": "expect(report.rows.single.days31To60, 80)"
-            },
-            {
-              "line": 106,
-              "expression": "expect(report.openDocuments, hasLength(2))"
-            },
-            {
-              "line": 110,
-              "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
-            },
-            {
-              "line": 111,
-              "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
-            }
-          ],
-          "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
-          "worker": "M01-W2"
-        }
+        "status": "PENDING",
+        "reason": "Changed or structurally ambiguous witness requires a separate decision."
       }
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "RPT-009.physical_reads_writes",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -26359,9 +26301,9 @@
     },
     {
       "manager": "M01",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "requirement_id": "RPT-009.normal",
-      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -26467,6 +26409,272 @@
           "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
           "worker": "M01-W2"
         }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "requirement_id": "PUR-011.normal",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase return cash refund settles the supplier refund entitlement",
+      "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 2808,
+      "end_line": 2880,
+      "assertions": [
+        {
+          "line": 2820,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 2840,
+          "expression": "expect(await store.commerce.refundablePurchaseReturnCashAmount(returned.id), 6)"
+        },
+        {
+          "line": 2856,
+          "expression": "expect(first, 6)"
+        },
+        {
+          "line": 2857,
+          "expression": "expect(replay, 6)"
+        },
+        {
+          "line": 2869,
+          "expression": "expect(cashRows, hasLength(1))"
+        },
+        {
+          "line": 2870,
+          "expression": "expect(cashRows.single.read<double>('amount'), 6)"
+        },
+        {
+          "line": 2871,
+          "expression": "expect(cashRows.single.read<String>('sync_status'), 'pending')"
+        },
+        {
+          "line": 2872,
+          "expression": "expect( await _rowCount( 'journal_entries', \"reference_type = 'purchase_return_refund' AND reference_id LIKE ? AND status = 'posted' AND deleted_at = ''\", <Object>['${returned.id}:%'], ), 1, )"
+        }
+      ],
+      "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PENDING",
+        "reason": "No independent semantic disposition for this declaration."
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "requirement_id": "PUR-011.permissions",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "cash page disables supplier return refund without payment grant",
+      "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 562,
+      "end_line": 652,
+      "assertions": [
+        {
+          "line": 574,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 594,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 608,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.usersManage, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 625,
+          "expression": "expect(await store.security.login('audit_w02_cash_viewer', 'AuditW02Cash123'), isTrue)"
+        },
+        {
+          "line": 646,
+          "expression": "expect(refundButton, findsOneWidget)"
+        },
+        {
+          "line": 647,
+          "expression": "expect(tester.widget<OutlinedButton>(refundButton).onPressed, isNull)"
+        },
+        {
+          "line": 648,
+          "expression": "expect( await _rowCount('cash_ledger_transactions', '1 = 1', const []), cashRowsBefore, )"
+        }
+      ],
+      "declaration_sha256": "ce833a399dce728e57a6734885d0e915f2472beadff1455144bc74c7275d9d05",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PENDING",
+        "reason": "No independent semantic disposition for this declaration."
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "requirement_id": "PUR-011.retry_idempotency",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase return cash refund settles the supplier refund entitlement",
+      "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 2808,
+      "end_line": 2880,
+      "assertions": [
+        {
+          "line": 2820,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 2840,
+          "expression": "expect(await store.commerce.refundablePurchaseReturnCashAmount(returned.id), 6)"
+        },
+        {
+          "line": 2856,
+          "expression": "expect(first, 6)"
+        },
+        {
+          "line": 2857,
+          "expression": "expect(replay, 6)"
+        },
+        {
+          "line": 2869,
+          "expression": "expect(cashRows, hasLength(1))"
+        },
+        {
+          "line": 2870,
+          "expression": "expect(cashRows.single.read<double>('amount'), 6)"
+        },
+        {
+          "line": 2871,
+          "expression": "expect(cashRows.single.read<String>('sync_status'), 'pending')"
+        },
+        {
+          "line": 2872,
+          "expression": "expect( await _rowCount( 'journal_entries', \"reference_type = 'purchase_return_refund' AND reference_id LIKE ? AND status = 'posted' AND deleted_at = ''\", <Object>['${returned.id}:%'], ), 1, )"
+        }
+      ],
+      "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PENDING",
+        "reason": "No independent semantic disposition for this declaration."
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "requirement_id": "PUR-011.physical_reads_writes",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase return cash refund settles the supplier refund entitlement",
+      "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 2808,
+      "end_line": 2880,
+      "assertions": [
+        {
+          "line": 2820,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 2840,
+          "expression": "expect(await store.commerce.refundablePurchaseReturnCashAmount(returned.id), 6)"
+        },
+        {
+          "line": 2856,
+          "expression": "expect(first, 6)"
+        },
+        {
+          "line": 2857,
+          "expression": "expect(replay, 6)"
+        },
+        {
+          "line": 2869,
+          "expression": "expect(cashRows, hasLength(1))"
+        },
+        {
+          "line": 2870,
+          "expression": "expect(cashRows.single.read<double>('amount'), 6)"
+        },
+        {
+          "line": 2871,
+          "expression": "expect(cashRows.single.read<String>('sync_status'), 'pending')"
+        },
+        {
+          "line": 2872,
+          "expression": "expect( await _rowCount( 'journal_entries', \"reference_type = 'purchase_return_refund' AND reference_id LIKE ? AND status = 'posted' AND deleted_at = ''\", <Object>['${returned.id}:%'], ), 1, )"
+        }
+      ],
+      "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PENDING",
+        "reason": "No independent semantic disposition for this declaration."
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "requirement_id": "PUR-011.sync",
+      "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase return cash refund settles the supplier refund entitlement",
+      "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 2808,
+      "end_line": 2880,
+      "assertions": [
+        {
+          "line": 2820,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 2840,
+          "expression": "expect(await store.commerce.refundablePurchaseReturnCashAmount(returned.id), 6)"
+        },
+        {
+          "line": 2856,
+          "expression": "expect(first, 6)"
+        },
+        {
+          "line": 2857,
+          "expression": "expect(replay, 6)"
+        },
+        {
+          "line": 2869,
+          "expression": "expect(cashRows, hasLength(1))"
+        },
+        {
+          "line": 2870,
+          "expression": "expect(cashRows.single.read<double>('amount'), 6)"
+        },
+        {
+          "line": 2871,
+          "expression": "expect(cashRows.single.read<String>('sync_status'), 'pending')"
+        },
+        {
+          "line": 2872,
+          "expression": "expect( await _rowCount( 'journal_entries', \"reference_type = 'purchase_return_refund' AND reference_id LIKE ? AND status = 'posted' AND deleted_at = ''\", <Object>['${returned.id}:%'], ), 1, )"
+        }
+      ],
+      "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PENDING",
+        "reason": "No independent semantic disposition for this declaration."
       }
     },
     {
@@ -42401,64 +42609,6 @@
         "worker": "M01-W2"
       }
     },
-    "RPT-009.cross_module": {
-      "status": "PARTIAL",
-      "reason": "The fixture drives the accounting aging computation from direct journal seeds. It does not exercise posting through the independent supplier/purchase module boundary.",
-      "case": {
-        "manager": "M01",
-        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
-        "requirement_id": "RPT-009.cross_module",
-        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
-        "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-        "selector": "supplier aging allocates a later payment FIFO across open purchases",
-        "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
-        "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 13,
-        "end_line": 112,
-        "assertions": [
-          {
-            "line": 86,
-            "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
-          },
-          {
-            "line": 101,
-            "expression": "expect(report.total, 130)"
-          },
-          {
-            "line": 102,
-            "expression": "expect(report.rows, hasLength(1))"
-          },
-          {
-            "line": 103,
-            "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
-          },
-          {
-            "line": 104,
-            "expression": "expect(report.rows.single.days61To90, 50)"
-          },
-          {
-            "line": 105,
-            "expression": "expect(report.rows.single.days31To60, 80)"
-          },
-          {
-            "line": 106,
-            "expression": "expect(report.openDocuments, hasLength(2))"
-          },
-          {
-            "line": 110,
-            "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
-          },
-          {
-            "line": 111,
-            "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
-          }
-        ],
-        "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
-        "worker": "M01-W2"
-      }
-    },
     "RPT-009.physical_reads_writes": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
@@ -45031,9 +45181,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -45100,9 +45250,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -45181,9 +45331,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -45262,9 +45412,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -45335,9 +45485,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -45408,9 +45558,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -45481,9 +45631,9 @@
       "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "requirement_id": "PUR-009.failure_atomicity",
-        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "a late purchase settlement journal fault rolls back the allocation",
         "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
@@ -45559,6 +45709,405 @@
           }
         ],
         "declaration_sha256": "1b95c8a611bce14a332c9639b7a0f943e9315d36466976fc891da19a7162f1ab"
+      }
+    },
+    "CUS-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.normal",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "unallocated customer receipt replays one exact accounting result",
+        "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 48,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
+          },
+          {
+            "line": 65,
+            "expression": "expect(voucher.read<double>('amount'), 16.50)"
+          },
+          {
+            "line": 66,
+            "expression": "expect(voucher.read<double>('discount'), 3.50)"
+          },
+          {
+            "line": 67,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(movement.read<double>('debit'), 0)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(movement.read<double>('credit'), 20)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(movement.read<String>('reference_id'), id)"
+          },
+          {
+            "line": 97,
+            "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
+          }
+        ],
+        "declaration_sha256": "25c6a400b38f626b4ba753d3af28bfef4d52339b8f01b0099096f4da8f87984a"
+      }
+    },
+    "CUS-004.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.physical_reads_writes",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "unallocated customer receipt replays one exact accounting result",
+        "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 48,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
+          },
+          {
+            "line": 65,
+            "expression": "expect(voucher.read<double>('amount'), 16.50)"
+          },
+          {
+            "line": 66,
+            "expression": "expect(voucher.read<double>('discount'), 3.50)"
+          },
+          {
+            "line": 67,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(movement.read<double>('debit'), 0)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(movement.read<double>('credit'), 20)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(movement.read<String>('reference_id'), id)"
+          },
+          {
+            "line": 97,
+            "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
+          }
+        ],
+        "declaration_sha256": "25c6a400b38f626b4ba753d3af28bfef4d52339b8f01b0099096f4da8f87984a"
+      }
+    },
+    "CUS-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.cross_module",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "unallocated customer receipt replays one exact accounting result",
+        "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 48,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
+          },
+          {
+            "line": 65,
+            "expression": "expect(voucher.read<double>('amount'), 16.50)"
+          },
+          {
+            "line": 66,
+            "expression": "expect(voucher.read<double>('discount'), 3.50)"
+          },
+          {
+            "line": 67,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(movement.read<double>('debit'), 0)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(movement.read<double>('credit'), 20)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(movement.read<String>('reference_id'), id)"
+          },
+          {
+            "line": 97,
+            "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
+          }
+        ],
+        "declaration_sha256": "25c6a400b38f626b4ba753d3af28bfef4d52339b8f01b0099096f4da8f87984a"
+      }
+    },
+    "CUS-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.retry_idempotency",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "unallocated customer receipt replays one exact accounting result",
+        "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 48,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
+          },
+          {
+            "line": 65,
+            "expression": "expect(voucher.read<double>('amount'), 16.50)"
+          },
+          {
+            "line": 66,
+            "expression": "expect(voucher.read<double>('discount'), 3.50)"
+          },
+          {
+            "line": 67,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(movement.read<double>('debit'), 0)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(movement.read<double>('credit'), 20)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(movement.read<String>('reference_id'), id)"
+          },
+          {
+            "line": 97,
+            "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
+          }
+        ],
+        "declaration_sha256": "25c6a400b38f626b4ba753d3af28bfef4d52339b8f01b0099096f4da8f87984a"
+      }
+    },
+    "CUS-004.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.concurrency",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "unallocated customer receipt replays one exact accounting result",
+        "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 48,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 55,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
+          },
+          {
+            "line": 65,
+            "expression": "expect(voucher.read<double>('amount'), 16.50)"
+          },
+          {
+            "line": 66,
+            "expression": "expect(voucher.read<double>('discount'), 3.50)"
+          },
+          {
+            "line": 67,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(movement.read<double>('debit'), 0)"
+          },
+          {
+            "line": 84,
+            "expression": "expect(movement.read<double>('credit'), 20)"
+          },
+          {
+            "line": 85,
+            "expression": "expect(movement.read<String>('reference_id'), id)"
+          },
+          {
+            "line": 97,
+            "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
+          }
+        ],
+        "declaration_sha256": "25c6a400b38f626b4ba753d3af28bfef4d52339b8f01b0099096f4da8f87984a"
+      }
+    },
+    "CUS-004.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.failure_atomicity",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "late customer ledger fault rolls back the unallocated receipt posting",
+        "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 108,
+        "end_line": 140,
+        "assertions": [
+          {
+            "line": 120,
+            "expression": "expectLater(_receive(store), throwsA(predicate<Object>( (error) => error.toString().contains('t01c customer receipt ledger fault'), )))"
+          },
+          {
+            "line": 123,
+            "expression": "expect(await _receiptCount(), 0)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(effects.data, {'journals': 0, 'account_movements': 0, 'allocations': 0})"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await _receiptCount(), 1)"
+          }
+        ],
+        "declaration_sha256": "16e56fd876286695328a618a1048a483707fbf1c31e3c5e3ec57b99373b2ae74"
+      }
+    },
+    "CUS-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "requirement_id": "CUS-004.permissions",
+        "witness_ref": "a4254d0b8aee1d14cd925686aa77e1941ecc66ab",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "customer view without payment permission leaves no account receipt",
+        "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 142,
+        "end_line": 162,
+        "assertions": [
+          {
+            "line": 158,
+            "expression": "expect(store.security.hasPermission(AppPermission.customersView), isTrue)"
+          },
+          {
+            "line": 159,
+            "expression": "expect(store.security.hasPermission(AppPermission.customersPaymentManage), isFalse)"
+          },
+          {
+            "line": 160,
+            "expression": "expectLater(_receive(store), throwsStateError)"
+          },
+          {
+            "line": 161,
+            "expression": "expect(await _receiptCount(), 0)"
+          }
+        ],
+        "declaration_sha256": "0b3a82921385b85189c8f56aa7264050897ce0ba8985a896750722f9c572dc01"
       }
     }
   },
@@ -46144,7 +46693,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "line": 12,
       "sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
       "is_accepted_support": true
@@ -46152,10 +46701,18 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
-      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
       "line": 13,
       "sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
       "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
+      "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
+      "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+      "line": 15,
+      "sha256": "0294f7225c49fdc731f57e9618e69c127362fbaaf6ea0244816fadf8b68c499e",
+      "is_accepted_support": false
     },
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",

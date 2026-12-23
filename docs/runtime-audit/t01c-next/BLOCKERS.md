@@ -14,3 +14,25 @@
 | `AUX-072.reversal` | 1 | تحديد آلية التعويض أو الاسترجاع بعد اعتماد الترحيل، مع فصلها عن الاسترجاع قبل اكتمال المعاملة. |
 
 انظر [قرار مزامنة الحسابات](../OWNER_DECISIONS.md#od-021--sync-scope-for-accounting-datasets-outside-the-snapshot-map) و[أدلة العوائق المثبّتة](../t01c-evidence-repair/finding-dispositions.json) و[السجل السابق لكل مفتاح](../t01c-evidence-repair/gaps.csv).
+
+## العوائق عند آخر نقطة مراجعة
+
+تحفظ المصفوفة أدناه كل مفتاح محجوب. سبب القرار ومصادره عند كل مفتاح في [سجل الفجوات](gaps.csv).
+
+| سبب السجل | الأزواج |
+| --- | --- |
+| `ACCOUNTING_MASTER_SYNC_IMPLEMENTATION` | `ACC-015.sync`, `ACC-021.sync`, `ACC-022.sync` |
+| `ACCOUNTING_PERIOD_DATE_POLICY` | `ACC-020.invalid_boundary` |
+| `IMPLEMENTATION_AGING_CUTOFF_OMITS_REVERSED_ORIGINAL` | `RPT-008.reversal`, `RPT-009.reversal` |
+| `IMPLEMENTATION_CACHES_AND_OUTBOX_BEFORE_WRITE` | `MFG-006.failure_atomicity` |
+| `IMPLEMENTATION_LATE_AUDIT_OUTSIDE_TRANSACTION` | `ACC-001.failure_atomicity`, `ACC-002.failure_atomicity`, `ACC-003.failure_atomicity`, `ACC-004.failure_atomicity`, `ACC-015.failure_atomicity`, `ACC-020.failure_atomicity`, `ACC-021.failure_atomicity`, `ACC-022.failure_atomicity` |
+| `M03-MERGE-ENTRY` | `SYS-003.normal`, `SYS-003.permissions` |
+| `M03-RESTORE-SELECTION` | `SYS-002.cross_module`, `SYS-002.retry_idempotency`, `SYS-002.reversal` |
+| `M03-SYNC-ATOMICITY` | `AUX-059.failure_atomicity`, `AUX-065.failure_atomicity`, `AUX-066.failure_atomicity` |
+| `M03-TRACE-PERSISTENCE` | `SYS-043.physical_reads_writes`, `SYS-043.failure_atomicity`, `SYS-043.restart` |
+| `MANUFACTURING_REQUEST_IDENTITY` | `MFG-001.retry_idempotency`, `MFG-005.retry_idempotency` |
+| `W11-WASTE-REPLAY` | `INV-006.retry_idempotency` |
+| `W12-BACKFILL-COMPENSATION` | `AUX-072.reversal` |
+| `W12-HIDDEN-INDEX` | `INV-031.invalid_boundary` |
+| `W12-RECLASSIFICATION-SYNC` | `AUX-064.sync` |
+| `W14-PROFILE-REPLAY-CONTRACT` | `SET-001.retry_idempotency`, `SET-002.retry_idempotency`, `SET-003.retry_idempotency`, `SET-004.retry_idempotency`, `SET-005.retry_idempotency`, `SET-006.retry_idempotency`, `SET-007.retry_idempotency`, `SET-008.retry_idempotency`, `SET-020.retry_idempotency`, `SET-022.retry_idempotency` |
