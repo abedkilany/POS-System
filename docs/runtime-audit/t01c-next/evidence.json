@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+  "architect_source": "07d8382e7555429ad60d1c266270fd2c68790122",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -44348,53 +44348,120 @@
       }
     },
     "PUR-011.permissions": {
-      "status": "PARTIAL",
-      "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
       "case": {
-        "manager": "M01",
-        "head": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
+        "manager": "ARCHITECT",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-011.permissions",
-        "witness_ref": "1fa401c5cb6d26856f252af85cf88480c7a83e86",
-        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
-        "selector": "cash page disables supplier return refund without payment grant",
-        "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+        "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
+        "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 562,
-        "end_line": 652,
+        "line": 164,
+        "end_line": 395,
         "assertions": [
           {
-            "line": 574,
-            "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.purchaseReverse, password: 'OwnerPass123', ), isTrue, )"
+            "line": 236,
+            "expression": "expect( await PaymentVoucherService(database).refundableCashForPurchase( purchase.id, maxRefundAmount: 20, ), 20, )"
           },
           {
-            "line": 594,
-            "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: 'OwnerPass123', ), isTrue, )"
+            "line": 243,
+            "expression": "expect( await AccountingService.calculateCashDrawerExpectedCash(sessionId), 40, )"
           },
           {
-            "line": 608,
-            "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.usersManage, password: 'OwnerPass123', ), isTrue, )"
+            "line": 303,
+            "expression": "expect(store.security.hasPermission(AppPermission.suppliersView), isTrue)"
           },
           {
-            "line": 625,
-            "expression": "expect(await store.security.login('audit_w02_cash_viewer', 'AuditW02Cash123'), isTrue)"
+            "line": 304,
+            "expression": "expect(store.security.hasPermission(AppPermission.cashBoxManage), isTrue)"
           },
           {
-            "line": 646,
-            "expression": "expect(refundButton, findsOneWidget)"
+            "line": 305,
+            "expression": "expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse)"
           },
           {
-            "line": 647,
-            "expression": "expect(tester.widget<OutlinedButton>(refundButton).onPressed, isNull)"
+            "line": 306,
+            "expression": "expectLater( store.commerce.refundPurchaseCash( purchaseId: purchase.id, amount: 20, idempotencyKey: 'audit-r06-no-supplier-payment-permission', ), throwsStateError, )"
           },
           {
-            "line": 648,
-            "expression": "expect( await _rowCount('cash_ledger_transactions', '1 = 1', const []), cashRowsBefore, )"
+            "line": 314,
+            "expression": "expect(await count(refundLedgerSql, purchasePattern), 0)"
+          },
+          {
+            "line": 315,
+            "expression": "expect(await count(refundJournalSql, purchasePattern), 0)"
+          },
+          {
+            "line": 316,
+            "expression": "expect(await count(supplierMovementSql, supplierReference), 0)"
+          },
+          {
+            "line": 317,
+            "expression": "expect(await AccountingService.calculateCashDrawerExpectedCash(sessionId), 40)"
+          },
+          {
+            "line": 326,
+            "expression": "expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isTrue)"
+          },
+          {
+            "line": 335,
+            "expression": "expectLater( store.commerce.refundPurchaseCash( purchaseId: purchase.id, amount: 20, idempotencyKey: 'r06-supplier-refund-atomic', date: DateTime.utc(2026, 12, 20), ), throwsA(anything), )"
+          },
+          {
+            "line": 344,
+            "expression": "expect(await count(refundLedgerSql, purchasePattern), 0)"
+          },
+          {
+            "line": 345,
+            "expression": "expect(await count(refundJournalSql, purchasePattern), 0)"
+          },
+          {
+            "line": 346,
+            "expression": "expect(await count(supplierMovementSql, supplierReference), 0)"
+          },
+          {
+            "line": 347,
+            "expression": "expect( await AccountingService.calculateCashDrawerExpectedCash(sessionId), 40, )"
+          },
+          {
+            "line": 351,
+            "expression": "expect( await PaymentVoucherService(database).refundableCashForPurchase( purchase.id, maxRefundAmount: 20, ), 20, )"
+          },
+          {
+            "line": 364,
+            "expression": "expect( await store.commerce.refundPurchaseCash( purchaseId: purchase.id, amount: 20, idempotencyKey: 'r06-supplier-refund-atomic', date: DateTime.utc(2026, 12, 20), ), 20, )"
+          },
+          {
+            "line": 373,
+            "expression": "expect(await count(refundLedgerSql, purchasePattern), 1)"
+          },
+          {
+            "line": 374,
+            "expression": "expect(await count(refundJournalSql, purchasePattern), 1)"
+          },
+          {
+            "line": 375,
+            "expression": "expect(await count(supplierMovementSql, supplierReference), 1)"
+          },
+          {
+            "line": 376,
+            "expression": "expect( await AccountingService.calculateCashDrawerExpectedCash(sessionId), 60, )"
+          },
+          {
+            "line": 392,
+            "expression": "expect((postedJournal.data['debit'] as num).toDouble(), 20)"
+          },
+          {
+            "line": 393,
+            "expression": "expect((postedJournal.data['credit'] as num).toDouble(), 20)"
           }
         ],
-        "declaration_sha256": "ce833a399dce728e57a6734885d0e915f2472beadff1455144bc74c7275d9d05",
-        "worker": "M01-W2"
+        "declaration_sha256": "d313f36ea44c0a132524f705f611a65c9ec4b9f175fc5486497b8d448e404344"
       }
     },
     "PUR-011.sync": {
@@ -47391,9 +47458,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -47460,9 +47527,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -47541,9 +47608,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -47622,9 +47689,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -47695,9 +47762,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -47768,9 +47835,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -47841,9 +47908,9 @@
       "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.failure_atomicity",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "a late purchase settlement journal fault rolls back the allocation",
         "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
@@ -47926,9 +47993,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.normal",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -47991,9 +48058,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.physical_reads_writes",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -48056,9 +48123,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.cross_module",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -48121,9 +48188,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.retry_idempotency",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -48186,9 +48253,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.concurrency",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -48251,9 +48318,9 @@
       "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.failure_atomicity",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "late customer ledger fault rolls back the unallocated receipt posting",
         "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
@@ -48288,9 +48355,9 @@
       "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "CUS-004.permissions",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "customer view without payment permission leaves no account receipt",
         "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
@@ -48325,9 +48392,9 @@
       "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
         "requirement_id": "PUR-009.reversal",
-        "witness_ref": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "reversing an allocated supplier voucher restores the open purchase debt",
         "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",

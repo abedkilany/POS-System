@@ -1,7 +1,7 @@
 {
   "repository": "abedkilany/POS-System",
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "ee8ca633b6e9c975e2a5c76271f325ab70574703",
+  "architect_source": "07d8382e7555429ad60d1c266270fd2c68790122",
   "execution": "NOT_RUN",
   "mandatory_keys": 3428,
   "before": {
@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 1007,
-    "ACCEPTED_NOT_RUN": 1577,
+    "PARTIAL": 1006,
+    "ACCEPTED_NOT_RUN": 1578,
     "BLOCKED": 42,
     "MISSING": 802
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 46.0035,
-  "newly_accepted": 265,
+  "accepted_percent_after": 46.0327,
+  "newly_accepted": 266,
   "reopened_or_unanchored": 11,
-  "net_change": 254,
-  "open_mandatory": 1851,
+  "net_change": 255,
+  "open_mandatory": 1850,
   "open_historical_planning": 626,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -35,12 +35,12 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M02": 72,
-    "M01": 136,
+    "M01": 137,
     "M03": 57
   },
   "remaining_by_responsibility": {
     "M02": 509,
-    "M01": 763,
+    "M01": 762,
     "M03": 579
   },
   "accepted_distinct_witnesses_now": 726,
@@ -81,6 +81,8 @@
       "unassigned_historical": [],
       "repeated_claims": [],
       "disposition_path": "docs/runtime-audit/t01c-next/m01/dispositions.json",
+      "resumption_model": "gpt-6-luna",
+      "resumption_reasoning": "high",
       "untracked_assignment_keys": [],
       "untracked_historical_cells": [],
       "duplicate_disposition_keys": 0,
@@ -88,9 +90,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 8,
       "accepted_authored_declarations": 8,
-      "independently_new_accepted": 136,
+      "independently_new_accepted": 137,
       "newly_opened_again": 1,
-      "remaining": 763,
+      "remaining": 762,
       "lanes": {
         "M01-W3": {
           "still_open": 257,
@@ -111,12 +113,12 @@
           "BLOCKED": 5
         },
         "M01-W2": {
-          "still_open": 258,
+          "still_open": 257,
           "assigned": 299,
-          "PARTIAL": 188,
+          "PARTIAL": 187,
           "MISSING": 64,
-          "newly_accepted": 41,
-          "ACCEPTED_NOT_RUN": 41,
+          "newly_accepted": 42,
+          "ACCEPTED_NOT_RUN": 42,
           "BLOCKED": 6
         }
       }
@@ -149,6 +151,8 @@
       "unassigned_historical": [],
       "repeated_claims": [],
       "disposition_path": "docs/runtime-audit/t01c-next/m02/dispositions.json",
+      "resumption_model": "gpt-6-luna",
+      "resumption_reasoning": "high",
       "untracked_assignment_keys": [],
       "untracked_historical_cells": [],
       "duplicate_disposition_keys": 0,
@@ -221,6 +225,8 @@
         "SYS-002.normal"
       ],
       "disposition_path": "docs/runtime-audit/t01c-next/m03/disposition.json",
+      "resumption_model": "gpt-6-luna",
+      "resumption_reasoning": "high",
       "untracked_assignment_keys": [],
       "untracked_historical_cells": [],
       "duplicate_disposition_keys": 0,
@@ -302,7 +308,7 @@
         "DUPLICATE": 3
       },
       "closed_in_ledger": 5,
-      "open_lane_keys": 258,
+      "open_lane_keys": 257,
       "authored_declarations": 3,
       "accepted_authored_declarations": 3
     },
@@ -444,5 +450,28 @@
       "authored_declarations": 4,
       "accepted_authored_declarations": 4
     }
+  },
+  "execution_environment_concurrency": {
+    "requested_worker_concurrency": 9,
+    "available_worker_slots_alongside_architect": 3,
+    "published_worker_lanes": 9,
+    "alternate_model_used": false
+  },
+  "blocked_reason_counts": {
+    "W14-PROFILE-REPLAY-CONTRACT": 10,
+    "IMPLEMENTATION_LATE_AUDIT_OUTSIDE_TRANSACTION": 8,
+    "ACCOUNTING_MASTER_SYNC_IMPLEMENTATION": 3,
+    "ACCOUNTING_PERIOD_DATE_POLICY": 1,
+    "W11-WASTE-REPLAY": 1,
+    "W12-HIDDEN-INDEX": 1,
+    "MANUFACTURING_REQUEST_IDENTITY": 2,
+    "IMPLEMENTATION_CACHES_AND_OUTBOX_BEFORE_WRITE": 1,
+    "IMPLEMENTATION_AGING_CUTOFF_OMITS_REVERSED_ORIGINAL": 2,
+    "M03-RESTORE-SELECTION": 3,
+    "M03-MERGE-ENTRY": 2,
+    "M03-TRACE-PERSISTENCE": 3,
+    "M03-SYNC-ATOMICITY": 3,
+    "W12-RECLASSIFICATION-SYNC": 1,
+    "W12-BACKFILL-COMPENSATION": 1
   }
 }
