@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+  "architect_source": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -25265,9 +25265,9 @@
     },
     {
       "manager": "M01",
-      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "requirement_id": "RPT-008.calculation",
-      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25349,9 +25349,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "requirement_id": "RPT-008.calculation",
-          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25433,9 +25433,9 @@
     },
     {
       "manager": "M01",
-      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "requirement_id": "RPT-008.normal",
-      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25517,9 +25517,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "requirement_id": "RPT-008.normal",
-          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25601,9 +25601,9 @@
     },
     {
       "manager": "M01",
-      "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "requirement_id": "RPT-008.physical_reads_writes",
-      "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25685,9 +25685,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "requirement_id": "RPT-008.physical_reads_writes",
-          "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25769,9 +25769,129 @@
     },
     {
       "manager": "M01",
-      "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "requirement_id": "RPT-005.permissions",
+      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+      "selector": "accounting viewer can open the tax report without posting controls",
+      "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 52,
+      "end_line": 85,
+      "assertions": [
+        {
+          "line": 67,
+          "expression": "expect(reportsTab, findsOneWidget)"
+        },
+        {
+          "line": 72,
+          "expression": "expect(taxTab, findsOneWidget)"
+        },
+        {
+          "line": 76,
+          "expression": "expect(find.text(tr.text('tax_report')), findsWidgets)"
+        },
+        {
+          "line": 77,
+          "expression": "expect(find.text(tr.text('output_sales_tax')), findsOneWidget)"
+        },
+        {
+          "line": 78,
+          "expression": "expect(find.text(tr.text('input_purchase_tax')), findsOneWidget)"
+        },
+        {
+          "line": 79,
+          "expression": "expect(find.text(tr.text('net_tax_payable')), findsOneWidget)"
+        },
+        {
+          "line": 80,
+          "expression": "expect(find.text(tr.text('tax_payable_account_movement')), findsOneWidget)"
+        },
+        {
+          "line": 81,
+          "expression": "expect(find.byType(FilledButton), findsNothing)"
+        },
+        {
+          "line": 82,
+          "expression": "expect(store.security.canViewAccounting, isTrue)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(store.security.canManageAccounting, isFalse)"
+        }
+      ],
+      "declaration_sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "requirement_id": "RPT-005.permissions",
+          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+          "selector": "accounting viewer can open the tax report without posting controls",
+          "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 52,
+          "end_line": 85,
+          "assertions": [
+            {
+              "line": 67,
+              "expression": "expect(reportsTab, findsOneWidget)"
+            },
+            {
+              "line": 72,
+              "expression": "expect(taxTab, findsOneWidget)"
+            },
+            {
+              "line": 76,
+              "expression": "expect(find.text(tr.text('tax_report')), findsWidgets)"
+            },
+            {
+              "line": 77,
+              "expression": "expect(find.text(tr.text('output_sales_tax')), findsOneWidget)"
+            },
+            {
+              "line": 78,
+              "expression": "expect(find.text(tr.text('input_purchase_tax')), findsOneWidget)"
+            },
+            {
+              "line": 79,
+              "expression": "expect(find.text(tr.text('net_tax_payable')), findsOneWidget)"
+            },
+            {
+              "line": 80,
+              "expression": "expect(find.text(tr.text('tax_payable_account_movement')), findsOneWidget)"
+            },
+            {
+              "line": 81,
+              "expression": "expect(find.byType(FilledButton), findsNothing)"
+            },
+            {
+              "line": 82,
+              "expression": "expect(store.security.canViewAccounting, isTrue)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(store.security.canManageAccounting, isFalse)"
+            }
+          ],
+          "declaration_sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
       "requirement_id": "ACC-005.cross_module",
-      "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
       "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -25817,9 +25937,9 @@
         "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
           "requirement_id": "ACC-005.cross_module",
-          "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
           "selector": "receipt posting consumes the configured receivable account role",
           "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -25865,105 +25985,1527 @@
     },
     {
       "manager": "M01",
-      "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-      "requirement_id": "SUP-004.retry_idempotency",
-      "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
-      "selector": "purchase settlement replay with same key posts only one supplier payment",
-      "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "requirement_id": "RPT-009.reversal",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+      "selector": "supplier aging preserves a payable until its reversal date",
+      "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 2698,
-      "end_line": 2743,
-      "assertions": [
-        {
-          "line": 2725,
-          "expression": "expect(first.paidAmount, 5)"
-        },
-        {
-          "line": 2726,
-          "expression": "expect(first.balanceDue, 7)"
-        },
-        {
-          "line": 2727,
-          "expression": "expect(replay.paidAmount, 5)"
-        },
-        {
-          "line": 2728,
-          "expression": "expect(replay.balanceDue, 7)"
-        },
-        {
-          "line": 2729,
-          "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
-        },
-        {
-          "line": 2730,
-          "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
-        },
-        {
-          "line": 2742,
-          "expression": "expect(syncRows, isNotEmpty)"
-        }
-      ],
-      "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
-      "worker": "M01-W3",
+      "line": 233,
+      "end_line": 244,
+      "assertions": [],
+      "declaration_sha256": "b83a42291ef181d68d6ec0a02683199effb1275db43cb14f965e7365a5ba6680",
+      "worker": "M01-W2",
       "architect_review": {
         "status": "PARTIAL",
-        "reason": "Existing witness posts an allocated purchase settlement, but SUP-004 is the unallocated supplier-account route. Preserve the fixture as separate purchase evidence.",
+        "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-          "requirement_id": "SUP-004.retry_idempotency",
-          "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-          "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
-          "selector": "purchase settlement replay with same key posts only one supplier payment",
-          "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "requirement_id": "RPT-009.reversal",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+          "selector": "supplier aging preserves a payable until its reversal date",
+          "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 2698,
-          "end_line": 2743,
+          "line": 233,
+          "end_line": 244,
+          "assertions": [],
+          "declaration_sha256": "b83a42291ef181d68d6ec0a02683199effb1275db43cb14f965e7365a5ba6680",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "requirement_id": "RPT-009.calculation",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+      "selector": "supplier aging allocates a later payment FIFO across open purchases",
+      "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 112,
+      "assertions": [
+        {
+          "line": 86,
+          "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+        },
+        {
+          "line": 101,
+          "expression": "expect(report.total, 130)"
+        },
+        {
+          "line": 102,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 103,
+          "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+        },
+        {
+          "line": 104,
+          "expression": "expect(report.rows.single.days61To90, 50)"
+        },
+        {
+          "line": 105,
+          "expression": "expect(report.rows.single.days31To60, 80)"
+        },
+        {
+          "line": 106,
+          "expression": "expect(report.openDocuments, hasLength(2))"
+        },
+        {
+          "line": 110,
+          "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+        }
+      ],
+      "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "requirement_id": "RPT-009.calculation",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+          "selector": "supplier aging allocates a later payment FIFO across open purchases",
+          "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 112,
           "assertions": [
             {
-              "line": 2725,
-              "expression": "expect(first.paidAmount, 5)"
+              "line": 86,
+              "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
             },
             {
-              "line": 2726,
-              "expression": "expect(first.balanceDue, 7)"
+              "line": 101,
+              "expression": "expect(report.total, 130)"
             },
             {
-              "line": 2727,
-              "expression": "expect(replay.paidAmount, 5)"
+              "line": 102,
+              "expression": "expect(report.rows, hasLength(1))"
             },
             {
-              "line": 2728,
-              "expression": "expect(replay.balanceDue, 7)"
+              "line": 103,
+              "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
             },
             {
-              "line": 2729,
-              "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
+              "line": 104,
+              "expression": "expect(report.rows.single.days61To90, 50)"
             },
             {
-              "line": 2730,
-              "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
+              "line": 105,
+              "expression": "expect(report.rows.single.days31To60, 80)"
             },
             {
-              "line": 2742,
-              "expression": "expect(syncRows, isNotEmpty)"
+              "line": 106,
+              "expression": "expect(report.openDocuments, hasLength(2))"
+            },
+            {
+              "line": 110,
+              "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
             }
           ],
-          "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
+          "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "requirement_id": "RPT-009.cross_module",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+      "selector": "supplier aging allocates a later payment FIFO across open purchases",
+      "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 112,
+      "assertions": [
+        {
+          "line": 86,
+          "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+        },
+        {
+          "line": 101,
+          "expression": "expect(report.total, 130)"
+        },
+        {
+          "line": 102,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 103,
+          "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+        },
+        {
+          "line": 104,
+          "expression": "expect(report.rows.single.days61To90, 50)"
+        },
+        {
+          "line": 105,
+          "expression": "expect(report.rows.single.days31To60, 80)"
+        },
+        {
+          "line": 106,
+          "expression": "expect(report.openDocuments, hasLength(2))"
+        },
+        {
+          "line": 110,
+          "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+        }
+      ],
+      "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "PARTIAL",
+        "reason": "The fixture drives the accounting aging computation from direct journal seeds. It does not exercise posting through the independent supplier/purchase module boundary.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "requirement_id": "RPT-009.cross_module",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+          "selector": "supplier aging allocates a later payment FIFO across open purchases",
+          "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 112,
+          "assertions": [
+            {
+              "line": 86,
+              "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+            },
+            {
+              "line": 101,
+              "expression": "expect(report.total, 130)"
+            },
+            {
+              "line": 102,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 103,
+              "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+            },
+            {
+              "line": 104,
+              "expression": "expect(report.rows.single.days61To90, 50)"
+            },
+            {
+              "line": 105,
+              "expression": "expect(report.rows.single.days31To60, 80)"
+            },
+            {
+              "line": 106,
+              "expression": "expect(report.openDocuments, hasLength(2))"
+            },
+            {
+              "line": 110,
+              "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+            }
+          ],
+          "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "requirement_id": "RPT-009.physical_reads_writes",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+      "selector": "supplier aging allocates a later payment FIFO across open purchases",
+      "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 112,
+      "assertions": [
+        {
+          "line": 86,
+          "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+        },
+        {
+          "line": 101,
+          "expression": "expect(report.total, 130)"
+        },
+        {
+          "line": 102,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 103,
+          "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+        },
+        {
+          "line": 104,
+          "expression": "expect(report.rows.single.days61To90, 50)"
+        },
+        {
+          "line": 105,
+          "expression": "expect(report.rows.single.days31To60, 80)"
+        },
+        {
+          "line": 106,
+          "expression": "expect(report.openDocuments, hasLength(2))"
+        },
+        {
+          "line": 110,
+          "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+        }
+      ],
+      "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "requirement_id": "RPT-009.physical_reads_writes",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+          "selector": "supplier aging allocates a later payment FIFO across open purchases",
+          "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 112,
+          "assertions": [
+            {
+              "line": 86,
+              "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+            },
+            {
+              "line": 101,
+              "expression": "expect(report.total, 130)"
+            },
+            {
+              "line": 102,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 103,
+              "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+            },
+            {
+              "line": 104,
+              "expression": "expect(report.rows.single.days61To90, 50)"
+            },
+            {
+              "line": 105,
+              "expression": "expect(report.rows.single.days31To60, 80)"
+            },
+            {
+              "line": 106,
+              "expression": "expect(report.openDocuments, hasLength(2))"
+            },
+            {
+              "line": 110,
+              "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+            }
+          ],
+          "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "requirement_id": "RPT-009.normal",
+      "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+      "selector": "supplier aging allocates a later payment FIFO across open purchases",
+      "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 112,
+      "assertions": [
+        {
+          "line": 86,
+          "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+        },
+        {
+          "line": 101,
+          "expression": "expect(report.total, 130)"
+        },
+        {
+          "line": 102,
+          "expression": "expect(report.rows, hasLength(1))"
+        },
+        {
+          "line": 103,
+          "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+        },
+        {
+          "line": 104,
+          "expression": "expect(report.rows.single.days61To90, 50)"
+        },
+        {
+          "line": 105,
+          "expression": "expect(report.rows.single.days31To60, 80)"
+        },
+        {
+          "line": 106,
+          "expression": "expect(report.openDocuments, hasLength(2))"
+        },
+        {
+          "line": 110,
+          "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+        }
+      ],
+      "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "requirement_id": "RPT-009.normal",
+          "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+          "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+          "selector": "supplier aging allocates a later payment FIFO across open purchases",
+          "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 112,
+          "assertions": [
+            {
+              "line": 86,
+              "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+            },
+            {
+              "line": 101,
+              "expression": "expect(report.total, 130)"
+            },
+            {
+              "line": 102,
+              "expression": "expect(report.rows, hasLength(1))"
+            },
+            {
+              "line": 103,
+              "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+            },
+            {
+              "line": 104,
+              "expression": "expect(report.rows.single.days61To90, 50)"
+            },
+            {
+              "line": 105,
+              "expression": "expect(report.rows.single.days31To60, 80)"
+            },
+            {
+              "line": 106,
+              "expression": "expect(report.openDocuments, hasLength(2))"
+            },
+            {
+              "line": 110,
+              "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+            }
+          ],
+          "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.normal",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.normal",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.calculation",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "For the fixture amount 17.25, the unallocated voucher and supplier ledger debit each equal 17.25, and the independently queried payment journal balances at 17.25 debit and 17.25 credit.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.calculation",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "For the fixture amount 17.25, the unallocated voucher and supplier ledger debit each equal 17.25, and the independently queried payment journal balances at 17.25 debit and 17.25 credit.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.cross_module",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.cross_module",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.invalid_boundary",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "A zero amount is rejected with ArgumentError before persistence; a direct SQLite count confirms that the invalid supplier payment created no voucher.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "PARTIAL",
+        "reason": "The zero amount branch is witnessed. The indexed contract also specifies account type, finite amounts, method/cash context, voucher constraints and UI inputs.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.invalid_boundary",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "A zero amount is rejected with ArgumentError before persistence; a direct SQLite count confirms that the invalid supplier payment created no voucher.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.permissions",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment requires supplier payment permission",
+      "reason": "A restricted actor with no permissions invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 140,
+      "end_line": 187,
+      "assertions": [
+        {
+          "line": 168,
+          "expression": "expect(store.security.hasPermission(AppPermission.suppliersView), isTrue)"
+        },
+        {
+          "line": 169,
+          "expression": "expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse)"
+        },
+        {
+          "line": 170,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Restricted Supplier', amount: 17.25, paymentMethod: 'Bank transfer', notes: 'M01 W3 restricted payment', ), throwsStateError, )"
+        },
+        {
+          "line": 186,
+          "expression": "expect(rows.read<int>('n'), 0)"
+        }
+      ],
+      "declaration_sha256": "d60ed6b5769986d081901cf47aa7a0e3d54b4a7adc1723c92bc6342450ff21ec",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Effective supplier view is present with supplier payment permission denied before the exact accounting subledger call. A failed attempt leaves the identifiable supplier without a voucher.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.permissions",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment requires supplier payment permission",
+          "reason": "A restricted actor with no permissions invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 140,
+          "end_line": 187,
+          "assertions": [
+            {
+              "line": 168,
+              "expression": "expect(store.security.hasPermission(AppPermission.suppliersView), isTrue)"
+            },
+            {
+              "line": 169,
+              "expression": "expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse)"
+            },
+            {
+              "line": 170,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Restricted Supplier', amount: 17.25, paymentMethod: 'Bank transfer', notes: 'M01 W3 restricted payment', ), throwsStateError, )"
+            },
+            {
+              "line": 186,
+              "expression": "expect(rows.read<int>('n'), 0)"
+            }
+          ],
+          "declaration_sha256": "d60ed6b5769986d081901cf47aa7a0e3d54b4a7adc1723c92bc6342450ff21ec",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.physical_reads_writes",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the journal rows through SQLite after the owning operation returns.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.physical_reads_writes",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the journal rows through SQLite after the owning operation returns.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "requirement_id": "SUP-004.retry_idempotency",
+      "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one two-line journal.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 32,
+          "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+        },
+        {
+          "line": 47,
+          "expression": "expect(invalidRows.read<int>('n'), 0)"
+        },
+        {
+          "line": 83,
+          "expression": "expect(vouchers, hasLength(1))"
+        },
+        {
+          "line": 86,
+          "expression": "expect(voucher.read<double>('amount'), 17.25)"
+        },
+        {
+          "line": 87,
+          "expression": "expect(voucher.read<double>('discount'), 2.75)"
+        },
+        {
+          "line": 88,
+          "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+        },
+        {
+          "line": 89,
+          "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 90,
+          "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(allocations.read<int>('n'), 0)"
+        },
+        {
+          "line": 111,
+          "expression": "expect(ledgerRows, hasLength(1))"
+        },
+        {
+          "line": 113,
+          "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+        },
+        {
+          "line": 114,
+          "expression": "expect(ledger.read<double>('debit'), 20)"
+        },
+        {
+          "line": 115,
+          "expression": "expect(ledger.read<double>('credit'), 0)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+        }
+      ],
+      "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "requirement_id": "SUP-004.retry_idempotency",
+          "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+          "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+          "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+          "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one two-line journal.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 32,
+              "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+            },
+            {
+              "line": 47,
+              "expression": "expect(invalidRows.read<int>('n'), 0)"
+            },
+            {
+              "line": 83,
+              "expression": "expect(vouchers, hasLength(1))"
+            },
+            {
+              "line": 86,
+              "expression": "expect(voucher.read<double>('amount'), 17.25)"
+            },
+            {
+              "line": 87,
+              "expression": "expect(voucher.read<double>('discount'), 2.75)"
+            },
+            {
+              "line": 88,
+              "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+            },
+            {
+              "line": 89,
+              "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 90,
+              "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(allocations.read<int>('n'), 0)"
+            },
+            {
+              "line": 111,
+              "expression": "expect(ledgerRows, hasLength(1))"
+            },
+            {
+              "line": 113,
+              "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+            },
+            {
+              "line": 114,
+              "expression": "expect(ledger.read<double>('debit'), 20)"
+            },
+            {
+              "line": 115,
+              "expression": "expect(ledger.read<double>('credit'), 0)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+            }
+          ],
+          "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
           "worker": "M01-W3"
         }
       }
     },
     {
       "manager": "M02",
-      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "requirement_id": "MFG-001.normal",
-      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -26025,9 +27567,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "requirement_id": "MFG-001.normal",
-          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -26089,9 +27631,9 @@
     },
     {
       "manager": "M02",
-      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "requirement_id": "MFG-001.calculation",
-      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -26153,9 +27695,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "requirement_id": "MFG-001.calculation",
-          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -26217,9 +27759,9 @@
     },
     {
       "manager": "M02",
-      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "requirement_id": "MFG-001.physical_reads_writes",
-      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -26281,9 +27823,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "requirement_id": "MFG-001.physical_reads_writes",
-          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -26345,9 +27887,9 @@
     },
     {
       "manager": "M02",
-      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "requirement_id": "MFG-001.cross_module",
-      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -26409,9 +27951,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "requirement_id": "MFG-001.cross_module",
-          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -26473,9 +28015,9 @@
     },
     {
       "manager": "M02",
-      "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "requirement_id": "MFG-001.failure_atomicity",
-      "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
       "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -26513,9 +28055,9 @@
         "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "requirement_id": "MFG-001.failure_atomicity",
-          "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
           "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -26547,6 +28089,134 @@
             }
           ],
           "declaration_sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "requirement_id": "SET-010.normal",
+      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+      "reason": "Exercises the locale operation through AppStore.runtime.saveLocale and observes the resulting supported locale through loadLocale.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 30,
+      "assertions": [
+        {
+          "line": 15,
+          "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+        },
+        {
+          "line": 19,
+          "expression": "expect(status.sqliteFoundationReady, isTrue)"
+        },
+        {
+          "line": 29,
+          "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+        }
+      ],
+      "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "requirement_id": "SET-010.normal",
+          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+          "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+          "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+          "reason": "Exercises the locale operation through AppStore.runtime.saveLocale and observes the resulting supported locale through loadLocale.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 30,
+          "assertions": [
+            {
+              "line": 15,
+              "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+            },
+            {
+              "line": 19,
+              "expression": "expect(status.sqliteFoundationReady, isTrue)"
+            },
+            {
+              "line": 29,
+              "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+            }
+          ],
+          "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "requirement_id": "SET-010.restart",
+      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+      "reason": "Closes the original SQLite-backed store, initializes a fresh AppStore, and reads the locale through the operation owner after reinitialization.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 30,
+      "assertions": [
+        {
+          "line": 15,
+          "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+        },
+        {
+          "line": 19,
+          "expression": "expect(status.sqliteFoundationReady, isTrue)"
+        },
+        {
+          "line": 29,
+          "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+        }
+      ],
+      "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "requirement_id": "SET-010.restart",
+          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+          "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+          "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+          "reason": "Closes the original SQLite-backed store, initializes a fresh AppStore, and reads the locale through the operation owner after reinitialization.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 30,
+          "assertions": [
+            {
+              "line": 15,
+              "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+            },
+            {
+              "line": 19,
+              "expression": "expect(status.sqliteFoundationReady, isTrue)"
+            },
+            {
+              "line": 29,
+              "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+            }
+          ],
+          "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
           "worker": "M02-W1"
         }
       }
@@ -26657,9 +28327,9 @@
     },
     {
       "manager": "M02",
-      "head": "7ef04aa6acdab23579390c0eae22338952315690",
+      "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
       "requirement_id": "MFG-005.concurrency",
-      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+      "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
       "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
       "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -26697,9 +28367,9 @@
         "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "7ef04aa6acdab23579390c0eae22338952315690",
+          "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
           "requirement_id": "MFG-005.concurrency",
-          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+          "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
           "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
           "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
           "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -26737,64 +28407,64 @@
     },
     {
       "manager": "M02",
-      "head": "7ef04aa6acdab23579390c0eae22338952315690",
+      "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
       "requirement_id": "SET-013.restart",
-      "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
-      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
-      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
-      "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+      "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
+      "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+      "selector": "M02-W3 edited sale shortcut survives a fresh local store",
+      "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
       "line": 12,
-      "end_line": 30,
+      "end_line": 40,
       "assertions": [
         {
-          "line": 15,
-          "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+          "line": 19,
+          "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
         },
         {
-          "line": 19,
+          "line": 26,
           "expression": "expect(status.sqliteFoundationReady, isTrue)"
         },
         {
-          "line": 29,
-          "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+          "line": 36,
+          "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
         }
       ],
-      "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+      "declaration_sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
       "worker": "M02-W3",
       "architect_review": {
-        "status": "PARTIAL",
-        "reason": "Original witness changes the application language. The exact indexed function configures keyboard shortcuts and requires its own persisted input mapping.",
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "7ef04aa6acdab23579390c0eae22338952315690",
+          "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
           "requirement_id": "SET-013.restart",
-          "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
-          "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
-          "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
-          "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+          "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
+          "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+          "selector": "M02-W3 edited sale shortcut survives a fresh local store",
+          "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
           "line": 12,
-          "end_line": 30,
+          "end_line": 40,
           "assertions": [
             {
-              "line": 15,
-              "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+              "line": 19,
+              "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
             },
             {
-              "line": 19,
+              "line": 26,
               "expression": "expect(status.sqliteFoundationReady, isTrue)"
             },
             {
-              "line": 29,
-              "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+              "line": 36,
+              "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
             }
           ],
-          "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+          "declaration_sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
           "worker": "M02-W3"
         }
       }
@@ -27081,20 +28751,20 @@
     },
     {
       "manager": "M03",
-      "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+      "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
       "requirement_id": "AUX-042.calculation",
-      "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+      "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
       "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 10,
-      "end_line": 61,
+      "line": 54,
+      "end_line": 105,
       "assertions": [
         {
-          "line": 51,
+          "line": 95,
           "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
         }
       ],
@@ -27105,24 +28775,152 @@
         "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+          "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
           "requirement_id": "AUX-042.calculation",
-          "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+          "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action reports a known invalid stored record",
           "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 10,
-          "end_line": 61,
+          "line": 54,
+          "end_line": 105,
           "assertions": [
             {
-              "line": 51,
+              "line": 95,
               "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
             }
           ],
           "declaration_sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
+          "worker": "M03-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "requirement_id": "AUX-042.normal",
+      "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+      "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 10,
+      "end_line": 52,
+      "assertions": [
+        {
+          "line": 26,
+          "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+        },
+        {
+          "line": 27,
+          "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+        },
+        {
+          "line": 45,
+          "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+        }
+      ],
+      "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+          "requirement_id": "AUX-042.normal",
+          "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+          "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+          "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+          "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 10,
+          "end_line": 52,
+          "assertions": [
+            {
+              "line": 26,
+              "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+            },
+            {
+              "line": 27,
+              "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+            },
+            {
+              "line": 45,
+              "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+            }
+          ],
+          "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
+          "worker": "M03-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "requirement_id": "AUX-042.physical_reads_writes",
+      "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+      "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 10,
+      "end_line": 52,
+      "assertions": [
+        {
+          "line": 26,
+          "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+        },
+        {
+          "line": 27,
+          "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+        },
+        {
+          "line": 45,
+          "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+        }
+      ],
+      "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+          "requirement_id": "AUX-042.physical_reads_writes",
+          "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+          "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+          "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+          "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 10,
+          "end_line": 52,
+          "assertions": [
+            {
+              "line": 26,
+              "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+            },
+            {
+              "line": 27,
+              "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+            },
+            {
+              "line": 45,
+              "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+            }
+          ],
+          "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
           "worker": "M03-W3"
         }
       }
@@ -40159,9 +41957,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "requirement_id": "RPT-008.calculation",
-        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -40245,9 +42043,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "requirement_id": "RPT-008.normal",
-        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -40331,9 +42129,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "requirement_id": "RPT-008.physical_reads_writes",
-        "witness_ref": "08c49c84456643d7179d96c9e4b1f38a01b2a089",
+        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -40412,14 +42210,76 @@
         "worker": "M01-W1"
       }
     },
+    "RPT-005.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
+      "case": {
+        "manager": "M01",
+        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "requirement_id": "RPT-005.permissions",
+        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+        "selector": "accounting viewer can open the tax report without posting controls",
+        "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 52,
+        "end_line": 85,
+        "assertions": [
+          {
+            "line": 67,
+            "expression": "expect(reportsTab, findsOneWidget)"
+          },
+          {
+            "line": 72,
+            "expression": "expect(taxTab, findsOneWidget)"
+          },
+          {
+            "line": 76,
+            "expression": "expect(find.text(tr.text('tax_report')), findsWidgets)"
+          },
+          {
+            "line": 77,
+            "expression": "expect(find.text(tr.text('output_sales_tax')), findsOneWidget)"
+          },
+          {
+            "line": 78,
+            "expression": "expect(find.text(tr.text('input_purchase_tax')), findsOneWidget)"
+          },
+          {
+            "line": 79,
+            "expression": "expect(find.text(tr.text('net_tax_payable')), findsOneWidget)"
+          },
+          {
+            "line": 80,
+            "expression": "expect(find.text(tr.text('tax_payable_account_movement')), findsOneWidget)"
+          },
+          {
+            "line": 81,
+            "expression": "expect(find.byType(FilledButton), findsNothing)"
+          },
+          {
+            "line": 82,
+            "expression": "expect(store.security.canViewAccounting, isTrue)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(store.security.canManageAccounting, isFalse)"
+          }
+        ],
+        "declaration_sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+        "worker": "M01-W1"
+      }
+    },
     "ACC-005.cross_module": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
       "case": {
         "manager": "M01",
-        "head": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
         "requirement_id": "ACC-005.cross_module",
-        "witness_ref": "b5c7f82d8ac9b3216fc2fecfe713616f783acdbb",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
         "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
         "selector": "receipt posting consumes the configured receivable account role",
         "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -40462,53 +42322,786 @@
         "worker": "M01-W2"
       }
     },
-    "SUP-004.retry_idempotency": {
+    "RPT-009.reversal": {
       "status": "PARTIAL",
-      "reason": "Existing witness posts an allocated purchase settlement, but SUP-004 is the unallocated supplier-account route. Preserve the fixture as separate purchase evidence.",
+      "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
       "case": {
         "manager": "M01",
-        "head": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-        "requirement_id": "SUP-004.retry_idempotency",
-        "witness_ref": "1b077255f0bdcd82f4a2a1dad118bbcac06d14c4",
-        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
-        "selector": "purchase settlement replay with same key posts only one supplier payment",
-        "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event.",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "requirement_id": "RPT-009.reversal",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+        "selector": "supplier aging preserves a payable until its reversal date",
+        "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 2698,
-        "end_line": 2743,
+        "line": 233,
+        "end_line": 244,
+        "assertions": [],
+        "declaration_sha256": "b83a42291ef181d68d6ec0a02683199effb1275db43cb14f965e7365a5ba6680",
+        "worker": "M01-W2"
+      }
+    },
+    "RPT-009.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "requirement_id": "RPT-009.calculation",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+        "selector": "supplier aging allocates a later payment FIFO across open purchases",
+        "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 112,
         "assertions": [
           {
-            "line": 2725,
-            "expression": "expect(first.paidAmount, 5)"
+            "line": 86,
+            "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
           },
           {
-            "line": 2726,
-            "expression": "expect(first.balanceDue, 7)"
+            "line": 101,
+            "expression": "expect(report.total, 130)"
           },
           {
-            "line": 2727,
-            "expression": "expect(replay.paidAmount, 5)"
+            "line": 102,
+            "expression": "expect(report.rows, hasLength(1))"
           },
           {
-            "line": 2728,
-            "expression": "expect(replay.balanceDue, 7)"
+            "line": 103,
+            "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
           },
           {
-            "line": 2729,
-            "expression": "expect(await _rowCount('payment_vouchers', 'idempotency_key = ?', const [key]), 1)"
+            "line": 104,
+            "expression": "expect(report.rows.single.days61To90, 50)"
           },
           {
-            "line": 2730,
-            "expression": "expect( await _rowCount( 'payment_allocations', \"reference_type = 'purchase' AND reference_id = ? AND status = 'active' AND deleted_at = ''\", <Object>[purchase.id], ), 1, )"
+            "line": 105,
+            "expression": "expect(report.rows.single.days31To60, 80)"
           },
           {
-            "line": 2742,
-            "expression": "expect(syncRows, isNotEmpty)"
+            "line": 106,
+            "expression": "expect(report.openDocuments, hasLength(2))"
+          },
+          {
+            "line": 110,
+            "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
           }
         ],
-        "declaration_sha256": "4035e69dbcf57b32151ed8492e5e2cb4a9472a21167a44295b797486e2d82d95",
+        "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+        "worker": "M01-W2"
+      }
+    },
+    "RPT-009.cross_module": {
+      "status": "PARTIAL",
+      "reason": "The fixture drives the accounting aging computation from direct journal seeds. It does not exercise posting through the independent supplier/purchase module boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "requirement_id": "RPT-009.cross_module",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+        "selector": "supplier aging allocates a later payment FIFO across open purchases",
+        "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 112,
+        "assertions": [
+          {
+            "line": 86,
+            "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+          },
+          {
+            "line": 101,
+            "expression": "expect(report.total, 130)"
+          },
+          {
+            "line": 102,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 103,
+            "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+          },
+          {
+            "line": 104,
+            "expression": "expect(report.rows.single.days61To90, 50)"
+          },
+          {
+            "line": 105,
+            "expression": "expect(report.rows.single.days31To60, 80)"
+          },
+          {
+            "line": 106,
+            "expression": "expect(report.openDocuments, hasLength(2))"
+          },
+          {
+            "line": 110,
+            "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+          }
+        ],
+        "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+        "worker": "M01-W2"
+      }
+    },
+    "RPT-009.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "requirement_id": "RPT-009.physical_reads_writes",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+        "selector": "supplier aging allocates a later payment FIFO across open purchases",
+        "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 112,
+        "assertions": [
+          {
+            "line": 86,
+            "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+          },
+          {
+            "line": 101,
+            "expression": "expect(report.total, 130)"
+          },
+          {
+            "line": 102,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 103,
+            "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+          },
+          {
+            "line": 104,
+            "expression": "expect(report.rows.single.days61To90, 50)"
+          },
+          {
+            "line": 105,
+            "expression": "expect(report.rows.single.days31To60, 80)"
+          },
+          {
+            "line": 106,
+            "expression": "expect(report.openDocuments, hasLength(2))"
+          },
+          {
+            "line": 110,
+            "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+          }
+        ],
+        "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+        "worker": "M01-W2"
+      }
+    },
+    "RPT-009.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "requirement_id": "RPT-009.normal",
+        "witness_ref": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+        "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+        "selector": "supplier aging allocates a later payment FIFO across open purchases",
+        "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 112,
+        "assertions": [
+          {
+            "line": 86,
+            "expression": "expect(journal.map((line) => ( line.read<String>('reference_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('older-purchase', 0, 100), ('newer-purchase', 0, 80), ('later-payment', 50, 0), ])"
+          },
+          {
+            "line": 101,
+            "expression": "expect(report.total, 130)"
+          },
+          {
+            "line": 102,
+            "expression": "expect(report.rows, hasLength(1))"
+          },
+          {
+            "line": 103,
+            "expression": "expect(report.rows.single.partyId, 'm01w2-supplier')"
+          },
+          {
+            "line": 104,
+            "expression": "expect(report.rows.single.days61To90, 50)"
+          },
+          {
+            "line": 105,
+            "expression": "expect(report.rows.single.days31To60, 80)"
+          },
+          {
+            "line": 106,
+            "expression": "expect(report.openDocuments, hasLength(2))"
+          },
+          {
+            "line": 110,
+            "expression": "expect(amountsByNumber['INV-older-purchase'], 50)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(amountsByNumber['INV-newer-purchase'], 80)"
+          }
+        ],
+        "declaration_sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+        "worker": "M01-W2"
+      }
+    },
+    "SUP-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.normal",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.calculation",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "For the fixture amount 17.25, the unallocated voucher and supplier ledger debit each equal 17.25, and the independently queried payment journal balances at 17.25 debit and 17.25 credit.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.cross_module",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.invalid_boundary": {
+      "status": "PARTIAL",
+      "reason": "The zero amount branch is witnessed. The indexed contract also specifies account type, finite amounts, method/cash context, voucher constraints and UI inputs.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.invalid_boundary",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "A zero amount is rejected with ArgumentError before persistence; a direct SQLite count confirms that the invalid supplier payment created no voucher.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Effective supplier view is present with supplier payment permission denied before the exact accounting subledger call. A failed attempt leaves the identifiable supplier without a voucher.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.permissions",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment requires supplier payment permission",
+        "reason": "A restricted actor with no permissions invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 140,
+        "end_line": 187,
+        "assertions": [
+          {
+            "line": 168,
+            "expression": "expect(store.security.hasPermission(AppPermission.suppliersView), isTrue)"
+          },
+          {
+            "line": 169,
+            "expression": "expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse)"
+          },
+          {
+            "line": 170,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Restricted Supplier', amount: 17.25, paymentMethod: 'Bank transfer', notes: 'M01 W3 restricted payment', ), throwsStateError, )"
+          },
+          {
+            "line": 186,
+            "expression": "expect(rows.read<int>('n'), 0)"
+          }
+        ],
+        "declaration_sha256": "d60ed6b5769986d081901cf47aa7a0e3d54b4a7adc1723c92bc6342450ff21ec",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.physical_reads_writes",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the journal rows through SQLite after the owning operation returns.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+        "worker": "M01-W3"
+      }
+    },
+    "SUP-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
+      "case": {
+        "manager": "M01",
+        "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "requirement_id": "SUP-004.retry_idempotency",
+        "witness_ref": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one two-line journal.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 32,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
+          },
+          {
+            "line": 47,
+            "expression": "expect(invalidRows.read<int>('n'), 0)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(vouchers, hasLength(1))"
+          },
+          {
+            "line": 86,
+            "expression": "expect(voucher.read<double>('amount'), 17.25)"
+          },
+          {
+            "line": 87,
+            "expression": "expect(voucher.read<double>('discount'), 2.75)"
+          },
+          {
+            "line": 88,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(allocations.read<int>('n'), 0)"
+          },
+          {
+            "line": 111,
+            "expression": "expect(ledgerRows, hasLength(1))"
+          },
+          {
+            "line": 113,
+            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
+          },
+          {
+            "line": 114,
+            "expression": "expect(ledger.read<double>('debit'), 20)"
+          },
+          {
+            "line": 115,
+            "expression": "expect(ledger.read<double>('credit'), 0)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
+          }
+        ],
+        "declaration_sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
         "worker": "M01-W3"
       }
     },
@@ -40517,9 +43110,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "requirement_id": "MFG-001.normal",
-        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -40583,9 +43176,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "requirement_id": "MFG-001.calculation",
-        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -40649,9 +43242,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "requirement_id": "MFG-001.physical_reads_writes",
-        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -40715,9 +43308,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "requirement_id": "MFG-001.cross_module",
-        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -40781,9 +43374,9 @@
       "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
       "case": {
         "manager": "M02",
-        "head": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "requirement_id": "MFG-001.failure_atomicity",
-        "witness_ref": "f20c3aa4b62c8a0d6db5b502742c7ebda00ff7a8",
+        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
         "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -40815,6 +43408,74 @@
           }
         ],
         "declaration_sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+        "worker": "M02-W1"
+      }
+    },
+    "SET-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
+      "case": {
+        "manager": "M02",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "requirement_id": "SET-010.normal",
+        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+        "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+        "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+        "reason": "Exercises the locale operation through AppStore.runtime.saveLocale and observes the resulting supported locale through loadLocale.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 30,
+        "assertions": [
+          {
+            "line": 15,
+            "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+          },
+          {
+            "line": 19,
+            "expression": "expect(status.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 29,
+            "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+          }
+        ],
+        "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+        "worker": "M02-W1"
+      }
+    },
+    "SET-010.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
+      "case": {
+        "manager": "M02",
+        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "requirement_id": "SET-010.restart",
+        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+        "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+        "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+        "reason": "Closes the original SQLite-backed store, initializes a fresh AppStore, and reads the locale through the operation owner after reinitialization.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 30,
+        "assertions": [
+          {
+            "line": 15,
+            "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+          },
+          {
+            "line": 19,
+            "expression": "expect(status.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 29,
+            "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+          }
+        ],
+        "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
         "worker": "M02-W1"
       }
     },
@@ -40877,9 +43538,9 @@
       "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
       "case": {
         "manager": "M02",
-        "head": "7ef04aa6acdab23579390c0eae22338952315690",
+        "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
         "requirement_id": "MFG-005.concurrency",
-        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
+        "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
         "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
         "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -40915,36 +43576,36 @@
       }
     },
     "SET-013.restart": {
-      "status": "PARTIAL",
-      "reason": "Original witness changes the application language. The exact indexed function configures keyboard shortcuts and requires its own persisted input mapping.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
       "case": {
         "manager": "M02",
-        "head": "7ef04aa6acdab23579390c0eae22338952315690",
+        "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
         "requirement_id": "SET-013.restart",
-        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
-        "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
-        "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
-        "reason": "Saves the supported Arabic locale, closes the SQLite-backed store, initializes a fresh AppStore from the validated existing database, and reads the persisted locale through the operation owner.",
+        "witness_ref": "e5c32cd716cabf452668e08ba05df56268bff81d",
+        "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+        "selector": "M02-W3 edited sale shortcut survives a fresh local store",
+        "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
         "line": 12,
-        "end_line": 30,
+        "end_line": 40,
         "assertions": [
           {
-            "line": 15,
-            "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
+            "line": 19,
+            "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
           },
           {
-            "line": 19,
+            "line": 26,
             "expression": "expect(status.sqliteFoundationReady, isTrue)"
           },
           {
-            "line": 29,
-            "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
+            "line": 36,
+            "expression": "expect( SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6', )"
           }
         ],
-        "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
+        "declaration_sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
         "worker": "M02-W3"
       }
     },
@@ -41099,24 +43760,92 @@
       "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
       "case": {
         "manager": "M03",
-        "head": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+        "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
         "requirement_id": "AUX-042.calculation",
-        "witness_ref": "03d9d8fba11572e7ae9ef5f752bb682f23a7034a",
+        "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action reports a known invalid stored record",
         "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 10,
-        "end_line": 61,
+        "line": 54,
+        "end_line": 105,
         "assertions": [
           {
-            "line": 51,
+            "line": 95,
             "expression": "expect( find.text( tr.format('audit_integrity_failed', { 'count': expectedCheckedRows, 'id': 'm03-integrity-invalid', }), ), findsOneWidget, )"
           }
         ],
         "declaration_sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
+        "worker": "M03-W3"
+      }
+    },
+    "AUX-042.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
+      "case": {
+        "manager": "M03",
+        "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+        "requirement_id": "AUX-042.normal",
+        "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+        "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+        "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+        "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 10,
+        "end_line": 52,
+        "assertions": [
+          {
+            "line": 26,
+            "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+          },
+          {
+            "line": 27,
+            "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+          },
+          {
+            "line": 45,
+            "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+          }
+        ],
+        "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
+        "worker": "M03-W3"
+      }
+    },
+    "AUX-042.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
+      "case": {
+        "manager": "M03",
+        "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+        "requirement_id": "AUX-042.physical_reads_writes",
+        "witness_ref": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+        "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+        "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+        "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 10,
+        "end_line": 52,
+        "assertions": [
+          {
+            "line": 26,
+            "expression": "expect(stored.read<String>('id'), isNotEmpty)"
+          },
+          {
+            "line": 27,
+            "expression": "expect(stored.read<String>('record_hash'), isNotEmpty)"
+          },
+          {
+            "line": 45,
+            "expression": "expect( find.text( tr.format('audit_integrity_ok', {'count': expectedCheckedRows}), ), findsOneWidget, )"
+          }
+        ],
+        "declaration_sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
         "worker": "M03-W3"
       }
     },
@@ -42302,9 +45031,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -42371,9 +45100,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -42452,9 +45181,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -42533,9 +45262,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -42606,9 +45335,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -42679,9 +45408,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -42745,6 +45474,91 @@
           }
         ],
         "declaration_sha256": "4e199054c9356bb1501b6186a215dfd74c37ab6af2bcc3f30a518e00d822349e"
+      }
+    },
+    "PUR-009.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "requirement_id": "PUR-009.failure_atomicity",
+        "witness_ref": "f0b9fa2a0867d99871787e4d7320861f6ff0d203",
+        "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
+        "selector": "a late purchase settlement journal fault rolls back the allocation",
+        "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 311,
+        "end_line": 388,
+        "assertions": [
+          {
+            "line": 349,
+            "expression": "expectLater( settle(), throwsA(predicate<Object>( (error) => error.toString().contains('audit late settlement journal failure'), )), )"
+          },
+          {
+            "line": 356,
+            "expression": "expect(unchanged.id, pending.id)"
+          },
+          {
+            "line": 357,
+            "expression": "expect(unchanged.paymentStatus, 'credit')"
+          },
+          {
+            "line": 358,
+            "expression": "expect(unchanged.paidAmount, 0)"
+          },
+          {
+            "line": 359,
+            "expression": "expect(unchanged.balanceDue, 40)"
+          },
+          {
+            "line": 360,
+            "expression": "expect(unchanged.postedSnapshot!.totals.paid, 0)"
+          },
+          {
+            "line": 361,
+            "expression": "expect(await activeAllocations(), 0)"
+          },
+          {
+            "line": 362,
+            "expression": "expect(await matchingVouchers(), 0)"
+          },
+          {
+            "line": 363,
+            "expression": "expect( await _countRows('journal_entries', where: \"reference_type = 'payment_voucher'\"), 0, )"
+          },
+          {
+            "line": 367,
+            "expression": "expect( await _countRows('sync_events', where: \"entity_type = 'purchase' AND entity_id = ? \" \"AND operation = 'payment_cache_update'\", variables: <Variable<Object>>[Variable<String>(pending.id)]), 0, )"
+          },
+          {
+            "line": 374,
+            "expression": "expect(await store.inventory.totalStockFromSqlite('audit-initial-payment-product'), 10)"
+          },
+          {
+            "line": 380,
+            "expression": "expect(recovered.paidAmount, 15)"
+          },
+          {
+            "line": 381,
+            "expression": "expect(recovered.balanceDue, 25)"
+          },
+          {
+            "line": 382,
+            "expression": "expect(await activeAllocations(), 1)"
+          },
+          {
+            "line": 383,
+            "expression": "expect(await matchingVouchers(), 1)"
+          },
+          {
+            "line": 384,
+            "expression": "expect( await _countRows('journal_entries', where: \"reference_type = 'payment_voucher'\"), 1, )"
+          }
+        ],
+        "declaration_sha256": "1b95c8a611bce14a332c9639b7a0f943e9315d36466976fc891da19a7162f1ab"
       }
     }
   },
@@ -43309,6 +46123,126 @@
       "head": "0b06fe65a98cacf3655322107dd71ae35c5c075b",
       "line": 86,
       "sha256": "265927a444bce2b26f183e13a0aadc00e36e5378555a1c375244a12f2050f2a5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+      "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "line": 34,
+      "sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+      "selector": "accounting viewer can open the tax report without posting controls",
+      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "line": 52,
+      "sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
+      "selector": "receipt posting consumes the configured receivable account role",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "line": 12,
+      "sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+      "selector": "supplier aging allocates a later payment FIFO across open purchases",
+      "head": "ea44e703a50ed46e652c9c469fbf2a7e4bea88d7",
+      "line": 13,
+      "sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "line": 12,
+      "sha256": "9ad1ba22c979fe71569b2260249bfcbf009d1ea652b5d749855339abf2185068",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment requires supplier payment permission",
+      "head": "17e960fc565e6b37d6eca95a5ad920db41019f49",
+      "line": 140,
+      "sha256": "d60ed6b5769986d081901cf47aa7a0e3d54b4a7adc1723c92bc6342450ff21ec",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "line": 51,
+      "sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
+      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "line": 112,
+      "sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
+      "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
+      "head": "f8f694b54ba64789d51c0e1a9da8d86b24acfdbf",
+      "line": 12,
+      "sha256": "9c0e07ece23e902450ea5f3d9b1009af96751a4a54d72505b61b701db6ae52ce",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+      "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+      "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
+      "line": 16,
+      "sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+      "selector": "M02-W3 edited sale shortcut survives a fresh local store",
+      "head": "e5c32cd716cabf452668e08ba05df56268bff81d",
+      "line": 12,
+      "sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+      "selector": "assistant PDF export writes a PDF to the selected report file",
+      "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "line": 36,
+      "sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
+      "is_accepted_support": false
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
+      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "line": 46,
+      "sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+      "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "line": 10,
+      "sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+      "head": "1387bb09f40712fc92bba65c9f64ca147ccfca04",
+      "line": 54,
+      "sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
       "is_accepted_support": true
     }
   ],
