@@ -67,12 +67,12 @@ void main() {
       expect(reportsTab, findsOneWidget);
       await tester.tap(reportsTab);
       await tester.pumpAndSettle();
-      final taxTab = find.widgetWithText(Tab, 'Tax report');
+      final tr = AppLocalizations.of(tester.element(find.byType(AccountingPage)));
+      final taxTab = find.widgetWithText(Tab, tr.text('tax_report'));
       expect(taxTab, findsOneWidget);
       await tester.tap(taxTab);
       await tester.pumpAndSettle();
 
-      final tr = AppLocalizations.of(tester.element(find.byType(AccountingPage)));
       expect(find.text(tr.text('tax_report')), findsWidgets);
       expect(find.text(tr.text('output_sales_tax')), findsOneWidget);
       expect(find.text(tr.text('input_purchase_tax')), findsOneWidget);
