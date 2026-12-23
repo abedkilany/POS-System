@@ -36,7 +36,6 @@ void main() {
     () async {
       final db = await _openW1AgingDatabase();
       addTearDown(SqliteMigrationManager.resetForTesting);
-      addTearDown(db.close);
 
       final receivable = await AccountingService.createAccount(
         code: 'W19001',
