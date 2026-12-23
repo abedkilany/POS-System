@@ -1,0 +1,128 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/reports/reports_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+// printing 5.15.0 does not export PrintingPlatform. This local subclass stays
+// at the package's authorized platform boundary and captures layout bytes
+// without invoking a native printer or platform channel.
+class _CapturedPrint {
+  String? name;
+  PdfPageFormat? format;
+  Uint8List? bytes;
+}
+
+class _PrintOutputObserver extends PrintingPlatform {
+  _PrintOutputObserver(this.capture);
+
+  final _CapturedPrint capture;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    capture.name = name;
+    capture.format = format;
+    capture.bytes = await onLayout(format);
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only PDF layout is observed by this fixture.');
+}
+
+Future<void> _setReportActor(AppStore store, {required bool allowed}) async {
+  final grants = allowed ? <String>{AppPermission.reportsView} : <String>{};
+  final actorId = allowed ? 'm01-w1-reports-viewer' : 'm01-w1-reports-denied';
+  await store.security.applySessionUser(
+    activeUser: AppUser(
+      id: actorId,
+      fullName: actorId,
+      username: actorId,
+      roleId: 'm01-w1-reports-role',
+      passwordHash: '',
+      extraPermissions: grants,
+    ),
+    currentRole: 'M01 W1 reports fixture',
+    permissions: grants,
+    rememberLogin: false,
+  );
+}
+
+Future<void> _mountReportPage(WidgetTester tester, AppStore store) async {
+  await tester.pumpWidget(MaterialApp(
+    locale: const Locale('en'),
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: const [Locale('en'), Locale('ar')],
+    home: ReportsPage(store: store),
+  ));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'operational summary print captures a PDF for an authorized report viewer',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await _setReportActor(ready, allowed: true);
+        return ready;
+      }))!;
+      final observer = _CapturedPrint();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = _PrintOutputObserver(observer);
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+
+      await _mountReportPage(tester, store);
+      final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
+      final print = find.widgetWithText(FilledButton, tr.text('print'));
+      expect(print, findsOneWidget);
+      expect(store.security.canViewReports, isTrue);
+      await tester.tap(print);
+      await tester.pumpAndSettle();
+
+      expect(observer.name, tr.text('reports'));
+      expect(observer.format?.width, PdfPageFormat.a4.width);
+      expect(observer.bytes, isNotNull);
+      expect(String.fromCharCodes(observer.bytes!.take(8)), startsWith('%PDF-'));
+
+      await tester.runAsync(() => _setReportActor(store, allowed: false));
+      await _mountReportPage(tester, store);
+      expect(store.security.canViewReports, isFalse);
+      expect(find.widgetWithText(FilledButton, tr.text('print')), findsNothing);
+      expect(find.text(tr.text('no_access_reports')), findsOneWidget);
+    },
+  );
+}

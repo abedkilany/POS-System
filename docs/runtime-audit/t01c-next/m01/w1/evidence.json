@@ -34,6 +34,30 @@
       "line": 52,
       "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "line": 92,
+      "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "line": 92,
+      "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "line": 92,
+      "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
+      "execution": "NOT_RUN"
     }
   ]
 }
