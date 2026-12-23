@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/payment_allocation.dart';
 import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -278,6 +280,50 @@ void main() {
       final supplierReference = <Variable<Object>>[
         Variable<String>(purchase.id),
       ];
+
+      final owner = store.security.activeUser!;
+      const readerGrants = <String>{
+        AppPermission.suppliersView,
+        AppPermission.cashBoxManage,
+      };
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'audit-r06-refund-reader',
+          fullName: 'Refund reader',
+          username: 'audit-r06-refund-reader',
+          passwordHash: '',
+          roleId: 'audit-r06-refund-reader-role',
+          extraPermissions: readerGrants,
+        ),
+        currentRole: 'Refund reader',
+        permissions: readerGrants,
+        rememberLogin: false,
+      );
+      try {
+        expect(store.security.hasPermission(AppPermission.suppliersView), isTrue);
+        expect(store.security.hasPermission(AppPermission.cashBoxManage), isTrue);
+        expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse);
+        await expectLater(
+          store.commerce.refundPurchaseCash(
+            purchaseId: purchase.id,
+            amount: 20,
+            idempotencyKey: 'audit-r06-no-supplier-payment-permission',
+          ),
+          throwsStateError,
+        );
+        expect(await count(refundLedgerSql, purchasePattern), 0);
+        expect(await count(refundJournalSql, purchasePattern), 0);
+        expect(await count(supplierMovementSql, supplierReference), 0);
+        expect(await AccountingService.calculateCashDrawerExpectedCash(sessionId), 40);
+      } finally {
+        await store.security.applySessionUser(
+          activeUser: owner,
+          currentRole: 'Admin',
+          permissions: const <String>{},
+          rememberLogin: false,
+        );
+      }
+      expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isTrue);
 
       await database.customStatement('''
         CREATE TEMP TRIGGER audit_fail_supplier_refund_account_ledger
