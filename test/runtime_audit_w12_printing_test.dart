@@ -58,6 +58,7 @@ void main() {
         username: 'w12-report-reader',
         passwordHash: '',
         roleId: 'w12-report-reader',
+        extraPermissions: <String>{AppPermission.inventoryView},
       ),
       currentRole: 'W12 Report Reader',
       permissions: <String>{AppPermission.inventoryView},

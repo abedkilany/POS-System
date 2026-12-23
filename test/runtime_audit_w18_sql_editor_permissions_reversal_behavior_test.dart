@@ -113,11 +113,14 @@ void main() {
         username: 'w18-reader',
         passwordHash: '',
         roleId: 'w18-read-only',
+        extraPermissions: {AppPermission.databaseView},
       ),
       currentRole: 'w18-read-only',
       permissions: {AppPermission.databaseView},
       rememberLogin: false,
     );
+    expect(store.security.hasPermission(AppPermission.databaseView), isTrue);
+    expect(store.security.canManageDatabase, isFalse);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     final chip = tester.widget<FilterChip>(writeMode);

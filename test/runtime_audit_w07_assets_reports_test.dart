@@ -125,11 +125,16 @@ Future<void> _w07ExpectDashboardPageHidden(WidgetTester tester) async {
   final limitedPermissions = Set<String>.from(AppPermission.all)
     ..remove(AppPermission.dashboardView);
   await store.security.applySessionUser(
-    activeUser: currentUser,
+    activeUser: currentUser.copyWith(
+      roleId: 'w07-limited-reader',
+      extraPermissions: limitedPermissions,
+      isSystem: false,
+    ),
     currentRole: 'w07-limited-dashboard-reader',
     permissions: limitedPermissions,
     rememberLogin: false,
   );
+  expect(store.security.hasPermission(AppPermission.dashboardView), isFalse);
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('en'),
@@ -586,11 +591,16 @@ void main() {
       final limitedPermissions = Set<String>.from(AppPermission.all)
         ..remove(AppPermission.reportsView);
       await store.security.applySessionUser(
-        activeUser: currentUser,
+        activeUser: currentUser.copyWith(
+          roleId: 'w07-limited-reader',
+          extraPermissions: limitedPermissions,
+          isSystem: false,
+        ),
         currentRole: 'w07-limited-report-reader',
         permissions: limitedPermissions,
         rememberLogin: false,
       );
+      expect(store.security.hasPermission(AppPermission.reportsView), isFalse);
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),
@@ -622,11 +632,16 @@ void main() {
       final limitedPermissions = Set<String>.from(AppPermission.all)
         ..remove(AppPermission.accountingView);
       await store.security.applySessionUser(
-        activeUser: currentUser,
+        activeUser: currentUser.copyWith(
+          roleId: 'w07-limited-reader',
+          extraPermissions: limitedPermissions,
+          isSystem: false,
+        ),
         currentRole: 'w07-limited-accounting-reader',
         permissions: limitedPermissions,
         rememberLogin: false,
       );
+      expect(store.security.hasPermission(AppPermission.accountingView), isFalse);
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('en'),

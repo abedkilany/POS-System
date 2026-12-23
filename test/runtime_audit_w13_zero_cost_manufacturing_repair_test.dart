@@ -245,7 +245,7 @@ void main() {
         fullName: 'W13 Admin',
         username: 'w13-admin',
         passwordHash: '',
-        roleId: 'Admin',
+        roleId: 'admin',
       ),
       currentRole: 'Admin',
       permissions: Set<String>.from(AppPermission.all),
