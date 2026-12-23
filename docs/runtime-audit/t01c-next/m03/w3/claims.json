@@ -21,18 +21,24 @@
     "requirement_id": "AUX-003.normal",
     "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
     "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-    "reason": "Runs the bounded maintenance health check and asserts that its production report contains the SQLite, audit, business-reference, inventory, and accounting checks."
+    "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows."
   },
   {
     "requirement_id": "AUX-003.cross_module",
     "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
     "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-    "reason": "Confirms the health report includes the independently named business, inventory, and accounting checks in the operation result."
+    "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows."
   },
   {
     "requirement_id": "AUX-003.physical_reads_writes",
     "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
     "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-    "reason": "Reads six source tables directly before and after the read-only health check and requires the persisted row counts to remain identical."
+    "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows."
+  },
+  {
+    "requirement_id": "AUX-003.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+    "selector": "maintenance business integrity identifies both absent price references",
+    "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair."
   }
 ]
