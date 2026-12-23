@@ -13,10 +13,7 @@ void main() {
     final db = VentioDriftDatabase(NativeDatabase.memory());
     await db.initializeFoundation();
     SqliteMigrationManager.useDatabaseForTesting(db);
-    addTearDown(() async {
-      await SqliteMigrationManager.resetForTesting();
-      await db.close();
-    });
+    addTearDown(SqliteMigrationManager.resetForTesting);
 
     final configuredReceivable = await AccountingService.createAccount(
       code: 'M01W2-AR',
@@ -38,6 +35,13 @@ void main() {
               '2026-08-19T12:00:00.000Z', 'store-1', 'main', 'dev-1')
       ''');
 
+    await db.customInsert('''
+      INSERT INTO cash_drawer_sessions
+        (id, drawer_no, cash_location_id, opened_at, store_id, branch_id)
+      VALUES ('m01w2-session', 'M01W2-SESSION', 'm01w2-cash',
+              '2026-08-19T12:00:00.000Z', 'store-1', 'main')
+      ''');
+
     final receipt = await PaymentVoucherService(db).createReceipt(
       id: 'm01w2-receipt',
       voucherNo: 'M01W2-RCPT',
@@ -46,8 +50,10 @@ void main() {
       amount: 23.45,
       paymentMethod: 'Cash',
       cashLocationId: 'm01w2-cash',
+      cashDrawerSessionId: 'm01w2-session',
       storeId: 'store-1',
       branchId: 'main',
+      deviceId: 'dev-1',
       date: DateTime.utc(2026, 8, 19),
     );
 
