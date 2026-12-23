@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-004.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
+      "selector": "M02 manual adjustment persists one exact stock and valuation effect",
+      "reason": "Drives a permitted manual stock correction with a stable operation reference and reads its stored movement, batch balance and journal entries."
+    },
+    {
+      "requirement_id": "INV-004.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
+      "selector": "M02 manual adjustment persists one exact stock and valuation effect",
+      "reason": "A fixture unit cost of 4 and quantity delta of 3 produce stored movement and batch cost of 4 and balanced debit and credit totals of 12."
+    },
+    {
+      "requirement_id": "INV-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
+      "selector": "M02 manual adjustment persists one exact stock and valuation effect",
+      "reason": "Reads exact stock_movements, inventory_batch_balances joined to inventory_batches, and journal_entries joined to journal_lines through SQLite."
+    },
+    {
+      "requirement_id": "INV-004.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
+      "selector": "M02 manual adjustment persists one exact stock and valuation effect",
+      "reason": "The initiating inventory correction is checked across its stock movement, warehouse batch balance, and accounting journal effects."
+    }
+  ]
+}
