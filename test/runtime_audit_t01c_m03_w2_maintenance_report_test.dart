@@ -44,4 +44,32 @@ void main() {
         containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']));
     expect(jsonDecode(output.readAsStringSync()), report);
   });
+
+  testWidgets('M03 cancelled technical report save reports cancellation and writes no file',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    final directory = Directory.systemTemp.createTempSync('m03-report-cancel-');
+    addTearDown(() => directory.delete(recursive: true));
+    final expectedOutput = File('${directory.path}/cancelled-report.json');
+    final picker = M03SavePicker(null);
+    m03UsePicker(picker);
+
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
+    await tester.pumpAndSettle();
+    final exportButton = find.ancestor(
+      of: find.text('Export technical report'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+    );
+    expect(exportButton, findsOneWidget);
+    await tester.ensureVisible(exportButton);
+    await tester.tap(exportButton);
+    await tester.pumpAndSettle();
+
+    expect(picker.requests, hasLength(1));
+    expect(picker.requests.single, startsWith('ventio_technical_report_'));
+    expect(find.text('File save was cancelled.'), findsOneWidget);
+    expect(expectedOutput.existsSync(), isFalse);
+    expect(directory.listSync(), isEmpty);
+  });
 }
