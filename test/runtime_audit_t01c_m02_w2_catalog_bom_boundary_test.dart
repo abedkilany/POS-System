@@ -70,7 +70,7 @@ void main() {
     final row = await db.customSelect(
       '''
       SELECT component.product_id, component.product_name, component.unit_cost,
-             bom.unit_cost AS recipe_unit_cost
+             component.quantity, bom.output_quantity
       FROM bill_of_materials_lines component
       JOIN bill_of_materials bom ON bom.id = component.bill_of_material_id
       WHERE component.bill_of_material_id = ?
@@ -80,6 +80,7 @@ void main() {
     expect(row.read<String>('product_id'), componentId);
     expect(row.read<String>('product_name'), 'Catalog component');
     expect(row.read<double>('unit_cost'), 11);
-    expect(row.read<double>('recipe_unit_cost'), 16.5);
+    expect(row.read<double>('quantity'), 3);
+    expect(row.read<double>('output_quantity'), 2);
   });
 }
