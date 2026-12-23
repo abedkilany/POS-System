@@ -722,7 +722,11 @@
         "docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "Actual customer update preserves its identity and writes the exact new values and update event. Restoring the old values and prior synchronization state is unproved; the scoped owner disposition remains partial.",
+    "related_accepted_keys": [
+      "CUS-002.physical_reads_writes"
+    ]
   },
   {
     "id": "EXP-003.R",
@@ -5006,7 +5010,12 @@
       "base_resolution": "PARTIAL — The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. No inverse was established within the bounded review. The scoped partial disposition is accepted under owner policy, and behavior beyond this source scope remains a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "related_proposed_requirement_ids": []
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The catalog unit edit rewrites the dependent product reference. This witnesses the forward operation, while the independent inverse or approved scope decision remains open under the owner disposition.",
+    "related_accepted_keys": [
+      "PRD-011.normal",
+      "PRD-011.cross_module"
+    ]
   },
   {
     "id": "PRD-013.R",
@@ -10417,7 +10426,11 @@
         "SYS-027.retry_idempotency"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "Automatic local backup retention and path reload through the owning settings service after SQLite reopen. Persistence supports the scope while establishing no independent preimage restoration or compensating operation. Retain the owner disposition.",
+    "related_accepted_keys": [
+      "SYS-027.restart"
+    ]
   },
   {
     "id": "SYS-032.R",
