@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -75,20 +72,15 @@ void main() {
       },
     );
 
-    final events = await db.customSelect(
-      '''
-      SELECT entity_id, payload_json FROM sync_events
-      WHERE entity_type = 'manufacturing_order' AND operation = 'create'
-      ''',
-    ).get();
-    final relevantEvents = events.where((event) =>
-        started.any((order) => order.id == event.read<String>('entity_id'))).toList();
+    final relevantEvents = store.sync.changes.where((event) =>
+        event.entityType == 'manufacturing_order' &&
+        event.operation == 'create' &&
+        started.any((order) => order.id == event.entityId)).toList();
     expect(relevantEvents, hasLength(2));
-    final eventPayloads = relevantEvents.map((event) =>
-        jsonDecode(event.read<String>('payload_json')) as Map<String, dynamic>);
     expect(
-      eventPayloads.map((payload) =>
-          (payload['quantity'] as num, payload['notes'] as String, payload['status'] as String)).toSet(),
+      relevantEvents.map((event) =>
+          (event.payload['quantity'] as num, event.payload['notes'] as String,
+            event.payload['status'] as String)).toSet(),
       {
         (2, 'first concurrent start', 'in_progress'),
         (5, 'second concurrent start', 'in_progress'),
