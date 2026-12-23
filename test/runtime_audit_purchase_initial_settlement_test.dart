@@ -236,4 +236,75 @@ void main() {
       );
     },
   );
+
+  test('purchase settlement applies the discount to debt without overstating cash',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedPurchaseProduct(store);
+    final purchase = await _createPurchaseWithFailedInitialPayment(store);
+    final db = SqliteMigrationManager.database!;
+    const acceptedKey = 'audit-settlement-cash-plus-discount';
+    const excessKey = 'audit-settlement-cash-plus-excess-discount';
+
+    await expectLater(
+      store.commerce.settlePurchasePayment(
+        purchaseId: purchase.id,
+        amount: 39,
+        discount: 2,
+        paymentMethod: 'Bank transfer',
+        idempotencyKey: excessKey,
+      ),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'message',
+        'Payment exceeds the remaining purchase balance.',
+      )),
+    );
+    expect(
+      await _countRows('payment_vouchers', where: 'idempotency_key = ?',
+          variables: const <Variable<Object>>[Variable<String>(excessKey)]),
+      0,
+    );
+    expect(
+      (await BusinessSqliteStore.readPurchases(db)).single.balanceDue,
+      40,
+    );
+
+    final updated = await store.commerce.settlePurchasePayment(
+      purchaseId: purchase.id,
+      amount: 12,
+      discount: 3,
+      paymentMethod: 'Bank transfer',
+      idempotencyKey: acceptedKey,
+    );
+    expect(updated.id, purchase.id);
+    expect(updated.paymentStatus, 'partial');
+    expect(updated.paidAmount, 15);
+    expect(updated.balanceDue, 25);
+
+    final allocation = await db.customSelect(
+      """
+      SELECT vouchers.amount AS cash_amount, vouchers.discount,
+             vouchers.supplier_id, allocations.amount AS allocated_cash,
+             allocations.reference_amount
+      FROM payment_vouchers vouchers
+      JOIN payment_allocations allocations
+        ON allocations.voucher_type = 'payment'
+       AND allocations.voucher_id = vouchers.id
+      WHERE vouchers.idempotency_key = ?
+        AND allocations.reference_type = 'purchase'
+        AND allocations.reference_id = ?
+        AND allocations.status = 'active' AND allocations.deleted_at = ''
+      """,
+      variables: <Variable<Object>>[
+        const Variable<String>(acceptedKey),
+        Variable<String>(purchase.id),
+      ],
+    ).getSingle();
+    expect(allocation.read<double>('cash_amount'), 12);
+    expect(allocation.read<double>('discount'), 3);
+    expect(allocation.read<String>('supplier_id'), 'audit-initial-payment-supplier');
+    expect(allocation.read<double>('allocated_cash'), 12);
+    expect(allocation.read<double>('reference_amount'), 15);
+    expect((await BusinessSqliteStore.readPurchases(db)).single.balanceDue, 25);
+  });
 }
