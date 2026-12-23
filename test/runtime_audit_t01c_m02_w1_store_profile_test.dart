@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
@@ -51,6 +51,9 @@ void main() {
     expect(store.security.hasPermission(AppPermission.settingsView), isTrue);
     expect(store.security.hasPermission(AppPermission.settingsManage), isFalse);
     final before = store.runtime.profile;
+    const readSettings = "SELECT value FROM settings WHERE key = 'store_profile_v5'";
+    final storedBefore = (await db.customSelect(readSettings).get())
+        .map((row) => row.data).toList();
     await expectLater(
       store.runtime.updateStoreProfile(before.copyWith(
         baseCurrency: 'LBP',
@@ -59,9 +62,8 @@ void main() {
       throwsStateError,
     );
     expect(store.runtime.profile.baseCurrency, before.baseCurrency);
-    expect(await db.customSelect(
-      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
-    ).get(), isEmpty);
+    expect((await db.customSelect(readSettings).get()).map((row) => row.data),
+        storedBefore);
 
     await _applySettingsActor(
       store,
@@ -90,6 +92,14 @@ void main() {
           effectiveAt: DateTime.utc(2026, 6, 1),
           source: 'manual',
         ),
+        CurrencyExchangeRate(
+          id: 'm02-w1-usd-lbp-later-rate',
+          fromCurrency: 'USD',
+          toCurrency: 'LBP',
+          rate: 92000,
+          effectiveAt: DateTime.utc(2026, 6, 20),
+          source: 'manual',
+        ),
       ],
     );
     await store.runtime.updateStoreProfile(updated);
@@ -103,10 +113,26 @@ void main() {
       )?.rate,
       89500,
     );
+    final june10 = DateTime.utc(2026, 6, 10);
+    final june25 = DateTime.utc(2026, 6, 25);
+    expect(convertCurrency(
+      2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10,
+    ), 210325);
+    expect(convertCurrency(
+      2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25,
+    ), 216200);
+    expect(convertCurrency(
+      179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10,
+    ), 2);
     final durable = await _storedProfile();
     expect(durable['baseCurrency'], 'LBP');
     expect(durable['usdToLbpRate'], 89500);
     final durableRates = durable['exchangeRates'] as List<dynamic>;
-    expect((durableRates.single as Map<String, dynamic>)['rate'], 89500);
+    expect(durableRates.cast<Map<String, dynamic>>().map((rate) => (
+      rate['id'], rate['rate'],
+    )), unorderedEquals([
+      ('m02-w1-usd-lbp-rate', 89500),
+      ('m02-w1-usd-lbp-later-rate', 92000),
+    ]));
   });
 }
