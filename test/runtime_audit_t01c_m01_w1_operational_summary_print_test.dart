@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _CapturedPrint {
   String? name;
   PdfPageFormat? format;
-  Uint8List? bytes;
+  final bytes = Completer<Uint8List>();
 }
 
 class _PrintOutputObserver extends PrintingPlatform {
@@ -43,7 +44,7 @@ class _PrintOutputObserver extends PrintingPlatform {
   ) async {
     capture.name = name;
     capture.format = format;
-    capture.bytes = await onLayout(format);
+    capture.bytes.complete(await onLayout(format));
     return true;
   }
 
@@ -107,21 +108,30 @@ void main() {
 
       await _mountReportPage(tester, store);
       final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
-      final print = find.widgetWithText(FilledButton, tr.text('print'));
+      final print = find.ancestor(
+        of: find.text(tr.text('print')),
+        matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+      );
       expect(print, findsOneWidget);
       expect(store.security.canViewReports, isTrue);
-      await tester.tap(print);
+      final bytes = await tester.runAsync(() async {
+        await tester.tap(print);
+        return observer.bytes.future.timeout(const Duration(seconds: 10));
+      });
       await tester.pumpAndSettle();
 
       expect(observer.name, tr.text('reports'));
       expect(observer.format?.width, PdfPageFormat.a4.width);
-      expect(observer.bytes, isNotNull);
-      expect(String.fromCharCodes(observer.bytes!.take(8)), startsWith('%PDF-'));
+      expect(observer.format?.height, PdfPageFormat.a4.height);
+      expect(bytes, isNotNull);
+      final pdf = String.fromCharCodes(bytes!);
+      expect(pdf, startsWith('%PDF-'));
+      expect(pdf.trimRight(), endsWith('%%EOF'));
 
       await tester.runAsync(() => _setReportActor(store, allowed: false));
       await _mountReportPage(tester, store);
       expect(store.security.canViewReports, isFalse);
-      expect(find.widgetWithText(FilledButton, tr.text('print')), findsNothing);
+      expect(print, findsNothing);
       expect(find.text(tr.text('no_access_reports')), findsOneWidget);
     },
   );
