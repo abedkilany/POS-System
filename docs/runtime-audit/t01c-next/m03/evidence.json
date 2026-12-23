@@ -1,0 +1,41 @@
+{
+  "claims": [
+    {
+      "requirement_id": "SYS-035.normal",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
+      "reason": "Runs the editor query against two seeded rows and observes only the selected label and one-row result."
+    },
+    {
+      "requirement_id": "SYS-035.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
+      "reason": "Reads the persisted fixture row through the editor and confirms the full SQLite row set directly with a separate query after the action."
+    },
+    {
+      "requirement_id": "SYS-035.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
+      "reason": "Records the actual persisted custom view-only role, asserts its view grant and lack of database manage grant, and runs the query through the editor."
+    },
+    {
+      "requirement_id": "SYS-010.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
+      "reason": "Uses an explicitly saved database-view role without manage access and exports through the actual result control; the selected file is read independently."
+    },
+    {
+      "requirement_id": "SYS-036.normal",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 confirmed SQL write updates one fixture row and records its audit event",
+      "reason": "Confirms the editor write dialog as an authorized owner and verifies the selected row, unchanged control and audit statement count."
+    },
+    {
+      "requirement_id": "SYS-036.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 confirmed SQL write updates one fixture row and records its audit event",
+      "reason": "Runs the confirmed write through the editor and independently queries both target rows and the SQL mutation audit row."
+    }
+  ],
+  "historical": []
+}

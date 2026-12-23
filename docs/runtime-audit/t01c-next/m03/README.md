@@ -1,0 +1,7 @@
+# M03 static evidence checkpoint
+
+M03 started from `b621e7efb353d42f00a1fa99c1ae7e238adb425b`. The manifest assigns 636 requirement pairs and 122 historic dispositions across M03-W1, M03-W2, and M03-W3. The 104 historical planning gaps are included in the 636 pairs.
+
+[evidence.json](evidence.json) lists proposed evidence by exact assigned requirement and literal test declaration. [disposition.json](disposition.json) records the status of every assigned pair and historic disposition. A proposal requires architect review. Historic items recorded as `PRESERVED_OWNER_PARTIAL` retain the original owner-approved disposition and add no coverage credit.
+
+The database slice adds a restricted actor with an explicitly saved view-only role, the corresponding denied route, and a confirmed owner SQL update. Queries and filesystem output use isolated fixture rows and literal expected values. The confirmed write is observed directly through SQLite and the database audit row. Runtime status is `NOT_RUN` throughout.
