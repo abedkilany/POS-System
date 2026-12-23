@@ -292,14 +292,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "ACC-015.normal",
-      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "selector": "cost center and branch creation persist independently and reject duplicate codes",
-      "line": 1059,
-      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "ACC-015.permissions",
       "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
       "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
@@ -372,14 +364,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "ACC-021.normal",
-      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "selector": "cost center and branch creation persist independently and reject duplicate codes",
-      "line": 1059,
-      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "ACC-021.permissions",
       "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
       "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
@@ -404,14 +388,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "ACC-022.normal",
-      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
-      "selector": "cost center and branch creation persist independently and reject duplicate codes",
-      "line": 1059,
-      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "ACC-022.permissions",
       "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
       "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
@@ -425,6 +401,22 @@
       "selector": "cost center and branch creation persist independently and reject duplicate codes",
       "line": 1059,
       "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-030.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+      "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+      "line": 72,
+      "reason": "The real SuppliersPage refuses the blank form without a save, isolates fresh create and edit traces from old diagnostic content, copies the exact current text through the clipboard channel and skips the trace dialog for the same local edit. Supplier persistence and transport are fixture boundaries.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-030.normal",
+      "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+      "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+      "line": 72,
+      "reason": "The real SuppliersPage refuses the blank form without a save, isolates fresh create and edit traces from old diagnostic content, copies the exact current text through the clipboard channel and skips the trace dialog for the same local edit. Supplier persistence and transport are fixture boundaries.",
       "execution": "NOT_RUN"
     },
     {
@@ -901,6 +893,36 @@
         "ACC-022.retry_idempotency"
       ],
       "reason": "Accounting branch creation asserts the exact UI handler and SQLite row. A duplicate code keeps the original row. The bounded create handler supplies no compensating operation and same-company sync remains open under OD-021."
+    },
+    {
+      "id": "AUX-030.G",
+      "related_requirement_ids": [
+        "AUX-030.normal",
+        "AUX-030.invalid_boundary"
+      ],
+      "reason": "The same original feature is exercised through two independent real widget entry points, Add and the existing row’s Edit action. Both show and copy that request’s own Direct trace. The equivalent local edit remains saved with no trace popup. The fixture stubs transport and supplier storage and cannot certify their behavior."
+    },
+    {
+      "id": "AUX-030.R",
+      "related_requirement_ids": [
+        "AUX-030.normal"
+      ],
+      "reason": "The second Direct action clears the preceding trace and shows its own trace; the prior supplier identity is preserved on edit. Clearing diagnostics is a separate observer effect and does not undo the supplier write. Reversal retains the owner’s scoped partial disposition."
+    },
+    {
+      "id": "AUX-030.T",
+      "related_requirement_ids": [
+        "AUX-030.normal",
+        "AUX-030.invalid_boundary"
+      ],
+      "reason": "A valid Add or Edit triggers the observer on Direct; an invalid blank form sends no save and a valid local edit sends a save without the observer. This is the page’s conditional trigger, with transport and storage fixture boundaries."
+    },
+    {
+      "id": "AUX-030.W",
+      "related_requirement_ids": [
+        "AUX-030.normal"
+      ],
+      "reason": "The current trace reaches the platform Clipboard.setData method with exact text for both create and edit. The fixture captures the outbound request and leaves OS clipboard retention unverified."
     },
     {
       "id": "DLV-002.R",

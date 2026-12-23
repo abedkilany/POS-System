@@ -1831,8 +1831,8 @@
     {
       "id": "AUX-030.invalid_boundary",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612",
@@ -1842,8 +1842,8 @@
     {
       "id": "AUX-030.normal",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/suppliers/suppliers_page.dart#L545-L612",
@@ -10778,7 +10778,7 @@
     {
       "id": "AUX-030.G",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Individually reviewed AUX-030.G: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result. Current behavior is limited to the cited path; required behavior: Shared callers/routes must be reviewed as separate coverage subpaths under the stable original F-ID. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10822,7 +10822,7 @@
     {
       "id": "AUX-030.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Individually reviewed AUX-030.R: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10844,7 +10844,7 @@
     {
       "id": "AUX-030.T",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Individually reviewed AUX-030.T: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result. Current behavior is limited to the cited path; required behavior: The current trigger is limited to the linked route/caller evidence; T01c must cover alternate triggers, background execution, and restart timing where applicable. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10866,7 +10866,7 @@
     {
       "id": "AUX-030.W",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Individually reviewed AUX-030.W: this route is a supplier synchronization trace observer following a save; source does not establish an accepted same-operation reversal/restore result. Current behavior is limited to the cited path; required behavior: The current write/output boundary is the linked app-owned storage or dispatch path; external delivery is not established by static source review. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [

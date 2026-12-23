@@ -21,3 +21,7 @@ The review identified 103 candidate pairs in 36 unique declarations. Nine histor
 The seven assigned account and accounting master-data atomicity pairs remain blocked. The durable account or master row is written and listeners are notified before an independent audit write; a late audit failure can escape with the earlier state committed. The same source limitation affects the inherited ACC-020.failure_atomicity classification. Its existing trigger fails the first insert and does not cover the later audit write. That pair was outside the M01 manifest and referred to the architect for independent disposition.
 
 The machine inventory still includes the original blockers and each outstanding pair with its reason. Proposed claims and the owner’s partial historical dispositions are separate. No test ran.
+
+## Fourth checkpoint
+
+The ledger now contains 105 unique pairs with one canonical claim each, across 37 declarations. The supplier Direct trace witness exercises both Add and Edit in the production widget, the blank-input boundary and the local transport branch. It captures the exact outbound clipboard text in a fixture. Thirteen historical items now link to a scoped witness, including the original shared-caller field AUX-030.G. The trace fixture supplies commerce state and diagnostics. The owner’s partial dispositions for supplier recovery, triggers and external output remain in place.
