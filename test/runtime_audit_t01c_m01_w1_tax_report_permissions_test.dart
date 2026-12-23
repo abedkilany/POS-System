@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/accounting/accounting_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<void> _setW1TaxViewer(AppStore store) async {
+  const grants = {AppPermission.accountingView};
+  await store.security.applySessionUser(
+    activeUser: const AppUser(
+      id: 'm01-w1-tax-viewer',
+      fullName: 'M01 W1 tax viewer',
+      username: 'm01-w1-tax-viewer',
+      roleId: 'm01-w1-tax-role',
+      passwordHash: '',
+      extraPermissions: grants,
+    ),
+    currentRole: 'M01 tax report viewer',
+    permissions: grants,
+    rememberLogin: false,
+  );
+}
+
+Future<void> _mountW1TaxPage(WidgetTester tester, AppStore store) async {
+  await tester.pumpWidget(MaterialApp(
+    locale: const Locale('en'),
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: const [Locale('en'), Locale('ar')],
+    home: Scaffold(
+      body: AccountingPage(
+        key: ValueKey(store.security.activeUser?.id),
+        store: store,
+      ),
+    ),
+  ));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'accounting viewer can open the tax report without posting controls',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await _setW1TaxViewer(ready);
+        return ready;
+      }))!;
+
+      await _mountW1TaxPage(tester, store);
+      final reportsTab = find.widgetWithText(Tab, 'Financial reports');
+      expect(reportsTab, findsOneWidget);
+      await tester.tap(reportsTab);
+      await tester.pumpAndSettle();
+      final taxTab = find.widgetWithText(Tab, 'Tax report');
+      expect(taxTab, findsOneWidget);
+      await tester.tap(taxTab);
+      await tester.pumpAndSettle();
+
+      final tr = AppLocalizations.of(tester.element(find.byType(AccountingPage)));
+      expect(find.text(tr.text('tax_report')), findsWidgets);
+      expect(find.text(tr.text('output_sales_tax')), findsOneWidget);
+      expect(find.text(tr.text('input_purchase_tax')), findsOneWidget);
+      expect(find.text(tr.text('net_tax_payable')), findsOneWidget);
+      expect(find.text(tr.text('tax_payable_account_movement')), findsOneWidget);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(store.security.canViewAccounting, isTrue);
+      expect(store.security.canManageAccounting, isFalse);
+    },
+  );
+}
