@@ -6,12 +6,16 @@
     {
       "id": "ACC-001.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "Account insert and notification precede the separately awaited audit insert without an enclosing write transaction. A late audit failure can leave a persisted account after the create call fails.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_accounts_settings.dart:58-96",
+        "lib/core/services/accounting_service_accounting_helpers.dart:123-180"
       ]
     },
     {
@@ -28,8 +32,8 @@
     {
       "id": "ACC-001.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -72,19 +76,22 @@
     {
       "id": "ACC-002.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The update and notification precede the separately awaited audit insert without an enclosing transaction. Rejection before the update does not show rollback after a late failure.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_accounts_settings.dart:147-180"
       ]
     },
     {
       "id": "ACC-002.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -127,12 +134,15 @@
     {
       "id": "ACC-003.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The active flag and version update and notification precede a separately awaited audit insert without an enclosing transaction. A failed audit can leave the new status.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_accounts_settings.dart:182-210"
       ]
     },
     {
@@ -149,8 +159,8 @@
     {
       "id": "ACC-003.normal",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -160,8 +170,8 @@
     {
       "id": "ACC-003.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -171,8 +181,8 @@
     {
       "id": "ACC-003.physical_reads_writes",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -204,12 +214,15 @@
     {
       "id": "ACC-004.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The soft delete and notification precede a separately awaited audit insert without an enclosing transaction. A failed audit can leave the hidden account.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_accounts_settings.dart:213-235"
       ]
     },
     {
@@ -237,8 +250,8 @@
     {
       "id": "ACC-004.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -309,8 +322,8 @@
     {
       "id": "ACC-005.invalid_boundary",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_roles.dart#L74-L75",
@@ -322,8 +335,8 @@
     {
       "id": "ACC-005.normal",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_roles.dart#L74-L75",
@@ -348,8 +361,8 @@
     {
       "id": "ACC-005.physical_reads_writes",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_roles.dart#L74-L75",
@@ -453,8 +466,8 @@
     {
       "id": "ACC-006.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -554,8 +567,8 @@
     {
       "id": "ACC-008.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L191-L205",
@@ -591,8 +604,8 @@
     {
       "id": "ACC-009.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -668,8 +681,8 @@
     {
       "id": "ACC-010.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -745,8 +758,8 @@
     {
       "id": "ACC-011.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -1053,12 +1066,16 @@
     {
       "id": "ACC-015.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The allowed master-data table insert commits and emits notification before the independent audit insert. A first-insert failure cannot establish rollback after a late audit failure.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_accounting_helpers.dart:3-31",
+        "lib/core/services/accounting_service_accounting_helpers.dart:123-180"
       ]
     },
     {
@@ -1086,8 +1103,8 @@
     {
       "id": "ACC-015.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -1119,8 +1136,8 @@
     {
       "id": "ACC-015.retry_idempotency",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -1219,8 +1236,8 @@
     {
       "id": "ACC-017.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_assets.dart#L64",
@@ -1324,8 +1341,8 @@
     {
       "id": "ACC-019.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -1396,8 +1413,8 @@
     {
       "id": "ACC-020.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_operations.dart#L268-L291",
@@ -1435,14 +1452,18 @@
     {
       "id": "ACC-021.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The exact cost-center route inserts and emits notification before a separately awaited audit insert. A late audit error can leave the cost center persisted; the existing source cannot establish atomicity.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L242-L248",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_operations.dart#L155-L182",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/features/accounting/accounting_page_advanced.dart:243-248",
+        "lib/core/services/accounting_service_accounting_helpers.dart:3-31"
       ]
     },
     {
@@ -1474,8 +1495,8 @@
     {
       "id": "ACC-021.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L242-L248",
@@ -1487,8 +1508,8 @@
     {
       "id": "ACC-021.retry_idempotency",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L242-L248",
@@ -1526,14 +1547,18 @@
     {
       "id": "ACC-022.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "BLOCKED",
+      "reason": "The exact accounting-branch route inserts and emits notification before a separately awaited audit insert. A late audit error can leave the accounting branch persisted; the existing source cannot establish atomicity.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L249-L257",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_operations.dart#L155-L182",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "finding_sources": [
+        "lib/features/accounting/accounting_page_advanced.dart:250-258",
+        "lib/core/services/accounting_service_accounting_helpers.dart:3-31"
       ]
     },
     {
@@ -1565,8 +1590,8 @@
     {
       "id": "ACC-022.permissions",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L249-L257",
@@ -1578,8 +1603,8 @@
     {
       "id": "ACC-022.retry_idempotency",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced.dart#L249-L257",
@@ -7578,8 +7603,8 @@
     {
       "id": "RPT-001.cross_module",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
@@ -7622,8 +7647,8 @@
     {
       "id": "RPT-002.cross_module",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
@@ -7787,8 +7812,8 @@
     {
       "id": "RPT-006.cross_module",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
@@ -8786,8 +8811,8 @@
     {
       "id": "RPT-023.permissions",
       "baseline_status": "MISSING",
-      "state": "OPEN_UNWORKED",
-      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L68-L460",
@@ -10374,7 +10399,7 @@
     {
       "id": "ACC-001.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10475,7 +10500,7 @@
     {
       "id": "ACC-009.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10492,7 +10517,7 @@
     {
       "id": "ACC-010.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10551,7 +10576,7 @@
     {
       "id": "ACC-020.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10569,7 +10594,7 @@
     {
       "id": "ACC-021.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -10589,7 +10614,7 @@
     {
       "id": "ACC-022.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Bounded accounting service/UI review found no same-ID inverse/restore for this create/edit/close/configuration action. A separate delete, close, setting selection or opposite route is not proof of exact rollback. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -11498,7 +11523,7 @@
     {
       "id": "DLV-002.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Delivery changes status/timestamp and records a sync event; no reopen route restoring prior status, timestamps and sync history was found in the bounded review. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -11893,7 +11918,7 @@
     {
       "id": "QUO-001.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — Creation has no source-visible same-ID undo restoring the quotation and its sync event. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [
@@ -11999,7 +12024,7 @@
     {
       "id": "RPT-023.R",
       "baseline_status": "RESOLVED_PARTIAL",
-      "state": "OPEN_UNWORKED",
+      "state": "REVIEWED_PARTIAL",
       "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
       "prior_resolution": "PARTIAL — RPT-023.R individually reviewed for “View and manage chart of accounts; Accounting”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Resolved as a scoped partial disposition under the approved owner policy. The remaining behavior is a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "tracked_requirement_candidates": [

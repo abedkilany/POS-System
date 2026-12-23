@@ -12,6 +12,78 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-001.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "accounting viewer can read the chart without its create edit toggle or delete routes",
+      "line": 74,
+      "reason": "The operator accesses the real chart and exact menu actions for an existing non-system row. A different view-only actor can still read that row but has a disabled Create button and no edit, status toggle or delete menu; the persisted account remains live and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-002.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "accounting viewer can read the chart without its create edit toggle or delete routes",
+      "line": 74,
+      "reason": "The operator accesses the real chart and exact menu actions for an existing non-system row. A different view-only actor can still read that row but has a disabled Create button and no edit, status toggle or delete menu; the persisted account remains live and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-003.normal",
+      "test_path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "line": 26,
+      "reason": "A live posted 25 expense survives deactivation with the original status and one journal line. The exact account and amount remain in general ledger, trial balance and income statement.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-003.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "accounting viewer can read the chart without its create edit toggle or delete routes",
+      "line": 74,
+      "reason": "The operator accesses the real chart and exact menu actions for an existing non-system row. A different view-only actor can still read that row but has a disabled Create button and no edit, status toggle or delete menu; the persisted account remains live and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "line": 26,
+      "reason": "A live posted 25 expense survives deactivation with the original status and one journal line. The exact account and amount remain in general ledger, trial balance and income statement.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-004.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "accounting viewer can read the chart without its create edit toggle or delete routes",
+      "line": 74,
+      "reason": "The operator accesses the real chart and exact menu actions for an existing non-system row. A different view-only actor can still read that row but has a disabled Create button and no edit, status toggle or delete menu; the persisted account remains live and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-005.invalid_boundary",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "account role change rejects grouping accounts and survives foundation reinitialization",
+      "line": 1214,
+      "reason": "Mapping semantic sales revenue to the non-postable group is rejected and leaves the prior role. Mapping to the created postable account persists in both role lookup and legacy default after foundation reinitialization.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-005.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "account role change rejects grouping accounts and survives foundation reinitialization",
+      "line": 1214,
+      "reason": "Mapping semantic sales revenue to the non-postable group is rejected and leaves the prior role. Mapping to the created postable account persists in both role lookup and legacy default after foundation reinitialization.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-005.physical_reads_writes",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "account role change rejects grouping accounts and survives foundation reinitialization",
+      "line": 1214,
+      "reason": "Mapping semantic sales revenue to the non-postable group is rejected and leaves the prior role. Mapping to the created postable account persists in both role lookup and legacy default after foundation reinitialization.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-006.calculation",
       "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
       "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
@@ -60,6 +132,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-006.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-006.physical_reads_writes",
       "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
       "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
@@ -68,11 +148,35 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-008.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-009.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-010.normal",
       "test_path": "test/runtime_audit_accounting_operations_test.dart",
       "selector": "payment account default is exclusive per payment type",
       "line": 219,
       "reason": "Three live creates persist separate bank and cash rows; the ordered bank result makes the newer bank default and the cash default survives.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-010.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
       "execution": "NOT_RUN"
     },
     {
@@ -89,6 +193,14 @@
       "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
       "line": 256,
       "reason": "The create action writes a 62.50 issued pending cheque with exact supplier, date and scope; zero throws ArgumentError and creates no cheque row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
       "execution": "NOT_RUN"
     },
     {
@@ -180,6 +292,22 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-015.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-015.physical_reads_writes",
       "test_path": "test/runtime_audit_accounting_operations_test.dart",
       "selector": "accounting master data accepts cost centers and branches and rejects other tables",
@@ -188,11 +316,43 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-015.retry_idempotency",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-017.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-019.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-020.normal",
       "test_path": "test/runtime_audit_accounting_operations_test.dart",
       "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
       "line": 405,
       "reason": "An ordered annual period persists normalized name, open status, exact UTC dates and store/branch fields.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-020.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
       "execution": "NOT_RUN"
     },
     {
@@ -212,11 +372,59 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-021.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-021.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-021.retry_idempotency",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-022.normal",
       "test_path": "test/runtime_audit_accounting_operations_test.dart",
       "selector": "accounting master data accepts cost centers and branches and rejects other tables",
       "line": 362,
       "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "read-only accounting keeps exact administrative creation and posting controls disabled",
+      "line": 139,
+      "reason": "The accounting manager can access the named Administration controls. The view-only actor reaches the same panel but cannot invoke the exact controls for journals, vaults/drawers, opening balances, payment accounts, cheques, periods, assets, bulk depreciation, cost centers or branches; each relevant SQLite table count stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.retry_idempotency",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Each exact table keeps its normalized live code and original name. Repeating either original code is rejected and leaves one row; same-code parallel requests also produce one row per table.",
       "execution": "NOT_RUN"
     },
     {
@@ -396,6 +604,22 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "RPT-001.cross_module",
+      "test_path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "line": 26,
+      "reason": "A live posted 25 expense survives deactivation with the original status and one journal line. The exact account and amount remain in general ledger, trial balance and income statement.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-002.cross_module",
+      "test_path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "line": 26,
+      "reason": "A live posted 25 expense survives deactivation with the original status and one journal line. The exact account and amount remain in general ledger, trial balance and income statement.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "RPT-004.calculation",
       "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
       "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
@@ -441,6 +665,14 @@
       "selector": "tax report reads mapped tax accounts and excludes entries outside the selected period",
       "line": 289,
       "reason": "The report reads explicitly mapped tax journals within one day and returns output 15, input 5, net/payable movement 10 and exact selected bounds despite the out-of-range control postings.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.cross_module",
+      "test_path": "test/runtime_audit_inactive_account_history_test.dart",
+      "selector": "deactivating a custom expense account keeps its posted history visible in reports",
+      "line": 26,
+      "reason": "A live posted 25 expense survives deactivation with the original status and one journal line. The exact account and amount remain in general ledger, trial balance and income statement.",
       "execution": "NOT_RUN"
     },
     {
@@ -572,6 +804,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "RPT-023.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+      "selector": "accounting viewer can read the chart without its create edit toggle or delete routes",
+      "line": 74,
+      "reason": "The operator accesses the real chart and exact menu actions for an existing non-system row. A different view-only actor can still read that row but has a disabled Create button and no edit, status toggle or delete menu; the persisted account remains live and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "SAL-007.concurrency",
       "test_path": "test/runtime_audit_sale_return_concurrency_test.dart",
       "selector": "concurrent sale returns cannot credit or restore more than the sold quantity (R02)",
@@ -612,5 +852,79 @@
       "execution": "NOT_RUN"
     }
   ],
-  "historical": []
+  "historical": [
+    {
+      "id": "ACC-001.R",
+      "related_requirement_ids": [
+        "ACC-001.normal",
+        "ACC-001.permissions"
+      ],
+      "reason": "Account creation persists one non-system row and the chart exposes its exact controls to the manager. Creation publishes a new identity. Chart deletion soft-deletes with separate audit. The historical same-identity restoration boundary remains scoped partial under the owner's configuration policy."
+    },
+    {
+      "id": "ACC-009.R",
+      "related_requirement_ids": [
+        "ACC-009.permissions"
+      ],
+      "reason": "The opening balance action uses an exact UI permission. The service writes a distinct opening journal plus location delta under an opening reference. Compensation of that posted value remains open."
+    },
+    {
+      "id": "ACC-010.R",
+      "related_requirement_ids": [
+        "ACC-010.normal",
+        "ACC-010.permissions"
+      ],
+      "reason": "Normal create checks exclusive bank and cash defaults and the accounting authorization. This configuration create uses a new identity. Other default changes do not provide a same-ID inverse."
+    },
+    {
+      "id": "ACC-020.R",
+      "related_requirement_ids": [
+        "ACC-020.normal",
+        "ACC-020.permissions"
+      ],
+      "reason": "Creating the period persists exact UTC boundaries and is separately controlled by the accounting permission. The close route changes its status against trial balance. The owner’s reversed-date decision and any independent recovery remain open."
+    },
+    {
+      "id": "ACC-021.R",
+      "related_requirement_ids": [
+        "ACC-021.normal",
+        "ACC-021.permissions",
+        "ACC-021.retry_idempotency"
+      ],
+      "reason": "Cost-center creation asserts the exact UI handler and SQLite row. A duplicate code keeps the original row. The bounded create handler supplies no compensating operation and same-company sync remains open under OD-021."
+    },
+    {
+      "id": "ACC-022.R",
+      "related_requirement_ids": [
+        "ACC-022.normal",
+        "ACC-022.permissions",
+        "ACC-022.retry_idempotency"
+      ],
+      "reason": "Accounting branch creation asserts the exact UI handler and SQLite row. A duplicate code keeps the original row. The bounded create handler supplies no compensating operation and same-company sync remains open under OD-021."
+    },
+    {
+      "id": "DLV-002.R",
+      "related_requirement_ids": [
+        "DLV-002.physical_reads_writes",
+        "DLV-002.retry_idempotency"
+      ],
+      "reason": "Repeated delivery records one durable identity, delivery timestamp, version increment and event. Deletion writes a different event and cannot reopen a delivered note to Draft."
+    },
+    {
+      "id": "QUO-001.R",
+      "related_requirement_ids": [
+        "QUO-001.normal",
+        "QUO-001.calculation",
+        "QUO-001.cross_module"
+      ],
+      "reason": "Draft creation keeps stock and sales unchanged until conversion, with exact discount arithmetic. Soft deletion and conversion are separate effects rather than restoring the same identity and sync history."
+    },
+    {
+      "id": "RPT-023.R",
+      "related_requirement_ids": [
+        "RPT-023.permissions"
+      ],
+      "reason": "Read-only versus manager behavior exercises the chart and its distinct controls. Route admission and action menu do not establish same-ID preimage restoration. The historical behavior retains its scoped disposition."
+    }
+  ]
 }

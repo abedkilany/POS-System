@@ -18,7 +18,7 @@ Future<void> _post(String description, double amount) =>
           debit: amount,
           credit: 0,
         ),
-        JournalLineDraft(accountId: 'acc_cash', debit: 0, credit: amount),
+        JournalLineDraft(accountId: 'acc_owner_capital', debit: 0, credit: amount),
       ],
     );
 
@@ -29,7 +29,7 @@ Future<List<List<Object?>>> _trialBalance() async {
   );
   return [
     for (final row in rows)
-      if (row.accountId == 'acc_cash' || row.accountId == 'acc_rent_expense')
+      if (row.accountId == 'acc_owner_capital' || row.accountId == 'acc_rent_expense')
         [row.accountId, row.debit, row.credit],
   ];
 }
@@ -102,7 +102,7 @@ void main() {
       ''').get();
       expect(posted.map((row) => row.data.values.toList()), [
         ['posted', 'acc_rent_expense', 37.50, 0],
-        ['posted', 'acc_cash', 0, 37.50],
+        ['posted', 'acc_owner_capital', 0, 37.50],
       ]);
       final recovered = await footprint();
       expect(recovered['entries'], (durableBefore['entries'] as int) + 1);
@@ -113,7 +113,7 @@ void main() {
         await _trialBalance(),
         unorderedEquals([
           ['acc_rent_expense', 37.50, 0],
-          ['acc_cash', 0, 37.50],
+          ['acc_owner_capital', 0, 37.50],
         ]),
       );
     },
@@ -154,15 +154,15 @@ void main() {
       ''').get();
       expect(lines.map((row) => row.data.values.toList()), [
         ['M01 concurrent A', 'acc_rent_expense', 19.25, 0],
-        ['M01 concurrent A', 'acc_cash', 0, 19.25],
+        ['M01 concurrent A', 'acc_owner_capital', 0, 19.25],
         ['M01 concurrent B', 'acc_rent_expense', 48.75, 0],
-        ['M01 concurrent B', 'acc_cash', 0, 48.75],
+        ['M01 concurrent B', 'acc_owner_capital', 0, 48.75],
       ]);
       expect(
         await _trialBalance(),
         unorderedEquals([
           ['acc_rent_expense', 68, 0],
-          ['acc_cash', 0, 68],
+          ['acc_owner_capital', 0, 68],
         ]),
       );
     },

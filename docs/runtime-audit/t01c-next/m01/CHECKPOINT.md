@@ -13,3 +13,11 @@ The candidate inventory now contains 76 pairs across 31 unique declarations. The
 The purchase-return refund replay test expects the initial receipt amount after the entire entitlement is used. The public wrapper and payment service both return zero before consulting the completed matching receipt. This is an implementation blocker for the listed replay behavior. The distinct-key concurrency path computes the remaining entitlement outside the write transaction. Both requests may reach the balance write with the same entitlement, so the original concurrency assertion is withheld pending correction or adjudication.
 
 The cash-transfer audit query selects the persisted per-transfer value. The new case independently reconciles opposite-direction transfers with each location and the two posted journals. The listed transfer-report calculation axis remains open pending the applicability decision. The separate cash-balance monitoring claim asserts both post-movement balances and conservation of the funded total.
+
+## Third checkpoint
+
+The review identified 103 candidate pairs in 36 unique declarations. Nine historical dispositions now link to scoped witnesses while retaining the owner-approved partial resolutions. The actual administrative controls were compared as an accounting manager and a read-only accounting user with explicit effective grants, including separate chart create/edit/status/delete controls.
+
+The seven assigned account and accounting master-data atomicity pairs remain blocked. The durable account or master row is written and listeners are notified before an independent audit write; a late audit failure can escape with the earlier state committed. The same source limitation affects the inherited ACC-020.failure_atomicity classification. Its existing trigger fails the first insert and does not cover the later audit write. That pair was outside the M01 manifest and referred to the architect for independent disposition.
+
+The machine inventory still includes the original blockers and each outstanding pair with its reason. Proposed claims and the owner’s partial historical dispositions are separate. No test ran.
