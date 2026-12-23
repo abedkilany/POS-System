@@ -11,6 +11,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values."
+    },
+    {
+      "requirement_id": "SYS-006.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rejects malformed host snapshot without changing SQLite",
+      "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog."
     }
   ]
 }

@@ -25,8 +25,18 @@ class _LocalSnapshotLanService extends LanSyncService {
     expect(host, 'm03-local-host');
     expect(port, 8787);
     expect(token, 'm03-fixture-token');
-    await store.sync.importSnapshotJson(snapshotJson);
-    return const LanSyncResult(ok: true, message: 'local fixture snapshot applied');
+    try {
+      await store.sync.importSnapshotJson(snapshotJson);
+      return const LanSyncResult(
+        ok: true,
+        message: 'local fixture snapshot applied',
+      );
+    } catch (error) {
+      return LanSyncResult(
+        ok: false,
+        message: 'local fixture snapshot rejected: $error',
+      );
+    }
   }
 }
 
@@ -93,6 +103,49 @@ void main() {
           .singleWhere((product) => product.id == 'm03-host-snapshot-product')
           .name,
       'Host snapshot coffee',
+    );
+  });
+
+  test('LAN client rejects malformed host snapshot without changing SQLite',
+      () async {
+    final fixture = await M03Fixture.open(role: DeviceRole.client);
+    await fixture.store.catalog.addOrUpdateProduct(
+      _product('Client preimage', price: 8),
+    );
+    final service = _LocalSnapshotLanService(fixture.store, '{malformed');
+    final adapter = LanSyncTransportAdapter(
+      service: service,
+      settings: const LanSyncSettings(
+        host: 'm03-local-host',
+        port: 8787,
+        autoSyncEnabled: true,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'm03-fixture-token',
+      ),
+    );
+
+    final result = await adapter.rebuildFromHostSnapshot();
+    final row = await fixture.database.customSelect('''
+      SELECT id, code, name, price FROM products
+       WHERE id = 'm03-host-snapshot-product'
+    ''').getSingle();
+
+    expect(service.rebuildCalls, 1);
+    expect(result.ok, isFalse);
+    expect(result.message, contains('snapshot rejected'));
+    expect(row.data, {
+      'id': 'm03-host-snapshot-product',
+      'code': 'M03-HOST-COFFEE',
+      'name': 'Client preimage',
+      'price': 8.0,
+    });
+    expect(
+      fixture.store.catalog.products
+          .singleWhere((product) => product.id == 'm03-host-snapshot-product')
+          .name,
+      'Client preimage',
     );
   });
 }
