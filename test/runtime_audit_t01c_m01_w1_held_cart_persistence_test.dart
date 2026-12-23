@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -46,6 +48,12 @@ void main() {
         );
         return ready;
       }))!;
+
+      final originalDatabase = SqliteMigrationManager.database!;
+      final initialSalesCount = store.commerce.sales.length;
+      final initialStock = store.catalog.productById(
+        'm01-w1-held-cart-product',
+      )!.stock;
 
       await tester.pumpWidget(_wrapHeldCartPage(SalesPage(store: store)));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -96,8 +104,62 @@ void main() {
       expect(item['productId'], 'm01-w1-held-cart-product');
       expect(item['productName'], 'M01 W1 held cart probe');
       expect(item['quantity'], 1);
+      expect(item['saleUnit'], isA<Map<String, dynamic>>());
+      expect((item['saleUnit'] as Map)['id'], item['saleUnitId']);
       expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
+      expect(store.catalog.productById('m01-w1-held-cart-product')!.stock,
+          initialStock);
+      expect(store.commerce.sales, hasLength(initialSalesCount));
       expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await LocalDatabaseService.initialize();
+      final reopenedDatabase = SqliteMigrationManager.database!;
+      expect(identical(reopenedDatabase, originalDatabase), isFalse);
+      final reopenedStore = AppStore();
+      await reopenedStore.runtime.initialize();
+      expect(await reopenedStore.security.login('owner', 'OwnerPass123'), isTrue);
+      await reopenedStore.runtime.ensureHeavyDataLoaded(failOnError: true);
+      await tester.pumpWidget(
+        _wrapHeldCartPage(SalesPage(store: reopenedStore)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTr =
+          AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextButton, '${reopenedTr.text('restore')} (1)'),
+        findsOneWidget,
+      );
+      final reopenedRaw =
+          LocalDatabaseService.getString('sale_held_carts_v1');
+      expect(reopenedRaw, isNotNull);
+      final reopenedCarts = jsonDecode(reopenedRaw!) as List<dynamic>;
+      expect(reopenedCarts, hasLength(1));
+      final reopenedCart =
+          Map<String, dynamic>.from(reopenedCarts.single as Map);
+      expect(reopenedCart['name'], 'M01 W1 evening cart');
+      final reopenedItems = reopenedCart['items'] as List<dynamic>;
+      expect(reopenedItems, hasLength(1));
+      final reopenedItem =
+          Map<String, dynamic>.from(reopenedItems.single as Map);
+      expect(reopenedItem['productId'], 'm01-w1-held-cart-product');
+      expect(reopenedItem['productName'], 'M01 W1 held cart probe');
+      expect(reopenedItem['quantity'], 1);
+      expect(reopenedItem['saleUnitId'], item['saleUnitId']);
+      expect(jsonEncode(reopenedItem['saleUnit']), jsonEncode(item['saleUnit']));
+      expect(reopenedStore.catalog.productById('m01-w1-held-cart-product')!.stock,
+          initialStock);
+      expect(reopenedStore.commerce.sales, hasLength(initialSalesCount));
+      final reopenDialog =
+          find.widgetWithText(TextButton, '${reopenedTr.text('restore')} (1)');
+      await tester.tap(reopenDialog);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 evening cart'), findsOneWidget);
+      await reopenedStore.runtime.prepareForShutdown();
+      reopenedStore.dispose();
     },
   );
 }

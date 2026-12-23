@@ -74,6 +74,22 @@
       "line": 27,
       "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-002.restart",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "line": 27,
+      "reason": "After holding and flushing the persisted cart, shuts down the original store/database, reinitializes the validated SQLite database through LocalDatabaseService, constructs a fresh AppStore and SalesPage, and checks the saved cart name, exact product/unit/quantity, empty cart count and visible Restore (1) affordance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-002.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "line": 27,
+      "reason": "The held item retains the exact catalog product ID/name and sale-unit payload; the fresh catalog remains at its original stock and the sales collection stays unchanged after reopening, showing the hold did not post inventory or a sale.",
+      "execution": "NOT_RUN"
     }
   ]
 }
