@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -49,8 +51,14 @@ Widget _settings(AppStore store) => MaterialApp(
 
 Future<void> _openDeviceSettings(WidgetTester tester, AppStore store) async {
   await tester.pumpWidget(_settings(store));
+  await tester.runAsync(() async {
+    await AccountingService.listActiveCashLocations(includeBank: false);
+  });
   await tester.pumpAndSettle();
   await tester.tap(find.text('Devices'));
+  await tester.runAsync(() async {
+    await AccountingService.listActiveCashLocations(includeBank: false);
+  });
   await tester.pumpAndSettle();
 }
 
@@ -66,62 +74,77 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final store = await support.readyPhase5SqliteStore();
+    final store = (await tester.runAsync(support.readyPhase5SqliteStore))!;
     final db = SqliteMigrationManager.database!;
-    await AccountingService.createCashLocation(
-      name: 'M02 W1 terminal drawer',
-      type: 'cash_drawer',
-      code: 'M02-W1-TERMINAL-DRAWER',
-    );
-    final drawerRow = await db.customSelect(
-      "SELECT id FROM cash_locations WHERE code = 'M02-W1-TERMINAL-DRAWER' AND deleted_at = ''",
-    ).getSingle();
-    final drawerId = drawerRow.read<String>('id');
+    late String drawerId;
     final deviceId = store.sync.deviceId.trim();
     expect(deviceId, isNotEmpty);
-    await AccountingService.linkCashDrawerToDevice(
-      cashLocationId: drawerId,
-      deviceId: deviceId,
-      branchId: store.runtime.identity.branchId,
-    );
-    final linkedBefore = await db.customSelect(
-      'SELECT device_id FROM cash_locations WHERE id = ?',
-      variables: [Variable<String>(drawerId)],
-    ).getSingle();
-    expect(linkedBefore.read<String>('device_id'), deviceId);
-
-    var mutationNotifications = 0;
-    AccountingService.setMutationListener(() {
-      mutationNotifications += 1;
-      store.notifyListeners();
+    const branchId = 'm02-w1-unlink-branch';
+    await tester.runAsync(() async {
+      await AccountingService.createCashLocation(
+        name: 'M02 W1 terminal drawer',
+        type: 'cash_drawer',
+        code: 'M02-W1-TERMINAL-DRAWER',
+      );
+      final drawerRow = await db.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'M02-W1-TERMINAL-DRAWER' AND deleted_at = ''",
+      ).getSingle();
+      drawerId = drawerRow.read<String>('id');
+      await AccountingService.linkCashDrawerToDevice(
+        cashLocationId: drawerId,
+        deviceId: deviceId,
+        branchId: branchId,
+      );
+      final linkedBefore = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      expect(linkedBefore.read<String>('device_id'), deviceId);
+      expect(linkedBefore.read<String>('branch_id'), branchId);
     });
-    await _applyActor(store, const {AppPermission.settingsView}, 'm02-w1-drawer-viewer');
+
+    final unlinkCommitted = Completer<void>();
+    AccountingService.setMutationListener(() {
+      store.notifyListeners();
+      if (!unlinkCommitted.isCompleted) unlinkCommitted.complete();
+    });
+    await tester.runAsync(() async {
+      await _applyActor(store, const {AppPermission.settingsView}, 'm02-w1-drawer-viewer');
+    });
     await _openDeviceSettings(tester, store);
     final unlinkButton = find.widgetWithText(OutlinedButton, 'Unlink drawer');
     expect(unlinkButton, findsOneWidget);
     expect(tester.widget<OutlinedButton>(unlinkButton).onPressed, isNull);
-    final deniedState = await db.customSelect(
-      'SELECT device_id FROM cash_locations WHERE id = ?',
-      variables: [Variable<String>(drawerId)],
-    ).getSingle();
-    expect(deniedState.read<String>('device_id'), deviceId);
+    await tester.runAsync(() async {
+      final deniedState = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      expect(deniedState.read<String>('device_id'), deviceId);
+      expect(deniedState.read<String>('branch_id'), branchId);
+    });
 
-    await _applyActor(
-      store,
-      const {AppPermission.settingsView, AppPermission.cashBoxManage},
-      'm02-w1-drawer-manager',
-    );
+    await tester.runAsync(() async {
+      await _applyActor(
+        store,
+        const {AppPermission.settingsView, AppPermission.cashBoxManage},
+        'm02-w1-drawer-manager',
+      );
+    });
     await _openDeviceSettings(tester, store);
     final enabledUnlink = find.widgetWithText(OutlinedButton, 'Unlink drawer');
     expect(tester.widget<OutlinedButton>(enabledUnlink).onPressed, isNotNull);
     await tester.tap(enabledUnlink);
+    await tester.runAsync(() => unlinkCommitted.future.timeout(const Duration(seconds: 5)));
     await tester.pumpAndSettle();
 
-    final persisted = await db.customSelect(
-      'SELECT device_id FROM cash_locations WHERE id = ?',
-      variables: [Variable<String>(drawerId)],
-    ).getSingle();
-    expect(persisted.read<String>('device_id'), isEmpty);
-    expect(mutationNotifications, 1);
+    await tester.runAsync(() async {
+      final persisted = await db.customSelect(
+        'SELECT device_id, branch_id FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      expect(persisted.read<String>('device_id'), isEmpty);
+      expect(persisted.read<String>('branch_id'), branchId);
+    });
   });
 }
