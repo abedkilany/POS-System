@@ -1,16 +1,202 @@
 {
   "claims": [
     {
+      "requirement_id": "AUX-036.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 diagnostics search displays matching technical and audit rows",
+      "reason": "Supplies a no-match search after controls and proves that both tabs return the correct empty results instead of carrying the previous match forward."
+    },
+    {
+      "requirement_id": "AUX-036.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 diagnostics search displays matching technical and audit rows",
+      "reason": "Uses the actual diagnostics search and both tabs and asserts visible matching messages and exclusion of separate nonmatching SQLite records."
+    },
+    {
+      "requirement_id": "AUX-036.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 diagnostics search displays matching technical and audit rows",
+      "reason": "Directly preloads independently identified SQLite records, then verifies the real technical and audit projections expose the matching messages."
+    },
+    {
+      "requirement_id": "AUX-037.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 diagnostics report sends filtered fixture records to the clipboard",
+      "reason": "Invokes the actual copy report action and checks the decoded clipboard payload includes the fixture store and selected technical and audit records."
+    },
+    {
+      "requirement_id": "AUX-037.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 diagnostics report sends filtered fixture records to the clipboard",
+      "reason": "Observes the clipboard platform channel payload and checks independent persisted fixture IDs and messages in the emitted JSON."
+    },
+    {
+      "requirement_id": "AUX-038.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query",
+      "reason": "Invokes the displayed download action after a real search and verifies the output contains the expected 1000 ordered technical fixture IDs and its matching audit row."
+    },
+    {
+      "requirement_id": "AUX-038.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query",
+      "reason": "Reads the selected displayed JSON file through the filesystem and compares the exact 1000 independently generated expected IDs, including the displayed cap distinction."
+    },
+    {
+      "requirement_id": "AUX-039.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query",
+      "reason": "Invokes the all download action after a real search and verifies the output contains the expected 1001 ordered technical fixture IDs and its matching audit row."
+    },
+    {
+      "requirement_id": "AUX-039.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query",
+      "reason": "Reads the selected all JSON file through the filesystem and compares the exact 1001 independently generated expected IDs, including the displayed cap distinction."
+    },
+    {
+      "requirement_id": "AUX-040.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Proves old-important and recent non-important rows fall outside the deletion predicate, using distinct controls read from SQLite after cleanup."
+    },
+    {
+      "requirement_id": "AUX-040.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Taps the real cleanup control and proves it removes only the old non-important record, retaining the recent and important controls."
+    },
+    {
+      "requirement_id": "AUX-040.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Queries both SQLite log tables separately after the cleanup action and proves it removes only the old non-important record, retaining the recent and important controls."
+    },
+    {
+      "requirement_id": "AUX-040.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Repeats the exact cleanup UI intent and compares the literal stable SQLite postimage for technical and audit fixtures."
+    },
+    {
+      "requirement_id": "AUX-041.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Taps the real clear control and proves it removes both recent and important technical controls and leaves the business audit record."
+    },
+    {
+      "requirement_id": "AUX-041.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Queries both SQLite log tables separately after the clear action and proves it removes both recent and important technical controls and leaves the business audit record."
+    },
+    {
+      "requirement_id": "AUX-041.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows",
+      "reason": "Repeats the exact clear UI intent and compares the literal stable SQLite postimage for technical and audit fixtures."
+    },
+    {
+      "requirement_id": "AUX-043.normal",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 startup timing action copies the recorded milestone and its status",
+      "reason": "Enters a distinct fixture milestone and uses the timing card action to copy the generated report with the literal milestone label and status."
+    },
+    {
+      "requirement_id": "AUX-043.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 startup timing action copies the recorded milestone and its status",
+      "reason": "Reads the clipboard method channel, checking the recorded label, category, and status details actually written by the action."
+    },
+    {
+      "requirement_id": "AUX-059.invalid_boundary",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "stale sync queue recovery is target-scoped and repeat calls do not alter fresh rows",
+      "reason": "Uses fixed timestamps straddling the stale cutoff and a stale different-target control, proving only the eligible Host item transitions.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-059.normal",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "reason": "The real application queue transitions the seeded in-progress Host item to pending with the defined recovery reason.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-059.restart",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "reason": "Closes the original SQLite-backed store, opens the same file through a new AppStore and asserts the queued item status and recovery reason after reopening.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-059.sync",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "reason": "Drives a catalog write into the real Host sync queue and verifies the exact same change ID returns from in-progress to pending before retry.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-065.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite",
+      "reason": "Overlaps two compactions and asserts the exact per-call removal counts, with a single durable retained-event set and correct queue references."
+    },
+    {
+      "requirement_id": "AUX-065.normal",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite",
+      "reason": "Exercises local compaction after a real recorded peer floor and confirms exactly one obsolete event disappears, keeping the floor and above-floor pending controls."
+    },
+    {
+      "requirement_id": "AUX-065.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite",
+      "reason": "Reads sync_events, sync_queue and pending_sync_changes before and after compaction through an independent SQLite join with exact event and queue rows."
+    },
+    {
+      "requirement_id": "AUX-066.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 two overlapping settlements handle the same local peer ACK once",
+      "reason": "Two overlapping settlement calls sharing one ACK yield one settlement in total and exactly one durable acknowledged event with an above-floor pending control."
+    },
+    {
+      "requirement_id": "AUX-066.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 two overlapping settlements handle the same local peer ACK once",
+      "reason": "Replays the same durable peer floor after settlement and compares the unchanged settlement timestamps, queue rows and pending index through SQLite."
+    },
+    {
+      "requirement_id": "AUX-066.sync",
+      "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+      "selector": "M03 two overlapping settlements handle the same local peer ACK once",
+      "reason": "Records the peer ACK at the exact local event sequence and checks only that event leaves the pending sync index, while a greater-sequence control remains queued."
+    },
+    {
+      "requirement_id": "SYS-002.cross_module",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "selected products restore replaces only the requested section and persists after reopen",
+      "reason": "The imported product changes while an independently seeded commerce customer and the destination store/device identity remain unchanged at the recovery-to-domain boundary.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "SYS-002.normal",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "selected products restore replaces only the requested section and persists after reopen",
+      "reason": "Runs the selected-section recovery API with a changed live product and asserts the fixture backup value returns while the destination identity is preserved.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "SYS-010.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
+      "reason": "Uses an explicitly saved database-view role without manage access and exports through the actual result control; the selected file is read independently."
+    },
+    {
       "requirement_id": "SYS-035.normal",
       "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
       "selector": "M03 read-only SQL returns the selected durable row and exports that result",
       "reason": "Runs the editor query against two seeded rows and observes only the selected label and one-row result."
-    },
-    {
-      "requirement_id": "SYS-035.physical_reads_writes",
-      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
-      "selector": "M03 read-only SQL returns the selected durable row and exports that result",
-      "reason": "Reads the persisted fixture row through the editor and confirms the full SQLite row set directly with a separate query after the action."
     },
     {
       "requirement_id": "SYS-035.permissions",
@@ -19,10 +205,10 @@
       "reason": "Records the actual persisted custom view-only role, asserts its view grant and lack of database manage grant, and runs the query through the editor."
     },
     {
-      "requirement_id": "SYS-010.permissions",
+      "requirement_id": "SYS-035.physical_reads_writes",
       "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
       "selector": "M03 read-only SQL returns the selected durable row and exports that result",
-      "reason": "Uses an explicitly saved database-view role without manage access and exports through the actual result control; the selected file is read independently."
+      "reason": "Reads the persisted fixture row through the editor and confirms the full SQLite row set directly with a separate query after the action."
     },
     {
       "requirement_id": "SYS-036.normal",

@@ -2,8 +2,8 @@
   "assignment_base_commit": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
   "execution": "NOT_RUN",
   "pair_counts": {
-    "OPEN": 630,
-    "PROPOSED_STATIC": 6
+    "OPEN": 600,
+    "PROPOSED_STATIC": 36
   },
   "historical_counts": {
     "PRESERVED_OWNER_PARTIAL": 122
@@ -2654,30 +2654,26 @@
       "lane": "M03-W1",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Supplies a no-match search after controls and proves that both tabs return the correct empty results instead of carrying the previous match forward.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 diagnostics search displays matching technical and audit rows"
+      }
     },
     {
       "requirement_id": "AUX-036.normal",
       "lane": "M03-W1",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Uses the actual diagnostics search and both tabs and asserts visible matching messages and exclusion of separate nonmatching SQLite records.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 diagnostics search displays matching technical and audit rows"
+      }
     },
     {
       "requirement_id": "AUX-036.permissions",
@@ -2699,15 +2695,13 @@
       "lane": "M03-W1",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L706-L725",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Directly preloads independently identified SQLite records, then verifies the real technical and audit projections expose the matching messages.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 diagnostics search displays matching technical and audit rows"
+      }
     },
     {
       "requirement_id": "AUX-037.invalid_boundary",
@@ -2729,15 +2723,13 @@
       "lane": "M03-W1",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Invokes the actual copy report action and checks the decoded clipboard payload includes the fixture store and selected technical and audit records.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 diagnostics report sends filtered fixture records to the clipboard"
+      }
     },
     {
       "requirement_id": "AUX-037.permissions",
@@ -2759,15 +2751,13 @@
       "lane": "M03-W1",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L106-L114",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Observes the clipboard platform channel payload and checks independent persisted fixture IDs and messages in the emitted JSON.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 diagnostics report sends filtered fixture records to the clipboard"
+      }
     },
     {
       "requirement_id": "AUX-038.invalid_boundary",
@@ -2789,15 +2779,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Invokes the displayed download action after a real search and verifies the output contains the expected 1000 ordered technical fixture IDs and its matching audit row.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query"
+      }
     },
     {
       "requirement_id": "AUX-038.permissions",
@@ -2819,15 +2807,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L116-L134",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads the selected displayed JSON file through the filesystem and compares the exact 1000 independently generated expected IDs, including the displayed cap distinction.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query"
+      }
     },
     {
       "requirement_id": "AUX-038.restart",
@@ -2864,15 +2850,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Invokes the all download action after a real search and verifies the output contains the expected 1001 ordered technical fixture IDs and its matching audit row.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query"
+      }
     },
     {
       "requirement_id": "AUX-039.permissions",
@@ -2894,15 +2878,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L136-L154",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads the selected all JSON file through the filesystem and compares the exact 1001 independently generated expected IDs, including the displayed cap distinction.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed and all diagnostics downloads preserve the scope of their own query"
+      }
     },
     {
       "requirement_id": "AUX-039.restart",
@@ -2954,30 +2936,26 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Proves old-important and recent non-important rows fall outside the deletion predicate, using distinct controls read from SQLite after cleanup.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-040.normal",
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Taps the real cleanup control and proves it removes only the old non-important record, retaining the recent and important controls.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-040.permissions",
@@ -2999,15 +2977,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Queries both SQLite log tables separately after the cleanup action and proves it removes only the old non-important record, retaining the recent and important controls.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-040.restart",
@@ -3029,15 +3005,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L156-L169",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Repeats the exact cleanup UI intent and compares the literal stable SQLite postimage for technical and audit fixtures.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-040.reversal",
@@ -3104,15 +3078,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Taps the real clear control and proves it removes both recent and important technical controls and leaves the business audit record.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-041.permissions",
@@ -3134,15 +3106,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Queries both SQLite log tables separately after the clear action and proves it removes both recent and important technical controls and leaves the business audit record.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-041.restart",
@@ -3164,15 +3134,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Repeats the exact clear UI intent and compares the literal stable SQLite postimage for technical and audit fixtures.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 log cleanup and clear persist their technical scope and retain business audit rows"
+      }
     },
     {
       "requirement_id": "AUX-041.reversal",
@@ -3329,15 +3297,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Enters a distinct fixture milestone and uses the timing card action to copy the generated report with the literal milestone label and status.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 startup timing action copies the recorded milestone and its status"
+      }
     },
     {
       "requirement_id": "AUX-043.permissions",
@@ -3359,15 +3325,13 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L489-L493",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/maintenance_page_split_02.dart#L504",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads the clipboard method channel, checking the recorded label, category, and status details actually written by the action.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 startup timing action copies the recorded milestone and its status"
+      }
     },
     {
       "requirement_id": "AUX-044.invalid_boundary",
@@ -4386,65 +4350,69 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Uses fixed timestamps straddling the stale cutoff and a stale different-target control, proving only the eligible Host item transitions.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "stale sync queue recovery is target-scoped and repeat calls do not alter fresh rows",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-059.normal",
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "The real application queue transitions the seeded in-progress Host item to pending with the defined recovery reason.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-059.restart",
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Closes the original SQLite-backed store, opens the same file through a new AppStore and asserts the queued item status and recovery reason after reopening.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-059.sync",
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Drives a catalog write into the real Host sync queue and verifies the exact same change ID returns from in-progress to pending before retry.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-065.concurrency",
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L115",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Overlaps two compactions and asserts the exact per-call removal counts, with a single durable retained-event set and correct queue references.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite"
+      }
     },
     {
       "requirement_id": "AUX-065.failure_atomicity",
@@ -4464,39 +4432,39 @@
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L115",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Exercises local compaction after a real recorded peer floor and confirms exactly one obsolete event disappears, keeping the floor and above-floor pending controls.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite"
+      }
     },
     {
       "requirement_id": "AUX-065.physical_reads_writes",
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L115",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads sync_events, sync_queue and pending_sync_changes before and after compaction through an independent SQLite join with exact event and queue rows.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 overlapping compaction preserves the peer floor and pending rows in SQLite"
+      }
     },
     {
       "requirement_id": "AUX-066.concurrency",
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Two overlapping settlement calls sharing one ACK yield one settlement in total and exactly one durable acknowledged event with an above-floor pending control.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 two overlapping settlements handle the same local peer ACK once"
+      }
     },
     {
       "requirement_id": "AUX-066.failure_atomicity",
@@ -4516,26 +4484,26 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
-      "reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Replays the same durable peer floor after settlement and compares the unchanged settlement timestamps, queue rows and pending index through SQLite.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 two overlapping settlements handle the same local peer ACK once"
+      }
     },
     {
       "requirement_id": "AUX-066.sync",
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Records the peer ACK at the exact local event sequence and checks only that event leaves the pending sync index, while a greater-sequence control remains queued.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_sync_test.dart",
+        "selector": "M03 two overlapping settlements handle the same local peer ACK once"
+      }
     },
     {
       "requirement_id": "AUX-067.concurrency",
@@ -5647,15 +5615,14 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "The imported product changes while an independently seeded commerce customer and the destination store/device identity remain unchanged at the recovery-to-domain boundary.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "selected products restore replaces only the requested section and persists after reopen",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "SYS-002.failure_atomicity",
@@ -5677,15 +5644,14 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Runs the selected-section recovery API with a changed live product and asserts the fixture backup value returns while the destination identity is preserved.",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "selected products restore replaces only the requested section and persists after reopen",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "SYS-002.physical_reads_writes",
