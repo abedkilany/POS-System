@@ -13,7 +13,7 @@ void main() {
   test('M02-W1 default product price reaches pricing consumer and SQLite', () async {
     final store = await support.readyPhase5SqliteStore();
     final db = SqliteMigrationManager.database!;
-    const permissions = {AppPermission.productsCreate};
+    const permissions = {AppPermission.productsCreate, AppPermission.productsEdit};
     await store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'm02-w1-price-editor',
@@ -59,9 +59,14 @@ void main() {
       db,
       productId: product.id,
     );
-    expect(history, hasLength(1));
-    expect(history.single.productPriceId, consumerPrice.id);
-    expect(history.single.newAmount, 27.5);
-    expect(history.single.currencyCode, 'USD');
+    final priceHistory = history.singleWhere(
+      (entry) => entry.productId == product.id
+          && entry.priceListId == consumerPrice.priceListId
+          && entry.unitId == 'base',
+    );
+    expect(priceHistory.oldAmount, 3);
+    expect(priceHistory.newAmount, 27.5);
+    expect(priceHistory.currencyCode, 'USD');
+    expect(priceHistory.changeType, 'manual');
   });
 }
