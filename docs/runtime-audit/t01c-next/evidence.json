@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "07d8382e7555429ad60d1c266270fd2c68790122",
+  "architect_source": "0df8073bd0d5aa9dfb0027157312d809e628616b",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -25265,9 +25265,9 @@
     },
     {
       "manager": "M01",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "requirement_id": "RPT-008.calculation",
-      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25349,9 +25349,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "requirement_id": "RPT-008.calculation",
-          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25433,9 +25433,9 @@
     },
     {
       "manager": "M01",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "requirement_id": "RPT-008.normal",
-      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25517,9 +25517,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "requirement_id": "RPT-008.normal",
-          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25601,9 +25601,9 @@
     },
     {
       "manager": "M01",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "requirement_id": "RPT-008.physical_reads_writes",
-      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25685,9 +25685,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "requirement_id": "RPT-008.physical_reads_writes",
-          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25769,9 +25769,9 @@
     },
     {
       "manager": "M01",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "requirement_id": "RPT-005.permissions",
-      "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
       "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25829,9 +25829,9 @@
         "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "requirement_id": "RPT-005.permissions",
-          "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
           "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
           "selector": "accounting viewer can open the tax report without posting controls",
           "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25883,6 +25883,390 @@
             }
           ],
           "declaration_sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "requirement_id": "RPT-018.normal",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 92,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 115,
+          "expression": "expect(print, findsOneWidget)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(store.security.canViewReports, isTrue)"
+        },
+        {
+          "line": 123,
+          "expression": "expect(observer.name, tr.text('reports'))"
+        },
+        {
+          "line": 124,
+          "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+        },
+        {
+          "line": 125,
+          "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+        },
+        {
+          "line": 126,
+          "expression": "expect(bytes, isNotNull)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(pdf, startsWith('%PDF-'))"
+        },
+        {
+          "line": 129,
+          "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+        },
+        {
+          "line": 133,
+          "expression": "expect(store.security.canViewReports, isFalse)"
+        },
+        {
+          "line": 134,
+          "expression": "expect(print, findsNothing)"
+        },
+        {
+          "line": 135,
+          "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+        }
+      ],
+      "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "requirement_id": "RPT-018.normal",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+          "selector": "operational summary print captures a PDF for an authorized report viewer",
+          "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 92,
+          "end_line": 137,
+          "assertions": [
+            {
+              "line": 115,
+              "expression": "expect(print, findsOneWidget)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(store.security.canViewReports, isTrue)"
+            },
+            {
+              "line": 123,
+              "expression": "expect(observer.name, tr.text('reports'))"
+            },
+            {
+              "line": 124,
+              "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+            },
+            {
+              "line": 125,
+              "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+            },
+            {
+              "line": 126,
+              "expression": "expect(bytes, isNotNull)"
+            },
+            {
+              "line": 128,
+              "expression": "expect(pdf, startsWith('%PDF-'))"
+            },
+            {
+              "line": 129,
+              "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+            },
+            {
+              "line": 133,
+              "expression": "expect(store.security.canViewReports, isFalse)"
+            },
+            {
+              "line": 134,
+              "expression": "expect(print, findsNothing)"
+            },
+            {
+              "line": 135,
+              "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+            }
+          ],
+          "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "requirement_id": "RPT-018.physical_reads_writes",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 92,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 115,
+          "expression": "expect(print, findsOneWidget)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(store.security.canViewReports, isTrue)"
+        },
+        {
+          "line": 123,
+          "expression": "expect(observer.name, tr.text('reports'))"
+        },
+        {
+          "line": 124,
+          "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+        },
+        {
+          "line": 125,
+          "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+        },
+        {
+          "line": 126,
+          "expression": "expect(bytes, isNotNull)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(pdf, startsWith('%PDF-'))"
+        },
+        {
+          "line": 129,
+          "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+        },
+        {
+          "line": 133,
+          "expression": "expect(store.security.canViewReports, isFalse)"
+        },
+        {
+          "line": 134,
+          "expression": "expect(print, findsNothing)"
+        },
+        {
+          "line": 135,
+          "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+        }
+      ],
+      "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "requirement_id": "RPT-018.physical_reads_writes",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+          "selector": "operational summary print captures a PDF for an authorized report viewer",
+          "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 92,
+          "end_line": 137,
+          "assertions": [
+            {
+              "line": 115,
+              "expression": "expect(print, findsOneWidget)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(store.security.canViewReports, isTrue)"
+            },
+            {
+              "line": 123,
+              "expression": "expect(observer.name, tr.text('reports'))"
+            },
+            {
+              "line": 124,
+              "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+            },
+            {
+              "line": 125,
+              "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+            },
+            {
+              "line": 126,
+              "expression": "expect(bytes, isNotNull)"
+            },
+            {
+              "line": 128,
+              "expression": "expect(pdf, startsWith('%PDF-'))"
+            },
+            {
+              "line": 129,
+              "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+            },
+            {
+              "line": 133,
+              "expression": "expect(store.security.canViewReports, isFalse)"
+            },
+            {
+              "line": 134,
+              "expression": "expect(print, findsNothing)"
+            },
+            {
+              "line": 135,
+              "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+            }
+          ],
+          "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "requirement_id": "RPT-018.permissions",
+      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 92,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 115,
+          "expression": "expect(print, findsOneWidget)"
+        },
+        {
+          "line": 116,
+          "expression": "expect(store.security.canViewReports, isTrue)"
+        },
+        {
+          "line": 123,
+          "expression": "expect(observer.name, tr.text('reports'))"
+        },
+        {
+          "line": 124,
+          "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+        },
+        {
+          "line": 125,
+          "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+        },
+        {
+          "line": 126,
+          "expression": "expect(bytes, isNotNull)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(pdf, startsWith('%PDF-'))"
+        },
+        {
+          "line": 129,
+          "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+        },
+        {
+          "line": 133,
+          "expression": "expect(store.security.canViewReports, isFalse)"
+        },
+        {
+          "line": 134,
+          "expression": "expect(print, findsNothing)"
+        },
+        {
+          "line": 135,
+          "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+        }
+      ],
+      "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "requirement_id": "RPT-018.permissions",
+          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+          "selector": "operational summary print captures a PDF for an authorized report viewer",
+          "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 92,
+          "end_line": 137,
+          "assertions": [
+            {
+              "line": 115,
+              "expression": "expect(print, findsOneWidget)"
+            },
+            {
+              "line": 116,
+              "expression": "expect(store.security.canViewReports, isTrue)"
+            },
+            {
+              "line": 123,
+              "expression": "expect(observer.name, tr.text('reports'))"
+            },
+            {
+              "line": 124,
+              "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+            },
+            {
+              "line": 125,
+              "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+            },
+            {
+              "line": 126,
+              "expression": "expect(bytes, isNotNull)"
+            },
+            {
+              "line": 128,
+              "expression": "expect(pdf, startsWith('%PDF-'))"
+            },
+            {
+              "line": 129,
+              "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+            },
+            {
+              "line": 133,
+              "expression": "expect(store.security.canViewReports, isFalse)"
+            },
+            {
+              "line": 134,
+              "expression": "expect(print, findsNothing)"
+            },
+            {
+              "line": 135,
+              "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+            }
+          ],
+          "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
           "worker": "M01-W1"
         }
       }
@@ -26511,7 +26895,7 @@
       "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
       "worker": "M01-W2",
       "architect_review": {
-        "status": "DUPLICATE",
+        "status": "REJECTED",
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
@@ -26711,7 +27095,7 @@
       "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
       "worker": "M01-W2",
       "architect_review": {
-        "status": "DUPLICATE",
+        "status": "REJECTED",
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
@@ -26815,7 +27199,7 @@
       "declaration_sha256": "03b40c347a5e09448502abb6b3566dbeefcdf3c2996c3eecffbcbaf2428f92ce",
       "worker": "M01-W2",
       "architect_review": {
-        "status": "DUPLICATE",
+        "status": "REJECTED",
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
@@ -28463,9 +28847,9 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "MFG-001.normal",
-      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -28527,9 +28911,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "MFG-001.normal",
-          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -28591,9 +28975,9 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "MFG-001.calculation",
-      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -28655,9 +29039,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "MFG-001.calculation",
-          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -28719,9 +29103,9 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "MFG-001.physical_reads_writes",
-      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -28783,9 +29167,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "MFG-001.physical_reads_writes",
-          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -28847,9 +29231,9 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "MFG-001.cross_module",
-      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -28911,9 +29295,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "MFG-001.cross_module",
-          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -28975,9 +29359,9 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "MFG-001.failure_atomicity",
-      "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
       "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -29015,9 +29399,9 @@
         "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "MFG-001.failure_atomicity",
-          "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
           "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -29055,7 +29439,251 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "requirement_id": "SET-006.normal",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+      "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+      "reason": "Exercises the store-profile settings route with a real settingsManage session grant and observes the requested currency configuration.",
+      "structural_issues": [
+        "CLAIM_OUTSIDE_WORKER_ASSIGNMENT"
+      ],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 42,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 51,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsView), isTrue)"
+        },
+        {
+          "line": 52,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isFalse)"
+        },
+        {
+          "line": 57,
+          "expression": "expectLater( store.runtime.updateStoreProfile(before.copyWith( baseCurrency: 'LBP', usdToLbpRate: 89500, )), throwsStateError, )"
+        },
+        {
+          "line": 64,
+          "expression": "expect(store.runtime.profile.baseCurrency, before.baseCurrency)"
+        },
+        {
+          "line": 65,
+          "expression": "expect((await db.customSelect(readSettings).get()).map((row) => row.data), storedBefore)"
+        },
+        {
+          "line": 73,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isTrue)"
+        },
+        {
+          "line": 108,
+          "expression": "expect(store.runtime.profile.baseCurrency, 'LBP')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(store.runtime.profile.usdToLbpRate, 89500)"
+        },
+        {
+          "line": 110,
+          "expression": "expect( store.runtime.profile.exchangeRateForDate( 'USD', 'LBP', effectiveAt: DateTime.utc(2026, 6, 10), )?.rate, 89500, )"
+        },
+        {
+          "line": 118,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10, ), 210325)"
+        },
+        {
+          "line": 121,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25, ), 216200)"
+        },
+        {
+          "line": 124,
+          "expression": "expect(convertCurrency( 179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10, ), 2)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(durable['baseCurrency'], 'LBP')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(durable['usdToLbpRate'], 89500)"
+        },
+        {
+          "line": 131,
+          "expression": "expect(durableRates.cast<Map<String, dynamic>>().map((rate) => ( rate['id'], rate['rate'], )), unorderedEquals([ ('m02-w1-usd-lbp-rate', 89500), ('m02-w1-usd-lbp-later-rate', 92000), ]))"
+        }
+      ],
+      "declaration_sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "REJECTED",
+        "reason": "This pair is outside the frozen worker gap assignment. Preserve previous independent status and evidence."
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "requirement_id": "SET-006.calculation",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+      "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+      "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 42,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 51,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsView), isTrue)"
+        },
+        {
+          "line": 52,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isFalse)"
+        },
+        {
+          "line": 57,
+          "expression": "expectLater( store.runtime.updateStoreProfile(before.copyWith( baseCurrency: 'LBP', usdToLbpRate: 89500, )), throwsStateError, )"
+        },
+        {
+          "line": 64,
+          "expression": "expect(store.runtime.profile.baseCurrency, before.baseCurrency)"
+        },
+        {
+          "line": 65,
+          "expression": "expect((await db.customSelect(readSettings).get()).map((row) => row.data), storedBefore)"
+        },
+        {
+          "line": 73,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isTrue)"
+        },
+        {
+          "line": 108,
+          "expression": "expect(store.runtime.profile.baseCurrency, 'LBP')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(store.runtime.profile.usdToLbpRate, 89500)"
+        },
+        {
+          "line": 110,
+          "expression": "expect( store.runtime.profile.exchangeRateForDate( 'USD', 'LBP', effectiveAt: DateTime.utc(2026, 6, 10), )?.rate, 89500, )"
+        },
+        {
+          "line": 118,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10, ), 210325)"
+        },
+        {
+          "line": 121,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25, ), 216200)"
+        },
+        {
+          "line": 124,
+          "expression": "expect(convertCurrency( 179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10, ), 2)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(durable['baseCurrency'], 'LBP')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(durable['usdToLbpRate'], 89500)"
+        },
+        {
+          "line": 131,
+          "expression": "expect(durableRates.cast<Map<String, dynamic>>().map((rate) => ( rate['id'], rate['rate'], )), unorderedEquals([ ('m02-w1-usd-lbp-rate', 89500), ('m02-w1-usd-lbp-later-rate', 92000), ]))"
+        }
+      ],
+      "declaration_sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "requirement_id": "SET-006.calculation",
+          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+          "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+          "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 42,
+          "end_line": 137,
+          "assertions": [
+            {
+              "line": 51,
+              "expression": "expect(store.security.hasPermission(AppPermission.settingsView), isTrue)"
+            },
+            {
+              "line": 52,
+              "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isFalse)"
+            },
+            {
+              "line": 57,
+              "expression": "expectLater( store.runtime.updateStoreProfile(before.copyWith( baseCurrency: 'LBP', usdToLbpRate: 89500, )), throwsStateError, )"
+            },
+            {
+              "line": 64,
+              "expression": "expect(store.runtime.profile.baseCurrency, before.baseCurrency)"
+            },
+            {
+              "line": 65,
+              "expression": "expect((await db.customSelect(readSettings).get()).map((row) => row.data), storedBefore)"
+            },
+            {
+              "line": 73,
+              "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isTrue)"
+            },
+            {
+              "line": 108,
+              "expression": "expect(store.runtime.profile.baseCurrency, 'LBP')"
+            },
+            {
+              "line": 109,
+              "expression": "expect(store.runtime.profile.usdToLbpRate, 89500)"
+            },
+            {
+              "line": 110,
+              "expression": "expect( store.runtime.profile.exchangeRateForDate( 'USD', 'LBP', effectiveAt: DateTime.utc(2026, 6, 10), )?.rate, 89500, )"
+            },
+            {
+              "line": 118,
+              "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10, ), 210325)"
+            },
+            {
+              "line": 121,
+              "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25, ), 216200)"
+            },
+            {
+              "line": 124,
+              "expression": "expect(convertCurrency( 179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10, ), 2)"
+            },
+            {
+              "line": 128,
+              "expression": "expect(durable['baseCurrency'], 'LBP')"
+            },
+            {
+              "line": 129,
+              "expression": "expect(durable['usdToLbpRate'], 89500)"
+            },
+            {
+              "line": 131,
+              "expression": "expect(durableRates.cast<Map<String, dynamic>>().map((rate) => ( rate['id'], rate['rate'], )), unorderedEquals([ ('m02-w1-usd-lbp-rate', 89500), ('m02-w1-usd-lbp-later-rate', 92000), ]))"
+            }
+          ],
+          "declaration_sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "SET-010.normal",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29087,7 +29715,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "SET-010.normal",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29119,7 +29747,7 @@
     },
     {
       "manager": "M02",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "requirement_id": "SET-010.restart",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29151,7 +29779,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
           "requirement_id": "SET-010.restart",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29179,6 +29807,90 @@
           "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
           "worker": "M02-W1"
         }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "requirement_id": "SET-006.permissions",
+      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+      "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+      "reason": "A session whose AppUser.extraPermissions and effective permissions contain settingsView but not settingsManage is denied with no profile mutation; a settingsManage actor is then allowed.",
+      "structural_issues": [
+        "CLAIM_OUTSIDE_WORKER_ASSIGNMENT"
+      ],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 42,
+      "end_line": 137,
+      "assertions": [
+        {
+          "line": 51,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsView), isTrue)"
+        },
+        {
+          "line": 52,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isFalse)"
+        },
+        {
+          "line": 57,
+          "expression": "expectLater( store.runtime.updateStoreProfile(before.copyWith( baseCurrency: 'LBP', usdToLbpRate: 89500, )), throwsStateError, )"
+        },
+        {
+          "line": 64,
+          "expression": "expect(store.runtime.profile.baseCurrency, before.baseCurrency)"
+        },
+        {
+          "line": 65,
+          "expression": "expect((await db.customSelect(readSettings).get()).map((row) => row.data), storedBefore)"
+        },
+        {
+          "line": 73,
+          "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isTrue)"
+        },
+        {
+          "line": 108,
+          "expression": "expect(store.runtime.profile.baseCurrency, 'LBP')"
+        },
+        {
+          "line": 109,
+          "expression": "expect(store.runtime.profile.usdToLbpRate, 89500)"
+        },
+        {
+          "line": 110,
+          "expression": "expect( store.runtime.profile.exchangeRateForDate( 'USD', 'LBP', effectiveAt: DateTime.utc(2026, 6, 10), )?.rate, 89500, )"
+        },
+        {
+          "line": 118,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10, ), 210325)"
+        },
+        {
+          "line": 121,
+          "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25, ), 216200)"
+        },
+        {
+          "line": 124,
+          "expression": "expect(convertCurrency( 179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10, ), 2)"
+        },
+        {
+          "line": 128,
+          "expression": "expect(durable['baseCurrency'], 'LBP')"
+        },
+        {
+          "line": 129,
+          "expression": "expect(durable['usdToLbpRate'], 89500)"
+        },
+        {
+          "line": 131,
+          "expression": "expect(durableRates.cast<Map<String, dynamic>>().map((rate) => ( rate['id'], rate['rate'], )), unorderedEquals([ ('m02-w1-usd-lbp-rate', 89500), ('m02-w1-usd-lbp-later-rate', 92000), ]))"
+        }
+      ],
+      "declaration_sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "REJECTED",
+        "reason": "This pair is outside the frozen worker gap assignment. Preserve previous independent status and evidence."
       }
     },
     {
@@ -29967,44 +30679,44 @@
     },
     {
       "manager": "M03",
-      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
       "requirement_id": "SYS-006.normal",
-      "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 46,
-      "end_line": 97,
+      "line": 56,
+      "end_line": 107,
       "assertions": [
         {
-          "line": 55,
+          "line": 65,
           "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
         },
         {
-          "line": 81,
+          "line": 91,
           "expression": "expect(service.rebuildCalls, 1)"
         },
         {
-          "line": 82,
+          "line": 92,
           "expression": "expect(result.ok, isTrue)"
         },
         {
-          "line": 83,
+          "line": 93,
           "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
         },
         {
-          "line": 84,
+          "line": 94,
           "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
         },
         {
-          "line": 85,
+          "line": 95,
           "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
         },
         {
-          "line": 91,
+          "line": 101,
           "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
         }
       ],
@@ -30015,44 +30727,44 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
           "requirement_id": "SYS-006.normal",
-          "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 46,
-          "end_line": 97,
+          "line": 56,
+          "end_line": 107,
           "assertions": [
             {
-              "line": 55,
+              "line": 65,
               "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
             },
             {
-              "line": 81,
+              "line": 91,
               "expression": "expect(service.rebuildCalls, 1)"
             },
             {
-              "line": 82,
+              "line": 92,
               "expression": "expect(result.ok, isTrue)"
             },
             {
-              "line": 83,
+              "line": 93,
               "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
             },
             {
-              "line": 84,
+              "line": 94,
               "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
             },
             {
-              "line": 85,
+              "line": 95,
               "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
             },
             {
-              "line": 91,
+              "line": 101,
               "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
             }
           ],
@@ -30063,44 +30775,44 @@
     },
     {
       "manager": "M03",
-      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
       "requirement_id": "SYS-006.sync",
-      "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 46,
-      "end_line": 97,
+      "line": 56,
+      "end_line": 107,
       "assertions": [
         {
-          "line": 55,
+          "line": 65,
           "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
         },
         {
-          "line": 81,
+          "line": 91,
           "expression": "expect(service.rebuildCalls, 1)"
         },
         {
-          "line": 82,
+          "line": 92,
           "expression": "expect(result.ok, isTrue)"
         },
         {
-          "line": 83,
+          "line": 93,
           "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
         },
         {
-          "line": 84,
+          "line": 94,
           "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
         },
         {
-          "line": 85,
+          "line": 95,
           "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
         },
         {
-          "line": 91,
+          "line": 101,
           "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
         }
       ],
@@ -30111,48 +30823,136 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
           "requirement_id": "SYS-006.sync",
-          "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 46,
-          "end_line": 97,
+          "line": 56,
+          "end_line": 107,
           "assertions": [
             {
-              "line": 55,
+              "line": 65,
               "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
             },
             {
-              "line": 81,
+              "line": 91,
               "expression": "expect(service.rebuildCalls, 1)"
             },
             {
-              "line": 82,
+              "line": 92,
               "expression": "expect(result.ok, isTrue)"
             },
             {
-              "line": 83,
+              "line": 93,
               "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
             },
             {
-              "line": 84,
+              "line": 94,
               "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
             },
             {
-              "line": 85,
+              "line": 95,
               "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
             },
             {
-              "line": 91,
+              "line": 101,
               "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
             }
           ],
           "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "requirement_id": "SYS-006.invalid_boundary",
+      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rejects malformed host snapshot without changing SQLite",
+      "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 109,
+      "end_line": 151,
+      "assertions": [
+        {
+          "line": 135,
+          "expression": "expect(service.rebuildCalls, 1)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(result.ok, isFalse)"
+        },
+        {
+          "line": 137,
+          "expression": "expect(result.message, contains('snapshot rejected'))"
+        },
+        {
+          "line": 138,
+          "expression": "expect(result.message, contains('FormatException'))"
+        },
+        {
+          "line": 139,
+          "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Client preimage', 'price': 8.0, })"
+        },
+        {
+          "line": 145,
+          "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Client preimage', )"
+        }
+      ],
+      "declaration_sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "requirement_id": "SYS-006.invalid_boundary",
+          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+          "selector": "LAN client rejects malformed host snapshot without changing SQLite",
+          "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 109,
+          "end_line": 151,
+          "assertions": [
+            {
+              "line": 135,
+              "expression": "expect(service.rebuildCalls, 1)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(result.ok, isFalse)"
+            },
+            {
+              "line": 137,
+              "expression": "expect(result.message, contains('snapshot rejected'))"
+            },
+            {
+              "line": 138,
+              "expression": "expect(result.message, contains('FormatException'))"
+            },
+            {
+              "line": 139,
+              "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Client preimage', 'price': 8.0, })"
+            },
+            {
+              "line": 145,
+              "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Client preimage', )"
+            }
+          ],
+          "declaration_sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
           "worker": "M03-W2"
         }
       }
@@ -43733,9 +44533,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "requirement_id": "RPT-008.calculation",
-        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -43819,9 +44619,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "requirement_id": "RPT-008.normal",
-        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -43905,9 +44705,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "requirement_id": "RPT-008.physical_reads_writes",
-        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -43991,9 +44791,9 @@
       "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
       "case": {
         "manager": "M01",
-        "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "requirement_id": "RPT-005.permissions",
-        "witness_ref": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
         "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
         "selector": "accounting viewer can open the tax report without posting controls",
         "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -44045,6 +44845,204 @@
           }
         ],
         "declaration_sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
+        "worker": "M01-W1"
+      }
+    },
+    "RPT-018.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+      "case": {
+        "manager": "M01",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "requirement_id": "RPT-018.normal",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 92,
+        "end_line": 137,
+        "assertions": [
+          {
+            "line": 115,
+            "expression": "expect(print, findsOneWidget)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(store.security.canViewReports, isTrue)"
+          },
+          {
+            "line": 123,
+            "expression": "expect(observer.name, tr.text('reports'))"
+          },
+          {
+            "line": 124,
+            "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+          },
+          {
+            "line": 125,
+            "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(bytes, isNotNull)"
+          },
+          {
+            "line": 128,
+            "expression": "expect(pdf, startsWith('%PDF-'))"
+          },
+          {
+            "line": 129,
+            "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+          },
+          {
+            "line": 133,
+            "expression": "expect(store.security.canViewReports, isFalse)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(print, findsNothing)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+          }
+        ],
+        "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+        "worker": "M01-W1"
+      }
+    },
+    "RPT-018.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+      "case": {
+        "manager": "M01",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "requirement_id": "RPT-018.physical_reads_writes",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 92,
+        "end_line": 137,
+        "assertions": [
+          {
+            "line": 115,
+            "expression": "expect(print, findsOneWidget)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(store.security.canViewReports, isTrue)"
+          },
+          {
+            "line": 123,
+            "expression": "expect(observer.name, tr.text('reports'))"
+          },
+          {
+            "line": 124,
+            "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+          },
+          {
+            "line": 125,
+            "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(bytes, isNotNull)"
+          },
+          {
+            "line": 128,
+            "expression": "expect(pdf, startsWith('%PDF-'))"
+          },
+          {
+            "line": 129,
+            "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+          },
+          {
+            "line": 133,
+            "expression": "expect(store.security.canViewReports, isFalse)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(print, findsNothing)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+          }
+        ],
+        "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+        "worker": "M01-W1"
+      }
+    },
+    "RPT-018.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
+      "case": {
+        "manager": "M01",
+        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "requirement_id": "RPT-018.permissions",
+        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 92,
+        "end_line": 137,
+        "assertions": [
+          {
+            "line": 115,
+            "expression": "expect(print, findsOneWidget)"
+          },
+          {
+            "line": 116,
+            "expression": "expect(store.security.canViewReports, isTrue)"
+          },
+          {
+            "line": 123,
+            "expression": "expect(observer.name, tr.text('reports'))"
+          },
+          {
+            "line": 124,
+            "expression": "expect(observer.format?.width, PdfPageFormat.a4.width)"
+          },
+          {
+            "line": 125,
+            "expression": "expect(observer.format?.height, PdfPageFormat.a4.height)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(bytes, isNotNull)"
+          },
+          {
+            "line": 128,
+            "expression": "expect(pdf, startsWith('%PDF-'))"
+          },
+          {
+            "line": 129,
+            "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+          },
+          {
+            "line": 133,
+            "expression": "expect(store.security.canViewReports, isFalse)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(print, findsNothing)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('no_access_reports')), findsOneWidget)"
+          }
+        ],
+        "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
         "worker": "M01-W1"
       }
     },
@@ -44352,9 +45350,9 @@
       "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-011.permissions",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
         "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
         "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
@@ -45287,9 +46285,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "MFG-001.normal",
-        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -45353,9 +46351,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "MFG-001.calculation",
-        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -45419,9 +46417,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "MFG-001.physical_reads_writes",
-        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -45485,9 +46483,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "MFG-001.cross_module",
-        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -45551,9 +46549,9 @@
       "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "MFG-001.failure_atomicity",
-        "witness_ref": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
         "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -45588,12 +46586,94 @@
         "worker": "M02-W1"
       }
     },
+    "SET-006.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
+      "case": {
+        "manager": "M02",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "requirement_id": "SET-006.calculation",
+        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+        "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+        "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 42,
+        "end_line": 137,
+        "assertions": [
+          {
+            "line": 51,
+            "expression": "expect(store.security.hasPermission(AppPermission.settingsView), isTrue)"
+          },
+          {
+            "line": 52,
+            "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isFalse)"
+          },
+          {
+            "line": 57,
+            "expression": "expectLater( store.runtime.updateStoreProfile(before.copyWith( baseCurrency: 'LBP', usdToLbpRate: 89500, )), throwsStateError, )"
+          },
+          {
+            "line": 64,
+            "expression": "expect(store.runtime.profile.baseCurrency, before.baseCurrency)"
+          },
+          {
+            "line": 65,
+            "expression": "expect((await db.customSelect(readSettings).get()).map((row) => row.data), storedBefore)"
+          },
+          {
+            "line": 73,
+            "expression": "expect(store.security.hasPermission(AppPermission.settingsManage), isTrue)"
+          },
+          {
+            "line": 108,
+            "expression": "expect(store.runtime.profile.baseCurrency, 'LBP')"
+          },
+          {
+            "line": 109,
+            "expression": "expect(store.runtime.profile.usdToLbpRate, 89500)"
+          },
+          {
+            "line": 110,
+            "expression": "expect( store.runtime.profile.exchangeRateForDate( 'USD', 'LBP', effectiveAt: DateTime.utc(2026, 6, 10), )?.rate, 89500, )"
+          },
+          {
+            "line": 118,
+            "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june10, ), 210325)"
+          },
+          {
+            "line": 121,
+            "expression": "expect(convertCurrency( 2.35, 'USD', 'LBP', store.runtime.profile, effectiveAt: june25, ), 216200)"
+          },
+          {
+            "line": 124,
+            "expression": "expect(convertCurrency( 179000, 'LBP', 'USD', store.runtime.profile, effectiveAt: june10, ), 2)"
+          },
+          {
+            "line": 128,
+            "expression": "expect(durable['baseCurrency'], 'LBP')"
+          },
+          {
+            "line": 129,
+            "expression": "expect(durable['usdToLbpRate'], 89500)"
+          },
+          {
+            "line": 131,
+            "expression": "expect(durableRates.cast<Map<String, dynamic>>().map((rate) => ( rate['id'], rate['rate'], )), unorderedEquals([ ('m02-w1-usd-lbp-rate', 89500), ('m02-w1-usd-lbp-later-rate', 92000), ]))"
+          }
+        ],
+        "declaration_sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
+        "worker": "M02-W1"
+      }
+    },
     "SET-010.normal": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "SET-010.normal",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -45627,7 +46707,7 @@
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
         "requirement_id": "SET-010.restart",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -45895,44 +46975,44 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
         "requirement_id": "SYS-006.normal",
-        "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 46,
-        "end_line": 97,
+        "line": 56,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 65,
             "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
           },
           {
-            "line": 81,
+            "line": 91,
             "expression": "expect(service.rebuildCalls, 1)"
           },
           {
-            "line": 82,
+            "line": 92,
             "expression": "expect(result.ok, isTrue)"
           },
           {
-            "line": 83,
+            "line": 93,
             "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
           },
           {
-            "line": 84,
+            "line": 94,
             "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
           },
           {
-            "line": 85,
+            "line": 95,
             "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
           },
           {
-            "line": 91,
+            "line": 101,
             "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
           }
         ],
@@ -45945,48 +47025,94 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
         "requirement_id": "SYS-006.sync",
-        "witness_ref": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
+        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 46,
-        "end_line": 97,
+        "line": 56,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 65,
             "expression": "expect(before.data, {'name': 'Client preimage', 'price': 8.0})"
           },
           {
-            "line": 81,
+            "line": 91,
             "expression": "expect(service.rebuildCalls, 1)"
           },
           {
-            "line": 82,
+            "line": 92,
             "expression": "expect(result.ok, isTrue)"
           },
           {
-            "line": 83,
+            "line": 93,
             "expression": "expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId)"
           },
           {
-            "line": 84,
+            "line": 94,
             "expression": "expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client)"
           },
           {
-            "line": 85,
+            "line": 95,
             "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Host snapshot coffee', 'price': 19.0, })"
           },
           {
-            "line": 91,
+            "line": 101,
             "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Host snapshot coffee', )"
           }
         ],
         "declaration_sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+        "worker": "M03-W2"
+      }
+    },
+    "SYS-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
+      "case": {
+        "manager": "M03",
+        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "requirement_id": "SYS-006.invalid_boundary",
+        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+        "selector": "LAN client rejects malformed host snapshot without changing SQLite",
+        "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 109,
+        "end_line": 151,
+        "assertions": [
+          {
+            "line": 135,
+            "expression": "expect(service.rebuildCalls, 1)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(result.ok, isFalse)"
+          },
+          {
+            "line": 137,
+            "expression": "expect(result.message, contains('snapshot rejected'))"
+          },
+          {
+            "line": 138,
+            "expression": "expect(result.message, contains('FormatException'))"
+          },
+          {
+            "line": 139,
+            "expression": "expect(row.data, { 'id': 'm03-host-snapshot-product', 'code': 'M03-HOST-COFFEE', 'name': 'Client preimage', 'price': 8.0, })"
+          },
+          {
+            "line": 145,
+            "expression": "expect( fixture.store.catalog.products .singleWhere((product) => product.id == 'm03-host-snapshot-product') .name, 'Client preimage', )"
+          }
+        ],
+        "declaration_sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
         "worker": "M03-W2"
       }
     },
@@ -47458,9 +48584,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -47527,9 +48653,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -47608,9 +48734,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -47689,9 +48815,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -47762,9 +48888,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -47835,9 +48961,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -47908,9 +49034,9 @@
       "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.failure_atomicity",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "a late purchase settlement journal fault rolls back the allocation",
         "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
@@ -47993,60 +49119,60 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.normal",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 48,
-        "end_line": 106,
+        "line": 49,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 56,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
           },
           {
-            "line": 65,
+            "line": 66,
             "expression": "expect(voucher.read<double>('amount'), 16.50)"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(voucher.read<double>('discount'), 3.50)"
           },
           {
-            "line": 67,
+            "line": 68,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 68,
+            "line": 69,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
           },
           {
-            "line": 83,
+            "line": 84,
             "expression": "expect(movement.read<double>('debit'), 0)"
           },
           {
-            "line": 84,
+            "line": 85,
             "expression": "expect(movement.read<double>('credit'), 20)"
           },
           {
-            "line": 85,
+            "line": 86,
             "expression": "expect(movement.read<String>('reference_id'), id)"
           },
           {
-            "line": 97,
+            "line": 98,
             "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
           }
         ],
@@ -48058,60 +49184,60 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.physical_reads_writes",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 48,
-        "end_line": 106,
+        "line": 49,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 56,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
           },
           {
-            "line": 65,
+            "line": 66,
             "expression": "expect(voucher.read<double>('amount'), 16.50)"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(voucher.read<double>('discount'), 3.50)"
           },
           {
-            "line": 67,
+            "line": 68,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 68,
+            "line": 69,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
           },
           {
-            "line": 83,
+            "line": 84,
             "expression": "expect(movement.read<double>('debit'), 0)"
           },
           {
-            "line": 84,
+            "line": 85,
             "expression": "expect(movement.read<double>('credit'), 20)"
           },
           {
-            "line": 85,
+            "line": 86,
             "expression": "expect(movement.read<String>('reference_id'), id)"
           },
           {
-            "line": 97,
+            "line": 98,
             "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
           }
         ],
@@ -48123,60 +49249,60 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.cross_module",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 48,
-        "end_line": 106,
+        "line": 49,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 56,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
           },
           {
-            "line": 65,
+            "line": 66,
             "expression": "expect(voucher.read<double>('amount'), 16.50)"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(voucher.read<double>('discount'), 3.50)"
           },
           {
-            "line": 67,
+            "line": 68,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 68,
+            "line": 69,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
           },
           {
-            "line": 83,
+            "line": 84,
             "expression": "expect(movement.read<double>('debit'), 0)"
           },
           {
-            "line": 84,
+            "line": 85,
             "expression": "expect(movement.read<double>('credit'), 20)"
           },
           {
-            "line": 85,
+            "line": 86,
             "expression": "expect(movement.read<String>('reference_id'), id)"
           },
           {
-            "line": 97,
+            "line": 98,
             "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
           }
         ],
@@ -48188,60 +49314,60 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.retry_idempotency",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 48,
-        "end_line": 106,
+        "line": 49,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 56,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
           },
           {
-            "line": 65,
+            "line": 66,
             "expression": "expect(voucher.read<double>('amount'), 16.50)"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(voucher.read<double>('discount'), 3.50)"
           },
           {
-            "line": 67,
+            "line": 68,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 68,
+            "line": 69,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
           },
           {
-            "line": 83,
+            "line": 84,
             "expression": "expect(movement.read<double>('debit'), 0)"
           },
           {
-            "line": 84,
+            "line": 85,
             "expression": "expect(movement.read<double>('credit'), 20)"
           },
           {
-            "line": 85,
+            "line": 86,
             "expression": "expect(movement.read<String>('reference_id'), id)"
           },
           {
-            "line": 97,
+            "line": 98,
             "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
           }
         ],
@@ -48253,60 +49379,60 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.concurrency",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 48,
-        "end_line": 106,
+        "line": 49,
+        "end_line": 107,
         "assertions": [
           {
-            "line": 55,
+            "line": 56,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(voucher.read<String>('customer_id'), _customerId)"
           },
           {
-            "line": 65,
+            "line": 66,
             "expression": "expect(voucher.read<double>('amount'), 16.50)"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(voucher.read<double>('discount'), 3.50)"
           },
           {
-            "line": 67,
+            "line": 68,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 68,
+            "line": 69,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(await db.customSelect( \"SELECT id FROM payment_allocations WHERE voucher_type = 'receipt' \" \"AND voucher_id = ? AND deleted_at = ''\", variables: [Variable<String>(id)], ).get(), isEmpty)"
           },
           {
-            "line": 83,
+            "line": 84,
             "expression": "expect(movement.read<double>('debit'), 0)"
           },
           {
-            "line": 84,
+            "line": 85,
             "expression": "expect(movement.read<double>('credit'), 20)"
           },
           {
-            "line": 85,
+            "line": 86,
             "expression": "expect(movement.read<String>('reference_id'), id)"
           },
           {
-            "line": 97,
+            "line": 98,
             "expression": "expect(lines.map((line) => ( line.read<String>('account_id'), line.read<double>('debit'), line.read<double>('credit'), )), [ ('acc_bank', 16.50, 0), ('acc_customer_settlement_discount', 3.50, 0), ('acc_customers', 0, 20), ])"
           }
         ],
@@ -48318,32 +49444,32 @@
       "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.failure_atomicity",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "late customer ledger fault rolls back the unallocated receipt posting",
         "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 108,
-        "end_line": 140,
+        "line": 109,
+        "end_line": 141,
         "assertions": [
           {
-            "line": 120,
+            "line": 121,
             "expression": "expectLater(_receive(store), throwsA(predicate<Object>( (error) => error.toString().contains('t01c customer receipt ledger fault'), )))"
           },
           {
-            "line": 123,
+            "line": 124,
             "expression": "expect(await _receiptCount(), 0)"
           },
           {
-            "line": 134,
+            "line": 135,
             "expression": "expect(effects.data, {'journals': 0, 'account_movements': 0, 'allocations': 0})"
           },
           {
-            "line": 139,
+            "line": 140,
             "expression": "expect(await _receiptCount(), 1)"
           }
         ],
@@ -48355,32 +49481,32 @@
       "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "CUS-004.permissions",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "customer view without payment permission leaves no account receipt",
         "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 142,
-        "end_line": 162,
+        "line": 143,
+        "end_line": 163,
         "assertions": [
           {
-            "line": 158,
+            "line": 159,
             "expression": "expect(store.security.hasPermission(AppPermission.customersView), isTrue)"
           },
           {
-            "line": 159,
+            "line": 160,
             "expression": "expect(store.security.hasPermission(AppPermission.customersPaymentManage), isFalse)"
           },
           {
-            "line": 160,
+            "line": 161,
             "expression": "expectLater(_receive(store), throwsStateError)"
           },
           {
-            "line": 161,
+            "line": 162,
             "expression": "expect(await _receiptCount(), 0)"
           }
         ],
@@ -48392,9 +49518,9 @@
       "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "requirement_id": "PUR-009.reversal",
-        "witness_ref": "07d8382e7555429ad60d1c266270fd2c68790122",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "reversing an allocated supplier voucher restores the open purchase debt",
         "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
@@ -48442,6 +49568,63 @@
           }
         ],
         "declaration_sha256": "fb1f97b835d096a4f1c57e9ccab29e5f493c499ec09129091fc3c678113980ee"
+      }
+    },
+    "CUS-004.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "requirement_id": "CUS-004.restart",
+        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "an unallocated customer receipt remains readable after store reopen",
+        "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 165,
+        "end_line": 203,
+        "assertions": [
+          {
+            "line": 169,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(foundation.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 187,
+            "expression": "expect(await _receiptCount(), 1)"
+          },
+          {
+            "line": 197,
+            "expression": "expect(voucher.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 198,
+            "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
+          },
+          {
+            "line": 199,
+            "expression": "expect(ledger.referenceId, voucher.read<String>('id'))"
+          },
+          {
+            "line": 200,
+            "expression": "expect(ledger.type, 'paymentReceived')"
+          },
+          {
+            "line": 201,
+            "expression": "expect(ledger.debit, 0)"
+          },
+          {
+            "line": 202,
+            "expression": "expect(ledger.credit, 20)"
+          }
+        ],
+        "declaration_sha256": "15551f4c2dd772b6f02de828b62a069bac2f68470a55585b0bdcdccc49be84b8"
       }
     }
   },
@@ -49011,15 +50194,23 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "line": 34,
       "sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "line": 92,
+      "sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
-      "head": "2a7dd17ad864aa53f9af8435cf72bfbd11569e3d",
+      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
       "line": 52,
       "sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
       "is_accepted_support": true
@@ -49091,7 +50282,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "line": 51,
       "sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
       "is_accepted_support": true
@@ -49099,9 +50290,17 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
-      "head": "ffa292a94ea5011696fef81e10dea051b83e34c8",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
       "line": 112,
       "sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
+      "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
+      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "line": 42,
+      "sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
       "is_accepted_support": true
     },
     {
@@ -49147,9 +50346,17 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
-      "head": "f3e61336b8dbe9844bc83ca2bc2df68cf699a758",
-      "line": 46,
+      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "line": 56,
       "sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "LAN client rejects malformed host snapshot without changing SQLite",
+      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "line": 109,
+      "sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
       "is_accepted_support": true
     },
     {
