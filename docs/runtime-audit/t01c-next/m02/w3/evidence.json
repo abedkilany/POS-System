@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "MFG-005.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+      "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+      "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both manufacturing order rows and their two durable create events by generated order identity."
+    }
+  ]
+}
