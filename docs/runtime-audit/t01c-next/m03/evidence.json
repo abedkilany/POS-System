@@ -1,6 +1,13 @@
 {
   "claims": [
     {
+      "requirement_id": "AUX-010.retry_idempotency",
+      "test_path": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "selector": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "reason": "The owning SQLite initialization is retried in parallel after the corrupt source is replaced, with exactly one durable completed fresh migration and one authoritative DB state.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
       "requirement_id": "AUX-036.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
       "selector": "M03 diagnostics search displays matching technical and audit rows",
@@ -109,6 +116,27 @@
       "reason": "Reads the clipboard method channel, checking the recorded label, category, and status details actually written by the action."
     },
     {
+      "requirement_id": "AUX-053.normal",
+      "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "selector": "API key removal rejects blank keys and clears only the selected provider",
+      "reason": "Uses the local settings service with two synthetic provider keys and observes the selected provider cleared while the control provider keeps its original value.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-054.normal",
+      "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "selector": "provider preferences and consent are saved independently per provider",
+      "reason": "Exercises the owning application service with a grant and revocation, compares the chosen provider with an untouched provider, and reads consent after reopening.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "AUX-058.cross_module",
+      "test_path": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "selector": "graceful shutdown drains local state and reopened SQLite retains it",
+      "reason": "Application shutdown drains local state and hands off to SQLite shutdown. A newly opened instance on the same file reads the exact committed fixture value.",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
       "requirement_id": "AUX-059.invalid_boundary",
       "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
       "selector": "stale sync queue recovery is target-scoped and repeat calls do not alter fresh rows",
@@ -173,11 +201,34 @@
       "reason": "Records the peer ACK at the exact local event sequence and checks only that event leaves the pending sync index, while a greater-sequence control remains queued."
     },
     {
-      "requirement_id": "SYS-002.cross_module",
-      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
-      "selector": "selected products restore replaces only the requested section and persists after reopen",
-      "reason": "The imported product changes while an independently seeded commerce customer and the destination store/device identity remain unchanged at the recovery-to-domain boundary.",
-      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      "requirement_id": "SYS-001.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file",
+      "reason": "Routes saved catalog and commerce state through Settings backup and verifies both independent fixture records in the receiving backup artifact."
+    },
+    {
+      "requirement_id": "SYS-001.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 cancelling the Settings backup password prompt leaves the picker and filesystem untouched",
+      "reason": "Cancels the actual password dialog and verifies no save picker request and no file artifact occur."
+    },
+    {
+      "requirement_id": "SYS-001.normal",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file",
+      "reason": "Calls the Settings download action, confirms with a synthetic backup password, and observes the output at the selected path with the expected fixture records."
+    },
+    {
+      "requirement_id": "SYS-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file",
+      "reason": "Reads the actual filesystem output, loads it through the supported backup API, and compares literal catalog and commerce fields plus the untouched durable source records."
+    },
+    {
+      "requirement_id": "SYS-002.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 failed second selected restore section rolls back the preceding product replacement",
+      "reason": "Rejects the customer insert inside the actual SQLite transaction after the product replacement. Checks the specific failure, both durable preimages, loaded product and customer names, and unchanged durable queue IDs and statuses."
     },
     {
       "requirement_id": "SYS-002.normal",
@@ -185,6 +236,30 @@
       "selector": "selected products restore replaces only the requested section and persists after reopen",
       "reason": "Runs the selected-section recovery API with a changed live product and asserts the fixture backup value returns while the destination identity is preserved.",
       "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+    },
+    {
+      "requirement_id": "SYS-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 selected product restore persists the fixture product while the unselected customer remains",
+      "reason": "Observes the selected product replacement and the unselected customer in SQLite through direct queries, with literal business fields."
+    },
+    {
+      "requirement_id": "SYS-004.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 recovery identity export requires confirmation and writes only the owning identity",
+      "reason": "The actual export button is disabled before confirmation, and the potential picker and file remain untouched during that phase."
+    },
+    {
+      "requirement_id": "SYS-004.normal",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 recovery identity export requires confirmation and writes only the owning identity",
+      "reason": "Confirms the real recovery file dialog and reads the fixture identity from the actual exported file and its supported parser."
+    },
+    {
+      "requirement_id": "SYS-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 recovery identity export requires confirmation and writes only the owning identity",
+      "reason": "Reads the selected file from the filesystem, checks the exact fixture IDs, and parses the known synthetic recovery key and IDs through the supported consumer."
     },
     {
       "requirement_id": "SYS-010.permissions",

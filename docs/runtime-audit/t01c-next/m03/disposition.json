@@ -2,8 +2,9 @@
   "assignment_base_commit": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
   "execution": "NOT_RUN",
   "pair_counts": {
-    "OPEN": 600,
-    "PROPOSED_STATIC": 36
+    "OPEN": 577,
+    "PROPOSED_STATIC": 48,
+    "BLOCKED": 11
   },
   "historical_counts": {
     "PRESERVED_OWNER_PARTIAL": 122
@@ -698,12 +699,14 @@
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L96-L125"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "The owning SQLite initialization is retried in parallel after the corrupt source is replaced, with exactly one durable completed fresh migration and one authoritative DB state.",
+      "witness": {
+        "test_path": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+        "selector": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-011.concurrency",
@@ -3901,15 +3904,14 @@
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L256-L275",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L103-L277",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Uses the local settings service with two synthetic provider keys and observes the selected provider cleared while the control provider keeps its original value.",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+        "selector": "API key removal rejects blank keys and clears only the selected provider",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-053.permissions",
@@ -4006,15 +4008,14 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L277-L284",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L103-L277",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Exercises the owning application service with a grant and revocation, compares the chosen provider with an untouched provider, and reads consent after reopening.",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+        "selector": "provider preferences and consent are saved independently per provider",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-054.permissions",
@@ -4311,13 +4312,14 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
-      "reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L241-L299",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Application shutdown drains local state and hands off to SQLite shutdown. A newly opened instance on the same file reads the exact committed fixture value.",
+      "witness": {
+        "test_path": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+        "selector": "graceful shutdown drains local state and reopened SQLite retains it",
+        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+      }
     },
     {
       "requirement_id": "AUX-058.failure_atomicity",
@@ -4337,12 +4339,21 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "status": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY",
+      "reason": "These paths mutate application sync state before awaiting persistence. Persistence issues independent changes, queue and sequence writes, with separate SQLite transactions for changes and queue. The sources do not establish simultaneous rollback of application state and all touched durable tables. Owner action is needed for any atomicity remediation that changes production code.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "review_sources": [
+        "lib/data/app_store_sync_apply_queue_recovery.dart#L224-L237",
+        "lib/data/app_store_sync_apply.dart#L630-L681",
+        "lib/data/app_store_sync_apply_payload_ack.dart#L635-L661",
+        "lib/data/app_store_persistence_sync_core.dart#L282-L304",
+        "lib/core/services/local_database_service_impl_03.dart#L108-L117",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L241-L314",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L324-L377"
       ]
     },
     {
@@ -4419,12 +4430,21 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "status": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY",
+      "reason": "These paths mutate application sync state before awaiting persistence. Persistence issues independent changes, queue and sequence writes, with separate SQLite transactions for changes and queue. The sources do not establish simultaneous rollback of application state and all touched durable tables. Owner action is needed for any atomicity remediation that changes production code.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_sync_orchestration.dart#L72-L115",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "review_sources": [
+        "lib/data/app_store_sync_apply_queue_recovery.dart#L224-L237",
+        "lib/data/app_store_sync_apply.dart#L630-L681",
+        "lib/data/app_store_sync_apply_payload_ack.dart#L635-L661",
+        "lib/data/app_store_persistence_sync_core.dart#L282-L304",
+        "lib/core/services/local_database_service_impl_03.dart#L108-L117",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L241-L314",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L324-L377"
       ]
     },
     {
@@ -4471,12 +4491,21 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "status": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY",
+      "reason": "These paths mutate application sync state before awaiting persistence. Persistence issues independent changes, queue and sequence writes, with separate SQLite transactions for changes and queue. The sources do not establish simultaneous rollback of application state and all touched durable tables. Owner action is needed for any atomicity remediation that changes production code.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/direct_sync_protocol_service.dart#L252-L293",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "review_sources": [
+        "lib/data/app_store_sync_apply_queue_recovery.dart#L224-L237",
+        "lib/data/app_store_sync_apply.dart#L630-L681",
+        "lib/data/app_store_sync_apply_payload_ack.dart#L635-L661",
+        "lib/data/app_store_persistence_sync_core.dart#L282-L304",
+        "lib/core/services/local_database_service_impl_03.dart#L108-L117",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L241-L314",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart#L324-L377"
       ]
     },
     {
@@ -5525,60 +5554,52 @@
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L734-L785",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Routes saved catalog and commerce state through Settings backup and verifies both independent fixture records in the receiving backup artifact.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file"
+      }
     },
     {
       "requirement_id": "SYS-001.invalid_boundary",
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L734-L785",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Cancels the actual password dialog and verifies no save picker request and no file artifact occur.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 cancelling the Settings backup password prompt leaves the picker and filesystem untouched"
+      }
     },
     {
       "requirement_id": "SYS-001.normal",
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L734-L785",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Calls the Settings download action, confirms with a synthetic backup password, and observes the output at the selected path with the expected fixture records.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file"
+      }
     },
     {
       "requirement_id": "SYS-001.physical_reads_writes",
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L734-L785",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads the actual filesystem output, loads it through the supported backup API, and compares literal catalog and commerce fields plus the untouched durable source records.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 Settings backup writes the saved catalog and commerce fixtures to the selected file"
+      }
     },
     {
       "requirement_id": "SYS-002.calculation",
@@ -5615,29 +5636,33 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "PROPOSED_STATIC",
-      "reason_code": "NEW_STATIC_EVIDENCE",
-      "reason": "The imported product changes while an independently seeded commerce customer and the destination store/device identity remain unchanged at the recovery-to-domain boundary.",
-      "witness": {
-        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
-        "selector": "selected products restore replaces only the requested section and persists after reopen",
-        "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
-      }
+      "status": "BLOCKED",
+      "reason_code": "M03-RESTORE-SELECTION",
+      "reason": "The selected-section SQLite import unconditionally replaces inventory batch, allocation, warehouse inventory and stock-operation state from the input snapshot. The existing product/customer witness cannot establish the contract for populated unselected inventory, replay, or restoration of deleted inventory state. Resolve the selected-section scope and authorize application changes if the unselected inventory must remain intact.",
+      "original_sources": [
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
+        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "review_sources": [
+        "lib/data/app_store_recovery_import.dart#L111-L127",
+        "lib/data/app_store_recovery_import.dart#L196-L219",
+        "lib/core/services/local_database_service_impl_02.dart#L5-L22"
+      ]
     },
     {
       "requirement_id": "SYS-002.failure_atomicity",
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Rejects the customer insert inside the actual SQLite transaction after the product replacement. Checks the specific failure, both durable preimages, loaded product and customer names, and unchanged durable queue IDs and statuses.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 failed second selected restore section rolls back the preceding product replacement"
+      }
     },
     {
       "requirement_id": "SYS-002.normal",
@@ -5658,29 +5683,32 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Observes the selected product replacement and the unselected customer in SQLite through direct queries, with literal business fields.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 selected product restore persists the fixture product while the unselected customer remains"
+      }
     },
     {
       "requirement_id": "SYS-002.retry_idempotency",
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "status": "BLOCKED",
+      "reason_code": "M03-RESTORE-SELECTION",
+      "reason": "The selected-section SQLite import unconditionally replaces inventory batch, allocation, warehouse inventory and stock-operation state from the input snapshot. The existing product/customer witness cannot establish the contract for populated unselected inventory, replay, or restoration of deleted inventory state. Resolve the selected-section scope and authorize application changes if the unselected inventory must remain intact.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "review_sources": [
+        "lib/data/app_store_recovery_import.dart#L111-L127",
+        "lib/data/app_store_recovery_import.dart#L196-L219",
+        "lib/core/services/local_database_service_impl_02.dart#L5-L22"
       ]
     },
     {
@@ -5688,14 +5716,19 @@
       "lane": "M03-W1",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert compensating values, links to the original operation and preservation of attributable history.",
+      "status": "BLOCKED",
+      "reason_code": "M03-RESTORE-SELECTION",
+      "reason": "The selected-section SQLite import unconditionally replaces inventory batch, allocation, warehouse inventory and stock-operation state from the input snapshot. The existing product/customer witness cannot establish the contract for populated unselected inventory, replay, or restoration of deleted inventory state. Resolve the selected-section scope and authorize application changes if the unselected inventory must remain intact.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "review_sources": [
+        "lib/data/app_store_recovery_import.dart#L111-L127",
+        "lib/data/app_store_recovery_import.dart#L196-L219",
+        "lib/core/services/local_database_service_impl_02.dart#L5-L22"
       ]
     },
     {
@@ -5731,12 +5764,17 @@
       "lane": "M03-W2",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "reason": "The indexed operation explicitly asks for a separate Settings merge action. The Settings import calls selected-section importBackupJson. The app retains a RecoveryDomain method and implementation for mergeBackupJson. Identify or approve the separate Settings entry point or approve a domain-only interpretation.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "review_sources": [
+        "lib/features/settings/settings_page_backup.dart#L92-L103",
+        "lib/data/app_store_domains_recovery.dart#L46-L59",
+        "lib/core/contracts/recovery_domain_port.dart#L13-L16"
       ]
     },
     {
@@ -5744,12 +5782,17 @@
       "lane": "M03-W2",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "reason": "The indexed operation explicitly asks for a separate Settings merge action. The Settings import calls selected-section importBackupJson. The app retains a RecoveryDomain method and implementation for mergeBackupJson. Identify or approve the separate Settings entry point or approve a domain-only interpretation.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_merge.dart",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "review_sources": [
+        "lib/features/settings/settings_page_backup.dart#L92-L103",
+        "lib/data/app_store_domains_recovery.dart#L46-L59",
+        "lib/core/contracts/recovery_domain_port.dart#L13-L16"
       ]
     },
     {
@@ -5783,30 +5826,26 @@
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L748-L759",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "The actual export button is disabled before confirmation, and the potential picker and file remain untouched during that phase.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 recovery identity export requires confirmation and writes only the owning identity"
+      }
     },
     {
       "requirement_id": "SYS-004.normal",
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L748-L759",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Confirms the real recovery file dialog and reads the fixture identity from the actual exported file and its supported parser.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 recovery identity export requires confirmation and writes only the owning identity"
+      }
     },
     {
       "requirement_id": "SYS-004.permissions",
@@ -5828,15 +5867,13 @@
       "lane": "M03-W3",
       "historical_planning_gap": true,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
-      "original_sources": [
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sections.dart#L748-L759",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
-        "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L4-L699",
-        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
-      ]
+      "status": "PROPOSED_STATIC",
+      "reason_code": "NEW_STATIC_EVIDENCE",
+      "reason": "Reads the selected file from the filesystem, checks the exact fixture IDs, and parses the known synthetic recovery key and IDs through the supported consumer.",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "selector": "M03 recovery identity export requires confirmation and writes only the owning identity"
+      }
     },
     {
       "requirement_id": "SYS-004.restart",
@@ -8371,11 +8408,15 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "PARTIAL",
-      "status": "OPEN",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "status": "BLOCKED",
+      "reason_code": "M03-TRACE-PERSISTENCE",
+      "reason": "The clear action filters the process-local ValueNotifier. No durable history or durable write participates in the indexed action. The owner must decide the applicability of durable restart and failure axes or authorize a persisted trace contract.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+      ],
+      "review_sources": [
+        "lib/core/services/sync_diagnostics_log.dart#L7-L30",
+        "lib/features/shared/sync_monitoring_section_split_01.dart"
       ]
     },
     {
@@ -8395,11 +8436,15 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "status": "BLOCKED",
+      "reason_code": "M03-TRACE-PERSISTENCE",
+      "reason": "The clear action filters the process-local ValueNotifier. No durable history or durable write participates in the indexed action. The owner must decide the applicability of durable restart and failure axes or authorize a persisted trace contract.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+      ],
+      "review_sources": [
+        "lib/core/services/sync_diagnostics_log.dart#L7-L30",
+        "lib/features/shared/sync_monitoring_section_split_01.dart"
       ]
     },
     {
@@ -8407,11 +8452,15 @@
       "lane": "M03-W3",
       "historical_planning_gap": false,
       "base_status": "MISSING",
-      "status": "OPEN",
-      "reason_code": "NO_WORKER_CLAIM",
-      "reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "status": "BLOCKED",
+      "reason_code": "M03-TRACE-PERSISTENCE",
+      "reason": "The clear action filters the process-local ValueNotifier. No durable history or durable write participates in the indexed action. The owner must decide the applicability of durable restart and failure axes or authorize a persisted trace contract.",
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/shared/sync_monitoring_section_split_01.dart#L685-L690"
+      ],
+      "review_sources": [
+        "lib/core/services/sync_diagnostics_log.dart#L7-L30",
+        "lib/features/shared/sync_monitoring_section_split_01.dart"
       ]
     },
     {

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "M03-RESTORE-SELECTION",
+    "requirement_ids": ["SYS-002.cross_module", "SYS-002.retry_idempotency", "SYS-002.reversal"],
+    "status": "BLOCKED",
+    "reason": "The selected-section SQLite import unconditionally replaces inventory batch, allocation, warehouse inventory and stock-operation state from the input snapshot. The existing product/customer witness cannot establish the contract for populated unselected inventory, replay, or restoration of deleted inventory state. Resolve the selected-section scope and authorize application changes if the unselected inventory must remain intact.",
+    "sources": ["lib/data/app_store_recovery_import.dart#L111-L127", "lib/data/app_store_recovery_import.dart#L196-L219", "lib/core/services/local_database_service_impl_02.dart#L5-L22"]
+  },
+  {
+    "id": "M03-MERGE-ENTRY",
+    "requirement_ids": ["SYS-003.normal", "SYS-003.permissions"],
+    "status": "BLOCKED",
+    "reason": "The indexed operation explicitly asks for a separate Settings merge action. The Settings import calls selected-section importBackupJson. The app retains a RecoveryDomain method and implementation for mergeBackupJson. Identify or approve the separate Settings entry point or approve a domain-only interpretation.",
+    "sources": ["lib/features/settings/settings_page_backup.dart#L92-L103", "lib/data/app_store_domains_recovery.dart#L46-L59", "lib/core/contracts/recovery_domain_port.dart#L13-L16"]
+  },
+  {
+    "id": "M03-SYNC-ATOMICITY",
+    "requirement_ids": ["AUX-059.failure_atomicity", "AUX-065.failure_atomicity", "AUX-066.failure_atomicity"],
+    "status": "BLOCKED",
+    "reason": "These paths mutate application sync state before awaiting persistence. Persistence issues independent changes, queue and sequence writes, with separate SQLite transactions for changes and queue. The sources do not establish simultaneous rollback of application state and all touched durable tables. Owner action is needed for any atomicity remediation that changes production code.",
+    "sources": ["lib/data/app_store_sync_apply_queue_recovery.dart#L224-L237", "lib/data/app_store_sync_apply.dart#L630-L681", "lib/data/app_store_sync_apply_payload_ack.dart#L635-L661", "lib/data/app_store_persistence_sync_core.dart#L282-L304", "lib/core/services/local_database_service_impl_03.dart#L108-L117", "lib/core/storage/sqlite/sync_sqlite_store.dart#L241-L314", "lib/core/storage/sqlite/sync_sqlite_store.dart#L324-L377"]
+  },
+  {
+    "id": "M03-TRACE-PERSISTENCE",
+    "requirement_ids": ["SYS-043.physical_reads_writes", "SYS-043.restart", "SYS-043.failure_atomicity"],
+    "status": "BLOCKED",
+    "reason": "The clear action filters the process-local ValueNotifier. No durable history or durable write participates in the indexed action. The owner must decide the applicability of durable restart and failure axes or authorize a persisted trace contract.",
+    "sources": ["lib/core/services/sync_diagnostics_log.dart#L7-L30", "lib/features/shared/sync_monitoring_section_split_01.dart"]
+  }
+]

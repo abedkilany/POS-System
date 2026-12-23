@@ -92,6 +92,9 @@ class M03Fixture {
   }
 }
 
+Future<M03Fixture> m03OpenWidgetFixture(WidgetTester tester) async =>
+    (await tester.runAsync(M03Fixture.open))!;
+
 Widget m03App(Widget home) => MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: const [

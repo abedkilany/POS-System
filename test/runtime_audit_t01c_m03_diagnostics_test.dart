@@ -77,7 +77,7 @@ Completer<String> _captureClipboard() {
 
 void main() {
   testWidgets('M03 diagnostics search displays matching technical and audit rows', (tester) async {
-    final fixture = await M03Fixture.open();
+    final fixture = await m03OpenWidgetFixture(tester);
     final now = DateTime.now().toUtc();
     await _writeTechnical(fixture, id: 'm03-search-1', message: 'garden technical needle', time: now);
     await _writeTechnical(fixture, id: 'm03-search-2', message: 'orchard technical control', time: now);
@@ -101,7 +101,7 @@ void main() {
 
   testWidgets('M03 displayed and all diagnostics downloads preserve the scope of their own query',
       (tester) async {
-    final fixture = await M03Fixture.open();
+    final fixture = await m03OpenWidgetFixture(tester);
     final directory = Directory.systemTemp.createTempSync('m03-diagnostics-');
     addTearDown(() => directory.deleteSync(recursive: true));
     await fixture.database.customStatement('''
@@ -151,7 +151,7 @@ void main() {
   });
 
   testWidgets('M03 diagnostics report sends filtered fixture records to the clipboard', (tester) async {
-    final fixture = await M03Fixture.open();
+    final fixture = await m03OpenWidgetFixture(tester);
     final now = DateTime.now().toUtc();
     await _writeTechnical(fixture, id: 'm03-copy-target', message: 'clipboard matching log', time: now);
     await _writeTechnical(fixture, id: 'm03-copy-control', message: 'unrelated log', time: now);
@@ -177,7 +177,7 @@ void main() {
 
   testWidgets('M03 log cleanup and clear persist their technical scope and retain business audit rows',
       (tester) async {
-    final fixture = await M03Fixture.open();
+    final fixture = await m03OpenWidgetFixture(tester);
     final now = DateTime.now().toUtc();
     final old = now.subtract(const Duration(days: 30));
     await _writeTechnical(fixture, id: 'm03-retention-old', message: 'discard old', time: old);
@@ -209,7 +209,7 @@ void main() {
   });
 
   testWidgets('M03 startup timing action copies the recorded milestone and its status', (tester) async {
-    final fixture = await M03Fixture.open();
+    final fixture = await m03OpenWidgetFixture(tester);
     final clipboard = _captureClipboard();
     StartupTimingService.event('M03 validation complete', category: 'm03_audit', details: 'isolated fixture');
     final tr = await _openPage(tester, fixture);

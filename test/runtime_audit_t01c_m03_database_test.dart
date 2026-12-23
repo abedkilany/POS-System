@@ -19,7 +19,15 @@ Future<void> _unlock(WidgetTester tester, AppLocalizations tr) async {
     find.descendant(of: dialog, matching: find.byType(TextField)),
     M03Fixture.ownerPassword,
   );
-  await tester.tap(find.widgetWithText(FilledButton, tr.text('unlock')));
+  final route = ModalRoute.of(tester.element(dialog))!;
+  await tester.runAsync(() async {
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('unlock')));
+    final timer = Stopwatch()..start();
+    while (route.isCurrent && timer.elapsed < const Duration(seconds: 10)) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(route.isCurrent, isFalse);
+  });
   await tester.pumpAndSettle();
   expect(dialog, findsNothing);
 }
@@ -49,7 +57,7 @@ void main() {
   testWidgets('M03 read-only SQL returns the selected durable row and exports that result',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = await _openDatabaseFixture();
+    final fixture = (await tester.runAsync(_openDatabaseFixture))!;
     final directory = Directory.systemTemp.createTempSync('m03-sql-result-');
     addTearDown(() => directory.deleteSync(recursive: true));
     final output = File('${directory.path}/query.json');
@@ -62,10 +70,10 @@ void main() {
     await _enterEditor(tester, tr);
 
     expect(
-      await fixture.store.security.authorizeSensitiveAction(
+      await tester.runAsync(() => fixture.store.security.authorizeSensitiveAction(
         action: SensitiveAction.rolesManage,
         password: M03Fixture.ownerPassword,
-      ),
+      )),
       isTrue,
     );
     await fixture.store.security.addOrUpdateRole(const UserRole(
@@ -125,7 +133,7 @@ void main() {
   testWidgets('M03 database route denies a session without database grants',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = await _openDatabaseFixture();
+    final fixture = (await tester.runAsync(_openDatabaseFixture))!;
     await fixture.store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'm03-no-database',
@@ -160,7 +168,7 @@ void main() {
   testWidgets('M03 confirmed SQL write updates one fixture row and records its audit event',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = await _openDatabaseFixture();
+    final fixture = (await tester.runAsync(_openDatabaseFixture))!;
     await tester.pumpWidget(_databaseApp(fixture));
     await tester.pumpAndSettle();
     final tr = AppLocalizations.of(tester.element(find.byType(DatabasePage)));
