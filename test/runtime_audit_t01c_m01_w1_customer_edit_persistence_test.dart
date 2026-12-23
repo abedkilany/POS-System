@@ -48,6 +48,8 @@ void main() {
       expect(rows.single.read<String>('name'), 'W1 Customer After Edit');
       expect(rows.single.read<String>('phone'), '555-2000');
       expect(rows.single.read<String>('address'), 'New W1 address');
+      expect(store.commerce.resolveCustomerName(customerId),
+          'W1 Customer After Edit');
       final updateEvents = await db.customSelect(
         "SELECT entity_id, operation FROM sync_events "
         "WHERE entity_type = 'customer' AND entity_id = ? AND operation = 'update'",

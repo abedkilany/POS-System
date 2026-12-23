@@ -114,6 +114,14 @@
       "line": 18,
       "reason": "Performs an existing customer edit through the commerce customer persistence path and independently queries SQLite for the single stable customer row, normalized name and exact contact fields plus its update sync event.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-002.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
+      "selector": "customer edit persists one stable identity row with the submitted fields",
+      "line": 18,
+      "reason": "After editing the stable customer identity and independently reading the committed SQLite row, the sales-domain resolveCustomerName lookup immediately returns the updated customer name for the same ID, proving the shared customer projection reaches its sales consumer.",
+      "execution": "NOT_RUN"
     }
   ]
 }
