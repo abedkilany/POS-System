@@ -1,0 +1,8 @@
+[
+  {
+    "requirement_id": "SUP-004.retry_idempotency",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase settlement replay with same key posts only one supplier payment",
+    "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event."
+  }
+]
