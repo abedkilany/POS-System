@@ -20,7 +20,7 @@ void main() {
     () async {
       const customerId = 'm01-w1-customer-edit-persisted';
       await store.commerce.addOrUpdateCustomer(
-        const Customer(
+        Customer(
           id: customerId,
           name: 'W1 Customer Before Edit',
           phone: '555-1000',

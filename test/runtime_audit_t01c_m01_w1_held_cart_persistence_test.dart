@@ -260,7 +260,7 @@ void main() {
       await tester.tap(cancel);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
-      expect(await _heldCartSettingRows(), 0);
+      expect(await tester.runAsync(_heldCartSettingRows), 0);
 
       const grants = <String>{AppPermission.salesView};
       await tester.runAsync(() => store.security.applySessionUser(
@@ -286,7 +286,7 @@ void main() {
       expect(restrictedHold, findsOneWidget);
       expect(tester.widget<TextButton>(restrictedHold).onPressed, isNull);
       expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
-      expect(await _heldCartSettingRows(), 0);
+      expect(await tester.runAsync(_heldCartSettingRows), 0);
     },
   );
 }
