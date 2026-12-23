@@ -1,0 +1,4504 @@
+{
+  "url": "https://github.com/abedkilany/POS-System/issues/15",
+  "issue_state": "open",
+  "comment_count": 85,
+  "functions_with_resolved_issue_comment": 383,
+  "functions_with_literal_id_in_resolved_cited_comment": 383,
+  "functions": [
+    {
+      "id": "SET-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SET-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SET-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SET-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SET-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SET-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SET-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SET-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "SET-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SET-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SET-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SET-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SET-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SET-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SEC-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SEC-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095"
+      ]
+    },
+    {
+      "id": "SEC-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SEC-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SEC-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "SEC-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789095",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "PRD-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PRD-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "PRD-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "PRD-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "PRD-023",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "PRD-024",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "PRD-025",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "PRD-026",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "PRD-027",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "BAR-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "BAR-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545"
+      ]
+    },
+    {
+      "id": "BAR-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "BAR-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "BAR-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789545",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "CUS-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "CUS-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "CUS-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "CUS-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "CUS-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "CUS-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "CUS-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "CUS-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SUP-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "SUP-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SUP-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SUP-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7810505107",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7810505107",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SUP-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SUP-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SAL-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "SAL-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "SAL-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SAL-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "SAL-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "SAL-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "SAL-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "SAL-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SAL-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SAL-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SAL-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SAL-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "SAL-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "SAL-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "QUO-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "QUO-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "QUO-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "QUO-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "QUO-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "QUO-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "DLV-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "DLV-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "DLV-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "DLV-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843789950"
+      ]
+    },
+    {
+      "id": "PUR-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "PUR-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "PUR-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ]
+    },
+    {
+      "id": "PUR-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "PUR-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "PUR-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PUR-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "PUR-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PUR-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PUR-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PUR-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "PUR-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "PUR-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7822784581"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "EXP-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "EXP-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "EXP-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "EXP-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358"
+      ]
+    },
+    {
+      "id": "EXP-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "EXP-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "EXP-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "EXP-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "EXP-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "EXP-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "EXP-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790358",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "CSH-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ]
+    },
+    {
+      "id": "CSH-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769975034"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "CSH-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860"
+      ]
+    },
+    {
+      "id": "CSH-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860"
+      ]
+    },
+    {
+      "id": "CSH-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "CSH-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "CSH-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "CSH-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "CSH-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "CSH-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860"
+      ]
+    },
+    {
+      "id": "CSH-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860"
+      ]
+    },
+    {
+      "id": "CSH-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843790860",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "ACC-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "ACC-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "ACC-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "ACC-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "ACC-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "ACC-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "INV-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "INV-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791261"
+      ]
+    },
+    {
+      "id": "INV-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "INV-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "INV-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "INV-023",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "INV-024",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "INV-025",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "INV-026",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "INV-027",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "INV-028",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-029",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-030",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-031",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-032",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-033",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "INV-034",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "MFG-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "MFG-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659"
+      ]
+    },
+    {
+      "id": "MFG-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "MFG-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ]
+    },
+    {
+      "id": "MFG-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "MFG-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "MFG-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843791659",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "RPT-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "RPT-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "RPT-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "RPT-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "RPT-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "RPT-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "RPT-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "RPT-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "RPT-023",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027"
+      ]
+    },
+    {
+      "id": "SYS-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SYS-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "SYS-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792027",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SYS-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SYS-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SYS-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "SYS-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "SYS-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "SYS-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SYS-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-023",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-024",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-025",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-026",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419"
+      ]
+    },
+    {
+      "id": "SYS-027",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "SYS-028",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-029",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-030",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-031",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-032",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-033",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "SYS-034",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792419",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SYS-035",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SYS-036",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-037",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-038",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-039",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-040",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-041",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SYS-042",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "SYS-043",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "SYS-044",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843792853"
+      ]
+    },
+    {
+      "id": "AUX-001",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-002",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-003",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-004",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-005",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-006",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-007",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-008",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-009",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-010",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-011",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-012",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-013",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-014",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-015",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-016",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-017",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-018",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246"
+      ]
+    },
+    {
+      "id": "AUX-019",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-020",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "AUX-021",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "AUX-022",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "AUX-023",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769254353"
+      ]
+    },
+    {
+      "id": "AUX-024",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-025",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-026",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-027",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-028",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-029",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769354628"
+      ]
+    },
+    {
+      "id": "AUX-030",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731"
+      ]
+    },
+    {
+      "id": "AUX-031",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-032",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-033",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-034",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-035",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-036",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-037",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-038",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-039",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-040",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793246",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-041",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-042",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ]
+    },
+    {
+      "id": "AUX-043",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-044",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-045",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-046",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-047",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-048",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-049",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-050",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-051",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-052",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-053",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-054",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7772273173"
+      ]
+    },
+    {
+      "id": "AUX-055",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-056",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-057",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-058",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-059",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-060",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7773013200"
+      ]
+    },
+    {
+      "id": "AUX-061",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-062",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-063",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-064",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-065",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-066",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-067",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7774058149"
+      ]
+    },
+    {
+      "id": "AUX-068",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "AUX-069",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "AUX-070",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776470604"
+      ]
+    },
+    {
+      "id": "AUX-071",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "AUX-072",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "AUX-073",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793600",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "AUX-074",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7776936548"
+      ]
+    },
+    {
+      "id": "AUX-075",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "AUX-076",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "AUX-077",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "AUX-078",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7777036268"
+      ]
+    },
+    {
+      "id": "AUX-079",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963"
+      ]
+    },
+    {
+      "id": "AUX-080",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ]
+    },
+    {
+      "id": "AUX-081",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ]
+    },
+    {
+      "id": "AUX-082",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7802613404"
+      ]
+    },
+    {
+      "id": "AUX-083",
+      "index": "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+      "reachable": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843461856"
+      ],
+      "literal": [
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843793963",
+        "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7843461856"
+      ]
+    }
+  ]
+}

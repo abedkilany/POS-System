@@ -1,0 +1,2441 @@
+{
+  "repository": "abedkilany/POS-System",
+  "snapshot_time_utc": "2026-12-23T14:37:28Z",
+  "main_application_base": "02b8cef554d2caf26b485b6813e366963d97ee49",
+  "central_registry_base": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "preparation_base": "d0d097c474d1e33cbb9852edf1facc1bd6d52eb3",
+  "review_branch_base": "d0d097c474d1e33cbb9852edf1facc1bd6d52eb3",
+  "named_audit_branches": 29,
+  "remote_heads_complete": {
+    "android-apk-build": "094091c0093b84ecaca57ff504cbd2655dcc2041",
+    "audit/t01c/m01/integration": "a50e6b0c8f0e4a33bc179583a179c59261ebb003",
+    "audit/t01c/m01/w01": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+    "audit/t01c/m01/w02": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+    "audit/t01c/m01/w03": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+    "audit/t01c/m01/w04": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+    "audit/t01c/m01/w05": "b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec",
+    "audit/t01c/m01/w06": "29d949593b0ab015f7c9b707dc34daf0198a8fd8",
+    "audit/t01c/m01/w07": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+    "audit/t01c/m01/w08": "c49584ff7a16f16921f65c5385b2029b604be21b",
+    "audit/t01c/m02/integration": "44a9c1eff827f51a37035f45343b8f130b1caf61",
+    "audit/t01c/m02/w09": "8e21290910afb55ca714df9725fd673c88be64dc",
+    "audit/t01c/m02/w10": "620119fe8537f593e0114be9d721182b243aec1d",
+    "audit/t01c/m02/w11": "637081c527aded0938d048648c3e806bc5574b68",
+    "audit/t01c/m02/w12": "8de78e446ff09645f46a15f537b5fea427a3b802",
+    "audit/t01c/m02/w13": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+    "audit/t01c/m02/w14": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+    "audit/t01c/m02/w15": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+    "audit/t01c/m02/w16": "31ba4d3f2523ae3062970b9360e2209c54160859",
+    "audit/t01c/m03/integration": "8e696b0c398818739a3b26b109071cd8eda0e28c",
+    "audit/t01c/m03/w17": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+    "audit/t01c/m03/w18": "1ee3d9a9460be2c933b6fd98bd108120a379124b",
+    "audit/t01c/m03/w19": "348f972992ba793124686314cccb9b6cc8a4c90f",
+    "audit/t01c/m03/w20": "680c13c8a9713e897a560de961a3326bf0839504",
+    "audit/t01c/m03/w21": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+    "audit/t01c/m03/w22": "f6f20c023cd8758afff9414361019055f18b729c",
+    "audit/t01c/m03/w23": "e9e31f637269eea4b04c181827812cebc61d0a51",
+    "audit/t01c/m03/w24": "278c1817e2d00c033791f2012d8916238db357e2",
+    "audit/t01c/preparation": "d0d097c474d1e33cbb9852edf1facc1bd6d52eb3",
+    "audit/test-registry-v1": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+    "main": "02b8cef554d2caf26b485b6813e366963d97ee49"
+  },
+  "execution": "NOT_RUN",
+  "statuses": [
+    "ACCEPTED_NOT_RUN",
+    "PARTIAL",
+    "REJECTED",
+    "DUPLICATE",
+    "BLOCKED",
+    "MISSING"
+  ],
+  "application_paths_definition": "Paths outside test/, integration_test/, docs/ and tool/. The report separately checks every actual path and historical test ownership.",
+  "totals": {
+    "functions": 383,
+    "risks": 67,
+    "all_slots": 4596,
+    "required": 3428,
+    "not_applicable": 1168,
+    "planned_history": 999,
+    "original_gaps": 2429,
+    "delivery_claims": 1593,
+    "unique_claimed_pairs": 1593,
+    "worker_unclaimed": 836,
+    "raw_test_declarations": 764,
+    "unique_after_proven_duplicates": 744,
+    "proven_duplicate_test_declarations": 20,
+    "reused_manifest_case_id_groups": 28,
+    "repeated_manifest_case_id_occurrences": 71,
+    "different_declaration_case_id_collisions": 1,
+    "worker_test_cases_linked_to_claims": 723,
+    "worker_test_cases_with_accepted_axis": 559,
+    "unmatched_worker_claims": 8,
+    "recovered_w14_by_literal_identifier": 2,
+    "historical_candidate_cases": 621,
+    "historical_registry_cases": 979,
+    "historical_candidate_cases_with_exact_declaration": 604,
+    "legacy_review_rows": 600,
+    "historical_scoped_partials_without_certification": 298,
+    "manager_integrated_claims": 996,
+    "accepted_new": 1099,
+    "official_planned_ratio_percent": "29.142357",
+    "official_plus_deliveries_unreviewed_ratio_percent": "75.612602",
+    "before_accepted_fraction": "171/3428",
+    "after_accepted_fraction": "635/1714",
+    "before_accepted_percent": "4.988331",
+    "after_accepted_percent": "37.047841",
+    "central_current_accepted_percent": "4.988331",
+    "before": {
+      "ACCEPTED_NOT_RUN": 171,
+      "PARTIAL": 852,
+      "REJECTED": 359,
+      "DUPLICATE": 0,
+      "BLOCKED": 0,
+      "MISSING": 2046
+    },
+    "after": {
+      "ACCEPTED_NOT_RUN": 1270,
+      "PARTIAL": 1225,
+      "REJECTED": 75,
+      "DUPLICATE": 20,
+      "BLOCKED": 16,
+      "MISSING": 822
+    },
+    "after_count_still_open": 2158
+  },
+  "baseline_reference_checks": {
+    "missing_reverse_function_case_links": [
+      {
+        "case_id": "AUD-INV-COUNT-REPORT",
+        "function_id": "INV-015",
+        "path": "test/runtime_audit_tax_cash_flow_reports_test.dart"
+      },
+      {
+        "case_id": "AUD-MFG-ESTIMATE-COST",
+        "function_id": "MFG-004",
+        "path": "test/runtime_audit_manufacturing_cost_estimate_test.dart"
+      },
+      {
+        "case_id": "AUD-INV-WASTE-POST",
+        "function_id": "INV-006",
+        "path": "test/runtime_audit_inventory_waste_posting_test.dart"
+      },
+      {
+        "case_id": "AUD-INV-WASTE-REV",
+        "function_id": "INV-007",
+        "path": "test/runtime_audit_inventory_waste_posting_test.dart"
+      },
+      {
+        "case_id": "AUD-INV-ADJUST-EDIT-BEHAVIOR",
+        "function_id": "INV-005",
+        "path": "test/runtime_audit_inventory_adjustment_edit_test.dart"
+      },
+      {
+        "case_id": "AUD-BACKUP-IMPORT-ATOMIC",
+        "function_id": "SYS-002",
+        "path": "test/runtime_audit_backup_import_atomicity_test.dart"
+      }
+    ],
+    "orphan_obligations_case_ids": [],
+    "coverage_matrix_stored_summary": {
+      "PLANNED_NOT_RUN": 1268,
+      "NO_CASE_LINK": 2065,
+      "SUPPORTING_ONLY": 21,
+      "SOURCE_CONTRACT_ONLY": 74
+    },
+    "coverage_matrix_recount_all_rows": {
+      "PLANNED_NOT_RUN": 999,
+      "NO_CASE_LINK": 2046,
+      "NOT_APPLICABLE": 1168,
+      "SUPPORTING_ONLY": 20,
+      "SOURCE_CONTRACT_ONLY": 363
+    },
+    "coverage_matrix_recount_required": {
+      "PLANNED_NOT_RUN": 999,
+      "NO_CASE_LINK": 2046,
+      "SUPPORTING_ONLY": 20,
+      "SOURCE_CONTRACT_ONLY": 363
+    }
+  },
+  "original_index_issue": {
+    "path": "original-index.json",
+    "issue": 15,
+    "literal_function_ids_matched": 383,
+    "comments_available": 85
+  },
+  "managers": {
+    "M01": {
+      "head": "a50e6b0c8f0e4a33bc179583a179c59261ebb003",
+      "manager_checkpoint": "docs/runtime-audit/t01c-management/m01/CHECKPOINT.md",
+      "integrated_manifests": [
+        {
+          "worker": "W03",
+          "path": "docs/runtime-audit/t01c-deliveries/w03.json",
+          "claims": 96,
+          "unique_pairs": 96,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        }
+      ],
+      "pinned_integrated_claims": 96,
+      "checkpoint_reported_accepted": 96,
+      "checkpoint_reported_authored_if_available": 641,
+      "assigned": 863,
+      "rows_authored": 641,
+      "declared_open": 222,
+      "static_test_declarations": 407,
+      "unique_test_declarations": 387,
+      "independently_accepted_unique_cases": 275,
+      "audited_statuses": {
+        "ACCEPTED_NOT_RUN": 373,
+        "PARTIAL": 241,
+        "REJECTED": 7,
+        "DUPLICATE": 20,
+        "BLOCKED": 0,
+        "MISSING": 222
+      }
+    },
+    "M02": {
+      "head": "44a9c1eff827f51a37035f45343b8f130b1caf61",
+      "manager_checkpoint": "docs/runtime-audit/t01c-management/m02/CHECKPOINT.md",
+      "integrated_manifests": [
+        {
+          "worker": "W09",
+          "path": "docs/runtime-audit/t01c-deliveries/w09.json",
+          "claims": 98,
+          "unique_pairs": 98,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W10",
+          "path": "docs/runtime-audit/t01c-deliveries/w10.json",
+          "claims": 121,
+          "unique_pairs": 121,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W11",
+          "path": "docs/runtime-audit/t01c-deliveries/w11.json",
+          "claims": 73,
+          "unique_pairs": 73,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W12",
+          "path": "docs/runtime-audit/t01c-deliveries/w12.json",
+          "claims": 118,
+          "unique_pairs": 118,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [
+            "test/runtime_audit_w12_printing_test.dart"
+          ],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W13",
+          "path": "docs/runtime-audit/t01c-deliveries/w13.json",
+          "claims": 102,
+          "unique_pairs": 102,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W14",
+          "path": "docs/runtime-audit/t01c-deliveries/w14.json",
+          "claims": 65,
+          "unique_pairs": 65,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W15",
+          "path": "docs/runtime-audit/t01c-deliveries/w15.json",
+          "claims": 63,
+          "unique_pairs": 63,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        }
+      ],
+      "pinned_integrated_claims": 640,
+      "checkpoint_reported_accepted": 640,
+      "checkpoint_reported_authored_if_available": 690,
+      "assigned": 803,
+      "rows_authored": 690,
+      "declared_open": 113,
+      "static_test_declarations": 237,
+      "unique_test_declarations": 237,
+      "independently_accepted_unique_cases": 181,
+      "audited_statuses": {
+        "ACCEPTED_NOT_RUN": 500,
+        "PARTIAL": 122,
+        "REJECTED": 66,
+        "DUPLICATE": 0,
+        "BLOCKED": 16,
+        "MISSING": 99
+      }
+    },
+    "M03": {
+      "head": "8e696b0c398818739a3b26b109071cd8eda0e28c",
+      "manager_checkpoint": "docs/runtime-audit/t01c-management/m03/STATUS.md",
+      "integrated_manifests": [
+        {
+          "worker": "W17",
+          "path": "docs/runtime-audit/t01c-deliveries/w17.json",
+          "claims": 29,
+          "unique_pairs": 29,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W18",
+          "path": "docs/runtime-audit/t01c-deliveries/w18.json",
+          "claims": 53,
+          "unique_pairs": 53,
+          "missing_worker_pairs": [
+            "SYS-012.cross_module",
+            "SYS-012.restart"
+          ],
+          "extra_manager_pairs": [],
+          "same_blob": false,
+          "differing_test_paths": [
+            "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart"
+          ],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W19",
+          "path": "docs/runtime-audit/t01c-deliveries/w19.json",
+          "claims": 28,
+          "unique_pairs": 28,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W20",
+          "path": "docs/runtime-audit/t01c-deliveries/w20.json",
+          "claims": 53,
+          "unique_pairs": 53,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W21",
+          "path": "docs/runtime-audit/t01c-deliveries/w21.json",
+          "claims": 50,
+          "unique_pairs": 50,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        },
+        {
+          "worker": "W22",
+          "path": "docs/runtime-audit/t01c-deliveries/w22.json",
+          "claims": 2,
+          "unique_pairs": 2,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": true
+        },
+        {
+          "worker": "W23",
+          "path": "docs/runtime-audit/t01c-deliveries/w23.json",
+          "claims": 2,
+          "unique_pairs": 2,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": true
+        },
+        {
+          "worker": "W24",
+          "path": "docs/runtime-audit/t01c-deliveries/w24.json",
+          "claims": 43,
+          "unique_pairs": 43,
+          "missing_worker_pairs": [],
+          "extra_manager_pairs": [],
+          "same_blob": true,
+          "differing_test_paths": [],
+          "worker_head_ancestor": false
+        }
+      ],
+      "pinned_integrated_claims": 260,
+      "checkpoint_reported_accepted": 260,
+      "checkpoint_reported_authored_if_available": null,
+      "assigned": 763,
+      "rows_authored": 262,
+      "declared_open": 501,
+      "static_test_declarations": 120,
+      "unique_test_declarations": 120,
+      "independently_accepted_unique_cases": 103,
+      "audited_statuses": {
+        "ACCEPTED_NOT_RUN": 226,
+        "PARTIAL": 34,
+        "REJECTED": 2,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 501
+      }
+    }
+  },
+  "manager_checkpoint_evidence": {
+    "M01": {
+      "path": "docs/runtime-audit/t01c-management/m01/CHECKPOINT.md",
+      "commit": "a50e6b0c8f0e4a33bc179583a179c59261ebb003",
+      "bytes": 42119,
+      "sha256": "431e496459a5e2ef0351ad78b525f5c9ac530fb2667fce3a102458964507ad5d",
+      "top": [
+        "# M01 checkpoint — launch batch 1",
+        "",
+        "- Preparation ref: `audit/t01c/preparation` at `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3`.",
+        "- Pinned baseline `578b9281841d620c112d2af5b7b497e1e48a6f8c` is an ancestor of preparation.",
+        "- Static-only command: `python tool/validate_t01_closure.py`.",
+        "- Static result: `T01_CLOSURE_STATIC_OK`; 383 functions, 4,596 applicability slots, 999 planned rows, 2,429 T01c gaps; execution remains `NOT_RUN`.",
+        "- M01 integration branch: `audit/t01c/m01/integration`, created from preparation and pushed.",
+        "- Worker branches W01–W08: created from preparation and pushed.",
+        "- Active first wave: W01 Sales (117), W02 Purchases (111), W03 Accounts & journals (96), each isolated in its own worktree and assigned to GPT-6 Luna High.",
+        "- Queued: W04–W08 (125, 83, 109, 91, 131 gaps), to be launched automatically as capacity frees.",
+        "- No tests, analyzer, build, application or Actions were run. No application files or central records changed.",
+        "- Isolated worktrees for queued W04–W08 are provisioned at their assignment branches; they remain queued until first-wave capacity is available.",
+        "- Interim worker updates (not acceptance): W01 reported 6 candidate pairs, W02 7 candidate pairs, W03 reported initial cases across ACC-001/003/004/006/007/014/015. Each continues; no worker is accepted and all executions remain `NOT_RUN`.",
+        "- Persistent worker checkpoints: W01 test commit `89cb8f1ab9e9ec216bcbf6f05fdff06192d34065` and delivery metadata commit `775171c`; 17 claims / 100 remaining. W03 test commit `567adb0` and metadata commit `f4df4ab`; 36 claims / 60 remaining. Both are partial, not accepted, and continue on their branches.",
+        "- W02 interim report: 10 claims / 101 remaining; worker asked to push its current partial checkpoint before continuing. None of these counts indicates closure; all execution remains `NOT_RUN`.",
+        "- W02 latest reported checkpoint: branch head `524e76a` contains 13 claims; the worker reports a later unpushed draft at 22 claims / 89 remaining. Do not integrate until a durable, reviewed, manifest-consistent delivery is pushed.",
+        "- W02 checkpoint pushed to branch head `9fa8e35`: 24 claims / 87 remaining (delivery says `NOT_RUN`). Partial and not accepted; worker continues.",
+        "- W03 later checkpoint pushed through `2513b3d`: 50 claims / 46 remaining; includes a file-backed close/reopen persistence scenario. Partial and not accepted; no runtime execution.",
+        "- Engineering review of W01 partial metadata found a blocking structural issue: duplicate `caseId` values across claims and placeholder `testDeclaration` strings that do not match literal test declarations. Returned to W01 for correction; no acceptance or merge.",
+        "- Static metadata check found W02 and W03 partial delivery case IDs unique and referenced declarations present in their test files; semantic review remains pending and partial scopes are not accepted.",
+        "- W02 checkpoint advanced to branch head `a595e0a`: 30 claims / 81 remaining. Another uncommitted batch is being developed; no W02 engineering review has yet been marked accepted.",
+        "- W01 corrected its checkpoint at metadata commit `bb5dc12` (test commit `26f4508`): 40 claims / 77 remaining. Structural recheck now confirms unique case IDs, literal test declarations, and `NOT_RUN`; this only clears the previously raised metadata defect and is not full semantic acceptance.",
+        "- W02 checkpoint is now pushed at `f00d251`: 32 claims / 79 remaining. New widget behavior checks transient purchase cart clearing without changing purchase rows or physical stock. Partial and not accepted.",
+        "- W03 checkpoint advanced to `3a6abc5`: 63 claims / 33 remaining, `NOT_RUN`; it now includes concurrent account/journal/VAT/period cases. Partial and pending manager semantic review.",
+        "- W01 advanced to checkpoint `00a35bc` (test commit `7479f0a`): 45 claims / 72 remaining. Metadata remains structurally valid by the worker report; this is partial and not accepted.",
+        "- Structural partition recheck across W01–W03 confirms each current delivery has unique claim and remaining keys, an exact non-overlapping partition of its assignment, and `execution=NOT_RUN`. No semantic acceptance implied.",
+        "- Semantic review of W03 interim claims found unsupported mappings: ACC-020 concurrency points to a period-close case (ACC-020 is create accounting period); ACC-004 concurrency has no concurrent operation; ACC-003 retry/idempotency has no replay; ACC-001 cross-module has no cross-module workflow. Returned for correction and full claim-to-behavior recheck. These are not accepted claims.",
+        "- Semantic review of W02 interim claims found permission mappings to a generic restricted-user test that only denies create/receive, while claims extend to edit, draft delete, cancel, return create/edit and settlement; also PUR-007 sync points to a return/stock test without a sync assertion. Returned for claim removal or new direct behavioral evidence.",
+        "- Semantic review of W01 interim claims found likely unsupported mappings: SAL-003 permissions linked to clear-cart denial; SAL-015/016/017 calculations linked to quick-grid configuration persistence; SAL-011 permissions linked to sale/return mutation with no cash refund. Returned for direct evidence or removal to remaining.",
+        "- W02 subsequently expanded its direct denied-operation scenario for each permission pair and added sync-event evidence for return creation; manager re-review pending pushed current delivery.",
+        "- W02 re-review confirms new direct restricted-role calls for each claimed function and explicit return sync-event evidence. One evidence mismatch remains: PUR-009 permission claim says cash/payment rows were checked, while the test currently checks only purchase count and stock after denial; returned for matching persisted accounting/payment assertions or narrower evidence wording.",
+        "- W02 cleared the PUR-009 permission evidence mismatch at branch head `53b3d0f`: the denied settlement now snapshots/compares payment voucher, allocation, cash ledger, purchase journal, and payment-account transaction rows. Its 39 claims / 72 remaining checkpoint is still partial.",
+        "- W01 addressed the three returned semantic mappings at checkpoint `9ea349e`: direct held-cart restore denial, quick-tile add/change/remove behavior and direct refund denial. Delivery is 51 claims / 66 remaining; the specifically reviewed claims now match their direct calls/assertions. Full W01 review remains pending.",
+        "- W02 checkpoint advanced to `e1c8ba0`: 42 claims / 69 remaining after duplicate-purchase UI behavior and persisted finance snapshots for denied settlement. Partial; not accepted."
+      ]
+    },
+    "M02": {
+      "path": "docs/runtime-audit/t01c-management/m02/CHECKPOINT.md",
+      "commit": "44a9c1eff827f51a37035f45343b8f130b1caf61",
+      "bytes": 4913,
+      "sha256": "c1add5314b245e272ead4164751b603ae64232a77324e7362faee583e82aad81",
+      "top": [
+        "# M02 checkpoint",
+        "",
+        "- Date: 2026-12-22 UTC",
+        "- Manager branch: `audit/t01c/m02/integration`",
+        "- Preparation base: `audit/t01c/preparation` at `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3`",
+        "- Pinned audit baseline: `578b9281841d620c112d2af5b7b497e1e48a6f8c` (ancestor of preparation HEAD)",
+        "- Static validator at kickoff: `python tool/validate_t01_closure.py` -> `T01_CLOSURE_STATIC_OK`; reports `execution=NOT_RUN`.",
+        "- Test execution: NOT_RUN.",
+        "- Application changes: 0.",
+        "- Worker model: `gpt-6-luna`, high reasoning effort.",
+        "- Effective parallel worker capacity: 3, in addition to the manager.",
+        "",
+        "## Current reviewed/integrated counts",
+        "",
+        "| Worker | Scope | Assigned | Reviewed/integrated | Remaining | State |",
+        "| --- | --- | ---: | ---: | ---: | --- |",
+        "| W09 | Catalog master data | 98 | 98 | 0 | Written and statically reviewed; NOT_RUN |",
+        "| W10 | Prices and barcode | 134 | 121 | 13 | Partial; remaining sync/concurrency/retry/failure and physical-I/O axes documented |",
+        "| W11 | Stock and expiry | 86 | 73 | 13 | Partial; remaining contract/entry-point blockers documented |",
+        "| W12 | Counts, transfers and traceability | 121 | 118 | 3 | Partial; remaining contract blockers documented |",
+        "| W13 | Manufacturing and costing | 102 | 102 | 0 | Written and statically reviewed; NOT_RUN |",
+        "| W14 | Store configuration and currencies | 75 | 65 | 10 | Partial; 10 retry/idempotency pairs remain without a stable replay contract |",
+        "| W15 | Device settings and operational policy | 80 | 63 | 17 | Partial; accounting sync capture reviewed; remaining replay/restart/audio axes documented |",
+        "| W16 | Security and accounts | 107 | 0 | 107 | Dispatched; worker delivery not yet integrated |",
+        "| **Total** |  | **803** | **640** | **163** |  |",
+        "",
+        "All eight worker branches/worktrees were created from the preparation HEAD and pushed to GitHub. W10 has handed off at 121/134. W14 was reviewed and integrated at 65/75; its 10 remaining retry/idempotency pairs have no stable request token or documented replay contract. W15 was reviewed and integrated at 63/80; 17 pairs remain in its delivery JSON. W16 is active; latest pushed worker checkpoint has 50/107 authored claims and 57 remaining pairs, pending manager review/integration. W16 is active; latest pushed worker checkpoint `f27cd22` has 43/107 authored claims and 64 remaining pairs, pending manager review/integration. W11, W12 and W10 remain partial; their `remainingPairs` and source evidence are recorded in their delivery JSON files. No behavior is marked executed.",
+        "",
+        "## Current documented blockers",
+        "",
+        "- W10: 13 assigned pairs remain, including PRD-014 through PRD-017 sync axes (no explicit product price outbox write found), BAR-001/BAR-002 physical or retry behavior, BAR-003/BAR-004 concurrency/failure/retry, PRD-024 concurrency, and other assigned UI/I/O contracts. See `docs/runtime-audit/t01c-deliveries/w10.json`.",
+        "- W11: 13 assigned pairs remain across INV-002/003 sync, INV-006/008/009 retry idempotency, INV-033/034 boundary and permissions, AUX-015 boundary/permissions/reversal/sync, and AUX-063 reversal. No tests were run.",
+        "- W12: AUX-064 sync contract, AUX-072 reversal contract, and INV-031 invalid-index contract remain unsupported by a reachable, specified behavioral contract. Evidence is in `docs/runtime-audit/t01c-deliveries/w12.json`.",
+        "- W14: SET-001/002/003/004/005/006/007/008/020/022 retry/idempotency remain unverified because no stable request token or documented replay contract exists; same-value writes alone cannot establish idempotent sync side effects."
+      ]
+    },
+    "M03": {
+      "path": "docs/runtime-audit/t01c-management/m03/STATUS.md",
+      "commit": "8e696b0c398818739a3b26b109071cd8eda0e28c",
+      "bytes": 26385,
+      "sha256": "defeb5d9e97bf826e62b0327852e1e31d88a98bed1776708e84de683f4eaf024",
+      "top": [
+        "# M03 checkpoint",
+        "",
+        "State: IN_PROGRESS",
+        "Manager branch: `audit/t01c/m03/integration`",
+        "Preparation HEAD: `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3`",
+        "Pinned baseline: `578b9281841d620c112d2af5b7b497e1e48a6f8c`",
+        "Execution: `NOT_RUN`",
+        "Application changes: `0`",
+        "",
+        "## Static verification",
+        "",
+        "- `tool/validate_t01_closure.py`: `T01_CLOSURE_STATIC_OK`; 383 functions, 4,596 applicability rows, 999 planned rows, 2,429 T01c gaps, 67 risks, no duplicate IDs, unsupported coverage, or dangling references.",
+        "- `tool/validate_runtime_audit_registry.py`: failed with `ValueError: missing reverse function case link`. This broader registry validator is not evidence of test execution and was not repaired in this manager scope.",
+        "",
+        "## M03 launch checkpoint",
+        "",
+        "The M03 integration branch and worker branches W17–W24 were created from the verified preparation HEAD. Separate worktrees are under `/workspace/t01c-m03-worktrees/`.",
+        "",
+        "| Worker | Assigned gaps | State |",
+        "| --- | ---: | --- |",
+        "| W17 | 95 | Partial delivery accepted: 29 claims, 66 remaining |",
+        "| W18 | 94 | Partial delivery accepted: 53 claims, 41 remaining |",
+        "| W19 | 90 | Partial delivery accepted: 28 claims, 62 remaining |",
+        "| W20 | 120 | Partial delivery accepted: 53 claims, 67 remaining |",
+        "| W21 | 110 | Partial delivery accepted: 50 claims, 60 remaining |",
+        "| W22 | 85 | Partial delivery accepted: 2 claims, 83 remaining |",
+        "| W23 | 61 | Partial delivery accepted: 2 claims, 59 remaining |",
+        "| W24 | 108 | Partial delivery accepted: 43 claims, 65 remaining |",
+        "",
+        "Available delegation concurrency is three worker agents alongside the manager. The delegation interface does not expose a per-worker model selector, so GPT-6 Luna High availability/selection is unverified. No tests, analyzer, build, app, or GitHub Actions have been run.",
+        "",
+        "## Review and integration log",
+        "",
+        "### Batch 1"
+      ]
+    }
+  },
+  "workers": [
+    {
+      "worker": "W01",
+      "manager": "M01",
+      "scope": "Sales",
+      "branch": "audit/t01c/m01/w01",
+      "head": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "head_activity": {
+        "sha": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "parents": [
+          "c690369769c34143e1657b50b2ba3718a6cb5347"
+        ],
+        "author_date": "2026-12-22T20:21:33+02:00",
+        "committer_date": "2026-12-22T20:21:33+02:00",
+        "subject": "docs(audit): record W01 permission contract cases"
+      },
+      "last_test_path_change": "c690369769c34143e1657b50b2ba3718a6cb5347",
+      "envelope_status": "PARTIAL_REVIEW_PENDING",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w01.json",
+      "manifest_test_prefix": "test/runtime_audit_w01_",
+      "cases_detected": 62,
+      "assigned": 117,
+      "claim_rows": 114,
+      "remaining_rows": 3,
+      "recorded_test_commit": "c690369769c34143e1657b50b2ba3718a6cb5347",
+      "resolved_test_commit": "c690369769c34143e1657b50b2ba3718a6cb5347",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "Tests 0059-0062 encode denied actions for a sales.view-only session. The current UI callbacks appear not to guard quick-grid edit, cart quantity change, cart-line removal, or held-cart deletion; these contracts are NOT_RUN and may expose missing permission checks."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w01.json": false,
+        "test/runtime_audit_w01_sales_behavior_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 50,
+        "PARTIAL": 64,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 3
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 62,
+      "static_accepted_cases": 31
+    },
+    {
+      "worker": "W02",
+      "manager": "M01",
+      "scope": "Purchases",
+      "branch": "audit/t01c/m01/w02",
+      "head": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+      "head_activity": {
+        "sha": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+        "parents": [
+          "072254d45c1191a69efc2c2ba22d220a1b5ebe86"
+        ],
+        "author_date": "2026-12-22T20:10:41+02:00",
+        "committer_date": "2026-12-22T20:10:41+02:00",
+        "subject": "docs: claim W02 retry and permissions tests"
+      },
+      "last_test_path_change": "a46e1b7a53b1619241478cbd023dfc02278e5612",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w02.json",
+      "manifest_test_prefix": "test/runtime_audit_w02_",
+      "cases_detected": 40,
+      "assigned": 111,
+      "claim_rows": 110,
+      "remaining_rows": 1,
+      "recorded_test_commit": "a46e1b7a53b1619241478cbd023dfc02278e5612",
+      "resolved_test_commit": "a46e1b7a53b1619241478cbd023dfc02278e5612",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "PUR-001",
+          "axis": "retry_idempotency",
+          "caseId": "AUD-T01C-W02-122",
+          "description": "The behavioral double-dispatch case expects one new draft from one repeated Save callback. Source path appears to call createPurchase for each callback without a stable submission key or save-in-progress guard. The unexecuted test may expose duplicate drafts; this pair remains unclaimed and no PASS is recorded."
+        },
+        {
+          "functionId": "PUR-018",
+          "axis": "permissions",
+          "caseId": "AUD-T01C-W02-123",
+          "description": "The behavioral role test expects a purchase-view-only user to have clear-cart disabled. The UI callback appears directly wired to clear the transient cart without checking purchases.manage. The unexecuted test may fail; this pair remains unclaimed and no PASS is recorded."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w02.json": false,
+        "test/runtime_audit_w02_purchase_gap_cases_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 44,
+        "PARTIAL": 63,
+        "REJECTED": 3,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 1
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 40,
+      "static_accepted_cases": 24
+    },
+    {
+      "worker": "W03",
+      "manager": "M01",
+      "scope": "Accounts and journals",
+      "branch": "audit/t01c/m01/w03",
+      "head": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+      "head_activity": {
+        "sha": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+        "parents": [
+          "2d8ab477c65e0477ff396a57a8fcd02db76257f1"
+        ],
+        "author_date": "2026-12-22T20:47:22+02:00",
+        "committer_date": "2026-12-22T20:47:22+02:00",
+        "subject": "docs(audit): reference W03 behavior test commit"
+      },
+      "last_test_path_change": "e49eb71e669a9d66d499c7e539858806ca8eceeb",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w03.json",
+      "manifest_test_prefix": "test/runtime_audit_w03_",
+      "cases_detected": 33,
+      "assigned": 96,
+      "claim_rows": 96,
+      "remaining_rows": 0,
+      "recorded_test_commit": "e49eb71",
+      "resolved_test_commit": "e49eb71e669a9d66d499c7e539858806ca8eceeb",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [
+        {
+          "sha": "b13993de4a7425f29ed29b73447682679f8e49ae",
+          "path": "test/runtime_audit_accounting_chart_widget_test.dart",
+          "change": "M",
+          "reason": "outside_manifest_path"
+        },
+        {
+          "sha": "b858da278e0c1d6c00a647f8369457df4b1e3ebf",
+          "path": "test/runtime_audit_accounting_chart_widget_test.dart",
+          "change": "M",
+          "reason": "outside_manifest_path"
+        },
+        {
+          "sha": "1fa98091e02a5af20ad01e72a6328944bccca88a",
+          "path": "test/runtime_audit_accounting_chart_widget_test.dart",
+          "change": "M",
+          "reason": "outside_manifest_path"
+        },
+        {
+          "sha": "c61f8406a5d14c4f315ecbafff9ef28dfe628944",
+          "path": "test/runtime_audit_accounting_chart_widget_test.dart",
+          "change": "M",
+          "reason": "outside_manifest_path"
+        }
+      ],
+      "potential_defects": [
+        {
+          "functionId": "ACC-006",
+          "axis": "retry_idempotency",
+          "description": "Potential duplicate manual journal after rapid repeated UI callback dispatch: the manual-journal dialog submit path has no visible in-flight request identity or guard. The new contract test asserts one confirmation dialog; execution is NOT_RUN, so whether the callback sequence opens parallel dialogs remains unverified."
+        },
+        {
+          "functionId": "ACC-020",
+          "axis": "retry_idempotency",
+          "description": "Potential duplicate accounting period after rapid repeated UI callback dispatch: the period-create dialog path has no visible in-flight request identity or guard. The new contract test asserts one confirmation dialog; execution is NOT_RUN, so whether the callback sequence opens parallel dialogs remains unverified."
+        },
+        {
+          "functionId": "ACC-015/ACC-021/ACC-022",
+          "axis": "sync",
+          "description": "Potential required master-data synchronization gap: locally persisted cost-center and branch rows are absent from both the full_store export collections and the phase8 accounting delta collection map; the new same-company host/client contract test asserts delivery after import. Execution is NOT_RUN."
+        },
+        {
+          "functionId": "ACC-015/ACC-021/ACC-022",
+          "axis": "sync",
+          "description": "Potential company-isolation gap: a client from ST-OTHER01 attempts to import a ST-PHASE5 host snapshot; the new contract test expects rejection, unchanged client identity, and no foreign master-data rows. The public import path has no evident store-match check; execution is NOT_RUN."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w03.json": true,
+        "test/runtime_audit_w03_accounting_behavior_test.dart": true,
+        "test/runtime_audit_w03_accounting_permissions_test.dart": true,
+        "test/runtime_audit_w03_accounting_sync_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 42,
+        "PARTIAL": 50,
+        "REJECTED": 4,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 0
+      },
+      "approved_pairs_at_manager_identical_source": 42,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 33,
+      "static_accepted_cases": 16
+    },
+    {
+      "worker": "W04",
+      "manager": "M01",
+      "scope": "Cash & cheques",
+      "branch": "audit/t01c/m01/w04",
+      "head": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+      "head_activity": {
+        "sha": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+        "parents": [
+          "9085750253edddcd07a519f5e84ed37f39a8f9e1"
+        ],
+        "author_date": "2026-12-22T20:55:30+02:00",
+        "committer_date": "2026-12-22T20:55:30+02:00",
+        "subject": "docs(audit): checkpoint W04 partial delivery map"
+      },
+      "last_test_path_change": "9085750253edddcd07a519f5e84ed37f39a8f9e1",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w04.json",
+      "manifest_test_prefix": "test/runtime_audit_w04_",
+      "cases_detected": 41,
+      "assigned": 125,
+      "claim_rows": 97,
+      "remaining_rows": 28,
+      "recorded_test_commit": "9085750253edddcd07a519f5e84ed37f39a8f9e1",
+      "resolved_test_commit": "9085750253edddcd07a519f5e84ed37f39a8f9e1",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
+        "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
+        "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
+        "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN.",
+        "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows.",
+        "CashReversalService reverses the journal with adjustCashLocationBalance=false, and CashLedgerService refreshes session expected cash without visibly applying the inverse to cash_locations.current_balance. The explicit balance-restore assertion is NOT_RUN.",
+        "Cash location creation generates a fresh ID and inserts the supplied code without a visible uniqueness/idempotency guard; the same-code concurrent test is NOT_RUN and may reveal duplicate locations."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w04.json": false,
+        "test/runtime_audit_w04_cash_cheque_behavior_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 63,
+        "PARTIAL": 34,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 28
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 41,
+      "static_accepted_cases": 30
+    },
+    {
+      "worker": "W05",
+      "manager": "M01",
+      "scope": "Expenses transactions",
+      "branch": "audit/t01c/m01/w05",
+      "head": "b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec",
+      "head_activity": {
+        "sha": "b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec",
+        "parents": [
+          "55dbe0bb331c358b001108b100839934da26b75b"
+        ],
+        "author_date": "2026-12-22T20:47:18+02:00",
+        "committer_date": "2026-12-22T20:47:18+02:00",
+        "subject": "docs(audit): detail W05 open output pairs"
+      },
+      "last_test_path_change": "205a5578f27eeb96922567d3c9d9e6a2f4044ecd",
+      "envelope_status": "PARTIAL_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w05.json",
+      "manifest_test_prefix": "test/runtime_audit_w05_",
+      "cases_detected": 84,
+      "assigned": 83,
+      "claim_rows": 78,
+      "remaining_rows": 5,
+      "recorded_test_commit": "205a557",
+      "resolved_test_commit": "205a5578f27eeb96922567d3c9d9e6a2f4044ecd",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w05.json": false,
+        "test/runtime_audit_w05_expense_lifecycle_test.dart": false,
+        "test/runtime_audit_w05_expense_print_permission_test.dart": false,
+        "test/runtime_audit_w05_expense_print_test.dart": false,
+        "test/runtime_audit_w05_expense_refund_test.dart": false,
+        "test/runtime_audit_w05_expense_restart_test.dart": false,
+        "test/runtime_audit_w05_expense_settlement_permission_test.dart": false,
+        "test/runtime_audit_w05_expense_transactions_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 55,
+        "PARTIAL": 23,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 5
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 84,
+      "static_accepted_cases": 55
+    },
+    {
+      "worker": "W06",
+      "manager": "M01",
+      "scope": "Expense catalog & customer",
+      "branch": "audit/t01c/m01/w06",
+      "head": "29d949593b0ab015f7c9b707dc34daf0198a8fd8",
+      "head_activity": {
+        "sha": "29d949593b0ab015f7c9b707dc34daf0198a8fd8",
+        "parents": [
+          "622cf8c407302315ec322d6b664667ff052dc7f5"
+        ],
+        "author_date": "2026-12-22T20:58:15+02:00",
+        "committer_date": "2026-12-22T20:58:15+02:00",
+        "subject": "docs(audit): checkpoint W06 receipt reversal and ledger"
+      },
+      "last_test_path_change": "622cf8c407302315ec322d6b664667ff052dc7f5",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w06.json",
+      "manifest_test_prefix": "test/runtime_audit_w06_",
+      "cases_detected": 20,
+      "assigned": 109,
+      "claim_rows": 20,
+      "remaining_rows": 89,
+      "recorded_test_commit": "622cf8c407302315ec322d6b664667ff052dc7f5",
+      "resolved_test_commit": "622cf8c407302315ec322d6b664667ff052dc7f5",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "CUS-001",
+          "area": "failure_atomicity",
+          "details": "Source flow mutates the in-memory customer list and sync queue before asynchronous persistence; injected failure may leave cache state changed. The contract test is unexecuted."
+        },
+        {
+          "functionId": "CUS-002",
+          "area": "failure_atomicity",
+          "details": "addOrUpdateCustomer updates the in-memory list before its asynchronous SQL save; an injected failure may leave cached fields changed even when SQLite rolls back. The contract test is unexecuted."
+        },
+        {
+          "functionId": "CUS-003",
+          "area": "concurrency",
+          "details": "two concurrent deleteCustomer calls may append more than one delete event or leave cache/event state inconsistent. The contract test is unexecuted."
+        },
+        {
+          "functionId": "CUS-003",
+          "area": "failure_atomicity",
+          "details": "deleteCustomer updates the cache and records a sync change before the awaited persistence call; the trigger-injected unexecuted contract also asserts the in-memory record remains live after failure."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w06.json": false,
+        "test/runtime_audit_w06_customer_expense_behavior_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 20,
+        "PARTIAL": 0,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 89
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 20,
+      "static_accepted_cases": 20
+    },
+    {
+      "worker": "W07",
+      "manager": "M01",
+      "scope": "Assets, reporting and persisted totals",
+      "branch": "audit/t01c/m01/w07",
+      "head": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+      "head_activity": {
+        "sha": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+        "parents": [
+          "4a1f1ba4ca14cadf818b075459d116fb69d87430"
+        ],
+        "author_date": "2026-12-22T21:01:09+02:00",
+        "committer_date": "2026-12-22T21:01:09+02:00",
+        "subject": "docs(audit): mark W07 batch ready for review"
+      },
+      "last_test_path_change": "dea95567f9e702eb6534159247b7cc47449f77a1",
+      "envelope_status": "READY_FOR_MANAGER_REVIEW",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w07.json",
+      "manifest_test_prefix": "test/runtime_audit_w07_",
+      "cases_detected": 79,
+      "assigned": 91,
+      "claim_rows": 78,
+      "remaining_rows": 13,
+      "recorded_test_commit": "dea95567f9e702eb6534159247b7cc47449f77a1",
+      "resolved_test_commit": "dea95567f9e702eb6534159247b7cc47449f77a1",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [],
+      "remaining_notes": [
+        {
+          "pairs": [
+            "ACC-017.reversal",
+            "ACC-018.reversal",
+            "ACC-019.reversal"
+          ],
+          "reason": "Fixed-asset and depreciation reversal semantics are not specified by an owned workflow contract; no reversal API behavior is assumed."
+        },
+        {
+          "pairs": [
+            "ACC-017.sync",
+            "ACC-018.sync",
+            "ACC-019.sync"
+          ],
+          "reason": "The source audit marks fixed-asset/depreciation sync mapping unresolved; no sync claim is made without an approved mapping."
+        },
+        {
+          "pairs": [
+            "RPT-018.invalid_boundary",
+            "RPT-018.physical_reads_writes",
+            "RPT-019.invalid_boundary",
+            "RPT-019.calculation",
+            "RPT-019.physical_reads_writes"
+          ],
+          "reason": "These obligations validate print/PDF output values and boundaries; the worker has no behavioral PDF decoding/capture oracle, so source assertions are not counted."
+        },
+        {
+          "pairs": [
+            "RPT-020.failure_atomicity",
+            "AUX-079.failure_atomicity"
+          ],
+          "reason": "Dashboard cache/report generation has no owned deterministic failure-injection boundary for proving cache-write atomicity; no failure claim is made."
+        }
+      ],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w07.json": false,
+        "test/runtime_audit_w07_assets_reports_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 51,
+        "PARTIAL": 7,
+        "REJECTED": 0,
+        "DUPLICATE": 20,
+        "BLOCKED": 0,
+        "MISSING": 13
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 59,
+      "static_accepted_cases": 51
+    },
+    {
+      "worker": "W08",
+      "manager": "M01",
+      "scope": "Quotations, delivery, suppliers and document lifecycle",
+      "branch": "audit/t01c/m01/w08",
+      "head": "c49584ff7a16f16921f65c5385b2029b604be21b",
+      "head_activity": {
+        "sha": "c49584ff7a16f16921f65c5385b2029b604be21b",
+        "parents": [
+          "1db157d25a0f1b4e897831468e8e137958b73101"
+        ],
+        "author_date": "2026-12-22T21:00:02+02:00",
+        "committer_date": "2026-12-22T21:00:02+02:00",
+        "subject": "docs(audit): checkpoint W08 delivery note lifecycle"
+      },
+      "last_test_path_change": "1db157d25a0f1b4e897831468e8e137958b73101",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w08.json",
+      "manifest_test_prefix": "test/runtime_audit_w08_",
+      "cases_detected": 48,
+      "assigned": 131,
+      "claim_rows": 48,
+      "remaining_rows": 83,
+      "recorded_test_commit": "1db157d25a0f1b4e897831468e8e137958b73101",
+      "resolved_test_commit": "1db157d25a0f1b4e897831468e8e137958b73101",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "SUP-001",
+          "area": "failure_atomicity",
+          "details": "The AppStore mutates its in-memory supplier collection and records sync change before awaiting durable save. The unexecuted trigger contract checks no partial cache/event state."
+        },
+        {
+          "functionId": "SUP-002",
+          "area": "failure_atomicity",
+          "details": "Supplier edit replaces the cached entity and sync queue before its awaited save. The unexecuted trigger test asserts original durable and in-memory fields remain."
+        },
+        {
+          "functionId": "SUP-003",
+          "area": "failure_atomicity",
+          "details": "Supplier delete mutates cache and records a sync event before persistence; the trigger-injected test asserts failed deletion leaves the previous live record and no event."
+        },
+        {
+          "functionId": "QUO-001",
+          "area": "failure_atomicity",
+          "details": "Quotation collection and sync change are created in memory before awaited persistence; the unexecuted SQL-trigger contract checks for missing rollback of cache state."
+        },
+        {
+          "functionId": "DLV-001",
+          "area": "concurrency",
+          "details": "Delivery note creation checks an in-memory lookup before persistence without a declared SQL uniqueness constraint in the flow; parallel calls may create duplicate notes."
+        },
+        {
+          "functionId": "DLV-001",
+          "area": "failure_atomicity",
+          "details": "Delivery note cache and sync change are updated before awaited persistence; the unexecuted trigger contract checks for partial state after failure."
+        },
+        {
+          "functionId": "QUO-003",
+          "area": "retry_idempotency",
+          "details": "deleteSaleQuotation appends a deletion event on every invocation; the unexecuted replay contract expects a single logical event."
+        },
+        {
+          "functionId": "QUO-003",
+          "area": "failure_atomicity",
+          "details": "Quotation cache is marked deleted and a sync change is recorded before awaited persistence; the trigger test verifies whether failure leaves partial cache/outbox state."
+        },
+        {
+          "functionId": "DLV-002",
+          "area": "failure_atomicity",
+          "details": "markDeliveryNoteDelivered updates cache and records sync state before the awaited save; injected update failure may leave partial state."
+        },
+        {
+          "functionId": "DLV-002",
+          "area": "concurrency",
+          "details": "Two concurrent mark-delivered calls can read Draft before either save and may append duplicate deliver events."
+        },
+        {
+          "functionId": "DLV-003",
+          "area": "failure_atomicity",
+          "details": "deleteDeliveryNote updates cache and sync state before awaited persistence; injected update failure may leave partial state."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w08.json": false,
+        "test/runtime_audit_w08_quotation_delivery_behavior_test.dart": false,
+        "test/runtime_audit_w08_supplier_behavior_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 48,
+        "PARTIAL": 0,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 83
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 48,
+      "static_accepted_cases": 48
+    },
+    {
+      "worker": "W09",
+      "manager": "M02",
+      "scope": "Catalog master data",
+      "branch": "audit/t01c/m02/w09",
+      "head": "8e21290910afb55ca714df9725fd673c88be64dc",
+      "head_activity": {
+        "sha": "8e21290910afb55ca714df9725fd673c88be64dc",
+        "parents": [
+          "71467dfce6ebd03eab764eabf59082567e910e28"
+        ],
+        "author_date": "2026-12-22T19:32:22+02:00",
+        "committer_date": "2026-12-22T19:32:22+02:00",
+        "subject": "docs: align W09 injected failure delivery path"
+      },
+      "last_test_path_change": "71467dfce6ebd03eab764eabf59082567e910e28",
+      "envelope_status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w09.json",
+      "manifest_test_prefix": "test/runtime_audit_w09_",
+      "cases_detected": 39,
+      "assigned": 98,
+      "claim_rows": 98,
+      "remaining_rows": 0,
+      "recorded_test_commit": "71467dfce6ebd03eab764eabf59082567e910e28",
+      "resolved_test_commit": "71467dfce6ebd03eab764eabf59082567e910e28",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "PRD-009 brand replace/delete remains outside the traced category/unit handler scope; the category/unit operation is covered, but no brand mutation route was found.",
+        "SQLite trigger-based failure atomicity cases are written but unexecuted; rollback/cache consistency cannot be recorded as PASS under the no-test-execution constraint."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w09.json": true,
+        "test/runtime_audit_w09_catalog_test.dart": true,
+        "test/runtime_audit_w09_persistence_failure_test.dart": true,
+        "test/runtime_audit_w09_sale_units_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 96,
+        "PARTIAL": 2,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 0
+      },
+      "approved_pairs_at_manager_identical_source": 96,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 39,
+      "static_accepted_cases": 38
+    },
+    {
+      "worker": "W10",
+      "manager": "M02",
+      "scope": "Prices and barcode",
+      "branch": "audit/t01c/m02/w10",
+      "head": "620119fe8537f593e0114be9d721182b243aec1d",
+      "head_activity": {
+        "sha": "620119fe8537f593e0114be9d721182b243aec1d",
+        "parents": [
+          "7fcc570a38801b0b55e4a01d08e0df8afbb4b333"
+        ],
+        "author_date": "2026-12-22T20:29:04+02:00",
+        "committer_date": "2026-12-22T20:29:04+02:00",
+        "subject": "docs: note W10 unverified price sync gaps"
+      },
+      "last_test_path_change": "a3dd417fe2b1004cd212829ed7d3e9504851edfe",
+      "envelope_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w10.json",
+      "manifest_test_prefix": "test/runtime_audit_w10_",
+      "cases_detected": 46,
+      "assigned": 134,
+      "claim_rows": 121,
+      "remaining_rows": 13,
+      "recorded_test_commit": "a3dd417fe2b1004cd212829ed7d3e9504851edfe",
+      "resolved_test_commit": "a3dd417fe2b1004cd212829ed7d3e9504851edfe",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-016",
+          "description": "setProductPriceOverride appears to persist negative/non-finite amounts without an explicit range check; authored boundary/atomicity tests expect rejection and were not run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-022",
+          "description": "purchasePriceHistoryForProduct appears to return supplier costs without an explicit view-permission guard; authored permission test expects denial and was not run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-018",
+          "description": "Product price history reads and the ProductsPage history action appear to lack an explicit products-view permission check; authored no-permission test expects the action to be unavailable and was not run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-019",
+          "description": "productCostSnapshotForProduct appears to resolve inventory quantity/cost without an explicit products-view permission guard; authored no-permission test expects denial and was not run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "BAR-002",
+          "description": "BarcodeLabelsPage print action appears gated only by selection count, without an explicit product-view permission check; authored no-permission test expects the action disabled and was not run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-014",
+          "description": "Price-list/wholesale writes appear to persist local rows without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-015",
+          "description": "Bulk price adjustment appears to persist changed prices/history without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-016",
+          "description": "Currency override create/update appears to persist locally without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "PRD-017",
+          "description": "Currency override removal appears to deactivate locally without recording an explicit sync change; sync axis remains uncovered. Source review only; no test was run."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w10.json": true,
+        "test/runtime_audit_w10_barcode_test.dart": true,
+        "test/runtime_audit_w10_pricing_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 97,
+        "PARTIAL": 24,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 13
+      },
+      "approved_pairs_at_manager_identical_source": 97,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 46,
+      "static_accepted_cases": 36
+    },
+    {
+      "worker": "W11",
+      "manager": "M02",
+      "scope": "Stock & expiry",
+      "branch": "audit/t01c/m02/w11",
+      "head": "637081c527aded0938d048648c3e806bc5574b68",
+      "head_activity": {
+        "sha": "637081c527aded0938d048648c3e806bc5574b68",
+        "parents": [
+          "263c2133ec326e180b49fca72d27cc3362944f3a"
+        ],
+        "author_date": "2026-12-22T20:27:21+02:00",
+        "committer_date": "2026-12-22T20:27:21+02:00",
+        "subject": "docs: checkpoint W11 phase-four cutover cases"
+      },
+      "last_test_path_change": "263c2133ec326e180b49fca72d27cc3362944f3a",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w11.json",
+      "manifest_test_prefix": "test/runtime_audit_w11_",
+      "cases_detected": 20,
+      "assigned": 86,
+      "claim_rows": 73,
+      "remaining_rows": 13,
+      "recorded_test_commit": "263c2133ec326e180b49fca72d27cc3362944f3a",
+      "resolved_test_commit": "263c2133ec326e180b49fca72d27cc3362944f3a",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "INV-006",
+          "description": "recordWasteLoss internally generates timestamp-based operation IDs and does not accept caller-stable operation references; retrying an uncertain request may create a second waste operation. Potential defect derived from source only, runtime NOT_RUN."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w11.json": true,
+        "test/runtime_audit_w11_stock_expiry_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 59,
+        "PARTIAL": 14,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 1,
+        "MISSING": 12
+      },
+      "approved_pairs_at_manager_identical_source": 59,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 20,
+      "static_accepted_cases": 18
+    },
+    {
+      "worker": "W12",
+      "manager": "M02",
+      "scope": "Counts, transfers and traceability",
+      "branch": "audit/t01c/m02/w12",
+      "head": "8de78e446ff09645f46a15f537b5fea427a3b802",
+      "head_activity": {
+        "sha": "8de78e446ff09645f46a15f537b5fea427a3b802",
+        "parents": [
+          "b19caedb4814cbf51814051f34393c07d2eb3d77"
+        ],
+        "author_date": "2026-12-22T20:15:51+02:00",
+        "committer_date": "2026-12-22T20:15:51+02:00",
+        "subject": "docs: explain remaining W12 contract blockers"
+      },
+      "last_test_path_change": "39ae863fc0ec613fb0e46a846a5839b1775138f9",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w12.json",
+      "manifest_test_prefix": "test/runtime_audit_w12_",
+      "cases_detected": 31,
+      "assigned": 121,
+      "claim_rows": 118,
+      "remaining_rows": 3,
+      "recorded_test_commit": "39ae863",
+      "resolved_test_commit": "39ae863fc0ec613fb0e46a846a5839b1775138f9",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "AUX-064",
+          "axis": "sync",
+          "status": "REMAINING_CONTRACT_UNSPECIFIED",
+          "blocker": "Startup invokes the migration and reconciliation, but the migration posting path exposes no sync event or queue call. The indexed obligation requires a sync boundary, yet it does not specify the expected remote payload/event or whether accounting audit rows are the sync source. A behavioral assertion would otherwise invent the contract.",
+          "evidence": [
+            "lib/data/app_store_startup_migrations.dart:111-120",
+            "lib/core/services/accounting_service_inventory_setup.dart:196-207",
+            "lib/core/services/accounting_service_inventory_setup.dart:333-361",
+            "lib/core/services/accounting_service_voucher_posting.dart:447-459",
+            "lib/core/services/accounting_service_accounting_helpers.dart:149-183"
+          ]
+        },
+        {
+          "functionId": "AUX-072",
+          "axis": "reversal",
+          "status": "REMAINING_NO_REVERSAL_ENTRY_POINT",
+          "blocker": "The backfill is a one-time startup conversion. Its repository exposes no reverse or compensation operation, and the adjustment table stores the applied delta without a reversal link/status. No owner-specified expected inverse operation or restoration policy exists in the reachable contract.",
+          "evidence": [
+            "lib/core/repositories/inventory_reconciliation_repository.dart:172-197",
+            "lib/core/repositories/inventory_reconciliation_repository.dart:285-333",
+            "lib/core/storage/sqlite/ventio_drift_database_methods_03.dart:328-342",
+            "lib/core/services/local_database_service_impl_01.dart:205-214"
+          ]
+        },
+        {
+          "functionId": "INV-031",
+          "axis": "invalid_boundary",
+          "status": "REMAINING_NO_REACHABLE_INVALID_INPUT",
+          "blocker": "Removal is private UI state mutation invoked only for a currently rendered cart row. The user-facing flow cannot supply an index; no public API or documented behavior specifies how a stale/out-of-range index should be rejected or handled. Existing behavioral coverage verifies valid removal and restart reset only.",
+          "evidence": [
+            "lib/features/inventory/warehouse_transfer_page.dart:144-148",
+            "lib/features/inventory/warehouse_transfer_page.dart:561-624"
+          ]
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w12.json": true,
+        "test/runtime_audit_w12_accounting_migration_test.dart": true,
+        "test/runtime_audit_w12_counts_transfers_test.dart": true,
+        "test/runtime_audit_w12_expiry_export_test.dart": true,
+        "test/runtime_audit_w12_migrations_test.dart": true,
+        "test/runtime_audit_w12_printing_test.dart": false,
+        "test/runtime_audit_w12_traceability_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 78,
+        "PARTIAL": 39,
+        "REJECTED": 1,
+        "DUPLICATE": 0,
+        "BLOCKED": 3,
+        "MISSING": 0
+      },
+      "approved_pairs_at_manager_identical_source": 74,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 31,
+      "static_accepted_cases": 26
+    },
+    {
+      "worker": "W13",
+      "manager": "M02",
+      "scope": "Manufacturing & costing",
+      "branch": "audit/t01c/m02/w13",
+      "head": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+      "head_activity": {
+        "sha": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+        "parents": [
+          "c4c5669e824766fd761907e32075eb4ad8658a0f"
+        ],
+        "author_date": "2026-12-22T20:19:01+02:00",
+        "committer_date": "2026-12-22T20:19:01+02:00",
+        "subject": "docs: checkpoint complete W13 claim partition"
+      },
+      "last_test_path_change": "c4c5669e824766fd761907e32075eb4ad8658a0f",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w13.json",
+      "manifest_test_prefix": "test/runtime_audit_w13_",
+      "cases_detected": 27,
+      "assigned": 102,
+      "claim_rows": 102,
+      "remaining_rows": 0,
+      "recorded_test_commit": "c4c5669e824766fd761907e32075eb4ad8658a0f",
+      "resolved_test_commit": "c4c5669e824766fd761907e32075eb4ad8658a0f",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "status": "UNVERIFIED",
+          "functionId": "MFG-006",
+          "description": "A temporary SQLite abort during updateManufacturingOrder may leave the cached order changed because the method mutates its in-memory order before the durable transaction; authored atomicity test is unexecuted."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w13.json": true,
+        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart": true,
+        "test/runtime_audit_w13_manufacturing_component_ui_test.dart": true,
+        "test/runtime_audit_w13_manufacturing_print_test.dart": true,
+        "test/runtime_audit_w13_manufacturing_test.dart": true,
+        "test/runtime_audit_w13_retry_idempotency_test.dart": true,
+        "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 72,
+        "PARTIAL": 28,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 2,
+        "MISSING": 0
+      },
+      "approved_pairs_at_manager_identical_source": 72,
+      "unmatched_deliveries": 8,
+      "unique_test_cases": 27,
+      "static_accepted_cases": 21
+    },
+    {
+      "worker": "W14",
+      "manager": "M02",
+      "scope": "Store configuration & currencies",
+      "branch": "audit/t01c/m02/w14",
+      "head": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+      "head_activity": {
+        "sha": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+        "parents": [
+          "9c26f859780275a007fa57e5c0c4a7416ab51d70"
+        ],
+        "author_date": "2026-12-22T20:44:39+02:00",
+        "committer_date": "2026-12-22T20:44:39+02:00",
+        "subject": "Update W14 restart and replay review status"
+      },
+      "last_test_path_change": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
+      "envelope_status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w14.json",
+      "manifest_test_prefix": "test/runtime_audit_w14_",
+      "cases_detected": 25,
+      "assigned": 75,
+      "claim_rows": 65,
+      "remaining_rows": 10,
+      "recorded_test_commit": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
+      "resolved_test_commit": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "Identical store-profile updates appear to append a fresh store_profile sync change each time; replay tests are retained as unclaimed probes because no stable replay contract exists. They are unexecuted.",
+        "updateStoreProfile mutates in-memory profile and appends sync state before awaiting SQLite persistence. The injected SQLite trigger test expects rollback and may fail, revealing a failure-atomicity defect. This is unexecuted."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w14.json": true,
+        "test/runtime_audit_w14_store_currency_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 0,
+        "PARTIAL": 0,
+        "REJECTED": 65,
+        "DUPLICATE": 0,
+        "BLOCKED": 10,
+        "MISSING": 0
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 25,
+      "static_accepted_cases": 0
+    },
+    {
+      "worker": "W15",
+      "manager": "M02",
+      "scope": "Device settings & operational policy",
+      "branch": "audit/t01c/m02/w15",
+      "head": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+      "head_activity": {
+        "sha": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+        "parents": [
+          "9e438bba7f9beefa20a96f4a6f50a0463a9fe2a0"
+        ],
+        "author_date": "2026-12-22T21:01:39+02:00",
+        "committer_date": "2026-12-22T21:01:39+02:00",
+        "subject": "docs(audit): checkpoint W15 accounting sync delta tests"
+      },
+      "last_test_path_change": "9e438bba7f9beefa20a96f4a6f50a0463a9fe2a0",
+      "envelope_status": "WRITTEN_NOT_RUN_REVIEW_REQUIRED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w15.json",
+      "manifest_test_prefix": "test/runtime_audit_w15_",
+      "cases_detected": 19,
+      "assigned": 80,
+      "claim_rows": 63,
+      "remaining_rows": 17,
+      "recorded_test_commit": "9e438bb",
+      "resolved_test_commit": "9e438bba7f9beefa20a96f4a6f50a0463a9fe2a0",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "functionId": "SET-009",
+          "evidence": "Concurrent rename writes are now behaviorally asserted; cross_module remains open because a device-name change has no separate external device-registration/transport harness in this package."
+        },
+        {
+          "functionId": "SET-012/SET-014/SET-015",
+          "evidence": "Profile update assigns in-memory state and records a sync mutation before awaiting the durable store write. Write-stage failure injection for store_profile_v5 is feasible but not yet covered; same-value updates append duplicate store_profile sync changes and there is no request-key replay contract."
+        },
+        {
+          "functionId": "SET-010/SET-011/SET-013/SET-018/SET-019",
+          "evidence": "Settings and shortcut preference tests currently read through new model/runtime loads over the same process storage; a fresh process/database startup boundary is not exposed by the SQLite-in-memory test fixture, so restart axes remain unclaimed."
+        },
+        {
+          "functionId": "SET-018",
+          "evidence": "BarcodeFeedbackService.saveSettings writes sound, vibration and volume as three sequential LocalDatabaseService.setString calls without a transaction. A failure at the second/third key can leave a mixed preference state; no atomic batch write API is exposed."
+        },
+        {
+          "functionId": "SET-021",
+          "evidence": "The forced feedback UI path is behaviorally covered with sound disabled. Concurrency of actual audio playback and cross-module output semantics lack a deterministic injected audio/haptic result seam."
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w15.json": true,
+        "test/runtime_audit_w15_device_policy_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 51,
+        "PARTIAL": 12,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 17
+      },
+      "approved_pairs_at_manager_identical_source": 51,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 19,
+      "static_accepted_cases": 17
+    },
+    {
+      "worker": "W16",
+      "manager": "M02",
+      "scope": "Security & account",
+      "branch": "audit/t01c/m02/w16",
+      "head": "31ba4d3f2523ae3062970b9360e2209c54160859",
+      "head_activity": {
+        "sha": "31ba4d3f2523ae3062970b9360e2209c54160859",
+        "parents": [
+          "a31a166b1d717fbb5ab757a9292138a2e9182464"
+        ],
+        "author_date": "2026-12-22T21:00:56+02:00",
+        "committer_date": "2026-12-22T21:00:56+02:00",
+        "subject": "test: exercise W16 remote owner password flow"
+      },
+      "last_test_path_change": "31ba4d3f2523ae3062970b9360e2209c54160859",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w16.json",
+      "manifest_test_prefix": "test/runtime_audit_w16_",
+      "cases_detected": 30,
+      "assigned": 107,
+      "claim_rows": 50,
+      "remaining_rows": 57,
+      "recorded_test_commit": "59b20ad8f44c76d528e53890a33fe1526817888a",
+      "resolved_test_commit": "59b20ad8f44c76d528e53890a33fe1526817888a",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": false,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-001",
+          "remainingAxes": [
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "restart"
+          ],
+          "description": "Only repeated setup rejection is testable with the prebuilt admin fixture. A clean first-admin path, first-run write interruption and setup restart need a deterministic pristine session/store fixture.",
+          "sourceEvidence": "lib/core/services/store_bootstrap_service.dart:16-95"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-003",
+          "remainingAxes": [
+            "concurrency",
+            "failure_atomicity"
+          ],
+          "description": "Local logout is covered; retry/concurrency, local persistence failure, control-plane logout, restart and sync outcomes are unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:219-270"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-004",
+          "remainingAxes": [
+            "retry_idempotency"
+          ],
+          "description": "The concurrent duplicate-name and SQLite-abort regression cases are authored but NOT_RUN, so outcomes are unverified. Replayed upsert outbox event cardinality and restart are not asserted.",
+          "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:62-191"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-005",
+          "remainingAxes": [
+            "retry_idempotency"
+          ],
+          "description": "Owner remote profile/password synchronization and restart remain unverified. The local concurrency and injected-failure regression tests are authored but NOT_RUN.",
+          "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:117-183"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-006",
+          "remainingAxes": [
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity"
+          ],
+          "description": "Deletion invalid-ID/system-user boundaries, concurrent delete, injected failure rollback, restart and outbox behavior are unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:193-235"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-007",
+          "remainingAxes": [
+            "retry_idempotency"
+          ],
+          "description": "Role create/edit and pending payload are covered. Concurrency and SQLite create-failure regressions are authored but NOT_RUN; exact retry event cardinality and restart remain unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-008",
+          "remainingAxes": [
+            "retry_idempotency"
+          ],
+          "description": "Role edit and pending payload are covered. Concurrency and SQLite edit-failure regressions are authored but NOT_RUN; exact replay event cardinality and restart remain unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:392-449"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-009",
+          "remainingAxes": [
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "sync"
+          ],
+          "description": "Protected delete and user-role linkage are covered; invalid ID, concurrent delete, write failure, restart, retry and sync are unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:451-498"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-010",
+          "remainingAxes": [
+            "permissions",
+            "cross_module",
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "restart"
+          ],
+          "description": "Direct local support-reset behavior is covered, but remote reset-token authentication/permissions, cross-plane failure atomicity, retry, concurrency and restart are not driven through the UI/API boundary.",
+          "sourceEvidence": "lib/data/app_store_identity_users_authentication.dart:332-350; lib/features/security/login_gate_page_methods_02.dart:95-145"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-011",
+          "remainingAxes": [
+            "permissions",
+            "retry_idempotency",
+            "concurrency"
+          ],
+          "description": "Only malformed recovery input is covered. Valid identity recovery, authorized online flow, retries and competing recovery requests require control-plane fixtures.",
+          "sourceEvidence": "lib/core/services/store_bootstrap_service.dart:136-271"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-012",
+          "remainingAxes": [
+            "cross_module",
+            "retry_idempotency",
+            "concurrency",
+            "restart"
+          ],
+          "description": "Sensitive authorization and local password replacement are covered; remote update, remote/local partial failure, retry, concurrency and restart remain unverified.",
+          "sourceEvidence": "lib/data/app_store_identity_users_credentials_persistence.dart:4-60"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-013",
+          "remainingAxes": [
+            "invalid_boundary",
+            "permissions",
+            "physical_reads_writes",
+            "cross_module",
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "restart"
+          ],
+          "description": "Online registration UI behavior is not exercised; it needs pristine setup state and controllable registration/cache/recovery HTTP sequence.",
+          "sourceEvidence": "lib/features/security/login_gate_page_methods_02.dart:154-234"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "SEC-014",
+          "remainingAxes": [
+            "normal",
+            "permissions",
+            "physical_reads_writes",
+            "cross_module",
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "restart",
+            "sync"
+          ],
+          "description": "Suspended device resume UI is not exercised; sync-engine host/client transport and durable suspension state need controllable fixtures.",
+          "sourceEvidence": "lib/features/security/login_gate_page_methods_01.dart:430-544"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "AUX-008",
+          "remainingAxes": [
+            "permissions",
+            "physical_reads_writes",
+            "cross_module"
+          ],
+          "description": "Account overview and empty-value fallback are covered; durable source hydration and permission-specific account controls are not tested.",
+          "sourceEvidence": "lib/features/account/store_account_dashboard_page.dart:1-310"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "AUX-061",
+          "remainingAxes": [
+            "retry_idempotency",
+            "concurrency",
+            "failure_atomicity",
+            "sync"
+          ],
+          "description": "Incomplete and completed Direct startup session paths are covered. Concurrent startup, injected persistence failure, sync event behavior and retry remain unverified.",
+          "sourceEvidence": "lib/data/app_store_startup_migrations.dart:48-70"
+        },
+        {
+          "status": "UNVERIFIED",
+          "functionId": "AUX-080",
+          "remainingAxes": [
+            "failure_atomicity",
+            "reversal",
+            "restart"
+          ],
+          "description": "Concurrent migration is covered by a written test but NOT_RUN. Interruption during secure writes, injected secure-storage failure, reversal and process restart are unverified.",
+          "sourceEvidence": "lib/core/services/account_auth_service.dart:246-273"
+        }
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w16.json": false,
+        "test/runtime_audit_w16_security_accounts_test.dart": false
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 47,
+        "PARTIAL": 3,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 57
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 30,
+      "static_accepted_cases": 25
+    },
+    {
+      "worker": "W17",
+      "manager": "M03",
+      "scope": "Backup operations and scheduling",
+      "branch": "audit/t01c/m03/w17",
+      "head": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+      "head_activity": {
+        "sha": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+        "parents": [
+          "f81d35fcb83861cfdc66326b2c3c3fbf7e7e1806"
+        ],
+        "author_date": "2026-12-22T19:40:35+02:00",
+        "committer_date": "2026-12-22T19:40:35+02:00",
+        "subject": "Record W17 local backup persistence claim"
+      },
+      "last_test_path_change": "f81d35fcb83861cfdc66326b2c3c3fbf7e7e1806",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w17.json",
+      "manifest_test_prefix": "test/runtime_audit_w17_",
+      "cases_detected": 19,
+      "assigned": 95,
+      "claim_rows": 29,
+      "remaining_rows": 66,
+      "recorded_test_commit": "f81d35fcb83861cfdc66326b2c3c3fbf7e7e1806",
+      "resolved_test_commit": "f81d35fcb83861cfdc66326b2c3c3fbf7e7e1806",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "No real OAuth/Google Drive request was made and no outside service outcome is inferred. Tests were not run.",
+        "Drive credential import malformed-payload behavior and folder-link clipboard output are covered through local UI/channel fakes; OAuth/provider completion and real Drive side effects remain untested. Automatic Drive due timing, upload/download retry/concurrency/restart also remain open. Execution was not run.",
+        "Additional local configuration assertions confirm persisted backup settings; remaining scheduler restart and external provider outcomes are still untested."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w17.json": true,
+        "test/runtime_audit_w17_backup_behavior_test.dart": true,
+        "test/runtime_audit_w17_drive_configuration_test.dart": true,
+        "test/runtime_audit_w17_drive_ui_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 26,
+        "PARTIAL": 3,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 66
+      },
+      "approved_pairs_at_manager_identical_source": 26,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 19,
+      "static_accepted_cases": 18
+    },
+    {
+      "worker": "W18",
+      "manager": "M03",
+      "scope": "Database tools and initialization",
+      "branch": "audit/t01c/m03/w18",
+      "head": "1ee3d9a9460be2c933b6fd98bd108120a379124b",
+      "head_activity": {
+        "sha": "1ee3d9a9460be2c933b6fd98bd108120a379124b",
+        "parents": [
+          "afe73dc7c9731a093918fc7cf9a4191651c81634"
+        ],
+        "author_date": "2026-12-22T21:02:04+02:00",
+        "committer_date": "2026-12-22T21:02:04+02:00",
+        "subject": "Record W18 typed delete restart claims"
+      },
+      "last_test_path_change": "afe73dc7c9731a093918fc7cf9a4191651c81634",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w18.json",
+      "manifest_test_prefix": "test/runtime_audit_w18_",
+      "cases_detected": 24,
+      "assigned": 94,
+      "claim_rows": 55,
+      "remaining_rows": 39,
+      "recorded_test_commit": "afe73dc7c9731a093918fc7cf9a4191651c81634",
+      "resolved_test_commit": "afe73dc7c9731a093918fc7cf9a4191651c81634",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
+        "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
+        "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
+        "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
+        "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
+        "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
+        "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
+        "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
+        "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
+        "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
+        "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
+        "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+        "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
+        "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
+        "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
+        "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted.",
+        "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+        "Concurrent typed-row edit behavior is authored against an isolated file but remains unexecuted; winning version ordering is deliberately unspecified.",
+        "Typed-row delete visibility across app query, admin snapshot and reopen is authored against an isolated SQLite file but remains unexecuted."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w18.json": false,
+        "test/runtime_audit_w18_database_admin_add_behavior_test.dart": true,
+        "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart": true,
+        "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart": true,
+        "test/runtime_audit_w18_database_sql_behavior_test.dart": true,
+        "test/runtime_audit_w18_database_startup_behavior_test.dart": true,
+        "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart": true,
+        "test/runtime_audit_w18_local_sql_cross_module_behavior_test.dart": true,
+        "test/runtime_audit_w18_raw_json_edit_behavior_test.dart": true,
+        "test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart": true,
+        "test/runtime_audit_w18_shutdown_edge_behavior_test.dart": true,
+        "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart": true,
+        "test/runtime_audit_w18_sql_export_behavior_test.dart": true,
+        "test/runtime_audit_w18_sql_query_recovery_behavior_test.dart": true,
+        "test/runtime_audit_w18_sqlite_file_isolation_behavior_test.dart": true,
+        "test/runtime_audit_w18_typed_row_delete_boundary_behavior_test.dart": true,
+        "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart": false,
+        "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart": true,
+        "test/runtime_audit_w18_typed_row_edit_concurrency_behavior_test.dart": true,
+        "test/runtime_audit_w18_typed_row_edit_reversal_restart_behavior_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 51,
+        "PARTIAL": 3,
+        "REJECTED": 1,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 39
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 24,
+      "static_accepted_cases": 22
+    },
+    {
+      "worker": "W19",
+      "manager": "M03",
+      "scope": "Sync pairing, transport and configuration",
+      "branch": "audit/t01c/m03/w19",
+      "head": "348f972992ba793124686314cccb9b6cc8a4c90f",
+      "head_activity": {
+        "sha": "348f972992ba793124686314cccb9b6cc8a4c90f",
+        "parents": [
+          "ad2d0dae97f84fc8d4c6928a18217e97b3298169"
+        ],
+        "author_date": "2026-12-22T21:00:11+02:00",
+        "committer_date": "2026-12-22T21:00:11+02:00",
+        "subject": "docs: record W19 concurrent pairing coverage"
+      },
+      "last_test_path_change": "ad2d0dae97f84fc8d4c6928a18217e97b3298169",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w19.json",
+      "manifest_test_prefix": "test/runtime_audit_w19_",
+      "cases_detected": 19,
+      "assigned": 90,
+      "claim_rows": 28,
+      "remaining_rows": 62,
+      "recorded_test_commit": "ad2d0dae97f84fc8d4c6928a18217e97b3298169",
+      "resolved_test_commit": "ad2d0dae97f84fc8d4c6928a18217e97b3298169",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "No runtime observations were made because execution is prohibited.",
+        "The added tests exercise DirectSyncSettings persistence but do not establish that the settings UI permission gate, multi-record update atomicity, or restore-on-restart flow is correct.",
+        "The strengthened Direct settings tests cover local configuration retry, malformed stored input, and same-file reopen only. No real Direct pairing, transport conflict resolution, automatic retry, or external service success is claimed.",
+        "LAN pairing behavior is tested through an in-process fake startHost boundary; no real LAN listener, peer claim, network reachability, or external service success is tested or claimed. The fake start failure case is present but not assigned a matching SYS-021 axis in this worker partition.",
+        "SYS-022.physical_reads_writes remains unclaimed: Direct pairing tests capture the fake HTTP request but do not prove a durable local file/database write or external network write.",
+        "Direct client claim tests use only synthetic matching/foreign payloads. They do not establish remote claim acceptance, peer connectivity, snapshot transfer, or completion of Direct setup.",
+        "Direct sync permission behavior is tested at the AppStore sync settings persistence operation; no settings widget entitlement request or remote plan check is exercised.",
+        "Authorized Direct save coverage exercises the AppStore identity write and separate DirectSyncSettings persistence directly; it does not drive the settings widget, subscription entitlement check, or any live Direct service.",
+        "Concurrent Direct settings save coverage checks local same-key serialization and the final persisted value only; it does not establish how simultaneous UI drafts are resolved or which writer wins.",
+        "Direct pairing restart coverage reopens local identity and provisional settings after a synthetic same-store claim; it does not prove a remote claim was accepted or a peer/snapshot became available.",
+        "SYS-040.sync coverage checks local active-transport routing state after configuration; it does not execute or prove a LAN/Direct synchronization exchange.",
+        "LAN device-limit boundary uses a seeded local AccountAuthCache and Host registry; this does not verify current subscription entitlement or any remote device limit.",
+        "LAN pairing restart coverage checks local settings recovery only; it does not establish that a generated code remains accepted by a Host/peer or any remote endpoint after process restart.",
+        "SYS-043 clear behavior is process-local only; no durable diagnostics file/database persistence is asserted.",
+        "LAN pairing retry coverage is limited to a deterministic local host-start failure then retry; it does not exercise ambiguous remote acceptance or prove an external pairing code was created.",
+        "LAN connection checks cover injected authorization/conflict failures only; no real host reachability, peer pairing, successful connectivity, or external service behavior is tested.",
+        "LAN pairing contract/local-state consistency is checked for the application-generated contract and persisted settings only; no peer receives or validates the code.",
+        "SYS-014.concurrency is covered only for two local calls receiving identical synthetic same-store responses; divergent responses, ambiguous timeouts, remote one-time-code consumption, peer acceptance, and snapshot transfer remain untested and unclaimed."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w19.json": true,
+        "test/runtime_audit_w19_direct_pairing_behavior_test.dart": true,
+        "test/runtime_audit_w19_direct_pairing_claim_behavior_test.dart": true,
+        "test/runtime_audit_w19_lan_connection_boundary_test.dart": true,
+        "test/runtime_audit_w19_lan_pairing_behavior_test.dart": true,
+        "test/runtime_audit_w19_sync_configuration_test.dart": true,
+        "test/runtime_audit_w19_sync_permission_behavior_test.dart": true,
+        "test/runtime_audit_w19_sync_trace_clear_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 25,
+        "PARTIAL": 3,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 62
+      },
+      "approved_pairs_at_manager_identical_source": 25,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 19,
+      "static_accepted_cases": 16
+    },
+    {
+      "worker": "W20",
+      "manager": "M03",
+      "scope": "Host transfer and device lifecycle",
+      "branch": "audit/t01c/m03/w20",
+      "head": "680c13c8a9713e897a560de961a3326bf0839504",
+      "head_activity": {
+        "sha": "680c13c8a9713e897a560de961a3326bf0839504",
+        "parents": [
+          "e69a87b3f694d1b2fe9e415d5c13963c881abaa1"
+        ],
+        "author_date": "2026-12-22T20:59:17+02:00",
+        "committer_date": "2026-12-22T20:59:17+02:00",
+        "subject": "docs: record W20 device command authorization"
+      },
+      "last_test_path_change": "e69a87b3f694d1b2fe9e415d5c13963c881abaa1",
+      "envelope_status": "PARTIAL_REVIEWED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w20.json",
+      "manifest_test_prefix": "test/runtime_audit_w20_",
+      "cases_detected": 23,
+      "assigned": 120,
+      "claim_rows": 53,
+      "remaining_rows": 67,
+      "recorded_test_commit": "e69a87b3f694d1b2fe9e415d5c13963c881abaa1",
+      "resolved_test_commit": "e69a87b3f694d1b2fe9e415d5c13963c881abaa1",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w20.json": true,
+        "test/runtime_audit_w20_host_device_behavior_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 39,
+        "PARTIAL": 14,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 67
+      },
+      "approved_pairs_at_manager_identical_source": 39,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 23,
+      "static_accepted_cases": 17
+    },
+    {
+      "worker": "W21",
+      "manager": "M03",
+      "scope": "Assistant conversations",
+      "branch": "audit/t01c/m03/w21",
+      "head": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+      "head_activity": {
+        "sha": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+        "parents": [
+          "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520"
+        ],
+        "author_date": "2026-12-22T19:42:32+02:00",
+        "committer_date": "2026-12-22T19:42:32+02:00",
+        "subject": "Update W21 delivery test commit SHA"
+      },
+      "last_test_path_change": "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w21.json",
+      "manifest_test_prefix": "test/runtime_audit_w21_",
+      "cases_detected": 15,
+      "assigned": 110,
+      "claim_rows": 50,
+      "remaining_rows": 60,
+      "recorded_test_commit": "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520",
+      "resolved_test_commit": "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "Provider preference durability is verified through a test SharedPreferences platform adapter backed by an isolated SQLite file; production platform-specific storage behavior is outside this fixture.",
+        "The retry rollback case remains NOT_RUN; source review suggests retryExchange updates the turn before touching its conversation, so injected later failure may expose partial state. No runtime failure is claimed.",
+        "The export tests replace the native file-picker UI with a deterministic selected/cancelled path and do not claim that an operating-system save dialog itself succeeds.",
+        "PDF generation depends on the bundled/fallback font path; output bytes and bundled font validity remain unexecuted."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w21.json": true,
+        "test/runtime_audit_w21_assistant_attachment_behavior_test.dart": true,
+        "test/runtime_audit_w21_assistant_exports_behavior_test.dart": true,
+        "test/runtime_audit_w21_assistant_history_behavior_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 47,
+        "PARTIAL": 3,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 60
+      },
+      "approved_pairs_at_manager_identical_source": 47,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 15,
+      "static_accepted_cases": 15
+    },
+    {
+      "worker": "W22",
+      "manager": "M03",
+      "scope": "Updating and subscriber admin",
+      "branch": "audit/t01c/m03/w22",
+      "head": "f6f20c023cd8758afff9414361019055f18b729c",
+      "head_activity": {
+        "sha": "f6f20c023cd8758afff9414361019055f18b729c",
+        "parents": [
+          "3507855285aafa011339e9a15e811e8d97d4f110"
+        ],
+        "author_date": "2026-12-22T19:11:03+02:00",
+        "committer_date": "2026-12-22T19:11:03+02:00",
+        "subject": "Record partial W22 update test delivery"
+      },
+      "last_test_path_change": "3507855285aafa011339e9a15e811e8d97d4f110",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w22.json",
+      "manifest_test_prefix": "test/runtime_audit_w22_",
+      "cases_detected": 2,
+      "assigned": 85,
+      "claim_rows": 2,
+      "remaining_rows": 83,
+      "recorded_test_commit": "3507855285aafa011339e9a15e811e8d97d4f110",
+      "resolved_test_commit": "3507855285aafa011339e9a15e811e8d97d4f110",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "No runtime result is available because execution is prohibited.",
+        "The cases cover only the app-owned release metadata parsing/version comparison used by update checks; they do not exercise Settings UI state, remote availability, downloads, cancellation or installation."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": true,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w22.json": true,
+        "test/runtime_audit_w22_update_manifest_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 0,
+        "PARTIAL": 2,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 83
+      },
+      "approved_pairs_at_manager_identical_source": 0,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 2,
+      "static_accepted_cases": 0
+    },
+    {
+      "worker": "W23",
+      "manager": "M03",
+      "scope": "Diagnostics and startup observability",
+      "branch": "audit/t01c/m03/w23",
+      "head": "e9e31f637269eea4b04c181827812cebc61d0a51",
+      "head_activity": {
+        "sha": "e9e31f637269eea4b04c181827812cebc61d0a51",
+        "parents": [
+          "82ed5ec3eb5bf7f0c2a1e52ac445686b6cd235a1"
+        ],
+        "author_date": "2026-12-22T19:14:24+02:00",
+        "committer_date": "2026-12-22T19:14:24+02:00",
+        "subject": "Record partial W23 audit verification delivery"
+      },
+      "last_test_path_change": "82ed5ec3eb5bf7f0c2a1e52ac445686b6cd235a1",
+      "envelope_status": "PARTIAL_WRITTEN",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w23.json",
+      "manifest_test_prefix": "test/runtime_audit_w23_",
+      "cases_detected": 2,
+      "assigned": 61,
+      "claim_rows": 2,
+      "remaining_rows": 59,
+      "recorded_test_commit": "82ed5ec3eb5bf7f0c2a1e52ac445686b6cd235a1",
+      "resolved_test_commit": "82ed5ec3eb5bf7f0c2a1e52ac445686b6cd235a1",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [
+        "No runtime result is available because test execution is prohibited.",
+        "The tests cover the local audit-chain verifier only; they do not cover diagnostics UI permissions, log export/clear routes, startup probes or any external health/service state."
+      ],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": true,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w23.json": true,
+        "test/runtime_audit_w23_audit_integrity_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 1,
+        "PARTIAL": 1,
+        "REJECTED": 0,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 59
+      },
+      "approved_pairs_at_manager_identical_source": 1,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 2,
+      "static_accepted_cases": 1
+    },
+    {
+      "worker": "W24",
+      "manager": "M03",
+      "scope": "Recovery, restore and sync queue",
+      "branch": "audit/t01c/m03/w24",
+      "head": "278c1817e2d00c033791f2012d8916238db357e2",
+      "head_activity": {
+        "sha": "278c1817e2d00c033791f2012d8916238db357e2",
+        "parents": [
+          "46736f51ad94d10d4d7d6ee560f2bd54e325d096"
+        ],
+        "author_date": "2026-12-22T19:41:11+02:00",
+        "committer_date": "2026-12-22T19:41:11+02:00",
+        "subject": "docs: record W24 recovery and retry claims"
+      },
+      "last_test_path_change": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
+      "envelope_status": "PARTIAL_REVIEWED",
+      "execution": "NOT_RUN",
+      "delivery_path": "docs/runtime-audit/t01c-deliveries/w24.json",
+      "manifest_test_prefix": "test/runtime_audit_w24_",
+      "cases_detected": 16,
+      "assigned": 108,
+      "claim_rows": 43,
+      "remaining_rows": 65,
+      "recorded_test_commit": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
+      "resolved_test_commit": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
+      "declared_commit_reachable": true,
+      "delivery_baseline": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+      "declared_commit_matches_last_test_change": true,
+      "manifest_partition_exact": true,
+      "unassigned_claims": [],
+      "missing_from_partition": [],
+      "historic_ownership_violations": [],
+      "potential_defects": [],
+      "remaining_notes": [],
+      "historical_partial_unknown_dispositions": [],
+      "manager_ancestry": false,
+      "files_exact_at_manager": {
+        "docs/runtime-audit/t01c-deliveries/w24.json": true,
+        "test/runtime_audit_w24_recovery_queue_behavior_test.dart": true
+      },
+      "audited_assigned_statuses": {
+        "ACCEPTED_NOT_RUN": 37,
+        "PARTIAL": 5,
+        "REJECTED": 1,
+        "DUPLICATE": 0,
+        "BLOCKED": 0,
+        "MISSING": 65
+      },
+      "approved_pairs_at_manager_identical_source": 37,
+      "unmatched_deliveries": 0,
+      "unique_test_cases": 16,
+      "static_accepted_cases": 14
+    }
+  ],
+  "scope_limits": [
+    "The acceptance numerator is the exact count of independently signed-off rows in this review, a lower bound on behavior the complete suite may establish.",
+    "PARTIAL with AXIS_NOT_INDEPENDENTLY_CERTIFIED or HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF is withheld credit. Static source inventory is exhaustive over the frozen scope; manual semantic certification is limited to the explicitly accepted witnesses.",
+    "Physical test declaration counts are lexical call sites in tracked Dart, JS and MJS tests, before runtime parameter expansion. Unique means no proven repeated callback or identical source body under the documented comparison. It is not a claim of global semantic equivalence.",
+    "The audited after numerator is a union of independent source branches. Central registry coverage has no worker integration increment."
+  ]
+}
