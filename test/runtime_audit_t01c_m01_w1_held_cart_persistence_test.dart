@@ -5,7 +5,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
-import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
@@ -13,6 +12,13 @@ import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<int> _heldCartSettingRows() async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    "SELECT COUNT(*) AS row_count FROM settings WHERE key = 'sale_held_carts_v1'",
+  ).getSingle();
+  return (row.data['row_count'] as num).toInt();
+}
 
 Widget _wrapHeldCartPage(Widget child) => MaterialApp(
       locale: const Locale('en'),
@@ -254,7 +260,7 @@ void main() {
       await tester.tap(cancel);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
-      expect(LocalDatabaseService.getString('sale_held_carts_v1'), isNull);
+      expect(await _heldCartSettingRows(), 0);
 
       const grants = <String>{AppPermission.salesView};
       await tester.runAsync(() => store.security.applySessionUser(
@@ -280,7 +286,7 @@ void main() {
       expect(restrictedHold, findsOneWidget);
       expect(tester.widget<TextButton>(restrictedHold).onPressed, isNull);
       expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
-      expect(LocalDatabaseService.getString('sale_held_carts_v1'), isNull);
+      expect(await _heldCartSettingRows(), 0);
     },
   );
 }

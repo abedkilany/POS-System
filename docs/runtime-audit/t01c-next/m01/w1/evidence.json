@@ -96,7 +96,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
       "line": 206,
-      "reason": "After adding a real scanner-selected item, cancels the hold dialog and proves the active item remains while sale_held_carts_v1 stays absent; no hold was committed on the cancel boundary.",
+      "reason": "After adding a real scanner-selected item, cancels the hold dialog and directly queries SQLite to prove the active item remains while no sale_held_carts_v1 settings row was written.",
       "execution": "NOT_RUN"
     },
     {
@@ -104,7 +104,15 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
       "line": 206,
-      "reason": "With one real cart item present, changes the actor to sales.view only, confirms canViewSales true/canSell false, and asserts the exact Hold button is disabled and persisted held-cart state remains absent.",
+      "reason": "After a real cart item exists, applies only sales.view, confirms the active SalesPage rebuilt with canViewSales true/canSell false, and asserts the exact Hold button is disabled while SQLite has no held-cart settings row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
+      "selector": "customer edit persists one stable identity row with the submitted fields",
+      "line": 18,
+      "reason": "Performs an existing customer edit through the commerce customer persistence path and independently queries SQLite for the single stable customer row, normalized name and exact contact fields plus its update sync event.",
       "execution": "NOT_RUN"
     }
   ]
