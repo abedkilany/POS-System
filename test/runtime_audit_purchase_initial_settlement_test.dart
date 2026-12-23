@@ -47,7 +47,9 @@ Future<Purchase> _createPurchaseWithFailedInitialPayment(AppStore store) async {
           ),
         ],
       ),
-      throwsA(anything),
+      throwsA(predicate<Object>(
+        (error) => error.toString().contains('audit injected initial payment failure'),
+      )),
     );
   } finally {
     await db.customStatement(
@@ -85,13 +87,13 @@ void main() {
       expect(pending.isReceived, isTrue);
       expect(pending.paymentStatus, 'credit');
       expect(pending.paidAmount, 0);
-      expect(pending.balanceDue, pending.subtotal);
+      expect(pending.balanceDue, 40);
       expect(pending.postedSnapshot, isNotNull);
       expect(pending.postedSnapshot!.paymentStatus, 'credit');
       expect(pending.postedSnapshot!.totals.paid, 0);
       expect(
         pending.postedSnapshot!.totals.remaining,
-        pending.balanceDue,
+        40,
       );
 
       expect(
