@@ -36,7 +36,7 @@ void main() {
         stock: 0,
         category: 'Maintenance',
       ));
-      await fixture.store.catalog.addOrUpdateSupplier(Supplier(
+      await fixture.store.commerce.addOrUpdateSupplier(Supplier(
         id: 'm03-health-supplier',
         name: 'M03 health check supplier',
         phone: '',
