@@ -27,6 +27,8 @@ void main() {
           address: 'Old W1 address',
         ),
       );
+      expect(store.commerce.resolveCustomerName(customerId),
+          'W1 Customer Before Edit');
       final original = store.commerce.customers.singleWhere(
         (customer) => customer.id == customerId,
       );
