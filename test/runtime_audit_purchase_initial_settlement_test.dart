@@ -307,4 +307,83 @@ void main() {
     expect(allocation.read<double>('reference_amount'), 15);
     expect((await BusinessSqliteStore.readPurchases(db)).single.balanceDue, 25);
   });
+
+  test('a late purchase settlement journal fault rolls back the allocation',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedPurchaseProduct(store);
+    final pending = await _createPurchaseWithFailedInitialPayment(store);
+    final db = SqliteMigrationManager.database!;
+    const paymentKey = 'audit-late-settlement-journal';
+
+    Future<Purchase> settle() => store.commerce.settlePurchasePayment(
+          purchaseId: pending.id,
+          amount: 12,
+          discount: 3,
+          paymentMethod: 'Bank transfer',
+          idempotencyKey: paymentKey,
+        );
+
+    Future<int> activeAllocations() => _countRows(
+          'payment_allocations',
+          where: "reference_type = 'purchase' AND reference_id = ? "
+              "AND deleted_at = '' AND status = 'active'",
+          variables: <Variable<Object>>[Variable<String>(pending.id)],
+        );
+
+    Future<int> matchingVouchers() => _countRows(
+          'payment_vouchers',
+          where: 'idempotency_key = ?',
+          variables: const <Variable<Object>>[Variable<String>(paymentKey)],
+        );
+
+    await db.customStatement('''
+      CREATE TEMP TRIGGER audit_fail_purchase_settlement_journal
+      BEFORE INSERT ON journal_entries
+      WHEN NEW.reference_type = 'payment_voucher'
+      BEGIN
+        SELECT RAISE(ABORT, 'audit late settlement journal failure');
+      END
+    ''');
+    try {
+      await expectLater(
+        settle(),
+        throwsA(predicate<Object>(
+          (error) => error.toString().contains('audit late settlement journal failure'),
+        )),
+      );
+      final unchanged = (await BusinessSqliteStore.readPurchases(db)).single;
+      expect(unchanged.id, pending.id);
+      expect(unchanged.paymentStatus, 'credit');
+      expect(unchanged.paidAmount, 0);
+      expect(unchanged.balanceDue, 40);
+      expect(unchanged.postedSnapshot!.totals.paid, 0);
+      expect(await activeAllocations(), 0);
+      expect(await matchingVouchers(), 0);
+      expect(
+        await _countRows('journal_entries', where: "reference_type = 'payment_voucher'"),
+        0,
+      );
+      expect(
+        await _countRows('sync_events',
+            where: "entity_type = 'purchase' AND entity_id = ? "
+                "AND operation = 'payment_cache_update'",
+            variables: <Variable<Object>>[Variable<String>(pending.id)]),
+        0,
+      );
+      expect(await store.inventory.totalStockFromSqlite('audit-initial-payment-product'), 10);
+    } finally {
+      await db.customStatement('DROP TRIGGER audit_fail_purchase_settlement_journal');
+    }
+
+    final recovered = await settle();
+    expect(recovered.paidAmount, 15);
+    expect(recovered.balanceDue, 25);
+    expect(await activeAllocations(), 1);
+    expect(await matchingVouchers(), 1);
+    expect(
+      await _countRows('journal_entries', where: "reference_type = 'payment_voucher'"),
+      1,
+    );
+  });
 }
