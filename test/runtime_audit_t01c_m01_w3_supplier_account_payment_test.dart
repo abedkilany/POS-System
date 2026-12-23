@@ -278,7 +278,7 @@ void main() {
     final pendingBefore = await _countRows('pending_sync_changes');
     final queueBefore = await _countRows('sync_queue');
     await db.customStatement('''
-      CREATE TRIGGER m01w3_fail_payment_journal
+      CREATE TEMP TRIGGER m01w3_fail_payment_journal
       BEFORE INSERT ON journal_entries
       WHEN NEW.reference_type = 'payment_voucher'
       BEGIN
@@ -286,19 +286,23 @@ void main() {
       END
       ''');
 
-    await expectLater(
-      store.accounting.settleAccountPayment(
-        accountType: 'supplier',
-        accountId: supplierId,
-        accountName: 'M01 W3 Failure Supplier',
-        amount: 19.50,
-        paymentMethod: 'Bank transfer',
-        notes: 'M01 W3 injected journal failure',
-        date: DateTime.utc(2026, 8, 20),
-      ),
-      throwsA(anything),
-    );
-    await db.customStatement('DROP TRIGGER m01w3_fail_payment_journal');
+    try {
+      await expectLater(
+        store.accounting.settleAccountPayment(
+          accountType: 'supplier',
+          accountId: supplierId,
+          accountName: 'M01 W3 Failure Supplier',
+          amount: 19.50,
+          paymentMethod: 'Bank transfer',
+          notes: 'M01 W3 injected journal failure',
+          date: DateTime.utc(2026, 8, 20),
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('M01 W3 injected supplier journal failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER m01w3_fail_payment_journal');
+    }
 
     expect(
       await _countRows('payment_vouchers',
