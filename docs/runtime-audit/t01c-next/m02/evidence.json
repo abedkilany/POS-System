@@ -1,0 +1,269 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-015.normal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count approval posts the physical shortage and exact valuation",
+      "reason": "Approve an open count of five against eight available, persisting approved status and a shortage journal ID."
+    },
+    {
+      "requirement_id": "INV-015.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count approval posts the physical shortage and exact valuation",
+      "reason": "Independent fixture yields 5−8 = −3 units at 4 per unit and debit loss/credit merchandise of exactly 12."
+    },
+    {
+      "requirement_id": "INV-015.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count approval posts the physical shortage and exact valuation",
+      "reason": "Reads the count, warehouse balance, batch balance, journal legs and signed stock-movement envelope independently from SQLite."
+    },
+    {
+      "requirement_id": "INV-015.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count approval posts the physical shortage and exact valuation",
+      "reason": "Approval changes warehouse and batch stock to five and posts opposite-signed lines to the seeded inventory and loss GL accounts."
+    },
+    {
+      "requirement_id": "INV-015.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count approval posts the physical shortage and exact valuation",
+      "reason": "Resubmits the same stable count ID and asserts the terminal rejection, unchanged journal ID/stock and one movement envelope."
+    },
+    {
+      "requirement_id": "INV-015.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 approval journal abort restores count stock and movement",
+      "reason": "Aborts the journal INSERT after stock and batch changes. The count stays open with the original count quantity, both stock representations stay at eight, and no journal, movement or event survives. A clean retry succeeds."
+    },
+    {
+      "requirement_id": "INV-015.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 a stock reader cannot approve a count or post a manual adjustment",
+      "reason": "A stock reader lacking count-management authority calls the exact approval route. It rejects, leaving the count open and stock, journal and event state unchanged."
+    },
+    {
+      "requirement_id": "INV-015.concurrency",
+      "test_path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "concurrent zero-variance approvals produce one terminal approval audit",
+      "reason": "Overlaps two approvals of the same zero-variance count and checks one succeeds, one audit is durable, and both movement and posting cardinalities are zero."
+    },
+    {
+      "requirement_id": "INV-015.reversal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count reversal restores the original lot and posts one linked compensation",
+      "reason": "Reverses the original approval by its stable session ID; preserves the original signed movement, adds its same-batch linked positive inverse, and records one reversed-entry-linked journal with opposite debits and credits."
+    },
+    {
+      "requirement_id": "INV-016.normal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count reversal restores the original lot and posts one linked compensation",
+      "reason": "Reverses an actually approved shortage, restores warehouse and batch stock from five to eight and persists the terminal reversed session with a reason."
+    },
+    {
+      "requirement_id": "INV-016.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count reversal restores the original lot and posts one linked compensation",
+      "reason": "Queries the durable count, batch and warehouse quantities, original and reversal movement rows, and compensating journal rows after repeat delivery."
+    },
+    {
+      "requirement_id": "INV-016.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count reversal restores the original lot and posts one linked compensation",
+      "reason": "The reversal coordinates restored stock and original lot, the terminal count session and exactly 12 of opposite inventory/loss GL posting."
+    },
+    {
+      "requirement_id": "INV-016.reversal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 count reversal restores the original lot and posts one linked compensation",
+      "reason": "Exercises the indexed approved-count reversal, links the exact original movement and journal, checks inverse quantities/values, and preserves original rows."
+    },
+    {
+      "requirement_id": "INV-004.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 a stock reader cannot approve a count or post a manual adjustment",
+      "reason": "A view-only actor calls the exact adjustment route with a unique operation ID and the denial leaves the warehouse balance and operation movement unchanged."
+    },
+    {
+      "requirement_id": "INV-004.normal",
+      "test_path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment replay with the same payload changes stock only once",
+      "reason": "Posts a positive manual adjustment to the selected warehouse and proves the five-unit physical result."
+    },
+    {
+      "requirement_id": "INV-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment replay with the same payload changes stock only once",
+      "reason": "Reads warehouse, batch, movement and inventory-adjustment journal state directly from the SQLite backing store."
+    },
+    {
+      "requirement_id": "INV-004.cross_module",
+      "test_path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment replay with the same payload changes stock only once",
+      "reason": "The same operation identifier links the five-unit adjustment/batch result to one durable inventory-adjustment journal."
+    },
+    {
+      "requirement_id": "INV-004.retry_idempotency",
+      "test_path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "manual adjustment replay with the same payload changes stock only once",
+      "reason": "Replays the same explicit operation identity and payload and compares fixed five-unit stock, one movement group and one journal."
+    },
+    {
+      "requirement_id": "INV-004.concurrency",
+      "test_path": "test/runtime_audit_stock_adjustment_replay_test.dart",
+      "selector": "concurrent manual adjustment replay commits one stock and accounting effect",
+      "reason": "Submits the same stable identity from two overlapping callers; at least one succeeds and only one movement, stock quantity and journal remain durable."
+    },
+    {
+      "requirement_id": "INV-006.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 waste movement failure unwinds prior batch and ledger writes",
+      "reason": "A trigger faults the waste movement write after batch allocation and GL posting; durable batch and warehouse state, expense journal, movement and sync event remain as before, and retry succeeds cleanly."
+    },
+    {
+      "requirement_id": "INV-006.permissions",
+      "test_path": "test/runtime_audit_inventory_waste_posting_test.dart",
+      "selector": "waste rejects unauthorized and zero-quantity requests without effects",
+      "reason": "A viewer without waste-management privileges calls actual waste posting for three units; the flow rejects without stock, movement or journal effects."
+    },
+    {
+      "requirement_id": "INV-006.invalid_boundary",
+      "test_path": "test/runtime_audit_inventory_waste_posting_test.dart",
+      "selector": "waste rejects unauthorized and zero-quantity requests without effects",
+      "reason": "An actor with the exact waste permission submits zero quantity and receives the boundary failure without durable inventory or ledger changes."
+    },
+    {
+      "requirement_id": "INV-018.normal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "Creates and independently reloads one completed transfer order and proves its two physical warehouse legs."
+    },
+    {
+      "requirement_id": "INV-018.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "Two packs of three yield six base units; the order records cost four and the independently expected source/destination are two and six."
+    },
+    {
+      "requirement_id": "INV-018.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "Reads the order by ID and checks durable transfer-in/out movements, unit conversion and both warehouse and batch balances."
+    },
+    {
+      "requirement_id": "INV-018.failure_atomicity",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-007 transfer rejects invalid documents and rolls all lines back",
+      "reason": "An available first line is followed by a second line requiring five with only two available; checks both physical warehouses for both lines and verifies no order survives."
+    },
+    {
+      "requirement_id": "INV-018.invalid_boundary",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-008 transfer order validates permissions and unique lines",
+      "reason": "An authorized warehouse manager submits a zero-quantity order and an order with duplicated product lines; both invalid requests are rejected with unchanged stock."
+    },
+    {
+      "requirement_id": "INV-019.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "Exercises the delegated order route with a single line; compares 2 × 3 = 6 base units and cost four against the persisted line and receiving quantities."
+    },
+    {
+      "requirement_id": "INV-019.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "One catalog product moves through a one-line order into two warehouse stock projections and matching signed movements."
+    },
+    {
+      "requirement_id": "INV-019.sync",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 transfer order converts two packs and persists both stock legs",
+      "reason": "For the one-line delegated route, checks durable movement event payloads for both signs and the owning serialized order event fields, while the order document itself is observed in the application sync state."
+    },
+    {
+      "requirement_id": "INV-019.normal",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 single transfer preserves accounting value and publishes exact legs",
+      "reason": "Runs the direct single transfer route between two different warehouses; verifies an independently derived conserved total and a signed movement pair."
+    },
+    {
+      "requirement_id": "INV-019.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 single transfer preserves accounting value and publishes exact legs",
+      "reason": "Reads both physical stock and batch balances plus the distinct movement type, sign, cost, stable group and shared batch IDs from SQLite."
+    },
+    {
+      "requirement_id": "INV-019.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 destination movement abort unwinds both single transfer stock legs",
+      "reason": "Faults destination INSERT after source and batch work, checks both warehouses and lots plus the absence of surviving rows or events, and confirms clean retry."
+    },
+    {
+      "requirement_id": "INV-001.normal",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 warehouse creation normalizes physical identity and enables a stock receipt",
+      "reason": "Creates a named warehouse and finds its normalized name, code and location by the resulting ID."
+    },
+    {
+      "requirement_id": "INV-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 warehouse creation normalizes physical identity and enables a stock receipt",
+      "reason": "Reads the exact persisted warehouse and durable event by ID and validates normalization and store association."
+    },
+    {
+      "requirement_id": "INV-001.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 warehouse creation normalizes physical identity and enables a stock receipt",
+      "reason": "Uses the newly created warehouse ID in a receiving stock adjustment and observes its product quantity rise from zero to six in SQLite."
+    },
+    {
+      "requirement_id": "INV-001.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 warehouse creation rejects blank and duplicate names and a stock reader",
+      "reason": "Authorized creation rejects whitespace-only input and a whitespace/case variant of an existing label without creating any row or event."
+    },
+    {
+      "requirement_id": "INV-001.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 warehouse creation rejects blank and duplicate names and a stock reader",
+      "reason": "A stock reader without warehouse management calls the warehouse create route and cannot introduce a warehouse or event."
+    },
+    {
+      "requirement_id": "SET-003.sync",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 exact branch edit preserves the sibling and persists through a cold reopen",
+      "reason": "Edits the existing branch under its unchanged ID and observes the exact durable store-profile update event with edited and control branch payloads."
+    },
+    {
+      "requirement_id": "SET-003.restart",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 exact branch edit preserves the sibling and persists through a cold reopen",
+      "reason": "After edit, shuts down the original AppStore/SQLite, validates reopening and constructs a fresh AppStore to compare the complete field projection of both branches."
+    },
+    {
+      "requirement_id": "SET-003.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+      "selector": "M02 settings reader cannot change an existing branch or publish an update",
+      "reason": "A settings viewer calls the save route used by the existing branch editor, receives denial, and leaves the live branch, raw SQLite profile and durable event IDs unchanged."
+    },
+    {
+      "requirement_id": "SEC-004.permissions",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-004 regular account cannot create users without permission",
+      "reason": "A fixture sales-only employee signs in through the ordinary route and cannot create the independently identified second account."
+    },
+    {
+      "requirement_id": "SEC-004.normal",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-004 repeat user upsert has one durable identity",
+      "reason": "Uses the supported sensitive action to create a staff identity and observes the exact expected stable ID and username in the account store."
+    },
+    {
+      "requirement_id": "SEC-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-004 repeat user upsert has one durable identity",
+      "reason": "Reads actual SQLite users by the independently chosen account ID, checks the username and asserts one durable row."
+    }
+  ],
+  "historical": []
+}
