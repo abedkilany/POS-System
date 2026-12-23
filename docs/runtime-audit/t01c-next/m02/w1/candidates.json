@@ -39,5 +39,24 @@
       "requirement_id": "MFG-001.retry_idempotency",
       "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
     }
+  ],
+  "support_candidates": [
+    {
+      "requirement_id": "SET-010.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+      "reason": "Exercises the locale operation through AppStore.runtime.saveLocale and observes the resulting supported locale through loadLocale.",
+      "source_commit": "7ef04aa6acdab23579390c0eae22338952315690",
+      "status": "SUPPORT_CANDIDATE_NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-010.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
+      "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
+      "reason": "Closes the original SQLite-backed store, initializes a fresh AppStore, and reads the locale through the operation owner after reinitialization.",
+      "source_commit": "7ef04aa6acdab23579390c0eae22338952315690",
+      "status": "SUPPORT_CANDIDATE_NOT_RUN",
+      "semantics": "This is a fresh service-instance check. Locale values use the SharedPreferences-backed local string store; the Flutter mock preference backend remains in-process, so this is not evidence of a killed process or recreated OS preference service."
+    }
   ]
 }
