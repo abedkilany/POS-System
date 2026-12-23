@@ -216,6 +216,18 @@
         "lib/data/app_store_core_loading.dart:425-465",
         "lib/core/storage/sqlite/business_sqlite_store.dart:331-339"
       ]
+    },
+    {
+      "requirement_id": "PRD-013.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
+      "selector": "M02-W1 default price and history appear in the pricing snapshot section",
+      "reason": "Exports the products_customers_suppliers snapshot section after a default-price edit, decodes its collections, and checks the exact product price and prior/new price-history values for the fixture product.",
+      "source_refs": [
+        "lib/data/app_store_pricing_costing.dart:188-265",
+        "lib/core/snapshot/unified_snapshot.dart:80-95",
+        "lib/data/app_store_domains_sync.dart:197-213",
+        "lib/data/app_store_backup_recovery.dart:555-642"
+      ]
     }
   ],
   "blocked": [

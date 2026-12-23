@@ -4,6 +4,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
+import 'package:ventio/core/snapshot/unified_snapshot.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -68,5 +69,55 @@ void main() {
     expect(priceHistory.newAmount, 27.5);
     expect(priceHistory.currencyCode, 'USD');
     expect(priceHistory.changeType, 'manual');
+  });
+
+  test('M02-W1 default price and history appear in the pricing snapshot section', () async {
+    final store = await support.readyPhase5SqliteStore();
+    const permissions = {AppPermission.productsCreate, AppPermission.productsEdit};
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm02-w1-snapshot-price-editor',
+        fullName: 'Snapshot price editor',
+        username: 'm02-w1-snapshot-price-editor',
+        passwordHash: '',
+        roleId: 'm02-w1-snapshot-price-editor',
+        extraPermissions: permissions,
+      ),
+      currentRole: 'Snapshot price editor',
+      permissions: permissions,
+      rememberLogin: false,
+    );
+    final product = support.phase5Product(
+      id: 'm02-w1-snapshot-priced-product',
+      code: 'M02-W1-SNAPSHOT-PRICE',
+      name: 'Snapshot price item',
+      stock: 0,
+      price: 3,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.setDefaultProductBasePrice(
+      productId: product.id,
+      unitId: 'base',
+      amount: 27.5,
+      currencyCode: 'USD',
+    );
+
+    final chunks = await store.sync.exportSnapshotChunks(
+      sectionIds: {UnifiedSnapshotCatalog.productsCustomersSuppliers.id},
+    );
+    final payload = store.sync.snapshotPayloadFromChunks(chunks);
+    final prices = payload['productPrices'] as List<dynamic>;
+    final price = prices
+        .cast<Map<String, dynamic>>()
+        .singleWhere((row) => row['productId'] == product.id && row['unitId'] == 'base');
+    expect(price['baseAmount'], 27.5);
+    expect(price['baseCurrencyCode'], 'USD');
+    final history = payload['productPriceHistory'] as List<dynamic>;
+    final entry = history
+        .cast<Map<String, dynamic>>()
+        .singleWhere((row) => row['productId'] == product.id && row['unitId'] == 'base');
+    expect(entry['oldAmount'], 3);
+    expect(entry['newAmount'], 27.5);
+    expect(entry['currencyCode'], 'USD');
   });
 }
