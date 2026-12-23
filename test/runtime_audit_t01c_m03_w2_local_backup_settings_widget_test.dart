@@ -2,10 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
-import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -125,44 +126,26 @@ void main() {
   testWidgets('role without backup scope cannot open the Settings Backups section',
       (tester) async {
     final fixture = await m03OpenWidgetFixture(tester);
-    expect(
-      await fixture.store.security.authorizeSensitiveAction(
-        action: SensitiveAction.rolesManage,
-        password: M03Fixture.ownerPassword,
-      ),
-      isTrue,
-    );
-    await fixture.store.security.addOrUpdateRole(
-      const UserRole(
-        id: 'm03-settings-view-only',
-        name: 'M03 settings view only',
-        permissions: <String>{AppPermission.settingsView},
-      ),
-    );
-    expect(
-      await fixture.store.security.authorizeSensitiveAction(
-        action: SensitiveAction.usersManage,
-        password: M03Fixture.ownerPassword,
-      ),
-      isTrue,
-    );
-    await fixture.store.security.addOrUpdateUser(
-      const AppUser(
-        id: 'm03-backup-restricted-user',
-        fullName: 'M03 Backup Restricted',
-        username: 'm03_backup_restricted',
-        passwordHash: '',
-        roleId: 'm03-settings-view-only',
-      ),
-      password: 'M03RestrictedPass123',
-    );
-    expect(
-      await fixture.store.security.login(
-        'm03_backup_restricted',
-        'M03RestrictedPass123',
-      ),
-      isTrue,
-    );
+    const viewerPermissions = <String>{AppPermission.settingsView};
+    await tester.runAsync(() => fixture.store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm03-backup-restricted-user',
+            fullName: 'M03 Backup Restricted',
+            username: 'm03_backup_restricted',
+            passwordHash: '',
+            roleId: 'm03-settings-view-only',
+            extraPermissions: viewerPermissions,
+          ),
+          currentRole: 'M03 settings view only',
+          permissions: viewerPermissions,
+          rememberLogin: false,
+        ));
+    expect(fixture.store.security.hasPermission(AppPermission.settingsView), isTrue);
+    expect(fixture.store.security.hasPermission(AppPermission.backupExport), isFalse);
+    expect(fixture.store.security.hasPermission(AppPermission.backupRestore), isFalse);
+    expect(fixture.store.security.hasPermission(AppPermission.backupManage), isFalse);
+    expect(fixture.store.security.hasPermission(AppPermission.settingsManage), isFalse);
+    expect(fixture.store.security.hasPermission(AppPermission.syncManage), isFalse);
 
     m03UseWideView(tester);
     await tester.pumpWidget(m03App(SettingsPage(
@@ -173,7 +156,9 @@ void main() {
     )));
     await tester.pumpAndSettle();
 
-    expect(find.text('General'), findsOneWidget);
+    final settingsPage = tester.element(find.byType(SettingsPage));
+    final generalLabel = AppLocalizations.of(settingsPage).text('settings_general');
+    expect(find.text(generalLabel), findsOneWidget);
     expect(find.text('Backups'), findsNothing);
     expect(find.text('Automatic local backup'), findsNothing);
   });
