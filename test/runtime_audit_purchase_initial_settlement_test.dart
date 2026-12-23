@@ -115,7 +115,7 @@ void main() {
         await _countRows(
           'payment_vouchers',
           where: 'idempotency_key = ?',
-          variables: const <Variable<Object>>[
+          variables: <Variable<Object>>[
             Variable<String>('${pending.id}:initial-payment:v1'),
           ],
         ),
