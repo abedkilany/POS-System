@@ -5,9 +5,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -197,6 +200,87 @@ void main() {
         of: cartRow,
         matching: find.text('M01 W1 current catalog product'),
       ), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'hold-cart cancel preserves the active cart and a view-only actor cannot hold it',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: 'm01-w1-held-cart-boundary-product',
+            code: 'M01-W1-HOLD-B',
+            name: 'M01 W1 held cart boundary probe',
+            stock: 5,
+            price: 9,
+            cost: 3,
+          ).copyWith(barcode: '211444000010'),
+        );
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_wrapHeldCartPage(SalesPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final scanner = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText == tr.text('scan_barcode'),
+      );
+      await tester.enterText(scanner, '211444000010');
+      await tester.runAsync(
+        () => tester.testTextInput.receiveAction(TextInputAction.done),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final hold = find.ancestor(
+        of: find.text(tr.text('hold')),
+        matching: find.byWidgetPredicate((widget) => widget is TextButton),
+      );
+      expect(hold, findsOneWidget);
+
+      await tester.tap(hold);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final dialog = find.byType(AlertDialog);
+      final cancel = find.descendant(
+        of: dialog,
+        matching: find.widgetWithText(TextButton, tr.text('cancel')),
+      );
+      await tester.tap(cancel);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
+      expect(LocalDatabaseService.getString('sale_held_carts_v1'), isNull);
+
+      const grants = <String>{AppPermission.salesView};
+      await tester.runAsync(() => store.security.applySessionUser(
+            activeUser: const AppUser(
+              id: 'm01-w1-sales-viewer',
+              fullName: 'M01 W1 sales viewer',
+              username: 'm01-w1-sales-viewer',
+              roleId: 'm01-w1-sales-viewer-role',
+              passwordHash: '',
+              extraPermissions: grants,
+            ),
+            currentRole: 'M01 W1 sales viewer',
+            permissions: grants,
+            rememberLogin: false,
+          ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(store.security.canViewSales, isTrue);
+      expect(store.security.canSell, isFalse);
+      final restrictedHold = find.ancestor(
+        of: find.text(tr.text('hold')),
+        matching: find.byWidgetPredicate((widget) => widget is TextButton),
+      );
+      expect(restrictedHold, findsOneWidget);
+      expect(tester.widget<TextButton>(restrictedHold).onPressed, isNull);
+      expect(find.text('${tr.text('items')}: 1'), findsOneWidget);
+      expect(LocalDatabaseService.getString('sale_held_carts_v1'), isNull);
     },
   );
 }
