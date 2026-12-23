@@ -1,0 +1,263 @@
+{
+  "repository": "abedkilany/POS-System",
+  "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+  "architect_source": "b5d4144dfbb5bb1dadb0acf293ebd5fe15d5433a",
+  "execution": "NOT_RUN",
+  "mandatory_keys": 3428,
+  "before": {
+    "PARTIAL": 1241,
+    "ACCEPTED_NOT_RUN": 1323,
+    "BLOCKED": 20,
+    "MISSING": 844
+  },
+  "after": {
+    "PARTIAL": 1050,
+    "ACCEPTED_NOT_RUN": 1530,
+    "BLOCKED": 40,
+    "MISSING": 808
+  },
+  "accepted_percent_before": 38.5939,
+  "accepted_percent_after": 44.6324,
+  "newly_accepted": 218,
+  "reopened_or_unanchored": 11,
+  "net_change": 207,
+  "open_mandatory": 1898,
+  "open_historical_planning": 666,
+  "historical_cells": 298,
+  "historical_approved_closed": 0,
+  "historical_cells_with_additional_support": 15,
+  "candidate_review": {
+    "ACCEPTED_NOT_RUN": 212,
+    "PARTIAL": 5,
+    "DUPLICATE": 1
+  },
+  "reanchored_baseline_keys": 374,
+  "missing_repaired_anchors": [],
+  "manager_or_architect_newly_accepted": {
+    "M02": 61,
+    "M01": 109,
+    "M03": 48
+  },
+  "remaining_by_responsibility": {
+    "M02": 520,
+    "M01": 790,
+    "M03": 588
+  },
+  "accepted_distinct_witnesses_now": 699,
+  "accepted_distinct_witnesses_before": 625,
+  "new_distinct_accepted_witnesses": 80,
+  "manager_authored_distinct_declarations": 43,
+  "manager_authored_distinct_accepted": 40,
+  "managers": {
+    "m01": {
+      "branch": "audit/t01c/next/m01/integration",
+      "head": "beb5efd7140c6a46b83bfaec94a0fac63dced8f7",
+      "assigned": 898,
+      "historical_assigned": 95,
+      "commit_count": 5,
+      "head_subject": "[skip ci] Stabilize M01 resumption checkpoint",
+      "paths": [
+        "docs/runtime-audit/t01c-next/m01/CHECKPOINT.md",
+        "docs/runtime-audit/t01c-next/m01/dispositions.json",
+        "docs/runtime-audit/t01c-next/m01/evidence.json",
+        "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
+        "test/runtime_audit_t01c_m01_cash_reports_test.dart",
+        "test/runtime_audit_t01c_m01_delivery_test.dart",
+        "test/runtime_audit_t01c_m01_manual_journal_test.dart",
+        "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+        "test/runtime_audit_t01c_m01_supplier_trace_test.dart"
+      ],
+      "out_of_scope_paths": [],
+      "ci_skip_subjects": true,
+      "state": "EVIDENCE_RECEIVED",
+      "evidence_path": "docs/runtime-audit/t01c-next/m01/evidence.json",
+      "claimed_pairs": 105,
+      "claim_rows": 105,
+      "historical_rows": 13,
+      "historical_unique": 13,
+      "unassigned_pairs": [],
+      "unassigned_historical": [],
+      "repeated_claims": [],
+      "disposition_path": "docs/runtime-audit/t01c-next/m01/dispositions.json",
+      "untracked_assignment_keys": [],
+      "untracked_historical_cells": [],
+      "duplicate_disposition_keys": 0,
+      "duplicate_historical_cells": 0,
+      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+      "authored_declarations": 8,
+      "accepted_authored_declarations": 8,
+      "independently_new_accepted": 109,
+      "newly_opened_again": 1,
+      "remaining": 790,
+      "lanes": {
+        "M01-W3": {
+          "still_open": 266,
+          "assigned": 300,
+          "PARTIAL": 176,
+          "MISSING": 88,
+          "newly_accepted": 34,
+          "ACCEPTED_NOT_RUN": 34,
+          "BLOCKED": 2
+        },
+        "M01-W1": {
+          "still_open": 260,
+          "assigned": 299,
+          "PARTIAL": 172,
+          "MISSING": 84,
+          "newly_accepted": 39,
+          "ACCEPTED_NOT_RUN": 39,
+          "BLOCKED": 4
+        },
+        "M01-W2": {
+          "still_open": 263,
+          "assigned": 299,
+          "PARTIAL": 194,
+          "MISSING": 64,
+          "newly_accepted": 36,
+          "ACCEPTED_NOT_RUN": 36,
+          "BLOCKED": 5
+        }
+      }
+    },
+    "m02": {
+      "branch": "audit/t01c/next/m02/integration",
+      "head": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
+      "assigned": 571,
+      "historical_assigned": 81,
+      "commit_count": 3,
+      "head_subject": "docs(audit): checkpoint M02 historical witness scope [skip ci]",
+      "paths": [
+        "docs/runtime-audit/t01c-next/m02/baseline-replacements.json",
+        "docs/runtime-audit/t01c-next/m02/checkpoint-002bb1c-static.md",
+        "docs/runtime-audit/t01c-next/m02/dispositions.json",
+        "docs/runtime-audit/t01c-next/m02/evidence.json",
+        "test/runtime_audit_t01c_m02_durable_settings_test.dart",
+        "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+        "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart"
+      ],
+      "out_of_scope_paths": [],
+      "ci_skip_subjects": true,
+      "state": "EVIDENCE_RECEIVED",
+      "evidence_path": "docs/runtime-audit/t01c-next/m02/evidence.json",
+      "claimed_pairs": 64,
+      "claim_rows": 64,
+      "historical_rows": 2,
+      "historical_unique": 2,
+      "unassigned_pairs": [],
+      "unassigned_historical": [],
+      "repeated_claims": [],
+      "disposition_path": "docs/runtime-audit/t01c-next/m02/dispositions.json",
+      "untracked_assignment_keys": [],
+      "untracked_historical_cells": [],
+      "duplicate_disposition_keys": 0,
+      "duplicate_historical_cells": 0,
+      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+      "authored_declarations": 20,
+      "accepted_authored_declarations": 18,
+      "independently_new_accepted": 61,
+      "newly_opened_again": 10,
+      "remaining": 520,
+      "lanes": {
+        "M02-W2": {
+          "still_open": 176,
+          "assigned": 190,
+          "PARTIAL": 135,
+          "BLOCKED": 5,
+          "MISSING": 36,
+          "newly_accepted": 14,
+          "ACCEPTED_NOT_RUN": 14
+        },
+        "M02-W3": {
+          "still_open": 163,
+          "assigned": 190,
+          "PARTIAL": 130,
+          "BLOCKED": 6,
+          "MISSING": 27,
+          "newly_accepted": 27,
+          "ACCEPTED_NOT_RUN": 27
+        },
+        "M02-W1": {
+          "still_open": 171,
+          "assigned": 191,
+          "PARTIAL": 131,
+          "newly_accepted": 20,
+          "ACCEPTED_NOT_RUN": 20,
+          "BLOCKED": 5,
+          "MISSING": 35
+        }
+      }
+    },
+    "m03": {
+      "branch": "audit/t01c/next/m03/integration",
+      "head": "0b06fe65a98cacf3655322107dd71ae35c5c075b",
+      "assigned": 636,
+      "historical_assigned": 122,
+      "commit_count": 4,
+      "head_subject": "test(audit): record M03 selected restore witness [skip ci]",
+      "paths": [
+        "docs/runtime-audit/t01c-next/m03/README.md",
+        "docs/runtime-audit/t01c-next/m03/blockers.json",
+        "docs/runtime-audit/t01c-next/m03/disposition.json",
+        "docs/runtime-audit/t01c-next/m03/evidence.json",
+        "test/runtime_audit_t01c_m03_database_test.dart",
+        "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "test/runtime_audit_t01c_m03_fixture.dart",
+        "test/runtime_audit_t01c_m03_recovery_test.dart",
+        "test/runtime_audit_t01c_m03_sync_test.dart"
+      ],
+      "out_of_scope_paths": [],
+      "ci_skip_subjects": true,
+      "state": "EVIDENCE_RECEIVED",
+      "evidence_path": "docs/runtime-audit/t01c-next/m03/evidence.json",
+      "claimed_pairs": 48,
+      "claim_rows": 49,
+      "historical_rows": 0,
+      "historical_unique": 0,
+      "unassigned_pairs": [],
+      "unassigned_historical": [],
+      "repeated_claims": [
+        "SYS-002.normal"
+      ],
+      "disposition_path": "docs/runtime-audit/t01c-next/m03/disposition.json",
+      "untracked_assignment_keys": [],
+      "untracked_historical_cells": [],
+      "duplicate_disposition_keys": 0,
+      "duplicate_historical_cells": 0,
+      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+      "authored_declarations": 15,
+      "accepted_authored_declarations": 14,
+      "independently_new_accepted": 48,
+      "newly_opened_again": 0,
+      "remaining": 588,
+      "lanes": {
+        "M03-W2": {
+          "newly_accepted": 18,
+          "assigned": 212,
+          "ACCEPTED_NOT_RUN": 18,
+          "still_open": 194,
+          "BLOCKED": 3,
+          "MISSING": 158,
+          "PARTIAL": 33
+        },
+        "M03-W1": {
+          "newly_accepted": 14,
+          "assigned": 212,
+          "ACCEPTED_NOT_RUN": 14,
+          "still_open": 198,
+          "MISSING": 168,
+          "BLOCKED": 4,
+          "PARTIAL": 26
+        },
+        "M03-W3": {
+          "newly_accepted": 16,
+          "assigned": 212,
+          "ACCEPTED_NOT_RUN": 16,
+          "still_open": 196,
+          "PARTIAL": 44,
+          "MISSING": 148,
+          "BLOCKED": 4
+        }
+      }
+    }
+  }
+}
