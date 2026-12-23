@@ -162,6 +162,55 @@ void main() {
     expect(await _receiptCount(), 0);
   });
 
+  test('invalid unallocated receipt inputs leave customer records unchanged',
+      () async {
+    final store = await _readyReceiptStore();
+    final db = SqliteMigrationManager.database!;
+    Future<Map<String, Object?>> customerFootprint() async {
+      final row = await db.customSelect(
+        '''
+        SELECT
+          (SELECT COUNT(*) FROM receipt_vouchers WHERE customer_id = ?) AS vouchers,
+          (SELECT COUNT(*) FROM account_transactions
+           WHERE account_type = 'customer' AND account_id = ?) AS movements
+        ''',
+        variables: const [
+          Variable<String>(_customerId),
+          Variable<String>(_customerId),
+        ],
+      ).getSingle();
+      return row.data;
+    }
+
+    final before = await customerFootprint();
+    for (final (accountType, amount, discount) in [
+      ('unsupported', 1.0, 0.0),
+      ('customer', 0.0, 0.0),
+      ('customer', -1.0, 2.0),
+      ('customer', double.nan, 0.0),
+      ('customer', 1.0, -0.01),
+      ('customer', 1.0, double.infinity),
+    ]) {
+      await expectLater(
+        store.accounting.settleAccountPayment(
+          accountType: accountType,
+          accountId: _customerId,
+          accountName: 'Customer account receipt fixture',
+          amount: amount,
+          discount: discount,
+          paymentMethod: 'Bank transfer',
+          idempotencyKey: _alphaReceipt,
+        ),
+        throwsArgumentError,
+      );
+      expect(await customerFootprint(), before);
+    }
+    expect(await _receiptCount(), 0);
+
+    await _receive(store);
+    expect(await _receiptCount(), 1);
+  });
+
   test('an unallocated customer receipt remains readable after store reopen',
       () async {
     final original = await _readyReceiptStore();
