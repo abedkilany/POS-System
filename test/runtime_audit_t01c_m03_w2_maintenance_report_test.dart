@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/features/maintenance/maintenance_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -42,6 +44,32 @@ void main() {
     expect(report, isA<Map<String, dynamic>>());
     expect((report as Map<String, dynamic>).keys,
         containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']));
+    expect(jsonDecode(output.readAsStringSync()), report);
+    expect(fixture.store.security.canManageMaintenance, isTrue);
+
+    const viewerGrants = {AppPermission.maintenanceView};
+    await tester.runAsync(() => fixture.store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm03-maintenance-viewer',
+        fullName: 'Maintenance viewer',
+        username: 'm03-maintenance-viewer',
+        passwordHash: '',
+        roleId: 'm03-maintenance-viewer',
+        extraPermissions: viewerGrants,
+      ),
+      currentRole: 'Maintenance viewer',
+      permissions: viewerGrants,
+      rememberLogin: false,
+    ));
+    await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
+    await tester.pumpAndSettle();
+    expect(fixture.store.security.canViewMaintenance, isTrue);
+    expect(fixture.store.security.canManageMaintenance, isFalse);
+    expect(exportButton, findsOneWidget);
+    expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNull);
+    await tester.tap(exportButton, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(picker.requests, hasLength(1));
     expect(jsonDecode(output.readAsStringSync()), report);
   });
 
