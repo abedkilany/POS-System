@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "MFG-002.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
+      "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
+      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5."
+    }
+  ]
+}
