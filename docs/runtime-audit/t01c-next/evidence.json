@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+  "architect_source": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -25265,9 +25265,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-008.calculation",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25349,9 +25349,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-008.calculation",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25433,9 +25433,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-008.normal",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25517,9 +25517,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-008.normal",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25601,9 +25601,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-008.physical_reads_writes",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25685,9 +25685,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-008.physical_reads_writes",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25769,9 +25769,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-005.permissions",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
       "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25829,9 +25829,9 @@
         "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-005.permissions",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
           "selector": "accounting viewer can open the tax report without posting controls",
           "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25889,9 +25889,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-018.normal",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -25953,9 +25953,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-018.normal",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -26017,9 +26017,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-018.physical_reads_writes",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -26081,9 +26081,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-018.physical_reads_writes",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -26145,9 +26145,9 @@
     },
     {
       "manager": "M01",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "requirement_id": "RPT-018.permissions",
-      "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -26209,9 +26209,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "requirement_id": "RPT-018.permissions",
-          "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -26267,6 +26267,262 @@
             }
           ],
           "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+      "requirement_id": "SAL-002.normal",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 27,
+      "end_line": 102,
+      "assertions": [
+        {
+          "line": 58,
+          "expression": "expect(scanner, findsOneWidget)"
+        },
+        {
+          "line": 68,
+          "expression": "expect(hold, findsOneWidget)"
+        },
+        {
+          "line": 74,
+          "expression": "expect(name, findsOneWidget)"
+        },
+        {
+          "line": 90,
+          "expression": "expect(carts, hasLength(1))"
+        },
+        {
+          "line": 92,
+          "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+        },
+        {
+          "line": 94,
+          "expression": "expect(items, hasLength(1))"
+        },
+        {
+          "line": 96,
+          "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+        },
+        {
+          "line": 97,
+          "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+        },
+        {
+          "line": 98,
+          "expression": "expect(item['quantity'], 1)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+        },
+        {
+          "line": 100,
+          "expression": "expect(tester.takeException(), isNull)"
+        }
+      ],
+      "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+          "requirement_id": "SAL-002.normal",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+          "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+          "selector": "holding a sale cart persists its item and empties the active cart",
+          "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 27,
+          "end_line": 102,
+          "assertions": [
+            {
+              "line": 58,
+              "expression": "expect(scanner, findsOneWidget)"
+            },
+            {
+              "line": 68,
+              "expression": "expect(hold, findsOneWidget)"
+            },
+            {
+              "line": 74,
+              "expression": "expect(name, findsOneWidget)"
+            },
+            {
+              "line": 90,
+              "expression": "expect(carts, hasLength(1))"
+            },
+            {
+              "line": 92,
+              "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+            },
+            {
+              "line": 94,
+              "expression": "expect(items, hasLength(1))"
+            },
+            {
+              "line": 96,
+              "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+            },
+            {
+              "line": 97,
+              "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+            },
+            {
+              "line": 98,
+              "expression": "expect(item['quantity'], 1)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+            },
+            {
+              "line": 100,
+              "expression": "expect(tester.takeException(), isNull)"
+            }
+          ],
+          "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
+          "worker": "M01-W1"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+      "requirement_id": "SAL-002.physical_reads_writes",
+      "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 27,
+      "end_line": 102,
+      "assertions": [
+        {
+          "line": 58,
+          "expression": "expect(scanner, findsOneWidget)"
+        },
+        {
+          "line": 68,
+          "expression": "expect(hold, findsOneWidget)"
+        },
+        {
+          "line": 74,
+          "expression": "expect(name, findsOneWidget)"
+        },
+        {
+          "line": 90,
+          "expression": "expect(carts, hasLength(1))"
+        },
+        {
+          "line": 92,
+          "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+        },
+        {
+          "line": 94,
+          "expression": "expect(items, hasLength(1))"
+        },
+        {
+          "line": 96,
+          "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+        },
+        {
+          "line": 97,
+          "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+        },
+        {
+          "line": 98,
+          "expression": "expect(item['quantity'], 1)"
+        },
+        {
+          "line": 99,
+          "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+        },
+        {
+          "line": 100,
+          "expression": "expect(tester.takeException(), isNull)"
+        }
+      ],
+      "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+          "requirement_id": "SAL-002.physical_reads_writes",
+          "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+          "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+          "selector": "holding a sale cart persists its item and empties the active cart",
+          "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 27,
+          "end_line": 102,
+          "assertions": [
+            {
+              "line": 58,
+              "expression": "expect(scanner, findsOneWidget)"
+            },
+            {
+              "line": 68,
+              "expression": "expect(hold, findsOneWidget)"
+            },
+            {
+              "line": 74,
+              "expression": "expect(name, findsOneWidget)"
+            },
+            {
+              "line": 90,
+              "expression": "expect(carts, hasLength(1))"
+            },
+            {
+              "line": 92,
+              "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+            },
+            {
+              "line": 94,
+              "expression": "expect(items, hasLength(1))"
+            },
+            {
+              "line": 96,
+              "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+            },
+            {
+              "line": 97,
+              "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+            },
+            {
+              "line": 98,
+              "expression": "expect(item['quantity'], 1)"
+            },
+            {
+              "line": 99,
+              "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+            },
+            {
+              "line": 100,
+              "expression": "expect(tester.takeException(), isNull)"
+            }
+          ],
+          "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
           "worker": "M01-W1"
         }
       }
@@ -28847,9 +29103,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "MFG-001.normal",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -28911,9 +29167,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "MFG-001.normal",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -28975,9 +29231,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "MFG-001.calculation",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -29039,9 +29295,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "MFG-001.calculation",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -29103,9 +29359,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "MFG-001.physical_reads_writes",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -29167,9 +29423,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "MFG-001.physical_reads_writes",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -29231,9 +29487,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "MFG-001.cross_module",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -29295,9 +29551,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "MFG-001.cross_module",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -29359,9 +29615,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "MFG-001.failure_atomicity",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
       "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -29399,9 +29655,9 @@
         "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "MFG-001.failure_atomicity",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
           "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -29439,9 +29695,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "SET-006.normal",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "Exercises the store-profile settings route with a real settingsManage session grant and observes the requested currency configuration.",
@@ -29523,9 +29779,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "SET-006.calculation",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -29603,9 +29859,9 @@
         "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "SET-006.calculation",
-          "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
           "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
           "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -29683,7 +29939,727 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "requirement_id": "PRD-004.normal",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "reason": "Creates a category through the catalog owner with a catalogManage actor and checks its application-visible result.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 17,
+      "end_line": 106,
+      "assertions": [
+        {
+          "line": 37,
+          "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+        },
+        {
+          "line": 56,
+          "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+        },
+        {
+          "line": 57,
+          "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+        },
+        {
+          "line": 58,
+          "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+        },
+        {
+          "line": 59,
+          "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+        },
+        {
+          "line": 66,
+          "expression": "expect(persistedCategory.nameEn, 'Tools')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(persistedUnit.nameEn, 'Pack')"
+        },
+        {
+          "line": 69,
+          "expression": "expect(persistedProduct.category, 'Tools')"
+        },
+        {
+          "line": 70,
+          "expression": "expect(persistedProduct.unit, 'Pack')"
+        },
+        {
+          "line": 76,
+          "expression": "expect(updatedProduct.category, 'Hand tools')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(updatedProduct.unit, 'Box')"
+        },
+        {
+          "line": 91,
+          "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+        },
+        {
+          "line": 105,
+          "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+        }
+      ],
+      "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "requirement_id": "PRD-004.normal",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+          "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+          "reason": "Creates a category through the catalog owner with a catalogManage actor and checks its application-visible result.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 17,
+          "end_line": 106,
+          "assertions": [
+            {
+              "line": 37,
+              "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+            },
+            {
+              "line": 56,
+              "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+            },
+            {
+              "line": 57,
+              "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+            },
+            {
+              "line": 58,
+              "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+            },
+            {
+              "line": 59,
+              "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+            },
+            {
+              "line": 66,
+              "expression": "expect(persistedCategory.nameEn, 'Tools')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(persistedUnit.nameEn, 'Pack')"
+            },
+            {
+              "line": 69,
+              "expression": "expect(persistedProduct.category, 'Tools')"
+            },
+            {
+              "line": 70,
+              "expression": "expect(persistedProduct.unit, 'Pack')"
+            },
+            {
+              "line": 76,
+              "expression": "expect(updatedProduct.category, 'Hand tools')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(updatedProduct.unit, 'Box')"
+            },
+            {
+              "line": 91,
+              "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+            },
+            {
+              "line": 105,
+              "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+            }
+          ],
+          "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "requirement_id": "PRD-004.physical_reads_writes",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "reason": "Reads the newly created category from the independent SQLite catalog_categories source.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 17,
+      "end_line": 106,
+      "assertions": [
+        {
+          "line": 37,
+          "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+        },
+        {
+          "line": 56,
+          "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+        },
+        {
+          "line": 57,
+          "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+        },
+        {
+          "line": 58,
+          "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+        },
+        {
+          "line": 59,
+          "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+        },
+        {
+          "line": 66,
+          "expression": "expect(persistedCategory.nameEn, 'Tools')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(persistedUnit.nameEn, 'Pack')"
+        },
+        {
+          "line": 69,
+          "expression": "expect(persistedProduct.category, 'Tools')"
+        },
+        {
+          "line": 70,
+          "expression": "expect(persistedProduct.unit, 'Pack')"
+        },
+        {
+          "line": 76,
+          "expression": "expect(updatedProduct.category, 'Hand tools')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(updatedProduct.unit, 'Box')"
+        },
+        {
+          "line": 91,
+          "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+        },
+        {
+          "line": 105,
+          "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+        }
+      ],
+      "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "requirement_id": "PRD-004.physical_reads_writes",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+          "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+          "reason": "Reads the newly created category from the independent SQLite catalog_categories source.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 17,
+          "end_line": 106,
+          "assertions": [
+            {
+              "line": 37,
+              "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+            },
+            {
+              "line": 56,
+              "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+            },
+            {
+              "line": 57,
+              "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+            },
+            {
+              "line": 58,
+              "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+            },
+            {
+              "line": 59,
+              "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+            },
+            {
+              "line": 66,
+              "expression": "expect(persistedCategory.nameEn, 'Tools')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(persistedUnit.nameEn, 'Pack')"
+            },
+            {
+              "line": 69,
+              "expression": "expect(persistedProduct.category, 'Tools')"
+            },
+            {
+              "line": 70,
+              "expression": "expect(persistedProduct.unit, 'Pack')"
+            },
+            {
+              "line": 76,
+              "expression": "expect(updatedProduct.category, 'Hand tools')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(updatedProduct.unit, 'Box')"
+            },
+            {
+              "line": 91,
+              "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+            },
+            {
+              "line": 105,
+              "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+            }
+          ],
+          "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "requirement_id": "PRD-004.cross_module",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "reason": "Creates a product after the category and verifies the product consumer stores the category reference in memory and SQLite.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 17,
+      "end_line": 106,
+      "assertions": [
+        {
+          "line": 37,
+          "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+        },
+        {
+          "line": 56,
+          "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+        },
+        {
+          "line": 57,
+          "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+        },
+        {
+          "line": 58,
+          "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+        },
+        {
+          "line": 59,
+          "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+        },
+        {
+          "line": 66,
+          "expression": "expect(persistedCategory.nameEn, 'Tools')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(persistedUnit.nameEn, 'Pack')"
+        },
+        {
+          "line": 69,
+          "expression": "expect(persistedProduct.category, 'Tools')"
+        },
+        {
+          "line": 70,
+          "expression": "expect(persistedProduct.unit, 'Pack')"
+        },
+        {
+          "line": 76,
+          "expression": "expect(updatedProduct.category, 'Hand tools')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(updatedProduct.unit, 'Box')"
+        },
+        {
+          "line": 91,
+          "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+        },
+        {
+          "line": 105,
+          "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+        }
+      ],
+      "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The catalog owner changes category then unit references independently. The linked SQLite product receives both replacements, and the exact mutation payloads identify both product updates and both renamed catalog rows.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "requirement_id": "PRD-004.cross_module",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+          "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+          "reason": "Creates a product after the category and verifies the product consumer stores the category reference in memory and SQLite.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 17,
+          "end_line": 106,
+          "assertions": [
+            {
+              "line": 37,
+              "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+            },
+            {
+              "line": 56,
+              "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+            },
+            {
+              "line": 57,
+              "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+            },
+            {
+              "line": 58,
+              "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+            },
+            {
+              "line": 59,
+              "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+            },
+            {
+              "line": 66,
+              "expression": "expect(persistedCategory.nameEn, 'Tools')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(persistedUnit.nameEn, 'Pack')"
+            },
+            {
+              "line": 69,
+              "expression": "expect(persistedProduct.category, 'Tools')"
+            },
+            {
+              "line": 70,
+              "expression": "expect(persistedProduct.unit, 'Pack')"
+            },
+            {
+              "line": 76,
+              "expression": "expect(updatedProduct.category, 'Hand tools')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(updatedProduct.unit, 'Box')"
+            },
+            {
+              "line": 91,
+              "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+            },
+            {
+              "line": 105,
+              "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+            }
+          ],
+          "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "requirement_id": "PRD-010.normal",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "reason": "Creates a unit through the catalog owner with a catalogManage actor and checks its application-visible result.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 17,
+      "end_line": 106,
+      "assertions": [
+        {
+          "line": 37,
+          "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+        },
+        {
+          "line": 56,
+          "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+        },
+        {
+          "line": 57,
+          "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+        },
+        {
+          "line": 58,
+          "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+        },
+        {
+          "line": 59,
+          "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+        },
+        {
+          "line": 66,
+          "expression": "expect(persistedCategory.nameEn, 'Tools')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(persistedUnit.nameEn, 'Pack')"
+        },
+        {
+          "line": 69,
+          "expression": "expect(persistedProduct.category, 'Tools')"
+        },
+        {
+          "line": 70,
+          "expression": "expect(persistedProduct.unit, 'Pack')"
+        },
+        {
+          "line": 76,
+          "expression": "expect(updatedProduct.category, 'Hand tools')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(updatedProduct.unit, 'Box')"
+        },
+        {
+          "line": 91,
+          "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+        },
+        {
+          "line": 105,
+          "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+        }
+      ],
+      "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "requirement_id": "PRD-010.normal",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+          "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+          "reason": "Creates a unit through the catalog owner with a catalogManage actor and checks its application-visible result.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 17,
+          "end_line": 106,
+          "assertions": [
+            {
+              "line": 37,
+              "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+            },
+            {
+              "line": 56,
+              "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+            },
+            {
+              "line": 57,
+              "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+            },
+            {
+              "line": 58,
+              "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+            },
+            {
+              "line": 59,
+              "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+            },
+            {
+              "line": 66,
+              "expression": "expect(persistedCategory.nameEn, 'Tools')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(persistedUnit.nameEn, 'Pack')"
+            },
+            {
+              "line": 69,
+              "expression": "expect(persistedProduct.category, 'Tools')"
+            },
+            {
+              "line": 70,
+              "expression": "expect(persistedProduct.unit, 'Pack')"
+            },
+            {
+              "line": 76,
+              "expression": "expect(updatedProduct.category, 'Hand tools')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(updatedProduct.unit, 'Box')"
+            },
+            {
+              "line": 91,
+              "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+            },
+            {
+              "line": 105,
+              "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+            }
+          ],
+          "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "requirement_id": "PRD-010.cross_module",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "reason": "Creates a product after the unit and verifies the product consumer stores the unit reference in memory and SQLite.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 17,
+      "end_line": 106,
+      "assertions": [
+        {
+          "line": 37,
+          "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+        },
+        {
+          "line": 56,
+          "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+        },
+        {
+          "line": 57,
+          "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+        },
+        {
+          "line": 58,
+          "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+        },
+        {
+          "line": 59,
+          "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+        },
+        {
+          "line": 66,
+          "expression": "expect(persistedCategory.nameEn, 'Tools')"
+        },
+        {
+          "line": 67,
+          "expression": "expect(persistedUnit.nameEn, 'Pack')"
+        },
+        {
+          "line": 69,
+          "expression": "expect(persistedProduct.category, 'Tools')"
+        },
+        {
+          "line": 70,
+          "expression": "expect(persistedProduct.unit, 'Pack')"
+        },
+        {
+          "line": 76,
+          "expression": "expect(updatedProduct.category, 'Hand tools')"
+        },
+        {
+          "line": 77,
+          "expression": "expect(updatedProduct.unit, 'Box')"
+        },
+        {
+          "line": 91,
+          "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+        },
+        {
+          "line": 105,
+          "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+        }
+      ],
+      "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The catalog owner changes category then unit references independently. The linked SQLite product receives both replacements, and the exact mutation payloads identify both product updates and both renamed catalog rows.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "requirement_id": "PRD-010.cross_module",
+          "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+          "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+          "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+          "reason": "Creates a product after the unit and verifies the product consumer stores the unit reference in memory and SQLite.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 17,
+          "end_line": 106,
+          "assertions": [
+            {
+              "line": 37,
+              "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+            },
+            {
+              "line": 56,
+              "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+            },
+            {
+              "line": 57,
+              "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+            },
+            {
+              "line": 58,
+              "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+            },
+            {
+              "line": 59,
+              "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+            },
+            {
+              "line": 66,
+              "expression": "expect(persistedCategory.nameEn, 'Tools')"
+            },
+            {
+              "line": 67,
+              "expression": "expect(persistedUnit.nameEn, 'Pack')"
+            },
+            {
+              "line": 69,
+              "expression": "expect(persistedProduct.category, 'Tools')"
+            },
+            {
+              "line": 70,
+              "expression": "expect(persistedProduct.unit, 'Pack')"
+            },
+            {
+              "line": 76,
+              "expression": "expect(updatedProduct.category, 'Hand tools')"
+            },
+            {
+              "line": 77,
+              "expression": "expect(updatedProduct.unit, 'Box')"
+            },
+            {
+              "line": 91,
+              "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+            },
+            {
+              "line": 105,
+              "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+            }
+          ],
+          "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "SET-010.normal",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29715,7 +30691,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "SET-010.normal",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29747,7 +30723,7 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "SET-010.restart",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29779,7 +30755,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+          "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
           "requirement_id": "SET-010.restart",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -29811,9 +30787,9 @@
     },
     {
       "manager": "M02",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "requirement_id": "SET-006.permissions",
-      "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "A session whose AppUser.extraPermissions and effective permissions contain settingsView but not settingsManage is denied with no profile mutation; a settingsManage actor is then allowed.",
@@ -30679,9 +31655,9 @@
     },
     {
       "manager": "M03",
-      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
       "requirement_id": "SYS-006.normal",
-      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -30727,9 +31703,9 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "head": "864ff3ffc039811e67aebc85d0316c7039206244",
           "requirement_id": "SYS-006.normal",
-          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -30775,9 +31751,9 @@
     },
     {
       "manager": "M03",
-      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
       "requirement_id": "SYS-006.sync",
-      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -30823,9 +31799,9 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "head": "864ff3ffc039811e67aebc85d0316c7039206244",
           "requirement_id": "SYS-006.sync",
-          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -30871,9 +31847,9 @@
     },
     {
       "manager": "M03",
-      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
       "requirement_id": "SYS-006.invalid_boundary",
-      "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rejects malformed host snapshot without changing SQLite",
       "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -30915,9 +31891,9 @@
         "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "head": "864ff3ffc039811e67aebc85d0316c7039206244",
           "requirement_id": "SYS-006.invalid_boundary",
-          "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+          "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rejects malformed host snapshot without changing SQLite",
           "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -30953,6 +31929,214 @@
             }
           ],
           "declaration_sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+      "requirement_id": "AUX-017.normal",
+      "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+      "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+      "selector": "M03 maintenance exports the diagnostic report to the selected file",
+      "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 46,
+      "assertions": [
+        {
+          "line": 29,
+          "expression": "expect(exportButton, findsOneWidget)"
+        },
+        {
+          "line": 30,
+          "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+        },
+        {
+          "line": 39,
+          "expression": "expect(picker.requests, hasLength(1))"
+        },
+        {
+          "line": 40,
+          "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+        },
+        {
+          "line": 41,
+          "expression": "expect(picker.requests.single, endsWith('.json'))"
+        },
+        {
+          "line": 42,
+          "expression": "expect(report, isA<Map<String, dynamic>>())"
+        },
+        {
+          "line": 43,
+          "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+        },
+        {
+          "line": 45,
+          "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+        }
+      ],
+      "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+          "requirement_id": "AUX-017.normal",
+          "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+          "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+          "selector": "M03 maintenance exports the diagnostic report to the selected file",
+          "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 46,
+          "assertions": [
+            {
+              "line": 29,
+              "expression": "expect(exportButton, findsOneWidget)"
+            },
+            {
+              "line": 30,
+              "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+            },
+            {
+              "line": 39,
+              "expression": "expect(picker.requests, hasLength(1))"
+            },
+            {
+              "line": 40,
+              "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+            },
+            {
+              "line": 41,
+              "expression": "expect(picker.requests.single, endsWith('.json'))"
+            },
+            {
+              "line": 42,
+              "expression": "expect(report, isA<Map<String, dynamic>>())"
+            },
+            {
+              "line": 43,
+              "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+            },
+            {
+              "line": 45,
+              "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+            }
+          ],
+          "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+      "requirement_id": "AUX-017.physical_reads_writes",
+      "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+      "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+      "selector": "M03 maintenance exports the diagnostic report to the selected file",
+      "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 46,
+      "assertions": [
+        {
+          "line": 29,
+          "expression": "expect(exportButton, findsOneWidget)"
+        },
+        {
+          "line": 30,
+          "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+        },
+        {
+          "line": 39,
+          "expression": "expect(picker.requests, hasLength(1))"
+        },
+        {
+          "line": 40,
+          "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+        },
+        {
+          "line": 41,
+          "expression": "expect(picker.requests.single, endsWith('.json'))"
+        },
+        {
+          "line": 42,
+          "expression": "expect(report, isA<Map<String, dynamic>>())"
+        },
+        {
+          "line": 43,
+          "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+        },
+        {
+          "line": 45,
+          "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+        }
+      ],
+      "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+          "requirement_id": "AUX-017.physical_reads_writes",
+          "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+          "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+          "selector": "M03 maintenance exports the diagnostic report to the selected file",
+          "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 46,
+          "assertions": [
+            {
+              "line": 29,
+              "expression": "expect(exportButton, findsOneWidget)"
+            },
+            {
+              "line": 30,
+              "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+            },
+            {
+              "line": 39,
+              "expression": "expect(picker.requests, hasLength(1))"
+            },
+            {
+              "line": 40,
+              "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+            },
+            {
+              "line": 41,
+              "expression": "expect(picker.requests.single, endsWith('.json'))"
+            },
+            {
+              "line": 42,
+              "expression": "expect(report, isA<Map<String, dynamic>>())"
+            },
+            {
+              "line": 43,
+              "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+            },
+            {
+              "line": 45,
+              "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+            }
+          ],
+          "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
           "worker": "M03-W2"
         }
       }
@@ -44533,9 +45717,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-008.calculation",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -44619,9 +45803,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-008.normal",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -44705,9 +45889,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-008.physical_reads_writes",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -44791,9 +45975,9 @@
       "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-005.permissions",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
         "selector": "accounting viewer can open the tax report without posting controls",
         "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -44853,9 +46037,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-018.normal",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -44919,9 +46103,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-018.physical_reads_writes",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -44985,9 +46169,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "requirement_id": "RPT-018.permissions",
-        "witness_ref": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -45043,6 +46227,138 @@
           }
         ],
         "declaration_sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
+        "worker": "M01-W1"
+      }
+    },
+    "SAL-002.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
+      "case": {
+        "manager": "M01",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+        "requirement_id": "SAL-002.normal",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+        "selector": "holding a sale cart persists its item and empties the active cart",
+        "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 27,
+        "end_line": 102,
+        "assertions": [
+          {
+            "line": 58,
+            "expression": "expect(scanner, findsOneWidget)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(hold, findsOneWidget)"
+          },
+          {
+            "line": 74,
+            "expression": "expect(name, findsOneWidget)"
+          },
+          {
+            "line": 90,
+            "expression": "expect(carts, hasLength(1))"
+          },
+          {
+            "line": 92,
+            "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+          },
+          {
+            "line": 94,
+            "expression": "expect(items, hasLength(1))"
+          },
+          {
+            "line": 96,
+            "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+          },
+          {
+            "line": 97,
+            "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+          },
+          {
+            "line": 98,
+            "expression": "expect(item['quantity'], 1)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+          },
+          {
+            "line": 100,
+            "expression": "expect(tester.takeException(), isNull)"
+          }
+        ],
+        "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
+        "worker": "M01-W1"
+      }
+    },
+    "SAL-002.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
+      "case": {
+        "manager": "M01",
+        "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+        "requirement_id": "SAL-002.physical_reads_writes",
+        "witness_ref": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+        "selector": "holding a sale cart persists its item and empties the active cart",
+        "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 27,
+        "end_line": 102,
+        "assertions": [
+          {
+            "line": 58,
+            "expression": "expect(scanner, findsOneWidget)"
+          },
+          {
+            "line": 68,
+            "expression": "expect(hold, findsOneWidget)"
+          },
+          {
+            "line": 74,
+            "expression": "expect(name, findsOneWidget)"
+          },
+          {
+            "line": 90,
+            "expression": "expect(carts, hasLength(1))"
+          },
+          {
+            "line": 92,
+            "expression": "expect(cart['name'], 'M01 W1 evening cart')"
+          },
+          {
+            "line": 94,
+            "expression": "expect(items, hasLength(1))"
+          },
+          {
+            "line": 96,
+            "expression": "expect(item['productId'], 'm01-w1-held-cart-product')"
+          },
+          {
+            "line": 97,
+            "expression": "expect(item['productName'], 'M01 W1 held cart probe')"
+          },
+          {
+            "line": 98,
+            "expression": "expect(item['quantity'], 1)"
+          },
+          {
+            "line": 99,
+            "expression": "expect(find.text('${tr.text('items')}: 0'), findsOneWidget)"
+          },
+          {
+            "line": 100,
+            "expression": "expect(tester.takeException(), isNull)"
+          }
+        ],
+        "declaration_sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
         "worker": "M01-W1"
       }
     },
@@ -45350,9 +46666,9 @@
       "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-011.permissions",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
         "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
         "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
@@ -46285,9 +47601,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "MFG-001.normal",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -46351,9 +47667,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "MFG-001.calculation",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -46417,9 +47733,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "MFG-001.physical_reads_writes",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -46483,9 +47799,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "MFG-001.cross_module",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -46549,9 +47865,9 @@
       "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "MFG-001.failure_atomicity",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
         "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -46591,9 +47907,9 @@
       "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "SET-006.calculation",
-        "witness_ref": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
         "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
         "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -46668,12 +47984,382 @@
         "worker": "M02-W1"
       }
     },
+    "PRD-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+      "case": {
+        "manager": "M02",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "requirement_id": "PRD-004.normal",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+        "reason": "Creates a category through the catalog owner with a catalogManage actor and checks its application-visible result.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 37,
+            "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+          },
+          {
+            "line": 56,
+            "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+          },
+          {
+            "line": 57,
+            "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+          },
+          {
+            "line": 58,
+            "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+          },
+          {
+            "line": 59,
+            "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedCategory.nameEn, 'Tools')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedUnit.nameEn, 'Pack')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(persistedProduct.category, 'Tools')"
+          },
+          {
+            "line": 70,
+            "expression": "expect(persistedProduct.unit, 'Pack')"
+          },
+          {
+            "line": 76,
+            "expression": "expect(updatedProduct.category, 'Hand tools')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(updatedProduct.unit, 'Box')"
+          },
+          {
+            "line": 91,
+            "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+          },
+          {
+            "line": 105,
+            "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+          }
+        ],
+        "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+        "worker": "M02-W1"
+      }
+    },
+    "PRD-004.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+      "case": {
+        "manager": "M02",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "requirement_id": "PRD-004.physical_reads_writes",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+        "reason": "Reads the newly created category from the independent SQLite catalog_categories source.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 37,
+            "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+          },
+          {
+            "line": 56,
+            "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+          },
+          {
+            "line": 57,
+            "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+          },
+          {
+            "line": 58,
+            "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+          },
+          {
+            "line": 59,
+            "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedCategory.nameEn, 'Tools')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedUnit.nameEn, 'Pack')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(persistedProduct.category, 'Tools')"
+          },
+          {
+            "line": 70,
+            "expression": "expect(persistedProduct.unit, 'Pack')"
+          },
+          {
+            "line": 76,
+            "expression": "expect(updatedProduct.category, 'Hand tools')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(updatedProduct.unit, 'Box')"
+          },
+          {
+            "line": 91,
+            "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+          },
+          {
+            "line": 105,
+            "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+          }
+        ],
+        "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+        "worker": "M02-W1"
+      }
+    },
+    "PRD-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The catalog owner changes category then unit references independently. The linked SQLite product receives both replacements, and the exact mutation payloads identify both product updates and both renamed catalog rows.",
+      "case": {
+        "manager": "M02",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "requirement_id": "PRD-004.cross_module",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+        "reason": "Creates a product after the category and verifies the product consumer stores the category reference in memory and SQLite.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 37,
+            "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+          },
+          {
+            "line": 56,
+            "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+          },
+          {
+            "line": 57,
+            "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+          },
+          {
+            "line": 58,
+            "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+          },
+          {
+            "line": 59,
+            "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedCategory.nameEn, 'Tools')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedUnit.nameEn, 'Pack')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(persistedProduct.category, 'Tools')"
+          },
+          {
+            "line": 70,
+            "expression": "expect(persistedProduct.unit, 'Pack')"
+          },
+          {
+            "line": 76,
+            "expression": "expect(updatedProduct.category, 'Hand tools')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(updatedProduct.unit, 'Box')"
+          },
+          {
+            "line": 91,
+            "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+          },
+          {
+            "line": 105,
+            "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+          }
+        ],
+        "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+        "worker": "M02-W1"
+      }
+    },
+    "PRD-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An actor with the explicit taxonomy and product create grants calls the catalog owner routes. The live category and unit and separate SQLite catalog rows have the exact identifiers and labels.",
+      "case": {
+        "manager": "M02",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "requirement_id": "PRD-010.normal",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+        "reason": "Creates a unit through the catalog owner with a catalogManage actor and checks its application-visible result.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 37,
+            "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+          },
+          {
+            "line": 56,
+            "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+          },
+          {
+            "line": 57,
+            "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+          },
+          {
+            "line": 58,
+            "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+          },
+          {
+            "line": 59,
+            "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedCategory.nameEn, 'Tools')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedUnit.nameEn, 'Pack')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(persistedProduct.category, 'Tools')"
+          },
+          {
+            "line": 70,
+            "expression": "expect(persistedProduct.unit, 'Pack')"
+          },
+          {
+            "line": 76,
+            "expression": "expect(updatedProduct.category, 'Hand tools')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(updatedProduct.unit, 'Box')"
+          },
+          {
+            "line": 91,
+            "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+          },
+          {
+            "line": 105,
+            "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+          }
+        ],
+        "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+        "worker": "M02-W1"
+      }
+    },
+    "PRD-010.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The catalog owner changes category then unit references independently. The linked SQLite product receives both replacements, and the exact mutation payloads identify both product updates and both renamed catalog rows.",
+      "case": {
+        "manager": "M02",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "requirement_id": "PRD-010.cross_module",
+        "witness_ref": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+        "reason": "Creates a product after the unit and verifies the product consumer stores the unit reference in memory and SQLite.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 106,
+        "assertions": [
+          {
+            "line": 37,
+            "expression": "expect(store.security.hasPermission(AppPermission.catalogManage), isTrue)"
+          },
+          {
+            "line": 56,
+            "expression": "expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools')"
+          },
+          {
+            "line": 57,
+            "expression": "expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack')"
+          },
+          {
+            "line": 58,
+            "expression": "expect(store.catalog.productById(product.id)?.category, 'Tools')"
+          },
+          {
+            "line": 59,
+            "expression": "expect(store.catalog.productById(product.id)?.unit, 'Pack')"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedCategory.nameEn, 'Tools')"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedUnit.nameEn, 'Pack')"
+          },
+          {
+            "line": 69,
+            "expression": "expect(persistedProduct.category, 'Tools')"
+          },
+          {
+            "line": 70,
+            "expression": "expect(persistedProduct.unit, 'Pack')"
+          },
+          {
+            "line": 76,
+            "expression": "expect(updatedProduct.category, 'Hand tools')"
+          },
+          {
+            "line": 77,
+            "expression": "expect(updatedProduct.unit, 'Box')"
+          },
+          {
+            "line": 91,
+            "expression": "expect(references, unorderedEquals([ ('Hand tools', 'Pack'), ('Hand tools', 'Box'), ]))"
+          },
+          {
+            "line": 105,
+            "expression": "expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]))"
+          }
+        ],
+        "declaration_sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+        "worker": "M02-W1"
+      }
+    },
     "SET-010.normal": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "SET-010.normal",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -46707,7 +48393,7 @@
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+        "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
         "requirement_id": "SET-010.restart",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -46975,9 +48661,9 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "head": "864ff3ffc039811e67aebc85d0316c7039206244",
         "requirement_id": "SYS-006.normal",
-        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -47025,9 +48711,9 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "head": "864ff3ffc039811e67aebc85d0316c7039206244",
         "requirement_id": "SYS-006.sync",
-        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -47075,9 +48761,9 @@
       "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
       "case": {
         "manager": "M03",
-        "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "head": "864ff3ffc039811e67aebc85d0316c7039206244",
         "requirement_id": "SYS-006.invalid_boundary",
-        "witness_ref": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+        "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rejects malformed host snapshot without changing SQLite",
         "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -47113,6 +48799,114 @@
           }
         ],
         "declaration_sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
+        "worker": "M03-W2"
+      }
+    },
+    "AUX-017.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
+      "case": {
+        "manager": "M03",
+        "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+        "requirement_id": "AUX-017.normal",
+        "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+        "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+        "selector": "M03 maintenance exports the diagnostic report to the selected file",
+        "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 46,
+        "assertions": [
+          {
+            "line": 29,
+            "expression": "expect(exportButton, findsOneWidget)"
+          },
+          {
+            "line": 30,
+            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+          },
+          {
+            "line": 39,
+            "expression": "expect(picker.requests, hasLength(1))"
+          },
+          {
+            "line": 40,
+            "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+          },
+          {
+            "line": 41,
+            "expression": "expect(picker.requests.single, endsWith('.json'))"
+          },
+          {
+            "line": 42,
+            "expression": "expect(report, isA<Map<String, dynamic>>())"
+          },
+          {
+            "line": 43,
+            "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+          },
+          {
+            "line": 45,
+            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+          }
+        ],
+        "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
+        "worker": "M03-W2"
+      }
+    },
+    "AUX-017.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
+      "case": {
+        "manager": "M03",
+        "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+        "requirement_id": "AUX-017.physical_reads_writes",
+        "witness_ref": "864ff3ffc039811e67aebc85d0316c7039206244",
+        "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+        "selector": "M03 maintenance exports the diagnostic report to the selected file",
+        "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 46,
+        "assertions": [
+          {
+            "line": 29,
+            "expression": "expect(exportButton, findsOneWidget)"
+          },
+          {
+            "line": 30,
+            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
+          },
+          {
+            "line": 39,
+            "expression": "expect(picker.requests, hasLength(1))"
+          },
+          {
+            "line": 40,
+            "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
+          },
+          {
+            "line": 41,
+            "expression": "expect(picker.requests.single, endsWith('.json'))"
+          },
+          {
+            "line": 42,
+            "expression": "expect(report, isA<Map<String, dynamic>>())"
+          },
+          {
+            "line": 43,
+            "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
+          },
+          {
+            "line": 45,
+            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+          }
+        ],
+        "declaration_sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
         "worker": "M03-W2"
       }
     },
@@ -48584,9 +50378,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -48653,9 +50447,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -48734,9 +50528,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -48815,9 +50609,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -48888,9 +50682,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -48961,9 +50755,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -49034,9 +50828,9 @@
       "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.failure_atomicity",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "a late purchase settlement journal fault rolls back the allocation",
         "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
@@ -49119,9 +50913,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.normal",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -49184,9 +50978,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.physical_reads_writes",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -49249,9 +51043,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.cross_module",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -49314,9 +51108,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.retry_idempotency",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -49379,9 +51173,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.concurrency",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -49444,9 +51238,9 @@
       "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.failure_atomicity",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "late customer ledger fault rolls back the unallocated receipt posting",
         "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
@@ -49481,9 +51275,9 @@
       "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.permissions",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "customer view without payment permission leaves no account receipt",
         "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
@@ -49518,9 +51312,9 @@
       "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "PUR-009.reversal",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "reversing an allocated supplier voucher restores the open purchase debt",
         "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
@@ -49575,56 +51369,591 @@
       "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "requirement_id": "CUS-004.restart",
-        "witness_ref": "0df8073bd0d5aa9dfb0027157312d809e628616b",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "an unallocated customer receipt remains readable after store reopen",
         "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 165,
-        "end_line": 203,
+        "line": 214,
+        "end_line": 252,
         "assertions": [
           {
-            "line": 169,
+            "line": 218,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 174,
+            "line": 223,
             "expression": "expect(foundation.sqliteFoundationReady, isTrue)"
           },
           {
-            "line": 187,
+            "line": 236,
             "expression": "expect(await _receiptCount(), 1)"
           },
           {
-            "line": 197,
+            "line": 246,
             "expression": "expect(voucher.read<String>('status'), 'posted')"
           },
           {
-            "line": 198,
+            "line": 247,
             "expression": "expect(voucher.read<double>('unallocated_amount'), 16.50)"
           },
           {
-            "line": 199,
+            "line": 248,
             "expression": "expect(ledger.referenceId, voucher.read<String>('id'))"
           },
           {
-            "line": 200,
+            "line": 249,
             "expression": "expect(ledger.type, 'paymentReceived')"
           },
           {
-            "line": 201,
+            "line": 250,
             "expression": "expect(ledger.debit, 0)"
           },
           {
-            "line": 202,
+            "line": 251,
             "expression": "expect(ledger.credit, 20)"
           }
         ],
         "declaration_sha256": "15551f4c2dd772b6f02de828b62a069bac2f68470a55585b0bdcdccc49be84b8"
+      }
+    },
+    "DLV-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An independent SQLite join boundary reads the exact draft header and single sale-linked line including quantity and unit price.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "DLV-001.physical_reads_writes",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "a draft delivery note and its create event survive SQLite reopen",
+        "reason": "An independent SQLite join boundary reads the exact draft header and single sale-linked line including quantity and unit price.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 198,
+        "end_line": 270,
+        "assertions": [
+          {
+            "line": 211,
+            "expression": "expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          },
+          {
+            "line": 223,
+            "expression": "expect(note.read<String>('id'), created.id)"
+          },
+          {
+            "line": 224,
+            "expression": "expect(note.read<String>('delivery_no'), created.deliveryNo)"
+          },
+          {
+            "line": 225,
+            "expression": "expect(note.read<String>('invoice_no'), sale.invoiceNo)"
+          },
+          {
+            "line": 226,
+            "expression": "expect(note.read<String>('customer_name'), 'Delivery evidence customer')"
+          },
+          {
+            "line": 227,
+            "expression": "expect(note.read<String>('status'), 'Draft')"
+          },
+          {
+            "line": 228,
+            "expression": "expect(note.read<String>('note'), 'Leave at receiving')"
+          },
+          {
+            "line": 237,
+            "expression": "expect(item.read<String>('product_id'), 'audit-quote-product')"
+          },
+          {
+            "line": 238,
+            "expression": "expect(item.read<double>('quantity'), 2)"
+          },
+          {
+            "line": 239,
+            "expression": "expect(item.read<double>('unit_price'), 10)"
+          },
+          {
+            "line": 248,
+            "expression": "expect(event.read<String>('operation'), 'create')"
+          },
+          {
+            "line": 251,
+            "expression": "expect(payload['id'], created.id)"
+          },
+          {
+            "line": 252,
+            "expression": "expect(payload['saleId'], sale.id)"
+          },
+          {
+            "line": 253,
+            "expression": "expect(payload['status'], 'Draft')"
+          },
+          {
+            "line": 254,
+            "expression": "expect(payload['note'], 'Leave at receiving')"
+          },
+          {
+            "line": 255,
+            "expression": "expect(payload['items'], [ allOf( containsPair('productId', 'audit-quote-product'), containsPair('quantity', 2), ), ])"
+          },
+          {
+            "line": 265,
+            "expression": "expect(restored.id, created.id)"
+          },
+          {
+            "line": 266,
+            "expression": "expect(restored.status, 'Draft')"
+          },
+          {
+            "line": 267,
+            "expression": "expect(restored.items.single.quantity, 2)"
+          },
+          {
+            "line": 268,
+            "expression": "expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          }
+        ],
+        "declaration_sha256": "b83da7c3f8809b1351a18668601dda069ec65efe92eff43ef0a730c48ccc5cc4"
+      }
+    },
+    "DLV-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the first store and database close, a fresh store and reopened persisted SQLite file recover the same draft, source invoice, line and stock balance.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "DLV-001.restart",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "a draft delivery note and its create event survive SQLite reopen",
+        "reason": "After the first store and database close, a fresh store and reopened persisted SQLite file recover the same draft, source invoice, line and stock balance.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 198,
+        "end_line": 270,
+        "assertions": [
+          {
+            "line": 211,
+            "expression": "expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          },
+          {
+            "line": 223,
+            "expression": "expect(note.read<String>('id'), created.id)"
+          },
+          {
+            "line": 224,
+            "expression": "expect(note.read<String>('delivery_no'), created.deliveryNo)"
+          },
+          {
+            "line": 225,
+            "expression": "expect(note.read<String>('invoice_no'), sale.invoiceNo)"
+          },
+          {
+            "line": 226,
+            "expression": "expect(note.read<String>('customer_name'), 'Delivery evidence customer')"
+          },
+          {
+            "line": 227,
+            "expression": "expect(note.read<String>('status'), 'Draft')"
+          },
+          {
+            "line": 228,
+            "expression": "expect(note.read<String>('note'), 'Leave at receiving')"
+          },
+          {
+            "line": 237,
+            "expression": "expect(item.read<String>('product_id'), 'audit-quote-product')"
+          },
+          {
+            "line": 238,
+            "expression": "expect(item.read<double>('quantity'), 2)"
+          },
+          {
+            "line": 239,
+            "expression": "expect(item.read<double>('unit_price'), 10)"
+          },
+          {
+            "line": 248,
+            "expression": "expect(event.read<String>('operation'), 'create')"
+          },
+          {
+            "line": 251,
+            "expression": "expect(payload['id'], created.id)"
+          },
+          {
+            "line": 252,
+            "expression": "expect(payload['saleId'], sale.id)"
+          },
+          {
+            "line": 253,
+            "expression": "expect(payload['status'], 'Draft')"
+          },
+          {
+            "line": 254,
+            "expression": "expect(payload['note'], 'Leave at receiving')"
+          },
+          {
+            "line": 255,
+            "expression": "expect(payload['items'], [ allOf( containsPair('productId', 'audit-quote-product'), containsPair('quantity', 2), ), ])"
+          },
+          {
+            "line": 265,
+            "expression": "expect(restored.id, created.id)"
+          },
+          {
+            "line": 266,
+            "expression": "expect(restored.status, 'Draft')"
+          },
+          {
+            "line": 267,
+            "expression": "expect(restored.items.single.quantity, 2)"
+          },
+          {
+            "line": 268,
+            "expression": "expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          }
+        ],
+        "declaration_sha256": "b83da7c3f8809b1351a18668601dda069ec65efe92eff43ef0a730c48ccc5cc4"
+      }
+    },
+    "DLV-001.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "One durable delivery_note create envelope for the exact note contains the stable sale link, Draft state, trimmed instruction, and one line with the expected product and quantity.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "DLV-001.sync",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "a draft delivery note and its create event survive SQLite reopen",
+        "reason": "One durable delivery_note create envelope for the exact note contains the stable sale link, Draft state, trimmed instruction, and one line with the expected product and quantity.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 198,
+        "end_line": 270,
+        "assertions": [
+          {
+            "line": 211,
+            "expression": "expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          },
+          {
+            "line": 223,
+            "expression": "expect(note.read<String>('id'), created.id)"
+          },
+          {
+            "line": 224,
+            "expression": "expect(note.read<String>('delivery_no'), created.deliveryNo)"
+          },
+          {
+            "line": 225,
+            "expression": "expect(note.read<String>('invoice_no'), sale.invoiceNo)"
+          },
+          {
+            "line": 226,
+            "expression": "expect(note.read<String>('customer_name'), 'Delivery evidence customer')"
+          },
+          {
+            "line": 227,
+            "expression": "expect(note.read<String>('status'), 'Draft')"
+          },
+          {
+            "line": 228,
+            "expression": "expect(note.read<String>('note'), 'Leave at receiving')"
+          },
+          {
+            "line": 237,
+            "expression": "expect(item.read<String>('product_id'), 'audit-quote-product')"
+          },
+          {
+            "line": 238,
+            "expression": "expect(item.read<double>('quantity'), 2)"
+          },
+          {
+            "line": 239,
+            "expression": "expect(item.read<double>('unit_price'), 10)"
+          },
+          {
+            "line": 248,
+            "expression": "expect(event.read<String>('operation'), 'create')"
+          },
+          {
+            "line": 251,
+            "expression": "expect(payload['id'], created.id)"
+          },
+          {
+            "line": 252,
+            "expression": "expect(payload['saleId'], sale.id)"
+          },
+          {
+            "line": 253,
+            "expression": "expect(payload['status'], 'Draft')"
+          },
+          {
+            "line": 254,
+            "expression": "expect(payload['note'], 'Leave at receiving')"
+          },
+          {
+            "line": 255,
+            "expression": "expect(payload['items'], [ allOf( containsPair('productId', 'audit-quote-product'), containsPair('quantity', 2), ), ])"
+          },
+          {
+            "line": 265,
+            "expression": "expect(restored.id, created.id)"
+          },
+          {
+            "line": 266,
+            "expression": "expect(restored.status, 'Draft')"
+          },
+          {
+            "line": 267,
+            "expression": "expect(restored.items.single.quantity, 2)"
+          },
+          {
+            "line": 268,
+            "expression": "expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 3)"
+          }
+        ],
+        "declaration_sha256": "b83da7c3f8809b1351a18668601dda069ec65efe92eff43ef0a730c48ccc5cc4"
+      }
+    },
+    "QUO-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Direct SQLite observation checks the exact draft header, USD currency, note, valid-until date, discount and its persisted quantity and price.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "QUO-001.physical_reads_writes",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "a draft quotation retains its saved terms and line after SQLite reopen",
+        "reason": "Direct SQLite observation checks the exact draft header, USD currency, note, valid-until date, discount and its persisted quantity and price.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 113,
+        "end_line": 162,
+        "assertions": [
+          {
+            "line": 135,
+            "expression": "expect(quote.read<String>('quotation_no'), created.quotationNo)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(quote.read<String>('customer_name'), 'Warehouse customer')"
+          },
+          {
+            "line": 137,
+            "expression": "expect(quote.read<String>('status'), 'Draft')"
+          },
+          {
+            "line": 138,
+            "expression": "expect(quote.read<double>('discount'), 2)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(quote.read<String>('invoice_currency'), 'USD')"
+          },
+          {
+            "line": 140,
+            "expression": "expect(quote.read<String>('note'), 'Collection at warehouse')"
+          },
+          {
+            "line": 141,
+            "expression": "expect(DateTime.parse(quote.read<String>('valid_until')).toUtc(), deadline)"
+          },
+          {
+            "line": 150,
+            "expression": "expect(line.read<String>('product_id'), 'audit-quote-product')"
+          },
+          {
+            "line": 151,
+            "expression": "expect(line.read<double>('quantity'), 2)"
+          },
+          {
+            "line": 152,
+            "expression": "expect(line.read<double>('unit_price'), 10)"
+          },
+          {
+            "line": 157,
+            "expression": "expect(restored.id, created.id)"
+          },
+          {
+            "line": 158,
+            "expression": "expect(restored.total, 18)"
+          },
+          {
+            "line": 159,
+            "expression": "expect(restored.validUntil?.toUtc(), deadline)"
+          },
+          {
+            "line": 160,
+            "expression": "expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 5)"
+          }
+        ],
+        "declaration_sha256": "086ba93b627cb549abeef61c531e1e5923e0cc9081ad6d180116fe1b31e0c9ac"
+      }
+    },
+    "QUO-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After closing the original store and SQLite, a fresh store reads the same quotation and validity date and computes the unchanged net total of 18, with the pre-quotation stock balance still 5.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "QUO-001.restart",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "a draft quotation retains its saved terms and line after SQLite reopen",
+        "reason": "After closing the original store and SQLite, a fresh store reads the same quotation and validity date and computes the unchanged net total of 18, with the pre-quotation stock balance still 5.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 113,
+        "end_line": 162,
+        "assertions": [
+          {
+            "line": 135,
+            "expression": "expect(quote.read<String>('quotation_no'), created.quotationNo)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(quote.read<String>('customer_name'), 'Warehouse customer')"
+          },
+          {
+            "line": 137,
+            "expression": "expect(quote.read<String>('status'), 'Draft')"
+          },
+          {
+            "line": 138,
+            "expression": "expect(quote.read<double>('discount'), 2)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(quote.read<String>('invoice_currency'), 'USD')"
+          },
+          {
+            "line": 140,
+            "expression": "expect(quote.read<String>('note'), 'Collection at warehouse')"
+          },
+          {
+            "line": 141,
+            "expression": "expect(DateTime.parse(quote.read<String>('valid_until')).toUtc(), deadline)"
+          },
+          {
+            "line": 150,
+            "expression": "expect(line.read<String>('product_id'), 'audit-quote-product')"
+          },
+          {
+            "line": 151,
+            "expression": "expect(line.read<double>('quantity'), 2)"
+          },
+          {
+            "line": 152,
+            "expression": "expect(line.read<double>('unit_price'), 10)"
+          },
+          {
+            "line": 157,
+            "expression": "expect(restored.id, created.id)"
+          },
+          {
+            "line": 158,
+            "expression": "expect(restored.total, 18)"
+          },
+          {
+            "line": 159,
+            "expression": "expect(restored.validUntil?.toUtc(), deadline)"
+          },
+          {
+            "line": 160,
+            "expression": "expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 5)"
+          }
+        ],
+        "declaration_sha256": "086ba93b627cb549abeef61c531e1e5923e0cc9081ad6d180116fe1b31e0c9ac"
+      }
+    },
+    "QUO-003.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the owning delete operation, independently read the exact SQLite quotation identifier, preserved number and timestamped tombstone.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "QUO-003.physical_reads_writes",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "deleting a quotation has no effect on sales or stock",
+        "reason": "After the owning delete operation, independently read the exact SQLite quotation identifier, preserved number and timestamped tombstone.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 91,
+        "end_line": 111,
+        "assertions": [
+          {
+            "line": 98,
+            "expression": "expect(deleted.isDeleted, isTrue)"
+          },
+          {
+            "line": 104,
+            "expression": "expect(persisted.read<String>('quotation_no'), quotation.quotationNo)"
+          },
+          {
+            "line": 105,
+            "expression": "expect( DateTime.parse(persisted.read<String>('deleted_at')).toUtc(), deleted.deletedAt!.toUtc(), )"
+          },
+          {
+            "line": 109,
+            "expression": "expect(store.commerce.sales.length, salesBefore)"
+          },
+          {
+            "line": 110,
+            "expression": "expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 5)"
+          }
+        ],
+        "declaration_sha256": "5b70532bf8a01b8975f2c00abb58585c3315f8188f28f9ac2fdf82be6fbe277e"
+      }
+    },
+    "CUS-004.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact unallocated route rejects an unsupported account type, zero or negative cash, NaN and invalid discounts without rows for the customer; the same explicit key succeeds with valid inputs.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "requirement_id": "CUS-004.invalid_boundary",
+        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
+        "selector": "invalid unallocated receipt inputs leave customer records unchanged",
+        "reason": "The exact unallocated route rejects an unsupported account type, zero or negative cash, NaN and invalid discounts without rows for the customer; the same explicit key succeeds with valid inputs.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 165,
+        "end_line": 212,
+        "assertions": [
+          {
+            "line": 194,
+            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: accountType, accountId: _customerId, accountName: 'Customer account receipt fixture', amount: amount, discount: discount, paymentMethod: 'Bank transfer', idempotencyKey: _alphaReceipt, ), throwsArgumentError, )"
+          },
+          {
+            "line": 206,
+            "expression": "expect(await customerFootprint(), before)"
+          },
+          {
+            "line": 208,
+            "expression": "expect(await _receiptCount(), 0)"
+          },
+          {
+            "line": 211,
+            "expression": "expect(await _receiptCount(), 1)"
+          }
+        ],
+        "declaration_sha256": "a1454538f0ae9b55c0b9fde81c49fef06e30762d724a21b4d0c924cbc1236253"
       }
     }
   },
@@ -50194,15 +52523,23 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "line": 34,
       "sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
+      "line": 27,
+      "sha256": "dc9d595d5d6fe2de9004522895df995b742394519c511d7455c90fd838df3c2a",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "line": 92,
       "sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
       "is_accepted_support": true
@@ -50210,7 +52547,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
-      "head": "9e48d113fcf326aee9ea78526f2036956a40ae4f",
+      "head": "37ead94c0c7edbf11a6616ed6be24ce475c02036",
       "line": 52,
       "sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
       "is_accepted_support": true
@@ -50280,9 +52617,17 @@
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
+      "line": 17,
+      "sha256": "56bcc39eb8e2a572e92503cc0eb054916aa1e849e019adde12836639952b4368",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "line": 51,
       "sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
       "is_accepted_support": true
@@ -50290,7 +52635,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "line": 112,
       "sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
       "is_accepted_support": true
@@ -50298,7 +52643,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
-      "head": "46eef3a6fe9cecd9eba7a4f1a0b99ca08b596a53",
+      "head": "8f765befb2ddb277094db259f573c7b6eb3aa561",
       "line": 42,
       "sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
       "is_accepted_support": true
@@ -50346,7 +52691,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
-      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
       "line": 56,
       "sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
       "is_accepted_support": true
@@ -50354,9 +52699,17 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rejects malformed host snapshot without changing SQLite",
-      "head": "ab0f2cc51524d2f6e69d1b450ce18e57a91b2cda",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
       "line": 109,
       "sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+      "selector": "M03 maintenance exports the diagnostic report to the selected file",
+      "head": "864ff3ffc039811e67aebc85d0316c7039206244",
+      "line": 13,
+      "sha256": "940a8c8a00e39ba9d7cc6b3a95f6615d053c7b2c2e9f09940fa1e3a68f7bde46",
       "is_accepted_support": true
     },
     {
@@ -50521,17 +52874,24 @@
     "QUO-003.failure_atomicity",
     "QUO-003.restart",
     "QUO-003.sync",
+    "DLV-001.normal",
     "DLV-001.permissions",
+    "DLV-001.cross_module",
+    "DLV-001.retry_idempotency",
     "DLV-001.concurrency",
     "DLV-001.failure_atomicity",
+    "DLV-002.normal",
     "DLV-002.invalid_boundary",
     "DLV-002.permissions",
+    "DLV-002.cross_module",
     "DLV-002.concurrency",
     "DLV-002.failure_atomicity",
     "DLV-002.restart",
     "DLV-002.sync",
+    "DLV-003.normal",
     "DLV-003.invalid_boundary",
     "DLV-003.permissions",
+    "DLV-003.cross_module",
     "DLV-003.concurrency",
     "DLV-003.failure_atomicity",
     "DLV-003.restart",

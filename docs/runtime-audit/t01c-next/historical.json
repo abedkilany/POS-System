@@ -2836,7 +2836,13 @@
         "docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The new draft persistence and create-event witness identifies the original note and serialized effect across SQLite reopen. It supplies context for the owner-approved partial boundary but does not exercise a same-ID delete/restore or cancellation of the create event.",
+    "related_accepted_keys": [
+      "DLV-001.physical_reads_writes",
+      "DLV-001.restart",
+      "DLV-001.sync"
+    ]
   },
   {
     "id": "EXP-009.R",
