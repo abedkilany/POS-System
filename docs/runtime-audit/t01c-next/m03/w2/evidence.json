@@ -57,12 +57,6 @@
     {
       "requirement_id": "SYS-027.permissions",
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
-      "selector": "client cannot access automatic local backup or create its files",
-      "reason": "Uses an actual client identity in Settings and the backup service: the Backups section remains visible, the host-only automatic backup control is absent, the manual backup call rejects with the exact Host-only message, and the isolated output directory remains empty."
-    },
-    {
-      "requirement_id": "SYS-027.permissions",
-      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "role without backup scope cannot open the Settings Backups section",
       "reason": "Applies a restricted settingsView-only session with no backup/manage or sync/manage grants, then verifies the actual SettingsPage exposes its translated General section but omits Backups and the automatic backup control."
     }

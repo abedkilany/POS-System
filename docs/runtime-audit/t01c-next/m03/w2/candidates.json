@@ -1,0 +1,10 @@
+{
+  "supporting_notes": [
+    {
+      "related_requirement": "SYS-027.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
+      "selector": "client cannot access automatic local backup or create its files",
+      "reason": "Additional host/client boundary observation retained as supporting evidence. It is not a second canonical claim row; the effective settingsView-only actor test is the canonical SYS-027.permissions candidate."
+    }
+  ]
+}
