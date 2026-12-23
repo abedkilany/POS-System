@@ -14,7 +14,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  test('M02-W1 catalog category and unit are persisted and used by a product', () async {
+  test('M02-W1 catalog code edits persist and propagate to product', () async {
     final store = await support.readyPhase5SqliteStore();
     final db = SqliteMigrationManager.database!;
     const permissions = {
@@ -37,10 +37,10 @@ void main() {
     expect(store.security.hasPermission(AppPermission.catalogManage), isTrue);
 
     final category = CatalogItem(
-      id: 'm02-w1-cat-tools', nameEn: 'Tools', nameAr: 'أدوات',
+      id: 'm02-w1-cat-tools', nameEn: 'Tools', nameAr: 'أدوات', code: 'CAT-TOOLS',
     );
     final unit = CatalogItem(
-      id: 'm02-w1-unit-pack', nameEn: 'Pack', nameAr: 'عبوة',
+      id: 'm02-w1-unit-pack', nameEn: 'Pack', nameAr: 'عبوة', code: 'UNIT-PACK',
     );
     await store.catalog.addOrUpdateCategory(category);
     await store.catalog.addOrUpdateUnit(unit);
@@ -49,14 +49,14 @@ void main() {
       code: 'M02-W1-TAX',
       name: 'Tool pack',
       stock: 0,
-    ).copyWith(category: category.nameEn, unit: unit.nameEn);
+    ).copyWith(category: category.code, unit: unit.code);
     await store.catalog.addOrUpdateProduct(product);
 
     // Store collections are the current AppStore view; these reads are from SQLite.
     expect(store.catalog.categories.singleWhere((item) => item.id == category.id).nameEn, 'Tools');
     expect(store.catalog.units.singleWhere((item) => item.id == unit.id).nameEn, 'Pack');
-    expect(store.catalog.productById(product.id)?.category, 'Tools');
-    expect(store.catalog.productById(product.id)?.unit, 'Pack');
+    expect(store.catalog.productById(product.id)?.category, 'CAT-TOOLS');
+    expect(store.catalog.productById(product.id)?.unit, 'UNIT-PACK');
 
     final durableCategories = await BusinessSqliteStore.readCatalogItems(db, 'catalog_categories');
     final durableUnits = await BusinessSqliteStore.readCatalogItems(db, 'catalog_units');
@@ -66,15 +66,26 @@ void main() {
     expect(persistedCategory.nameEn, 'Tools');
     expect(persistedUnit.nameEn, 'Pack');
     final persistedProduct = durableProducts.singleWhere((item) => item.id == product.id);
-    expect(persistedProduct.category, 'Tools');
-    expect(persistedProduct.unit, 'Pack');
+    expect(persistedProduct.category, 'CAT-TOOLS');
+    expect(persistedProduct.unit, 'UNIT-PACK');
 
-    await store.catalog.addOrUpdateCategory(persistedCategory.copyWith(nameEn: 'Hand tools'));
-    await store.catalog.addOrUpdateUnit(persistedUnit.copyWith(nameEn: 'Box'));
+    await store.catalog.addOrUpdateCategory(
+      persistedCategory.copyWith(nameEn: 'Hand tools', code: 'CAT-HAND'),
+    );
+    await store.catalog.addOrUpdateUnit(
+      persistedUnit.copyWith(nameEn: 'Box', code: 'UNIT-BOX'),
+    );
     final updatedProduct = (await BusinessSqliteStore.readProducts(db))
         .singleWhere((item) => item.id == product.id);
-    expect(updatedProduct.category, 'Hand tools');
-    expect(updatedProduct.unit, 'Box');
+    expect(updatedProduct.category, 'CAT-HAND');
+    expect(updatedProduct.unit, 'UNIT-BOX');
+    final updatedUnit = (await BusinessSqliteStore.readCatalogItems(db, 'catalog_units'))
+        .singleWhere((item) => item.id == unit.id);
+    expect(updatedUnit.nameEn, 'Box');
+    expect(updatedUnit.code, 'UNIT-BOX');
+    final updatedCategory = (await BusinessSqliteStore.readCatalogItems(db, 'catalog_categories'))
+        .singleWhere((item) => item.id == category.id);
+    expect(updatedCategory.code, 'CAT-HAND');
 
     final productEvents = await db.customSelect(
       '''
@@ -89,8 +100,8 @@ void main() {
       return (payload['category'], payload['unit']);
     });
     expect(references, unorderedEquals([
-      ('Hand tools', 'Pack'),
-      ('Hand tools', 'Box'),
+      ('CAT-HAND', 'UNIT-PACK'),
+      ('CAT-HAND', 'UNIT-BOX'),
     ]));
     final renamedItems = await db.customSelect(
       "SELECT entity_type, payload_json FROM sync_events "

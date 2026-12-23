@@ -66,12 +66,11 @@
     {
       "requirement_id": "PRD-004.normal",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
       "reason": "Creates a category through the catalog owner with a catalogManage actor and checks its application-visible result.",
       "source_refs": [
-        "lib/features/products/products_page_methods_02.dart:537-577",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-228",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-276",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-300",
+        "lib/data/app_store_orchestration.dart:546-547",
         "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
         "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
       ]
@@ -79,12 +78,11 @@
     {
       "requirement_id": "PRD-004.physical_reads_writes",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
       "reason": "Reads the newly created category from the independent SQLite catalog_categories source.",
       "source_refs": [
-        "lib/features/products/products_page_methods_02.dart:537-577",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-228",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-276",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-300",
+        "lib/data/app_store_orchestration.dart:546-547",
         "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
         "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
       ]
@@ -92,12 +90,11 @@
     {
       "requirement_id": "PRD-004.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
-      "reason": "Creates a product after the category and verifies the product consumer stores the category reference in memory and SQLite.",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
+      "reason": "Creates a product after the category and verifies the product consumer stores the category code reference in memory and SQLite.",
       "source_refs": [
-        "lib/features/products/products_page_methods_02.dart:537-577",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-228",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-276",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-300",
+        "lib/data/app_store_orchestration.dart:546-547",
         "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
         "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
       ]
@@ -105,12 +102,11 @@
     {
       "requirement_id": "PRD-010.normal",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
       "reason": "Creates a unit through the catalog owner with a catalogManage actor and checks its application-visible result.",
       "source_refs": [
-        "lib/features/products/products_page_methods_02.dart:537-577",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-228",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-276",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-300",
+        "lib/data/app_store_orchestration.dart:546-547",
         "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
         "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
       ]
@@ -118,12 +114,11 @@
     {
       "requirement_id": "PRD-010.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-      "selector": "M02-W1 catalog category and unit are persisted and used by a product",
-      "reason": "Creates a product after the unit and verifies the product consumer stores the unit reference in memory and SQLite.",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
+      "reason": "Creates a product after the unit and verifies the product consumer stores the unit code reference in memory and SQLite.",
       "source_refs": [
-        "lib/features/products/products_page_methods_02.dart:537-577",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-228",
-        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-276",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:201-300",
+        "lib/data/app_store_orchestration.dart:546-547",
         "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
         "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
       ]
@@ -162,6 +157,31 @@
       ],
       "requirement_id": "PRD-006.retry_idempotency",
       "reason": "Replays the same replaced category identity and confirms the exact same durable product update and category delete events and the unchanged original tombstone timestamp."
+    },
+    {
+      "requirement_id": "PRD-011.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
+      "reason": "Edits an existing unit through addOrUpdateUnit, verifies the exact changed code on the unit row and product reference, and separately reads both from SQLite.",
+      "source_refs": [
+        "lib/features/products/products_page_methods_02.dart:537-577",
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-300",
+        "lib/data/app_store_orchestration.dart:546-547",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
+      ]
+    },
+    {
+      "requirement_id": "PRD-011.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+      "selector": "M02-W1 catalog code edits persist and propagate to product",
+      "reason": "Changes the unit code from UNIT-PACK to UNIT-BOX, verifies the dependent product reference is rewritten in memory and SQLite, and checks both product update payloads alongside the changed unit payload.",
+      "source_refs": [
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:254-300",
+        "lib/data/app_store_orchestration.dart:546-547",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:318-320",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:359-360"
+      ]
     }
   ],
   "blocked": [
