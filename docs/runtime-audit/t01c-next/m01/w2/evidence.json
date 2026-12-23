@@ -1,0 +1,8 @@
+[
+  {
+    "requirement_id": "ACC-005.cross_module",
+    "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
+    "selector": "receipt posting consumes the configured receivable account role",
+    "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation."
+  }
+]
