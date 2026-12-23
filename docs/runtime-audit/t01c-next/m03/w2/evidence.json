@@ -47,6 +47,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
       "selector": "SYS-027 local backup settings survive reopening the SQLite store",
       "reason": "Calls the real local backup settings service, verifies five preference rows in the local SQLite file, resets and reopens that same file through the supported test database fixture, and asserts the settings service reloads every saved value."
+    },
+    {
+      "requirement_id": "SYS-027.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
+      "selector": "Settings backup control saves retention into local SQLite",
+      "reason": "Drives the real Settings Backups control, changes the local backup retention setting, saves it through the settings card, and independently reads the resulting value from the SQLite settings table."
     }
   ]
 }
