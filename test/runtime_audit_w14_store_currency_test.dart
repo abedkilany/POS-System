@@ -874,7 +874,7 @@ void main() {
           currencies: before.currencies
               .map((item) => item.copyWith(isBase: item.code == 'LBP'))
               .toList(growable: false),
-          exchangeRates: const <CurrencyExchangeRate>[
+          exchangeRates: <CurrencyExchangeRate>[
             CurrencyExchangeRate(
               id: 'w14-failing-rate', fromCurrency: 'USD', toCurrency: 'LBP',
               rate: 93000, effectiveAt: DateTime.utc(2026, 1, 1)),
