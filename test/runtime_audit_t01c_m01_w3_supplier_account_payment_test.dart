@@ -1,10 +1,49 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as phase5;
+
+Future<int> _countRows(
+  String table, {
+  String where = '1 = 1',
+  List<Variable<Object>> variables = const <Variable<Object>>[],
+}) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    'SELECT COUNT(*) AS n FROM $table WHERE $where',
+    variables: variables,
+  ).getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+Future<AppStore> _restartSupplierStoreFromExistingSqlite() async {
+  await phase5.shutdownPhase5SqliteStoreForTesting();
+  final status =
+      await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+  final db = SqliteMigrationManager.database;
+  if (!status.sqliteFoundationReady || db == null) {
+    throw StateError('Supplier payment SQLite restart did not restore the store.');
+  }
+  await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+  await LocalDatabaseService.initialize();
+  final store = AppStore();
+  await store.runtime.initialize();
+  if (!await store.security.login('owner', 'OwnerPass123')) {
+    throw StateError('Supplier payment owner session did not restore.');
+  }
+  await store.security.applySessionUser(
+    activeUser: store.security.activeUser!,
+    currentRole: 'Admin',
+    permissions: Set<String>.from(AppPermission.all),
+    rememberLogin: true,
+  );
+  await store.runtime.ensureHeavyDataLoaded(failOnError: true);
+  return store;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +56,7 @@ void main() {
     const supplierId = 'm01w3-supplier-account';
     const amount = 17.25;
     const discount = 2.75;
-    await store.catalog.addOrUpdateSupplier(
+    await store.commerce.addOrUpdateSupplier(
       Supplier(
         id: supplierId,
         name: 'M01 W3 Account Supplier',
@@ -37,6 +76,40 @@ void main() {
         amount: 0,
         paymentMethod: 'Bank transfer',
         notes: 'M01 W3 invalid zero payment',
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      store.accounting.settleAccountPayment(
+        accountType: 'vendor',
+        accountId: supplierId,
+        accountName: 'M01 W3 Account Supplier',
+        amount: amount,
+        paymentMethod: 'Bank transfer',
+        notes: 'M01 W3 invalid supplier type',
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      store.accounting.settleAccountPayment(
+        accountType: 'supplier',
+        accountId: supplierId,
+        accountName: 'M01 W3 Account Supplier',
+        amount: double.nan,
+        paymentMethod: 'Bank transfer',
+        notes: 'M01 W3 invalid non-finite amount',
+      ),
+      throwsArgumentError,
+    );
+    await expectLater(
+      store.accounting.settleAccountPayment(
+        accountType: 'supplier',
+        accountId: supplierId,
+        accountName: 'M01 W3 Account Supplier',
+        amount: amount,
+        discount: double.infinity,
+        paymentMethod: 'Bank transfer',
+        notes: 'M01 W3 invalid non-finite discount',
       ),
       throwsArgumentError,
     );
@@ -142,7 +215,7 @@ void main() {
     final store = await phase5.readyPhase5SqliteStore();
     addTearDown(phase5.shutdownPhase5SqliteStoreForTesting);
     const supplierId = 'm01w3-supplier-restricted';
-    await store.catalog.addOrUpdateSupplier(
+    await store.commerce.addOrUpdateSupplier(
       Supplier(
         id: supplierId,
         name: 'M01 W3 Restricted Supplier',
@@ -184,5 +257,223 @@ void main() {
       variables: const <Variable<Object>>[Variable<String>(supplierId)],
     ).getSingle();
     expect(rows.read<int>('n'), 0);
+  });
+
+  test('supplier on-account payment rolls back when journal posting fails',
+      () async {
+    final store = await phase5.readyPhase5SqliteStore();
+    addTearDown(phase5.shutdownPhase5SqliteStoreForTesting);
+    const supplierId = 'm01w3-supplier-failure';
+    await store.commerce.addOrUpdateSupplier(
+      Supplier(
+        id: supplierId,
+        name: 'M01 W3 Failure Supplier',
+        phone: '',
+        address: '',
+        notes: '',
+      ),
+    );
+    final db = SqliteMigrationManager.database!;
+    final eventsBefore = await _countRows('sync_events');
+    final pendingBefore = await _countRows('pending_sync_changes');
+    final queueBefore = await _countRows('sync_queue');
+    await db.customStatement('''
+      CREATE TRIGGER m01w3_fail_payment_journal
+      BEFORE INSERT ON journal_entries
+      WHEN NEW.reference_type = 'payment_voucher'
+      BEGIN
+        SELECT RAISE(ABORT, 'M01 W3 injected supplier journal failure');
+      END
+      ''');
+
+    await expectLater(
+      store.accounting.settleAccountPayment(
+        accountType: 'supplier',
+        accountId: supplierId,
+        accountName: 'M01 W3 Failure Supplier',
+        amount: 19.50,
+        paymentMethod: 'Bank transfer',
+        notes: 'M01 W3 injected journal failure',
+        date: DateTime.utc(2026, 8, 20),
+      ),
+      throwsA(anything),
+    );
+    await db.customStatement('DROP TRIGGER m01w3_fail_payment_journal');
+
+    expect(
+      await _countRows('payment_vouchers',
+          where: 'supplier_id = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>(supplierId),
+          ]),
+      0,
+    );
+    expect(
+      await _countRows('payment_allocations', where: "voucher_type = 'payment'"),
+      0,
+    );
+    expect(
+      await _countRows('account_transactions',
+          where: "account_type = 'supplier' AND account_id = ?",
+          variables: const <Variable<Object>>[
+            Variable<String>(supplierId),
+          ]),
+      0,
+    );
+    expect(
+      await _countRows('journal_entries',
+          where: "reference_type = 'payment_voucher'"),
+      0,
+    );
+    await store.accounting.ensureLoaded();
+    expect(
+      store.accounting.transactionsForAccount('supplier', supplierId),
+      isEmpty,
+    );
+    // This failure occurs inside the voucher transaction, before the owning
+    // AppStore method can flush its sync changes or queue items.
+    expect(await _countRows('sync_events'), eventsBefore);
+    expect(await _countRows('pending_sync_changes'), pendingBefore);
+    expect(await _countRows('sync_queue'), queueBefore);
+  });
+
+  test('supplier on-account payments survive SQLite restart', () async {
+    final store = await phase5.readyPhase5SqliteStore();
+    addTearDown(phase5.shutdownPhase5SqliteStoreForTesting);
+    const supplierId = 'm01w3-supplier-restart';
+    await store.commerce.addOrUpdateSupplier(
+      Supplier(
+        id: supplierId,
+        name: 'M01 W3 Restart Supplier',
+        phone: '',
+        address: '',
+        notes: '',
+      ),
+    );
+    await store.accounting.settleAccountPayment(
+      accountType: 'supplier',
+      accountId: supplierId,
+      accountName: 'M01 W3 Restart Supplier',
+      amount: 31.40,
+      paymentMethod: 'Bank transfer',
+      notes: 'M01 W3 durable on-account payment',
+      date: DateTime.utc(2026, 8, 21),
+    );
+
+    final reopened = await _restartSupplierStoreFromExistingSqlite();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+      await LocalDatabaseService.flushPendingWrites();
+      await LocalDatabaseService.resetForTesting();
+      await SqliteMigrationManager.resetForTesting();
+    });
+    await reopened.accounting.ensureLoaded();
+    final visibleLedger = reopened.accounting.transactionsForAccount(
+      'supplier',
+      supplierId,
+    );
+    expect(visibleLedger, hasLength(1));
+    expect(visibleLedger.single.type, 'paymentPaid');
+    expect(visibleLedger.single.debit, 31.40);
+    expect(visibleLedger.single.credit, 0);
+
+    final voucher = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT id, amount, unallocated_amount, status
+      FROM payment_vouchers WHERE supplier_id = ? AND deleted_at = ''
+      ''',
+      variables: const <Variable<Object>>[
+        Variable<String>(supplierId),
+      ],
+    ).getSingle();
+    expect(voucher.read<double>('amount'), 31.40);
+    expect(voucher.read<double>('unallocated_amount'), 31.40);
+    expect(voucher.read<String>('status'), 'posted');
+    final voucherId = voucher.read<String>('id');
+    final journal = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reference_type = 'payment_voucher' AND reference_id = ?
+        AND deleted_at = '' AND status = 'posted'
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>(voucherId),
+      ],
+    ).getSingle();
+    expect(journal.read<int>('n'), 1);
+  });
+
+  test('concurrent supplier on-account payments persist both intents',
+      () async {
+    final store = await phase5.readyPhase5SqliteStore();
+    addTearDown(phase5.shutdownPhase5SqliteStoreForTesting);
+    const supplierId = 'm01w3-supplier-concurrency';
+    await store.commerce.addOrUpdateSupplier(
+      Supplier(
+        id: supplierId,
+        name: 'M01 W3 Concurrent Supplier',
+        phone: '',
+        address: '',
+        notes: '',
+      ),
+    );
+
+    Future<void> pay(double amount, DateTime date, String note) =>
+        store.accounting.settleAccountPayment(
+          accountType: 'supplier',
+          accountId: supplierId,
+          accountName: 'M01 W3 Concurrent Supplier',
+          amount: amount,
+          paymentMethod: 'Bank transfer',
+          notes: note,
+          date: date,
+        );
+    await Future.wait<void>(<Future<void>>[
+      pay(11.25, DateTime.utc(2026, 8, 22, 10), 'M01 W3 concurrent payment A'),
+      pay(13.75, DateTime.utc(2026, 8, 22, 11), 'M01 W3 concurrent payment B'),
+    ]);
+
+    final db = SqliteMigrationManager.database!;
+    final vouchers = await db.customSelect(
+      '''
+      SELECT id, amount, unallocated_amount FROM payment_vouchers
+      WHERE supplier_id = ? AND deleted_at = '' AND status = 'posted'
+      ORDER BY amount
+      ''',
+      variables: const <Variable<Object>>[
+        Variable<String>(supplierId),
+      ],
+    ).get();
+    expect(vouchers, hasLength(2));
+    expect(vouchers.map((row) => row.read<double>('amount')),
+        <double>[11.25, 13.75]);
+    expect(vouchers.map((row) => row.read<double>('unallocated_amount')),
+        <double>[11.25, 13.75]);
+
+    final ledger = await db.customSelect(
+      '''
+      SELECT debit, credit FROM account_transactions
+      WHERE account_type = 'supplier' AND account_id = ?
+        AND transaction_type = 'paymentPaid' AND deleted_at = ''
+      ORDER BY debit
+      ''',
+      variables: const <Variable<Object>>[
+        Variable<String>(supplierId),
+      ],
+    ).get();
+    expect(ledger, hasLength(2));
+    expect(ledger.map((row) => row.read<double>('debit')),
+        <double>[11.25, 13.75]);
+    expect(ledger.every((row) => row.read<double>('credit') == 0), isTrue);
+
+    final journals = await db.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reference_type = 'payment_voucher' AND deleted_at = ''
+        AND status = 'posted'
+      ''',
+    ).getSingle();
+    expect(journals.read<int>('n'), 2);
   });
 }

@@ -9,7 +9,7 @@
     "requirement_id": "SUP-004.calculation",
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-    "reason": "For the fixture amount 17.25, the unallocated voucher and supplier ledger debit each equal 17.25, and the independently queried payment journal balances at 17.25 debit and 17.25 credit."
+    "reason": "For a 17.25 payment and 2.75 settlement discount, the voucher records the 17.25 unallocated payment; the supplier ledger debit is 20.00. The journal independently contains 20.00 debit to the suppliers control account, 17.25 credit to bank, and 2.75 credit to supplier settlement discount."
   },
   {
     "requirement_id": "SUP-004.cross_module",
@@ -21,24 +21,42 @@
     "requirement_id": "SUP-004.invalid_boundary",
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-    "reason": "A zero amount is rejected with ArgumentError before persistence; a direct SQLite count confirms that the invalid supplier payment created no voucher."
+    "reason": "Zero amount, an unsupported account type, a non-finite payment amount and a non-finite discount are each rejected with ArgumentError before persistence. A direct SQLite count confirms these invalid supplier payment inputs create no voucher."
   },
   {
     "requirement_id": "SUP-004.permissions",
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "supplier subledger payment requires supplier payment permission",
-    "reason": "A restricted actor with no permissions invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written."
+    "reason": "A supplier viewer without supplier payment permission invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written."
   },
   {
     "requirement_id": "SUP-004.physical_reads_writes",
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-    "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the journal rows through SQLite after the owning operation returns."
+    "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the exact journal account/value rows through SQLite after the owning operation returns."
   },
   {
     "requirement_id": "SUP-004.retry_idempotency",
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-    "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one two-line journal."
+    "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one posted three-line journal."
+  },
+  {
+    "requirement_id": "SUP-004.failure_atomicity",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier on-account payment rolls back when journal posting fails",
+    "reason": "A SQLite trigger aborts the actual payment-voucher journal insert inside createPayment's transaction. Direct reads and the AppStore supplier ledger projection confirm rollback of the voucher, allocations, supplier ledger and journal; sync event, pending-change and queue counts remain at their pre-operation values because the AppStore sync flush was not reached."
+  },
+  {
+    "requirement_id": "SUP-004.restart",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier on-account payments survive SQLite restart",
+    "reason": "After an unallocated supplier payment, the test shuts down the AppStore and SQLite database, reopens the validated SQLite file and creates a fresh AppStore. The persisted posted voucher, supplier ledger debit and linked journal remain, and the new AppStore ledger projection exposes the same payment."
+  },
+  {
+    "requirement_id": "SUP-004.concurrency",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "concurrent supplier on-account payments persist both intents",
+    "reason": "Two overlapping supplier payment operations with distinct amounts and dates persist two posted unallocated vouchers, two corresponding supplier ledger debits and two posted payment journals."
   }
 ]
