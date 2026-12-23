@@ -6,14 +6,21 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/customer.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
+Future<void> _addCustomer(AppStore store, String id, String name) =>
+    store.commerce.addOrUpdateCustomer(
+      Customer(id: id, name: name, phone: '', address: ''),
+    );
+
 Future<AppStore> _storeWithStock() async {
   final store = await support.readyPhase5SqliteStore();
+  await _addCustomer(store, 'audit-customer', 'Audit customer');
   await store.catalog.addOrUpdateProduct(support.phase5Product(
     id: 'audit-quote-product', code: 'AUD-Q', stock: 0, price: 10, cost: 4));
   await store.commerce.createPurchase(
@@ -39,6 +46,7 @@ Future<AppStore> _reopenStore() async {
     reopened.dispose();
   });
   await reopened.runtime.initialize();
+  await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
   return reopened;
 }
 
@@ -98,7 +106,9 @@ void main() {
       customerName: 'Deleted quote customer', items: _line,
     );
     await store.commerce.deleteSaleQuotation(deleted.id);
+    await _addCustomer(store, 'audit-active-quote-customer', 'Active quote customer');
     final ready = await store.commerce.createSaleQuotation(
+      customerId: 'audit-active-quote-customer',
       customerName: 'Active quote customer', items: _line,
     );
     final sale = await store.commerce.convertSaleQuotationToSale(
@@ -150,6 +160,9 @@ void main() {
   test('converted quotation reloads its posted invoice and exact convert event',
       () async {
     final store = await _storeWithStock();
+    await _addCustomer(
+      store, 'audit-conversion-customer', 'Persisted conversion customer',
+    );
     final draft = await store.commerce.createSaleQuotation(
       customerId: 'audit-conversion-customer',
       customerName: 'Persisted conversion customer',
@@ -208,7 +221,11 @@ void main() {
       () async {
     final store = await _storeWithStock();
     final db = SqliteMigrationManager.database!;
+    await _addCustomer(
+      store, 'audit-conversion-clerk-customer', 'Conversion permission customer',
+    );
     final quote = await store.commerce.createSaleQuotation(
+      customerId: 'audit-conversion-clerk-customer',
       customerName: 'Conversion permission customer', items: _line,
     );
 
@@ -337,7 +354,7 @@ void main() {
   test('delivery note creation is idempotent and never posts stock a second time', () async {
     final store = await _storeWithStock();
     final sale = await store.commerce.createSale(
-      customerName: 'Audit customer', paymentMethod: 'Credit',
+      customerId: 'audit-customer', customerName: 'Audit customer', paymentMethod: 'Credit',
       paymentStatus: 'credit', items: _line);
     final stockAfterSale = await store.inventory.totalStockFromSqlite('audit-quote-product');
     final note = await store.commerce.createDeliveryNoteFromSale(sale.id, note: 'deliver');
@@ -359,7 +376,7 @@ void main() {
   test('cancelled sale cannot create a delivery note', () async {
     final store = await _storeWithStock();
     final sale = await store.commerce.createSale(
-      customerName: 'Audit customer', paymentMethod: 'Credit',
+      customerId: 'audit-customer', customerName: 'Audit customer', paymentMethod: 'Credit',
       paymentStatus: 'credit', items: _line);
     await store.commerce.cancelSale(sale.id);
     await expectLater(store.commerce.createDeliveryNoteFromSale(sale.id),
@@ -371,7 +388,11 @@ void main() {
   test('a draft delivery note and its create event survive SQLite reopen',
       () async {
     final store = await _storeWithStock();
+    await _addCustomer(
+      store, 'audit-delivery-customer', 'Delivery evidence customer',
+    );
     final sale = await store.commerce.createSale(
+      customerId: 'audit-delivery-customer',
       customerName: 'Delivery evidence customer',
       paymentMethod: 'Credit',
       paymentStatus: 'credit',
