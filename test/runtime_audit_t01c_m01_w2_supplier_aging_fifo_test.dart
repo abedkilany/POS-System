@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_aging_service.dart';
@@ -13,10 +14,7 @@ void main() {
     final db = VentioDriftDatabase(NativeDatabase.memory());
     await db.initializeFoundation();
     SqliteMigrationManager.useDatabaseForTesting(db);
-    addTearDown(() async {
-      await SqliteMigrationManager.resetForTesting();
-      await db.close();
-    });
+    addTearDown(SqliteMigrationManager.resetForTesting);
 
     final payable = await AccountingService.createAccount(
       code: 'M01W2-AGING-AP',
@@ -76,6 +74,24 @@ void main() {
     await post(
       ref: 'later-payment', date: DateTime.utc(2026, 7, 1),
       payableDebit: 50, payableCredit: 0, offsetDebit: 0, offsetCredit: 50);
+
+    final journal = await db.customSelect('''
+      SELECT je.reference_id, jl.debit, jl.credit
+      FROM journal_entries je
+      JOIN journal_lines jl ON jl.entry_id = je.id
+      WHERE je.reference_type = 'm01w2_supplier_aging'
+        AND je.status = 'posted' AND je.deleted_at = '' AND jl.account_id = ?
+      ORDER BY je.entry_date
+    ''', variables: [Variable<String>(payable.id)]).get();
+    expect(journal.map((line) => (
+      line.read<String>('reference_id'),
+      line.read<double>('debit'),
+      line.read<double>('credit'),
+    )), [
+      ('older-purchase', 0, 100),
+      ('newer-purchase', 0, 80),
+      ('later-payment', 50, 0),
+    ]);
 
     final report = await AccountingAgingService.supplierAgingReport(
       asOfDate: DateTime.utc(2026, 8, 1),
