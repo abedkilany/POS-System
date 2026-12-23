@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/sensitive_action.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -118,5 +120,61 @@ void main() {
       ),
     );
     expect(directory.listSync(), isEmpty);
+  });
+
+  testWidgets('role without backup scope cannot open the Settings Backups section',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    expect(
+      await fixture.store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: M03Fixture.ownerPassword,
+      ),
+      isTrue,
+    );
+    await fixture.store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'm03-settings-view-only',
+        name: 'M03 settings view only',
+        permissions: <String>{AppPermission.settingsView},
+      ),
+    );
+    expect(
+      await fixture.store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: M03Fixture.ownerPassword,
+      ),
+      isTrue,
+    );
+    await fixture.store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'm03-backup-restricted-user',
+        fullName: 'M03 Backup Restricted',
+        username: 'm03_backup_restricted',
+        passwordHash: '',
+        roleId: 'm03-settings-view-only',
+      ),
+      password: 'M03RestrictedPass123',
+    );
+    expect(
+      await fixture.store.security.login(
+        'm03_backup_restricted',
+        'M03RestrictedPass123',
+      ),
+      isTrue,
+    );
+
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(SettingsPage(
+      onLocaleChanged: (_) {},
+      onThemeModeChanged: (_) {},
+      themeMode: ThemeMode.light,
+      store: fixture.store,
+    )));
+    await tester.pumpAndSettle();
+
+    expect(find.text('General'), findsOneWidget);
+    expect(find.text('Backups'), findsNothing);
+    expect(find.text('Automatic local backup'), findsNothing);
   });
 }
