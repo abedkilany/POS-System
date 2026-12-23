@@ -105,7 +105,8 @@ void main() {
       expect(item['productName'], 'M01 W1 held cart probe');
       expect(item['quantity'], 1);
       expect(item['saleUnit'], isA<Map<String, dynamic>>());
-      expect((item['saleUnit'] as Map)['id'], item['saleUnitId']);
+      expect(item['saleUnitId'], 'base');
+      expect((item['saleUnit'] as Map)['id'], 'base');
       expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
       expect(store.catalog.productById('m01-w1-held-cart-product')!.stock,
           initialStock);
@@ -114,14 +115,25 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      await support.shutdownPhase5SqliteStoreForTesting();
-      await LocalDatabaseService.initialize();
-      final reopenedDatabase = SqliteMigrationManager.database!;
-      expect(identical(reopenedDatabase, originalDatabase), isFalse);
-      final reopenedStore = AppStore();
-      await reopenedStore.runtime.initialize();
-      expect(await reopenedStore.security.login('owner', 'OwnerPass123'), isTrue);
-      await reopenedStore.runtime.ensureHeavyDataLoaded(failOnError: true);
+      final reopenedStore = (await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        expect(identical(reopenedDatabase, originalDatabase), isFalse);
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final reopened = AppStore();
+        addTearDown(() async {
+          await reopened.runtime.prepareForShutdown();
+          reopened.dispose();
+        });
+        await reopened.runtime.initialize();
+        expect(await reopened.security.login('owner', 'OwnerPass123'), isTrue);
+        await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+        return reopened;
+      }))!;
       await tester.pumpWidget(
         _wrapHeldCartPage(SalesPage(store: reopenedStore)),
       );
@@ -129,10 +141,11 @@ void main() {
       final reopenedTr =
           AppLocalizations.of(tester.element(find.byType(SalesPage)));
       expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
-      expect(
-        find.widgetWithText(TextButton, '${reopenedTr.text('restore')} (1)'),
-        findsOneWidget,
+      final reopenDialog = find.ancestor(
+        of: find.text('${reopenedTr.text('restore')} (1)'),
+        matching: find.byWidgetPredicate((widget) => widget is TextButton),
       );
+      expect(reopenDialog, findsOneWidget);
       final reopenedRaw =
           LocalDatabaseService.getString('sale_held_carts_v1');
       expect(reopenedRaw, isNotNull);
@@ -153,13 +166,37 @@ void main() {
       expect(reopenedStore.catalog.productById('m01-w1-held-cart-product')!.stock,
           initialStock);
       expect(reopenedStore.commerce.sales, hasLength(initialSalesCount));
-      final reopenDialog =
-          find.widgetWithText(TextButton, '${reopenedTr.text('restore')} (1)');
+
+      await tester.runAsync(() async {
+        final product =
+            reopenedStore.catalog.productById('m01-w1-held-cart-product')!;
+        await reopenedStore.catalog.addOrUpdateProduct(product.copyWith(
+          name: 'M01 W1 current catalog product',
+          nameEn: 'M01 W1 current catalog product',
+        ));
+      });
+      await tester.pumpAndSettle();
       await tester.tap(reopenDialog);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.text('M01 W1 evening cart'), findsOneWidget);
-      await reopenedStore.runtime.prepareForShutdown();
-      reopenedStore.dispose();
+      final savedCart = find.widgetWithText(ListTile, 'M01 W1 evening cart');
+      expect(savedCart, findsOneWidget);
+      await tester.runAsync(() => tester.tap(savedCart));
+      await tester.pumpAndSettle();
+      expect(find.text('${reopenedTr.text('items')}: 1'), findsOneWidget);
+      final quantity = find.byKey(
+        const ValueKey('cart_quantity_m01-w1-held-cart-product_pcs_1'),
+      );
+      expect(quantity, findsOneWidget);
+      final cartRow = find.ancestor(
+        of: quantity,
+        matching: find.byWidgetPredicate(
+          (widget) => widget is LayoutBuilder && widget.key is GlobalKey,
+        ),
+      );
+      expect(find.descendant(
+        of: cartRow,
+        matching: find.text('M01 W1 current catalog product'),
+      ), findsOneWidget);
     },
   );
 }
