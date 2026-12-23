@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -20,9 +21,10 @@ void main() {
       cost: 4,
     ));
     final warehouse = await store.inventory.createWarehouse(name: 'Adjustment stock');
-    final operator = AppUser(
+    const operator = AppUser(
       id: 'm02-w2-adjuster', fullName: 'Adjustment operator',
       username: 'm02-w2-adjuster', passwordHash: '', roleId: 'm02-w2-adjuster',
+      extraPermissions: {AppPermission.inventoryCorrectionsManage},
     );
     await store.security.applySessionUser(
       activeUser: operator,
@@ -31,6 +33,7 @@ void main() {
       rememberLogin: false,
     );
 
+    expect(store.security.hasPermission(AppPermission.inventoryCorrectionsManage), isTrue);
     await store.inventory.adjustStock(
       productId: productId,
       warehouseId: warehouse.id,
