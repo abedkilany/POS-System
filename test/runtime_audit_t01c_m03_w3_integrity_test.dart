@@ -8,6 +8,50 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 diagnostics integrity action accepts a flushed audit record',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AuditLogger.record(
+        entityType: 'm03_fixture',
+        entityId: 'm03-integrity-valid',
+        action: 'integrity_fixture',
+        summary: 'Valid audit integrity fixture',
+      );
+      await AuditLogger.flushPending();
+      final stored = await fixture.database.customSelect(
+        "SELECT id, record_hash, previous_hash FROM audit_logs "
+        "WHERE entity_id = 'm03-integrity-valid'",
+      ).getSingle();
+      expect(stored.read<String>('id'), isNotEmpty);
+      expect(stored.read<String>('record_hash'), isNotEmpty);
+      final expectedCheckedRows = (await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM audit_logs',
+      ).getSingle()).read<int>('row_count');
+
+      await tester.pumpWidget(m03App(DiagnosticsPage(store: fixture.store)));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(DiagnosticsPage)),
+      );
+      await tester.tap(
+        find.widgetWithText(
+          OutlinedButton,
+          tr.text('verify_audit_integrity'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          tr.format('audit_integrity_ok', {'count': expectedCheckedRows}),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'M03 diagnostics integrity action reports a known invalid stored record',
     (tester) async {
       m03UseWideView(tester);

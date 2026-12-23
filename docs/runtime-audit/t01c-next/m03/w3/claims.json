@@ -4,5 +4,17 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
     "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count."
+  },
+  {
+    "requirement_id": "AUX-042.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+    "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+    "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count."
+  },
+  {
+    "requirement_id": "AUX-042.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+    "selector": "M03 diagnostics integrity action accepts a flushed audit record",
+    "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier."
   }
 ]
