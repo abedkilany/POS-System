@@ -37,10 +37,10 @@ void main() {
     expect(store.security.hasPermission(AppPermission.catalogManage), isTrue);
 
     final category = CatalogItem(
-      id: 'm02-w1-cat-tools', nameEn: 'Tools', nameAr: 'أدوات', code: 'TOOLS',
+      id: 'm02-w1-cat-tools', nameEn: 'Tools', nameAr: 'أدوات',
     );
     final unit = CatalogItem(
-      id: 'm02-w1-unit-pack', nameEn: 'Pack', nameAr: 'عبوة', code: 'PACK',
+      id: 'm02-w1-unit-pack', nameEn: 'Pack', nameAr: 'عبوة',
     );
     await store.catalog.addOrUpdateCategory(category);
     await store.catalog.addOrUpdateUnit(unit);
@@ -61,14 +61,16 @@ void main() {
     final durableCategories = await BusinessSqliteStore.readCatalogItems(db, 'catalog_categories');
     final durableUnits = await BusinessSqliteStore.readCatalogItems(db, 'catalog_units');
     final durableProducts = await BusinessSqliteStore.readProducts(db);
-    expect(durableCategories.singleWhere((item) => item.id == category.id).nameEn, 'Tools');
-    expect(durableUnits.singleWhere((item) => item.id == unit.id).nameEn, 'Pack');
+    final persistedCategory = durableCategories.singleWhere((item) => item.id == category.id);
+    final persistedUnit = durableUnits.singleWhere((item) => item.id == unit.id);
+    expect(persistedCategory.nameEn, 'Tools');
+    expect(persistedUnit.nameEn, 'Pack');
     final persistedProduct = durableProducts.singleWhere((item) => item.id == product.id);
     expect(persistedProduct.category, 'Tools');
     expect(persistedProduct.unit, 'Pack');
 
-    await store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'Hand tools'));
-    await store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'Box'));
+    await store.catalog.addOrUpdateCategory(persistedCategory.copyWith(nameEn: 'Hand tools'));
+    await store.catalog.addOrUpdateUnit(persistedUnit.copyWith(nameEn: 'Box'));
     final updatedProduct = (await BusinessSqliteStore.readProducts(db))
         .singleWhere((item) => item.id == product.id);
     expect(updatedProduct.category, 'Hand tools');
