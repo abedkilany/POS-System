@@ -13,7 +13,7 @@ void main() {
   testWidgets('M03 maintenance exports the diagnostic report to the selected file',
       (tester) async {
     final fixture = await m03OpenWidgetFixture(tester);
-    final directory = await Directory.systemTemp.createTemp('m03-report-');
+    final directory = Directory.systemTemp.createTempSync('m03-report-');
     addTearDown(() => directory.delete(recursive: true));
     final output = File('${directory.path}/selected-technical-report.json');
     final picker = M03SavePicker(output.path);
@@ -22,16 +22,19 @@ void main() {
     m03UseWideView(tester);
     await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
     await tester.pumpAndSettle();
-    final exportButton = find.widgetWithText(
-      OutlinedButton,
-      'Export technical report',
+    final exportButton = find.ancestor(
+      of: find.text('Export technical report'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
     );
     expect(exportButton, findsOneWidget);
     expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull);
 
-    await tester.tap(exportButton);
+    await tester.ensureVisible(exportButton);
+    final report = await tester.runAsync(() async {
+      await tester.tap(exportButton);
+      return m03ReadWrittenJson(output);
+    });
     await tester.pumpAndSettle();
-    final report = await m03ReadWrittenJson(output);
 
     expect(picker.requests, hasLength(1));
     expect(picker.requests.single, startsWith('ventio_technical_report_'));
