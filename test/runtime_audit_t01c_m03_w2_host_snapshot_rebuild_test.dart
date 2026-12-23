@@ -135,6 +135,7 @@ void main() {
     expect(service.rebuildCalls, 1);
     expect(result.ok, isFalse);
     expect(result.message, contains('snapshot rejected'));
+    expect(result.message, contains('FormatException'));
     expect(row.data, {
       'id': 'm03-host-snapshot-product',
       'code': 'M03-HOST-COFFEE',
