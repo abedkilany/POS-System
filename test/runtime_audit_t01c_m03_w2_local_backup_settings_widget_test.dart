@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -10,6 +11,15 @@ void main() {
   testWidgets('Settings backup control saves retention into local SQLite',
       (tester) async {
     final fixture = await m03OpenWidgetFixture(tester);
+    await tester.runAsync(() => LocalAutoBackupService.saveSettings(
+          const LocalAutoBackupSettings(
+            enabled: true,
+            locationPath: '/m03-fixture/local-backups',
+            dailyCount: 7,
+            weeklyCount: 4,
+            monthlyCount: 3,
+          ),
+        ));
     m03UseWideView(tester);
     await tester.pumpWidget(m03App(SettingsPage(
       onLocaleChanged: (_) {},
@@ -23,25 +33,34 @@ void main() {
     expect(backups, findsOneWidget);
     await tester.tap(backups);
     await tester.pumpAndSettle();
+    expect(find.text('Backup & Restore'), findsOneWidget);
     final autoBackup = find.text('Automatic local backup');
     expect(autoBackup, findsOneWidget);
     await tester.tap(autoBackup);
     await tester.pumpAndSettle();
 
-    final dailyCopies = find.bySemanticsLabel('Daily copies');
+    final dailyCopies = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextField && widget.decoration?.labelText == 'Daily copies',
+    );
     expect(dailyCopies, findsOneWidget);
     await tester.enterText(dailyCopies, '13');
     await tester.pumpAndSettle();
     final save = find.widgetWithText(OutlinedButton, 'Save backup settings');
     expect(save, findsOneWidget);
+    await tester.ensureVisible(save);
     await tester.tap(save);
-    await tester.pumpAndSettle();
+    await tester.pump();
 
-    final persisted = await fixture.database.customSelect('''
-      SELECT value FROM settings
-       WHERE key = 'local_auto_backup_daily_count_v1'
-    ''').getSingle();
-    expect(persisted.read<String>('value'), '13');
-    expect(find.text('Local backup settings saved'), findsOneWidget);
+    final persisted = await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      return fixture.database.customSelect('''
+        SELECT value FROM settings
+         WHERE key = 'local_auto_backup_daily_count_v1'
+      ''').getSingle();
+    });
+    await tester.pumpAndSettle();
+    expect(persisted?.read<String>('value'), '13');
+    expect(find.text('Local backup settings saved.'), findsOneWidget);
   });
 }
