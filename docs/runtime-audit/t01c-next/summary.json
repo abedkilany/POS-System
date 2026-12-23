@@ -1,7 +1,7 @@
 {
   "repository": "abedkilany/POS-System",
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+  "architect_source": "b8777ff53d40963b645a92a153082e861f063ba2",
   "execution": "NOT_RUN",
   "mandatory_keys": 3428,
   "before": {
@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 993,
-    "ACCEPTED_NOT_RUN": 1600,
+    "PARTIAL": 988,
+    "ACCEPTED_NOT_RUN": 1605,
     "BLOCKED": 42,
     "MISSING": 793
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 46.6744,
-  "newly_accepted": 288,
+  "accepted_percent_after": 46.8203,
+  "newly_accepted": 293,
   "reopened_or_unanchored": 11,
-  "net_change": 277,
-  "open_mandatory": 1828,
-  "open_historical_planning": 615,
+  "net_change": 282,
+  "open_mandatory": 1823,
+  "open_historical_planning": 610,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 16,
@@ -36,17 +36,17 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M02": 78,
-    "M01": 150,
+    "M01": 155,
     "M03": 60
   },
   "remaining_by_responsibility": {
     "M02": 503,
-    "M01": 749,
+    "M01": 744,
     "M03": 576
   },
-  "accepted_distinct_witnesses_now": 736,
+  "accepted_distinct_witnesses_now": 737,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 117,
+  "new_distinct_accepted_witnesses": 118,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
   "worker_authored_distinct_declarations": 28,
@@ -91,9 +91,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 8,
       "accepted_authored_declarations": 8,
-      "independently_new_accepted": 150,
+      "independently_new_accepted": 155,
       "newly_opened_again": 1,
-      "remaining": 749,
+      "remaining": 744,
       "lanes": {
         "M01-W3": {
           "still_open": 257,
@@ -105,12 +105,12 @@
           "BLOCKED": 2
         },
         "M01-W1": {
-          "still_open": 238,
+          "still_open": 233,
           "assigned": 299,
-          "PARTIAL": 155,
+          "PARTIAL": 150,
           "MISSING": 78,
-          "newly_accepted": 61,
-          "ACCEPTED_NOT_RUN": 61,
+          "newly_accepted": 66,
+          "ACCEPTED_NOT_RUN": 66,
           "BLOCKED": 5
         },
         "M01-W2": {
@@ -290,7 +290,7 @@
         "ACCEPTED_NOT_RUN": 9
       },
       "closed_in_ledger": 9,
-      "open_lane_keys": 238,
+      "open_lane_keys": 233,
       "authored_declarations": 4,
       "accepted_authored_declarations": 4
     },

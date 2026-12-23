@@ -1,6 +1,6 @@
 {
   "base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-  "architect_source": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+  "architect_source": "b8777ff53d40963b645a92a153082e861f063ba2",
   "manager_evidence": [
     {
       "manager": "M01",
@@ -46666,9 +46666,9 @@
       "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-011.permissions",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
         "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
         "reason": "The purchase has a verified 20 cash entitlement. An effective supplier viewer with drawer access lacks supplier payment management and is refused by the actual refund entry point, leaving both durable ledgers, journal and drawer intact. Restoring the authorized owner allows the later successful retry.",
@@ -50378,9 +50378,9 @@
       "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-004.failure_atomicity",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial payment leaves the posted purchase snapshot unpaid",
         "reason": "The precise voucher insertion fault is injected after receipt. The persisted received invoice has a fixed unpaid 40, stock 10 and its single journal, with zero payment vouchers and allocations. The original obligation expressly names this two-stage initial settlement boundary.",
@@ -50447,9 +50447,9 @@
       "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.physical_reads_writes",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "The specific purchase settlement is written to SQLite and independently read as one voucher, one allocation for the same purchase, one matching ledger entry, paid 12 and due 28.",
@@ -50528,9 +50528,9 @@
       "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.retry_idempotency",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "failed initial settlement can be retried once with the same identity",
         "reason": "Same purchase settlement key is replayed after a scoped injected fault and successful retry. Durable voucher, active allocation, both source journal counts, stock 10 and paid 12 remain unchanged.",
@@ -50609,9 +50609,9 @@
       "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.normal",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An authorized purchase payment through the public settlement route successfully posts the exact voucher and updates the purchase to partial with a fixed remainder.",
@@ -50682,9 +50682,9 @@
       "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.calculation",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "A 39 cash + 2 discount overpayment against 40 is rejected with the exact balance error. Valid cash of 12 plus discount of 3 reduces the open obligation to 25. The voucher and linked allocation independently show cash 12 and debt amount 15.",
@@ -50755,9 +50755,9 @@
       "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.cross_module",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "purchase settlement applies the discount to debt without overstating cash",
         "reason": "An exact posted supplier voucher links to the same purchase through its persisted active allocation and refreshes the invoice balance from 40 to 25, with cash and discount kept separate.",
@@ -50828,9 +50828,9 @@
       "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.failure_atomicity",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "a late purchase settlement journal fault rolls back the allocation",
         "reason": "The exact linked journal insert fails after the voucher, allocation and cached invoice writes. SQLite retains the unpaid balance of 40, no voucher, allocation or journal, receives no cache-update event and preserves stock 10. Removing the fault allows a single successful 12 cash plus 3 discount settlement.",
@@ -50913,9 +50913,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.normal",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -50978,9 +50978,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.physical_reads_writes",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -51043,9 +51043,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.cross_module",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -51108,9 +51108,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.retry_idempotency",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -51173,9 +51173,9 @@
       "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.concurrency",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "unallocated customer receipt replays one exact accounting result",
         "reason": "Real customer-account settlement submits the same explicit key concurrently and on replay, then independently reads one unallocated receipt, no allocations, the linked customer ledger credit of 20, and exact bank and discount journal sides of 16.50 and 3.50.",
@@ -51238,9 +51238,9 @@
       "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.failure_atomicity",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "late customer ledger fault rolls back the unallocated receipt posting",
         "reason": "Specific compatibility-ledger INSERT fault occurs after posting the journal. Issued voucher, journal, allocation and account movement all roll back, and the next valid request can post.",
@@ -51275,9 +51275,9 @@
       "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.permissions",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "customer view without payment permission leaves no account receipt",
         "reason": "The effective customer viewer lacks the payment capability, invoking the exact public customer-account settlement results in a permission denial, and the expected voucher is absent.",
@@ -51312,9 +51312,9 @@
       "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "PUR-009.reversal",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_purchase_initial_settlement_test.dart",
         "selector": "reversing an allocated supplier voucher restores the open purchase debt",
         "reason": "Actual payment voucher reversal restores the same purchase to 40 outstanding and marks the original allocation and voucher reversed. A linked compensation reverses 12 bank and 3 discount against 15 payable, and replay emits no second reversal. Stock remains 10.",
@@ -51369,9 +51369,9 @@
       "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.restart",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "an unallocated customer receipt remains readable after store reopen",
         "reason": "The validated SQLite file is reopening after store shutdown and initialized in a fresh AppStore. The post-restart customer projection has the one exact receipt identity and credit 20, while the original voucher stays posted with its unallocated amount 16.50.",
@@ -51423,15 +51423,15 @@
     },
     "DLV-001.physical_reads_writes": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "An independent SQLite join boundary reads the exact draft header and single sale-linked line including quantity and unit price.",
+      "reason": "Independent queries read the exact SQLite draft header and linked sale line, including status, quantity and unit price.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "DLV-001.physical_reads_writes",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "a draft delivery note and its create event survive SQLite reopen",
-        "reason": "An independent SQLite join boundary reads the exact draft header and single sale-linked line including quantity and unit price.",
+        "reason": "Independent queries read the exact SQLite draft header and linked sale line, including status, quantity and unit price.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
@@ -51527,9 +51527,9 @@
       "reason": "After the first store and database close, a fresh store and reopened persisted SQLite file recover the same draft, source invoice, line and stock balance.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "DLV-001.restart",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "a draft delivery note and its create event survive SQLite reopen",
         "reason": "After the first store and database close, a fresh store and reopened persisted SQLite file recover the same draft, source invoice, line and stock balance.",
@@ -51628,9 +51628,9 @@
       "reason": "One durable delivery_note create envelope for the exact note contains the stable sale link, Draft state, trimmed instruction, and one line with the expected product and quantity.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "DLV-001.sync",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "a draft delivery note and its create event survive SQLite reopen",
         "reason": "One durable delivery_note create envelope for the exact note contains the stable sale link, Draft state, trimmed instruction, and one line with the expected product and quantity.",
@@ -51729,9 +51729,9 @@
       "reason": "Direct SQLite observation checks the exact draft header, USD currency, note, valid-until date, discount and its persisted quantity and price.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "QUO-001.physical_reads_writes",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "a draft quotation retains its saved terms and line after SQLite reopen",
         "reason": "Direct SQLite observation checks the exact draft header, USD currency, note, valid-until date, discount and its persisted quantity and price.",
@@ -51806,9 +51806,9 @@
       "reason": "After closing the original store and SQLite, a fresh store reads the same quotation and validity date and computes the unchanged net total of 18, with the pre-quotation stock balance still 5.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "QUO-001.restart",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "a draft quotation retains its saved terms and line after SQLite reopen",
         "reason": "After closing the original store and SQLite, a fresh store reads the same quotation and validity date and computes the unchanged net total of 18, with the pre-quotation stock balance still 5.",
@@ -51883,9 +51883,9 @@
       "reason": "After the owning delete operation, independently read the exact SQLite quotation identifier, preserved number and timestamped tombstone.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "QUO-003.physical_reads_writes",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_quotation_delivery_test.dart",
         "selector": "deleting a quotation has no effect on sales or stock",
         "reason": "After the owning delete operation, independently read the exact SQLite quotation identifier, preserved number and timestamped tombstone.",
@@ -51924,9 +51924,9 @@
       "reason": "The exact unallocated route rejects an unsupported account type, zero or negative cash, NaN and invalid discounts without rows for the customer; the same explicit key succeeds with valid inputs.",
       "case": {
         "manager": "ARCHITECT",
-        "head": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
         "requirement_id": "CUS-004.invalid_boundary",
-        "witness_ref": "91354b82411c6107b9e9cd94d8924ab7e8bd13fc",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
         "test_path": "test/runtime_audit_t01c_customer_account_receipt_test.dart",
         "selector": "invalid unallocated receipt inputs leave customer records unchanged",
         "reason": "The exact unallocated route rejects an unsupported account type, zero or negative cash, NaN and invalid discounts without rows for the customer; the same explicit key succeeds with valid inputs.",
@@ -51954,6 +51954,371 @@
           }
         ],
         "declaration_sha256": "a1454538f0ae9b55c0b9fde81c49fef06e30762d724a21b4d0c924cbc1236253"
+      }
+    },
+    "CUS-005.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual customer account-payment dialog selects two open invoices and posts an allocated Card receipt of 16 in USD.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "requirement_id": "CUS-005.normal",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "test_path": "test/runtime_audit_t01c_customer_invoice_allocation_test.dart",
+        "selector": "customer payment dialog caps two invoice allocations in voucher currency",
+        "reason": "The actual customer account-payment dialog selects two open invoices and posts an allocated Card receipt of 16 in USD.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 219,
+        "assertions": [
+          {
+            "line": 88,
+            "expression": "expect(dollarSale.balanceDue, 10)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(poundSale.balanceDue, 900000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(amount, findsOneWidget)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('payment_exceeds_selected_invoices')), findsOneWidget)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await tester.runAsync(() => db.customSelect(customerReceipts).get()), isEmpty)"
+          },
+          {
+            "line": 172,
+            "expression": "expect(receipt.read<double>('amount'), 16)"
+          },
+          {
+            "line": 173,
+            "expression": "expect(receipt.read<double>('unallocated_amount'), 0)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(receipt.read<String>('currency'), 'USD')"
+          },
+          {
+            "line": 175,
+            "expression": "expect(receipt.read<String>('payment_method'), 'Card')"
+          },
+          {
+            "line": 184,
+            "expression": "expect(allocations.map((allocation) => ( allocation.read<String>('reference_id'), allocation.read<double>('amount'), allocation.read<double>('reference_amount'), allocation.read<String>('reference_currency'), allocation.read<double>('exchange_rate'), )), unorderedEquals([ (dollarSale.id, 10.0, 10.0, 'USD', 1.0), (poundSale.id, 6.0, 540000.0, 'LBP', 90000.0), ]))"
+          },
+          {
+            "line": 199,
+            "expression": "expect(sales.map((sale) => ( sale.read<String>('id'), sale.read<double>('paid_amount'), sale.read<String>('payment_status'), )), unorderedEquals([ (dollarSale.id, 10.0, 'paid'), (poundSale.id, 540000.0, 'partial'), ]))"
+          },
+          {
+            "line": 217,
+            "expression": "expect(journal.read<double>('debit'), 16)"
+          },
+          {
+            "line": 218,
+            "expression": "expect(journal.read<double>('credit'), 16)"
+          }
+        ],
+        "declaration_sha256": "e4c6d3fc86a8c13043b52b4cfcbfdd07d3fec984c6bbef62b9c562e4fb357004"
+      }
+    },
+    "CUS-005.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual selection totals 20 USD after conversion. Attempting 21 in the dialog shows the exact over-allocation error and leaves zero receipt rows before the accepted 16 request.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "requirement_id": "CUS-005.invalid_boundary",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "test_path": "test/runtime_audit_t01c_customer_invoice_allocation_test.dart",
+        "selector": "customer payment dialog caps two invoice allocations in voucher currency",
+        "reason": "The actual selection totals 20 USD after conversion. Attempting 21 in the dialog shows the exact over-allocation error and leaves zero receipt rows before the accepted 16 request.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 219,
+        "assertions": [
+          {
+            "line": 88,
+            "expression": "expect(dollarSale.balanceDue, 10)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(poundSale.balanceDue, 900000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(amount, findsOneWidget)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('payment_exceeds_selected_invoices')), findsOneWidget)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await tester.runAsync(() => db.customSelect(customerReceipts).get()), isEmpty)"
+          },
+          {
+            "line": 172,
+            "expression": "expect(receipt.read<double>('amount'), 16)"
+          },
+          {
+            "line": 173,
+            "expression": "expect(receipt.read<double>('unallocated_amount'), 0)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(receipt.read<String>('currency'), 'USD')"
+          },
+          {
+            "line": 175,
+            "expression": "expect(receipt.read<String>('payment_method'), 'Card')"
+          },
+          {
+            "line": 184,
+            "expression": "expect(allocations.map((allocation) => ( allocation.read<String>('reference_id'), allocation.read<double>('amount'), allocation.read<double>('reference_amount'), allocation.read<String>('reference_currency'), allocation.read<double>('exchange_rate'), )), unorderedEquals([ (dollarSale.id, 10.0, 10.0, 'USD', 1.0), (poundSale.id, 6.0, 540000.0, 'LBP', 90000.0), ]))"
+          },
+          {
+            "line": 199,
+            "expression": "expect(sales.map((sale) => ( sale.read<String>('id'), sale.read<double>('paid_amount'), sale.read<String>('payment_status'), )), unorderedEquals([ (dollarSale.id, 10.0, 'paid'), (poundSale.id, 540000.0, 'partial'), ]))"
+          },
+          {
+            "line": 217,
+            "expression": "expect(journal.read<double>('debit'), 16)"
+          },
+          {
+            "line": 218,
+            "expression": "expect(journal.read<double>('credit'), 16)"
+          }
+        ],
+        "declaration_sha256": "e4c6d3fc86a8c13043b52b4cfcbfdd07d3fec984c6bbef62b9c562e4fb357004"
+      }
+    },
+    "CUS-005.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two equal 10 USD-equivalent debts are served in invoice order. The dialog caps the first at 10 USD, allocates the remainder of 6 USD to 540000 LBP at 90000, and leaves no unallocated voucher amount.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "requirement_id": "CUS-005.calculation",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "test_path": "test/runtime_audit_t01c_customer_invoice_allocation_test.dart",
+        "selector": "customer payment dialog caps two invoice allocations in voucher currency",
+        "reason": "Two equal 10 USD-equivalent debts are served in invoice order. The dialog caps the first at 10 USD, allocates the remainder of 6 USD to 540000 LBP at 90000, and leaves no unallocated voucher amount.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 219,
+        "assertions": [
+          {
+            "line": 88,
+            "expression": "expect(dollarSale.balanceDue, 10)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(poundSale.balanceDue, 900000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(amount, findsOneWidget)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('payment_exceeds_selected_invoices')), findsOneWidget)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await tester.runAsync(() => db.customSelect(customerReceipts).get()), isEmpty)"
+          },
+          {
+            "line": 172,
+            "expression": "expect(receipt.read<double>('amount'), 16)"
+          },
+          {
+            "line": 173,
+            "expression": "expect(receipt.read<double>('unallocated_amount'), 0)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(receipt.read<String>('currency'), 'USD')"
+          },
+          {
+            "line": 175,
+            "expression": "expect(receipt.read<String>('payment_method'), 'Card')"
+          },
+          {
+            "line": 184,
+            "expression": "expect(allocations.map((allocation) => ( allocation.read<String>('reference_id'), allocation.read<double>('amount'), allocation.read<double>('reference_amount'), allocation.read<String>('reference_currency'), allocation.read<double>('exchange_rate'), )), unorderedEquals([ (dollarSale.id, 10.0, 10.0, 'USD', 1.0), (poundSale.id, 6.0, 540000.0, 'LBP', 90000.0), ]))"
+          },
+          {
+            "line": 199,
+            "expression": "expect(sales.map((sale) => ( sale.read<String>('id'), sale.read<double>('paid_amount'), sale.read<String>('payment_status'), )), unorderedEquals([ (dollarSale.id, 10.0, 'paid'), (poundSale.id, 540000.0, 'partial'), ]))"
+          },
+          {
+            "line": 217,
+            "expression": "expect(journal.read<double>('debit'), 16)"
+          },
+          {
+            "line": 218,
+            "expression": "expect(journal.read<double>('credit'), 16)"
+          }
+        ],
+        "declaration_sha256": "e4c6d3fc86a8c13043b52b4cfcbfdd07d3fec984c6bbef62b9c562e4fb357004"
+      }
+    },
+    "CUS-005.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent SQL reads the exact receipt, both active allocation rows and their source-currency conversion, both paid cache results, and a matching balanced accounting journal.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "requirement_id": "CUS-005.physical_reads_writes",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "test_path": "test/runtime_audit_t01c_customer_invoice_allocation_test.dart",
+        "selector": "customer payment dialog caps two invoice allocations in voucher currency",
+        "reason": "Independent SQL reads the exact receipt, both active allocation rows and their source-currency conversion, both paid cache results, and a matching balanced accounting journal.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 219,
+        "assertions": [
+          {
+            "line": 88,
+            "expression": "expect(dollarSale.balanceDue, 10)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(poundSale.balanceDue, 900000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(amount, findsOneWidget)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('payment_exceeds_selected_invoices')), findsOneWidget)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await tester.runAsync(() => db.customSelect(customerReceipts).get()), isEmpty)"
+          },
+          {
+            "line": 172,
+            "expression": "expect(receipt.read<double>('amount'), 16)"
+          },
+          {
+            "line": 173,
+            "expression": "expect(receipt.read<double>('unallocated_amount'), 0)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(receipt.read<String>('currency'), 'USD')"
+          },
+          {
+            "line": 175,
+            "expression": "expect(receipt.read<String>('payment_method'), 'Card')"
+          },
+          {
+            "line": 184,
+            "expression": "expect(allocations.map((allocation) => ( allocation.read<String>('reference_id'), allocation.read<double>('amount'), allocation.read<double>('reference_amount'), allocation.read<String>('reference_currency'), allocation.read<double>('exchange_rate'), )), unorderedEquals([ (dollarSale.id, 10.0, 10.0, 'USD', 1.0), (poundSale.id, 6.0, 540000.0, 'LBP', 90000.0), ]))"
+          },
+          {
+            "line": 199,
+            "expression": "expect(sales.map((sale) => ( sale.read<String>('id'), sale.read<double>('paid_amount'), sale.read<String>('payment_status'), )), unorderedEquals([ (dollarSale.id, 10.0, 'paid'), (poundSale.id, 540000.0, 'partial'), ]))"
+          },
+          {
+            "line": 217,
+            "expression": "expect(journal.read<double>('debit'), 16)"
+          },
+          {
+            "line": 218,
+            "expression": "expect(journal.read<double>('credit'), 16)"
+          }
+        ],
+        "declaration_sha256": "e4c6d3fc86a8c13043b52b4cfcbfdd07d3fec984c6bbef62b9c562e4fb357004"
+      }
+    },
+    "CUS-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real dialog computes allocations from two live posted sales and invokes account settlement. Both origin-sale payment caches, the receipt and its balanced journal reflect the resulting 16 USD.",
+      "case": {
+        "manager": "ARCHITECT",
+        "head": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "requirement_id": "CUS-005.cross_module",
+        "witness_ref": "b8777ff53d40963b645a92a153082e861f063ba2",
+        "test_path": "test/runtime_audit_t01c_customer_invoice_allocation_test.dart",
+        "selector": "customer payment dialog caps two invoice allocations in voucher currency",
+        "reason": "The real dialog computes allocations from two live posted sales and invokes account settlement. Both origin-sale payment caches, the receipt and its balanced journal reflect the resulting 16 USD.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 17,
+        "end_line": 219,
+        "assertions": [
+          {
+            "line": 88,
+            "expression": "expect(dollarSale.balanceDue, 10)"
+          },
+          {
+            "line": 89,
+            "expression": "expect(poundSale.balanceDue, 900000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(amount, findsOneWidget)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(find.text(tr.text('payment_exceeds_selected_invoices')), findsOneWidget)"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await tester.runAsync(() => db.customSelect(customerReceipts).get()), isEmpty)"
+          },
+          {
+            "line": 172,
+            "expression": "expect(receipt.read<double>('amount'), 16)"
+          },
+          {
+            "line": 173,
+            "expression": "expect(receipt.read<double>('unallocated_amount'), 0)"
+          },
+          {
+            "line": 174,
+            "expression": "expect(receipt.read<String>('currency'), 'USD')"
+          },
+          {
+            "line": 175,
+            "expression": "expect(receipt.read<String>('payment_method'), 'Card')"
+          },
+          {
+            "line": 184,
+            "expression": "expect(allocations.map((allocation) => ( allocation.read<String>('reference_id'), allocation.read<double>('amount'), allocation.read<double>('reference_amount'), allocation.read<String>('reference_currency'), allocation.read<double>('exchange_rate'), )), unorderedEquals([ (dollarSale.id, 10.0, 10.0, 'USD', 1.0), (poundSale.id, 6.0, 540000.0, 'LBP', 90000.0), ]))"
+          },
+          {
+            "line": 199,
+            "expression": "expect(sales.map((sale) => ( sale.read<String>('id'), sale.read<double>('paid_amount'), sale.read<String>('payment_status'), )), unorderedEquals([ (dollarSale.id, 10.0, 'paid'), (poundSale.id, 540000.0, 'partial'), ]))"
+          },
+          {
+            "line": 217,
+            "expression": "expect(journal.read<double>('debit'), 16)"
+          },
+          {
+            "line": 218,
+            "expression": "expect(journal.read<double>('credit'), 16)"
+          }
+        ],
+        "declaration_sha256": "e4c6d3fc86a8c13043b52b4cfcbfdd07d3fec984c6bbef62b9c562e4fb357004"
       }
     }
   },
