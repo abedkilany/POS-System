@@ -49,15 +49,18 @@ void main() {
     final save = find.widgetWithText(OutlinedButton, 'Save backup settings');
     expect(save, findsOneWidget);
     await tester.ensureVisible(save);
-    await tester.tap(save);
-    await tester.pump();
-
     final persisted = await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-      return fixture.database.customSelect('''
-        SELECT value FROM settings
-         WHERE key = 'local_auto_backup_daily_count_v1'
-      ''').getSingle();
+      await tester.tap(save);
+      final deadline = Stopwatch()..start();
+      while (deadline.elapsed < const Duration(seconds: 2)) {
+        final row = await fixture.database.customSelect('''
+          SELECT value FROM settings
+           WHERE key = 'local_auto_backup_daily_count_v1'
+        ''').getSingleOrNull();
+        if (row?.read<String>('value') == '13') return row;
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      throw StateError('Local backup settings write did not reach SQLite.');
     });
     await tester.pumpAndSettle();
     expect(persisted?.read<String>('value'), '13');
