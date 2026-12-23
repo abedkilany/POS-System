@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
@@ -159,5 +160,45 @@ void main() {
     expect(store.security.hasPermission(AppPermission.customersPaymentManage), isFalse);
     await expectLater(_receive(store), throwsStateError);
     expect(await _receiptCount(), 0);
+  });
+
+  test('an unallocated customer receipt remains readable after store reopen',
+      () async {
+    final original = await _readyReceiptStore();
+    await _receive(original);
+    expect(await _receiptCount(), 1);
+
+    await support.shutdownPhase5SqliteStoreForTesting();
+    final foundation =
+        await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+    expect(foundation.sqliteFoundationReady, isTrue);
+    final db = SqliteMigrationManager.database!;
+    await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+    await LocalDatabaseService.initialize();
+
+    final reopened = AppStore();
+    addTearDown(() async {
+      await reopened.runtime.prepareForShutdown();
+      reopened.dispose();
+    });
+    await reopened.runtime.initialize(hydrateHeavyData: false);
+    await reopened.accounting.ensureLoaded();
+
+    expect(await _receiptCount(), 1);
+    final voucher = await db.customSelect(
+      'SELECT id, status, unallocated_amount FROM receipt_vouchers '
+      'WHERE idempotency_key = ?',
+      variables: const [Variable<String>(_alphaReceipt)],
+    ).getSingle();
+    final ledger = reopened.accounting.transactionsForAccount(
+      'customer',
+      _customerId,
+    ).single;
+    expect(voucher.read<String>('status'), 'posted');
+    expect(voucher.read<double>('unallocated_amount'), 16.50);
+    expect(ledger.referenceId, voucher.read<String>('id'));
+    expect(ledger.type, 'paymentReceived');
+    expect(ledger.debit, 0);
+    expect(ledger.credit, 20);
   });
 }
