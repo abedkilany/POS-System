@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -14,7 +17,10 @@ void main() {
   test('M02-W1 catalog category and unit are persisted and used by a product', () async {
     final store = await support.readyPhase5SqliteStore();
     final db = SqliteMigrationManager.database!;
-    const permissions = {AppPermission.catalogManage};
+    const permissions = {
+      AppPermission.catalogManage,
+      AppPermission.productsCreate,
+    };
     await store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'm02-w1-catalog-editor',
@@ -60,5 +66,40 @@ void main() {
     final persistedProduct = durableProducts.singleWhere((item) => item.id == product.id);
     expect(persistedProduct.category, 'Tools');
     expect(persistedProduct.unit, 'Pack');
+
+    await store.catalog.addOrUpdateCategory(category.copyWith(nameEn: 'Hand tools'));
+    await store.catalog.addOrUpdateUnit(unit.copyWith(nameEn: 'Box'));
+    final updatedProduct = (await BusinessSqliteStore.readProducts(db))
+        .singleWhere((item) => item.id == product.id);
+    expect(updatedProduct.category, 'Hand tools');
+    expect(updatedProduct.unit, 'Box');
+
+    final productEvents = await db.customSelect(
+      '''
+      SELECT payload_json FROM sync_events
+      WHERE entity_type = 'product' AND entity_id = ? AND operation = 'update'
+      ''',
+      variables: [Variable<String>(product.id)],
+    ).get();
+    final references = productEvents.map((row) {
+      final payload = jsonDecode(row.read<String>('payload_json'))
+          as Map<String, dynamic>;
+      return (payload['category'], payload['unit']);
+    });
+    expect(references, unorderedEquals([
+      ('Hand tools', 'Pack'),
+      ('Hand tools', 'Box'),
+    ]));
+    final renamedItems = await db.customSelect(
+      "SELECT entity_type, payload_json FROM sync_events "
+      "WHERE operation = 'update' AND (entity_id = ? OR entity_id = ?)",
+      variables: [Variable<String>(category.id), Variable<String>(unit.id)],
+    ).get();
+    final itemNames = renamedItems.map((row) {
+      final payload = jsonDecode(row.read<String>('payload_json'))
+          as Map<String, dynamic>;
+      return (row.read<String>('entity_type'), payload['nameEn']);
+    });
+    expect(itemNames, unorderedEquals([('category', 'Hand tools'), ('unit', 'Box')]));
   });
 }
