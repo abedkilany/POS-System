@@ -4,6 +4,70 @@
   "execution": "NOT_RUN",
   "claims": [
     {
+      "requirement_id": "ACC-001.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "account creation validates before writing and normalizes accepted data",
+      "line": 40,
+      "reason": "Invokes account creation and reads the created key from SQLite with independently expected normalized code, name, type, balance direction, currency and description.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.calculation",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
+      "line": 493,
+      "reason": "The fixed 30 debit and 29 credit are refused with no additional journal header; 30 on each side is then posted with exactly the named account-side values.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.concurrency",
+      "test_path": "test/runtime_audit_t01c_m01_manual_journal_test.dart",
+      "selector": "overlapping manual journals retain separate identities and exact per-entry sides",
+      "line": 122,
+      "reason": "Two overlapping manual posts have different references and exactly two attributed lines each, with independently fixed amounts and a combined 68 per side in the trial balance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_manual_journal_test.dart",
+      "selector": "manual journal rolls back its entry and first line when the second line fails",
+      "line": 51,
+      "reason": "Fault on the second line follows the header and first write. Entry, line and post audit counts, trial-balance results, and commit notifications remain unchanged. The same valid payload succeeds once the fault is lifted and the report shows the exact sides.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m01_manual_journal_test.dart",
+      "selector": "manual journal rolls back its entry and first line when the second line fails",
+      "line": 51,
+      "reason": "Fault on the second line follows the header and first write. Entry, line and post audit counts, trial-balance results, and commit notifications remain unchanged. The same valid payload succeeds once the fault is lifted and the report shows the exact sides.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.invalid_boundary",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
+      "line": 493,
+      "reason": "The fixed 30 debit and 29 credit are refused with no additional journal header; 30 on each side is then posted with exactly the named account-side values.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.normal",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
+      "line": 493,
+      "reason": "The fixed 30 debit and 29 credit are refused with no additional journal header; 30 on each side is then posted with exactly the named account-side values.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-006.physical_reads_writes",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "manual journal posts exact balanced lines and rejects an unbalanced draft atomically",
+      "line": 493,
+      "reason": "The fixed 30 debit and 29 credit are refused with no additional journal header; 30 on each side is then posted with exactly the named account-side values.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-010.normal",
       "test_path": "test/runtime_audit_accounting_operations_test.dart",
       "selector": "payment account default is exclusive per payment type",
@@ -164,11 +228,19 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "DLV-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_delivery_test.dart",
+      "selector": "marking the same delivery note twice persists one attributable transition",
+      "line": 14,
+      "reason": "Twice invokes Mark Delivered for the same sale note; the exact SQLite row advances from Draft v1 to Delivered v2 with one matching persisted delivery event and remains unchanged on the second call. Sale is the only stock effect.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "DLV-002.retry_idempotency",
-      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
-      "selector": "delivery note creation is idempotent and never posts stock a second time",
-      "line": 80,
-      "reason": "Marks the same delivery note delivered twice; neither dispatch creates an extra physical stock effect.",
+      "test_path": "test/runtime_audit_t01c_m01_delivery_test.dart",
+      "selector": "marking the same delivery note twice persists one attributable transition",
+      "line": 14,
+      "reason": "Twice invokes Mark Delivered for the same sale note; the exact SQLite row advances from Draft v1 to Delivered v2 with one matching persisted delivery event and remains unchanged on the second call. Sale is the only stock effect.",
       "execution": "NOT_RUN"
     },
     {
@@ -229,34 +301,34 @@
     },
     {
       "requirement_id": "PUR-012.calculation",
-      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
-      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
-      "line": 597,
-      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "line": 13,
+      "reason": "Ten units at four define the entitlement. The first request rounds to 12.345679 and an oversized 90 request is capped at the independently derived 27.654321 remainder. Both keys persist an attributed incoming cash row and exact journal sides; the drawer grows from 100 to 140 and entitlement becomes zero.",
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "PUR-012.concurrency",
-      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
-      "selector": "concurrent purchase-return refunds cannot spend the same entitlement twice",
-      "line": 630,
-      "reason": "Distinct concurrent keys on a single 40 return entitlement converge to one durable 40 refund and one journal.",
+      "requirement_id": "PUR-012.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "line": 13,
+      "reason": "Ten units at four define the entitlement. The first request rounds to 12.345679 and an oversized 90 request is capped at the independently derived 27.654321 remainder. Both keys persist an attributed incoming cash row and exact journal sides; the drawer grows from 100 to 140 and entitlement becomes zero.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.normal",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "line": 13,
+      "reason": "Ten units at four define the entitlement. The first request rounds to 12.345679 and an oversized 90 request is capped at the independently derived 27.654321 remainder. Both keys persist an attributed incoming cash row and exact journal sides; the drawer grows from 100 to 140 and entitlement becomes zero.",
       "execution": "NOT_RUN"
     },
     {
       "requirement_id": "PUR-012.physical_reads_writes",
-      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
-      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
-      "line": 597,
-      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "PUR-012.retry_idempotency",
-      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
-      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
-      "line": 597,
-      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "line": 13,
+      "reason": "Ten units at four define the entitlement. The first request rounds to 12.345679 and an oversized 90 request is capped at the independently derived 27.654321 remainder. Both keys persist an attributed incoming cash row and exact journal sides; the drawer grows from 100 to 140 and entitlement becomes zero.",
       "execution": "NOT_RUN"
     },
     {
@@ -436,14 +508,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "RPT-012.calculation",
-      "test_path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
-      "line": 349,
-      "reason": "A real funded 25-unit transfer appears on the audit report under its exact ID and both location names, with posted state and a journal reference.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "RPT-012.cross_module",
       "test_path": "test/runtime_audit_accounting_reports_test.dart",
       "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
@@ -501,10 +565,10 @@
     },
     {
       "requirement_id": "RPT-021.calculation",
-      "test_path": "test/runtime_audit_accounting_reports_test.dart",
-      "selector": "cash balance monitoring report reads the linked location balance and account",
-      "line": 276,
-      "reason": "An independent 75-unit opening cash location is reflected on the exact linked-vault report row as 75.",
+      "test_path": "test/runtime_audit_t01c_m01_cash_reports_test.dart",
+      "selector": "cash monitoring reconciles two funded locations after movements in both directions",
+      "line": 11,
+      "reason": "Open 100 and 20, then move 25 and 12.50 in opposite directions. Monitoring must show 87.50 and 32.50 for the exact locations, totaling the unchanged funded 120. This proves the balances presented by the monitoring read path.",
       "execution": "NOT_RUN"
     },
     {

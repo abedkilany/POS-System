@@ -17,8 +17,8 @@
     {
       "id": "ACC-001.normal",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L69",
@@ -387,8 +387,8 @@
     {
       "id": "ACC-006.calculation",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -398,8 +398,8 @@
     {
       "id": "ACC-006.concurrency",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -409,8 +409,8 @@
     {
       "id": "ACC-006.cross_module",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -420,8 +420,8 @@
     {
       "id": "ACC-006.failure_atomicity",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": false,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -431,8 +431,8 @@
     {
       "id": "ACC-006.invalid_boundary",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -442,8 +442,8 @@
     {
       "id": "ACC-006.normal",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -464,8 +464,8 @@
     {
       "id": "ACC-006.physical_reads_writes",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_advanced_journal.dart#L147",
@@ -4188,8 +4188,8 @@
     {
       "id": "DLV-002.physical_reads_writes",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/sales/delivery_notes_page.dart#L117-L160",
@@ -6382,21 +6382,24 @@
     {
       "id": "PUR-012.concurrency",
       "baseline_status": "PARTIAL",
-      "state": "PROPOSED_STATIC_WITNESS",
-      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
+      "state": "OPEN_REVIEWED",
+      "reason": "Two requests using different keys can read the same remaining entitlement before either write. The transaction validates drawer and location but lacks an in-transaction entitlement check. The inherited concurrent declaration cannot establish serialization statically. The code path requires adjudication and likely application repair before this axis can be justified.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_01.dart#L463-L469",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_02.dart#L456-L480",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "finding_sources": [
+        "lib/core/services/payment_voucher_service_methods_03.dart:503-557"
       ]
     },
     {
       "id": "PUR-012.cross_module",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_01.dart#L463-L469",
@@ -6434,8 +6437,8 @@
     {
       "id": "PUR-012.normal",
       "baseline_status": "PARTIAL",
-      "state": "OPEN_UNWORKED",
-      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "state": "PROPOSED_STATIC_WITNESS",
+      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_01.dart#L463-L469",
@@ -6460,14 +6463,19 @@
     {
       "id": "PUR-012.retry_idempotency",
       "baseline_status": "PARTIAL",
-      "state": "PROPOSED_STATIC_WITNESS",
-      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
+      "state": "BLOCKED",
+      "reason": "The same-key refund call returns 0 once entitlement is depleted before loading the persisted original amount. Both public wrapper and service check remaining entitlement first. The existing regression assertion expects the original 40; an application fix is needed to support that behavior.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/cash/cash_page_methods_01.dart#L463-L469",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7770504731",
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/purchases/purchases_page_dialog_actions_02.dart#L456-L480",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7769172706"
+      ],
+      "finding_sources": [
+        "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-690",
+        "lib/core/services/payment_voucher_service_methods_03.dart:503-527",
+        "test/runtime_audit_purchase_return_refund_race_test.dart:597-633"
       ]
     },
     {
@@ -8108,12 +8116,15 @@
     {
       "id": "RPT-012.calculation",
       "baseline_status": "PARTIAL",
-      "state": "PROPOSED_STATIC_WITNESS",
-      "reason": "A reviewed literal selector and its scoped behavioral assertions are recorded in evidence.json.",
+      "state": "OPEN_REVIEWED",
+      "reason": "The output currently projects each transfer's persisted amount without a report-layer formula, aggregation or period calculation. The new two-transfer case independently reconciles amount/direction/journal linkage. An owner-backed applicability decision is needed before dropping the listed calculation axis or treating a projection as arithmetic.",
       "historical_planning_gap": true,
       "original_sources": [
         "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
         "https://github.com/abedkilany/POS-System/issues/15#issuecomment-7801806309"
+      ],
+      "finding_sources": [
+        "lib/core/services/accounting_service_cash_operations.dart:303-333"
       ]
     },
     {
