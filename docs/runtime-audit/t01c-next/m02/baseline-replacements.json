@@ -1,0 +1,45 @@
+{
+  "launch_base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+  "scope": "Recommended re-review of already signed-off historical witness declarations. These are excluded from the new assigned-gap counts.",
+  "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+  "candidate_replacements": [
+    {
+      "requirement_ids": ["MFG-002.calculation", "MFG-002.restart", "MFG-002.sync"],
+      "selector": "M02 recipe edit snapshots catalog cost and durable event after one submission",
+      "reason": "Independently verifies five input units at four = twenty, four outputs at five each, the cold reopened recipe, and the exact durable update payload. The old W13 selector around line 329 expected one durable update after replay. app_store_manufacturing.dart:535–542 enqueues and persists each valid save."
+    },
+    {
+      "requirement_ids": ["MFG-005.invalid_boundary", "MFG-005.permissions", "MFG-005.restart"],
+      "selector": "M02 manufacturing start rejects denied and zero work before staging a durable order",
+      "reason": "Checks effective reader and operator grants, an actual zero quantity rejection without writes, then reopens SQLite and reads the created order. The old W13 selector around line 609 asserts a durable create envelope that the SQLite success path at app_store_manufacturing_order_lifecycle.dart:142–164 only stages in application sync state."
+    },
+    {
+      "requirement_ids": ["MFG-006.invalid_boundary", "MFG-006.permissions", "MFG-006.physical_reads_writes", "MFG-006.restart"],
+      "selector": "M02 open order edit changes recipe and locations without posting inventory",
+      "reason": "Demonstrates the exact draft edit, effective denial, zero boundary, actual persisted recipe and warehouses, and cold reopening without assuming the SQLite route durably flushes the staged envelope."
+    },
+    {
+      "requirement_ids": ["MFG-007.permissions", "MFG-007.retry_idempotency", "MFG-007.restart"],
+      "selector": "M02 draft order deletion preserves one tombstone and no accounting effects",
+      "reason": "Shows effective reader denial and stable-ID reuse after a successful delete, preserving one timestamp, live event, and the cold reopened row. The old W13 selector around line 944 expected the durable event immediately although app_store_manufacturing.dart:649–671 returns after staging it."
+    }
+  ],
+  "withhold_or_narrow": [
+    {
+      "requirement_ids": ["MFG-002.retry_idempotency", "MFG-006.retry_idempotency"],
+      "reason": "Existing upserts use the same row ID but still enqueue another mutation and lack a separately settled request identity. Durable row cardinality does not establish the sync side-effect contract."
+    },
+    {
+      "requirement_ids": ["MFG-005.sync", "MFG-006.sync", "MFG-007.sync"],
+      "reason": "The replacements show the correct application envelope payload only. The relevant SQLite success routes enqueue and return without _saveDirty(sync: true). Keep durable outbox delivery open where that is required."
+    },
+    {
+      "requirement_ids": ["MFG-006.failure_atomicity"],
+      "reason": "app_store_manufacturing_order_lifecycle.dart:61–81 mutates the in-memory order and stages sync before the SQLite transaction, with no catch to restore that state."
+    },
+    {
+      "requirement_ids": ["MFG-006.concurrency", "MFG-007.invalid_boundary", "MFG-007.concurrency", "MFG-007.failure_atomicity"],
+      "reason": "The old integrated scenarios have source-contradicted final event assertions. Their full observations require separately scoped, valid declarations."
+    }
+  ]
+}

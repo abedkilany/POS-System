@@ -1,11 +1,11 @@
 {
-  "pinned_base": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "pinned_base": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
   "execution": "NOT_RUN",
   "summary": {
     "CONTRACT_BLOCKED": 16,
     "OPEN_IMPLEMENTATION_LIMIT": 10,
-    "WITNESS_PROPOSED_NOT_RUN": 44,
-    "OPEN_WITHOUT_NEW_WITNESS": 501
+    "WITNESS_PROPOSED_NOT_RUN": 64,
+    "OPEN_WITHOUT_NEW_WITNESS": 481
   },
   "required_pairs": [
     {
@@ -280,8 +280,7 @@
       "requirement_id": "INV-015.invalid_boundary",
       "lane": "M02-W1",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "INV-015.normal",
@@ -2560,15 +2559,13 @@
       "requirement_id": "MFG-002.normal",
       "lane": "M02-W2",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-002.physical_reads_writes",
       "lane": "M02-W2",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-003.cross_module",
@@ -2651,15 +2648,13 @@
       "requirement_id": "MFG-006.cross_module",
       "lane": "M02-W2",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-006.normal",
       "lane": "M02-W2",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "PRD-023.restart",
@@ -2711,8 +2706,7 @@
       "requirement_id": "MFG-005.failure_atomicity",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-005.reversal",
@@ -2732,22 +2726,19 @@
       "requirement_id": "MFG-005.cross_module",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-005.normal",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-005.physical_reads_writes",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "SET-002.retry_idempotency",
@@ -2948,15 +2939,13 @@
       "requirement_id": "MFG-008.calculation",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.failure_atomicity",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.reversal",
@@ -2969,22 +2958,19 @@
       "requirement_id": "MFG-008.sync",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.concurrency",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.cross_module",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.invalid_boundary",
@@ -2997,22 +2983,19 @@
       "requirement_id": "MFG-008.normal",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.physical_reads_writes",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-008.retry_idempotency",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "INV-019.calculation",
@@ -3049,8 +3032,7 @@
       "requirement_id": "INV-019.invalid_boundary",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "INV-019.normal",
@@ -3994,15 +3976,13 @@
       "requirement_id": "MFG-007.normal",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "MFG-007.physical_reads_writes",
       "lane": "M02-W3",
       "base_status": "PARTIAL",
-      "disposition": "OPEN_WITHOUT_NEW_WITNESS",
-      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+      "disposition": "WITNESS_PROPOSED_NOT_RUN"
     },
     {
       "requirement_id": "SEC-008.cross_module",
@@ -4329,7 +4309,10 @@
       "field": "R",
       "disposition": "OPEN_HISTORICAL_BOUNDARY",
       "base_resolution": "PARTIAL — MFG-002.R individually reviewed for “Edit bill of materials; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Resolved as a scoped partial disposition under the approved owner policy. The remaining behavior is a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
-      "related_proposed_requirement_ids": []
+      "related_proposed_requirement_ids": [
+        "MFG-002.normal",
+        "MFG-002.physical_reads_writes"
+      ]
     },
     {
       "id": "MFG-003.R",
@@ -4343,9 +4326,13 @@
       "id": "MFG-006.R",
       "lane": "M02-W2",
       "field": "R",
-      "disposition": "OPEN_HISTORICAL_BOUNDARY",
+      "disposition": "POLICY_CLASSIFICATION_PROPOSED",
       "base_resolution": "PARTIAL — MFG-006.R individually reviewed for “Edit open order; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Resolved as a scoped partial disposition under the approved owner policy. The remaining behavior is a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
-      "related_proposed_requirement_ids": []
+      "related_proposed_requirement_ids": [
+        "MFG-006.cross_module",
+        "MFG-006.normal"
+      ],
+      "classification_reason": "Proposed historical classification as draft-only under owner policy 05 and the canonical MFG-006.reversal applicability. The exact open-order edit retains in_progress and shows no movements or journal for its order. The owner route rejects completed/posted/reversed orders at lib/data/app_store_manufacturing_order_lifecycle.dart:15–23. Neither this witness nor the classification asserts an inverse for posted work."
     },
     {
       "id": "PRD-002.R",
@@ -4629,9 +4616,13 @@
       "id": "MFG-007.R",
       "lane": "M02-W3",
       "field": "R",
-      "disposition": "OPEN_HISTORICAL_BOUNDARY",
+      "disposition": "POLICY_CLASSIFICATION_PROPOSED",
       "base_resolution": "PARTIAL — MFG-007.R individually reviewed for “Delete order; Manufacturing”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Resolved as a scoped partial disposition under the approved owner policy. The remaining behavior is a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
-      "related_proposed_requirement_ids": []
+      "related_proposed_requirement_ids": [
+        "MFG-007.normal",
+        "MFG-007.physical_reads_writes"
+      ],
+      "classification_reason": "Proposed historical classification as draft-only under owner policy 05 and the canonical MFG-007.reversal applicability. The exact same-ID tombstone retains in_progress and no stock/journal; the owner route expressly rejects completed, reversed or posted orders at lib/data/app_store_manufacturing.dart:625–633."
     },
     {
       "id": "PRD-001.R",
@@ -4705,5 +4696,6 @@
       "base_resolution": "PARTIAL — SEC-008.R individually reviewed for “Edit role/permissions; Users & permissions”. The linked operation source does not establish a same-ID preimage restoration, compensating operation or accepted recovery rule for this exact indexed action. A neighboring operation is not evidence of an inverse. Resolved as a scoped partial disposition under the approved owner policy. The remaining behavior is a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "related_proposed_requirement_ids": []
     }
-  ]
+  ],
+  "prior_test_source_pin": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
 }

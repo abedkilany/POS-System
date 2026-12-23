@@ -122,15 +122,15 @@
     },
     {
       "requirement_id": "INV-006.permissions",
-      "test_path": "test/runtime_audit_inventory_waste_posting_test.dart",
-      "selector": "waste rejects unauthorized and zero-quantity requests without effects",
-      "reason": "A viewer without waste-management privileges calls actual waste posting for three units; the flow rejects without stock, movement or journal effects."
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 waste posting rejects an unauthorized actor and zero authorized quantity",
+      "reason": "The actor has effective inventory view but not waste management. Denied nonzero posting leaves the original warehouse, batch, journal and event state unchanged."
     },
     {
       "requirement_id": "INV-006.invalid_boundary",
-      "test_path": "test/runtime_audit_inventory_waste_posting_test.dart",
-      "selector": "waste rejects unauthorized and zero-quantity requests without effects",
-      "reason": "An actor with the exact waste permission submits zero quantity and receives the boundary failure without durable inventory or ledger changes."
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 waste posting rejects an unauthorized actor and zero authorized quantity",
+      "reason": "After explicitly verifying effective waste management, submits zero and observes the domain boundary with both physical stock projections unchanged and no journal or event."
     },
     {
       "requirement_id": "INV-018.normal",
@@ -158,9 +158,9 @@
     },
     {
       "requirement_id": "INV-018.invalid_boundary",
-      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
-      "selector": "AUD-T01C-W12-008 transfer order validates permissions and unique lines",
-      "reason": "An authorized warehouse manager submits a zero-quantity order and an order with duplicated product lines; both invalid requests are rejected with unchanged stock."
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 one-line order rejects a zero quantity and identical warehouses",
+      "reason": "Checks the actor can manage warehouses, then calls the exact order route with zero base units and identical warehouse IDs and checks the durable order, movement events and both stock balances."
     },
     {
       "requirement_id": "INV-019.calculation",
@@ -263,7 +263,144 @@
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-W16-SEC-004 repeat user upsert has one durable identity",
       "reason": "Reads actual SQLite users by the independently chosen account ID, checks the username and asserts one durable row."
+    },
+    {
+      "requirement_id": "INV-019.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 one-line order rejects a zero quantity and identical warehouses",
+      "reason": "Sends one single line directly through the UI-delegated order owner; zero units and identical warehouse IDs are rejected before order, event or stock effects."
+    },
+    {
+      "requirement_id": "INV-015.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 approval without a counted line preserves the open session",
+      "reason": "True open empty-count boundary: exact business error, no approved transition, no movement/journal event and no stock delta."
+    },
+    {
+      "requirement_id": "MFG-002.normal",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 recipe edit snapshots catalog cost and durable event after one submission",
+      "reason": "Edits the same existing recipe ID and observes the replacement component and independent recalculated unit cost in durable state."
+    },
+    {
+      "requirement_id": "MFG-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 recipe edit snapshots catalog cost and durable event after one submission",
+      "reason": "Reads the exact SQLite recipe line by its BOM ID, checks saved product, quantity and unit cost, and independently reopens the saved recipe."
+    },
+    {
+      "requirement_id": "MFG-005.normal",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 manufacturing start rejects denied and zero work before staging a durable order",
+      "reason": "Starts a quantity-four manufacturing order and independently observes its in-progress record and resolved recipe and warehouse references."
+    },
+    {
+      "requirement_id": "MFG-005.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 manufacturing start rejects denied and zero work before staging a durable order",
+      "reason": "Reads the actual SQLite record and both warehouse IDs, expected four quantity and output product; checks the staged route created no movements/journal for the order."
+    },
+    {
+      "requirement_id": "MFG-005.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 manufacturing start rejects denied and zero work before staging a durable order",
+      "reason": "Manufacturing start consumes the catalog-backed BOM and input/output warehouse records and persists their identities in the order, while stock and journal remain unposted."
+    },
+    {
+      "requirement_id": "MFG-005.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 an aborted manufacturing start creates no order or event",
+      "reason": "Injects a manufacturing-order insert failure at the SQLite write, checks the live and physical order lists and live/durable event projections, then verifies clean retry."
+    },
+    {
+      "requirement_id": "MFG-006.normal",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 open order edit changes recipe and locations without posting inventory",
+      "reason": "Updates the same open order to a new recipe, two distinct warehouses and quantity five and checks the exact persisted tuple after reopen."
+    },
+    {
+      "requirement_id": "MFG-006.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 open order edit changes recipe and locations without posting inventory",
+      "reason": "The order edit consumes the alternate recipe and warehouse lookups, saves both canonical names and identifiers, and leaves the order free of inventory or journal effects."
+    },
+    {
+      "requirement_id": "MFG-007.normal",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 draft order deletion preserves one tombstone and no accounting effects",
+      "reason": "The approved draft-order delete path durably soft-deletes the precise in-progress order, even on a repeated request."
+    },
+    {
+      "requirement_id": "MFG-007.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart",
+      "selector": "M02 draft order deletion preserves one tombstone and no accounting effects",
+      "reason": "Reads exact tombstone status and timestamp through SQLite and a separate AppStore reopen, and shows no posted effects for the deleted order."
+    },
+    {
+      "requirement_id": "MFG-008.normal",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "reason": "Completion yields a durable completed order for four units with journal, physical stock and linked batch."
+    },
+    {
+      "requirement_id": "MFG-008.calculation",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "reason": "Fixture independently fixes six raw units costing 3 each, a total of 18 and four output units at 4.5; verifies exact signed movements, physical lots and ledger amounts."
+    },
+    {
+      "requirement_id": "MFG-008.physical_reads_writes",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "reason": "Reads manufacturing order, input/output balances and lots, movement records, and posted journal and events directly from SQLite."
+    },
+    {
+      "requirement_id": "MFG-008.cross_module",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "reason": "Completes through the indexed order operation, consumes the known input and produces output plus the two-leg inventory accounting conversion linked by the order ID."
+    },
+    {
+      "requirement_id": "MFG-008.sync",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "manufacturing completion durably records the order and produced batch events",
+      "reason": "Checks durable SQLite completion order and produced-lot event field values including quantity, cost, order ID, batch ID and posted journal reference, before any other write."
+    },
+    {
+      "requirement_id": "MFG-008.failure_atomicity",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "a manufacturing journal write failure restores the open order and permits retry",
+      "reason": "Aborts the actual manufacturing journal INSERT and proves original order, both stocks, batch rows and absence of journal, movement and sync artifacts before the healthy retry."
+    },
+    {
+      "requirement_id": "MFG-008.retry_idempotency",
+      "test_path": "test/runtime_audit_manufacturing_commit_durability_test.dart",
+      "selector": "a manufacturing journal write failure restores the open order and permits retry",
+      "reason": "After a successful completion, repeats finish for the same order and asserts that journal ID, row cardinalities, finished physical balances and cost remain a single completed state."
+    },
+    {
+      "requirement_id": "MFG-008.concurrency",
+      "test_path": "test/runtime_audit_manufacturing_completion_race_test.dart",
+      "selector": "concurrent finish requests for one order create one material output and journal set",
+      "reason": "Overlaps completion of one order and checks only one outcome is reflected in its completed inventory and journal, with exact negative two and positive one stock movements."
     }
   ],
-  "historical": []
+  "historical": [
+    {
+      "id": "MFG-006.R",
+      "related_requirement_ids": [
+        "MFG-006.normal",
+        "MFG-006.cross_module"
+      ],
+      "reason": "Proposed historical classification as draft-only under owner policy 05 and the canonical MFG-006.reversal applicability. The exact open-order edit retains in_progress and shows no movements or journal for its order. The owner route rejects completed/posted/reversed orders at lib/data/app_store_manufacturing_order_lifecycle.dart:15–23. Neither this witness nor the classification asserts an inverse for posted work."
+    },
+    {
+      "id": "MFG-007.R",
+      "related_requirement_ids": [
+        "MFG-007.normal",
+        "MFG-007.physical_reads_writes"
+      ],
+      "reason": "Proposed historical classification as draft-only under owner policy 05 and the canonical MFG-007.reversal applicability. The exact same-ID tombstone retains in_progress and no stock/journal; the owner route expressly rejects completed, reversed or posted orders at lib/data/app_store_manufacturing.dart:625–633."
+    }
+  ]
 }

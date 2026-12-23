@@ -33,6 +33,7 @@ const _reader = AppUser(
   username: 'm02-settings-reader',
   passwordHash: '',
   roleId: 'm02-settings-reader',
+  extraPermissions: {AppPermission.settingsView, AppPermission.inventoryView},
 );
 const _editedBranch = <String, dynamic>{
   'id': 'm02-branch-to-edit',
@@ -137,6 +138,8 @@ void main() {
       rememberLogin: false,
     );
 
+    expect(store.security.hasPermission(AppPermission.settingsView), isTrue);
+    expect(store.security.hasPermission(AppPermission.settingsManage), isFalse);
     await expectLater(
       store.runtime.updateStoreProfile(_editExistingBranch(original)),
       throwsStateError,
@@ -211,6 +214,8 @@ void main() {
       permissions: const {AppPermission.inventoryView},
       rememberLogin: false,
     );
+    expect(store.security.hasPermission(AppPermission.inventoryView), isTrue);
+    expect(store.security.hasPermission(AppPermission.inventoryWarehousesManage), isFalse);
     await expectLater(store.inventory.createWarehouse(name: 'Forbidden depot'), throwsStateError);
 
     expect((await BusinessSqliteStore.readWarehouses(db)).map((row) => row.id).toSet(), beforeIds);

@@ -279,6 +279,7 @@ void main() {
       username: 'm02-stock-reader',
       passwordHash: '',
       roleId: 'm02-stock-reader',
+      extraPermissions: {AppPermission.inventoryView},
     );
     await store.security.applySessionUser(
       activeUser: reader,
@@ -287,6 +288,9 @@ void main() {
       rememberLogin: false,
     );
 
+    expect(store.security.hasPermission(AppPermission.inventoryView), isTrue);
+    expect(store.security.hasPermission(AppPermission.inventoryCountsManage), isFalse);
+    expect(store.security.hasPermission(AppPermission.inventoryCorrectionsManage), isFalse);
     await expectLater(store.inventory.approveInventoryCount(count.id), throwsStateError);
     await expectLater(
       store.inventory.adjustStock(
@@ -355,6 +359,83 @@ void main() {
     expect(await _batchQuantity(db, warehouse), 5);
     expect(await _journals(db, 'inventory_waste'), hasLength(2));
     expect(await _operations(db, 'inventory_waste'), hasLength(1));
+  });
+
+  test('M02 waste posting rejects an unauthorized actor and zero authorized quantity', () async {
+    final (:store, :warehouse) = await _stockFixture();
+    final db = SqliteMigrationManager.database!;
+    const reader = AppUser(
+      id: 'm02-waste-reader',
+      fullName: 'Waste reader',
+      username: 'm02-waste-reader',
+      passwordHash: '',
+      roleId: 'm02-waste-reader',
+      extraPermissions: {AppPermission.inventoryView},
+    );
+    await store.security.applySessionUser(
+      activeUser: reader,
+      currentRole: 'Waste reader',
+      permissions: const {},
+      rememberLogin: false,
+    );
+    expect(store.security.hasPermission(AppPermission.inventoryView), isTrue);
+    expect(store.security.hasPermission(AppPermission.inventoryWasteManage), isFalse);
+    Future<void> record(double quantity) => store.inventory.recordWasteLoss(
+      productId: _productId, warehouseId: warehouse, quantity: quantity,
+      reason: 'Waste boundary fixture',
+    );
+    await expectLater(record(3), throwsStateError);
+    await store.security.applySessionUser(
+      activeUser: reader.copyWith(extraPermissions: const {AppPermission.inventoryWasteManage}),
+      currentRole: 'Waste operator',
+      permissions: const {},
+      rememberLogin: false,
+    );
+    expect(store.security.hasPermission(AppPermission.inventoryWasteManage), isTrue);
+    await expectLater(record(0), throwsArgumentError);
+    expect(await _quantity(store, warehouse), 8);
+    expect(await _batchQuantity(db, warehouse), 8);
+    expect(await _journals(db, 'inventory_waste'), isEmpty);
+    expect(await _operations(db, 'inventory_waste'), isEmpty);
+  });
+
+  test('M02 one-line order rejects a zero quantity and identical warehouses', () async {
+    final (:store, :warehouse) = await _stockFixture();
+    final db = SqliteMigrationManager.database!;
+    final target = await store.inventory.createWarehouse(name: 'M02 invalid order destination');
+    expect(store.security.hasPermission(AppPermission.inventoryWarehousesManage), isTrue);
+
+    Future<WarehouseTransferOrder> order(String destination, double quantity) =>
+        store.inventory.createWarehouseTransferOrder(
+          fromWarehouseId: warehouse,
+          toWarehouseId: destination,
+          items: [WarehouseTransferOrderItem(
+            productId: _productId, productName: 'M02 physical inventory', quantity: quantity,
+          )],
+        );
+    await expectLater(order(target.id, 0), throwsArgumentError);
+    await expectLater(order(warehouse, 2), throwsArgumentError);
+    expect(await _quantity(store, warehouse), 8);
+    expect(await _quantity(store, target.id), 0);
+    expect(await BusinessSqliteStore.readWarehouseTransferOrders(db), isEmpty);
+    expect(await _operations(db, 'warehouse_transfer_order'), isEmpty);
+  });
+
+  test('M02 approval without a counted line preserves the open session', () async {
+    final (:store, :warehouse) = await _stockFixture();
+    final db = SqliteMigrationManager.database!;
+    final count = await store.inventory.createInventoryCountSession(warehouseId: warehouse);
+    await expectLater(
+      store.inventory.approveInventoryCount(count.id),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'response', 'No counted products to approve.',
+      )),
+    );
+    expect((await _durableCount(db, count.id)).isOpen, isTrue);
+    expect(await _quantity(store, warehouse), 8);
+    expect(await _batchQuantity(db, warehouse), 8);
+    expect(await _journals(db, 'inventory_count'), isEmpty);
+    expect(await _operations(db, 'inventory_count'), isEmpty);
   });
 
   test('M02 transfer order converts two packs and persists both stock legs', () async {
