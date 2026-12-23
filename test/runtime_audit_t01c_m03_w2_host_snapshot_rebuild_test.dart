@@ -3,8 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/sync_unified/lan_sync_transport_adapter.dart';
-import 'package:ventio/core/sync_unified/sync_contracts.dart';
-import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -37,7 +36,7 @@ Product _product(String name, {required double price}) => Product(
       name: name,
       price: price,
       cost: 5,
-      stock: 4,
+      stock: 0,
       category: 'M03 host snapshot',
     );
 
@@ -50,6 +49,11 @@ void main() {
     await fixture.store.catalog.addOrUpdateProduct(
       _product('Client preimage', price: 8),
     );
+    final before = await fixture.database.customSelect(
+      "SELECT name, price FROM products WHERE id = 'm03-host-snapshot-product'",
+    ).getSingle();
+    expect(before.data, {'name': 'Client preimage', 'price': 8.0});
+    final clientIdentity = fixture.store.runtime.identity;
     final hostSnapshot = jsonEncode({
       'products': [_product('Host snapshot coffee', price: 19).toJson()],
       'customers': [],
@@ -76,6 +80,8 @@ void main() {
 
     expect(service.rebuildCalls, 1);
     expect(result.ok, isTrue);
+    expect(fixture.store.runtime.identity.deviceId, clientIdentity.deviceId);
+    expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
     expect(row.data, {
       'id': 'm03-host-snapshot-product',
       'code': 'M03-HOST-COFFEE',
