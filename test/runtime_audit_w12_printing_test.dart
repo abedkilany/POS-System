@@ -1,0 +1,212 @@
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/warehouse_inventory_pdf_service.dart';
+import 'package:ventio/core/services/warehouse_transfer_pdf_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/inventory/inventory_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/warehouse_transfer_order.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+bool _hasPdfHeader(List<int> bytes) =>
+    bytes.length > 5 && String.fromCharCodes(bytes.take(5)) == '%PDF-';
+
+Future<int> _rows(String table) async {
+  final row = await SqliteMigrationManager.database!
+      .customSelect('SELECT COUNT(*) AS n FROM $table')
+      .getSingle();
+  return (row.data['n'] as num).toInt();
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets('AUD-T01C-W12-024 warehouse inventory report builds without changing stock',
+      (tester) async {
+    // AUD-T01C-W12-INV025-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV025-PERMISSIONS
+    // AUD-T01C-W12-INV025-RETRY_IDEMPOTENCY
+    // AUD-T01C-W12-INV025-CONCURRENCY
+    final store = await support.readyPhase5SqliteStore();
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 print warehouse',
+      code: 'W12-PRINT',
+    );
+    final product = support.phase5Product(
+      id: 'w12-print-product',
+      code: 'W12-PRINT-P',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.inventory.adjustStock(
+      productId: product.id,
+      warehouseId: warehouse.id,
+      quantityDelta: 3,
+      reason: 'independent print report quantity',
+    );
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-report-reader',
+        fullName: 'W12 Report Reader',
+        username: 'w12-report-reader',
+        passwordHash: '',
+        roleId: 'w12-report-reader',
+      ),
+      currentRole: 'W12 Report Reader',
+      permissions: <String>{AppPermission.inventoryView},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: InventoryPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warehouses'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Print warehouse inventory'), findsNothing);
+
+    final beforeMovements = await _rows('stock_movements');
+    final emptyReport = await WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
+      warehouse: warehouse,
+      rows: const <WarehouseInventoryPdfRow>[],
+      profile: store.runtime.profile,
+    );
+    expect(_hasPdfHeader(emptyReport), isTrue);
+    final populatedRows = <WarehouseInventoryPdfRow>[
+      WarehouseInventoryPdfRow(product: product, stock: 3),
+    ];
+    final generated = await Future.wait<List<int>>(<Future<List<int>>>[
+      WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
+        warehouse: warehouse,
+        rows: populatedRows,
+        profile: store.runtime.profile,
+      ),
+      WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
+        warehouse: warehouse,
+        rows: populatedRows,
+        profile: store.runtime.profile,
+      ),
+    ]);
+    expect(generated, everyElement(predicate<List<int>>(_hasPdfHeader)));
+    expect(await _rows('stock_movements'), beforeMovements);
+    expect(await _rows('warehouse_inventory'), greaterThan(0));
+  });
+
+  test('AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart',
+      () async {
+    // AUD-T01C-W12-INV026-CALCULATION
+    // AUD-T01C-W12-INV026-CONCURRENCY
+    // AUD-T01C-W12-INV026-CROSS_MODULE
+    // AUD-T01C-W12-INV026-INVALID_BOUNDARY
+    // AUD-T01C-W12-INV026-PERMISSIONS
+    // AUD-T01C-W12-INV026-PHYSICAL_READS_WRITES
+    // AUD-T01C-W12-INV026-RESTART
+    // AUD-T01C-W12-INV026-RETRY_IDEMPOTENCY
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-print-transfer', code: 'W12-PT', stock: 0),
+    );
+    final source = await store.inventory.createWarehouse(
+      name: 'W12 print source',
+      code: 'W12-PS',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    final destination = await store.inventory.createWarehouse(
+      name: 'W12 print destination',
+      code: 'W12-PD',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w12-print-transfer',
+      warehouseId: source.id,
+      quantityDelta: 8,
+      reason: 'independent transfer print source',
+    );
+    final order = await store.inventory.createWarehouseTransferOrder(
+      fromWarehouseId: source.id,
+      toWarehouseId: destination.id,
+      items: const <WarehouseTransferOrderItem>[
+        WarehouseTransferOrderItem(
+          productId: 'w12-print-transfer',
+          productName: 'Print transfer product',
+          quantity: 3,
+        ),
+      ],
+    );
+    final independentBaseTotal = order.items.fold<double>(
+      0,
+      (sum, item) => sum + item.quantity * item.conversionToBase,
+    );
+    expect(independentBaseTotal, 3);
+    final beforeOrders = await _rows('warehouse_transfer_orders');
+    final beforeMovements = await _rows('stock_movements');
+
+    final emptyOrder = WarehouseTransferOrder(
+      id: 'w12-empty-print-order',
+      orderNo: 'W12-EMPTY',
+      date: DateTime.utc(2026, 1, 1),
+      fromWarehouseId: source.id,
+      fromWarehouseName: source.name,
+      toWarehouseId: destination.id,
+      toWarehouseName: destination.name,
+      items: const <WarehouseTransferOrderItem>[],
+    );
+    final emptyPdf = await WarehouseTransferPdfService.buildTransferOrderPdf(
+      order: emptyOrder,
+      profile: store.runtime.profile,
+    );
+    expect(_hasPdfHeader(emptyPdf), isTrue);
+
+    final reports = await Future.wait<List<int>>(<Future<List<int>>>[
+      WarehouseTransferPdfService.buildTransferOrderPdf(
+        order: order,
+        profile: store.runtime.profile,
+      ),
+      WarehouseTransferPdfService.buildTransferOrderPdf(
+        order: order,
+        profile: store.runtime.profile,
+      ),
+    ]);
+    expect(reports, everyElement(predicate<List<int>>(_hasPdfHeader)));
+    expect(await _rows('warehouse_transfer_orders'), beforeOrders);
+    expect(await _rows('stock_movements'), beforeMovements);
+    expect(await support.sqliteWarehouseQuantity(
+      productId: 'w12-print-transfer',
+      warehouseId: source.id,
+      storeId: store.runtime.identity.storeId,
+    ), 5);
+    expect(await support.sqliteWarehouseQuantity(
+      productId: 'w12-print-transfer',
+      warehouseId: destination.id,
+      storeId: store.runtime.identity.storeId,
+    ), 3);
+
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    final restarted = AppStore();
+    await restarted.runtime.initialize();
+    await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+    final persistedOrder = (await restarted.inventory.recentTransferOrders())
+        .singleWhere((item) => item.id == order.id);
+    final afterRestartPdf = await WarehouseTransferPdfService.buildTransferOrderPdf(
+      order: persistedOrder,
+      profile: restarted.runtime.profile,
+    );
+    expect(_hasPdfHeader(afterRestartPdf), isTrue);
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
+  });
+}

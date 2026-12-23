@@ -37800,10 +37800,11 @@
     "requiredSlots": 3428,
     "naSlots": 1168,
     "statusCounts": {
-      "PLANNED_NOT_RUN": 1268,
-      "NO_CASE_LINK": 2065,
-      "SUPPORTING_ONLY": 21,
-      "SOURCE_CONTRACT_ONLY": 74
+      "PLANNED_NOT_RUN": 999,
+      "NO_CASE_LINK": 2046,
+      "NOT_APPLICABLE": 1168,
+      "SUPPORTING_ONLY": 20,
+      "SOURCE_CONTRACT_ONLY": 363
     },
     "rows": [
       {
