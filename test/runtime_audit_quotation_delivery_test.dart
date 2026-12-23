@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -86,6 +88,177 @@ void main() {
     expect(converted.convertedSaleId, sale.id);
     await expectLater(store.commerce.convertSaleQuotationToSale(quotation.id),
       throwsStateError);
+  });
+
+  test('quotation conversion rejects missing deleted and already linked quotes',
+      () async {
+    final store = await _storeWithStock();
+    final db = SqliteMigrationManager.database!;
+    final deleted = await store.commerce.createSaleQuotation(
+      customerName: 'Deleted quote customer', items: _line,
+    );
+    await store.commerce.deleteSaleQuotation(deleted.id);
+    final ready = await store.commerce.createSaleQuotation(
+      customerName: 'Active quote customer', items: _line,
+    );
+    final sale = await store.commerce.convertSaleQuotationToSale(
+      ready.id, paymentMethod: 'Credit', paymentStatus: 'credit',
+    );
+
+    await expectLater(
+      store.commerce.convertSaleQuotationToSale('unknown-quote-id'),
+      throwsA(isA<ArgumentError>().having(
+        (error) => error.message, 'message', 'Quotation not found.',
+      )),
+    );
+    await expectLater(
+      store.commerce.convertSaleQuotationToSale(deleted.id),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'message', 'Quotation is deleted.',
+      )),
+    );
+    await expectLater(
+      store.commerce.convertSaleQuotationToSale(ready.id),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'message', 'Quotation is already converted.',
+      )),
+    );
+
+    final invoices = await db.customSelect('''
+      SELECT id FROM sales
+      WHERE customer_name IN ('Deleted quote customer', 'Active quote customer')
+        AND deleted_at = ''
+    ''').get();
+    expect(invoices.map((row) => row.read<String>('id')), [sale.id]);
+    final links = await db.customSelect(
+      'SELECT id, status, converted_sale_id, deleted_at FROM sale_quotations '
+      'WHERE id IN (?, ?)',
+      variables: [Variable<String>(deleted.id), Variable<String>(ready.id)],
+    ).get();
+    expect(links.map((row) => (
+      row.read<String>('id'),
+      row.read<String>('status'),
+      row.read<String>('converted_sale_id'),
+      row.read<String>('deleted_at').isNotEmpty,
+    )), unorderedEquals([
+      (deleted.id, 'Draft', '', true),
+      (ready.id, 'Converted', sale.id, false),
+    ]));
+    expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3);
+  });
+
+  test('converted quotation reloads its posted invoice and exact convert event',
+      () async {
+    final store = await _storeWithStock();
+    final draft = await store.commerce.createSaleQuotation(
+      customerId: 'audit-conversion-customer',
+      customerName: 'Persisted conversion customer',
+      items: _line,
+      discount: 2,
+    );
+    final sale = await store.commerce.convertSaleQuotationToSale(
+      draft.id, paymentMethod: 'Credit', paymentStatus: 'credit',
+    );
+
+    final reopened = await _reopenStore();
+    final db = SqliteMigrationManager.database!;
+    final restored = reopened.commerce.saleQuotations.singleWhere(
+      (quote) => quote.id == draft.id && !quote.isDeleted,
+    );
+    expect(restored.status, 'Converted');
+    expect(restored.convertedSaleId, sale.id);
+    expect(restored.total, 18);
+    final invoice = await db.customSelect(
+      '''
+      SELECT s.invoice_no, s.customer_id,
+             SUM(i.quantity * i.unit_price) - s.discount AS total
+      FROM sales s JOIN sale_items i ON i.sale_id = s.id
+      WHERE s.id = ? AND s.deleted_at = ''
+      GROUP BY s.id
+      ''',
+      variables: [Variable<String>(restored.convertedSaleId)],
+    ).getSingle();
+    expect(invoice.read<String>('invoice_no'), sale.invoiceNo);
+    expect(invoice.read<String>('customer_id'), 'audit-conversion-customer');
+    expect(invoice.read<double>('total'), 18);
+    expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'), 3);
+
+    final event = await db.customSelect(
+      "SELECT payload_json FROM sync_events WHERE entity_type = 'sale_quotation' "
+      "AND entity_id = ? AND operation = 'convert'",
+      variables: [Variable<String>(draft.id)],
+    ).getSingle();
+    final payload = jsonDecode(event.read<String>('payload_json'))
+        as Map<String, dynamic>;
+    expect(payload, containsPair('id', draft.id));
+    expect(payload, containsPair('convertedSaleId', sale.id));
+    expect(payload, containsPair('status', 'Converted'));
+    expect(payload, containsPair('customerId', 'audit-conversion-customer'));
+    expect(payload, containsPair('discount', 2));
+    expect(payload['items'], [
+      allOf(
+        containsPair('productId', 'audit-quote-product'),
+        containsPair('quantity', 2),
+        containsPair('unitPrice', 10),
+      ),
+    ]);
+  });
+
+  test('quotation conversion requires both quotation and sales create grants',
+      () async {
+    final store = await _storeWithStock();
+    final db = SqliteMigrationManager.database!;
+    final quote = await store.commerce.createSaleQuotation(
+      customerName: 'Conversion permission customer', items: _line,
+    );
+
+    Future<void> useGrants(Set<String> grants) async {
+      await store.security.applySessionUser(
+        activeUser: AppUser(
+          id: 't01c-quote-clerk', fullName: 'Quotation clerk',
+          username: 't01c-quote-clerk', passwordHash: '',
+          roleId: 't01c-quote-clerk-role', extraPermissions: grants,
+        ),
+        currentRole: 'Quotation clerk', permissions: grants, rememberLogin: false,
+      );
+    }
+
+    Future<void> expectDenied(String allowed, String denied) async {
+      await useGrants({allowed});
+      expect(store.security.hasPermission(allowed), isTrue);
+      expect(store.security.hasPermission(denied), isFalse);
+      await expectLater(
+        store.commerce.convertSaleQuotationToSale(quote.id),
+        throwsA(isA<StateError>().having(
+          (error) => error.message, 'missing permission',
+          'You do not have permission: $denied',
+        )),
+      );
+      final unchanged = await db.customSelect(
+        'SELECT status, converted_sale_id FROM sale_quotations WHERE id = ?',
+        variables: [Variable<String>(quote.id)],
+      ).getSingle();
+      expect(unchanged.data, {'status': 'Draft', 'converted_sale_id': ''});
+      expect(await db.customSelect(
+        "SELECT id FROM sales WHERE customer_name = 'Conversion permission customer'",
+      ).get(), isEmpty);
+      expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 5);
+    }
+
+    await expectDenied(AppPermission.quotationsManage, AppPermission.salesCreate);
+    await expectDenied(AppPermission.salesCreate, AppPermission.quotationsManage);
+    await useGrants({AppPermission.quotationsManage, AppPermission.salesCreate});
+    expect(store.security.hasPermission(AppPermission.quotationsManage), isTrue);
+    expect(store.security.hasPermission(AppPermission.salesCreate), isTrue);
+    final sale = await store.commerce.convertSaleQuotationToSale(
+      quote.id, paymentMethod: 'Credit', paymentStatus: 'credit',
+    );
+    final linked = await db.customSelect(
+      'SELECT status, converted_sale_id FROM sale_quotations WHERE id = ?',
+      variables: [Variable<String>(quote.id)],
+    ).getSingle();
+    expect(linked.data, {'status': 'Converted', 'converted_sale_id': sale.id});
+    expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3);
   });
 
   test('deleting a quotation has no effect on sales or stock', () async {
