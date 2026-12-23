@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "requirement_id": "SYS-006.normal",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_orchestration_test.dart",
+      "selector": "unified sync forwards the push cursor and aggregates the pull result",
+      "reason": "Calls the shared push and pull orchestration with fixed transport fixtures, then asserts both counts, the returned pull cursor, successful completion, and one successful-sync compaction."
+    },
+    {
+      "requirement_id": "SYS-006.sync",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_orchestration_test.dart",
+      "selector": "unified sync forwards the push cursor and aggregates the pull result",
+      "reason": "Captures the exact pull request produced by the shared orchestrator and checks the original device identity and token plus the push result's cursor value, timestamp, and source."
+    }
+  ]
+}
