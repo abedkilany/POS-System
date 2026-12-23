@@ -232,6 +232,12 @@
     },
     {
       "requirement_id": "SYS-002.normal",
+      "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
+      "selector": "M03 selected product restore persists the fixture product while the unselected customer remains",
+      "reason": "Invokes the selected-section recovery operation with a changed live product, then independently reads SQLite and the in-memory catalog to confirm the requested product is restored while the unselected customer remains unchanged."
+    },
+    {
+      "requirement_id": "SYS-002.normal",
       "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
       "selector": "selected products restore replaces only the requested section and persists after reopen",
       "reason": "Runs the selected-section recovery API with a changed live product and asserts the fixture backup value returns while the destination identity is preserved.",
