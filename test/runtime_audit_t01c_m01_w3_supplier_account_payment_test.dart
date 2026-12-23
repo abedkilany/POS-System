@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/supplier.dart';
+import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as phase5;
 
 void main() {
@@ -15,6 +16,7 @@ void main() {
     addTearDown(phase5.shutdownPhase5SqliteStoreForTesting);
     const supplierId = 'm01w3-supplier-account';
     const amount = 17.25;
+    const discount = 2.75;
     await store.catalog.addOrUpdateSupplier(
       Supplier(
         id: supplierId,
@@ -51,6 +53,7 @@ void main() {
       accountId: supplierId,
       accountName: 'M01 W3 Account Supplier',
       amount: amount,
+      discount: discount,
       paymentMethod: 'Bank transfer',
       notes: 'M01 W3 payment on account',
       date: DateTime.utc(2026, 8, 19),
@@ -63,6 +66,7 @@ void main() {
       accountId: supplierId,
       accountName: 'M01 W3 Account Supplier',
       amount: amount,
+      discount: discount,
       paymentMethod: 'Bank transfer',
       notes: 'M01 W3 payment on account',
       date: DateTime.utc(2026, 8, 19),
@@ -70,7 +74,7 @@ void main() {
 
     final vouchers = await db.customSelect(
       '''
-      SELECT id, amount, unallocated_amount, payment_method, idempotency_key
+      SELECT id, amount, discount, unallocated_amount, payment_method, idempotency_key
       FROM payment_vouchers
       WHERE supplier_id = ? AND deleted_at = '' AND status = 'posted'
       ''',
@@ -79,7 +83,8 @@ void main() {
     expect(vouchers, hasLength(1));
     final voucher = vouchers.single;
     final voucherId = voucher.read<String>('id');
-    expect(voucher.read<double>('amount'), amount);
+    expect(voucher.read<double>('amount'), 17.25);
+    expect(voucher.read<double>('discount'), 2.75);
     expect(voucher.read<double>('unallocated_amount'), amount);
     expect(voucher.read<String>('payment_method'), 'Bank transfer');
     expect(voucher.read<String>('idempotency_key'), isNotEmpty);
@@ -106,13 +111,13 @@ void main() {
     expect(ledgerRows, hasLength(1));
     final ledger = ledgerRows.single;
     expect(ledger.read<String>('reference_id'), voucherId);
-    expect(ledger.read<double>('debit'), amount);
+    expect(ledger.read<double>('debit'), 20);
     expect(ledger.read<double>('credit'), 0);
     expect(ledger.read<String>('payment_method'), 'Bank transfer');
 
     final journalLines = await db.customSelect(
       '''
-      SELECT jl.debit, jl.credit
+      SELECT jl.account_id, jl.debit, jl.credit
       FROM journal_entries je
       JOIN journal_lines jl ON jl.entry_id = je.id
       WHERE je.reference_type = 'payment_voucher' AND je.reference_id = ?
@@ -121,11 +126,15 @@ void main() {
       ''',
       variables: <Variable<Object>>[Variable<String>(voucherId)],
     ).get();
-    expect(journalLines, hasLength(2));
-    expect(journalLines.fold<double>(0,
-        (sum, row) => sum + row.read<double>('debit')), amount);
-    expect(journalLines.fold<double>(0,
-        (sum, row) => sum + row.read<double>('credit')), amount);
+    expect(journalLines.map((row) => (
+      row.read<String>('account_id'),
+      row.read<double>('debit'),
+      row.read<double>('credit'),
+    )), [
+      ('acc_suppliers', 20, 0),
+      ('acc_bank', 0, 17.25),
+      ('acc_supplier_settlement_discount', 0, 2.75),
+    ]);
   });
 
   test('supplier subledger payment requires supplier payment permission',
@@ -148,13 +157,16 @@ void main() {
         fullName: 'Supplier payment restricted',
         username: 'm01w3-payment-restricted',
         passwordHash: '',
-        roleId: 'm01w3-empty-role',
+        roleId: 'm01w3-supplier-viewer-role',
+        extraPermissions: {AppPermission.suppliersView},
       ),
       currentRole: 'Supplier payment restricted',
-      permissions: const <String>{},
+      permissions: const {AppPermission.suppliersView},
       rememberLogin: false,
     );
 
+    expect(store.security.hasPermission(AppPermission.suppliersView), isTrue);
+    expect(store.security.hasPermission(AppPermission.suppliersPaymentManage), isFalse);
     await expectLater(
       store.accounting.settleAccountPayment(
         accountType: 'supplier',
