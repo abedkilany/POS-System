@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/cash_reversal_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/accounts/account_ledger_widgets.dart';
 import 'package:ventio/models/customer.dart';
@@ -207,14 +208,65 @@ void main() {
 
     final journal = await db.customSelect(
       '''
-      SELECT SUM(jl.debit) AS debit, SUM(jl.credit) AS credit
+      SELECT je.id, SUM(jl.debit) AS debit, SUM(jl.credit) AS credit
       FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id
       WHERE je.reference_type = 'receipt_voucher' AND je.reference_id = ?
         AND je.status = 'posted' AND je.deleted_at = ''
+      GROUP BY je.id
       ''',
       variables: [Variable<String>(receiptId)],
     ).getSingle();
     expect(journal.read<double>('debit'), 16);
     expect(journal.read<double>('credit'), 16);
+
+    await tester.runAsync(() async {
+      final reversed = await CashReversalService(db).reverseReference(
+        referenceType: 'receipt_voucher',
+        referenceId: receiptId,
+        reason: 'Audit allocation reversal',
+      );
+      expect(reversed, 1);
+
+      final original = await db.customSelect(
+        "SELECT status FROM receipt_vouchers WHERE id = ? AND deleted_at = ''",
+        variables: [Variable<String>(receiptId)],
+      ).getSingle();
+      expect(original.read<String>('status'), 'reversed');
+      final reversedAllocations = await db.customSelect(
+        "SELECT reference_id, reference_amount, status FROM payment_allocations "
+        "WHERE voucher_id = ? AND deleted_at = ''",
+        variables: [Variable<String>(receiptId)],
+      ).get();
+      expect(reversedAllocations.map((allocation) => (
+        allocation.read<String>('reference_id'),
+        allocation.read<double>('reference_amount'),
+        allocation.read<String>('status'),
+      )), unorderedEquals([
+        (dollarSale.id, 10.0, 'reversed'),
+        (poundSale.id, 540000.0, 'reversed'),
+      ]));
+
+      final sales = await db.customSelect(
+        'SELECT paid_amount, payment_status FROM sales WHERE id IN (?, ?)',
+        variables: [Variable<String>(dollarSale.id), Variable<String>(poundSale.id)],
+      ).get();
+      expect(sales, hasLength(2));
+      for (final sale in sales) {
+        expect(sale.read<double>('paid_amount'), 0);
+        expect(sale.read<String>('payment_status'), 'unpaid');
+      }
+
+      final compensation = await db.customSelect(
+        '''
+        SELECT SUM(jl.debit) AS debit, SUM(jl.credit) AS credit
+        FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reversed_entry_id = ? AND je.deleted_at = ''
+        GROUP BY je.id
+        ''',
+        variables: [Variable<String>(journal.read<String>('id'))],
+      ).getSingle();
+      expect(compensation.read<double>('debit'), 16);
+      expect(compensation.read<double>('credit'), 16);
+    });
   });
 }
