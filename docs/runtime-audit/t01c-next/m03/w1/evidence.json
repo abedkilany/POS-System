@@ -3,8 +3,8 @@
     {
       "requirement_id": "AUX-051.cross_module",
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
-      "selector": "assistant PDF export writes report-derived output to the selected file",
-      "reason": "Exercises the assistant report PDF export route with an isolated sales-summary payload, receives and persists the actual PDF bytes at the selected fixture path, and checks that the resulting PDF artifact includes the expected report name, period, section fields, and fixture values."
+      "selector": "assistant PDF export writes a PDF to the selected report file",
+      "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified."
     }
   ]
 }

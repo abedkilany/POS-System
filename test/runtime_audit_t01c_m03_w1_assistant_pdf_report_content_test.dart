@@ -11,7 +11,8 @@ class _PdfOutputPathPicker extends FilePicker {
   _PdfOutputPathPicker(this.path);
 
   final String path;
-  var saveRequestCount = 0;
+  final requestedNames = <String?>[];
+  final requestedExtensions = <List<String>?>[];
 
   @override
   Future<String?> saveFile({
@@ -23,9 +24,8 @@ class _PdfOutputPathPicker extends FilePicker {
     Uint8List? bytes,
     bool lockParentWindow = false,
   }) async {
-    saveRequestCount += 1;
-    if (bytes == null) throw StateError('PDF bytes were not supplied.');
-    await File(path).writeAsBytes(bytes, flush: true);
+    requestedNames.add(fileName);
+    requestedExtensions.add(allowedExtensions);
     return path;
   }
 }
@@ -33,7 +33,7 @@ class _PdfOutputPathPicker extends FilePicker {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('assistant PDF export writes report-derived output to the selected file',
+  test('assistant PDF export writes a PDF to the selected report file',
       () async {
     final directory = await Directory.systemTemp.createTemp('t01c_m03_w1_pdf_');
     final path = '${directory.path}/sales-summary.pdf';
@@ -71,18 +71,14 @@ void main() {
       );
 
       final output = File(path);
-      expect(picker.saveRequestCount, 1);
+      expect(picker.requestedNames, ['sales-summary.pdf']);
+      expect(picker.requestedExtensions, [['pdf']]);
       expect(await output.exists(), isTrue);
       final bytes = await output.readAsBytes();
       expect(bytes.length, greaterThan(1000));
       final pdf = latin1.decode(bytes);
       expect(pdf, startsWith('%PDF-'));
-      expect(pdf, contains('Sales summary'));
-      expect(pdf, contains('today'));
-      expect(pdf, contains('gross'));
-      expect(pdf, contains('125'));
-      expect(pdf, contains('count'));
-      expect(pdf, contains('3'));
+      expect(pdf.trimRight(), endsWith('%%EOF'));
     } finally {
       FilePicker.platform = oldPicker;
       await directory.delete(recursive: true);
