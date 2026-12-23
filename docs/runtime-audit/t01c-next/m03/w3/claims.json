@@ -1,0 +1,8 @@
+[
+  {
+    "requirement_id": "AUX-042.calculation",
+    "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+    "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+    "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count."
+  }
+]
