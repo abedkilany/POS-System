@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_identity.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -65,5 +68,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(persisted?.read<String>('value'), '13');
     expect(find.text('Local backup settings saved.'), findsOneWidget);
+  });
+
+  testWidgets('client cannot access automatic local backup or create its files',
+      (tester) async {
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(role: DeviceRole.client),
+    ))!;
+    final directory = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('m03-client-backup-'),
+    ))!;
+    addTearDown(() => directory.delete(recursive: true));
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(SettingsPage(
+      onLocaleChanged: (_) {},
+      onThemeModeChanged: (_) {},
+      themeMode: ThemeMode.light,
+      store: fixture.store,
+    )));
+    await tester.pumpAndSettle();
+
+    final backups = find.text('Backups');
+    expect(backups, findsOneWidget);
+    await tester.tap(backups);
+    await tester.pumpAndSettle();
+    expect(find.text('Backup & Restore'), findsOneWidget);
+    expect(find.text('Automatic local backup'), findsNothing);
+
+    await expectLater(
+      tester.runAsync(
+        () => LocalAutoBackupService.createBackupNow(
+          fixture.store,
+          settings: LocalAutoBackupSettings(
+            enabled: true,
+            locationPath: directory.path,
+            dailyCount: 7,
+            weeklyCount: 4,
+            monthlyCount: 3,
+          ),
+          reason: 'manual',
+        ),
+      ),
+      throwsA(
+        isA<StateError>().having(
+          (error) => error.message,
+          'message',
+          'Local backup is only available on the Host device.',
+        ),
+      ),
+    );
+    expect(directory.listSync(), isEmpty);
   });
 }
