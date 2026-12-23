@@ -1,0 +1,43 @@
+{
+  "worker": "M02-W1",
+  "source_commit": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
+  "execution_status": "NOT_RUN",
+  "candidates": [
+    {
+      "requirement_id": "MFG-001.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry."
+    },
+    {
+      "requirement_id": "MFG-001.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs."
+    },
+    {
+      "requirement_id": "MFG-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result."
+    },
+    {
+      "requirement_id": "MFG-001.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
+      "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog."
+    },
+    {
+      "requirement_id": "MFG-001.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
+      "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
+      "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent."
+    }
+  ],
+  "blocked": [
+    {
+      "requirement_id": "MFG-001.retry_idempotency",
+      "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
+    }
+  ]
+}
