@@ -289,7 +289,10 @@
       "selector": "accounting master data accepts cost centers and branches and rejects other tables",
       "line": 362,
       "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "notes": [
+        "Supporting locator (not a second claim): test/runtime_audit_w03_accounting_behavior_test.dart:1059, selector \"cost center and branch creation persist independently and reject duplicate codes\". Its duplicate-code and same-code parallel assertions provide adjacent notes for the shared cost-center/branch operation; retain the canonical line-362 claim above."
+      ]
     },
     {
       "requirement_id": "ACC-015.permissions",
@@ -361,7 +364,10 @@
       "selector": "accounting master data accepts cost centers and branches and rejects other tables",
       "line": 362,
       "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "notes": [
+        "Supporting locator (not a second claim): test/runtime_audit_w03_accounting_behavior_test.dart:1059, selector \"cost center and branch creation persist independently and reject duplicate codes\". Its duplicate-code and same-code parallel assertions provide adjacent notes for the shared cost-center/branch operation; retain the canonical line-362 claim above."
+      ]
     },
     {
       "requirement_id": "ACC-021.permissions",
@@ -385,7 +391,10 @@
       "selector": "accounting master data accepts cost centers and branches and rejects other tables",
       "line": 362,
       "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "notes": [
+        "Supporting locator (not a second claim): test/runtime_audit_w03_accounting_behavior_test.dart:1059, selector \"cost center and branch creation persist independently and reject duplicate codes\". Its duplicate-code and same-code parallel assertions provide adjacent notes for the shared cost-center/branch operation; retain the canonical line-362 claim above."
+      ]
     },
     {
       "requirement_id": "ACC-022.permissions",

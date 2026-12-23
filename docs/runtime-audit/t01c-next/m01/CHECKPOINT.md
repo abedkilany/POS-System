@@ -25,3 +25,9 @@ The machine inventory still includes the original blockers and each outstanding 
 ## Fourth checkpoint
 
 The ledger now contains 105 unique pairs with one canonical claim each, across 37 declarations. The supplier Direct trace witness exercises both Add and Edit in the production widget, the blank-input boundary and the local transport branch. It captures the exact outbound clipboard text in a fixture. Thirteen historical items now link to a scoped witness, including the original shared-caller field AUX-030.G. The trace fixture supplies commerce state and diagnostics. The owner’s partial dispositions for supplier recovery, triggers and external output remain in place.
+
+## Manager resumption review
+
+Resumed from the published manager history at `caacb61651278a5049e598ae182264cc01489f1d` and reviewed the sole later integration delta through `513b75fbe7f22ecfb61370611392782144dcafde`. The later delta adds the supplier Direct trace witness and its scoped AUX-030 historical links. The evidence inventory has 105 claims and 13 historical links; execution remains `NOT_RUN`. ACC-015.normal, ACC-021.normal and ACC-022.normal each have one canonical claim. Their duplicate-code supporting locator is recorded in notes on each canonical claim; no duplicate normal claim remains. No application source or executed-test result is asserted here.
+
+Outstanding actionable work remains in the assigned manifest beyond these 105 candidate pairs and 13 linked historical items. Keep the known synchronization and owner-contract blockers open. Continue by adding one exact requirement-axis witness at a time, then link only the historical cell whose field is directly exercised. The three assigned ownership lanes remain M01-W1 (`audit/t01c/next/m01/w1`), M01-W2 (`audit/t01c/next/m01/w2`) and M01-W3 (`audit/t01c/next/m01/w3`); resume each from its manifest list and do not recreate accepted claims.
